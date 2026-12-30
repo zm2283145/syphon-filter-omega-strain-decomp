@@ -7,12 +7,12 @@
 /* merge_units: begin func_002E4A30 */
 typedef struct Obj2E4A30 { char pad[0x400]; int f400; char p404[0x34]; int f438; char p43C[8]; int f444; } Obj2E4A30;
 typedef struct Ent2E4A30 { char pad[0x28]; unsigned char f28; } Ent2E4A30;
-extern int D_0048C450;
-extern unsigned char D_0048C454;
-extern int D_0048C458;
-extern unsigned int D_0048C45C;
+extern int JoinConnectionIndex;
+extern unsigned char gbMyClientAccepted;
+extern int DmeInitialized;
+extern unsigned int TimeOfLastTimebasePing;
 extern int D_0048C498;
-extern unsigned int D_0058806C;
+extern unsigned int CurrentNetTime;
 extern void rt_time_get_local(int *t);
 extern int DisconnectFailedConnections(void);
 extern int NetUpdateAll(int a);
@@ -33,33 +33,33 @@ int NetIUpdate(void)
     Obj2E4A30 *obj;
     Ent2E4A30 *ent;
     int i;
-    if (!D_0048C458)
+    if (!DmeInitialized)
         return 0x11;
     rt_time_get_local(&t0);
     { int e = DisconnectFailedConnections(); if (e) return e; }
     { int e = NetUpdateAll(1); if (e) return e; }
     rt_time_get_local(&t1);
-    D_0058806C += t1 - D_0048C498;
+    CurrentNetTime += t1 - D_0048C498;
     D_0048C498 = t1;
-    if (D_0048C450 < 4) {
+    if (JoinConnectionIndex < 4) {
         obj = 0;
         ent = 0;
-        { int e = NetGetConnInfo(D_0048C450, &obj); if (e) return e; }
+        { int e = NetGetConnInfo(JoinConnectionIndex, &obj); if (e) return e; }
         if (!obj)
             return 0;
-        if (D_0048C45C + 3000 < D_0058806C) {
+        if (TimeOfLastTimebasePing + 3000 < CurrentNetTime) {
             if (obj->f438 != 1)
                 goto tail;
             if (obj->f400 < obj->f444) {
                 for (i = 0; i < obj->f444; i++) {
-                    { int e = NetGetClientInfo(D_0048C450, i, &ent); if (e) return e; }
+                    { int e = NetGetClientInfo(JoinConnectionIndex, i, &ent); if (e) return e; }
                     if (ent && i != obj->f400 && ent->f28 == 1)
                         SendTimebaseCorrection(i);
                 }
-                D_0048C45C = D_0058806C;
+                TimeOfLastTimebasePing = CurrentNetTime;
             }
         }
-        if (obj->f438 == 1 && obj->f400 < obj->f444 && D_0048C454 == 1) {
+        if (obj->f438 == 1 && obj->f400 < obj->f444 && gbMyClientAccepted == 1) {
             SendClientNetObjectUpdates();
             SendClientDataStreams();
         }
@@ -88,14 +88,14 @@ int NetIGetNetUpdateErrors(B2E4C48* p)
 /* merge_units: begin func_002E4CA8 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
 typedef struct R2E4CA8 { unsigned int slot; int a, b, c; int d; } R2E4CA8;
-extern void (*D_0048C470)(R2E4CA8 *);
-extern int D_0048C474;
-extern unsigned char D_0048C4AC;
-extern int D_0048C4B0;
+extern void (*NetLocalDisconnectCallback)(R2E4CA8 *);
+extern int NetLocalDisconnectCallbackData;
+extern unsigned char gbUDPEnabled;
+extern int gP2P;
 extern unsigned char D_0048C4B4;
 extern char D_00522758[];
-extern int D_0058D17C;
-extern char D_0058DF80[];
+extern int gNetLocalServerPort;
+extern char NetLocalServerIpBinary[];
 extern void *memset(void *, int, unsigned int);
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, void **);
@@ -130,18 +130,18 @@ int NetIDisconnect(unsigned int slot)
     if (p != 0) {
         memset(&r, 0, sizeof r);
         r.slot = slot;
-        r.d = D_0048C474;
+        r.d = NetLocalDisconnectCallbackData;
         r.a = 0;
         r.b = 0;
         r.c = 0;
         if (NetStreamMediaIsEnabledOnConnection(slot) == 1) NetStreamMediaDisableOnConnection(slot);
         if (F(p, int, 0x438) - 1U < 3) {
-            if (D_0048C4AC && slot == 0) {
-                rt_p2p_disconnect(D_0048C4B0);
-                if (D_0048C470 == 0) {
+            if (gbUDPEnabled && slot == 0) {
+                rt_p2p_disconnect(gP2P);
+                if (NetLocalDisconnectCallback == 0) {
                     rt_time_start(D_00522758);
                     do {
-                        rt_p2p_tick(D_0048C4B0);
+                        rt_p2p_tick(gP2P);
                         rt_time_elapsed(D_00522758, &t);
                     } while (t < 500);
                 } else {
@@ -151,7 +151,7 @@ int NetIDisconnect(unsigned int slot)
             }
             if (slot != 0) {
                 rt_msg_client_disconnect(DmeToRtMsgConnectionIndex(slot));
-                if (D_0048C470) D_0048C470(&r);
+                if (NetLocalDisconnectCallback) NetLocalDisconnectCallback(&r);
             }
         }
         for (i = 0; i < 0x100; i++) {
@@ -170,8 +170,8 @@ int NetIDisconnect(unsigned int slot)
             F(s, int, 0x440) = 0;
             F(s, int, 0x438) = 0;
         }
-        memset(D_0058DF80, 0, 4);
-        D_0058D17C = 0;
+        memset(NetLocalServerIpBinary, 0, 4);
+        gNetLocalServerPort = 0;
         return 0;
     }
     return ret;

@@ -455,8 +455,8 @@ typedef struct ListNode { struct ListNode* prev; struct ListNode* next; ListItem
 struct ListIter { ListNode* n; };
 extern "C" {
 extern char D_004BD1A8[];                   /* "system.cc" */
-extern char D_004DFDA0[];                   /* ListReceiver vtable */
-extern char D_004DFDE0[];                   /* Receiver vtable */
+extern char cSystemContainer_vtable[];                   /* ListReceiver vtable */
+extern char cSystem_vtable[];                   /* Receiver vtable */
 #if 0 /* merge_units */
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 #endif /* merge_units */
@@ -495,7 +495,7 @@ static inline void ReceiverBuf_Dtor(ReceiverBuf* s) { if (s) { void* b = s->data
 static inline void Receiver_DtorInline(Receiver* self)
 {
     if (self) {
-        self->vtable = D_004DFDE0;
+        self->vtable = cSystem_vtable;
         self->magic = 0;
         self->id = RECEIVER_DEAD_ID;
         ReceiverBuf* p = self->buf;
@@ -507,7 +507,7 @@ static inline ListNode* ListEndNode(void* l) { return ListEnd(l).n; }
 extern "C" ListReceiver* cSystemContainer_dtor(ListReceiver* self, short f)
 {
     if (self) {
-        self->base.vtable = D_004DFDA0;
+        self->base.vtable = cSystemContainer_vtable;
         {
             ListItem* o;
             ListNode* e = ListEndNode(self->list);
@@ -547,41 +547,41 @@ static inline void merge_flush_func_003CB010(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Receiver subclass (vtable D_004DFDA0) with an inline scalar collection,
+ * Receiver subclass (vtable cSystemContainer_vtable) with an inline scalar collection,
  * plus its type-identity helpers.
  */
 
 
-extern int g_cSystemScriptTypeKey;      /* class type id */
-extern char D_00543650[];   /* owner/type descriptor */
-extern char D_00555070[];
+extern int cSystem_SOBJ_classId;      /* class type id */
+extern char cSystemContainer_m_name[];   /* owner/type descriptor */
+extern char gScriptInterpreter[];
 extern int std_list_deleter_voidPtr_ctor_void(void* list);
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 
 /* Constructor taking the initial unk0C value by reference. */
 ListReceiver* cSystemContainer_ctor_cObjectIdR(ListReceiver* self, int* id) {
-    self->base.vtable = D_004DFDE0;
+    self->base.vtable = cSystem_vtable;
     self->base.magic = RECEIVER_MAGIC;
-    self->base.owner = D_00543650;
+    self->base.owner = cSystemContainer_m_name;
     self->base.id = *id;
     self->base.unk10 = -1;
     self->base.enabled = 1;
     self->base.buf = 0;
-    self->base.vtable = D_004DFDA0;
+    self->base.vtable = cSystemContainer_vtable;
     std_list_deleter_voidPtr_ctor_void(self->list);
     return self;
 }
 
 /* Default constructor. */
 ListReceiver* cSystemContainer_ctor_void(ListReceiver* self) {
-    self->base.vtable = D_004DFDE0;
+    self->base.vtable = cSystem_vtable;
     self->base.magic = RECEIVER_MAGIC;
-    self->base.owner = D_00543650;
+    self->base.owner = cSystemContainer_m_name;
     self->base.id = -1;
     self->base.unk10 = -1;
     self->base.enabled = 1;
     self->base.buf = 0;
-    self->base.vtable = D_004DFDA0;
+    self->base.vtable = cSystemContainer_vtable;
     std_list_deleter_voidPtr_ctor_void(self->list);
     return self;
 }
@@ -603,17 +603,17 @@ void* cSystem_SOBJ_convert(void* self) {
 
 /* Address of the cSystem script type key. */
 int* cSystem_SOBJ_getClassId(void) {
-    return &g_cSystemScriptTypeKey;
+    return &cSystem_SOBJ_classId;
 }
 
 /* Receiver virtual: script type key (cSystem). */
 int cSystem_getSOBJClassId(void) {
-    return g_cSystemScriptTypeKey;
+    return cSystem_SOBJ_classId;
 }
 
 /* Receiver virtual: forward a script call to the shared filter. */
 int cSystem_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 int cSystem_HandleMessage(void) {
@@ -632,7 +632,7 @@ static inline void merge_flush_func_003CB090(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern char D_004D9DE0[];                   /* base timed-event vtable */
+extern char cCBData_vtable[];                   /* base timed-event vtable */
 #if 0 /* merge_units */
 extern "C" void cDeleteCallback_Call();
 #endif /* merge_units */
@@ -668,7 +668,7 @@ extern "C" void cSystem_ActualScheduleDelete(void* target, float secs) {
         e = (DeleteLaterEvent*)cMemMan_Allocate(0, sizeof(DeleteLaterEvent), D_004BD1A8, 0x6C);
     }
     if (e) {
-        e->vtable = D_004D9DE0;
+        e->vtable = cCBData_vtable;
         e->b4 = 1;
         e->timeMs = 1000.0f * secs;
         e->b5 = 1;
@@ -704,7 +704,7 @@ int cMemMan_Deallocate(...);
 extern char D_004BD1E8;                     /* "system.hh" */
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 /* Receiver destructor: frees the owned buffer; deletes self when (short)flags > 0. */
 extern "C" Receiver * cSystem_dtor(Receiver * self, long long flags) {
@@ -712,7 +712,7 @@ extern "C" Receiver * cSystem_dtor(Receiver * self, long long flags) {
     void *data;
 
     if (self != NULL) {
-        self->vtable = D_004DFDE0;
+        self->vtable = cSystem_vtable;
         self->magic = 0;
         self->id = RECEIVER_DEAD_ID;
         buf = self->buf;
@@ -754,7 +754,7 @@ static inline void merge_flush_func_003CB330(void) {} /* merge_units */
 
 /* Initializes the Receiver base fields; owner is stored at +8. */
 Receiver* cSystem_ctor(Receiver* self, void* owner) {
-    self->vtable = D_004DFDE0;
+    self->vtable = cSystem_vtable;
     self->magic = RECEIVER_MAGIC;
     self->owner = owner;
     self->id = -1;
@@ -788,7 +788,7 @@ static inline void merge_flush_func_003CB4F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vt8_chain_dtor.h"
-/* DEFINE_VT8_CHAIN_DTOR(cDeleteCallback_dtor, D_004DFE20, D_004D9DE0), with the vtable declared as defined in system_3 */
+/* DEFINE_VT8_CHAIN_DTOR(cDeleteCallback_dtor, D_004DFE20, cCBData_vtable), with the vtable declared as defined in system_3 */
 extern "C" {
 extern void* const D_004DFE20[8];
 }
@@ -797,7 +797,7 @@ extern "C" Vt8Object* cDeleteCallback_dtor(Vt8Object* self, short deleteFlag)
     if (self) {
         self->vtable = (void*)D_004DFE20;
         if (self)
-            self->vtable = D_004D9DE0;
+            self->vtable = cCBData_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }

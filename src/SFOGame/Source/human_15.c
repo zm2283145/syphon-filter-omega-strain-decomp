@@ -65,11 +65,11 @@ struct Act {
     Opt* p3524;
 };
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_0049D8D0[];
-extern char D_004A03C8[];
-extern char D_004A03D0[];
+extern char cHumanCollisionRoutine_kFloorAnchorName[];
+extern char cHumanCollisionRoutine_kLedgeAnchorName[];
 #if 0 /* merge_units */
 void Alloc_Lock(int);
 #endif /* merge_units */
@@ -139,8 +139,8 @@ extern "C" void cHuman_InitializationToDoUponActivation(Act* a)
         q->w8 = a->a2E50;
         q->wC = r;
         c = r->coll;
-        FindC(c, D_004A03C8)->w164 = q->a9E0;
-        FindC(c, D_004A03D0)->w164 = q->aA00;
+        FindC(c, cHumanCollisionRoutine_kFloorAnchorName)->w164 = q->a9E0;
+        FindC(c, cHumanCollisionRoutine_kLedgeAnchorName)->w164 = q->aA00;
     }
     Set3(a, a->a32A0, a->p3310);
     Link(a->p3314, &a->r2EC0, a->p3310);
@@ -227,12 +227,12 @@ struct Npc {
 extern "C" {
 extern char D_004DA690[];
 extern char D_004DA2F0[];
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern char D_0049EDB8[];
-extern char D_0055C7A0[];
-extern char D_004F12D0[];
-extern char g_Game[];
-extern unsigned char g_IsMultiplayer;
+extern char cNetObj_m_MapOfNetObjs[];
+extern char nGameSndFx_SND_G_TASER_BUZZ[];
+extern char gGameSystem[];
+extern unsigned char cDME_m_bIsMultiplayer;
 void cMemMan_Deallocate(int, void*, char*, int);
 void cWeapon_dtor(void*, int);
 void cGOBJ_DeleteController(Npc*);
@@ -311,21 +311,21 @@ void operator_delete(void*);
 static inline void Unreg(int key)
 {
     Iter e, f;
-    cAssocArray_int_netSystemField_End(&e, D_0055C7A0);
-    cAssocArray_int_netSystemField_Find(&f, D_0055C7A0, &key);
+    cAssocArray_int_netSystemField_End(&e, cNetObj_m_MapOfNetObjs);
+    cAssocArray_int_netSystemField_Find(&f, cNetObj_m_MapOfNetObjs, &key);
     if (cAssocArray_int_netSystemField_Iterator_opNe(&e, &f)) {
         Iter g;
-        cAssocArray_int_netSystemField_Find(&g, D_0055C7A0, &key);
-        cAssocArray_int_netSystemField_Erase(D_0055C7A0, &g);
+        cAssocArray_int_netSystemField_Find(&g, cNetObj_m_MapOfNetObjs, &key);
+        cAssocArray_int_netSystemField_Erase(cNetObj_m_MapOfNetObjs, &g);
     }
 }
 static inline void SendDeath(Npc* a)
 {
     Msg m;
-    cStopSoundMsg_ctor_cSndFxR_cGOBJP(&m, D_004F12D0, a);
+    cStopSoundMsg_ctor_cSndFxR_cGOBJP(&m, nGameSndFx_SND_G_TASER_BUZZ, a);
     m.b20 = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
-    m.vt = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
+    m.vt = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(m.sub114, -1);
     cFileMan_dtor(m.sub78, -1);
     cMessage_dtor(&m, 0);
@@ -364,7 +364,7 @@ extern "C" Npc* cHuman_dtor(Npc* a, short flag)
             a->b31FC = 0;
         }
         for (i = 0; i < 3; i++) cHuman_SetParticleEffect(a, i, 0, 1.0f);
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             Net* n = a->p3584;
             if (n) {
                 if (NetHuman_IsLocal_2D2210(n)) NetFreeObject(n->w24);
@@ -521,21 +521,21 @@ struct S1B8; /* merge_units */
 extern "C" void cSplinedMotion_Angle_FixUpResultOfSplineEvaluation(S1B8* s); /* merge_units */
 #define cSplinedMotion_Angle_FixUpResultOfSplineEvaluation(a0) (cSplinedMotion_Angle_FixUpResultOfSplineEvaluation((S1B8 *)(a0))) /* merge_units */
 
-extern void * const D_004DA7D0[];
-extern "C" char D_004DA380[];
+extern void * const cSplinedMotion_Angle_vtable[];
+extern "C" char cSplinedMotion_float_vtable[];
 extern "C" VtableChainObject* cSplinedMotion_Angle_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DA7D0);
+        self->vtable = ((char*)cSplinedMotion_Angle_vtable);
         if (self)
-            self->vtable = D_004DA380;
+            self->vtable = cSplinedMotion_float_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DA7D0[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_Angle_dtor, (void*)cSplinedMotion_Angle_TeleportByDelta, (void*)cSplinedMotion_Angle_InitPos, (void*)cSplinedMotion_Angle_ZeroVel, (void*)cSplinedMotion_Angle_UpdateSplinePoints, (void*)cSplinedMotion_Angle_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_Angle_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSplinedMotion_Angle_vtable[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_Angle_dtor, (void*)cSplinedMotion_Angle_TeleportByDelta, (void*)cSplinedMotion_Angle_InitPos, (void*)cSplinedMotion_Angle_ZeroVel, (void*)cSplinedMotion_Angle_UpdateSplinePoints, (void*)cSplinedMotion_Angle_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_Angle_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSplinedMotion_Angle_UpdateSplinePoints /* merge_units */
 #undef cSplinedMotion_Angle_TeleportByDelta /* merge_units */
@@ -691,23 +691,23 @@ struct ItemList { char p[0x10]; Act_001B5FE0* owner; };
 struct Hog { char p[0xA0]; };
 struct Skl { char p[0x440]; };
 extern "C" {
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char D_005721C0;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsHost;
 extern Desc* D_004FFBD8;
 extern char D_0049E8F0[];
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char D_0049E908[];
 extern char D_0049E918[];
 extern char D_0049E928[];
 extern char D_0049E940[];
-extern char D_0055D4F8;
+extern char masterSKLs;
 extern char D_004FFB8C;
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
@@ -769,23 +769,23 @@ static inline void* Alloc(int size, int line)
 }
 static inline int LocalId()
 {
-    int a = D_005721A8;
+    int a = cDME_m_nConnectionIndex;
     int r = 0;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return r;
 }
 static inline int LocalId2()
 {
-    int a = D_005721A8;
+    int a = cDME_m_nConnectionIndex;
     int r = 0;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     }
     return r;
 }
@@ -855,7 +855,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
         int i;
         for (i = 0; i < 3; i++) a->h354C[i].Clear();
     }
-    sprintf(path, D_0049E8F0, D_0048B2F8, 1);
+    sprintf(path, D_0049E8F0, gDataPath, 1);
     a->x3398 = health;
     cGOBJ_SetHitpoints(a, health, 0);
     a->x339C = maxh;
@@ -870,8 +870,8 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
         }
     }
     if (name) {
-        if (g_IsMultiplayer) {
-            if (type == 1 && !(g_IsMultiplayer ? D_005721C0 : (unsigned char)1)) {
+        if (cDME_m_bIsMultiplayer) {
+            if (type == 1 && !(cDME_m_bIsMultiplayer ? cDME_m_bIsHost : (unsigned char)1)) {
                 switch (LocalId()) {
                 case 1: strncpy(a->x3318, D_0049E908, 0x80); break;
                 case 2: strncpy(a->x3318, D_0049E918, 0x80); break;
@@ -881,7 +881,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
             } else {
                 strncpy(a->x3318, name, 0x80);
             }
-            sk = SKLHog_FindSKL(&D_0055D4F8, a->x3318);
+            sk = SKLHog_FindSKL(&masterSKLs, a->x3318);
             if (!sk) {
                 cFileMan_EncodeFilename_charP_cHogFileR_bool(&hog.h, a->x3318, cHogList_Open(&D_004FFB8C, path, 0, 0), 0);
                 if ((unsigned char)cFileMan_Open(&hog.h)) {
@@ -894,7 +894,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
             }
         } else {
             strncpy(a->x3318, name, 0x80);
-            sk = SKLHog_FindSKL(&D_0055D4F8, name);
+            sk = SKLHog_FindSKL(&masterSKLs, name);
             if (!sk) {
                 cFileMan_EncodeFilename_charP_cHogFileR_bool(&hog.h, name, cHogList_Open(&D_004FFB8C, path, 0, 0), 0);
                 if ((unsigned char)cFileMan_Open(&hog.h)) {
@@ -920,7 +920,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
         for (i = 0; i < 2; i++) {
             a->x3588[i] = weap[i];
             if (weap[i] != -1) {
-                if (g_IsMultiplayer) {
+                if (cDME_m_bIsMultiplayer) {
                     if (!s2)
                         cWeapon_Add(a->x3524, weap[i], 1, 0, 0, 0);
                     else
@@ -932,7 +932,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
         }
     }
     cWeapon_DrawWeapon_void(a->x3524);
-    if (!g_IsMultiplayer) {
+    if (!cDME_m_bIsMultiplayer) {
         cHuman_CreateGobjController(a, type, s2, 0);
     } else {
         if (type != 4) cHuman_CreateGobjController(a, type, s2, 0);
@@ -947,7 +947,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
     if (On(a)) {
         int idx;
         int ag;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (On(a))
                 idx = ((unsigned)(a->wC & 0x7F000000) >> 24) - 1;
             else
@@ -960,7 +960,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
             int x = p != 0;
             if (x) x = (unsigned char)p->IsOn();
             x = (unsigned char)x;
-            ag = x ? cGameSystem_GetAgentData(&g_Game, idx) : 0;
+            ag = x ? cGameSystem_GetAgentData(&gGameSystem, idx) : 0;
         }
         if (ag) {
             if (cAgentData_HasSpecialBonus(ag, 3)) {
@@ -991,7 +991,7 @@ extern "C" bool cHuman_InitHuman(Act_001B5FE0* a, Mtx* mtx, char* name, int heal
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Allocate /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
 #undef cArray_tItem_ctor /* merge_units */
@@ -1168,8 +1168,8 @@ struct Plane {
 };
 
 extern "C" {
-extern char g_HumanActorClassKey[];
-extern int g_NoneWord;
+extern char cHuman_mSubclassId[];
+extern int nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
 extern char D_004DA7A8[];
 extern char D_004DA7B8[];
 extern int g_ActorSerialCounter;
@@ -1469,7 +1469,7 @@ extern "C" Act_001B6AB0* cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGenerator
     V o;
     {
         int id = -1;
-        cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(a, &id, g_HumanActorClassKey);
+        cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(a, &id, cHuman_mSubclassId);
     }
     a->x3030.Init();
     a->vt = D_004DA690;
@@ -1515,7 +1515,7 @@ extern "C" Act_001B6AB0* cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGenerator
     a->x33AC = 0;
     a->x33B0 = 0;
     a->x33B4 = 0;
-    a->x33CC = g_NoneWord;
+    a->x33CC = nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
     a->x33D0 = 0;
     a->x33D4 = 0;
     a->x33D8 = 0;
@@ -1582,7 +1582,7 @@ extern "C" Act_001B6AB0* cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGenerator
     m.Init();
     int hi = RdI(rd);
     int lo = RdI(rd);
-    if (!g_IsMultiplayer) {
+    if (!cDME_m_bIsMultiplayer) {
         nid1 = lo | (hi << 16);
         a->wC = nid1;
     } else {
@@ -1846,9 +1846,9 @@ extern int cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(Curve
 static const float dat_0048A1B8[2] = { 0.0f, 0.0f };
 static const float dat_0048A1C0[2] = { 0.0f, 0.0f };
 #if 0 /* merge_units */
-extern char D_004DA380[];   /* CurveChannel base vtable */
+extern char cSplinedMotion_float_vtable[];   /* CurveChannel base vtable */
 #endif /* merge_units */
-#define D_004DA380 (*(char (*)[])&D_004DA380) /* merge_units */
+#define cSplinedMotion_float_vtable (*(char (*)[])&cSplinedMotion_float_vtable) /* merge_units */
 
 
 Rel* std_vector_cTargetZRotationStackSlot_ctor(Rel* r) {
@@ -1860,7 +1860,7 @@ Rel* std_vector_cTargetZRotationStackSlot_ctor(Rel* r) {
 
 /* Scalar angle curve constructor (actor member +0x3050). */
 CurveChannel* cSplinedMotion_Angle_ctor(CurveChannel* self) {
-    self->vtable = D_004DA380;
+    self->vtable = cSplinedMotion_float_vtable;
     self->previous = (*(float*)dat_0048A1B8);
     self->current = (*(float*)dat_0048A1B8);
     self->target = (*(float*)dat_0048A1C0);
@@ -1868,7 +1868,7 @@ CurveChannel* cSplinedMotion_Angle_ctor(CurveChannel* self) {
     self->damping = 0.0f;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->segment, (int)&(*(float*)dat_0048A1B8), (int)&(*(float*)dat_0048A1C0), 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(self->binding, &self->segment);
-    self->vtable = ((char*)D_004DA7D0);
+    self->vtable = ((char*)cSplinedMotion_Angle_vtable);
     return self;
 }
 
@@ -1879,7 +1879,7 @@ Rel* cStatesWithHistory_1_ctor(Rel* r) {
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DA380 /* merge_units */
+#undef cSplinedMotion_float_vtable /* merge_units */
 static inline void merge_flush_func_001B7A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B7A20 */
@@ -2168,7 +2168,7 @@ static inline void Body_1B7B00(void* self, int x, unsigned char type, int flag, 
     W_(self, 13228) = 0;
     W_(self, 13232) = 0;
     W_(self, 13236) = 0;
-    W_(self, 13260) = g_NoneWord;
+    W_(self, 13260) = nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
     W_(self, 13264) = 0;
     W_(self, 13268) = 0;
     W_(self, 13272) = 0;
@@ -2239,10 +2239,10 @@ static inline void Body_1B7B00(void* self, int x, unsigned char type, int flag, 
     B_(self, 13720) = flag ? true : false;
     {
         void* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, 248, D_0049D8D0, line);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (p) { int l = type == 1; if (!l) l = type == 3; p = cWeapon_ctor(p, self, l); }
         W_(self, 13604) = (int)p;
@@ -2254,14 +2254,14 @@ void* cHuman_ctor_cMatrix_int_charP_int_etc(void* self, void* mtx, int x, char* 
 {
     int id;
     nGobjManager_GetNextId(&id, 69);
-    cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, &id, g_HumanActorClassKey);
+    cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, &id, cHuman_mSubclassId);
     Body_1B7B00(self, x, type, flag, tag, REGION_KSEL(REGION_SEL(540, 0x21d), 0x21d));
     if (flag) {
-        int s = D_005721A8;
+        int s = cDME_m_nConnectionIndex;
         int id = 0;
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, s);
-            id = D_00494178;
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, s);
+            id = cDME_m_nClientIndex;
         } else {
             asm { .set reorder } /* scheduling barrier: keeps the empty else block (b + nop) */
         }
@@ -2280,7 +2280,7 @@ void* cHuman_ctor_cMatrix_int_charP_int_etc(void* self, void* mtx, int x, char* 
 
 void* cHuman_ctor_cMatrix_int_charP_int_etc_2(void* self, void* mtx, int x, char* name, int health, int* weap, unsigned char type, char* label, int* idp, int flag, int tag, Blk_1B7B00* src)
 {
-    cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, idp, g_HumanActorClassKey);
+    cSKM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, idp, cHuman_mSubclassId);
     Body_1B7B00(self, x, type, flag, tag, REGION_KSEL(REGION_SEL(448, 0x1c1), 0x1c1));
     if (src) {
         { Sub60_1B7B00* sb = (Sub60_1B7B00*)((char*)self + 96); QCopyN_1B7B00(&sb->blk, src, 68); }
@@ -2344,7 +2344,7 @@ void cHuman_SetInvulnerable(Actor* actor, int value) {
     ActorLink3584* link;
 
     actor->unk33A4 = value;
-    if (g_IsMultiplayer != 0 && actor->unk14 != 0) {
+    if (cDME_m_bIsMultiplayer != 0 && actor->unk14 != 0) {
         link = actor->unk3584;
         if (link != 0) {
             link->unk34 = value;
@@ -2582,7 +2582,7 @@ static inline void merge_flush_func_001B8C00(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Floor_dtor, D_004DA800, D_004DA810)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Floor_dtor, D_004DA800, cSkaAnimAnchor_cDeltaPosModificationFunction_vtable)
 static inline void merge_flush_func_001B8C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8C80 */
@@ -2592,7 +2592,7 @@ static inline void merge_flush_func_001B8C80(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-extern "C" void* const D_004DA810[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, D_004DA810)
+extern "C" void* const cSkaAnimAnchor_cDeltaPosModificationFunction_vtable[]; DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, cSkaAnimAnchor_cDeltaPosModificationFunction_vtable)
 static inline void merge_flush_func_001B8CE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8CE0 */
@@ -2651,7 +2651,7 @@ static inline void merge_flush_func_001B8D30(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Ledge_dtor, D_004DA820, D_004DA810)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cHumanCollision_DeltaPosModificationFunction_Ledge_dtor, D_004DA820, cSkaAnimAnchor_cDeltaPosModificationFunction_vtable)
 static inline void merge_flush_func_001B8D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B8D90 */
@@ -2984,7 +2984,7 @@ static inline void merge_flush_func_001B9480(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vt8_chain_dtor.h"
-DEFINE_VT8_CHAIN_DTOR(cHumanTimeBasedCallback_dtor, D_004DA870, D_004D9DE0)
+DEFINE_VT8_CHAIN_DTOR(cHumanTimeBasedCallback_dtor, D_004DA870, cCBData_vtable)
 static inline void merge_flush_func_001B9560(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9560 */
@@ -3035,7 +3035,7 @@ static inline void Play_F2(int preset)
     cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_0049D910, 0, 0);
     cPlaySoundMsg_ctor_cSndFxR(&ev, &req, preset);
     ev.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
     ev.vt = D_004DAE30;
     cFileMan_dtor(&ev.s114, -1);
     cFileMan_dtor(&ev.s78, -1);
@@ -3081,13 +3081,13 @@ static inline void merge_flush_func_001B96B0(void) {} /* merge_units */
 /* merge_units: begin func_001B97B0 */
 #pragma push /* merge_units */
 /* Network stream cursor shared by message serializers. */
-extern signed char* D_005061D0;
+extern signed char* cNetMsg_sBuffPtr;
 extern int D_004EEE88;
 
 /* Serialize: write the one-byte payload to the network stream. */
 void cEquipGogglesMsg_Pack(ByteMsg* msg) {
-    *D_005061D0 = msg->b0;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->b0;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 /* Message type id. */

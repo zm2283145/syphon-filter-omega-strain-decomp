@@ -10,7 +10,7 @@
 | build/pending/p5/mw38_001E9980.c | cHumanCollisionRoutine_NextFrame | 1972 B |
 All five are single-function asm units in config/splat.yaml. Sources of record: rj/final.c, dt/final.c,
 dg/dg_final.c, fl/final.c, cr/final.c. STATUS.md has a line for each.
-Externs used for unnamed data: D_00497A00/D_00497A08 (flashlight MaxRG/MaxB tunables), D_004A03D0 (FindByKey key),
+Externs used for unnamed data: D_00497A00/D_00497A08 (flashlight MaxRG/MaxB tunables), cHumanCollisionRoutine_kLedgeAnchorName (FindByKey key),
 func_00133EC0 (unnamed callee, bone-matrix GetPosition).
 
 ## Near misses (drafts kept in build/agents/P5L/)

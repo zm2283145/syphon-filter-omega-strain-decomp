@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D8C[];
-extern char D_00497D90[];
+extern char SetGameListFilterCallbackFunctionPtr[];
+extern char ClearGameListFilterCallbackFunctionPtr[];
 
 int MediusUniqueCallbackSetGameListFilterResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D8C;
+    v0 = *(int*)(char*)SetGameListFilterCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D1A4;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackClearGameListFilterResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D90;
+    v0 = *(int*)(char*)ClearGameListFilterCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D1DC;
     v0 = ((int (*)(void))v0)();

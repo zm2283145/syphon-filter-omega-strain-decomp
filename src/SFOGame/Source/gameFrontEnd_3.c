@@ -82,7 +82,7 @@ extern int KOR_004983A8;
 extern unsigned char KOR_00513E58, KOR_005A2C08, KOR_00513F98;
 extern char KOR_00513F60[], KOR_00513F70[];
 typedef struct LoadingPad { char pad[0x1F0]; int state; } LoadingPad;
-extern LoadingPad D_0055A300;
+extern LoadingPad nDevices_mJoystick;
 extern int KOR_00572170;
 extern unsigned char* KOR_005724B0;
 extern void cJoystick_Poll(void*);
@@ -112,8 +112,8 @@ int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long 
     if (KOR_004983A8 == 0) {
         KOR_00513E58 = 1;
         KOR_005A2C08 = 1;
-        cJoystick_Poll(&D_0055A300);
-        pad = &D_0055A300;
+        cJoystick_Poll(&nDevices_mJoystick);
+        pad = &nDevices_mJoystick;
         waiting = KOR_00572170 == 0 || pad->state == 3;
         if (waiting)
             return 0;
@@ -126,7 +126,7 @@ int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long 
         return 0;
     } else if (KOR_004983A8 == 1) {
         int ready;
-        pad = &D_0055A300;
+        pad = &nDevices_mJoystick;
         waiting = KOR_00572170 == 0 || pad->state == 3;
         if (waiting) {
             KOR_004983A8 = 0;
@@ -141,7 +141,7 @@ int FrontEnd_UpdateLoadingScreen_2C7CB0(char* self) { extern unsigned long long 
         }
         KOR_00513E58 = 1;
         KOR_005A2C08 = 1;
-        cJoystick_Poll(&D_0055A300);
+        cJoystick_Poll(&nDevices_mJoystick);
         GuiCanvas_ProcessInput_void(Gui_Canvas());
         KOR_004331F0(&KOR_005724B0);
         ready = (unsigned char)KOR_005724B0[0x5A1] != 0;
@@ -342,7 +342,7 @@ extern "C" void FrontEnd_SetLoadingScreen(Self7D90* self, int on, char* a, char*
             KOR_004983A8 = 0;
         }
         if (KOR_004983A8 == 0) {
-            LoadingPad* pad = &D_0055A300;
+            LoadingPad* pad = &nDevices_mJoystick;
             bool waiting = KOR_00572170 == 0 || pad->state == 3;
             if (waiting) {
                 D_0051EF80 = GuiManager_ConstructGui(Gui_Manager(), "GuiMessageBox", "POPUP");
@@ -458,7 +458,7 @@ static inline void merge_flush_func_002C7D90(void) {} /* merge_units */
 /* merge_units: begin cGameFrontEnd_FlushLobbyMessages */
 #pragma push /* merge_units */
 extern char* cDME_GetLobby(void);
-extern char g_Game[];
+extern char gGameSystem[];
 extern void* cGameSystem_GetAgentData(char* name, int index);
 extern int D_0052FE80;
 extern void* AgentData_GetQueuedLobbyMessage(void* agent, int i);
@@ -466,7 +466,7 @@ extern void SFOLobbyList_Append(void* list, void* item);
 int cGameFrontEnd_FlushLobbyMessages(void)
 {
     char* owner = cDME_GetLobby();
-    void* agent = cGameSystem_GetAgentData(g_Game, -1);
+    void* agent = cGameSystem_GetAgentData(gGameSystem, -1);
     void* list;
     int i;
     if (!owner || !agent)
@@ -495,17 +495,17 @@ extern A2C8090* cGameSystem_GetAgentData(void*, int);
 
 
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
 extern void AgentData_QueueLobbyMessage(A2C8090*, E2C8090*);
 int FrontEnd_FlushMessages(void) { extern A2C8090* cGameSystem_GetAgentData(void*, int); /* merge_units */
     char* g = cDME_GetLobby();
-    A2C8090* ag = cGameSystem_GetAgentData(&g_Game, -1);
+    A2C8090* ag = cGameSystem_GetAgentData(&gGameSystem, -1);
     int i;
     L2C8090* l;
     int n;
@@ -529,7 +529,7 @@ int FrontEnd_FlushMessages(void) { extern A2C8090* cGameSystem_GetAgentData(void
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_002C8090(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C8090 */

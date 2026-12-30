@@ -7,9 +7,9 @@ int __register_global_object(int *, char *, char *);
 int cUSBKeybd_ctor(char *);                               
 extern char D_0055A340;
 extern char D_0055A6C0;
-extern char D_0055A700;
+extern char nDevices_mKeyboard;
 extern char D_0055A820;
-extern int g_MemCard;
+extern int nDevices_mMemCard;
 extern signed char D_0055A834;
 extern int g_CardWaitPollFn;
 extern signed char D_0055A83C;
@@ -30,10 +30,10 @@ void StaticInit_devices(void) {
         F_(var_v1, REGION_KSEL(REGION_SEL(0x148, 0x14c), 0x14c), int) = 0;
         var_v1 += 0x1C0;
     } while (var_v1 != &D_0055A6C0);
-    cUSBKeybd_ctor(&D_0055A700);
+    cUSBKeybd_ctor(&nDevices_mKeyboard);
     D_0055A834 = 0;
     D_0055A83C = 0;
-    g_MemCard = 0;
+    nDevices_mMemCard = 0;
     g_CardWaitPollFn = 0;
-    __register_global_object(&g_MemCard, &cMemCard_dtor, &D_0055A820);
+    __register_global_object(&nDevices_mMemCard, &cMemCard_dtor, &D_0055A820);
 }

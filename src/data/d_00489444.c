@@ -6,7 +6,7 @@ extern void *D_00489448[121];
 extern int D_0048962C[22];
 extern int D_00489684[22];
 extern int D_004896DC[23];
-extern int D_00489748[2];
+extern int __malloc_av_[2];
 extern void *D_00489750[2];
 extern void *D_00489758[2];
 extern void *D_00489760[2];
@@ -198,13 +198,13 @@ int D_004896DC[23] __attribute__((aligned(4))) = {
     0, 0, 0,
 };
 
-void *D_00489738[2] = { D_00489448, 0 };
+void *_impure_ptr[2] = { D_00489448, 0 };
 
-int D_00489740[2] = { 0x1, 0 };
+int __mb_cur_max[2] = { 0x1, 0 };
 
-int D_00489748[2] = { 0, 0 };
+int __malloc_av_[2] = { 0, 0 };
 
-void *D_00489750[2] = { D_00489748, D_00489748 };
+void *D_00489750[2] = { __malloc_av_, __malloc_av_ };
 
 void *D_00489758[2] = { D_00489750, D_00489750 };
 

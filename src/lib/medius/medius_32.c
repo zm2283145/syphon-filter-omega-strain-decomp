@@ -49,8 +49,8 @@ int NetSetDefaultInitializeParams(int *p)
 
 /* merge_units: begin func_002E94E0 */
 typedef struct Res { int f0; int f4; } Res;
-extern unsigned char D_0048C4D7; extern unsigned char D_0048C4DC;
-extern unsigned int D_0048C4D8;
+extern unsigned char gbInitialized; extern unsigned char gbMutexInitialized;
+extern unsigned int gnInitCount;
 extern char D_005253F0[];
 extern int rt_mutex_create(char *);
 extern int rt_mutex_destroy(char *);
@@ -75,27 +75,27 @@ int NetInitialize(int *o, Res *res)
         res->f4 = 0x26;
         return 0x17;
     }
-    if (D_0048C4D8 != 0) {
-        D_0048C4D8++;
+    if (gnInitCount != 0) {
+        gnInitCount++;
         res->f4 = 0;
         return 0;
     }
-    if (D_0048C4DC == v || rt_mutex_create(D_005253F0) != 0) {
+    if (gbMutexInitialized == v || rt_mutex_create(D_005253F0) != 0) {
         res->f4 = 0x2B;
         return 0x2B;
     }
-    D_0048C4DC = v;
+    gbMutexInitialized = v;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIInitialize(o, res);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
     if (r) {
         rt_mutex_destroy(D_005253F0);
-        D_0048C4DC = 0;
-        D_0048C4D7 = 0;
+        gbMutexInitialized = 0;
+        gbInitialized = 0;
         return r;
     }
-    D_0048C4D8 = v;
-    D_0048C4D7 = v;
+    gnInitCount = v;
+    gbInitialized = v;
     return 0;
 }
 /* merge_units: end func_002E94E0 */
@@ -123,11 +123,11 @@ extern int rt_mutex_destroy(void *);
 int NetClose(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4D8 == 0) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
-    if (D_0048C4D8 >= 2) {
-        D_0048C4D8--;
+    if (gbInitialized != 1) return 0x11;
+    if (gnInitCount == 0) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
+    if (gnInitCount >= 2) {
+        gnInitCount--;
         return 0;
     }
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
@@ -135,9 +135,9 @@ int NetClose(void)
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
     if (r == 0) {
         if (rt_mutex_destroy(D_005253F0)) return 0x2B;
-        D_0048C4DC = 0;
-        D_0048C4D7 = 0;
-        D_0048C4D8 = 0;
+        gbMutexInitialized = 0;
+        gbInitialized = 0;
+        gnInitCount = 0;
     }
     return r;
 }
@@ -163,8 +163,8 @@ extern int NetIGetAverageDelayToClient(void *, void *);
 int NetGetAverageDelayToClient(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetAverageDelayToClient(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -191,8 +191,8 @@ extern int NetIGetBufferStatus(void *, void *, void *, void *, void *);
 int NetGetBufferStatus(void *a, void *b, void *c, void *d, void *e)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetBufferStatus(a, b, c, d, e);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -219,8 +219,8 @@ extern int NetISetSendAggregationInterval(void *, void *, void *);
 int NetSetSendAggregationInterval(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetSendAggregationInterval(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -247,8 +247,8 @@ extern int NetIGetBandwidthInfo(void *);
 int NetGetBandwidthInfo(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetBandwidthInfo(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -275,8 +275,8 @@ extern int NetIRegisterMessageStart(void);
 int NetRegisterMessageStart(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterMessageStart();
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -303,8 +303,8 @@ extern int NetIMessageField(void *, void *, void *, void *);
 int NetMessageField(void *a, void *b, void *c, void *d)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIMessageField(a, b, c, d);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -331,8 +331,8 @@ extern int NetIRegisterObjectStart(void);
 int NetRegisterObjectStart(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterObjectStart();
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -359,8 +359,8 @@ extern int NetIObjectField(void *, void *, void *, void *, void *, void *);
 int NetObjectField(void *a, void *b, void *c, void *d, void *e, void *f)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIObjectField(a, b, c, d, e, f);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -387,8 +387,8 @@ extern int NetIRegisterStructure(void *, void *, void *);
 int NetRegisterStructure(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterStructure(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -415,8 +415,8 @@ extern int NetIRegisterRemoteObjectCallback(void *, void *, void *, void *);
 int NetRegisterRemoteObjectCallback(void *a, void *b, void *c, void *d)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterRemoteObjectCallback(a, b, c, d);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -443,8 +443,8 @@ extern int NetIRegisterMessage(void *, void *, void *);
 int NetRegisterMessage(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterMessage(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -471,8 +471,8 @@ extern int NetIRegisterApplicationMessage(void *, void *);
 int NetRegisterApplicationMessage(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterApplicationMessage(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -499,8 +499,8 @@ extern int NetISendMessageByUDPToIP(signed char, void *, void *, void *, void *,
 int NetSendMessageByUDPToIP(signed char a, void *b, void *c, void *d, void *e, void *f)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendMessageByUDPToIP(a, b, c, d, e, f);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -527,8 +527,8 @@ extern int NetISendMessage(signed char, void *, void *, void *, void *, void *, 
 int NetSendMessage(signed char a, void *b, void *c, void *d, void *e, void *f, void *g)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendMessage(a, b, c, d, e, f, g);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -555,8 +555,8 @@ extern int NetISendFilteredMessage(signed char, void *, void *, void *, void *, 
 int NetSendFilteredMessage(signed char a, void *b, void *c, void *d, void *e, void *f, void *g)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendFilteredMessage(a, b, c, d, e, f, g);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -583,8 +583,8 @@ extern int NetISendApplicationMessage(signed char, void *, void *, void *, void 
 int NetSendApplicationMessage(signed char a, void *b, void *c, void *d, void *e, void *f)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendApplicationMessage(a, b, c, d, e, f);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -611,8 +611,8 @@ extern int NetIRegisterDataStream(void *, void *, void *, void *);
 int NetRegisterDataStream(void *a, void *b, void *c, void *d)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterDataStream(a, b, c, d);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -639,8 +639,8 @@ extern int NetIRegisterObjectFilter(void *, void *);
 int NetRegisterObjectFilter(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRegisterObjectFilter(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -675,8 +675,8 @@ extern int NetIAssignLocalServer(void *, void *);
 int NetAssignLocalServer(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIAssignLocalServer(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -691,8 +691,8 @@ extern int NetISetDefaultConnectParams(void *);
 int NetSetDefaultConnectParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultConnectParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -705,8 +705,8 @@ extern int NetIConnect(void *, void *);
 int NetConnect(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIConnect(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -719,8 +719,8 @@ extern int NetISetDefaultHostPeerToPeerParams(void *);
 int NetSetDefaultHostPeerToPeerParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultHostPeerToPeerParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -733,8 +733,8 @@ extern int NetIHostPeerToPeer(void *, void *);
 int NetHostPeerToPeer(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIHostPeerToPeer(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -747,8 +747,8 @@ extern int NetISetNATServiceAddr(void *);
 int NetSetNATServiceAddr(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetNATServiceAddr(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -761,8 +761,8 @@ extern int NetISetDefaultResolveAddrParams(void *);
 int NetSetDefaultResolveAddrParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultResolveAddrParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -775,8 +775,8 @@ extern int NetIResolveAddr(void *, void *);
 int NetResolveAddr(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIResolveAddr(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -789,8 +789,8 @@ extern int NetISetDefaultIncomingClientParams(void *);
 int NetSetDefaultIncomingClientParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultIncomingClientParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -803,8 +803,8 @@ extern int NetIIncomingClient(void *, void *);
 int NetIncomingClient(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIIncomingClient(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -817,8 +817,8 @@ extern int NetISetMyClientReceiveBroadcast(void *, void *);
 int NetSetMyClientReceiveBroadcast(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetMyClientReceiveBroadcast(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -831,8 +831,8 @@ extern int NetISetDefaultJoinParams(void *);
 int NetSetDefaultJoinParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultJoinParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -845,8 +845,8 @@ extern int NetIJoin(void *, void *);
 int NetJoin(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIJoin(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -859,8 +859,8 @@ extern int NetIRequestServersOnSubnet(void *);
 int NetRequestServersOnSubnet(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRequestServersOnSubnet(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -873,8 +873,8 @@ extern int NetIPing(void *, void *, void *);
 int NetPing(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIPing(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -887,8 +887,8 @@ extern int NetIPingIP(void *, void *);
 int NetPingIP(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIPingIP(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -901,8 +901,8 @@ extern int NetICreateObject(void *, void *, void *, void *, void *, void *, void
 int NetCreateObject(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i, void *j)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetICreateObject(a, b, c, d, e, f, g, h, i, j);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -915,8 +915,8 @@ extern int NetIRequestCreateRemoteNamedObject(void *, void *, void *, void *, vo
 int NetRequestCreateRemoteNamedObject(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i, void *j, void *k)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRequestCreateRemoteNamedObject(a, b, c, d, e, f, g, h, i, j, k);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -929,8 +929,8 @@ extern int NetIOpenDataStream(void *, void *, void *, void *, void *, void *, vo
 int NetOpenDataStream(void *a, void *b, void *c, void *d, void *e, void *f, void *g, unsigned short h, unsigned short i)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIOpenDataStream(a, b, c, d, e, f, g, h, i);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -943,8 +943,8 @@ extern int NetIAddToDataStream(void *, void *, void *);
 int NetAddToDataStream(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIAddToDataStream(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -957,8 +957,8 @@ extern int NetIEndDataStream(void *);
 int NetEndDataStream(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIEndDataStream(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -971,8 +971,8 @@ extern int NetISendObjectFullUpdate(void *, void *);
 int NetSendObjectFullUpdate(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendObjectFullUpdate(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -985,8 +985,8 @@ extern int NetISendMyClientUpdate(void *, void *);
 int NetSendMyClientUpdate(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendMyClientUpdate(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -999,8 +999,8 @@ extern int NetIIpStringToBinary(void *, void *);
 int NetIpStringToBinary(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIIpStringToBinary(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1013,8 +1013,8 @@ extern int NetIIpBinaryToString(void *, void *);
 int NetIpBinaryToString(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIIpBinaryToString(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1027,8 +1027,8 @@ extern int NetIGetObject(void *, void *);
 int NetGetObject(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetObject(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1041,8 +1041,8 @@ extern int NetIGetDataStream(void *, void *);
 int NetGetDataStream(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetDataStream(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1055,8 +1055,8 @@ extern int NetIGetClientStatus(void *, void *, void *);
 int NetGetClientStatus(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetClientStatus(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1069,8 +1069,8 @@ extern int NetIGetClient(void *, void *, void *);
 int NetGetClient(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetClient(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1083,8 +1083,8 @@ extern int NetIGetMyIpAddress(void *);
 int NetGetMyIpAddress(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetMyIpAddress(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1097,8 +1097,8 @@ extern int NetIGetClientIpAddress(void *, void *, void *);
 int NetGetClientIpAddress(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetClientIpAddress(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1111,8 +1111,8 @@ extern int NetIGetCurrentUDPSourceBinaryIP(void *);
 int NetGetCurrentUDPSourceBinaryIP(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetCurrentUDPSourceBinaryIP(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1125,8 +1125,8 @@ extern int NetIGetMyClientIndex(void *, void *);
 int NetGetMyClientIndex(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetMyClientIndex(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1139,8 +1139,8 @@ extern int NetIGetPeerToPeerHostClientIndex(void *, void *);
 int NetGetPeerToPeerHostClientIndex(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetPeerToPeerHostClientIndex(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1153,8 +1153,8 @@ extern int NetIGetLocalTime(void *);
 int NetGetLocalTime(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetLocalTime(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1167,8 +1167,8 @@ extern int NetIGetTime(void *);
 int NetGetTime(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetTime(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1181,8 +1181,8 @@ extern int NetIGetSessionMasterClientIndex(void *, void *);
 int NetGetSessionMasterClientIndex(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetSessionMasterClientIndex(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1195,8 +1195,8 @@ extern int NetIGetConnectStatus(void *, void *);
 int NetGetConnectStatus(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetConnectStatus(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1209,8 +1209,8 @@ extern int NetIGetValidClientCount(void *, void *);
 int NetGetValidClientCount(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetValidClientCount(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1223,8 +1223,8 @@ extern int NetIGetConnectionStatus(void *, void *);
 int NetGetConnectionStatus(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetConnectionStatus(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1237,8 +1237,8 @@ extern int NetIDataStreamBytesFree(void *, void *);
 int NetDataStreamBytesFree(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIDataStreamBytesFree(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1251,8 +1251,8 @@ extern int NetIGetServerVersion(void *, void *);
 int NetGetServerVersion(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetServerVersion(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1265,8 +1265,8 @@ extern int NetISetBufferSize(void *, void *);
 int NetSetBufferSize(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetBufferSize(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1279,8 +1279,8 @@ extern int NetISetMyClientObject(void *);
 int NetSetMyClientObject(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetMyClientObject(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1293,8 +1293,8 @@ extern int NetIFreeObject(void *);
 int NetFreeObject(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIFreeObject(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1307,8 +1307,8 @@ extern int NetIFreeAllObjects(void);
 int NetFreeAllObjects(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIFreeAllObjects();
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1321,8 +1321,8 @@ extern int NetIRequestObjectPrivateOwnership(void *);
 int NetRequestObjectPrivateOwnership(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIRequestObjectPrivateOwnership(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1335,8 +1335,8 @@ extern int NetIReleaseObjectPrivateOwnership(void *);
 int NetReleaseObjectPrivateOwnership(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIReleaseObjectPrivateOwnership(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1349,8 +1349,8 @@ extern int NetIUpdate(void);
 int NetUpdate(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIUpdate();
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1363,8 +1363,8 @@ extern int NetIGetNetUpdateErrors(void *);
 int NetGetNetUpdateErrors(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetNetUpdateErrors(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1377,8 +1377,8 @@ extern int NetITick(void);
 int NetTick(void)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetITick();
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1391,8 +1391,8 @@ extern int NetILeave(void *);
 int NetLeave(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetILeave(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1405,8 +1405,8 @@ extern int NetIDisconnect(void *);
 int NetDisconnect(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIDisconnect(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1419,8 +1419,8 @@ extern int NetIStreamMediaJoinChannel(void *, void *);
 int NetStreamMediaJoinChannel(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaJoinChannel(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1433,8 +1433,8 @@ extern int NetIStreamMediaQuitChannel(void *, void *);
 int NetStreamMediaQuitChannel(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaQuitChannel(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1447,8 +1447,8 @@ extern int NetIStreamMediaGetChannelInfo(void *, void *, void *);
 int NetStreamMediaGetChannelInfo(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaGetChannelInfo(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1461,8 +1461,8 @@ extern int NetIStreamMediaGetClientInfo(void *, void *, void *);
 int NetStreamMediaGetClientInfo(void *a, void *b, void *c)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaGetClientInfo(a, b, c);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1475,8 +1475,8 @@ extern int NetIStreamMediaEndRecording(void *, void *);
 int NetStreamMediaEndRecording(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaEndRecording(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1489,8 +1489,8 @@ extern int NetIStreamMediaGetCurrentChannelState(void *, void *);
 int NetStreamMediaGetCurrentChannelState(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaGetCurrentChannelState(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1503,9 +1503,9 @@ int NetStreamMediaSetDefaultIgnoreParams(int *p)
 {
     int r;
     unsigned char v;
-    if (D_0048C4D7 != 1) return 0x11;
-    v = D_0048C4DC;
-    if (v != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    v = gbMutexInitialized;
+    if (v != gbInitialized) return 0x2B;
     if (p == 0) return 0x17;
     r = rt_mutex_lock(D_005253F0, 0);
     if (r) return 0x2B;
@@ -1521,8 +1521,8 @@ extern int NetIStreamMediaSetIgnoreState(void *);
 int NetStreamMediaSetIgnoreState(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIStreamMediaSetIgnoreState(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1535,8 +1535,8 @@ extern int NetISetDefaultStreamMediaParams(void *);
 int NetSetDefaultStreamMediaParams(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetDefaultStreamMediaParams(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1549,8 +1549,8 @@ extern int NetISetFieldChanged(void *, void *);
 int NetSetFieldChanged(void *a, void *b)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISetFieldChanged(a, b);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1563,8 +1563,8 @@ extern int NetISendFieldUpdates(void *);
 int NetSendFieldUpdates(void *a)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetISendFieldUpdates(a);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;
@@ -1577,8 +1577,8 @@ extern int NetIGetClientBufferStatus(void *, void *, void *, void *, void *, voi
 int NetGetClientBufferStatus(void *a, void *b, void *c, void *d, void *e, void *f)
 {
     int r;
-    if (D_0048C4D7 != 1) return 0x11;
-    if (D_0048C4DC != D_0048C4D7) return 0x2B;
+    if (gbInitialized != 1) return 0x11;
+    if (gbMutexInitialized != gbInitialized) return 0x2B;
     if (rt_mutex_lock(D_005253F0, 0)) return 0x2B;
     r = NetIGetClientBufferStatus(a, b, c, d, e, f);
     if (rt_mutex_unlock(D_005253F0, 0)) return 0x2B;

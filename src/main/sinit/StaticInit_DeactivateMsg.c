@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_00572198;
+extern char *cDeactivateMsg_mName;
 
 void StaticInit_DeactivateMsg(void) {
-    D_00572198 = "MSGLIB_NET_DEACTIVATE_REQUEST";
+    cDeactivateMsg_mName = "MSGLIB_NET_DEACTIVATE_REQUEST";
 }

@@ -9,7 +9,7 @@ extern int conv_errno(int);
 extern void conv_addr_from_inet(void *, void *);
 extern HE D_00533700;
 extern char *D_00492CF0[];
-extern char *D_00492CF8[];
+extern char *static_h_addr_list[];
 extern char D_005335F8[];
 
 HE *sceInsockGethostbyname(const char *name)
@@ -53,8 +53,8 @@ HE *sceInsockGethostbyname(const char *name)
     h->h_length = 4;
     conv_addr_from_inet(D_005335F8, addr);
     s->herr = 0;
-    D_00492CF8[0] = D_005335F8;
-    h->h_addr_list = D_00492CF8;
+    static_h_addr_list[0] = D_005335F8;
+    h->h_addr_list = static_h_addr_list;
     thread_leave(s, 0);
     return h;
 }

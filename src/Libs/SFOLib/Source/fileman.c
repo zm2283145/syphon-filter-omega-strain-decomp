@@ -564,8 +564,8 @@ static inline void merge_flush_func_0036E4B0(void) {} /* merge_units */
 struct Obj36E600 { VPAD16(a) VPAD1(b) virtual void Clear(int f); virtual void s18(); virtual void Remove(void* e, int f);
     char pad[0xA0]; char mA4[4]; int count; void** items; };
 extern "C" {
-extern char D_004DF640[];
-extern char D_004DF6A0[];
+extern char cXformNode_vtable[];
+extern char cXform_vtable[];
 #if 0 /* merge_units */
 void std_vector_cXformNodePtr_dtor(void* p, int f);
 #endif /* merge_units */
@@ -573,11 +573,11 @@ void* std_vector_cXformNodePtr_dtor(void* self, short deleteFlag); /* merge_unit
 #define std_vector_cXformNodePtr_dtor(a0, a1) ((void)std_vector_cXformNodePtr_dtor((a0), (short)(a1))) /* merge_units */
 
 }
-static inline void Base36E600(Obj36E600* p) { if (p) *(void**)p = D_004DF6A0; }
+static inline void Base36E600(Obj36E600* p) { if (p) *(void**)p = cXform_vtable; }
 extern "C" Obj36E600* cXformNode_dtor(Obj36E600* self, short del)
 {
     if (self) {
-        *(void**)self = D_004DF640;
+        *(void**)self = cXformNode_vtable;
         self->Clear(1);
 #if REGION_KOR
         if (self->count) {

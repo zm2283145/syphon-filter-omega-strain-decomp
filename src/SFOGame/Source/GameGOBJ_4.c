@@ -72,7 +72,7 @@ typedef struct Obj4080 { char pad0[0x68]; int state; char pad1[0x98-0x6C]; int c
 typedef struct Ent4080 { char pad0[0x4C]; int kind; } Ent4080;
 typedef struct Lift4080 { char pad0[0x70]; int num; char vec[8]; Obj4080** objs; } Lift4080;
 extern void* std_vector_cGOBJPtr_opIndex(void* vec, int i);
-extern int g_GameGobjClassWord;
+extern int cGameGOBJ_mSubclassId;
 #pragma opt_strength_reduction off
 unsigned char cElevatorGOBJ_InsideDoorsAreOpen(Lift4080* p) {
     unsigned char ok = 1;
@@ -84,7 +84,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreOpen(Lift4080* p) {
         Obj4080*** pp = &p->objs;
         do {
             Ent4080** e = (Ent4080**)std_vector_cGOBJPtr_opIndex(p->vec, i);
-            if ((*e)->kind == g_GameGobjClassWord) {
+            if ((*e)->kind == cGameGOBJ_mSubclassId) {
                 o = (*pp)[i];
                 if (o->state == 2) {
                     int c = o->count - 1;
@@ -97,7 +97,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreOpen(Lift4080* p) {
 #else
     for (i = 0; i < p->num; i++) {
         Ent4080** e = (Ent4080**)std_vector_cGOBJPtr_opIndex(p->vec, i);
-        if ((*e)->kind == g_GameGobjClassWord) {
+        if ((*e)->kind == cGameGOBJ_mSubclassId) {
             o = p->objs[i];
             if (o->state == 2) {
                 int c = o->count - 1;
@@ -205,7 +205,7 @@ extern F214Ent* std_vector_cGOBJPtr_opIndex(void*, int);
 #endif /* merge_units */
 void* std_vector_cGOBJPtr_opIndex(void*, int); /* merge_units */
 
-extern int g_GameGobjClassWord;
+extern int cGameGOBJ_mSubclassId;
 #pragma opt_strength_reduction off
 unsigned char cElevatorGOBJ_InsideDoorsAreClosed(F214Mgr* m)
 { extern F214Ent* std_vector_cGOBJPtr_opIndex(void*, int); /* merge_units */
@@ -217,7 +217,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreClosed(F214Mgr* m)
         F214Obj*** pp = &m->objs;
         do {
             F214Ent* e = std_vector_cGOBJPtr_opIndex(m->list, i);
-            if (e->def->type == g_GameGobjClassWord) {
+            if (e->def->type == cGameGOBJ_mSubclassId) {
                 F214Obj* o = (*pp)[i];
                 if (((F214Hdr*)o)->kind == 2) {
                     if (!o->active || *o->state) {
@@ -232,7 +232,7 @@ unsigned char cElevatorGOBJ_InsideDoorsAreClosed(F214Mgr* m)
 #else
     for (i = 0; i < m->count; i++) {
         F214Ent* e = std_vector_cGOBJPtr_opIndex(m->list, i);
-        if (e->def->type == g_GameGobjClassWord) {
+        if (e->def->type == cGameGOBJ_mSubclassId) {
             F214Obj* o = m->objs[i];
             if (((F214Hdr*)o)->kind == 2) {
                 if (!o->active || *o->state) {
@@ -260,8 +260,8 @@ struct Msg214310 { void* vtable; char base[0x1C]; unsigned char b20; char pad21[
 struct State214310 { int cur; };
 struct Lift214310 { char p[0xEC]; int count; Car214310** cars; char pF4[0x34]; State214310* state; };
 extern "C" {
-extern char g_TriggerMsgKey[];
-extern char D_004DAF10[];
+extern char cGOBJTriggerEventMsg_mName[];
+extern char cGOBJTriggerEventMsg_vtable[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 void* cMessage_dtor(void* m, short flags);
@@ -288,8 +288,8 @@ extern "C" unsigned char cElevatorGOBJ_ToggleOutsideDoors(Lift214310* l)
 #endif
             Msg214310 m;
             Msg214310* p = &m;
-            cMessage_ctor_cMessageNameR(&m, g_TriggerMsgKey);
-            m.vtable = D_004DAF10;
+            cMessage_ctor_cMessageNameR(&m, cGOBJTriggerEventMsg_mName);
+            m.vtable = cGOBJTriggerEventMsg_vtable;
             m.kind = 0;
             m.floor = 0;
             p->to = ObjId214310(0);
@@ -300,7 +300,7 @@ extern "C" unsigned char cElevatorGOBJ_ToggleOutsideDoors(Lift214310* l)
 #else
             QueueMessage_cMessageR_cSystemP_int(&m, l->cars[i], 0);
 #endif
-            m.vtable = D_004DAF10;
+            m.vtable = cGOBJTriggerEventMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -327,8 +327,8 @@ typedef struct ElevatorMsg214470 {
 } ElevatorMsg214470;
 struct Lift214470 { char p[0x70]; int count; char list[8]; Car214470** cars; char p80[0x2E0 - 0x80]; int floors; };
 extern "C" {
-extern char g_Game[];
-extern char D_004DADF0[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 #if 0 /* merge_units */
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(ElevatorMsg214470* msg, int* floors, Lift214470* self);
 #endif /* merge_units */
@@ -362,8 +362,8 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
     {
         ElevatorMsg214470 msg;
         cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, &l->floors, l);
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
-        msg.vtable = D_004DADF0;
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
+        msg.vtable = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(msg.memberB, -1);
         cFileMan_dtor(msg.memberA, -1);
         cMessage_dtor(&msg, 0);
@@ -373,7 +373,7 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
 #if REGION_KOR
         pc = &l->cars;
 #endif
-        Ent214470* e = *std_vector_cGOBJPtr_opIndex(l->list, i); if (e->type == g_GameGobjClassWord) {
+        Ent214470* e = *std_vector_cGOBJPtr_opIndex(l->list, i); if (e->type == cGameGOBJ_mSubclassId) {
 #if REGION_KOR
             if ((*pc)[i]->kind == 2) {
 #else
@@ -384,8 +384,8 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
 #else
                 Msg214470* p = &m;
 #endif
-                cMessage_ctor_cMessageNameR(&m, g_TriggerMsgKey);
-                m.vtable = D_004DAF10;
+                cMessage_ctor_cMessageNameR(&m, cGOBJTriggerEventMsg_mName);
+                m.vtable = cGOBJTriggerEventMsg_vtable;
                 m.kind = 0;
                 m.floor = 0;
                 p->to = ObjId214470(0);
@@ -396,7 +396,7 @@ extern "C" unsigned char cElevatorGOBJ_ToggleInsideDoors(Lift214470* l)
 #else
                 QueueMessage_cMessageR_cSystemP_int(&m, l->cars[i], 0);
 #endif
-                m.vtable = D_004DAF10;
+                m.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&m, 0);
             }
         }
@@ -431,13 +431,13 @@ struct Lift_00214640 {
     char pad144[0x790 - 0x144]; Snd_00214640* snd;
 };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
-extern int g_TriggerMsgKey;
+extern int cGOBJTriggerEventMsg_mName;
 #endif /* merge_units */
-extern char g_TriggerMsgKey []; /* merge_units */
-#define g_TriggerMsgKey (*(int*)&g_TriggerMsgKey) /* merge_units */
+extern char cGOBJTriggerEventMsg_mName []; /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(int*)&cGOBJTriggerEventMsg_mName) /* merge_units */
 
 
 extern int D_004F7E48;
@@ -463,7 +463,7 @@ namespace mu_func_00214640 { extern "C" void Game_IsMultiplayer_214BC0(); } /* m
 
 void NetReleaseObjectPrivateOwnership(void* h);
 }
-static inline int IsAuth_00214640(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth_00214640(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline int ObjId_00214640(Obj_00214640* o) { return o ? o->id : 0; }
 static inline unsigned char IsPlayerCtl_00214640(Obj_00214640* o)
 {
@@ -510,11 +510,11 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
     LiftMsg_00214640 msgB;
     LiftMsg_00214640 msg;
     int t = *cMessage_Name(m);
-    if (t == g_TriggerMsgKey) {
+    if (t == cGOBJTriggerEventMsg_mName) {
         switch (m->kind) {
         case 4:
         case 1:
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 unsigned char isPlayer;
                 id1 = m->id;
                 o = nGobjManager_LookupGOBJ_cObjectIdR(&id1);
@@ -560,14 +560,14 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
                     LiftMsg_00214640* p = &msg;
                     int dest;
                     int tid;
-                    cMessage_ctor_cMessageNameR(p, &g_TriggerMsgKey);
-                    msg.vtable = D_004DAF10;
+                    cMessage_ctor_cMessageNameR(p, &cGOBJTriggerEventMsg_mName);
+                    msg.vtable = cGOBJTriggerEventMsg_vtable;
                     msg.kind = 1;
                     msg.floor = -1;
                     p->to = ObjId_00214640(o);
                     p->from = ObjId_00214640(0);
                     tid = l->id;
-                    if (g_IsMultiplayer) {
+                    if (cDME_m_bIsMultiplayer) {
                         if (IsPlayerCtl_00214640(o))
                             dest = ((unsigned int)(o->id & 0x7F000000) >> 24) - 1;
                         else
@@ -576,7 +576,7 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
                         dest = 0;
                     }
                     cNetObj_SendMessage_int_cMessageR_int_int(tid, &msg, 0, dest);
-                    msg.vtable = D_004DAF10;
+                    msg.vtable = cGOBJTriggerEventMsg_vtable;
                     cMessage_dtor(&msg, 0);
                 }
             }
@@ -598,14 +598,14 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
             if (floor != -0xFF) {
                 Obj_00214640* who = ((In2_00214640*)m)->who;
                 LiftMsg_00214640* p = &msgB;
-                cMessage_ctor_cMessageNameR(p, &g_TriggerMsgKey);
+                cMessage_ctor_cMessageNameR(p, &cGOBJTriggerEventMsg_mName);
                 msgB.floor = floor;
-                msgB.vtable = D_004DAF10;
+                msgB.vtable = cGOBJTriggerEventMsg_vtable;
                 msgB.kind = 1;
                 p->to = ObjId_00214640(who);
                 p->from = ObjId_00214640(0);
                 QueueMessage_cMessageR_cSystemP_int(&msgB, l, 0);
-                msgB.vtable = D_004DAF10;
+                msgB.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&msgB, 0);
             }
         }
@@ -614,7 +614,7 @@ extern "C" int Lift_Receive(Lift_00214640* l, In_00214640* m)
     return cPathedGOBJ_HandleMessage(l, m);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef cElevatorGOBJ_SeekFloor /* merge_units */
 #undef Game_IsMultiplayer_214BC0 /* merge_units */
 static inline void merge_flush_func_00214640(void) {} /* merge_units */
@@ -631,7 +631,7 @@ static inline void merge_flush_func_00214640(void) {} /* merge_units */
 
 
 int Game_IsMultiplayer_214BC0(void) {
-    return g_IsMultiplayer;
+    return cDME_m_bIsMultiplayer;
 }
 static inline void merge_flush_Game_IsMultiplayer_214BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -689,8 +689,8 @@ typedef struct Lift_00214C90 {
     char pad0[0xC]; int id; char pad10[0x10C - 0x10]; int nFloors; int* locked;
     char pad114[0x128 - 0x114]; State_00214C90* state; char pad12C[0x790 - 0x12C]; Snd_00214C90* snd;
 } Lift_00214C90;
-extern char D_004F5448[];
-extern char D_004DAED0[];
+extern char cElevatorNotice_mName[];
+extern char cElevatorNotice_vtable[];
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 extern void* cMessage_dtor(void* m, short flags);
@@ -704,26 +704,26 @@ extern void cElevatorGOBJ_ChooseFloor(Lift_00214C90* l);
 extern void NetRequestObjectPrivateOwnership(void* h);
 extern void cElevatorGOBJ_DisableCallboxes(Lift_00214C90* l);
 extern unsigned char cElevatorGOBJ_OpenDoors(Lift_00214C90* l);
-static inline int IsAuth_00214C90(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth_00214C90(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline int ObjId_00214C90(Obj_00214C90* o) { return o ? o->id : 0; }
 void cElevatorGOBJ_SeekFloor(Lift_00214C90* l, int floor, int a2, int a3)
 { extern void cElevatorGOBJ_ChooseFloor(Lift_00214C90* l); /* merge_units */
-    if (g_IsMultiplayer && IsAuth_00214C90()) {
+    if (cDME_m_bIsMultiplayer && IsAuth_00214C90()) {
         LiftMsg_00214C90 msg;
         LiftMsg_00214C90* m = &msg;
-        cMessage_ctor_cMessageNameR(m, g_TriggerMsgKey);
+        cMessage_ctor_cMessageNameR(m, cGOBJTriggerEventMsg_mName);
         msg.floor = floor;
-        msg.vtable = D_004DAF10;
+        msg.vtable = cGOBJTriggerEventMsg_vtable;
         msg.kind = 1;
         m->to = ObjId_00214C90((Obj_00214C90*)l);
         m->from = ObjId_00214C90(0);
         msg.b20 = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, l, 0);
-        msg.vtable = D_004DAF10;
+        msg.vtable = cGOBJTriggerEventMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     if (a2 && floor < 0) {
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (a3) {
                 cElevatorGOBJ_ChooseFloor(l);
             } else {
@@ -746,23 +746,23 @@ void cElevatorGOBJ_SeekFloor(Lift_00214C90* l, int floor, int a2, int a3)
             st = l->state;
             if (st->target > st->cur) {
                 Notice_00214C90 n;
-                cMessage_ctor_cMessageNameR(&n, D_004F5448);
-                n.vtable = D_004DAED0;
+                cMessage_ctor_cMessageNameR(&n, cElevatorNotice_mName);
+                n.vtable = cElevatorNotice_vtable;
                 n.kind = 1;
                 n.arg = floor;
                 QueueMessage_cMessageR_cSystemP_int(&n, l, 0);
-                n.vtable = D_004DAED0;
+                n.vtable = cElevatorNotice_vtable;
                 cMessage_dtor(&n, 0);
                 l->state->dir = 1;
                 cElevatorGOBJ_DisableCallboxes(l);
             } else if (st->target < st->cur) {
                 Notice_00214C90 n;
-                cMessage_ctor_cMessageNameR(&n, D_004F5448);
-                n.vtable = D_004DAED0;
+                cMessage_ctor_cMessageNameR(&n, cElevatorNotice_mName);
+                n.vtable = cElevatorNotice_vtable;
                 n.kind = 1;
                 n.arg = floor;
                 QueueMessage_cMessageR_cSystemP_int(&n, l, 0);
-                n.vtable = D_004DAED0;
+                n.vtable = cElevatorNotice_vtable;
                 cMessage_dtor(&n, 0);
                 l->state->dir = -1;
                 cElevatorGOBJ_DisableCallboxes(l);
@@ -772,12 +772,12 @@ void cElevatorGOBJ_SeekFloor(Lift_00214C90* l, int floor, int a2, int a3)
             }
         } else {
             Notice_00214C90 n;
-            cMessage_ctor_cMessageNameR(&n, D_004F5448);
-            n.vtable = D_004DAED0;
+            cMessage_ctor_cMessageNameR(&n, cElevatorNotice_mName);
+            n.vtable = cElevatorNotice_vtable;
             n.kind = 4;
             n.arg = floor;
             QueueMessage_cMessageR_cSystemP_int(&n, l, 0);
-            n.vtable = D_004DAED0;
+            n.vtable = cElevatorNotice_vtable;
             cMessage_dtor(&n, 0);
         }
     }
@@ -908,7 +908,7 @@ typedef struct ElevatorMsg {
     char memberA[0x114 - 0x78]; /* +0x078 */
     char memberB[0x1D0 - 0x114]; /* +0x114 */
 } ElevatorMsg;
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 #if 0 /* merge_units */
 extern "C" void cStopSoundMsg_ctor_cSndFxR_cGOBJP(ElevatorMsg* msg, int* floors, cElevatorGOBJ_002151C0* self);
 #endif /* merge_units */
@@ -933,16 +933,16 @@ extern "C" void cElevatorGOBJ_NetDeactivate(cElevatorGOBJ_002151C0* self)
 {
     ElevatorMsg msg;
     cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, &self->floors, self);
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
     /* ~ElevatorMsg() */
-    msg.vtable = D_004DADF0;
+    msg.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.memberB, -1);
     cFileMan_dtor(msg.memberA, -1);
     cMessage_dtor(&msg, 0);
     if (self->door)
         self->door->Method60(1);
     cGOBJ_NetDeactivate(self);
-    cTargetManager_RemoveGobj(g_TargetVisMgr, self);
+    cTargetManager_RemoveGobj(gTargetManager, self);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cStopSoundMsg_ctor_cSndFxR_cGOBJP /* merge_units */

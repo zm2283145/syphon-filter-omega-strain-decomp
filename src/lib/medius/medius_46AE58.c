@@ -20,35 +20,35 @@ int MediusCreateMessageID(char *a, int b, char *c)
 /* merge_units: end func_0046AE58 */
 
 /* merge_units: begin func_0046AEE8 */
-extern short D_00497CC0;
-extern int D_00497D60;
+extern short GlobalInitFlag;
+extern int ChatFwdMessageCallbackFunctionPtr;
 int MediusReassignCallbackChatFwdMessageCallback(int a)
 {
-    if (D_00497CC0 != 1)
+    if (GlobalInitFlag != 1)
         return -15;
-    D_00497D60 = a;
+    ChatFwdMessageCallbackFunctionPtr = a;
     return 0;
 }
 /* merge_units: end func_0046AEE8 */
 
 /* merge_units: begin func_0046AF10 */
-extern int D_00497D70;
+extern int AddToBuddyListFwdConfirmationRequestCallbackFunctionPtr;
 int MediusReassignCallbackAddToBuddyListFwdConfirmationRequestCallback(int a)
 {
-    if (D_00497CC0 != 1)
+    if (GlobalInitFlag != 1)
         return -15;
-    D_00497D70 = a;
+    AddToBuddyListFwdConfirmationRequestCallbackFunctionPtr = a;
     return 0;
 }
 /* merge_units: end func_0046AF10 */
 
 /* merge_units: begin func_0046AF38 */
-extern int D_00497CF4;
+extern int ErrorMessageCallbackFunctionPtr;
 int MediusReassignCallbackErrorMessageCallback(int a)
 {
-    if (D_00497CC0 != 1)
+    if (GlobalInitFlag != 1)
         return -15;
-    D_00497CF4 = a;
+    ErrorMessageCallbackFunctionPtr = a;
     return 0;
 }
 /* merge_units: end func_0046AF38 */

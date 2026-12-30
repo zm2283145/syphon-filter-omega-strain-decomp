@@ -39,20 +39,20 @@ extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_onAdd();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DDDE0[];
+extern void * const GuiZeusShell_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiZeusShell_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DDDE0);
+        self->vtable = ((char*)GuiZeusShell_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DDDE0[24] = { (void*)0x0, (void*)0x0, (void*)GuiZeusShell_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiZeusShell_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiZeusShell_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiZeusShell_GetClassName, (void*)GuiZeusShell_IsClass, (void*)0x0 };
+void * const GuiZeusShell_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiZeusShell_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiZeusShell_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiZeusShell_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiZeusShell_GetClassName, (void*)GuiZeusShell_IsClass, (void*)0x0 };
 #undef GuiZeusShell_onWake /* merge_units */
 static inline void merge_flush_func_002B0BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -129,7 +129,7 @@ int GuiZeusShell_onWake(GuiWidget* self) {
 /* GuiZeusShell constructor. */
 GuiWidget* GuiZeusShell_ctor(GuiWidget* self) {
     GuiWidget_ctor(self);
-    self->vtable = ((char*)D_004DDDE0);
+    self->vtable = ((char*)GuiZeusShell_vtable);
     return self;
 }
 #undef GuiWidget_ctor /* merge_units */
@@ -144,7 +144,7 @@ static inline void merge_flush_GuiZeusShell_2B0D10(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable. */
 extern "C" { char D_004ABE88[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_PV(ConcreteWidgetClassRep_GuiZeusShell_Create, 0x48, D_004ABE88, GuiWidget_ctor, D_004DDDE0)
+DEFINE_GUARDED_NEW_VT_PV(ConcreteWidgetClassRep_GuiZeusShell_Create, 0x48, D_004ABE88, GuiWidget_ctor, GuiZeusShell_vtable)
 static inline void merge_flush_func_002B0D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B0D60 */
@@ -164,19 +164,19 @@ extern "C" void GuiWidget_onWake();
 #endif /* merge_units */
 #define GuiWidget_onWake(a0) ((void)GuiWidget_onWake((GuiWidget *)(a0))) /* merge_units */
 
-extern void * const D_004DDE60[];
+extern void * const GuiQuickChat_vtable[];
 }
 extern "C" VtableObject* GuiQuickChat_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DDE60);
+        self->vtable = ((char*)GuiQuickChat_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DDE60[24] = { (void*)0x0, (void*)0x0, (void*)GuiQuickChat_dtor, (void*)GuiQuickChat_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiQuickChat_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiQuickChat_GetClassName, (void*)GuiQuickChat_IsClass, (void*)0x0 };
+void * const GuiQuickChat_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiQuickChat_dtor, (void*)GuiQuickChat_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiQuickChat_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiQuickChat_GetClassName, (void*)GuiQuickChat_IsClass, (void*)0x0 };
 #undef GuiWidget_onWake /* merge_units */
 static inline void merge_flush_func_002B0E20(void) {} /* merge_units */
 #pragma pop /* merge_units */

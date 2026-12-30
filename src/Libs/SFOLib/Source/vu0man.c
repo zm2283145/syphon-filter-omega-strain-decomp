@@ -739,7 +739,7 @@ void std_vector_imp_cCollisionEdge_insert(V1EF6C0* v, T* pos, unsigned int n, co
         return;
     mx = 0x100000;
     if (n > mx || v->count > mx - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BD0B0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BD0B0);
         Libc_Abort();
     }
     unsigned int cap = v->cap;
@@ -838,9 +838,9 @@ struct Cand8180 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern Err8180* D_00489738;
+extern Err8180* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(Err8180 **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(Err8180 **)&_impure_ptr) /* merge_units */
 
 
 
@@ -913,7 +913,7 @@ extern "C" void std_vector_imp_cCollisionFace_do_assign(CandVec8180* v, Cand8180
         }
     } else {
         if (n > 0xDB6DB) {
-            Libc_Fprintf(D_00489738->stream, D_004BD0D0);
+            Libc_Fprintf(_impure_ptr->stream, D_004BD0D0);
             Libc_Abort();
         }
         v->count = 0;
@@ -932,7 +932,7 @@ extern "C" void std_vector_imp_cCollisionFace_do_assign(CandVec8180* v, Cand8180
         }
     }
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 static inline void merge_flush_func_003C8180(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -940,15 +940,15 @@ static inline void merge_flush_func_003C8180(void) {} /* merge_units */
 
 /* merge_units: begin func_003C84D0 */
 #pragma push /* merge_units */
-extern char D_00537F80[];
+extern char gDmaMan[];
 extern unsigned long long* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
 extern void cDmaMan_Kick(void* q, int a);
 
 /* Queues a 64-bit packet built from table[index] | 0x14000000 and flushes it. */
 void cVU0Man_RunProg(unsigned int* table, int index) {
-    unsigned long long* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 0, 1, 0, 0, 1);
+    unsigned long long* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 0, 1, 0, 0, 1);
     *p = table[index] | 0x14000000;
-    cDmaMan_Kick(D_00537F80, 0);
+    cDmaMan_Kick(gDmaMan, 0);
 }
 static inline void merge_flush_func_003C84D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -971,7 +971,7 @@ typedef struct Obj8550 {
     int f38;
     char pad[0x94 - 0x3C];
 } Obj8550;
-extern Group8550 D_00493530[];
+extern Group8550 cVU0Man_uCodePages[];
 extern unsigned int D_004937E0[];
 extern void* memset(void*, int, unsigned int);
 Obj8550* cVU0Man_ctor(Obj8550* o)
@@ -989,14 +989,14 @@ Obj8550* cVU0Man_ctor(Obj8550* o)
     memset(o, 0, sizeof(Obj8550));
     o->f38 = -1;
     for (i = 0; i < 4; i++) {
-        for (j = 0; j < D_00493530[i].count; j++) {
-            o->group[D_00493530[i].pairs[j].key] = i;
+        for (j = 0; j < cVU0Man_uCodePages[i].count; j++) {
+            o->group[cVU0Man_uCodePages[i].pairs[j].key] = i;
         }
     }
     k = 0;
     acc = 0;
     n = 0;
-    g = D_00493530;
+    g = cVU0Man_uCodePages;
     b = o->base;
     end = D_004937E0;
     for (; n < 7; n++, b++) {

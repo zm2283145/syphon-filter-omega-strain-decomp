@@ -13,12 +13,12 @@
 
 #include "types.h"
 
-extern char D_004908E0[];
-extern char D_004908E4[];
+extern char gpfMallocCallback[];
+extern char gpfFreeCallback[];
 
 int rt_memory_register_callbacks(int a0, int a1) {
-    *(int*)D_004908E0 = a0;
-    *(int*)D_004908E4 = a1;
+    *(int*)gpfMallocCallback = a0;
+    *(int*)gpfFreeCallback = a1;
     return 0;
 }
 /* merge_units: end medius_2FB568 */

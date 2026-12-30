@@ -6,7 +6,7 @@
 
 /* merge_units: begin medius_2F8368 */
 typedef struct L2F8368 { struct L2F8368 *next; struct L2F8368 *prev; int a, b; int id; int port; int c; } L2F8368;
-extern L2F8368 *D_004908D8;
+extern L2F8368 *gpKeyMaster;
 extern char D_00529640[]; extern char D_005296C0[]; extern char D_00529740[];
 extern L2F8368 *GetKeyMaster(int);
 
@@ -27,14 +27,14 @@ int KM_Create(int id, int port, int arg)
     p->id = id;
     p->port = port;
     p->c = 0;
-    if (D_004908D8) {
-        p->next = D_004908D8->next;
+    if (gpKeyMaster) {
+        p->next = gpKeyMaster->next;
         p->next->prev = p;
     } else {
-        D_004908D8 = p;
+        gpKeyMaster = p;
     }
-    D_004908D8->next = p;
-    p->prev = D_004908D8;
+    gpKeyMaster->next = p;
+    p->prev = gpKeyMaster;
     if (id == -1) KM_SetLocalKeyPair(id, D_00529740);
     else if ((unsigned)id >> 31) KM_SetLocalKeyPair(id, D_00529640);
     else KM_SetLocalKeyPair(id, D_005296C0);

@@ -194,8 +194,8 @@ struct XLib {
 
 extern "C" {
 extern int g_DrawMode;
-extern char D_00537F80[];
-extern U64 D_004BC1B0;
+extern char gDmaMan[];
+extern U64 XLib_alphaBlendModes;
 void cMatrix_ctor_void(cMatrix* m);
 cXViewport* XLib_GetViewport(XLib* x);
 const cMatrix* cXViewport_GetProjMat(cXViewport* v);
@@ -300,7 +300,7 @@ static inline void FlushFrameEnv(XLib* self)
     if (self->activeTID != -1) n += 2;
     {
         int one = 1;
-        q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, one, one, n + 2, 0, one);
+        q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, one, one, n + 2, 0, one);
     }
     *q++ = 0x11000000;
     *q++ = 0x300002E | ((U64)0x20001E9 << 32);
@@ -315,7 +315,7 @@ static inline void FlushFrameEnv(XLib* self)
     *q++ = 0x47;
     *q++ = self->alphaFix;
     *q++ = 0x46;
-    if (self->alphaReg == D_004BC1B0) {
+    if (self->alphaReg == XLib_alphaBlendModes) {
         *q++ = (S64)self->fogR | ((S64)self->fogG << 8) | ((S64)self->fogB << 16);
     } else {
         *q++ = 0;
@@ -336,7 +336,7 @@ static inline void FlushFrameEnv(XLib* self)
         *q++ = 0x14;
         self->activeTID = -1;
     }
-    cDmaMan_EndChain_int(D_00537F80, 1);
+    cDmaMan_EndChain_int(gDmaMan, 1);
 }
 static inline U64* DrawFlares(XLib* self, U64* vif, const tRGBA* cols, const int* tids, const float* poss, const float* scls, int num,
                               bool dazzle, bool cover, float alphaScl, float flareW, float flareH, int x, int y)
@@ -502,7 +502,7 @@ void XLib_DrawLensFlares(XLib* self, const cVector& src, float size, const tRGBA
     }
     TexMan_UploadSlots(self->texMan);
     FlushFrameEnv(self);
-    U64* start = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 1);
+    U64* start = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 1);
     U64* vif = start;
     *vif++ = 0;
     *vif++ = 0;
@@ -612,7 +612,7 @@ void XLib_DrawLensFlares(XLib* self, const cVector& src, float size, const tRGBA
     int qwc = (vif - start) >> 1;
     *start++ = 0x13000000 | ((U64)(u_int)(qwc | 0x50000000) << 32);
     *start = (S64)(qwc - 1) | (0x8000 | ((U64)0x10000000 << 32));
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, vif);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, vif);
     self->restore = 1;
 }
 static inline void merge_flush_func_003781B0(void) {} /* merge_units */

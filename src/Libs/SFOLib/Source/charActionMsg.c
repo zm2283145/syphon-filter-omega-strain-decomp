@@ -62,14 +62,14 @@ static inline void merge_flush_func_003FEFD0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "message_clone.h"
 
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 
 struct Msg_0021C830 : ClonedMessageBase {
     int a24;
     char b28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004E0840; p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = nMSGLIB_cCharActionMsg_vtable; p->a24 = s->a24; p->b28 = s->b28;
 
 extern "C" { char D_004BE550[] = "charActionMsg.hh"; }
 DEFINE_MESSAGE_CLONE(cCharActionMsg_Clone, Msg_0021C830, 0x2C, D_004BE550, 0x98, CLONE_BODY)
@@ -84,12 +84,12 @@ static inline void merge_flush_func_003FF030(void) {} /* merge_units */
 #pragma opt_common_subs off
 typedef struct PkFF140 { int kind, id; unsigned char action, on; } PkFF140;
 typedef struct MsgFF140 { void* vt; char p4[0x20]; int action; unsigned char on; char p29[3]; } MsgFF140;
-extern unsigned char D_005723C8; extern unsigned char D_005721D0;
-extern char g_ActorActionMsgClass[]; 
+extern unsigned char cDME_m_bInCallback; extern unsigned char cDME_m_bNetSync;
+extern char nMSGLIB_cCharActionMsg_mName[]; 
 #if 0 /* merge_units */
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 ((char*)&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable ((char*)&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 void cMessage_ctor_cMessageNameR_messagebaseR(MsgFF140*, void*, PkFF140*);
 void** cNetObj_GetNetSystem(int);
@@ -98,24 +98,24 @@ void* cMessage_dtor(void*, short);
 int cCharActionMsg_NetCharActionReq(int a, int b, int c, PkFF140* p0) {
     MsgFF140 msg;
     PkFF140* p;
-    if (!D_005723C8) D_005723C8 = 1;
+    if (!cDME_m_bInCallback) cDME_m_bInCallback = 1;
     p = p0;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         void** obj;
-        cMessage_ctor_cMessageNameR_messagebaseR(&msg, g_ActorActionMsgClass, p);
-        msg.vt = D_004E0840;
+        cMessage_ctor_cMessageNameR_messagebaseR(&msg, nMSGLIB_cCharActionMsg_mName, p);
+        msg.vt = nMSGLIB_cCharActionMsg_vtable;
         msg.action = p->action;
         msg.on = p->on;
         obj = cNetObj_GetNetSystem(p->id);
         if (obj) QueueMessage_cMessageR_cSystemP_int_int(&msg, *obj, 0, 0);
-        msg.vt = D_004E0840;
+        msg.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0xC;
 }
 #pragma pop
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 static inline void merge_flush_func_003FF140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FF140 */
@@ -134,7 +134,7 @@ extern int D_0055D488;
 extern char D_0055D488 []; /* merge_units */
 #define D_0055D488 (*(int*)&D_0055D488) /* merge_units */
 
-extern char D_0055D490;
+extern char nMSGLIB_cCharActionMsg_m_uiMsgID;
 #if 0 /* merge_units */
 void cCharActionMsg_NetCharActionReq();
 #endif /* merge_units */
@@ -151,7 +151,7 @@ extern "C" bool cCharActionMsg_InitNet(void) {
             r = 1;
             D_0055D488 = 0;
         }
-        if (r && NetRegisterApplicationMessage(&D_0055D490, cCharActionMsg_NetCharActionReq) == 0) ok = 1;
+        if (r && NetRegisterApplicationMessage(&nMSGLIB_cCharActionMsg_m_uiMsgID, cCharActionMsg_NetCharActionReq) == 0) ok = 1;
     }
     return ok;
 }

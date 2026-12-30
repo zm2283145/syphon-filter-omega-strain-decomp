@@ -107,7 +107,7 @@ typedef struct L3GuiWidget {
     char pad16[0x32];
 } L3GuiWidget;
 
-/* GuiPersonnelScreen (vtable D_004DF0B0; class-name getter GuiPersonnelScreen_GetClassName), ctor GuiPersonnelScreen_ctor. */
+/* GuiPersonnelScreen (vtable GuiPersonnelScreen_vtable; class-name getter GuiPersonnelScreen_GetClassName), ctor GuiPersonnelScreen_ctor. */
 typedef struct GuiPersonnelScreen {
     L3GuiWidget base;               /* 0x00 */
     int unk48;                      /* 0x48 */
@@ -129,7 +129,7 @@ typedef struct Member34FE40 {
 } Member34FE40;
 
 /*
- * GuiMissionStatistics (vtable D_004DEE70, class-name getter GuiMissionStatistics_GetClassName), ctor
+ * GuiMissionStatistics (vtable GuiMissionStatistics_vtable, class-name getter GuiMissionStatistics_GetClassName), ctor
  * GuiMissionStatistics_ctor; derives from GuiPersonnelScreen.
  * Vtable slot 13 (message handler) is GuiMissionStatistics_onMessage, overriding GuiPersonnelScreen_onMessage.
  */
@@ -200,7 +200,7 @@ typedef struct Member44FA00 {
     char pad[0x1C];
 } Member44FA00;
 
-/* Menu screen built by GuiMissionLobbyScreen_ctor (vtable D_004DE8A0); GuiMenuScreen in loose02_types.h. */
+/* Menu screen built by GuiMissionLobbyScreen_ctor (vtable GuiMissionLobbyScreen_vtable); GuiMenuScreen in loose02_types.h. */
 typedef struct L3GuiMenuScreen {
     GuiScreenBase base;             /* 0x00 */
     int unk88;                      /* 0x88 */
@@ -285,7 +285,7 @@ typedef struct Rec377C30 {
     unsigned char unk2C;            /* 0x2C = 1 */
 } Rec377C30;
 
-/* Object (vtable D_004DF6A0) holding a 3x4 matrix at +0x10: slot 8 (cXform_GetMatrix_ParentRelative)
+/* Object (vtable cXform_vtable) holding a 3x4 matrix at +0x10: slot 8 (cXform_GetMatrix_ParentRelative)
  * returns its address, slot 12 (cXform_SetRotationMatrix_ParentRelative) sets it. */
 typedef struct Obj370000 {
     char pad00[0x10];
@@ -373,7 +373,7 @@ typedef struct GuiAchievementScreen {
     signed char unk7C;              /* 0x7C */
 } GuiAchievementScreen;
 
-/* AnimChannel (vtable D_004DA840, see GuiAgentInfo_types.h): curve channel + wrap byte. */
+/* AnimChannel (vtable cSplinedMotion_Scalar0To1_vtable, see GuiAgentInfo_types.h): curve channel + wrap byte. */
 typedef struct L3AnimChannel {
     void* vtable;                   /* 0x00 */
     char pad04[0x34];

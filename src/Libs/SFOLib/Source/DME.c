@@ -9,21 +9,21 @@
 #include "types.h"
 #include "DME.h"
 #if 0 /* merge_units */
-extern volatile int D_00572538; /* Timer0 tick counter */
+extern volatile int cThreadMgr_m_MillisecondTimer; /* Timer0 tick counter */
 #endif /* merge_units */
-extern int D_00572538; /* merge_units */
-#define D_00572538 (*(volatile int*)&D_00572538) /* merge_units */
+extern int cThreadMgr_m_MillisecondTimer; /* merge_units */
+#define cThreadMgr_m_MillisecondTimer (*(volatile int*)&cThreadMgr_m_MillisecondTimer) /* merge_units */
 
-extern unsigned char D_00572528; /* DME thread running */
+extern unsigned char cThreadMgr_m_bRunning; /* DME thread running */
 extern int g_DmeLastWakeTick;
 #if 0 /* merge_units */
-extern volatile int g_DmeThreadId;
+extern volatile int cThreadMgr_m_ThrID;
 #endif /* merge_units */
-extern char g_DmeThreadId []; /* merge_units */
-#define g_DmeThreadId (*(volatile int*)&g_DmeThreadId) /* merge_units */
+extern char cThreadMgr_m_ThrID []; /* merge_units */
+#define cThreadMgr_m_ThrID (*(volatile int*)&cThreadMgr_m_ThrID) /* merge_units */
 
 
-extern int D_00572508;
+extern int cThreadMgr_m_Timer0InterruptCnt;
 extern char D_004BF990[]; /* "\n\n\t\tERROR IN iWAKEUPTHREAD\n" */
 extern int iWakeupThread(int a);
 extern void scePrintf(const char* s); /* printf-like */
@@ -38,24 +38,24 @@ int cThreadMgr_ThreadInterruptHandler(void)
     int mode = T0_MODE;
     T0_MODE = mode; /* acknowledge the interrupt flags */
     if (mode & T0_MODE_EQUF) {
-        D_00572538++;
+        cThreadMgr_m_MillisecondTimer++;
         T0_COUNT = 0;
     }
-    if (D_00572528 && (unsigned)(D_00572538 - g_DmeLastWakeTick) >= 100) {
-        int woken = iWakeupThread(g_DmeThreadId);
-        if (woken != g_DmeThreadId)
+    if (cThreadMgr_m_bRunning && (unsigned)(cThreadMgr_m_MillisecondTimer - g_DmeLastWakeTick) >= 100) {
+        int woken = iWakeupThread(cThreadMgr_m_ThrID);
+        if (woken != cThreadMgr_m_ThrID)
             scePrintf(D_004BF990);
         T0_COUNT = 0;
-        D_00572508 = 0;
-        g_DmeLastWakeTick = D_00572538;
+        cThreadMgr_m_Timer0InterruptCnt = 0;
+        g_DmeLastWakeTick = cThreadMgr_m_MillisecondTimer;
     }
     asm { .set reorder } /* scheduling barrier: keeps every branch delay slot empty */
     EI4292B0();
     return 0;
 }
 #pragma pop
-#undef D_00572538 /* merge_units */
-#undef g_DmeThreadId /* merge_units */
+#undef cThreadMgr_m_MillisecondTimer /* merge_units */
+#undef cThreadMgr_m_ThrID /* merge_units */
 static inline void merge_flush_func_004292B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004292B0 */
@@ -69,23 +69,23 @@ int CreateThread(int *);
 int StartThread(int, int);
 int ChangeThreadPriority(int, int);
 extern char D_004E9B70; /* _gp */
-extern unsigned char g_ProfileLockEnabled; /* allocator must lock Timer0 (DME thread may preempt) */
+extern unsigned char cTimerDisable_m_bEnable; /* allocator must lock Timer0 (DME thread may preempt) */
 #if 0 /* merge_units */
-extern int g_DmeThreadId;
+extern int cThreadMgr_m_ThrID;
 #endif /* merge_units */
-#define g_DmeThreadId (*(int*)&g_DmeThreadId) /* merge_units */
+#define cThreadMgr_m_ThrID (*(int*)&cThreadMgr_m_ThrID) /* merge_units */
 
 
-extern int g_DmeMainThreadId;
+extern int cThreadMgr_m_MainThrID;
 extern char g_DmeThreadStack; /* 0x10000 bytes */
 
-/* Starts the DME worker thread at `entry`; g_DmeThreadId holds the caller's
+/* Starts the DME worker thread at `entry`; cThreadMgr_m_ThrID holds the caller's
    thread id until it is replaced by the new thread. */
 int cThreadMgr_AddThread(int entry) {
     /* kernel ThreadParam; the array members keep retail's stack layout */
     struct { int status; int entry; char * stack; int stackSize; char * gp; int prio[4]; int wait[2]; int wakeupCount; } param;
 
-    if (D_00572528 == 0) {
+    if (cThreadMgr_m_bRunning == 0) {
         param.entry = entry;
         param.status = 0x10;
         param.stack = &g_DmeThreadStack;
@@ -93,17 +93,17 @@ int cThreadMgr_AddThread(int entry) {
         param.stackSize = 0x10000;
         param.wakeupCount = 0;
         param.gp = &D_004E9B70;
-        g_DmeMainThreadId = g_DmeThreadId;
+        cThreadMgr_m_MainThrID = cThreadMgr_m_ThrID;
         param.prio[0] = 5; /* initPriority */
-        ChangeThreadPriority(g_DmeThreadId, 0xA);
-        g_DmeThreadId = CreateThread(&param.status);
-        StartThread(g_DmeThreadId, 0);
-        g_ProfileLockEnabled = 1;
-        D_00572528 = 1;
+        ChangeThreadPriority(cThreadMgr_m_ThrID, 0xA);
+        cThreadMgr_m_ThrID = CreateThread(&param.status);
+        StartThread(cThreadMgr_m_ThrID, 0);
+        cTimerDisable_m_bEnable = 1;
+        cThreadMgr_m_bRunning = 1;
     }
     return 1;
 }
-#undef g_DmeThreadId /* merge_units */
+#undef cThreadMgr_m_ThrID /* merge_units */
 static inline void merge_flush_func_00429380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429380 */
@@ -113,7 +113,7 @@ static inline void merge_flush_func_00429380(void) {} /* merge_units */
 #pragma mpwc_relax on
 void EnableIntc(int);
 int AddIntcHandler(int, char *, int);
-extern int g_DmeTimerHandlerId;
+extern int cThreadMgr_m_InterruptHID;
 int cThreadMgr_ThreadInterruptHandler(void);
 
 /* Programs EE Timer 0 and installs cThreadMgr_ThreadInterruptHandler on its interrupt line. */
@@ -124,8 +124,8 @@ unsigned char cThreadMgr_Init(void) {
     T0_COMP = 0x24A;
     T0_COUNT = 0;
     T0_MODE = 0x382; /* BUSCLK/256, CUE, CMPE, OVFE */
-    g_DmeTimerHandlerId = AddIntcHandler(INTC_TIM0, (char*)&cThreadMgr_ThreadInterruptHandler, 0);
-    if (g_DmeTimerHandlerId != -1) {
+    cThreadMgr_m_InterruptHID = AddIntcHandler(INTC_TIM0, (char*)&cThreadMgr_ThreadInterruptHandler, 0);
+    if (cThreadMgr_m_InterruptHID != -1) {
         EnableIntc(INTC_TIM0); /* enables the interrupt */
         installed = 1;
     }
@@ -138,13 +138,13 @@ static inline void merge_flush_func_00429430(void) {} /* merge_units */
 /* merge_units: begin func_004294C0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-extern int g_DmeLobby;
-extern unsigned char g_DmeLobbyActive;
+extern int cDME_m_SFOLobby;
+extern unsigned char cDME_m_SFOLobbyActive;
 
 /* The SFOLobby instance, or 0 when lobby updates are disabled. */
 extern "C" int cDME_GetLobby(void)
 {
-    unsigned char ok = 0; if (g_DmeLobby && g_DmeLobbyActive) ok = 1; return ok ? g_DmeLobby : 0;
+    unsigned char ok = 0; if (cDME_m_SFOLobby && cDME_m_SFOLobbyActive) ok = 1; return ok ? cDME_m_SFOLobby : 0;
 }
 static inline void merge_flush_func_004294C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -164,7 +164,7 @@ static inline void merge_flush_func_004294C0(void) {} /* merge_units */
 
 
 void cDME_ActivateLobby(int a0) {
-    g_DmeLobbyActive = a0;
+    cDME_m_SFOLobbyActive = a0;
 }
 static inline void merge_flush_func_00429500(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -186,7 +186,7 @@ int SFOLobby_ctor(int); /* SFOLobby constructor ("MediusLobby") */
 extern "C" void cDME_CreateLobby(void) {
     int lobby;
 
-    if (g_DmeLobby == 0) {
+    if (cDME_m_SFOLobby == 0) {
         {
             AllocGuard g;
         lobby = cMemMan_Allocate(0, REGION_KSEL(REGION_SEL(0x26B0, 0x27b0), 0x27b0), "DME.cc", REGION_KSEL(REGION_SEL(0x75D, 0x780), 0x780));
@@ -194,9 +194,9 @@ extern "C" void cDME_CreateLobby(void) {
         if (lobby != 0) {
             lobby = SFOLobby_ctor(lobby);
         }
-        g_DmeLobby = lobby;
+        cDME_m_SFOLobby = lobby;
     }
-    g_DmeLobbyActive = 1;
+    cDME_m_SFOLobbyActive = 1;
 }
 static inline void merge_flush_func_00429510(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -218,14 +218,14 @@ namespace mu_func_004295E0 { extern "C" void DME_Update(void); } /* merge_units 
 #define DME_Update mu_func_004295E0::DME_Update /* merge_units */
 
 #if 0 /* merge_units */
-extern signed char g_DmeThreadExited;
+extern signed char gThread_Terminated;
 #endif /* merge_units */
-extern char g_DmeThreadExited []; /* merge_units */
-#define g_DmeThreadExited (*(signed char*)&g_DmeThreadExited) /* merge_units */
+extern char gThread_Terminated []; /* merge_units */
+#define gThread_Terminated (*(signed char*)&gThread_Terminated) /* merge_units */
 
-extern unsigned char g_DmeThreadStopRequest;
+extern unsigned char cThreadMgr_m_Die;
 }
-static inline int StopRequested() { return g_DmeThreadStopRequest != 0; }
+static inline int StopRequested() { return cThreadMgr_m_Die != 0; }
 #pragma bool off
 /* DME worker thread: polls the network, then sleeps until cThreadMgr_ThreadInterruptHandler wakes it. */
 extern "C" int cDME_ThrFunction(void) {
@@ -236,11 +236,11 @@ extern "C" int cDME_ThrFunction(void) {
         DIntr();
     }
     EIntr();
-    g_DmeThreadExited = 1;
+    gThread_Terminated = 1;
     ExitDeleteThread();
 }
 #undef DME_Update /* merge_units */
-#undef g_DmeThreadExited /* merge_units */
+#undef gThread_Terminated /* merge_units */
 static inline void merge_flush_func_004295E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004295E0 */
@@ -279,12 +279,12 @@ extern char D_004BF9B0 []; /* merge_units */
 #define D_004BF9B0 (*(char*)&D_004BF9B0) /* merge_units */
 
 extern int g_ProfileLockDepth;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 #if 0 /* merge_units */
-extern char D_005724A0; /* game address list (NetworkGameList) */
+extern char cDME_m_ListOfGames; /* game address list (NetworkGameList) */
 #endif /* merge_units */
-extern char D_005724A0 []; /* merge_units */
-#define D_005724A0 (*(char*)&D_005724A0) /* merge_units */
+extern char cDME_m_ListOfGames []; /* merge_units */
+#define cDME_m_ListOfGames (*(char*)&cDME_m_ListOfGames) /* merge_units */
 
 
 #pragma push
@@ -294,15 +294,15 @@ int cDME_SvrResponseCallback(int name, int value) { extern int Alloc_Lock(int); 
     struct { char pad40[8]; char * f48[2]; } sl;
     char * entry;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     entry = cMemMan_Allocate(0, 0x14, &D_004BF9B0, REGION_KSEL(REGION_SEL(0x72F, 0x752), 0x752));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -312,12 +312,12 @@ int cDME_SvrResponseCallback(int name, int value) { extern int Alloc_Lock(int); 
     sl.f48[0] = entry;
     strncpy(entry, name, 0x10);
     F_(sl.f48[0], 0x10, int) = value;
-    std_vector_tServerPtr_push_back(&D_005724A0, sl.f48);
-    D_005723C8 = 0;
+    std_vector_tServerPtr_push_back(&cDME_m_ListOfGames, sl.f48);
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 #undef D_004BF9B0 /* merge_units */
-#undef D_005724A0 /* merge_units */
+#undef cDME_m_ListOfGames /* merge_units */
 static inline void merge_flush_func_00429660(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429660 */
@@ -342,16 +342,16 @@ static inline void merge_flush_func_00429770(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* status 3 = connect failed */
 typedef struct NetConnInfo_h5 { int session; int status; } NetConnInfo_h5;
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern int g_DmeConnectRetries;
 extern int g_DmeConnectMaxRetries;
 #if 0 /* merge_units */
-extern signed char D_005724B0;
+extern signed char cDME_m_CurrState;
 #endif /* merge_units */
-extern char D_005724B0 []; /* merge_units */
-#define D_005724B0 (*(signed char*)&D_005724B0) /* merge_units */
+extern char cDME_m_CurrState []; /* merge_units */
+#define cDME_m_CurrState (*(signed char*)&cDME_m_CurrState) /* merge_units */
 
 extern int Gui_Canvas(void);
 #if 0 /* merge_units */
@@ -371,11 +371,11 @@ int NetGetPeerToPeerHostClientIndex(int, int*); /* merge_units */
 
 static inline int LocalSlot_h5(int session)
 { extern void NetGetMyClientIndex(int* out, int session); /* merge_units */
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) {
-            NetGetMyClientIndex(&D_00494178, session);
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) {
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
         }
-        return D_00494178;
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -383,30 +383,30 @@ static inline int LocalSlot_h5(int session)
 void DME_OnConnectResult(NetConnInfo_h5* info)
 { extern void GuiWidget_SendMessage(int a, int b, int c, int d, int e); extern void NetGetMyClientIndex(int* out, int session); extern void NetGetPeerToPeerHostClientIndex(int session, int* out); /* merge_units */
     int slot[2];
-    if (!D_005723C8) {
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback) {
+        cDME_m_bInCallback = 1;
     }
-    D_005721A8 = info->session;
+    cDME_m_nConnectionIndex = info->session;
     if (info->status == 3) {
-        D_005724B0 = DME_STATE_DISCONNECTED;
+        cDME_m_CurrState = DME_STATE_DISCONNECTED;
         if (Gui_Canvas()) {
             GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 0, (int)"F_TO_CONNECT");
         }
     } else {
-        D_005724B0 = DME_STATE_CONNECTED;
-        g_IsMultiplayer = 1;
+        cDME_m_CurrState = DME_STATE_CONNECTED;
+        cDME_m_bIsMultiplayer = 1;
         NetGetMyClientIndex(slot, info->session);
-        D_00494178 = slot[0];
+        cDME_m_nClientIndex = slot[0];
         NetGetPeerToPeerHostClientIndex(info->session, slot);
-        if (slot[0] == LocalSlot_h5(D_005721A8) && Gui_Canvas()) {
+        if (slot[0] == LocalSlot_h5(cDME_m_nConnectionIndex) && Gui_Canvas()) {
             GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 1, 0);
         }
     }
     g_DmeConnectRetries = 0;
     g_DmeConnectMaxRetries = 0;
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_00429790(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429790 */
@@ -429,17 +429,17 @@ extern char D_00572410 []; /* merge_units */
 #define D_00572410 (*(unsigned char*)&D_00572410) /* merge_units */
 
 #if 0 /* merge_units */
-extern unsigned char D_005721D8;   /* disconnect pending; reason in D_005721E0 */
+extern unsigned char cDME_m_bQuit;   /* disconnect pending; reason in cDME_m_ErrStr */
 #endif /* merge_units */
-extern char D_005721D8 []; /* merge_units */
-#define D_005721D8 (*(unsigned char*)&D_005721D8) /* merge_units */
+extern char cDME_m_bQuit []; /* merge_units */
+#define cDME_m_bQuit (*(unsigned char*)&cDME_m_bQuit) /* merge_units */
 
-extern char D_005721E0[];
+extern char cDME_m_ErrStr[];
 extern char D_004BF9D0[]; /* "HOST_DISCONNECT" */
 #if 0 /* merge_units */
-extern unsigned char D_005724B0;
+extern unsigned char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 
 
 
@@ -452,7 +452,7 @@ extern char D_00572418 []; /* merge_units */
 #define D_00572418 (*(unsigned char (*)[])&D_00572418) /* merge_units */
 
 extern int g_DmeClientLevelInfo[];
-extern unsigned char D_005721C0;   /* this machine is the host */
+extern unsigned char cDME_m_bIsHost;   /* this machine is the host */
 extern int snprintf(char* buf, int n, const char* fmt, ...);
 extern void cGenInfoObject_ctor(void* p);
 extern void cGenInfoObject_SetDirty(void* p, int id);
@@ -477,9 +477,9 @@ extern char KOR_004CF1D0[]; /* "HOST_LOST" */
 /* Scoped busy flag; the guard object also reserves the top stack slot retail has. */
 struct Guard_9920 {
     char c;
-    Guard_9920() { if (!D_005723C8) D_005723C8 = 1; }
+    Guard_9920() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
     /* order matters: weak first, then the section (see alloc_guard.h) */
-    __declspec(weak) __declspec(GUARD_DTOR_9920) ~Guard_9920() { D_005723C8 = 0; }
+    __declspec(weak) __declspec(GUARD_DTOR_9920) ~Guard_9920() { cDME_m_bInCallback = 0; }
 };
 /* Client-left callback: drops the session if the host left, marks the client
    disconnected and (on the host) clears a pending level-info slot. */
@@ -490,33 +490,33 @@ extern "C" void cDME_RemoteClientDisconnectCallback(Pk429920* p)
     int slot;
     unsigned char ok;
     D_005723F0--;
-    NetGetPeerToPeerHostClientIndex(D_005721A8, &slot);
+    NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &slot);
     if (p->id == slot) {
         D_00572410 = 1;
 #if REGION_KOR
         if (!KOR_0058F900) {
-            D_005721D8 = 1;
-            snprintf(D_005721E0, 0x10, D_004BF9D0);
+            cDME_m_bQuit = 1;
+            snprintf(cDME_m_ErrStr, 0x10, D_004BF9D0);
             snprintf(KOR_0058F920, 0x80, nGlobalization_GetString_charP(KOR_004CF1D0));
             KOR_0058F900 = 1;
         }
 #else
 #if REGION_PAL
         if (!D_pal_0057D440) {
-            D_005721D8 = 1;
+            cDME_m_bQuit = 1;
             snprintf(D_pal_0057D450, 0x10, D_pal_004C9420);
             snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
             D_pal_0057D440 = 1;
         }
 #else
-        D_005721D8 = 1;
-        snprintf(D_005721E0, 0x10, D_004BF9D0);
+        cDME_m_bQuit = 1;
+        snprintf(cDME_m_ErrStr, 0x10, D_004BF9D0);
 #endif
 #endif
-        D_005724B0 = DME_STATE_DISCONNECTED;
+        cDME_m_CurrState = DME_STATE_DISCONNECTED;
     }
     D_00572418[p->id] = 1;
-    if (g_IsMultiplayer) ok = D_005721C0; else ok = 1;
+    if (cDME_m_bIsMultiplayer) ok = cDME_m_bIsHost; else ok = 1;
     if (ok) {
         if (g_DmeClientLevelInfo[3] == -1) g_DmeClientLevelInfo[3] = 0;
         else if (g_DmeClientLevelInfo[2] == -1) g_DmeClientLevelInfo[2] = 0;
@@ -527,8 +527,8 @@ extern "C" void cDME_RemoteClientDisconnectCallback(Pk429920* p)
 }
 #undef NetGetPeerToPeerHostClientIndex /* merge_units */
 #undef D_00572410 /* merge_units */
-#undef D_005721D8 /* merge_units */
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_bQuit /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 #undef D_00572418 /* merge_units */
 static inline void merge_flush_func_00429920(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -537,11 +537,11 @@ static inline void merge_flush_func_00429920(void) {} /* merge_units */
 /* merge_units: begin func_00429A60 */
 #pragma push /* merge_units */
 #define D_00572410 (*(unsigned char*)&D_00572410) /* merge_units */
-#define D_005721D8 (*(unsigned char*)&D_005721D8) /* merge_units */
+#define cDME_m_bQuit (*(unsigned char*)&cDME_m_bQuit) /* merge_units */
 #if 0 /* merge_units */
-extern char D_005721E0[16];
+extern char cDME_m_ErrStr[16];
 #endif /* merge_units */
-#define D_005721E0 (*(char (*)[16])&D_005721E0) /* merge_units */
+#define cDME_m_ErrStr (*(char (*)[16])&cDME_m_ErrStr) /* merge_units */
 
 
 
@@ -561,28 +561,28 @@ void cDME_HostChangeCallback(void)
     D_00572410 = 1;
 #if REGION_KOR
     if (!KOR_0058F900) {
-        D_005721D8 = 1;
-        snprintf(D_005721E0, 16, D_004BF9D0);
+        cDME_m_bQuit = 1;
+        snprintf(cDME_m_ErrStr, 16, D_004BF9D0);
         snprintf(KOR_0058F920, 0x80, nGlobalization_GetString_charP(KOR_004CF1D0));
         KOR_0058F900 = 1;
     }
 #else
 #if REGION_PAL
     if (!D_pal_0057D440) {
-        D_005721D8 = 1;
+        cDME_m_bQuit = 1;
         snprintf(D_pal_0057D450, 16, D_pal_004C9420);
         snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
         D_pal_0057D440 = 1;
     }
 #else
-    D_005721D8 = 1;
-    snprintf(D_005721E0, 16, D_004BF9D0);
+    cDME_m_bQuit = 1;
+    snprintf(cDME_m_ErrStr, 16, D_004BF9D0);
 #endif
 #endif
 }
 #undef D_00572410 /* merge_units */
-#undef D_005721D8 /* merge_units */
-#undef D_005721E0 /* merge_units */
+#undef cDME_m_bQuit /* merge_units */
+#undef cDME_m_ErrStr /* merge_units */
 static inline void merge_flush_func_00429A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429A60 */
@@ -596,12 +596,12 @@ typedef struct Pk429A90 { int kind; int id; } Pk429A90; /* id = client id */
 /* Client-joined callback; the host then sends that client a NetLevelInfoMsg (DME_Update). */
 void DME_OnClientConnect(Pk429A90* p) {
     unsigned char ok;
-    if (!D_005723C8) D_005723C8 = 1;
+    if (!cDME_m_bInCallback) cDME_m_bInCallback = 1;
     D_005723F0++;
     D_00572418[p->id] = 0;
-    if (g_IsMultiplayer) ok = D_005721C0; else ok = 1;
+    if (cDME_m_bIsMultiplayer) ok = cDME_m_bIsHost; else ok = 1;
     if (ok && p->id) g_DmeClientLevelInfo[p->id] = DME_LEVELINFO_PENDING;
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 #undef D_00572418 /* merge_units */
@@ -618,12 +618,12 @@ typedef struct Msg {
 } Msg;
 
 #if 0 /* merge_units */
-extern char D_00572400;
+extern char cDME_m_bPlayGame;
 #endif /* merge_units */
-extern unsigned char D_00572400; /* merge_units */
-#define D_00572400 (*(char*)&D_00572400) /* merge_units */
+extern unsigned char cDME_m_bPlayGame; /* merge_units */
+#define cDME_m_bPlayGame (*(char*)&cDME_m_bPlayGame) /* merge_units */
 
-extern char D_00582740[]; /* message type key "NetPlayGameMsg" */
+extern char cNetPlayGameMsg_m_Name[]; /* message type key "NetPlayGameMsg" */
 /* NetPlayGameMsg vtable */
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -633,7 +633,7 @@ void* cNetPlayGameMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 extern void cNetPlayGameMsg_Clone();
 extern void cNetPlayGameMsg_Pack();
-void * const D_004E0EC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetPlayGameMsg_dtor, (void*)cNetPlayGameMsg_Clone, (void*)cNetPlayGameMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cNetPlayGameMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetPlayGameMsg_dtor, (void*)cNetPlayGameMsg_Clone, (void*)cNetPlayGameMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 #endif /* merge_units */
@@ -642,17 +642,17 @@ void cMessage_ctor_cMessageNameR(void*, void*); /* merge_units */
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, Msg* msg, int a, int b);
 extern void* cMessage_dtor(void* msg, short flags);
 
-/* Sets the D_00572400 flag and broadcasts a NetPlayGameMsg to all machines. */
+/* Sets the cDME_m_bPlayGame flag and broadcasts a NetPlayGameMsg to all machines. */
 void cDME_SendPlayGame(void) { extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name); /* merge_units */
     Msg msg;
-    D_00572400 = 1;
-    cMessage_ctor_cMessageNameR(&msg, D_00582740);
-    msg.vtable = ((char*)D_004E0EC0);
+    cDME_m_bPlayGame = 1;
+    cMessage_ctor_cMessageNameR(&msg, cNetPlayGameMsg_m_Name);
+    msg.vtable = ((char*)cNetPlayGameMsg_vtable);
     cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
-    msg.vtable = ((char*)D_004E0EC0);
+    msg.vtable = ((char*)cNetPlayGameMsg_vtable);
     cMessage_dtor(&msg, 0);
 }
-#undef D_00572400 /* merge_units */
+#undef cDME_m_bPlayGame /* merge_units */
 static inline void merge_flush_func_00429B30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429B30 */
@@ -662,7 +662,7 @@ static inline void merge_flush_func_00429B30(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cNetPlayGameMsg_dtor, D_004E0EC0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetPlayGameMsg_dtor, cNetPlayGameMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00429BA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429BA0 */
@@ -672,9 +672,9 @@ static inline void merge_flush_func_00429BA0(void) {} /* merge_units */
 #pragma mpwc_relax on
 
 #if 0 /* merge_units */
-extern unsigned char D_005724B0;
+extern unsigned char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 
 
 /* Join callback (cDME_JoinGame): a client needs two successful results
@@ -682,24 +682,24 @@ extern unsigned char D_005724B0;
 void cDME_LocalJoinCallback(int *result) {
     int isHost;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (*result == 0) {
-        isHost = g_IsMultiplayer ? D_005721C0 : 1;
+        isHost = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
         if (isHost != 0) {
-            D_005724B0 = DME_STATE_JOINED;
-        } else if (D_005724B0 == DME_STATE_JOIN_WAIT) {
-            D_005724B0 = DME_STATE_JOINED;
+            cDME_m_CurrState = DME_STATE_JOINED;
+        } else if (cDME_m_CurrState == DME_STATE_JOIN_WAIT) {
+            cDME_m_CurrState = DME_STATE_JOINED;
         } else {
-            D_005724B0 = DME_STATE_JOIN_WAIT;
+            cDME_m_CurrState = DME_STATE_JOIN_WAIT;
         }
     } else {
-        D_005724B0 = DME_STATE_JOIN_FAILED;
+        cDME_m_CurrState = DME_STATE_JOIN_FAILED;
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_00429C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429C00 */
@@ -708,15 +708,15 @@ static inline void merge_flush_func_00429C00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 extern float g_DmeLatencyAvg;
-extern float g_DmeLatencySum;
-extern int g_DmeLatencyCount;
+extern float cDME_m_fTotalLatency;
+extern int cDME_m_nNumLatency;
 
 /* Accumulates a round-trip sample in ms (0..999) into a running average in seconds. */
 void cDME_AddToAvgLatency(int ms) {
     if (ms < 0x3E8 && 0 <= ms) {
-        g_DmeLatencyCount += 1;
-        g_DmeLatencySum += 0.001f * (float) ms;
-        g_DmeLatencyAvg = g_DmeLatencySum / (float) g_DmeLatencyCount;
+        cDME_m_nNumLatency += 1;
+        cDME_m_fTotalLatency += 0.001f * (float) ms;
+        g_DmeLatencyAvg = cDME_m_fTotalLatency / (float) cDME_m_nNumLatency;
     }
 }
 static inline void merge_flush_func_00429CB0(void) {} /* merge_units */
@@ -752,10 +752,10 @@ extern char D_00572270 []; /* merge_units */
 extern int g_DmePingHistoryPos[4];
 extern unsigned char D_005723D0;
 #if 0 /* merge_units */
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 #endif /* merge_units */
-extern char D_005721D0 []; /* merge_units */
-#define D_005721D0 (*(unsigned char*)&D_005721D0) /* merge_units */
+extern char cDME_m_bNetSync []; /* merge_units */
+#define cDME_m_bNetSync (*(unsigned char*)&cDME_m_bNetSync) /* merge_units */
 
 extern unsigned char D_00572420;
 extern int D_005724E0;
@@ -768,9 +768,9 @@ extern char D_005723B8 []; /* merge_units */
 #define D_005723B8 (*(unsigned char*)&D_005723B8) /* merge_units */
 
 #if 0 /* merge_units */
-extern unsigned char D_005721D8;
+extern unsigned char cDME_m_bQuit;
 #endif /* merge_units */
-#define D_005721D8 (*(unsigned char*)&D_005721D8) /* merge_units */
+#define cDME_m_bQuit (*(unsigned char*)&cDME_m_bQuit) /* merge_units */
 
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(NetLevelInfoMsg* m, void* type);
@@ -800,8 +800,8 @@ void SFOLobby_Intel(int v);
 #endif
 
 #pragma opt_dead_assignments off
-static inline void NetBusyEnter(void) { if (!D_005723C8) D_005723C8 = 1; }
-static inline void NetBusyLeave(void) { D_005723C8 = 0; }
+static inline void NetBusyEnter(void) { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
+static inline void NetBusyLeave(void) { cDME_m_bInCallback = 0; }
 /* Called from the DME thread: sends pending NetLevelInfoMsgs, records pings,
    pumps the network and checks for dropped connections; also updates the lobby. */
 int DME_Update(void)
@@ -830,7 +830,7 @@ int DME_Update(void)
             m.size = 0x40;
             r = NetLevelInfoMsg_Send(&m, 0, &out, 0, 0, 0x20, buf);
             if (r > -1) {
-                int e = NetSendMessage((signed char)m.size, D_005721A8, i + 1, 2, out, r, buf);
+                int e = NetSendMessage((signed char)m.size, cDME_m_nConnectionIndex, i + 1, 2, out, r, buf);
                 if (e) printf("%s : %d SHIT - %d\n", D_004BF9B0, REGION_KSEL(REGION_SEL(0x528, 0x537), 0x537), e);
             }
             D_00572428[i] = -1;
@@ -845,28 +845,28 @@ int DME_Update(void)
 #endif
     ret = 0xFFFFFF;
     if (D_005723D0) {
-        if (!D_005723C8) {
+        if (!cDME_m_bInCallback) {
             NetBusyEnter();
 #if !REGION_PAL && !REGION_KOR
             NetBusyLeave();
 #endif
-            if (D_005721D0 && D_00572420) D_005724E0 = 0;
+            if (cDME_m_bNetSync && D_00572420) D_005724E0 = 0;
             D_005724D8 = NetGetTime(&netTime) == 0 ? netTime : -1;
             if (D_005724D0) CheckBuffers();
-            if (D_005721D0) {
+            if (cDME_m_bNetSync) {
                 cGenInfoObject_ReleasePrivate();
                 cNPCInfoObject_ctor(&obj);
                 cNPCInfoObject_CheckForPendingRelease(&obj);
                 cNPCInfoObject_dtor(&obj, -1);
             }
             ret = NetUpdate();
-            if (D_005721D0) {
+            if (cDME_m_bNetSync) {
                 int j;
                 for (j = 0; j < 4; j++) {
                     if (j != NetLocalId()) {
-                        NetGetClientStatus(&peerState, D_005721A8, j);
+                        NetGetClientStatus(&peerState, cDME_m_nConnectionIndex, j);
                         if (peerState > 1) {
-                            NetGetClientBufferStatus(D_005721A8, j, &ping, &e0, &e4, &dc);
+                            NetGetClientBufferStatus(cDME_m_nConnectionIndex, j, &ping, &e0, &e4, &dc);
                             D_00572270[j][g_DmePingHistoryPos[j]] = ping;
                             g_DmePingHistoryPos[j]++;
                             if (g_DmePingHistoryPos[j] >= 0x14) g_DmePingHistoryPos[j] = 0;
@@ -881,19 +881,19 @@ int DME_Update(void)
                 for (k = 0; k < 4; k++) {
                     int v = connStates[k + 1];
                     if (v) {
-                        if (k != D_005721A8) {
+                        if (k != cDME_m_nConnectionIndex) {
                             if (v != 2) D_005723B8 = 1;
                         } else if (v != 0xC) {
 #if REGION_PAL || REGION_KOR
                             if (!D_pal_0057D440) {
-                                D_005721D8 = 1;
+                                cDME_m_bQuit = 1;
                                 snprintf(D_pal_0057D450, 0x10, D_pal_004C9420);
                                 snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
                                 D_pal_0057D440 = 1;
                             }
 #else
-                            D_005721D8 = 1;
-                            snprintf(D_005721E0, 0x10, "GAME_DISCONNECT");
+                            cDME_m_bQuit = 1;
+                            snprintf(cDME_m_ErrStr, 0x10, "GAME_DISCONNECT");
 #endif
                         }
                     }
@@ -905,14 +905,14 @@ int DME_Update(void)
         }
         cNetObj_Update(D_00572408);
     }
-    if (D_00572528 && g_DmeLobby && g_DmeLobbyActive && !D_005723C8) {
+    if (cThreadMgr_m_bRunning && cDME_m_SFOLobby && cDME_m_SFOLobbyActive && !cDME_m_bInCallback) {
         NetBusyEnter();
 #if REGION_PAL || REGION_KOR
-        SFOLobby_Intel(g_DmeLobby);
+        SFOLobby_Intel(cDME_m_SFOLobby);
         NetBusyLeave();
 #else
         NetBusyLeave();
-        SFOLobby_Intel(g_DmeLobby);
+        SFOLobby_Intel(cDME_m_SFOLobby);
 #endif
     }
     return ret;
@@ -920,9 +920,9 @@ int DME_Update(void)
 #undef D_004BF9B0 /* merge_units */
 #undef D_00572428 /* merge_units */
 #undef D_00572270 /* merge_units */
-#undef D_005721D0 /* merge_units */
+#undef cDME_m_bNetSync /* merge_units */
 #undef D_005723B8 /* merge_units */
-#undef D_005721D8 /* merge_units */
+#undef cDME_m_bQuit /* merge_units */
 static inline void merge_flush_func_00429D30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00429D30 */
@@ -938,8 +938,8 @@ static inline void merge_flush_func_0042A150(void) {} /* merge_units */
 
 /* merge_units: begin func_0042A1B0 */
 #pragma push /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
-#define D_005721D8 (*(unsigned char*)&D_005721D8) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
+#define cDME_m_bQuit (*(unsigned char*)&cDME_m_bQuit) /* merge_units */
 #pragma cplusplus on
 typedef struct NetHostCfg_A1B0 {
     int unk00;
@@ -956,14 +956,14 @@ typedef struct NetHostCfg_A1B0 {
 typedef struct NetHostOut_A1B0 { int a, b, c; } NetHostOut_A1B0;
 extern "C" {
 #if 0 /* merge_units */
-extern int g_DmeThreadId;
+extern int cThreadMgr_m_ThrID;
 #endif /* merge_units */
-#define g_DmeThreadId (*(int*)&g_DmeThreadId) /* merge_units */
+#define cThreadMgr_m_ThrID (*(int*)&cThreadMgr_m_ThrID) /* merge_units */
 
 #if 0 /* merge_units */
-extern bool g_DmeThreadExited;
+extern bool gThread_Terminated;
 #endif /* merge_units */
-#define g_DmeThreadExited (*(bool*)&g_DmeThreadExited) /* merge_units */
+#define gThread_Terminated (*(bool*)&gThread_Terminated) /* merge_units */
 
 extern char D_00497540;
 extern char D_004BFA10[]; /* "Foo" */
@@ -1010,7 +1010,7 @@ int sprintf(char* d, const char* f, ...);
 }
 static inline int NetTimeMs(void) { int t; return NetGetLocalTime(&t) == 0 ? t : -1; }
 enum NetRole_A1B0 { ROLE_CLIENT_A1B0, ROLE_HOST_A1B0 };
-static inline int IsHost(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsHost(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 /* leaves the game and records "F_TO_JOINGAME" as the disconnect reason */
 static inline void AbortJoin(void)
 {
@@ -1021,14 +1021,14 @@ static inline void AbortJoin(void)
     cDME_ExitGame();
 #if REGION_PAL || REGION_KOR
     if (!D_pal_0057D440) {
-        D_005721D8 = 1;
+        cDME_m_bQuit = 1;
         sprintf(D_pal_0057D450, D_pal_004C9460);
         snprintf(D_pal_0057D460, 0x80, nGlobalization_GetString_charP(D_pal_004C9430));
         D_pal_0057D440 = 1;
     }
 #else
-    D_005721D8 = 1;
-    sprintf(D_005721E0, D_004BFA18);
+    cDME_m_bQuit = 1;
+    sprintf(cDME_m_ErrStr, D_004BFA18);
 #endif
 }
 #pragma opt_propagation off
@@ -1044,29 +1044,29 @@ extern "C" void cDME_JoinGame(void)
     int err;
     int deadline;
     int woken;
-    ReferThreadStatus(g_DmeThreadId, &worker);
-    ReferThreadStatus(g_DmeMainThreadId, &caller);
+    ReferThreadStatus(cThreadMgr_m_ThrID, &worker);
+    ReferThreadStatus(cThreadMgr_m_MainThrID, &caller);
     if (worker.currentPriority <= caller.currentPriority) {
-        ChangeThreadPriority(g_DmeThreadId, 0);
+        ChangeThreadPriority(cThreadMgr_m_ThrID, 0);
     }
-    g_DmeThreadStopRequest = 1;
-    woken = iWakeupThread(g_DmeThreadId);
+    cThreadMgr_m_Die = 1;
+    woken = iWakeupThread(cThreadMgr_m_ThrID);
     DelayThread(10);
-    if (woken == g_DmeThreadId) {
-        while (!g_DmeThreadExited) {
+    if (woken == cThreadMgr_m_ThrID) {
+        while (!gThread_Terminated) {
             DelayThread(10);
         }
     }
-    g_DmeThreadStopRequest = 0;
-    D_00572528 = 0;
-    D_00572508 = 0;
-    g_DmeThreadExited = 0;
-    g_ProfileLockEnabled = 0;
-    if (D_005724B0 != DME_STATE_JOINED && D_005724B0 != DME_STATE_DISCONNECTED) {
-    D_005724B0 = DME_STATE_JOINING;
+    cThreadMgr_m_Die = 0;
+    cThreadMgr_m_bRunning = 0;
+    cThreadMgr_m_Timer0InterruptCnt = 0;
+    gThread_Terminated = 0;
+    cTimerDisable_m_bEnable = 0;
+    if (cDME_m_CurrState != DME_STATE_JOINED && cDME_m_CurrState != DME_STATE_DISCONNECTED) {
+    cDME_m_CurrState = DME_STATE_JOINING;
     name = D_004BFA10;
     NetSetDefaultJoinParams(&cfg);
-    cfg.handle = D_005721A8;
+    cfg.handle = cDME_m_nConnectionIndex;
     strncpy(cfg.name, name, 0xC);
     cfg.unk14 = 0x1F4;
     cfg.unk18 = 0;
@@ -1079,18 +1079,18 @@ extern "C" void cDME_JoinGame(void)
     if (err == 0) {
     deadline = NetTimeMs() + 15000;
     if (IsHost()) {
-        while (!err && D_005724B0 == DME_STATE_JOINING) {
+        while (!err && cDME_m_CurrState == DME_STATE_JOINING) {
             err = DME_Update();
             if (deadline < NetTimeMs()) { err = 1; break; }
         }
     } else {
-        while (!err && (D_005724B0 == DME_STATE_JOINING || D_005724B0 == DME_STATE_JOIN_WAIT)) {
+        while (!err && (cDME_m_CurrState == DME_STATE_JOINING || cDME_m_CurrState == DME_STATE_JOIN_WAIT)) {
             err = DME_Update();
             if (deadline < NetTimeMs()) { err = 1; break; }
         }
     }
     if (!err) {
-        if (D_005724B0 != DME_STATE_JOINED && D_005724B0 == DME_STATE_JOIN_FAILED) {
+        if (cDME_m_CurrState != DME_STATE_JOINED && cDME_m_CurrState == DME_STATE_JOIN_FAILED) {
             AbortJoin();
         }
     } else {
@@ -1099,10 +1099,10 @@ extern "C" void cDME_JoinGame(void)
     }
     }
 }
-#undef D_005724B0 /* merge_units */
-#undef D_005721D8 /* merge_units */
-#undef g_DmeThreadId /* merge_units */
-#undef g_DmeThreadExited /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
+#undef cDME_m_bQuit /* merge_units */
+#undef cThreadMgr_m_ThrID /* merge_units */
+#undef gThread_Terminated /* merge_units */
 #undef ReferThreadStatus /* merge_units */
 #undef cDME_LocalJoinCallback /* merge_units */
 #undef strncpy /* merge_units */
@@ -1120,9 +1120,9 @@ extern "C" {
 extern signed char D_005724C0; /* set on first use (lazy-init guard) */
 static unsigned int dat_004941A0[4] = { 0x1, 0x0, 0x0, 0x0 }; /* byte 0: restart from the list head */
 #if 0 /* merge_units */
-extern NetworkGameList D_005724A0;
+extern NetworkGameList cDME_m_ListOfGames;
 #endif /* merge_units */
-#define D_005724A0 (*(NetworkGameList*)&D_005724A0) /* merge_units */
+#define cDME_m_ListOfGames (*(NetworkGameList*)&cDME_m_ListOfGames) /* merge_units */
 
 extern NetworkGameIterator g_DmeGameIter;
 #if 0 /* merge_units */
@@ -1178,12 +1178,12 @@ extern "C" bool cDME_GetServerFromList(NetworkGameAddress* destination)
         D_005724C0 = 1;
     bool found = false;
     if ((*(unsigned char*)dat_004941A0)) {
-        std_vector_tServerPtr_begin(&rawBegin, &D_005724A0);
+        std_vector_tServerPtr_begin(&rawBegin, &cDME_m_ListOfGames);
         cArray_tServerPtr_Iterator_ctor(&begin, &rawBegin);
         g_DmeGameIter = begin;
         (*(unsigned char*)dat_004941A0) = 0;
     }
-    std_vector_tServerPtr_end(&rawEnd, &D_005724A0);
+    std_vector_tServerPtr_end(&rawEnd, &cDME_m_ListOfGames);
     cArray_tServerPtr_Iterator_ctor(&end, &rawEnd);
     if (different_iterator(g_DmeGameIter, end)) {
         strncpy(destination->name, (*g_DmeGameIter.entry)->name, 16);
@@ -1195,7 +1195,7 @@ extern "C" bool cDME_GetServerFromList(NetworkGameAddress* destination)
     }
     return found;
 }
-#undef D_005724A0 /* merge_units */
+#undef cDME_m_ListOfGames /* merge_units */
 #undef std_vector_tServerPtr_begin /* merge_units */
 #undef std_vector_tServerPtr_end /* merge_units */
 #undef cArray_tServerPtr_Iterator_ctor /* merge_units */
@@ -1231,14 +1231,14 @@ static inline void merge_flush_func_0042A640(void) {} /* merge_units */
 
 /* merge_units: begin func_0042A680 */
 #pragma push /* merge_units */
-#define g_DmeThreadId (*(int*)&g_DmeThreadId) /* merge_units */
+#define cThreadMgr_m_ThrID (*(int*)&cThreadMgr_m_ThrID) /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
 #if 0 /* merge_units */
-extern unsigned char g_DmeThreadExited;
+extern unsigned char gThread_Terminated;
 #endif /* merge_units */
-#define g_DmeThreadExited (*(unsigned char*)&g_DmeThreadExited) /* merge_units */
+#define gThread_Terminated (*(unsigned char*)&gThread_Terminated) /* merge_units */
 
 
 
@@ -1277,25 +1277,25 @@ extern "C" void cDME_StopUpdateThread(void)
 {
     EeThreadParam worker;
     EeThreadParam current;
-    ReferThreadStatus(g_DmeThreadId, &worker);
-    ReferThreadStatus(g_DmeMainThreadId, &current);
+    ReferThreadStatus(cThreadMgr_m_ThrID, &worker);
+    ReferThreadStatus(cThreadMgr_m_MainThrID, &current);
     if (worker.currentPriority <= current.currentPriority)
-        ChangeThreadPriority(g_DmeThreadId, 0);
-    g_DmeThreadStopRequest = 1;
-    int woken = iWakeupThread(g_DmeThreadId);
+        ChangeThreadPriority(cThreadMgr_m_ThrID, 0);
+    cThreadMgr_m_Die = 1;
+    int woken = iWakeupThread(cThreadMgr_m_ThrID);
     DelayThread(10);
-    if (woken == g_DmeThreadId) {
-        while ((g_DmeThreadExited != 0) ^ 1)
+    if (woken == cThreadMgr_m_ThrID) {
+        while ((gThread_Terminated != 0) ^ 1)
             DelayThread(10);
     }
-    g_DmeThreadStopRequest = 0;
-    D_00572528 = 0;
-    D_00572508 = 0;
-    g_DmeThreadExited = 0;
-    g_ProfileLockEnabled = 0;
+    cThreadMgr_m_Die = 0;
+    cThreadMgr_m_bRunning = 0;
+    cThreadMgr_m_Timer0InterruptCnt = 0;
+    gThread_Terminated = 0;
+    cTimerDisable_m_bEnable = 0;
 }
-#undef g_DmeThreadId /* merge_units */
-#undef g_DmeThreadExited /* merge_units */
+#undef cThreadMgr_m_ThrID /* merge_units */
+#undef gThread_Terminated /* merge_units */
 #undef ReferThreadStatus /* merge_units */
 #undef ChangeThreadPriority /* merge_units */
 #undef DelayThread /* merge_units */
@@ -1333,14 +1333,14 @@ int Net_ConnectGameByName();
 int Net_ConnectGameByName(); /* merge_units */
 
 #if 0 /* merge_units */
-extern signed char D_005721E0;
+extern signed char cDME_m_ErrStr;
 #endif /* merge_units */
-extern char D_005721E0 []; /* merge_units */
-#define D_005721E0 (*(signed char*)&D_005721E0) /* merge_units */
+extern char cDME_m_ErrStr []; /* merge_units */
+#define cDME_m_ErrStr (*(signed char*)&cDME_m_ErrStr) /* merge_units */
 
 
 
-extern signed char D_005721F0;
+extern signed char cDME_m_ErrMsg;
 extern signed char D_005723B0;
 #if 0 /* merge_units */
 extern signed char D_00572468;
@@ -1349,9 +1349,9 @@ extern char D_00572468 []; /* merge_units */
 #define D_00572468 (*(signed char*)&D_00572468) /* merge_units */
 
 #if 0 /* merge_units */
-extern signed char D_005724B0;
+extern signed char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(signed char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(signed char*)&cDME_m_CurrState) /* merge_units */
 
 
 
@@ -1368,9 +1368,9 @@ void Net_RetryConnect(void) { extern int NetGetTime(char *); /* merge_units */
     int screens;
 
     D_005723B0 = 0;
-    D_005721E0 = 0; /* clears the disconnect-reason string */
-    D_005724B0 = DME_STATE_CONNECTING;
-    D_005721F0 = 0;
+    cDME_m_ErrStr = 0; /* clears the disconnect-reason string */
+    cDME_m_CurrState = DME_STATE_CONNECTING;
+    cDME_m_ErrMsg = 0;
     if (Net_ConnectGameByName() == 0) {
         NetGetTime(&netTime);
         return;
@@ -1388,9 +1388,9 @@ void Net_RetryConnect(void) { extern int NetGetTime(char *); /* merge_units */
     g_DmeConnectRetries = 0;
     g_DmeConnectMaxRetries = 0;
 }
-#undef D_005721E0 /* merge_units */
+#undef cDME_m_ErrStr /* merge_units */
 #undef D_00572468 /* merge_units */
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042A780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042A780 */
@@ -1400,7 +1400,7 @@ static inline void merge_flush_func_0042A780(void) {} /* merge_units */
 #pragma cplusplus on
 namespace dme_connect {
 extern "C" {
-extern volatile unsigned char D_005723B0, D_005721E0, D_005721F0, D_005724B0;
+extern volatile unsigned char D_005723B0, cDME_m_ErrStr, cDME_m_ErrMsg, cDME_m_CurrState;
 }
 }
 extern "C" {
@@ -1414,9 +1414,9 @@ void cDME_ConnectToGame(int join)
     int ok;
     /* Keep the four flag stores in source order. */
     dme_connect::D_005723B0 = 0;
-    dme_connect::D_005721E0 = 0;
-    dme_connect::D_005721F0 = 0;
-    dme_connect::D_005724B0 = DME_STATE_CONNECTING;
+    dme_connect::cDME_m_ErrStr = 0;
+    dme_connect::cDME_m_ErrMsg = 0;
+    dme_connect::cDME_m_CurrState = DME_STATE_CONNECTING;
     if (join) {
         ok = Net_ConnectGame((void*)join);
         asm { .set reorder } /* barrier: keeps the pad nop before the else label */
@@ -1469,9 +1469,9 @@ typedef struct NetHostGameCfg {
 } NetHostGameCfg;
 unsigned int D_00494180[2] = { 0x4, 0x0 }; /* game port */
 #if 0 /* merge_units */
-extern unsigned char D_005724B0;
+extern unsigned char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 
 #if 0 /* merge_units */
 extern void DME_OnConnectResult(void);
@@ -1521,7 +1521,7 @@ static inline void MemClear_h5(void* d0, int n0) { int n = n0; void* dst = d0;
         .set reorder
     }
 }
-/* Hosts a new game; on success this machine becomes the host (D_005721C0).
+/* Hosts a new game; on success this machine becomes the host (cDME_m_bIsHost).
    Returns the network error code, 0 on success. */
 int Net_CreateGame(void)
 { extern void DME_OnConnectResult(void); extern void DME_OnClientConnect(void); extern void cDME_RemoteClientDisconnectCallback(void); /* merge_units */
@@ -1554,22 +1554,22 @@ int Net_CreateGame(void)
     if (err == 0) {
         err = NetHostPeerToPeer(&cfg, &out);
         if (err == 0) {
-            D_005721C0 = 1;
+            cDME_m_bIsHost = 1;
         } else {
-            D_005721A8 = out.handle;
-            D_005724B0 = DME_STATE_DISCONNECTED;
+            cDME_m_nConnectionIndex = out.handle;
+            cDME_m_CurrState = DME_STATE_DISCONNECTED;
         }
     }
     return err;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042A980(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042A980 */
 
 /* merge_units: begin func_0042AB00 */
 #pragma push /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 typedef struct NetJoinCfg {
     int unk00;
     int mode;
@@ -1669,22 +1669,22 @@ int Net_ConnectGame(void* addr)
     cfg.sess.unk28 = 0x1F40;
     err = NetConnect(&cfg, &out);
     if (err) {
-        D_005721A8 = out.handle;
-        D_005724B0 = DME_STATE_DISCONNECTED;
+        cDME_m_nConnectionIndex = out.handle;
+        cDME_m_CurrState = DME_STATE_DISCONNECTED;
         if (Gui_Canvas()) {
             GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 0, (int)D_004BF9B8);
         }
     }
     return err;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042AB00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042AB00 */
 
 /* merge_units: begin func_0042ACD0 */
 #pragma push /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 typedef struct NetJoinByNameCfg {
     int unk00;
     int mode;
@@ -1793,15 +1793,15 @@ int Net_ConnectGameByName(DmeGameAddress* host)
     cfg.sess.unk28 = 0x1F40;
     err = NetConnect(&cfg, &out);
     if (err) {
-        D_005721A8 = out.handle;
-        D_005724B0 = DME_STATE_DISCONNECTED;
+        cDME_m_nConnectionIndex = out.handle;
+        cDME_m_CurrState = DME_STATE_DISCONNECTED;
         if (Gui_Canvas()) {
             GuiWidget_SendMessage(Gui_Canvas(), Gui_Canvas(), 0x1E, 0, (int)D_004BF9B8);
         }
     }
     return err;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042ACD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042ACD0 */
@@ -1811,9 +1811,9 @@ static inline void merge_flush_func_0042ACD0(void) {} /* merge_units */
 #include "loose04_types.h"
 
 #if 0 /* merge_units */
-extern char D_005724B0;
+extern char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(char*)&cDME_m_CurrState) /* merge_units */
 
 
 
@@ -1821,18 +1821,18 @@ extern int NetRequestServersOnSubnet(void* callback);
 extern int NetUpdate(void);
 extern int cDME_SvrResponseCallback(int, int);
 
-/* Sets D_005724B0 to 3 and installs cDME_SvrResponseCallback via NetRequestServersOnSubnet; falls back to NetUpdate on failure. */
+/* Sets cDME_m_CurrState to 3 and installs cDME_SvrResponseCallback via NetRequestServersOnSubnet; falls back to NetUpdate on failure. */
 int cDME_CreateServerList(void) {
     int ret;
 
-    D_005724B0 = 3;
+    cDME_m_CurrState = 3;
     ret = NetRequestServersOnSubnet(cDME_SvrResponseCallback);
     if (ret == 0) {
         ret = NetUpdate();
     }
     return ret;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042AEC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042AEC0 */
@@ -1869,9 +1869,9 @@ extern char D_0057241B []; /* merge_units */
 #define D_0057241B (*(signed char*)&D_0057241B) /* merge_units */
 
 #if 0 /* merge_units */
-extern signed char D_005724B0;
+extern signed char cDME_m_CurrState;
 #endif /* merge_units */
-#define D_005724B0 (*(signed char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(signed char*)&cDME_m_CurrState) /* merge_units */
 
 
 
@@ -1903,13 +1903,13 @@ void cDME_Init(void) {
             if (NetInitialize(sp40, sp20) == 0) {
                 NetGetClientVersion(sp10);
                 if (NetSetBufferSize(0x6000, 0x6000) == 0) {
-                    D_005724B0 = 1;
+                    cDME_m_CurrState = 1;
                 }
             } else {
-                D_005724B0 = 2;
+                cDME_m_CurrState = 2;
             }
         } else {
-            D_005724B0 = 2;
+            cDME_m_CurrState = 2;
         }
     }
 }
@@ -1917,14 +1917,14 @@ void cDME_Init(void) {
 #undef D_00572419 /* merge_units */
 #undef D_0057241A /* merge_units */
 #undef D_0057241B /* merge_units */
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042AF00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042AF00 */
 
 /* merge_units: begin func_0042AFC0 */
 #pragma push /* merge_units */
-#define D_005724B0 (*(unsigned char*)&D_005724B0) /* merge_units */
+#define cDME_m_CurrState (*(unsigned char*)&cDME_m_CurrState) /* merge_units */
 extern int NetGetClientVersion(char* buffer);
 
 
@@ -1940,9 +1940,9 @@ void cDME_Init_PostLobby(void)
     char version[16];
     NetGetClientVersion(version);
     if (!NetSetBufferSize(0x6000, 0x6000))
-        D_005724B0 = 1;
+        cDME_m_CurrState = 1;
 }
-#undef D_005724B0 /* merge_units */
+#undef cDME_m_CurrState /* merge_units */
 static inline void merge_flush_func_0042AFC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042AFC0 */
@@ -2003,9 +2003,9 @@ union It42B { char** p; float f; bool operator==(const It42B& o) const { return 
 class Obj42B { public: VPAD32(a) VPAD16(b) VPAD8(c) VPAD4(d) VPAD1(e) virtual void Notify(int); };
 extern "C" {
 #if 0 /* merge_units */
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 #endif /* merge_units */
-#define D_005721D0 (*(unsigned char*)&D_005721D0) /* merge_units */
+#define cDME_m_bNetSync (*(unsigned char*)&cDME_m_bNetSync) /* merge_units */
 
 void* nGobjManager_GetGOBJAndNodeList(void);
 Vec42B* cObjList_cGOBJPtr_GetList(void* arr);
@@ -2021,7 +2021,7 @@ extern "C" void cDME_SetNetReady(void)
     void* arr;
     It42B it;
     It42B end;
-    D_005721D0 = 1;
+    cDME_m_bNetSync = 1;
     arr = nGobjManager_GetGOBJAndNodeList();
     GetEnd(&end, cObjList_cGOBJPtr_GetList(arr));
     {
@@ -2032,7 +2032,7 @@ extern "C" void cDME_SetNetReady(void)
     for (; it != end; ++it)
         ((Obj42B*)*it)->Notify(0);
 }
-#undef D_005721D0 /* merge_units */
+#undef cDME_m_bNetSync /* merge_units */
 static inline void merge_flush_func_0042B0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042B0C0 */
@@ -2073,21 +2073,21 @@ static inline void merge_flush_func_0042B1A0(void) {} /* merge_units */
 
 extern char D_005721B8;
 #if 0 /* merge_units */
-extern char D_005721C0;
+extern char cDME_m_bIsHost;
 #endif /* merge_units */
-#define D_005721C0 (*(char*)&D_005721C0) /* merge_units */
+#define cDME_m_bIsHost (*(char*)&cDME_m_bIsHost) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_005721D0;
+extern char cDME_m_bNetSync;
 #endif /* merge_units */
-#define D_005721D0 (*(char*)&D_005721D0) /* merge_units */
+#define cDME_m_bNetSync (*(char*)&cDME_m_bNetSync) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_005721D8;
+extern char cDME_m_bQuit;
 #endif /* merge_units */
-#define D_005721D8 (*(char*)&D_005721D8) /* merge_units */
+#define cDME_m_bQuit (*(char*)&cDME_m_bQuit) /* merge_units */
 
 #if 0 /* merge_units */
 extern char D_005723B8;
@@ -2096,9 +2096,9 @@ extern char D_005723B8;
 
 extern unsigned char D_005723F8;
 #if 0 /* merge_units */
-extern unsigned char D_00572400;
+extern unsigned char cDME_m_bPlayGame;
 #endif /* merge_units */
-#define D_00572400 (*(unsigned char*)&D_00572400) /* merge_units */
+#define cDME_m_bPlayGame (*(unsigned char*)&cDME_m_bPlayGame) /* merge_units */
 
 #if 0 /* merge_units */
 extern char D_00572408;
@@ -2173,7 +2173,7 @@ void Net_CleanupGame(void) {
 
 #endif
 void cDME_ExitGame(void) {
-    D_005721D8 = 0;
+    cDME_m_bQuit = 0;
 #if REGION_PAL
     D_pal_0057D440 = 0;
 #elif REGION_KOR
@@ -2181,14 +2181,14 @@ void cDME_ExitGame(void) {
 #else
     D_005723B8 = 0;
 #endif
-    D_005721A8 = -1;
+    cDME_m_nConnectionIndex = -1;
     D_00494180[0] = 4;
-    D_00494178 = -1;
+    cDME_m_nClientIndex = -1;
     D_00494198 = -1;
 #if REGION_PAL || REGION_KOR
     D_005723B8 = 0;
 #endif
-    D_005721C0 = 0;
+    cDME_m_bIsHost = 0;
     D_00572410 = 0;
     D_005723F0 = 0;
     D_00572418 = 0;
@@ -2204,20 +2204,20 @@ void cDME_ExitGame(void) {
 int cDME_Restart(void) {
     int ret;
 
-    D_005721D0 = 0;
+    cDME_m_bNetSync = 0;
     D_005723F8 = 0;
     D_00572408 = 1;
-    D_00572400 = 0;
+    cDME_m_bPlayGame = 0;
     D_00497540 = 0;
     ret = NetFreeAllObjects();
     D_005721B8 = 1;
     return ret;
 }
-#undef D_005721C0 /* merge_units */
-#undef D_005721D0 /* merge_units */
-#undef D_005721D8 /* merge_units */
+#undef cDME_m_bIsHost /* merge_units */
+#undef cDME_m_bNetSync /* merge_units */
+#undef cDME_m_bQuit /* merge_units */
 #undef D_005723B8 /* merge_units */
-#undef D_00572400 /* merge_units */
+#undef cDME_m_bPlayGame /* merge_units */
 #undef D_00572408 /* merge_units */
 #undef D_00572410 /* merge_units */
 #undef D_00572418 /* merge_units */
@@ -2405,9 +2405,9 @@ namespace mu_DME_42B5D0 { extern "C" unsigned int SoftFloat_DoubleToInt(int v); 
 
 void NetGetValidClientCount(int* out, int a);
 #if 0 /* merge_units */
-extern unsigned char D_00572400;
+extern unsigned char cDME_m_bPlayGame;
 #endif /* merge_units */
-#define D_00572400 (*(unsigned char*)&D_00572400) /* merge_units */
+#define cDME_m_bPlayGame (*(unsigned char*)&cDME_m_bPlayGame) /* merge_units */
 
 #if 0 /* merge_units */
 extern unsigned int D_00572428;
@@ -2415,17 +2415,17 @@ extern unsigned int D_00572428;
 #define D_00572428 (*(unsigned int*)&D_00572428) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00572538;
+extern int cThreadMgr_m_MillisecondTimer;
 #endif /* merge_units */
-#define D_00572538 (*(int*)&D_00572538) /* merge_units */
+#define cThreadMgr_m_MillisecondTimer (*(int*)&cThreadMgr_m_MillisecondTimer) /* merge_units */
 
 }
 
 static inline int HostCount_42B5D0(void)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int n;
-        NetGetValidClientCount(&n, D_005721A8);
+        NetGetValidClientCount(&n, cDME_m_nConnectionIndex);
         return n;
     }
     return 1;
@@ -2433,7 +2433,7 @@ static inline int HostCount_42B5D0(void)
 
 static inline unsigned int Now_42B5D0(void)
 {
-    int v = D_00572538;
+    int v = cThreadMgr_m_MillisecondTimer;
     int n = SoftFloat_IntToDouble(v);
     return SoftFloat_DoubleToInt(SoftFloat_DoubleSub(n, SoftFloat_DoubleMultiply((long long)0x3FB00000 << 0x20, SoftFloat_FloatToDouble((float)v))));
 }
@@ -2446,7 +2446,7 @@ static inline bool HasRoom_42B5D0(void)
 
 extern "C" bool DME_GameHasRoom(void)
 {
-    bool ok = !D_00572400 && !D_005723F8 && HasRoom_42B5D0();
+    bool ok = !cDME_m_bPlayGame && !D_005723F8 && HasRoom_42B5D0();
     if (ok) {
         unsigned int t = Now_42B5D0();
         if (D_00572428 < 0xFFFFFFE && D_00572428 < t)
@@ -2465,9 +2465,9 @@ extern "C" bool DME_GameHasRoom(void)
 #undef SoftFloat_DoubleMultiply /* merge_units */
 #undef SoftFloat_IntToDouble /* merge_units */
 #undef SoftFloat_DoubleToInt /* merge_units */
-#undef D_00572400 /* merge_units */
+#undef cDME_m_bPlayGame /* merge_units */
 #undef D_00572428 /* merge_units */
-#undef D_00572538 /* merge_units */
+#undef cThreadMgr_m_MillisecondTimer /* merge_units */
 static inline void merge_flush_DME_42B5D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end DME_42B5D0 */

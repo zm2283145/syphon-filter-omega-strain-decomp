@@ -274,7 +274,7 @@ typedef struct R1E0 {
     unsigned int tbp[5];
     int cur;
 } R1E0;
-extern char D_00537F80[];
+extern char gDmaMan[];
 #if 0 /* merge_units */
 extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
 #endif /* merge_units */
@@ -284,7 +284,7 @@ void* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void*, int, int, int, 
 void XLib_ClearZBuffer(R1E0* o)
 { extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); /* merge_units */
     unsigned int tbp = o->tbp[o->cur];
-    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);
+    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 8, 0, 1);
 #if REGION_KOR
     q[0].lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
     q[0].hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
@@ -341,16 +341,16 @@ typedef struct R370 {
 } R370;
 extern "C" {
 #if 0 /* merge_units */
-extern u64_t D_004BC1B0[];
+extern u64_t XLib_alphaBlendModes[];
 #endif /* merge_units */
-extern char D_004BC1B0 []; /* merge_units */
-#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */
+extern char XLib_alphaBlendModes []; /* merge_units */
+#define XLib_alphaBlendModes (*(u64_t (*)[])&XLib_alphaBlendModes) /* merge_units */
 
 }
 
 extern "C" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int flag, int idx)
 {
-    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 12, 0, 1);
+    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 12, 0, 1);
 #if REGION_KOR
     q[0].lo = 0x11000000ULL | ((u64_t)0x5000000C << 32);
     q[0].hi = 0x800BULL | ((u64_t)0x10000000 << 32);
@@ -363,7 +363,7 @@ extern "C" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int fla
     q[6].hi = 1; q[7].lo = 0x1A;
     q[7].hi = 0x4E; q[8].lo = 0;
     q[8].hi = (u64_t)rgba[0] | ((u64_t)rgba[1] << 8) | ((u64_t)rgba[2] << 16) | ((u64_t)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q[9].lo = 1;
-    q[9].hi = D_004BC1B0[idx]; q[10].lo = 0x42;
+    q[9].hi = XLib_alphaBlendModes[idx]; q[10].lo = 0x42;
     q[10].hi = (u64_t)((0x800 - ((unsigned int)w >> 1)) << 4) | ((u64_t)((0x800 - ((unsigned int)h >> 1)) << 4) << 16); q[11].lo = 5;
     q[11].hi = (u64_t)((((unsigned int)w >> 1) + 0x800) << 4) | ((u64_t)((((unsigned int)h >> 1) + 0x800) << 4) << 16); q[12].lo = 5;
 #else
@@ -379,14 +379,14 @@ extern "C" void XLib_ClearActiveBuffer(R370* o, int w, int h, int* rgba, int fla
     q->hi = 1; q++; q->lo = 0x1A;
     q->hi = 0x4E; q++; q->lo = 0;
     q->hi = (u64_t)rgba[0] | ((u64_t)rgba[1] << 8) | ((u64_t)rgba[2] << 16) | ((u64_t)rgba[3] << 24) | ((u64_t)0x3F800000 << 32); q++; q->lo = 1;
-    q->hi = D_004BC1B0[idx]; q++; q->lo = 0x42;
+    q->hi = XLib_alphaBlendModes[idx]; q++; q->lo = 0x42;
     q->hi = (u64_t)((0x800 - ((unsigned int)w >> 1)) << 4) | ((u64_t)((0x800 - ((unsigned int)h >> 1)) << 4) << 16); q++; q->lo = 5;
     q->hi = (u64_t)((((unsigned int)w >> 1) + 0x800) << 4) | ((u64_t)((((unsigned int)h >> 1) + 0x800) << 4) << 16); q++; q->lo = 5;
 #endif
     o->ready = 1;
 }
 #undef cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 static inline void merge_flush_func_0037A370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0037A370 */
@@ -414,7 +414,7 @@ typedef struct R5C0 {
 void XLib_ClearScreen_void(R5C0* o)
 { extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e); /* merge_units */
     unsigned int tbp = o->tbp[o->cur];
-    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 8, 0, 1);
+    GsQ* q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 8, 0, 1);
 #if REGION_KOR
     q[0].lo = 0x11000000ULL | ((u64_t)0x50000008 << 32);
     q[0].hi = 0x8007ULL | ((u64_t)0x10000000 << 32);
@@ -535,7 +535,7 @@ void XLib_NextFrameSlave(GsCtx37A750* c)
     while ((*(volatile int*)0x1000A000 & 0x100) || (*(volatile int*)0x10003020 & 0xC00))
         ;
     cTexMan_TermTextureStream(c->dev);
-    cDmaMan_NextFrame(D_00537F80);
+    cDmaMan_NextFrame(gDmaMan);
     XLib_DeferDeleteDmaData(c, 0);
     c->buf ^= 1;
     XLib_NextPrimFrame(c);
@@ -745,7 +745,7 @@ void XLib_NextFrame(GsCtx37A9F0* c)
         g_TimerAccum = 0;
     }
     cTexMan_TermTextureStream(c->dev);
-    cDmaMan_NextFrame(D_00537F80);
+    cDmaMan_NextFrame(gDmaMan);
     XLib_DeferDeleteDmaData(c, 0);
     XLib_NextPrimFrame(c);
     c->buf ^= 1;
@@ -846,7 +846,7 @@ void std_list_deleter_tDataDelRec_erase_listdeleter(EraseFileNode** result, Eras
 namespace mu_func_0037B0C0 { extern "C" int std_list_deleter_tDataDelRec_erase_listdeleter(...); } /* merge_units */
 #define std_list_deleter_tDataDelRec_erase_listdeleter mu_func_0037B0C0::std_list_deleter_tDataDelRec_erase_listdeleter /* merge_units */
               
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 #pragma inline_depth(10)
 static inline int ite0(char *l) { int r; std_list_deleter_tDataDelRec_generic_iterator_ctor(&r, std_list_deleter_tDataDelRec_tail(l)); return r; }
@@ -1174,9 +1174,9 @@ typedef struct RB810 {
     u64_t f10E8;
 } RB810;
 #if 0 /* merge_units */
-extern u64_t D_004BC1B0[];
+extern u64_t XLib_alphaBlendModes[];
 #endif /* merge_units */
-#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(u64_t (*)[])&XLib_alphaBlendModes) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1230,7 +1230,7 @@ void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int t
     if (o->f1060 != -1) {
         n += 2;
     }
-    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, n + 2, 0, 1);
+    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, n + 2, 0, 1);
     q->lo = 0x11000000;
     q->hi = 0x300002EULL | ((u64_t)0x20001E9 << 32);
     q++;
@@ -1242,7 +1242,7 @@ void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int t
     q->hi = XLib_GetPrimEnv(o); q++; q->lo = 0x1B;
     q->hi = XLib_GetPixelEnv(o); q++; q->lo = 0x47;
     q->hi = o->f124; q++; q->lo = 0x46;
-    if (o->f10E8 == D_004BC1B0[0]) {
+    if (o->f10E8 == XLib_alphaBlendModes[0]) {
         q->hi = (long long)o->f160 | ((long long)o->f164 << 8) | ((long long)o->f168 << 16); q++;
     } else {
         q->hi = 0; q++;
@@ -1257,15 +1257,15 @@ void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int t
         q->hi = *cTexMan_GetTEX1_1(XLib_GetTexMan(o), o->f1060); q++; q->lo = 0x14;
         o->f1060 = -1;
     }
-    cDmaMan_EndChain_int(D_00537F80, 1);
-    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 0xE, 0, 1);
+    cDmaMan_EndChain_int(gDmaMan, 1);
+    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 0xE, 0, 1);
     q->lo = 0x11000000ULL | ((u64_t)0x5000000E << 32);
     q->hi = 0x800DULL | ((u64_t)0x10000000 << 32);
     q++;
     q->lo = 0xE;
     q->hi = 1; q++; q->lo = 0x1A;
     q->hi = 0x31001; q++; q->lo = 0x47;
-    q->hi = D_004BC1B0[ai]; q++; q->lo = 0x42;
+    q->hi = XLib_alphaBlendModes[ai]; q++; q->lo = 0x42;
     q->hi = 0; q++; q->lo = 0x3F;
     q->hi = 0x60; q++; q->lo = 0x14;
     q->hi = (u64_t)(unsigned int)(fbp << 5) | ((u64_t)(fbw >> 6) << 14) | ((u64_t)(unsigned int)psm << 20) | 0xAA8000000ULL; q++; q->lo = 6;
@@ -1283,14 +1283,14 @@ void XLib_FullScreenSprite(RB810 *o, int *rgba, int fbp, unsigned int fbw, int t
 #endif
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 static inline void merge_flush_func_0037B810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0037B810 */
 
 /* merge_units: begin func_0037BD40 */
 #pragma push /* merge_units */
-#define D_004BC1B0 (*(u64_t (*)[])&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(u64_t (*)[])&XLib_alphaBlendModes) /* merge_units */
 #if !REGION_KOR /* func_0037BD40: the Korean build compiles this with default propagation */
 #pragma opt_propagation off
 #endif /* !REGION_KOR (func_0037BD40) */
@@ -1392,7 +1392,7 @@ void XLib_FrameBuffToUserEnv(RB810_0037BD40 *o, int ai)
     if (o->f1060 != -1) {
         n += 2;
     }
-    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, n + 2, 0, 1);
+    q = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, n + 2, 0, 1);
     q->lo = 0x11000000;
     q->hi = 0x300002EULL | ((u64_t)0x20001E9 << 32);
     q++;
@@ -1404,7 +1404,7 @@ void XLib_FrameBuffToUserEnv(RB810_0037BD40 *o, int ai)
     q->hi = XLib_GetPrimEnv(o); q++; q->lo = 0x1B;
     q->hi = XLib_GetPixelEnv(o); q++; q->lo = 0x47;
     q->hi = o->f124; q++; q->lo = 0x46;
-    if (o->f10E8 == D_004BC1B0[0]) {
+    if (o->f10E8 == XLib_alphaBlendModes[0]) {
         q->hi = (long long)o->f160 | ((long long)o->f164 << 8) | ((long long)o->f168 << 16); q++;
     } else {
         q->hi = 0; q++;
@@ -1419,8 +1419,8 @@ void XLib_FrameBuffToUserEnv(RB810_0037BD40 *o, int ai)
         q->hi = *cTexMan_GetTEX1_1(XLib_GetTexMan(o), o->f1060); q++; q->lo = 0x14;
         o->f1060 = -1;
     }
-    cDmaMan_EndChain_int(D_00537F80, 1);
-    r = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 0x11, 0, 1);
+    cDmaMan_EndChain_int(gDmaMan, 1);
+    r = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 0x11, 0, 1);
     r->lo = 0x11000000ULL | ((u64_t)0x50000011 << 32);
     r->hi = 0x8010ULL | ((u64_t)0x10000000 << 32);
     r++;
@@ -1430,7 +1430,7 @@ void XLib_FrameBuffToUserEnv(RB810_0037BD40 *o, int ai)
     r->hi = (u64_t)(unsigned int)x0 | ((u64_t)(unsigned int)y0 << 32); r++; r->lo = 0x19;
     r->hi = ((long long)(cUserFrameEnv_GetWidth(sub) - 1) << 16) | ((long long)(cUserFrameEnv_GetHeight(sub) - 1) << 48); r++; r->lo = 0x41;
     r->hi = 0x31001; r++; r->lo = 0x48;
-    r->hi = D_004BC1B0[(long long)ai]; r++; r->lo = 0x43;
+    r->hi = XLib_alphaBlendModes[(long long)ai]; r++; r->lo = 0x43;
     r->hi = 0; r++; r->lo = 0x3F;
     r->hi = 0x60; r++; r->lo = 0x15;
     r->hi = (u64_t)(unsigned int)(tbp << 5) | ((long long)(o->w >> 6) << 14) | ((long long)o->psm << 20) | 0xAA8000000ULL; r++; r->lo = 7;
@@ -1445,7 +1445,7 @@ void XLib_FrameBuffToUserEnv(RB810_0037BD40 *o, int ai)
     cUserFrameEnv_Deactivate(sub, 1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 static inline void merge_flush_func_0037BD40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0037BD40 */
@@ -1476,11 +1476,11 @@ typedef struct R7C350 {
     int dirty;                  /* 0x10E4 */
     u64_t alpha;                /* 0x10E8 */
 } R7C350;
-extern char g_LightMgr[];
+extern char gLightMan[];
 #if 0 /* merge_units */
-extern u64_t D_004BC1B0;
+extern u64_t XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(u64_t*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(u64_t*)&XLib_alphaBlendModes) /* merge_units */
 
 
 
@@ -1547,7 +1547,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
     }
     f = (self->baseFlags | extra) & 0xBFFFFFFF;
     if (f & 0x80000) {
-        self->alpha = D_004BC1B0;
+        self->alpha = XLib_alphaBlendModes;
         self->alphaFix = 1;
         self->fog = 0;
         if (self->restore) {
@@ -1560,7 +1560,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
         }
         {
             int one = 1;
-            q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, one, one, n + 2, 0, one);
+            q = (GsQ*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, one, one, n + 2, 0, one);
         }
         q->lo = 0x11000000;
         q->hi = 0x300002E | ((u64_t)0x20001E9 << 32);
@@ -1581,7 +1581,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
         q->hi = self->alphaFix;
         q++;
         q->lo = 0x46;
-        if (self->alpha == D_004BC1B0) {
+        if (self->alpha == XLib_alphaBlendModes) {
             q->hi = (long long)self->fogR | ((long long)self->fogG << 8) | ((long long)self->fogB << 16);
             q++;
         } else {
@@ -1611,7 +1611,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
             q->lo = 0x14;
             self->tex = -1;
         }
-        cDmaMan_EndChain_int(D_00537F80, 1);
+        cDmaMan_EndChain_int(gDmaMan, 1);
         if ((f & 0x80) || (f & 0x100)) {
             if (!(rq & 0x10)) {
                 f &= ~0x180;
@@ -1621,7 +1621,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
             f |= 0x40000000;
         }
         if (f & 0x10) {
-            cLightMan_Update(g_LightMgr, 0x17, 3, mdl);
+            cLightMan_Update(gLightMan, 0x17, 3, mdl);
         }
         self->dirty = 0;
     } else {
@@ -1675,7 +1675,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
         }
         if (f & 0x10) {
             unsigned int m = lights | 4;
-            cLightMan_Update(g_LightMgr, m, m, mdl);
+            cLightMan_Update(gLightMan, m, m, mdl);
             if (!D_00537E50) {
                 f &= ~0x10;
             }
@@ -1684,7 +1684,7 @@ unsigned int XLib_SetModelContext(R7C350* r, void* model0, unsigned int req0, un
     }
     return f;
 }
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 static inline void merge_flush_func_0037C350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0037C350 */
@@ -1848,19 +1848,19 @@ struct XLib_0037C870 {
 
 extern "C" {
 extern u32* D_005381C8;
-extern char D_00538080[];
+extern char gVU1Man[];
 extern W4 D_00537F30;
 extern W4 D_00537E70[];
 extern int D_00554F00;
 extern int* D_00554EFC;
-extern ShadowMan D_00543790;
+extern ShadowMan gShadowMan;
 extern V_0037C870 D_00537D90;
 extern u_long128 D_00493330;
 extern IV D_005381D0;
 #if 0 /* merge_units */
-extern U64 D_004BC1B0;
+extern U64 XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(U64*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(U64*)&XLib_alphaBlendModes) /* merge_units */
 
 
 u32* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(void*, int, int, int, int);
@@ -2094,7 +2094,7 @@ static inline void RestoreFrameEnv(XLib_0037C870* c)
 }
 static inline void SendGSRegs(tGSReg* regs, int n)
 {
-    U64* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 4, 0, 1);
+    U64* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 4, 0, 1);
     *p++ = 0x11000000 | ((U64)0x50000003 << 32);
     *p++ = 0x8002 | ((U64)0x10000000 << 32);
     *p++ = 0xE;
@@ -2116,7 +2116,7 @@ static inline void FlushContext(XLib_0037C870* self)
     }
     n = 9;
     if (self->activeTID != -1) n += 2;
-    p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, n + 2, 0, 1);
+    p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, n + 2, 0, 1);
     *p++ = 0x11000000;
     *p++ = 0x300002E | ((U64)0x20001E9 << 32);
     *p++ = 0x1000404 | ((U64)(u32)((n + 1) | 0x50000000) << 32);
@@ -2130,7 +2130,7 @@ static inline void FlushContext(XLib_0037C870* self)
     *p++ = 0x47;
     *p++ = self->colClamp;
     *p++ = 0x46;
-    if (self->alphaReg == D_004BC1B0) {
+    if (self->alphaReg == XLib_alphaBlendModes) {
         *p++ = (long long)self->fogR | ((long long)self->fogG << 8) | ((long long)self->fogB << 16);
     } else {
         *p++ = 0;
@@ -2151,7 +2151,7 @@ static inline void FlushContext(XLib_0037C870* self)
         *p++ = 0x14;
         self->activeTID = -1;
     }
-    cDmaMan_EndChain_int(D_00537F80, 1);
+    cDmaMan_EndChain_int(gDmaMan, 1);
 }
 
 namespace mu_func_0037C870 { extern "C" /* merge_units */
@@ -2179,7 +2179,7 @@ void XLib_ApplyContext(XLib_0037C870* self, u32 flags)
     drawParms = 0;
     matUsed = 0;
     lqwc = 0;
-    D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
+    D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 0);
     Add32V(0x11000000);
     Add32(0);
     if (flags & 0x40000) {
@@ -2203,12 +2203,12 @@ void XLib_ApplyContext(XLib_0037C870* self, u32 flags)
     }
     if (D_00554F04) {
         vu1Addr = 0xF;
-        AddV4_9(vu1Addr, &D_00543790.lightDir);
+        AddV4_9(vu1Addr, &gShadowMan.lightDir);
         vu1Addr++;
         xForm = ((XFHolder*)D_00554EFC[0])->xf;
         count = D_00554F04;
         for (s = 0; s < count; s++) {
-            shadow = &D_00543790.shadows[D_00554EFC[D_00554F00 + s + 1]];
+            shadow = &gShadowMan.shadows[D_00554EFC[D_00554F00 + s + 1]];
             if (xForm) {
                 Mul44(&xFormMat, &shadow->smat, xForm->GetMatrix());
                 matUsed = &xFormMat;
@@ -2277,7 +2277,7 @@ void XLib_ApplyContext(XLib_0037C870* self, u32 flags)
     drawParmsVec.w = 0;
     AddV4_9(0, &drawParmsVec);
     while ((u32)D_005381C8 & 0xF) Add32(0);
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, D_005381C8);
     self->tme = (flags & 1) != 0;
     self->fge = (flags & 0x80) != 0;
     self->aa1 = (flags & 0x200) != 0;
@@ -2319,12 +2319,12 @@ void XLib_ApplyContext(XLib_0037C870* self, u32 flags)
         }
     }
     FlushContext(self);
-    cVU1Man_SetView(D_00538080);
+    cVU1Man_SetView(gVU1Man);
     self->lastContext = flags;
 }
 } /* merge_units */
 #define XLib_ApplyContext mu_func_0037C870::XLib_ApplyContext /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc /* merge_units */
 #undef XLib_UpdateRenderFrameEnv /* merge_units */
 #undef XLib_GetPrimEnv /* merge_units */
@@ -2640,7 +2640,7 @@ extern "C" void Renderer_Teardown(S_0037E320* self)
 {
     int i;
     if (self->flags == -1) return;
-    cDmaMan_Reset(D_00537F80);
+    cDmaMan_Reset(gDmaMan);
     if (!(self->flags & 8)) {
         for (i = 0; i < 6; i++) {
             E1_0037E320* e = &self->e1[i];
@@ -2815,9 +2815,9 @@ extern "C" {
 void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, int zDepth, unsigned int modeFlags, int maxVerts, int maxStrips);
 extern char D_004BC208[], D_004BC218[], D_004BC228[], D_004BC238[], D_004BC248[], D_004BC258[];
 #if 0 /* merge_units */
-extern u_long D_004BC1B0;
+extern u_long XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(u_long*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(u_long*)&XLib_alphaBlendModes) /* merge_units */
 
 
 
@@ -3049,7 +3049,7 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
     self->pixenv.prmodecont = 0;
     self->pixenv.colClamp = 1;
     self->pixenv.texClamp = 0;
-    self->alphaReg = D_004BC1B0;
+    self->alphaReg = XLib_alphaBlendModes;
     SetFogColor(self, 0.0f, 0.0f, 0.0f);
     int dimx[16] = {0};
     self->screen.dthe = 0;
@@ -3108,7 +3108,7 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
     self->maxUsedFrameStrips = 0;
     XLib_NextPrimFrame(self);
     XLib_NextPrimFrame(self);
-    self->alphaReg = D_004BC1B0;
+    self->alphaReg = XLib_alphaBlendModes;
     SetBGColor(self, 0.0f, 0.0f, 0.0f);
     self->frameTime = 0.0f;
     if (!(self->displayFlags & 8)) {
@@ -3117,7 +3117,7 @@ void XLib_Init(XLib_0037E780* self, int scrWidth, int scrHeight, int scrDepth, i
         *(volatile unsigned int*)0x10003C20 = 6;
     }
 }
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef Renderer_Teardown /* merge_units */
 #undef XLib_InitScreenSpace /* merge_units */
 #undef XLib_CalcVramAddrs /* merge_units */

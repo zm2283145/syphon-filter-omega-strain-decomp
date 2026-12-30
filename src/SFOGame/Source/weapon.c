@@ -201,7 +201,7 @@ extern int g_WeaponDatabase;
 
 
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 #if 0 /* merge_units */
 Db_FB90* cWeaponDB_GetEntry(int db, int id);
@@ -276,7 +276,7 @@ void cWeapon_Reload(W_FB90* self)
         cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, db->snd, 0, 0);
         cPlaySoundMsg_ctor_cSndFxR(&snd, &req, self->owner);
         snd.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
         snd.vt = D_004DAE30;
         cFileMan_dtor(&snd.s114, -1);
         cFileMan_dtor(&snd.s78, -1);
@@ -365,9 +365,9 @@ extern "C" void cWeapon_AddShotStat(S_FE80* self, int hit)
         if (r && r->IsLocal())
             local = 1;
         if (local && self->own->f14) {
-            cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 9, 1);
+            cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 9, 1);
             if (hit)
-                cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 0xB, 1);
+                cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 0xB, 1);
         }
     }
 }
@@ -514,28 +514,28 @@ typedef struct Ev2 { void* vt; char pad[0x30 - 4]; } Ev2;
 
 extern "C" {
 #if 0 /* merge_units */
-extern void* g_Game;
+extern void* gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(void **)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(void **)&gGameSystem) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int D_004EE5C0;
+extern int cAISoundSystem_name;
 #endif /* merge_units */
-extern char D_004EE5C0 []; /* merge_units */
-#define D_004EE5C0 (*(int*)&D_004EE5C0) /* merge_units */
+extern char cAISoundSystem_name []; /* merge_units */
+#define cAISoundSystem_name (*(int*)&cAISoundSystem_name) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int D_004D92A0;
+extern int nMSGGAME_cAISoundSystemMessage_vtable;
 #endif /* merge_units */
-extern char D_004D92A0 []; /* merge_units */
-#define D_004D92A0 (*(int*)&D_004D92A0) /* merge_units */
+extern char nMSGGAME_cAISoundSystemMessage_vtable []; /* merge_units */
+#define nMSGGAME_cAISoundSystemMessage_vtable (*(int*)&nMSGGAME_cAISoundSystemMessage_vtable) /* merge_units */
 
 
 
@@ -549,10 +549,10 @@ extern char D_004DAE30 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_004E0840;
+extern int nMSGLIB_cCharActionMsg_vtable;
 #endif /* merge_units */
-extern char D_004E0840 []; /* merge_units */
-#define D_004E0840 (*(int*)&D_004E0840) /* merge_units */
+extern char nMSGLIB_cCharActionMsg_vtable []; /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(int*)&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -565,10 +565,10 @@ extern int D_004D91E0;
 
 
 #if 0 /* merge_units */
-extern int g_ActorActionMsgClass;
+extern int nMSGLIB_cCharActionMsg_mName;
 #endif /* merge_units */
-extern char g_ActorActionMsgClass []; /* merge_units */
-#define g_ActorActionMsgClass (*(int*)&g_ActorActionMsgClass) /* merge_units */
+extern char nMSGLIB_cCharActionMsg_mName []; /* merge_units */
+#define nMSGLIB_cCharActionMsg_mName (*(int*)&nMSGLIB_cCharActionMsg_mName) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -588,9 +588,9 @@ extern char D_0049B1D0 []; /* merge_units */
 extern float D_00489C28;
 extern float D_00489C30;
 extern float D_00489C50;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 #if 0 /* merge_units */
 extern WDef* cWeaponDB_GetEntry(void*, int);
@@ -785,12 +785,12 @@ static inline void LaunchAt(void* proj, VObj* tgt) {
 static inline void SendReload(Wpn* self) {
     Ev2 ev;
     Ev2* p = &ev;
-    cMessage_ctor_cMessageNameR(p, &g_ActorActionMsgClass);
-    p->vt = &D_004E0840;
+    cMessage_ctor_cMessageNameR(p, &nMSGLIB_cCharActionMsg_mName);
+    p->vt = &nMSGLIB_cCharActionMsg_vtable;
     *(int*)(p->pad + 0x20) = 0x3C;
     *(unsigned char*)(p->pad + 0x24) = 0;
     QueueMessage_cMessageR_cSystemP_int(p, self->actor, 0);
-    ev.vt = &D_004E0840;
+    ev.vt = &nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(p, 0);
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
@@ -807,10 +807,10 @@ static inline void SendOut(Wpn* self, Slot* slot) {
 static inline bool IsMul(int a, int b) { return !(a % b); }
 static inline void SendNoise(Wpn* self, WDef* def) {
     Ev ev;
-    void* svc = cSystemContainer_GetSystem(&g_Game, &D_004EE5C0);
+    void* svc = cSystemContainer_GetSystem(&gGameSystem, &cAISoundSystem_name);
     cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(&ev, self->actor->xC, 1.0f, def->xB8, 4);
     QueueMessage_cMessageR_cSystemP_int(&ev, svc, 0);
-    ev.vt = &D_004D92A0;
+    ev.vt = &nMSGGAME_cAISoundSystemMessage_vtable;
     cMessage_dtor(&ev, 0);
 }
 extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsigned char quiet, unsigned char alt) {
@@ -860,7 +860,7 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
             cSndFx_ctor_int_charP_cGOBJP_int(req, loud, snd, 0, 0);
             cPlaySoundMsg_ctor_cSndFxR(sev, req, self->actor);
             sev[0x20] = 1;
-            QueueMessage_cMessageR_cSystemP_int(sev, &g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(sev, &gGameSystem, 0);
             if (once) {
                 self->xC4[self->hand] = def->name;
                 self->xCC[self->hand] = def->kind == 8 ? 0.0f : 0.5f;
@@ -939,10 +939,10 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
             }
             if (def->xD4 == 2 || def->xD4 == 1) {
                 void* proj;
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 proj = cMemMan_Allocate(0, 0x130, &D_0049B1D0, 0xB12);
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (proj) proj = cGrenade_ctor(proj, self->actor, &shot, def);
                 if (!tgt || quiet) {
@@ -1018,7 +1018,7 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
                     unsigned char pl = 0;
                     VObj* c = self->actor->ctl;
                     if (c && c->f54()) pl = 1;
-                    if (pl && !g_IsMultiplayer) {
+                    if (pl && !cDME_m_bIsMultiplayer) {
                         SendOut(self, slot);
                     }
                 }
@@ -1032,13 +1032,13 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
     }
     return fired;
 }
-#undef g_Game /* merge_units */
-#undef D_004EE5C0 /* merge_units */
-#undef D_004D92A0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef cAISoundSystem_name /* merge_units */
+#undef nMSGGAME_cAISoundSystemMessage_vtable /* merge_units */
 #undef D_004DAE30 /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 #undef D_004D91E0 /* merge_units */
-#undef g_ActorActionMsgClass /* merge_units */
+#undef nMSGLIB_cCharActionMsg_mName /* merge_units */
 #undef g_OutOfAmmoMsgClass /* merge_units */
 #undef D_0049B1D0 /* merge_units */
 #undef cWeaponDB_GetEntry /* merge_units */
@@ -1068,7 +1068,7 @@ static inline void merge_flush_func_0013FF40(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cCharActionMsg_dtor, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cCharActionMsg_dtor, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00140D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00140D40 */
@@ -1082,11 +1082,11 @@ extern "C" {
 extern "C" void Event_PackHeader();
 extern "C" void cMessage_getSOBJClassId();
 extern "C" void cAISoundSystemGOBJMessage_Clone();
-extern void * const D_004D92C0[];
+extern void * const nMSGGAME_cAISoundSystemGOBJMessage_vtable[];
 #if 0 /* merge_units */
-extern char D_004D92A0[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 #endif /* merge_units */
-#define D_004D92A0 (*(char (*)[])&D_004D92A0) /* merge_units */
+#define nMSGGAME_cAISoundSystemMessage_vtable (*(char (*)[])&nMSGGAME_cAISoundSystemMessage_vtable) /* merge_units */
 
 
 
@@ -1101,9 +1101,9 @@ namespace mu_func_00140DA0 { extern "C" void* cMessage_dtor(void* self, short de
 extern "C" Vtable2Object* cAISoundSystemGOBJMessage_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D92C0);
+        self->vtable = ((char*)nMSGGAME_cAISoundSystemGOBJMessage_vtable);
         if (self) {
-            self->vtable = D_004D92A0;
+            self->vtable = nMSGGAME_cAISoundSystemMessage_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -1111,9 +1111,9 @@ extern "C" Vtable2Object* cAISoundSystemGOBJMessage_dtor(Vtable2Object* self, sh
     }
     return self;
 }
-void * const D_004D92C0[8] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystemGOBJMessage_dtor, (void*)cAISoundSystemGOBJMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cAISoundSystemGOBJMessage_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystemGOBJMessage_dtor, (void*)cAISoundSystemGOBJMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004D92A0 /* merge_units */
+#undef nMSGGAME_cAISoundSystemMessage_vtable /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00140DA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1376,15 +1376,15 @@ struct W_1300 { char pad[0x48]; unsigned char kind; char pad49[0xA7]; unsigned c
 struct S_1300 { int pad0; Slot_1300 slots[8]; unsigned char cur; char pad85[3]; Own_1300* own; };
 extern "C" {
 #if 0 /* merge_units */
-extern char g_ActorActionMsgClass[];
+extern char nMSGLIB_cCharActionMsg_mName[];
 #endif /* merge_units */
-#define g_ActorActionMsgClass (*(char (*)[])&g_ActorActionMsgClass) /* merge_units */
+#define nMSGLIB_cCharActionMsg_mName (*(char (*)[])&nMSGLIB_cCharActionMsg_mName) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 extern char D_004F27F0[];
@@ -1423,12 +1423,12 @@ extern "C" int cWeapon_ReloadIfOutOfAmmo(S_1300* self)
         W_1300* w = cWeaponDB_GetEntry(g_WeaponDatabase, s->id);
         if (!w->fF0 && !s->f8) {
             if (s->count > 0) {
-                cMessage_ctor_cMessageNameR(&e, g_ActorActionMsgClass);
+                cMessage_ctor_cMessageNameR(&e, nMSGLIB_cCharActionMsg_mName);
                 e.f28 = 0;
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 e.id = 0x3C;
                 QueueMessage_cMessageR_cSystemP_int(&e, self->own, 0);
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(&e, 0);
                 return 1;
             }
@@ -1453,7 +1453,7 @@ extern "C" int cWeapon_ReloadIfOutOfAmmo(S_1300* self)
                     if (preset) {
                         cPlaySoundMsg_ctor_cSndFxR(&se, preset, self->own);
                         se.f20 = 1;
-                        QueueMessage_cMessageR_cSystemP_int(&se, g_Game, 0);
+                        QueueMessage_cMessageR_cSystemP_int(&se, gGameSystem, 0);
                         se.vt = D_004DAE30;
                         cFileMan_dtor(se.f114, -1);
                         cFileMan_dtor(se.f78, -1);
@@ -1466,8 +1466,8 @@ extern "C" int cWeapon_ReloadIfOutOfAmmo(S_1300* self)
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_ActorActionMsgClass /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_mName /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 #undef cWeaponDB_GetEntry /* merge_units */
 #undef cMessage_dtor /* merge_units */
 static inline void merge_flush_func_00141300(void) {} /* merge_units */
@@ -1538,7 +1538,7 @@ struct WList { int x0; int list; int x8; };
 struct Self { char pad[0x88]; Actor* actor; };
 extern "C" {
 extern WList D_004F78DC;
-extern int g_HumanActorClassKey[];
+extern int cHuman_mSubclassId[];
 extern float D_00489D80;
 extern float D_00489D88;
 extern float D_00489D90;
@@ -1567,7 +1567,7 @@ void GetTargetAngle_cHumanP_cGOBJP_cEulerAngleTP(Actor* a, Actor* b, E* out);
 }
 static inline WIt2 WBegin(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)->next); return r; }
 static inline WIt2 WEnd(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)); return r; }
-static inline int Team() { int* p = g_HumanActorClassKey; return *p; }
+static inline int Team() { int* p = cHuman_mSubclassId; return *p; }
 static inline bool CtrlBusy(Actor* a) { bool r = false; if (a->ctrl && a->ctrl->Test()) r = true; return r; }
 static inline bool Downed(Actor* a) { bool r; unsigned char s = a->State(); r = true; if (s != 3 && s != 2) r = false; return r; }
 static inline const V& Zero()
@@ -1716,7 +1716,7 @@ public:
 struct Slot_00141880 { int a; int b; int id; int c; };
 struct Self_00141880 { Slot_00141880 slots[8]; int pad80; unsigned char cur; char pad85[3]; Actor_00141880* actor; };
 extern "C" {
-extern char g_LosCheckService[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 extern unsigned char g_DoKnifeDmg;
 }
 extern "C" {
@@ -1757,7 +1757,7 @@ extern "C" void Melee_ApplyHit(Self_00141880* self, Actor_00141880* target, int 
     if (CtrlBusy_00141880(target)) return;
     V from(self->actor->GetPos());
     V d(Sub_00141880(target->GetPos(), from));
-    void* mgr = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+    void* mgr = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
     Hit hit;
     Query q;
     if ((unsigned char)cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(mgr, &hit, &q, &from, d, 0, 0, 0, 0x58, 0, 0, 0)) return;
@@ -1768,7 +1768,7 @@ extern "C" void Melee_ApplyHit(Self_00141880* self, Actor_00141880* target, int 
         if (target->w4C != Team()) return;
         if (((unsigned char*)target)[0x346A]) return;
         if (CtrlBusy_00141880(self->actor) && ((unsigned char*)self->actor)[0x14] && !cHuman_IsInvulnerable(target))
-            cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 6, 1);
+            cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 6, 1);
         cHuman_Shock(target, 0, 1, 0.5f, 10000.0f);
         return;
     }
@@ -1872,7 +1872,7 @@ extern "C" void cWeapon_ReloadThrow(S_1CD0* self)
         r = self->own->recv;
         if (r && r->IsLocal())
             local = 1;
-        if (local && !g_IsMultiplayer) {
+        if (local && !cDME_m_bIsMultiplayer) {
             int id = s->id;
             Ev_1CD0 e;
             cMessage_ctor_cMessageNameR(&e, g_OutOfAmmoMsgClass);
@@ -1943,17 +1943,17 @@ struct Self_00141E20 { int pad0; Slot_00141E20 slots[8]; unsigned char cur; char
 struct Proj;
 extern "C" {
 extern signed char D_0049D02C;
-extern int g_NoneWord;
+extern int nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
 #if 0 /* merge_units */
-extern char D_004EE5C0[];
+extern char cAISoundSystem_name[];
 #endif /* merge_units */
-#define D_004EE5C0 (*(char (*)[])&D_004EE5C0) /* merge_units */
+#define cAISoundSystem_name (*(char (*)[])&cAISoundSystem_name) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004D92A0[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 #endif /* merge_units */
-#define D_004D92A0 (*(char (*)[])&D_004D92A0) /* merge_units */
+#define nMSGGAME_cAISoundSystemMessage_vtable (*(char (*)[])&nMSGGAME_cAISoundSystemMessage_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -2012,7 +2012,7 @@ struct FireMsg {
     void* vt; char d[0x34];
     FireMsg(int* id, int act, float a, float b) { int* i = id; cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(this, i, act, a, b); }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~FireMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~FireMsg() { vt = nMSGGAME_cAISoundSystemMessage_vtable; cMessage_dtor(this, 0); }
 };
 void cWeapon_Throw(Self_00141E20* self, int* id, V_00141E20* at, float k)
 {
@@ -2030,7 +2030,7 @@ void cWeapon_Throw(Self_00141E20* self, int* id, V_00141E20* at, float k)
         p = (Proj*)cMemMan_Allocate(0, 0x130, D_0049B1D0, 0x91C);
     }
     if (p) p = cGrenade_ctor(p, self->actor, &xf, w);
-    if (!tgt || *id == g_NoneWord) {
+    if (!tgt || *id == nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId) {
         V_00141E20 dst = *at;
         if (dst.w == 0.0f) {
             dst.w = 1.0f;
@@ -2044,15 +2044,15 @@ void cWeapon_Throw(Self_00141E20* self, int* id, V_00141E20* at, float k)
     }
     if (self->actor->ctl && self->actor->ctl->Active()) {
         self->actor->ctl->Fired(tgt, 0);
-        void* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+        void* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
         FireMsg m(&self->actor->id, 4, 1.0f, w->fB8);
         m.Send(svc);
     }
     if (!self->b99) s->count--;
     if (w->fF0 == 7) { bool b = at->w == 1.0f; cWeapon_AddShotStat(self, b); }
 }
-#undef D_004EE5C0 /* merge_units */
-#undef D_004D92A0 /* merge_units */
+#undef cAISoundSystem_name /* merge_units */
+#undef nMSGGAME_cAISoundSystemMessage_vtable /* merge_units */
 #undef D_0049B1D0 /* merge_units */
 #undef cWeaponDB_GetEntry /* merge_units */
 #undef cGrenade_ctor /* merge_units */
@@ -2246,9 +2246,9 @@ typedef struct Slot_2450 { int pad0; int id; int x8; int count; } Slot_2450;
 typedef struct Own_2450 { char pad[0x60]; char equip[4]; } Own_2450;
 typedef struct W_2450 { char pad[0x139]; unsigned char keep; } W_2450;
 typedef struct S_2450 { int pad0; Slot_2450 slots[8]; unsigned char cur; char pad85[3]; Own_2450* own; } S_2450;
-extern unsigned char WeaponHolsterAttachPoints[];
-extern unsigned char WeaponHandAttachPoints[];
-extern char D_0052ACC8[];
+extern unsigned char cWeapon_slotToHardPoint[];
+extern unsigned char cWeapon_slotToHand[];
+extern char nMSGGAME_cNetWeaponMsg_m_Name[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
 extern void cNetWeaponMsg_dtor();
@@ -2260,7 +2260,7 @@ void* cNetWeaponMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 extern void cNetWeaponMsg_Clone();
 extern void cNetWeaponMsg_Pack();
-void * const D_004DE610[8] = { (void*)0x0, (void*)0x0, (void*)cNetWeaponMsg_dtor, (void*)cNetWeaponMsg_Clone, (void*)cNetWeaponMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cNetWeaponMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetWeaponMsg_dtor, (void*)cNetWeaponMsg_Clone, (void*)cNetWeaponMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 W_2450* cWeaponDB_GetEntry(void* db, int id);
 #endif /* merge_units */
@@ -2301,27 +2301,27 @@ void cWeapon_RemoveWeapon(S_2450* self, int slot, int unused, int drop, int remo
     s->x8 = 0;
     cur = self->cur;
     if (i == cur || (i == 1 && cur == 0)) {
-        kind = WeaponHandAttachPoints[i];
+        kind = cWeapon_slotToHand[i];
         if (i == cur)
             self->cur = 6;
     } else {
-        kind = WeaponHolsterAttachPoints[i];
+        kind = cWeapon_slotToHardPoint[i];
     }
     cMan_RemoveGun(self->own->equip, kind, i);
     if (drop && !cWeaponDB_GetEntry(g_WeaponDatabase, s->id)->keep)
         cWeaponDB_UnloadWeapon(g_WeaponDatabase, s->id, 0);
     s->id = -1;
-    if (g_IsMultiplayer && !remote) {
+    if (cDME_m_bIsMultiplayer && !remote) {
         Ev_2450 e;
-        cMessage_ctor_cMessageNameR(&e, D_0052ACC8);
+        cMessage_ctor_cMessageNameR(&e, nMSGGAME_cNetWeaponMsg_m_Name);
         e.slot = slot;
         e.drop = (unsigned char)drop;
         e.b2C = 0;
-        e.vt = ((char*)D_004DE610);
+        e.vt = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         e.size = 0x40;
         e.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&e, self->own, 0);
-        e.vt = ((char*)D_004DE610);
+        e.vt = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         cMessage_dtor(&e, 0);
     }
 }
@@ -2333,7 +2333,7 @@ static inline void merge_flush_func_00142450(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cNetWeaponMsg_dtor, D_004DE610, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetWeaponMsg_dtor, nMSGGAME_cNetWeaponMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001425C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001425C0 */
@@ -2344,7 +2344,7 @@ typedef struct Ev_2620 { void* vt; char pad[0x18]; int size; unsigned char kind;
 typedef struct Slot_2620 { int pad0; int id; int x8; int count; } Slot_2620;
 typedef struct S_2620 { int pad0; Slot_2620 slots[8]; unsigned char cur; char pad85[3]; void* own; } S_2620;
 typedef struct H_2620 { char pad[0x18]; int x18; } H_2620;
-extern void* const D_004DE610[];
+extern void* const nMSGGAME_cNetWeaponMsg_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Ev_2620* e, void* type);
 #endif /* merge_units */
@@ -2380,17 +2380,17 @@ int cWeapon_RemoveAmmo(S_2620* self, int slot, int amount, int remote)
     else
         dec = n;
     s->count -= dec;
-    if (g_IsMultiplayer && !remote) {
+    if (cDME_m_bIsMultiplayer && !remote) {
         Ev_2620 e;
-        cMessage_ctor_cMessageNameR(&e, D_0052ACC8);
+        cMessage_ctor_cMessageNameR(&e, nMSGGAME_cNetWeaponMsg_m_Name);
         e.slot = slot;
         e.amount = n;
-        e.vt = ((char*)D_004DE610);
+        e.vt = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         e.b2C = 1;
         e.size = 0x40;
         e.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&e, self->own, 0);
-        e.vt = ((char*)D_004DE610);
+        e.vt = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         cMessage_dtor(&e, 0);
     }
     return n;
@@ -2444,17 +2444,17 @@ extern void* cMessage_dtor(void* msg, short flags);
 int cWeapon_PickupClip(INV_00142760* self, unsigned char slot, int v, int quiet)
 { extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(Msg_INV* msg, void* target, int flags); extern void* cMessage_dtor(void* msg, short flags); /* merge_units */
     self->e[slot].d = v;
-    if (g_IsMultiplayer && !quiet) {
+    if (cDME_m_bIsMultiplayer && !quiet) {
         Msg_INV msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = ((char*)D_004DE610);
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cNetWeaponMsg_m_Name);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         msg.slot = slot;
         msg.value = v;
         msg.op = 3;
         msg.x1C = 0x40;
         msg.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = ((char*)D_004DE610);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     return 1;
@@ -2587,17 +2587,17 @@ int cWeapon_PickupAmmo_eWpnSlot_int_bool(INV_001429D0* self, unsigned char slot,
     int room = cWeapon_NeededAmmo(self, slot);
     int n = (req < room || quiet) ? req : room;
     self->e[slot].d += n;
-    if (g_IsMultiplayer && !quiet) {
+    if (cDME_m_bIsMultiplayer && !quiet) {
         Msg_INV msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = ((char*)D_004DE610);
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cNetWeaponMsg_m_Name);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         msg.slot = slot;
         msg.value = req;
         msg.op = 4;
         msg.x1C = 0x40;
         msg.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = ((char*)D_004DE610);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     return n;
@@ -2671,7 +2671,7 @@ void cWeapon_StoreWeapon_eWpnSlot(AnimHost_e1* self, unsigned char b)
     if (b == 0 && (E1IsNone(self->id) ^ 1)) {
         cWeapon_StoreWeapon_eWpnSlot(self, 1);
     }
-    cMan_ChangeGunPlacement(self->equip + 0x60, WeaponHandAttachPoints[b], WeaponHolsterAttachPoints[b]);
+    cMan_ChangeGunPlacement(self->equip + 0x60, cWeapon_slotToHand[b], cWeapon_slotToHardPoint[b]);
     self->state = 6;
     self->sub = b;
     self->timer = -1;
@@ -2770,7 +2770,7 @@ extern "C" bool cWeapon_DrawWeapon_eWpnSlot(WiInv* self, unsigned char slot)
                 WiSnd snd;
                 cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&snd, D_004F1950, &id);
                 snd.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
                 snd.vt = D_004DAE30;
                 cFileMan_dtor(&snd.s114, -1);
                 cFileMan_dtor(&snd.s78, -1);
@@ -2778,7 +2778,7 @@ extern "C" bool cWeapon_DrawWeapon_eWpnSlot(WiInv* self, unsigned char slot)
             }
         }
         self->cur = slot;
-        WiSwap(&self->owner->equip, WeaponHolsterAttachPoints[slot], WeaponHandAttachPoints[slot], swapped);
+        WiSwap(&self->owner->equip, cWeapon_slotToHardPoint[slot], cWeapon_slotToHand[slot], swapped);
         self->timer = -1;
     }
     return swapped;
@@ -2798,7 +2798,7 @@ typedef struct Own_2E00 { char pad[0x24A2]; unsigned char flags[8]; } Own_2E00;
 void cWeapon_SetHardpointActivation(INV_00142E00* self, unsigned char slot, char v)
 {
     if (*(int*)((char*)self + slot * 16 + 8) != -1)
-        { Own_2E00* ow = (Own_2E00*)self->owner; ow->flags[WeaponHolsterAttachPoints[slot]] = v; }
+        { Own_2E00* ow = (Own_2E00*)self->owner; ow->flags[cWeapon_slotToHardPoint[slot]] = v; }
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00142E00(void) {} /* merge_units */

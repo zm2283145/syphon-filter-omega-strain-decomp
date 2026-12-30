@@ -90,14 +90,14 @@ extern void cLightSrc_GetAttenDist();
 extern void cSpecFx_SfxUpdate();
 extern void cSpecFx_SfxRender();
 
-void *D_004DA070[16] = {
+void *cParallelLight_vtable[16] = {
     0, 0, &cParallelLight_dtor, &PointLightComp_Start,
     &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
     &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
-void *D_004DA0B0[72] = {
+void *cGameDirectionalLight_vtable[72] = {
     0, 0, &cGameDirectionalLight_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
@@ -118,7 +118,7 @@ void *D_004DA0B0[72] = {
     &cGameLight_TurnOn, &cGameLight_TurnOff, 0, 0,
 };
 
-void *D_004DA1D0[72] = {
+void *cGameLight_vtable[72] = {
     0, 0, &cGameLight_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

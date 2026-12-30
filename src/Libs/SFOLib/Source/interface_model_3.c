@@ -143,10 +143,10 @@ struct XLib {
     void PopView() { int t = mTop; mViewDirty = 1; mTop = t - 1; }
 };
 #if 0 /* merge_units */
-extern XLib g_Video;
+extern XLib gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(XLib*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(XLib*)&gXLib) /* merge_units */
 
 
 extern int g_DrawMode;
@@ -157,7 +157,7 @@ extern cTexMan* g_TextureMgr;
 extern char g_TextureMgr []; /* merge_units */
 #define g_TextureMgr (*(cTexMan **)&g_TextureMgr) /* merge_units */
 
-extern cMatrix D_0055C0C0;
+extern cMatrix cInterfaceModel_mPerspectiveMatrix;
 extern unsigned char D_0055C100;
 extern "C" {
 void cTexMan_SetActive(cTexMan*, int);
@@ -317,21 +317,21 @@ static inline int DrawMode(cInterfaceModel* self)
 }
 static inline void PushModelView(cInterfaceModel* self)
 {
-    XLib_PushView(&g_Video);
+    XLib_PushView(&gXLib);
     if (self->mPerspective) {
-        XLib_SetView(&g_Video, &D_0055C0C0);
-        cXViewport_SetPersp(XLib_EditViewport(&g_Video));
+        XLib_SetView(&gXLib, &cInterfaceModel_mPerspectiveMatrix);
+        cXViewport_SetPersp(XLib_EditViewport(&gXLib));
     }
-    if (!self->mPerspective || !D_0055C100) XLib_AppendView(&g_Video, &self->mView);
+    if (!self->mPerspective || !D_0055C100) XLib_AppendView(&gXLib, &self->mView);
     if (!cEulerAngle_T_1_2_IsZero(&self->mRotation)) {
         cMatrix m;
-        XLib_AppendView(&g_Video, cMatrix_ctor_cEulerAngleTR_2(&m, &self->mRotation));
+        XLib_AppendView(&gXLib, cMatrix_ctor_cEulerAngleTR_2(&m, &self->mRotation));
     }
 }
 static inline void PopModelView(cInterfaceModel* self)
 {
-    if (self->mPerspective) g_Video.CurViewport().SetOrtho();
-    g_Video.PopView();
+    if (self->mPerspective) gXLib.CurViewport().SetOrtho();
+    gXLib.PopView();
 }
 /* DEVICE (code shape): forwarding inline for the FilterChildren call; it makes the `this` argument move precede
  * the address of the colour temporary, as in retail (a direct call sets them up in the other order). */
@@ -353,10 +353,10 @@ extern "C" unsigned char cInterfaceModel_Render(cInterfaceModel* self)
                 if (self->mTextArea) cInterfaceElement_DrawText(instance);
                 cInterfaceElement_UnsetupView(instance);
                 if (self->mCascadePosition) {
-                    cMatrix m = g_Video.mStack[g_Video.mTop];
+                    cMatrix m = gXLib.mStack[gXLib.mTop];
                     m.Translate(*self->mCascadePosition);
-                    g_Video.mStack[g_Video.mTop] = m;
-                    g_Video.mViewDirty = 1;
+                    gXLib.mStack[gXLib.mTop] = m;
+                    gXLib.mViewDirty = 1;
                 }
             }
         }
@@ -369,7 +369,7 @@ extern "C" unsigned char cInterfaceModel_Render(cInterfaceModel* self)
     }
     return 1;
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 #undef XLib_PushView /* merge_units */
 #undef XLib_SetView /* merge_units */
@@ -464,9 +464,9 @@ typedef struct G {
 } G;
 extern G D_00539210;
 #if 0 /* merge_units */
-extern char g_Video[];
+extern char gXLib[];
 #endif /* merge_units */
-#define g_Video (*(char (*)[])&g_Video) /* merge_units */
+#define gXLib (*(char (*)[])&gXLib) /* merge_units */
 
 
 extern long long D_005381F8;
@@ -495,7 +495,7 @@ namespace mu_func_003ED880 { extern "C" void cInterfaceModel_Render(cInterfaceMo
 #define D_0053923C (D_00539210.f3C)
 #define g_DrawMode (D_00539210.fD0)
 
-#define RS ((Rs*)g_Video)
+#define RS ((Rs*)gXLib)
 
 static inline unsigned char Prim(void) { if (g_DrawMode & 1) return 3; return 2; }
 static inline int Mode(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
@@ -511,7 +511,7 @@ static inline void Begin(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 static inline void Emit(const V& pos, const tRGBA_003ED880& col, const tUV& uv)
@@ -519,7 +519,7 @@ static inline void Emit(const V& pos, const tRGBA_003ED880& col, const tUV& uv)
     V tmp;
     Ent* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -530,7 +530,7 @@ static inline void Emit(const V& pos, const tRGBA_003ED880& col, const tUV& uv)
 static inline void Emit2(const V& pos, const tRGBA_003ED880& col)
 {
     Ent* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -599,14 +599,14 @@ extern "C" void cInterfaceModel_ActuallyDraw(cInterfaceModel_003ED880* self, con
             unkickedPolys = 1;
         }
         if (unkickedPolys) {
-            XLib_DrawStrip(g_Video);
+            XLib_DrawStrip(gXLib);
         }
     }
     for (int i = 0; i < self->mChildrenSz; i++) {
         cInterfaceModel_Render(self->mChildren[i]);
     }
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef cInterfaceModel_Render /* merge_units */
 static inline void merge_flush_func_003ED880(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1185,7 +1185,7 @@ extern int D_004BE030;
 extern char D_004BE030 []; /* merge_units */
 #define D_004BE030 (*(int*)&D_004BE030) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 int cInterfaceModel_CreateInstance(int arg0) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int cMemMan_Allocate(); extern int cInterfaceModel_Activate(int, int, int); /* merge_units */
@@ -1193,12 +1193,12 @@ int cInterfaceModel_CreateInstance(int arg0) { extern int Alloc_Lock(int); exter
     int var_s1;
 
     cInterfaceModel_Activate(arg0, 1, 1);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     var_s1 = cMemMan_Allocate(0, 0x80, &D_004BE030, 0x207);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -2518,8 +2518,8 @@ typedef struct IfModelList {
     int unk1C;
     EVec vec;
 } IfModelList;
-extern char D_004E0800[];
-extern char D_004E07A0[];
+extern char cAnimator_vtable[];
+extern char cKeyframeAnimation_cInterfaceModel_cXyz_vtable[];
 #if 0 /* merge_units */
 extern EVec* std_vector_cKeyframe_cXyz_ctor(EVec* v);
 #endif /* merge_units */
@@ -2562,13 +2562,13 @@ IfModelList* cKeyframeAnimation_cXyz_ctor(IfModelList* self, int a, float** curs
     EVec* v;
     int n;
     int i;
-    self->base.vtable = D_004E0800;
+    self->base.vtable = cAnimator_vtable;
     self->base.unk04 = 0;
     self->base.unk08 = -1.0f;
     self->base.unk0C = -1.0f;
     self->base.unk10 = 0;
     self->base.unk14 = 0;
-    self->base.vtable = D_004E07A0;
+    self->base.vtable = cKeyframeAnimation_cInterfaceModel_cXyz_vtable;
     self->unk18 = 0;
     self->unk1C = a;
     v = &self->vec;
@@ -2658,7 +2658,7 @@ OwnedVec* std_vector_imp_cAnimatorPtr_1_ctor(OwnedVec* v) {
 
 /* IfModelItem constructor. */
 IfModelItem* cAnimator_ctor(IfModelItem* self) {
-    self->vtable = D_004E0800;
+    self->vtable = cAnimator_vtable;
     self->unk04 = 0;
     self->unk08 = -1.0f;
     self->unk0C = -1.0f;
@@ -2760,21 +2760,21 @@ static inline void merge_flush_cKeyframeAnimation_cXyz_UpdateOutputLocation(void
 #pragma push /* merge_units */
 #include "vtable_nested_member_dtor.h"
 
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_cXyz_dtor, D_004E07A0, D_004E0800, std_vector_deleter_cKeyframe_cXyz_dtor)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_cXyz_dtor, cKeyframeAnimation_cInterfaceModel_cXyz_vtable, cAnimator_vtable, std_vector_deleter_cKeyframe_cXyz_dtor)
 static inline void merge_flush_func_003F1E40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1E40 */
 
 /* merge_units: begin func_003F1ED0 */
 #pragma push /* merge_units */
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_float_dtor, D_004E07C0, D_004E0800, std_vector_deleter_cKeyframe_float_dtor)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_float_dtor, D_004E07C0, cAnimator_vtable, std_vector_deleter_cKeyframe_float_dtor)
 static inline void merge_flush_func_003F1ED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1ED0 */
 
 /* merge_units: begin func_003F1F60 */
 #pragma push /* merge_units */
-DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_tRGB_dtor, D_004E07E0, D_004E0800, std_vector_deleter_cKeyframe_tRGB_dtor)
+DEFINE_VTABLE_NESTED_MEMBER_DTOR(cKeyframeAnimation_tRGB_dtor, D_004E07E0, cAnimator_vtable, std_vector_deleter_cKeyframe_tRGB_dtor)
 static inline void merge_flush_func_003F1F60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F1F60 */
@@ -2836,7 +2836,7 @@ extern "C" void std_vector_pod_AnimType_reserve(BVec_3F2300* v, unsigned int n)
 {
     if (v->cap < n) {
         if (n > 0x6000000) {
-            Libc_Fprintf(D_00489738->stream, D_004BE100);
+            Libc_Fprintf(_impure_ptr->stream, D_004BE100);
             Libc_Abort();
         }
         char* old = v->data;
@@ -2905,9 +2905,9 @@ struct Vec_3F29B0 { unsigned int cap; unsigned int count; E_3F29B0* data; };
 typedef struct Err_3F29B0 { char pad[0xC]; void* stream; } Err_3F29B0;
 extern "C" {
 #if 0 /* merge_units */
-extern struct TStrErr* D_00489738;
+extern struct TStrErr* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(struct TStrErr **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(struct TStrErr **)&_impure_ptr) /* merge_units */
 
 
 
@@ -2957,7 +2957,7 @@ extern "C" int std_vector_cKeyframe_float_reserve(Vec_3F29B0* v0, unsigned int n
     unsigned int n = n0;
     if (v0->cap < n) {
         if (n > 0xC00000) {
-            Libc_Fprintf(((Err_3F29B0*)D_00489738)->stream, D_004BE100);
+            Libc_Fprintf(((Err_3F29B0*)_impure_ptr)->stream, D_004BE100);
             Libc_Abort();
         }
         {
@@ -2984,7 +2984,7 @@ extern "C" int std_vector_cKeyframe_float_reserve(Vec_3F29B0* v0, unsigned int n
     }
 }
 #pragma pop
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef std_swap_vectordeleterR_vectordeleterR_43 /* merge_units */
 #undef std_vector_deleter_cKeyframe_float_clear /* merge_units */
@@ -3047,9 +3047,9 @@ struct Vec_3F3150 { unsigned int cap; unsigned int count; E_3F3150* data; };
 typedef struct Err_3F3150 { char pad[0xC]; void* stream; } Err_3F3150;
 extern "C" {
 #if 0 /* merge_units */
-extern struct TStrErr* D_00489738;
+extern struct TStrErr* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(struct TStrErr **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(struct TStrErr **)&_impure_ptr) /* merge_units */
 
 
 
@@ -3096,7 +3096,7 @@ extern "C" void std_vector_cKeyframe_cXyz_reserve(Vec_3F3150* v0, unsigned int n
     unsigned int n = n0;
     if (v0->cap < n) {
         if (n > 0x600000) {
-            Libc_Fprintf(((Err_3F3150*)D_00489738)->stream, D_004BE100);
+            Libc_Fprintf(((Err_3F3150*)_impure_ptr)->stream, D_004BE100);
             Libc_Abort();
         }
         {
@@ -3123,7 +3123,7 @@ extern "C" void std_vector_cKeyframe_cXyz_reserve(Vec_3F3150* v0, unsigned int n
     }
 }
 #pragma pop
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef std_swap_vectordeleterR_vectordeleterR_44 /* merge_units */
 #undef std_vector_deleter_cKeyframe_cXyz_clear /* merge_units */
@@ -3183,9 +3183,9 @@ struct Vec_3F3900 { unsigned int cap; unsigned int count; E_3F3900* data; };
 typedef struct Err_3F3900 { char pad[0xC]; void* stream; } Err_3F3900;
 extern "C" {
 #if 0 /* merge_units */
-extern Err_3F3900* D_00489738;
+extern Err_3F3900* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(Err_3F3900 **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(Err_3F3900 **)&_impure_ptr) /* merge_units */
 
 
 extern char D_004BE120[];
@@ -3227,7 +3227,7 @@ extern "C" int std_vector_cKeyframe_tRGB_reserve(Vec_3F3900* v0, unsigned int n0
     unsigned int n = n0;
     if (v0->cap < n) {
         if (n > 0x600000) {
-            Libc_Fprintf(D_00489738->stream, D_004BE100);
+            Libc_Fprintf(_impure_ptr->stream, D_004BE100);
             Libc_Abort();
         }
         {
@@ -3254,7 +3254,7 @@ extern "C" int std_vector_cKeyframe_tRGB_reserve(Vec_3F3900* v0, unsigned int n0
     }
 }
 #pragma pop
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef std_swap_vectordeleterR_vectordeleterR_45 /* merge_units */
 #undef std_vector_deleter_cKeyframe_tRGB_clear /* merge_units */

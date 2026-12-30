@@ -13,17 +13,17 @@ extern void cRespawnMsg_Pack();
 extern void cRespawnMsg_dtor();
 extern void cRespawnMsg_getSOBJClassId();
 
-void *D_004DB890[8] = {
+void *cRespawnMsg_vtable[8] = {
     0, 0, &cRespawnMsg_dtor, &cRespawnMsg_Clone,
     &cRespawnMsg_Pack, &cRespawnMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DB8B0[8] = {
+void *cNotifyCheckpointMsg_vtable[8] = {
     0, 0, &cNotifyCheckpointMsg_dtor, &cNotifyCheckpointMsg_Clone,
     &cNotifyCheckpointMsg_Pack, &cNotifyCheckpointMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DB8D0[8] = {
+void *cAddCheckpointMsg_vtable[8] = {
     0, 0, &cAddCheckpointMsg_dtor, &cAddCheckpointMsg_Clone,
     &cAddCheckpointMsg_Pack, &cAddCheckpointMsg_getSOBJClassId, 0, 0,
 };

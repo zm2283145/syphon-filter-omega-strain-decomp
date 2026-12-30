@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D50[];
-extern char D_00497D54[];
+extern char GameInfoCallbackFunctionPtr[];
+extern char ChannelInfoCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGameInfoResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D50;
+    v0 = *(int*)(char*)GameInfoCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CE24;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackChannelInfoResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D54;
+    v0 = *(int*)(char*)ChannelInfoCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CE5C;
     v0 = ((int (*)(void))v0)();

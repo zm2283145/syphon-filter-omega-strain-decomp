@@ -54,7 +54,7 @@ struct cAnimEndedMsg { char d[0x40]; };
 
 extern "C" {
 extern char D_0049DD30[]; extern char D_0049DCF0[]; extern char D_0049D910[]; extern char D_0049D8D0[];
-extern char D_004DAE30[]; extern char D_004D9DE0[]; extern char D_004DA870[]; extern char g_Game[];
+extern char D_004DAE30[]; extern char cCBData_vtable[]; extern char D_004DA870[]; extern char gGameSystem[];
 extern float g_DefaultMotionTransition;
 void Actor_ClearAction(cHuman* a, signed char k);
 unsigned char AnimPriority_Helper3(void* bits, int index);
@@ -179,7 +179,7 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
         cSndFx_ctor_int_charP_cGOBJP_int(snd, 1, D_0049D910, 0, 0);
         cPlaySoundMsg_ctor_cSndFxR(msg, snd, self);
         msg[0x20] = 1;
-        QueueMessage_cMessageR_cSystemP_int(msg, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(msg, gGameSystem, 1);
         *(void**)msg = D_004DAE30;
         cFileMan_dtor(msg + 0x114, -1);
         cFileMan_dtor(msg + 0x78, -1);
@@ -193,7 +193,7 @@ extern "C" void cHuman_GrabLedge(cHuman* self)
         callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_KSEL(REGION_SEL(0x2349, 0x235f), 0x2375));
     }
     if (callback) {
-        callback->vt = D_004D9DE0;
+        callback->vt = cCBData_vtable;
         callback->b4 = 1;
         callback->duration = callbackWaitDuration;
         callback->b5 = 0;

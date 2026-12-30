@@ -162,7 +162,7 @@ static inline void merge_flush_func_001F3E10(void) {} /* merge_units */
 typedef struct MS1F3E80 { void* vt; char pad[0x20]; char x24[1]; } MS1F3E80;
 extern void cSkaSlider_UpdateNodes();
 extern void cSkaNode_PlaybackGroupId();
-extern void * const D_004DFBF0[];
+extern void * const cSkaSlider_vtable[];
 extern void cArray_cSkaBlendSequenceItem_dtor(void*, int);
 extern void cSkaNode_dtor(void*, int);
 extern void operator_delete(void*);
@@ -171,14 +171,14 @@ extern void operator_delete(void*);
 
 MS1F3E80* cSkaSlider_dtor(MS1F3E80* self, short flag) {
     if (self) {
-        self->vt = ((char*)D_004DFBF0);
+        self->vt = ((char*)cSkaSlider_vtable);
         cArray_cSkaBlendSequenceItem_dtor(self->x24, -1);
         cSkaNode_dtor(self, 0);
         if (flag > 0) operator_delete(self);
     }
     return self;
 }
-void * const D_004DFBF0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaSlider_dtor, (void*)cSkaSlider_UpdateNodes, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSkaSlider_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSkaSlider_dtor, (void*)cSkaSlider_UpdateNodes, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
 static inline void merge_flush_func_001F3E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F3E80 */
@@ -186,9 +186,9 @@ static inline void merge_flush_func_001F3E80(void) {} /* merge_units */
 /* merge_units: begin func_001F3EF0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DFBF0;
+extern void* cSkaSlider_vtable;
 #endif /* merge_units */
-#define D_004DFBF0 (*(void **)&D_004DFBF0) /* merge_units */
+#define cSkaSlider_vtable (*(void **)&cSkaSlider_vtable) /* merge_units */
 
 
 
@@ -217,7 +217,7 @@ void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(voi
 
 MotionSlider* cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(MotionSlider* self, int a1, int a2, int a3, int t0, int t1) { extern MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode*, int, int); extern ObjVec* cArray_cSkaBlendSequenceItem_ctor_void(ObjVec*); extern void cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(int, ObjVec*); /* merge_units */
     cSkaNode_ctor_eType_cQuaternionR(&self->base, 2, t1);
-    self->base.vtable = &D_004DFBF0;
+    self->base.vtable = &cSkaSlider_vtable;
     self->unk20 = a1;
     cArray_cSkaBlendSequenceItem_ctor_void(&self->children);
     self->unk34 = a3;
@@ -225,7 +225,7 @@ MotionSlider* cSkaSlider_ctor_int_cSkaInitListOfPointersR_bool_bool_etc(MotionSl
     cSkaInitListOfPointers_cSkaBlendSequenceItem_CopyPointerContentsToArray(a2, &self->children);
     return self;
 }
-#undef D_004DFBF0 /* merge_units */
+#undef cSkaSlider_vtable /* merge_units */
 static inline void merge_flush_func_001F3EF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F3EF0 */
@@ -4859,9 +4859,9 @@ MotionSlider * cSkaSlider_opAssign(); /* merge_units */
 
                          
 #if 0 /* merge_units */
-extern char D_004DFBF0;
+extern char cSkaSlider_vtable;
 #endif /* merge_units */
-#define D_004DFBF0 (*(char*)&D_004DFBF0) /* merge_units */
+#define cSkaSlider_vtable (*(char*)&cSkaSlider_vtable) /* merge_units */
 
 
 
@@ -4874,7 +4874,7 @@ char **cSkaSlider_ctor_cString16NR_cSkaAnimationSetR_cQuaternionR(char **arg0, i
 
     cQuaternion_GetIdentity(sp50);
     cSkaNode_ctor_eType_cQuaternionR(arg0, 2, sp50);
-    *arg0 = &D_004DFBF0;
+    *arg0 = &cSkaSlider_vtable;
     cArray_cSkaBlendSequenceItem_ctor_void((char *)arg0 + 0x24);
     temp_v0 = cSkaAnimationSet_GetNode_cString16NR(arg2, arg1);
     if (cSkaNode_CheckType(temp_v0, 2) != 0) {
@@ -4886,7 +4886,7 @@ char **cSkaSlider_ctor_cString16NR_cSkaAnimationSetR_cQuaternionR(char **arg0, i
 }
 #undef cSkaSlider_ctor_cSkaSliderR_cQuaternionR /* merge_units */
 #undef cSkaSlider_opAssign /* merge_units */
-#undef D_004DFBF0 /* merge_units */
+#undef cSkaSlider_vtable /* merge_units */
 static inline void merge_flush_func_002019D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002019D0 */
@@ -5022,9 +5022,9 @@ static inline void merge_flush_func_00201C10(void) {} /* merge_units */
 /* merge_units: begin func_00201C30 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DFBF0;
+extern void* cSkaSlider_vtable;
 #endif /* merge_units */
-#define D_004DFBF0 (*(void **)&D_004DFBF0) /* merge_units */
+#define cSkaSlider_vtable (*(void **)&cSkaSlider_vtable) /* merge_units */
 
 
 
@@ -5059,7 +5059,7 @@ MotionNode* cSkaNode_opAssign(MotionNode* dst, MotionNode* src) {
 /* MotionSlider copy constructor. */
 MotionSlider* cSkaSlider_ctor_cSkaSliderR_cQuaternionR(MotionSlider* dst, MotionSlider* src) {
     cSkaNode_ctor_cSkaNodeR_cQuaternionR(&dst->base, &src->base);
-    dst->base.vtable = &D_004DFBF0;
+    dst->base.vtable = &cSkaSlider_vtable;
     dst->unk20 = src->unk20;
     cArray_cSkaBlendSequenceItem_ctor_cArrayR(&dst->children, &src->children);
     dst->unk34 = src->unk34;
@@ -5072,7 +5072,7 @@ ObjVec* cArray_cSkaBlendSequenceItem_ctor_cArrayR(ObjVec* dst, ObjVec* src) {
     dst->owned = src->owned;
     return dst;
 }
-#undef D_004DFBF0 /* merge_units */
+#undef cSkaSlider_vtable /* merge_units */
 #undef cSkaNode_ctor_cSkaNodeR_cQuaternionR /* merge_units */
 static inline void merge_flush_func_00201C30(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -5223,7 +5223,7 @@ static inline void merge_flush_func_00201E90(void) {} /* merge_units */
 /* merge_units: begin func_00201EA0 */
 #pragma push /* merge_units */
 typedef struct MotionNode_00201EA0 { void* vtable; char kind; char pad[11]; Vec4 rot; } MotionNode_00201EA0;
-extern void* const D_004DFC50[];
+extern void* const cSkaNode_vtable[];
 extern void cQuaternion_GetRotated(Vec4* out, Vec4* a, Vec4* b);
 extern void cQuaternion_ctor_cQuaternionR(Vec4* dst, Vec4* src);
 
@@ -5231,7 +5231,7 @@ extern void cQuaternion_ctor_cQuaternionR(Vec4* dst, Vec4* src);
 MotionNode_00201EA0* cSkaNode_ctor_cSkaNodeR_cQuaternionR(MotionNode_00201EA0* self, MotionNode_00201EA0* src, Vec4* offset)
 {
     Vec4 q;
-    self->vtable = ((char*)D_004DFC50);
+    self->vtable = ((char*)cSkaNode_vtable);
     self->kind = src->kind;
     cQuaternion_GetRotated(&q, &src->rot, offset);
     cQuaternion_ctor_cQuaternionR(&self->rot, &q);

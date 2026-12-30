@@ -101,7 +101,7 @@ typedef struct SRender {
 } SRender;
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern char D_00538C68;
 #if 0 /* merge_units */
@@ -137,7 +137,7 @@ void GuiWidget_onRender(SubW* w);
 void GuiSubTitleDisplay_onRender(SubW* self);
 }
 
-static inline SMtx* MtxAt(int i) { return &((SRender*)g_Video)->mtx[i]; }
+static inline SMtx* MtxAt(int i) { return &((SRender*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline SIt Begin(SList* l) { SIt t(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_12(&l->head)->next); return t; }
@@ -160,12 +160,12 @@ void XLib_ApplyContext(void*, int);
 }
 static inline void ApplySubtitleViewport()
 {
-    char* vp = g_Video + 0x1F0 + KOR_005508B0 * 0x110;
+    char* vp = gXLib + 0x1F0 + KOR_005508B0 * 0x110;
     vp[0x106] = 1;
     cXViewport_Validate(vp);
     int mode = g_DrawMode;
     KOR_0054FF10 = 1;
-    XLib_ApplyContext(g_Video, mode);
+    XLib_ApplyContext(gXLib, mode);
 }
 #endif
 
@@ -523,7 +523,7 @@ extern "C" void GuiSubTitleDisplay_onWake();
 
 
 extern void * const D_004E1560[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * GuiSubTitleDisplay_dtor(char * arg0, long long arg1) {
     int temp_s2;

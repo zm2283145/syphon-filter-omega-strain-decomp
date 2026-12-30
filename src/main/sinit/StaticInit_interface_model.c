@@ -1,6 +1,6 @@
 #include "types.h"
 #include "vu0_ops.h"
-extern char D_0055C0C0[];
+extern char cInterfaceModel_mPerspectiveMatrix[];
 void StaticInit_interface_model(void) {
-    VU0_UnitMatrix(D_0055C0C0);
+    VU0_UnitMatrix(cInterfaceModel_mPerspectiveMatrix);
 }

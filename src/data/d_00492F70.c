@@ -6,7 +6,7 @@ extern char D_004BBFA0[];
 
 void *D_00492F70[REGION_PAL || REGION_KOR ? 2 : 4] = { D_004BBFA0, 0 };
 
-int D_00492F80[208] = {
+int cVU1Man_uCodePages[208] = {
     0xe, 0, 0, 0x1,
     0x5e0, 0x2, 0xab0, 0x4,
     0x11f0, 0x5, 0x15f8, 0x6,

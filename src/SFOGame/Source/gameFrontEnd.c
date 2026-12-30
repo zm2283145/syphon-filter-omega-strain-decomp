@@ -19,8 +19,8 @@ extern int g_ProfileLockDepth;
 extern int D_0048C348;
 extern unsigned char g_GuiSoundGate;
 extern unsigned char D_0051EE90;
-extern unsigned char D_00572528;
-extern unsigned char D_005723C8;
+extern unsigned char cThreadMgr_m_bRunning;
+extern unsigned char cDME_m_bInCallback;
 extern void SleepThread(void);
 extern void SuspendThread_2(int);
 extern void ResumeThread(int);
@@ -48,7 +48,7 @@ namespace mu_func_002C84B0 { extern "C" void SFOLobby_Intel(O2C84B0* o); } /* me
 
 }
 #pragma define_section REENT_DTOR ".dtors_drop" far_absolute RX
-struct Reent_84B0 { Reent_84B0(unsigned char b) { if (!b) D_005723C8 = 1; } __declspec(weak) __declspec(REENT_DTOR) ~Reent_84B0() { D_005723C8 = 0; } };
+struct Reent_84B0 { Reent_84B0(unsigned char b) { if (!b) cDME_m_bInCallback = 1; } __declspec(weak) __declspec(REENT_DTOR) ~Reent_84B0() { cDME_m_bInCallback = 0; } };
 
 static inline int DivTime(void)
 {
@@ -161,11 +161,11 @@ extern "C" void FrontEnd_SplashThreadMain(int arg)
 #endif
                 unsigned char b;
 #if REGION_PAL || REGION_KOR
-                if (fe->b2EE && !D_00572528 && !(b = D_005723C8)) {
+                if (fe->b2EE && !cThreadMgr_m_bRunning && !(b = cDME_m_bInCallback)) {
                     O2C84B0* o;
                     Reent_84B0 r(b);
 #else
-                if (!D_00572528 && !(b = D_005723C8)) {
+                if (!cThreadMgr_m_bRunning && !(b = cDME_m_bInCallback)) {
                     O2C84B0* o;
                     { Reent_84B0 r(b); }
 #endif
@@ -247,7 +247,7 @@ typedef struct G_002C8840 {
     int f10; int pad14[4]; int f24; int f28; int pad2C[3]; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G_002C8840;
 extern G_002C8840 D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -258,7 +258,7 @@ extern V4_002C8840 D_00539170;
 extern char D_00539170 []; /* merge_units */
 #define D_00539170 (*(V4_002C8840*)&D_00539170) /* merge_units */
 
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
 void XLib_NextBatchVert(void* s);
@@ -281,8 +281,8 @@ void cTexMan_RemoveTexture(void* m, int idx, int a, int b);
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
 
-#define RS_002C8840 ((Rs_002C8840*)g_Video)
-#define SLOT_002C8840(i) ((Slot_002C8840*)(g_Video + (i) * 0x110))
+#define RS_002C8840 ((Rs_002C8840*)gXLib)
+#define SLOT_002C8840(i) ((Slot_002C8840*)(gXLib + (i) * 0x110))
 
 static inline void UM_002C8840(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_002C8840(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -296,7 +296,7 @@ static inline void Emit_002C8840(const V4c_002C8840& pos, const V4c_002C8840& co
     V4_002C8840 tmp;
     Ent_002C8840* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_002C8840->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], (V4_002C8840*)&pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (V4_002C8840*)&col);
@@ -368,12 +368,12 @@ extern "C" void cGameFrontEnd_DisplayAndFlushImage(char* name)
         e->c2C += D_00539224;
         e->c30 += D_00539224;
         e->c34 += D_00539224;
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
         Emit_002C8840(V4c_002C8840(-hw, hh, 0.5f, 1.0f), V4c_002C8840(1.0f, 1.0f, 1.0f, 1.0f), V4c_002C8840(0.0f, 0.0f, 1.0f, 0.0f));
         Emit_002C8840(V4c_002C8840(hw, -hh, 0.5f, 1.0f), V4c_002C8840(1.0f, 1.0f, 1.0f, 1.0f), V4c_002C8840(umax, vmax, 1.0f, 0.0f));
-        XLib_DrawSprites2(g_Video);
-        XLib_NextFrame(g_Video);
+        XLib_DrawSprites2(gXLib);
+        XLib_NextFrame(gXLib);
     }
     D_00538C64--;
     D_00538C68 = 1;
@@ -495,7 +495,7 @@ static inline void merge_flush_func_002C9020(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Ctx9070 { char pad[0x24C]; int textIndex; } Ctx9070;
 typedef struct Obj9070 { char pad[0x35]; unsigned char enabled; } Obj9070;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern Ctx9070* D_004FFC04;
 extern char D_004ACC28[];
 extern char D_004ACC38[];
@@ -507,7 +507,7 @@ char* App_GetAgentRankGate(Obj9070* o)
 {
     int i;
     char* key;
-    if (o->enabled && !g_IsMultiplayer) {
+    if (o->enabled && !cDME_m_bIsMultiplayer) {
         i = D_004FFC04->textIndex;
         if (i != -1) {
             key = ((char**)dat_0048C200)[i];
@@ -534,7 +534,7 @@ char* cGameFrontEnd_GetPlayerLevelName(Obj9070* o)
 {
     int i;
     char* key;
-    if (o->enabled && !g_IsMultiplayer) {
+    if (o->enabled && !cDME_m_bIsMultiplayer) {
         i = D_004FFC04->textIndex;
         if (i != -1) {
             key = ((char**)dat_0048C1B0)[i];
@@ -580,7 +580,7 @@ extern "C" void Hud_FormatPlayerCalloutName(int a, int key, int c)
         int k;
         if (!o)
             continue;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             unsigned char has = 0;
             if (o->ctl && o->ctl->isTeamed())
                 has = 1;
@@ -609,7 +609,7 @@ static inline void merge_flush_func_002C9170(void) {} /* merge_units */
 extern void* cHuman_GetAgentData(int id);
 extern char* cAgentData_GetUserName(void* p);
 extern char* cGameSystem_GetClientPlayerName(void* tbl, int id);
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004ACF28[];
 
 typedef struct Ent9270 {
@@ -647,7 +647,7 @@ void Hud_AppendCalloutName(char* buf, int id, int nameId, int newline)
         Append(buf, cAgentData_GetUserName(cHuman_GetAgentData(id)));
     }
     c = newline ? '\n' : ' ';
-    sprintf(tmp, D_004ACF28, (char)c, 0x11, cGameSystem_GetClientPlayerName(g_Game, nameId), 0x10);
+    sprintf(tmp, D_004ACF28, (char)c, 0x11, cGameSystem_GetClientPlayerName(gGameSystem, nameId), 0x10);
     Append(buf, tmp);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -682,7 +682,7 @@ void cGameFrontEnd_BuildFinalMovie(Menu9420* m)
     sprintf(buf, "%s_EOL", D_0048C1A0);
     n++;
     Libc_Strcpy(m->names[0], buf);
-    agent = cGameSystem_GetAgentData(g_Game, -1);
+    agent = cGameSystem_GetAgentData(gGameSystem, -1);
     for (i = 0; i < 10 && n < 8; i++) {
         if (cAgentData_HasZeusItem(agent, 0, 0x63, i)) {
             sprintf(num, "%d_%d", 0x11, i + 1);
@@ -705,11 +705,11 @@ typedef struct Self_002C9510 {
 } Self_002C9510;
 typedef struct G_002C9510 { char pad[0x2409]; unsigned char b2409; } G_002C9510;
 typedef struct W_002C9510 { char pad[0x278]; unsigned char b278; } W_002C9510;
-extern char D_00571DC0[];
-extern char D_0055A700[];
+extern char gInterfaceManager[];
+extern char nDevices_mKeyboard[];
 extern unsigned char D_0051EF68;
 extern char g_LevelDirName[];
-extern char D_004F2CC0[];
+extern char cGameSound_mSystemName[];
 extern char D_004F5370[];
 extern char D_004F5378[];
 extern char D_004DE220[];
@@ -766,9 +766,9 @@ void XLib_NextFrame(void* p);
 void cGameFrontEnd_Restore(Self_002C9510* self)
 { extern W_002C9510* GetMachine(void); extern G_002C9510* cDME_GetLobby(void); extern void cGameFrontEnd_PlayMusic(Self_002C9510* self, int v); extern void cMachine_InitFonts(W_002C9510* w); extern void cGameFrontEnd_LobbySendShutdownMessage(int a, int b, int c); /* merge_units */
     if (self->b37) {
-        cInterfaceManager_Refresh(D_00571DC0);
+        cInterfaceManager_Refresh(gInterfaceManager);
         GetMachine()->b278 = 0;
-        cUSBKeybd_SetKeyMode(D_0055A700);
+        cUSBKeybd_SetKeyMode(nDevices_mKeyboard);
         switch (self->b38) {
         case 0: {
             unsigned char had = 0;
@@ -802,7 +802,7 @@ void cGameFrontEnd_Restore(Self_002C9510* self)
                 buf.len = n;
             }
             strncpy(g_LevelDirName, "FRONTEND", 0x80);
-            svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+            svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
             cMessage_ctor_cMessageNameR(&m1, D_004F5370);
             m1.vt = D_004DE220;
             QueueMessage_cMessageR_cSystemP_int(&m1, svc, 1);
@@ -832,7 +832,7 @@ void cGameFrontEnd_Restore(Self_002C9510* self)
         cGameFrontEnd_LobbySendShutdownMessage(REGION_KSEL(REGION_SEL(0x2003, 0x2006), 0x2006), 0, 0);
         self->b37 = 0;
         self->b28 = 1;
-        XLib_NextFrame(g_Video);
+        XLib_NextFrame(gXLib);
     }
 }
 static inline void merge_flush_func_002C9510(void) {} /* merge_units */
@@ -930,12 +930,12 @@ void cGameFrontEnd_Suspend(Obj9860* self, unsigned char mode)
 { extern void cGameFrontEnd_CloseCharacter(void*, int); extern void cGameFrontEnd_CloseZeusHog(void*); /* merge_units */
     if (self->f37 == 0) {
         { char* q = GetMachine(); q[0x278] = 1; }
-        cUSBKeybd_SetAsciiMode(D_0055A700);
+        cUSBKeybd_SetAsciiMode(nDevices_mKeyboard);
         switch (mode) {
         case 0: {
             void* svc;
             D_0051EF68 = 0;
-            svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+            svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
             if (svc) {
                 PStr save;
                 unsigned char* g;
@@ -975,7 +975,7 @@ typedef struct FlagMsg {
     unsigned char flag;  /* 0x20 */
     char pad21[0xF];
 } FlagMsg;
-extern char D_004D97F0[];
+extern char nMSGGAME_cPauseMusicMsg_vtable[];
 extern void cPauseMusicMsg_ctor(FlagMsg* msg);
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(FlagMsg* msg, void* target, int flags);
@@ -994,8 +994,8 @@ void cGameFrontEnd_PauseMusic(void) { extern void QueueMessage_cMessageR_cSystem
     FlagMsg msg;
     cPauseMusicMsg_ctor(&msg);
     msg.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
-    msg.vtbl = D_004D97F0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
+    msg.vtbl = nMSGGAME_cPauseMusicMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 static inline void merge_flush_func_002C99F0(void) {} /* merge_units */
@@ -1011,7 +1011,7 @@ static inline void merge_flush_func_002C99F0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor_2, D_004D97F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor_2, nMSGGAME_cPauseMusicMsg_vtable, cMessage_dtor)
 static inline void merge_flush_cPauseMusicMsg_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPauseMusicMsg_dtor_2 */
@@ -1029,7 +1029,7 @@ extern void SoundMgr_StopMusic(void* p);
 typedef struct Obj9AA0 { char pad[0x30C]; int handle; } Obj9AA0;
 void FrontEnd_StopMusic(Obj9AA0* o)
 { extern void* cSystemContainer_GetSystem(char* a, char* b); /* merge_units */
-    void* s = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+    void* s = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
     if (s)
         SoundMgr_StopMusic(s);
     o->handle = -1;
@@ -1088,7 +1088,7 @@ void cGameFrontEnd_PlayMusic(char* self, unsigned char kind) { extern int cSyste
     int target;
 
     if (*(int*)(self + 0x30C) != kind) {
-        target = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        target = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         cSndFx_ctor_int_charP_cGOBJP_int(&req, 5, D_0048C148[kind], 0, 0);
         EffectMsg_WrapRequest(&msg, &req);
         cFileMan_dtor(req.partB, -1);
@@ -1207,7 +1207,7 @@ static inline void merge_flush_func_002C9E20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern char D_0048B2F8[];
+extern char gDataPath[];
 char* Loc_GetCurrentLanguageName_Thunk(void);
 void* cHogFile_ctor(void* p);
 void* cHogFile_dtor(void* p, short flags);
@@ -1222,7 +1222,7 @@ bool cGameFrontEnd_OpenZeusHog(Obj9EE0* o)
     if (!o->hog) {
         char path[0x100];
         void* p;
-        sprintf(path, "%s\\FRONTEND\\LANG\\%s\\ZEUS.HOG", D_0048B2F8, Loc_GetCurrentLanguageName_Thunk());
+        sprintf(path, "%s\\FRONTEND\\LANG\\%s\\ZEUS.HOG", gDataPath, Loc_GetCurrentLanguageName_Thunk());
         {
             AllocGuard guard;
             p = cMemMan_Allocate(0, 0x16C, D_004ACF10, REGION_KSEL(REGION_SEL(0x628, 0x6d4), 0x6fc));
@@ -1721,7 +1721,7 @@ int cGameFrontEnd_LobbyCreate(Self2ED* self)
         }
     }
     len = strlen(text);
-    ag = cGameSystem_GetAgentData(g_Game, -1) + 0x8DC;
+    ag = cGameSystem_GetAgentData(gGameSystem, -1) + 0x8DC;
     __clear((char*)&info, 0xC4);
 
     {
@@ -1807,7 +1807,7 @@ int cGameFrontEnd_LobbyCreate(void* self)
         }
     }
     len = strlen(text);
-    ag = cGameSystem_GetAgentData(g_Game, -1) + 0x8DC;
+    ag = cGameSystem_GetAgentData(gGameSystem, -1) + 0x8DC;
     __clear((char*)&info, 0xC4);
 
     {
@@ -2430,7 +2430,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
     if (self->b28) {
 #endif
         Gui_Destroy();
-        cInterfaceManager_Reset(D_00571DC0);
+        cInterfaceManager_Reset(gInterfaceManager);
         if (self->b310)
             FrontEnd_StopSplashThread(self);
 #if REGION_PAL || REGION_KOR
@@ -2442,7 +2442,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
             Obj_002CB160* p;
             void* svc;
             for (i = 0; i < 3; i++)
-                XLib_NextFrame(g_Video);
+                XLib_NextFrame(gXLib);
             p = self->p260;
             if (p) {
                 AllocGuard g;
@@ -2451,11 +2451,11 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
             }
             self->p260 = 0;
             { W_002CB160* w = GetMachine(); w->b278 = 1; }
-            cUSBKeybd_SetAsciiMode(D_0055A700);
+            cUSBKeybd_SetAsciiMode(nDevices_mKeyboard);
             cGameFrontEnd_CloseZeusHog(self);
             cWeaponDB_CloseWeaponsHog(g_WeaponDatabase);
             cGameFrontEnd_CloseCharacter(self, 1);
-            svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+            svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
             if (svc) {
                 PStr_002CB160 buf;
                 {
@@ -2478,7 +2478,7 @@ extern "C" void cGameFrontEnd_DestroyGui(Self_002CB160* self)
             }
             if (cDME_GetLobby())
                 SFOLobby_FreeLists(cDME_GetLobby());
-            Renderer_Teardown(g_Video);
+            Renderer_Teardown(gXLib);
         }
         self->b29 = 0;
         self->b28 = 0;
@@ -2747,7 +2747,7 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         }
 #endif
         {
-            Slot3D0* s = (Slot3D0*)(g_Video + D_00538C60 * 0x110);
+            Slot3D0* s = (Slot3D0*)(gXLib + D_00538C60 * 0x110);
             float* v = D_00539170;
             s->v[0] = v[0];
             s->v[1] = v[1];
@@ -2781,7 +2781,7 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
             buf.len = n;
         }
         strncpy(g_LevelDirName, D_004ACF48, 0x80);
-        svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         cMessage_ctor_cMessageNameR(&m1, D_004F5370);
         m1.vt = D_004DE220;
         QueueMessage_cMessageR_cSystemP_int(&m1, svc, 1);
@@ -2830,7 +2830,7 @@ extern "C" void cGameFrontEnd_InitGui(Self3D0* self, unsigned char flag)
         }
     }
     GetMachine()->b278 = flag;
-    if (!flag) cUSBKeybd_SetKeyMode(D_0055A700);
+    if (!flag) cUSBKeybd_SetKeyMode(nDevices_mKeyboard);
     self->b28 = 1;
     self->b36 = flag;
 }
@@ -2939,8 +2939,8 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     SetFontColors(*(int*)(GetMachine() + 0x288));
     Gui_Canvas()[0x51] = 0;
     GuiCanvas_Activate(Gui_Canvas(), 1);
-    cInterfaceManager_Init(D_00571DC0);
-    cInterfaceManager_SetHogList(D_00571DC0, D_004FFB8C);
+    cInterfaceManager_Init(gInterfaceManager);
+    cInterfaceManager_SetHogList(gInterfaceManager, D_004FFB8C);
 #if REGION_PAL || REGION_KOR
 #if REGION_KOR
     /* Korean: the key is still compared, but there is only one interface hog */
@@ -2953,12 +2953,12 @@ void FrontEnd_CreateCanvas(SelfB8C0* self, int flag)
     }
 #endif
 #endif
-    sprintf(buf, D_004AD098, D_0048B2F8);
-    cInterfaceManager_AddHogPath(D_00571DC0, buf);
-    cInterfaceManager_OpenHogOfHog(D_00571DC0, REGION_KSEL(REGION_SEL(D_004AD0A8, hog), hog));
-    cInterfaceManager_RemoveHogPath(D_00571DC0, buf);
+    sprintf(buf, D_004AD098, gDataPath);
+    cInterfaceManager_AddHogPath(gInterfaceManager, buf);
+    cInterfaceManager_OpenHogOfHog(gInterfaceManager, REGION_KSEL(REGION_SEL(D_004AD0A8, hog), hog));
+    cInterfaceManager_RemoveHogPath(gInterfaceManager, buf);
     if (!flag) {
-        SlotB8C0* s = (SlotB8C0*)(g_Video + D_00538C60 * 0x110);
+        SlotB8C0* s = (SlotB8C0*)(gXLib + D_00538C60 * 0x110);
         float* v = D_00539170;
         s->v[0] = v[0];
         s->v[1] = v[1];
@@ -3000,7 +3000,7 @@ extern "C" void cGameFrontEnd_Render(ObjBAD0* o)
 {
     if (o->a || o->b) {
         Gui_Canvas()->slot21();
-        XLib_NextFrame(g_Video);
+        XLib_NextFrame(gXLib);
     }
 }
 #undef Gui_Canvas /* merge_units */
@@ -3062,9 +3062,9 @@ namespace mu_func_002CBB30 { extern "C" void QueueMessage_cMessageR_cSystemP_int
 #define QueueMessage_cMessageR_cSystemP_int mu_func_002CBB30::QueueMessage_cMessageR_cSystemP_int /* merge_units */
 
 
-extern char g_MemCard[];
-extern char D_005436B0[];
-extern char D_004D9160[];
+extern char nDevices_mMemCard[];
+extern char nMSGLIB_cNextFrameMsg_mName[];
+extern char nMSGLIB_cNextFrameMsg_vtable[];
 }
 
 struct ObjCBB30 {
@@ -3141,7 +3141,7 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
             o->last = now - 100;
         dt = _f_ulltof(now - o->last) / 1000.0f;
         if (o->b2A && o->b28)
-            cMemCard_NextFrame(g_MemCard);
+            cMemCard_NextFrame(nDevices_mMemCard);
         if (g_DebugTriangle) {
             GuiCanvas_AdvanceAnimations(Gui_Canvas(), dt);
 #if REGION_PAL || REGION_KOR
@@ -3171,12 +3171,12 @@ extern "C" void cGameFrontEnd_NextFrame(ObjCBB30* o)
         }
         o->last = now;
         if (!D_0051EE90) {
-            int target = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+            int target = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
             Msg msg;
-            cMessage_ctor_cMessageNameR(&msg, D_005436B0);
-            msg.vtable = D_004D9160;
+            cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cNextFrameMsg_mName);
+            msg.vtable = nMSGLIB_cNextFrameMsg_vtable;
             QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-            msg.vtable = D_004D9160;
+            msg.vtable = nMSGLIB_cNextFrameMsg_vtable;
             cMessage_dtor(&msg, 0);
         }
     }
@@ -3196,7 +3196,7 @@ static inline void merge_flush_func_002CBB30(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(cNextFrameMsg_dtor_2, D_004D9160, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNextFrameMsg_dtor_2, nMSGLIB_cNextFrameMsg_vtable, cMessage_dtor)
 static inline void merge_flush_cNextFrameMsg_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cNextFrameMsg_dtor_2 */
@@ -3245,7 +3245,7 @@ extern "C" void cGameFrontEnd_LobbySetAgentStats(void* self, Info_BD40* info)
         memset(info, 0, 0xFC);
         info->ver = 11;
     }
-    a = cGameSystem_GetAgentData(g_Game, -1);
+    a = cGameSystem_GetAgentData(gGameSystem, -1);
     info->team = a->team ? a->team[1] : 0;
     info->accuracy = (cAgentData_GetStat(a, 0xC) && cAgentData_GetStat(a, 0xC)) ? (int)(100.0f * ((float)cAgentData_GetStat(a, 0xC) / (float)cAgentData_GetStat(a, 0xB))) : 0;
     info->headshots = (cAgentData_GetStat(a, 0xA) && cAgentData_GetStat(a, 0xA)) ? (int)(100.0f * ((float)cAgentData_GetStat(a, 0xA) / (float)cAgentData_GetStat(a, 9))) : 0;

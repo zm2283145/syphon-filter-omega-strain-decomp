@@ -2,14 +2,14 @@
 
 int D_0048B0AC[1] = { 0 };
 
-int D_0048B0B0[2] = { 0x16, 0 };
+int hud_radar_dangerLastFrame[2] = { 0x16, 0 };
 
-int D_0048B0B8[2] = { 0x1c, 0 };
+int hud_radar_dangerDimFrame[2] = { 0x1c, 0 };
 
 float D_0048B0C0[2] = { 7.70714e-44f, 0.0f };
 
-float D_0048B0C8[2] = { 150.0f, 0.0f };
+float hud_radar_RadarMaxDist[2] = { 150.0f, 0.0f };
 
 float D_0048B0D0[2] = { 4.0f, 0.0f };
 
-int D_0048B0D8[2] = { 0x9, 0 };
+int WaypointLastFrame[2] = { 0x9, 0 };

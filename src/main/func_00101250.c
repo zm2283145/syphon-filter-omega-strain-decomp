@@ -24,7 +24,7 @@ extern "C" char __throw_catch_compare(const char *throwtype, const char *catchty
 extern "C" void std_unexpected(void);
 extern "C" void std_terminate(void);
 extern "C" void std_bad_exception_dtor(void);
-extern void *D_004D9050[];
+extern void *std_bad_exception_vtable[];
 extern char D_00497FB0[];
 
 static inline char *__DecodeAddress(char *p, void **paddr)
@@ -79,7 +79,7 @@ extern "C" void __unexpected(CatchInfo *catchinfo)
         if (IsInSpecification((char *)((CatchInfo *)&__exception_magic)->typeinfo, &spec))
             __throw(0, 0, 0);
         if (IsInSpecification(D_00497FB0, &spec)) {
-            void *e = D_004D9050;
+            void *e = std_bad_exception_vtable;
             __throw(D_00497FD0, &e, (void *)std_bad_exception_dtor);
         }
     }

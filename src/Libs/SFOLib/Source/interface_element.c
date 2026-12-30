@@ -243,7 +243,7 @@ struct cInterfaceElement {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 #if 0 /* merge_units */
 extern int D_00538C64;
 #endif /* merge_units */
@@ -257,15 +257,15 @@ extern char D_00538C68 []; /* merge_units */
 #define D_00538C68 (*(unsigned char*)&D_00538C68) /* merge_units */
 
 #if 0 /* merge_units */
-extern tRGBA g_TextColourBlock;
+extern tRGBA cInterfaceElement_sGlobalTextColor;
 #endif /* merge_units */
-extern char g_TextColourBlock []; /* merge_units */
-#define g_TextColourBlock (*(tRGBA*)&g_TextColourBlock) /* merge_units */
+extern char cInterfaceElement_sGlobalTextColor []; /* merge_units */
+#define cInterfaceElement_sGlobalTextColor (*(tRGBA*)&cInterfaceElement_sGlobalTextColor) /* merge_units */
 
 void cTextArea_SetColor(cTextArea*, const tRGBA*);
 }
-#define TOP() (*(M*)(g_Video + 0xA80 + D_00538C64 * 0x40))
-#define STACK(i) (*(M*)(g_Video + 0xA80 + (i) * 0x40))
+#define TOP() (*(M*)(gXLib + 0xA80 + D_00538C64 * 0x40))
+#define STACK(i) (*(M*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void PushView() { STACK(D_00538C64 + 1) = TOP(); D_00538C64++; }
 static inline void SetView(const M& m) { TOP() = m; D_00538C68 = 1; }
@@ -282,7 +282,7 @@ extern "C" void cInterfaceElement_DrawText(const cInterfaceElement* self)
             V* area = self->mParent->area;
             self->mTextArea->SetPosition((int)(location.x + area->x), (int)(location.y + area->y));
             if (self->mUseGlobalColor)
-                cTextArea_SetColor(self->mTextArea, &g_TextColourBlock);
+                cTextArea_SetColor(self->mTextArea, &cInterfaceElement_sGlobalTextColor);
         } else {
             self->mTextArea->SetPosition(1000, 1000);
         }
@@ -314,7 +314,7 @@ extern "C" void cInterfaceElement_DrawText(const cInterfaceElement* self)
 }
 #undef D_00538C64 /* merge_units */
 #undef D_00538C68 /* merge_units */
-#undef g_TextColourBlock /* merge_units */
+#undef cInterfaceElement_sGlobalTextColor /* merge_units */
 static inline void merge_flush_func_003E8190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E8190 */
@@ -365,10 +365,10 @@ extern int D_00538C64;
 #define D_00538C64 (*(int*)&D_00538C64) /* merge_units */
 
 #if 0 /* merge_units */
-extern MStack_E88 g_Video;
+extern MStack_E88 gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(MStack_E88*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(MStack_E88*)&gXLib) /* merge_units */
 
 
 
@@ -428,7 +428,7 @@ extern "C" void cInterfaceElement_SetupView(Elem_E88* e)
     M4_E88 r;
     M4_E88 t;
     {
-        GQR_003E8800(&g_Video.m[D_00538C64 + 1], &g_Video.m[D_00538C64]);
+        GQR_003E8800(&gXLib.m[D_00538C64 + 1], &gXLib.m[D_00538C64]);
         void* x0 = &a; /* dead on purpose */
         D_00538C64++;
     }
@@ -438,27 +438,27 @@ extern "C" void cInterfaceElement_SetupView(Elem_E88* e)
         GV(&a.q[3], &e->v20);
     }
     if (e->p70->b62) {
-        M4Mul(&t, &a, &g_Video.m[D_00538C64]);
+        M4Mul(&t, &a, &gXLib.m[D_00538C64]);
         {
             M4_E88* pr = &r;
             void* x2 = &r; /* dead on purpose */
             GQR_003E8800(&r, &t);
-            GQR_003E8800(&g_Video.m[D_00538C64], pr);
+            GQR_003E8800(&gXLib.m[D_00538C64], pr);
         }
         D_00538C68 = 1;
     } else {
-        M4_E88* c = &g_Video.m[D_00538C64];
+        M4_E88* c = &gXLib.m[D_00538C64];
         M4Mul(c, c, &a);
         D_00538C68 = 1;
     }
     if (!IsIdent(e->m30)) {
-        M4_E88* c = &g_Video.m[D_00538C64];
+        M4_E88* c = &gXLib.m[D_00538C64];
         M4Mul(c, c, e->m30);
         D_00538C68 = 1;
     }
 }
 #undef D_00538C64 /* merge_units */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef D_00538C68 /* merge_units */
 static inline void merge_flush_func_003E8800(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -541,7 +541,7 @@ struct Str_8EC0 { int a, b, c; };
 struct Item_8EC0 { char pad[0x14]; Str_8EC0 str; };
 extern "C" {
 extern char D_004E0220[];
-extern char D_004E0800[];
+extern char cAnimator_vtable[];
 extern char D_004BDFB0[];
 void* String_Dtor(void*, short);
 void cMemMan_Deallocate(int, void*, char*, int);
@@ -568,7 +568,7 @@ extern "C" O_8EC0* cInterfaceElement_dtor(O_8EC0* self, short del)
                 cMemMan_Deallocate(0, p, D_004BDFB0, 0x41);
             }
         }
-        if (self) self->vt = D_004E0800;
+        if (self) self->vt = cAnimator_vtable;
         if (del > 0)
             operator_delete(self);
     }
@@ -611,11 +611,11 @@ struct Ie_9000 {
     int f78;
 };
 extern "C" {
-extern int g_InterfaceFont;
+extern int cInterfaceElement_sDefaultFont;
 #if 0 /* merge_units */
-extern V4_9000 g_TextColourBlock;
+extern V4_9000 cInterfaceElement_sGlobalTextColor;
 #endif /* merge_units */
-#define g_TextColourBlock (*(V4_9000*)&g_TextColourBlock) /* merge_units */
+#define cInterfaceElement_sGlobalTextColor (*(V4_9000*)&cInterfaceElement_sGlobalTextColor) /* merge_units */
 
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 Text_9000* cTextArea_ctor(Text_9000* s, int a, int b, int c, int d, int e, V4_9000* v);
@@ -630,7 +630,7 @@ static inline void AddText(Text_9000* t) { cLList_cTextAreaPtr_PushBackActual(Ge
 extern "C" Ie_9000* cInterfaceElement_ctor(Ie_9000* self, Info_9000* info)
 {
     Rect_9000* r;
-    self->vt = D_004E0800;
+    self->vt = cAnimator_vtable;
     self->f4 = 0.0f;
     self->f8 = -1.0f;
     self->fC = -1.0f;
@@ -660,15 +660,15 @@ extern "C" Ie_9000* cInterfaceElement_ctor(Ie_9000* self, Info_9000* info)
         }
         t = (Text_9000*)NewMem(0x60);
         if (t)
-            t = cTextArea_ctor(t, (int)r->f0, (int)r->f4, (int)w, (int)h, 0, &g_TextColourBlock);
+            t = cTextArea_ctor(t, (int)r->f0, (int)r->f4, (int)w, (int)h, 0, &cInterfaceElement_sGlobalTextColor);
         self->text = t;
-        { Text_9000* tt = self->text; tt->font = g_InterfaceFont; }
+        { Text_9000* tt = self->text; tt->font = cInterfaceElement_sDefaultFont; }
         AddText(self->text);
     }
     self->col = C4_9000(info->colA0);
     return self;
 }
-#undef g_TextColourBlock /* merge_units */
+#undef cInterfaceElement_sGlobalTextColor /* merge_units */
 #undef cLList_cTextAreaPtr_PushBackActual /* merge_units */
 static inline void merge_flush_func_003E9000(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -686,7 +686,7 @@ extern void operator_delete(void* p);
 T9390* cAnimator_dtor(T9390* self, short del)
 {
     if (self) {
-        self->vt = D_004E0800;
+        self->vt = cAnimator_vtable;
         if (del > 0)
             operator_delete(self);
     }

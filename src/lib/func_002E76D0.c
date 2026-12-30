@@ -24,12 +24,12 @@ typedef struct Ent2E76D0 {
     int* x38; int* x3C;
 } Ent2E76D0;
 typedef struct Ctx2E76D0 { char pad[0x400]; unsigned int x400; char pad404[0x40]; int x444; } Ctx2E76D0;
-extern unsigned int D_0048C450;
-extern int D_0048C464;
-extern int D_0058806C;
-extern Ent2E76D0* D_005880B0[];
-extern signed char D_0058C178[];
-extern Tbl2E76D0 D_0058DF98[];
+extern unsigned int JoinConnectionIndex;
+extern int ActiveNetObjectCount;
+extern int CurrentNetTime;
+extern Ent2E76D0* NetObjectPointerList[];
+extern signed char NetObjectStatus[];
+extern Tbl2E76D0 NetStructureList[];
 extern int NetGetConnInfo(unsigned int, Ctx2E76D0**);
 extern int LocalObjectName2Index(char*, unsigned int, unsigned int);
 extern int FindFreeLocalObject(void);
@@ -61,15 +61,15 @@ int NetObjectFullUpdatePacketHandler(unsigned int slot, int unused, unsigned int
     ctx = 0;
     flag = 0;
     if (m == 0) return ret;
-    if (D_0048C450 >= 4) return ret;
+    if (JoinConnectionIndex >= 4) return ret;
     if (slot >= 4) return ret;
     if (id >= 0x100) return ret;
-    if (NetGetConnInfo(D_0048C450, &ctx) != 0 || ctx == 0)
+    if (NetGetConnInfo(JoinConnectionIndex, &ctx) != 0 || ctx == 0)
         return -1;
-    t = &D_0058DF98[m->x1];
+    t = &NetStructureList[m->x1];
     idx = m->x8;
     if (m->x0 == ctx->x400) {
-        if (D_0058C178[idx] == 2)
+        if (NetObjectStatus[idx] == 2)
             goto have;
         e = 0;
         if (LocalObjectName2Index(m->x14, slot, m->x0) < 0) {
@@ -85,17 +85,17 @@ int NetObjectFullUpdatePacketHandler(unsigned int slot, int unused, unsigned int
             return total;
         }
     }
-    old = D_0058C178[idx];
+    old = NetObjectStatus[idx];
     if (old == 2)
         goto have;
-    savedCnt = D_0048C464;
+    savedCnt = ActiveNetObjectCount;
     e = DMEmalloc(0x44);
     if (e == 0)
         return 0x24;
-    D_0058C178[idx] = 2;
-    D_005880B0[idx] = e;
-    if (D_0048C464 < idx + 1)
-        D_0048C464 = idx + 1;
+    NetObjectStatus[idx] = 2;
+    NetObjectPointerList[idx] = e;
+    if (ActiveNetObjectCount < idx + 1)
+        ActiveNetObjectCount = idx + 1;
     e->x8 = m->x0;
     e->x2C = m->xC;
     e->x30 = m->x10;
@@ -111,9 +111,9 @@ int NetObjectFullUpdatePacketHandler(unsigned int slot, int unused, unsigned int
     if (e->x38) { DmeFree(&e->x38); e->x38 = 0; }
     if (e->x3C) { DmeFree(&e->x3C); e->x3C = 0; }
     DmeFree(&e);
-    D_0048C464 = savedCnt;
-    D_005880B0[idx] = 0;
-    D_0058C178[idx] = old;
+    ActiveNetObjectCount = savedCnt;
+    NetObjectPointerList[idx] = 0;
+    NetObjectStatus[idx] = old;
     return 0x24;
 have:
     NetIGetObject(&e, idx);
@@ -135,10 +135,10 @@ fill:
             memcpy(e->x1C + t->off[i], data, sz);
         data += sz;
         total += sz;
-        e->x3C[i] = D_0058806C;
+        e->x3C[i] = CurrentNetTime;
     }
     memcpy(e->x20, e->x1C, t->size);
-    e->x34 = D_0058806C;
+    e->x34 = CurrentNetTime;
     if (flag)
         RemoteObjectCreation(e->x8, idx);
     else

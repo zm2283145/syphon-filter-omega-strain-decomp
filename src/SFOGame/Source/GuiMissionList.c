@@ -84,8 +84,8 @@ extern void GuiArrayWidget_onInput();
 extern void GuiArrayWidget_SetSize();
 extern void GuiArrayWidget_onLoseFocus();
 extern void GuiArrayWidget_onGainFocus();
-extern void * const D_004DDB80[];
-extern char D_004E0D20[];
+extern void * const GuiMissionList_vtable[];
+extern char GuiArrayWidget_vtable[];
 extern void* std_vector_deleter_SelectElem_dtor_void_2(void* p, short f);
 extern void* cArray_int_dtor(void* p, short f);
 extern void* GuiWidget_dtor(void* p, short f);
@@ -96,7 +96,7 @@ static inline void A2AAC60(void* p) { if (p) B2AAC60(p); }
 static inline void Base2AAC60(O2AAC60* p)
 {
     if (p) {
-        p->vt = D_004E0D20;
+        p->vt = GuiArrayWidget_vtable;
         cArray_int_dtor(p->m60, -1);
         GuiWidget_dtor(p, 0);
     }
@@ -104,7 +104,7 @@ static inline void Base2AAC60(O2AAC60* p)
 O2AAC60* GuiMissionList_dtor(O2AAC60* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004DDB80);
+        self->vt = ((char*)GuiMissionList_vtable);
         A2AAC60(self->m10C);
         Base2AAC60(self);
         if (del > 0)
@@ -112,7 +112,7 @@ O2AAC60* GuiMissionList_dtor(O2AAC60* self, short del)
     }
     return self;
 }
-void * const D_004DDB80[30] = { (void*)0x0, (void*)0x0, (void*)GuiMissionList_dtor, (void*)GuiMissionList_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionList_Wake, (void*)GuiMissionList_onSleep, (void*)GuiArrayWidget_onGainFocus, (void*)GuiArrayWidget_onLoseFocus, (void*)GuiArrayWidget_onInput, (void*)GuiArrayWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionList_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionList_GetClassName, (void*)GuiMissionList_IsClass, (void*)GuiArrayWidget_SetSize, (void*)GuiArrayWidget_onColumnRender, (void*)GuiMissionList_onRowRender, (void*)GuiMissionList_onElementRender, (void*)GuiMissionList_onElementGainFocus, (void*)GuiArrayWidget_onElementLoseFocus, (void*)0x0 };
+void * const GuiMissionList_vtable[30] = { (void*)0x0, (void*)0x0, (void*)GuiMissionList_dtor, (void*)GuiMissionList_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionList_Wake, (void*)GuiMissionList_onSleep, (void*)GuiArrayWidget_onGainFocus, (void*)GuiArrayWidget_onLoseFocus, (void*)GuiArrayWidget_onInput, (void*)GuiArrayWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionList_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionList_GetClassName, (void*)GuiMissionList_IsClass, (void*)GuiArrayWidget_SetSize, (void*)GuiArrayWidget_onColumnRender, (void*)GuiMissionList_onRowRender, (void*)GuiMissionList_onElementRender, (void*)GuiMissionList_onElementGainFocus, (void*)GuiArrayWidget_onElementLoseFocus, (void*)0x0 };
 static inline void merge_flush_func_002AAC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AAC60 */
@@ -196,7 +196,7 @@ int sprintf(char*,const char*,...);
 char* nGlobalization_GetString_int(int);
 void* cDME_GetLobby(void);
 int SFOLobby_FindAgentInfo(void*,int,AgentStats*);
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 #if 0 /* merge_units */
 extern unsigned char D_00538C68;
@@ -210,14 +210,14 @@ extern char* D_0048BC30;
 extern int D_0048BC64[5][4];
 extern int g_OnlineMissionTable[];
 extern int D_0051EF10[];
-extern RankArray g_RankRows;
+extern RankArray cAgentData_sRanks;
 extern char D_004AB980[];
 #if REGION_PAL || REGION_KOR
 void globalization_Utf8ToLocal_charP(char*);
 #endif
 }
 struct Render { char pad[0xA80]; Mat mtx[20]; };
-static inline Mat* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mat* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void CopyM(void* d,void* s) { __int128 qa,qb; __asm__ volatile("lq %0,0(%3); lq %1,0x10(%3); sq %0,0(%2); lq %0,0x20(%3); sq %1,0x10(%2); lq %1,0x30(%3); sq %0,0x20(%2); sq %1,0x30(%2)" : "=&r"(qa),"=&r"(qb) : "r"(d),"r"(s) : "memory"); }
 static inline void Identity(void* p) { int t; __asm__ volatile("sqc2 $vf0,0x30(%1); qmfc2.ni %0,$vf0; pcpyud %0,%0,$zero; sq %0,0x10(%1); pexcw %0,%0; sq %0,0x20(%1); pcpyud %0,%0,$zero; sq %0,0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline int TimeMin(AgentElem* e) { if(e->gameSeconds==-1) return 0; return e->gameSeconds/60; }
@@ -280,7 +280,7 @@ void GuiMissionList_onElementRender(GuiMissionList* self,unsigned column,unsigne
             if(lobby) {
                 AgentStats stats;
                 if(SFOLobby_FindAgentInfo(lobby,elem->id,&stats)) {
-                    RankArray& ranks=g_RankRows;
+                    RankArray& ranks=cAgentData_sRanks;
                     int rank=stats.rank;
                     if(rank>=0 && rank<ranks.count) {
                         char* rankText=nGlobalization_GetString_int(ranks.At(rank).text);
@@ -386,8 +386,8 @@ void XLib_DrawLines(void* s);
 #define D_0053923C (D_00539210.f3C)
 #define g_DrawMode (D_00539210.fD0)
 
-#define RS_002AB2A0 ((Rs_002AB2A0*)g_Video)
-#define SLOT_002AB2A0(i) ((Slot_002AB2A0*)(g_Video + 0x1F0 + (i) * 0x110))
+#define RS_002AB2A0 ((Rs_002AB2A0*)gXLib)
+#define SLOT_002AB2A0(i) ((Slot_002AB2A0*)(gXLib + 0x1F0 + (i) * 0x110))
 
 static inline void UM_002AB2A0(void* m) { __asm__ volatile("sqc2 vf0, 0x30(%0); qmfc2.ni v0, vf0; pcpyud v0, v0, zero; sq v0, 0x10(%0); pexcw v0, v0; sq v0, 0x20(%0); pcpyud v0, v0, zero; sq v0, 0(%0)" : : "r"(m) : "v0", "memory"); }
 static inline void QR_002AB2A0(void* dd, void* ss) { __int128 reg0, reg1; __asm__ volatile("lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); lq %0, 0x20(%2); sq %1, 0x10(%3); lq %1, 0x30(%2); sq %0, 0x20(%3); sq %1, 0x30(%3)" : "=&r"(reg0), "=&r"(reg1) : "r"(ss), "r"(dd) : "memory"); }
@@ -401,7 +401,7 @@ struct V4c_002AB2A0 {
 static inline void Emit_002AB2A0(V4c_002AB2A0* pos, V4_002AB2A0* col)
 {
     Ent_002AB2A0* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_002AB2A0->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], *(V4_002AB2A0*)pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], *col);
@@ -421,7 +421,7 @@ static inline void Begin_002AB2A0(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 
@@ -472,7 +472,7 @@ extern "C" void GuiMissionList_onRowRender(Self_002AB2A0* self, unsigned int idx
         Emit_002AB2A0(&p[1], col);
         Emit_002AB2A0(&p[2], col);
         Emit_002AB2A0(&p[3], col);
-        XLib_DrawStrip(g_Video);
+        XLib_DrawStrip(gXLib);
     } else {
         Begin_002AB2A0();
         Emit_002AB2A0(&p[0], col);
@@ -480,7 +480,7 @@ extern "C" void GuiMissionList_onRowRender(Self_002AB2A0* self, unsigned int idx
         Emit_002AB2A0(&p[3], col);
         Emit_002AB2A0(&p[1], col);
         Emit_002AB2A0(&p[0], col);
-        XLib_DrawLines(g_Video);
+        XLib_DrawLines(gXLib);
     }
     g_DrawMode = saved;
     D_00538C64--;
@@ -938,7 +938,7 @@ static inline void merge_flush_func_002AC400(void) {} /* merge_units */
 typedef struct U_002AC470 { char pad0[0x248]; int f248; } U_002AC470;
 extern U_002AC470* D_004FFC04;
 extern unsigned char D_004FFBB5;
-extern char g_Game[];
+extern char gGameSystem[];
 extern const char* D_0048C160[];
 extern void* cGameSystem_GetAgentData(void* list, int idx);
 extern __int128 nGlobalization_MakeTag(const char* s);
@@ -976,7 +976,7 @@ int GuiMissionList_CanSelectAgent(S_002AC470* self, E_002AC470* e)
                 int cur = D_004FFC04->f248;
                 if (cur == -1 || k == cur) {
                     if (D_004FFBB5) {
-                        void* ag = cGameSystem_GetAgentData(g_Game, -1);
+                        void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
                         if (!HasBonusLevel__10cAgentDataF1(ag, nGlobalization_MakeTag(D_0048C160[g_OnlineMissionTable[k]])))
                             goto check;
                     }
@@ -1438,7 +1438,7 @@ static inline void merge_flush_func_002ACCF0(void) {} /* merge_units */
 #include "loose02_types.h"
 
 
-extern void* const D_004DDB80[];   /* GuiMissionList vtable */
+extern void* const GuiMissionList_vtable[];   /* GuiMissionList vtable */
 extern Rel* std_vector_SelectElem_ctor(Rel* r);
 extern GuiWidget* GuiArrayWidget_ctor(GuiWidget* self);
 
@@ -1448,7 +1448,7 @@ GuiMissionListObj* GuiMissionList_ctor(GuiMissionListObj* self) {
 
     GuiArrayWidget_ctor(&self->base);
     items = &self->items;
-    self->base.vtable = ((char*)D_004DDB80);
+    self->base.vtable = ((char*)GuiMissionList_vtable);
     std_vector_SelectElem_ctor(&items->vec);
     items->owned = 1;
     self->unkA8 = 0;
@@ -1499,7 +1499,7 @@ static inline void merge_flush_func_002ACFA0(void) {} /* merge_units */
 #include "vtable_member_base_dtor.h"
 
 /* Derived destructor: member, then base, optionally delete. */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor, D_004E0D20, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor, GuiArrayWidget_vtable, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
 static inline void merge_flush_func_002AD000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002AD000 */
@@ -1568,7 +1568,7 @@ static inline void merge_flush_String_Dtor_8(void) {} /* merge_units */
         if (n == 0)                                                             \
             return;                                                             \
         if (n > (maxN) || v->count > (maxN) - n) {                          \
-            Libc_Fprintf(D_00489738->stream, errSym);                          \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                          \
             Libc_Abort();                                                    \
         }                                                                       \
         if (v->count + n <= v->cap) {                                           \

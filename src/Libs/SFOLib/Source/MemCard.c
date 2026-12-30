@@ -315,13 +315,13 @@ typedef struct MCP {
 typedef struct MC { MCP* p; unsigned char busy; char pad[3]; void (*cb)(void); unsigned char state; } MC;
 typedef struct Res { char pad[0xAC]; } Res;
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern int g_TimerAccum;
 extern unsigned long g_TickCounter64;
 extern char D_004BED20[]; extern char D_004BED38[]; extern char D_004BED48[]; extern char D_004BED58[];
 extern char* D_00494008;
-extern char* D_00494010;
+extern char* kDirName;
 #if REGION_PAL || REGION_KOR
 extern char* D_pal_0049B5F0;
 extern char* D_pal_0049B5F8;
@@ -472,10 +472,10 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
 #else
             size = cFileMan_GetSize(&r);
 #endif
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             m = cMemMan_Allocate(0, size, D_004BED38, REGION_KSEL(1017, 1039));
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
             buf = m;
             ClearMem(buf, size);
@@ -485,10 +485,10 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
                 ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;
                 {
                     void* q = buf;
-                    if (g_ProfileLockEnabled) Alloc_Lock(9);
+                    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                     g_ProfileLockDepth++;
                     cMemMan_Deallocate(0, q, D_004BED38, REGION_KSEL(1028, 1050));
-                    if (g_ProfileLockEnabled) EnableIntc(9);
+                    if (cTimerDisable_m_bEnable) EnableIntc(9);
                     g_ProfileLockDepth--;
                 }
                 if (ok && (unsigned char)(cMemCard_SaveFile(c, D_pal_0049B5F8, icon, 32, 1) != 0)) {
@@ -504,10 +504,10 @@ int cMemCard_MakeGameDir(MC* c, void* data, int dsize)
 #if REGION_KOR
             else { /* Korean frees the directory file when the first save fails */
                 void* q = buf;
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 cMemMan_Deallocate(0, q, D_004BED38, 1067);
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
             }
 #endif
@@ -546,10 +546,10 @@ int cMemCard_MakeGameDir(MC* c)
         cFileMan_EncodeFilename_charP_cFileIOP_bool(&r, path, 0, 0);
         if (!(unsigned char)cFileMan_Open(&r)) {
             size = cFileMan_GetSize(&r);
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             m = cMemMan_Allocate(0, size, D_004BED38, 990);
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
             buf = m;
             ClearMem(buf, size);
@@ -558,13 +558,13 @@ int cMemCard_MakeGameDir(MC* c)
             ok = cMemCard_SaveFile(c, D_00494008, buf, size, 1) != 0;
             {
                 void* q = buf;
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 cMemMan_Deallocate(0, q, D_004BED38, 996);
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
             }
-            if (ok && (unsigned char)(cMemCard_SaveFile(c, D_00494010, icon, 32, 1) != 0)
+            if (ok && (unsigned char)(cMemCard_SaveFile(c, kDirName, icon, 32, 1) != 0)
                    && (unsigned char)(cMemCard_SaveFile(c, D_004BED48, D_00493C40, 964, 1) != 0)) {
                 sprintf(id, D_004BED58, (g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f)) & 0xFFFFFFFF);
                 id[32] = 0;
@@ -1127,7 +1127,7 @@ int MemCard_MemCardMain(S40E5D0* s) {
     case 5:
         switch (s->sub) {
         case 0:
-            sprintf(D_00571C50, "/%s/%s", D_00494010, s->ent[s->idx].name);
+            sprintf(D_00571C50, "/%s/%s", kDirName, s->ent[s->idx].name);
 #if REGION_KOR
             { /* Korean: an explicit read size (field at 0x55C) overrides the directory entry's size */
             int sz = s->p55C[0];
@@ -1165,7 +1165,7 @@ int MemCard_MemCardMain(S40E5D0* s) {
     case 6:
         switch (s->sub) {
         case 0:
-            sprintf(D_00571C50, "/%s/%s", D_00494010, s->ent[s->idx].name);
+            sprintf(D_00571C50, "/%s/%s", kDirName, s->ent[s->idx].name);
             sceMc2DeleteAsync(s->ent[0].h, D_00571C50);
             s->sub = 2;
             break;
@@ -1231,7 +1231,7 @@ extern void sceMc2WriteFileAsync(int, char*, int, int, int);
 void MemCard_MemCardUpdateMan(S40E5D0* s) {
     switch (s->sub) {
     case 0:
-        sprintf(D_00571C50, D_004BED60, D_00494010, s->ent[s->idx].name);
+        sprintf(D_00571C50, D_004BED60, kDirName, s->ent[s->idx].name);
         sceMc2WriteFileAsync(s->ent[0].h, D_00571C50, s->arg, 0, s->ent[s->idx].size);
         s->sub = 2;
         break;
@@ -1283,7 +1283,7 @@ extern char* Libc_Strcpy(char*, const char*);
 void MemCard_MemCardRenameMan(S40E5D0* s) {
     switch (s->sub) {
     case 0:
-        sprintf(D_00571C50, D_004BED60, D_00494010, s->ent[s->idx].name);
+        sprintf(D_00571C50, D_004BED60, kDirName, s->ent[s->idx].name);
         sceMc2RenameAsync(s->ent[0].h, D_00571C50, s->p57C);
         s->sub = 1;
         break;
@@ -1339,7 +1339,7 @@ extern void sceMc2CreateFileAsync(int);
 
 void MemCard_MemCardWriteMan(S40E5D0* s) {
     char* buf;
-    sprintf(D_00571C50, D_004BED60, D_00494010, s->ent[s->idx].name);
+    sprintf(D_00571C50, D_004BED60, kDirName, s->ent[s->idx].name);
     buf = D_00571C50;
     switch (s->sub) {
     case 0:
@@ -1422,7 +1422,7 @@ void MemCard_MemCardMakeSFO(S40E5D0* s) {
     char buf[0x80];
     switch (s->sub) {
     case 0:
-        sprintf(buf, "/%s", D_00494010);
+        sprintf(buf, "/%s", kDirName);
         sceMc2MkdirAsync(s->ent[0].h, buf);
         s->sub = 1;
         break;
@@ -1495,7 +1495,7 @@ void MemCard_MemCardIdle(S40E5D0_0040EFA0* s) {
             s->sub = 0;
         } else {
             s->x5A4 = s->t2;
-            sprintf(D_00571C50, D_004BED60, D_00494010, "*");
+            sprintf(D_00571C50, D_004BED60, kDirName, "*");
             sceMc2GetDirAsync(s->ent[0].h, D_00571C50, 0, 0x12, s->ent[0].p0, &s->p560);
             s->sub = 2;
         }

@@ -53,16 +53,16 @@ typedef struct cBBoxMan {
 } cBBoxMan;
 typedef __int128 u_long128;
 
-extern char D_00537F80[];
-extern char g_Video[];
+extern char gDmaMan[];
+extern char gXLib[];
 extern float D_005383A8;
 extern u_long128 D_005390F0[4];
-extern char D_00542D10[];
+extern char gVU0Man[];
 extern int D_00542D2C;
 extern int D_00542D48;
 extern int D_00542D9C;
-extern unsigned int D_004937C0[];
-extern unsigned int D_004937D0[];
+extern unsigned int cVU0Man_uCodeStartEEAddrs[];
+extern unsigned int cVU0Man_uCodeEndEEAddrs[];
 extern unsigned long long* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
 extern void cDmaMan_InsertChain(void* q, int ch, int s, int e);
 extern void XLib_UpdateCompMat(void* x);
@@ -122,7 +122,7 @@ static inline void Copy4(void* d0, const void* s0, int n)
 static inline void LoadProg(int p)
 {
     if (p != D_00542D48) {
-        cDmaMan_InsertChain(D_00537F80, 0, D_004937C0[p], D_004937D0[p]);
+        cDmaMan_InsertChain(gDmaMan, 0, cVU0Man_uCodeStartEEAddrs[p], cVU0Man_uCodeEndEEAddrs[p]);
         D_00542D48 = p;
     }
 }
@@ -146,12 +146,12 @@ void cBBoxMan_StartVisibilityTest(cBBoxMan* self)
 
     if (self->numActive) {
         SetIV(&header, self->numActive, 0, FloatBits3(D_005383A8), 0);
-        vif = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 0, 1, self->halMemAddr, 0, 1);
+        vif = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 0, 1, self->halMemAddr, 0, 1);
         *vif++ = (unsigned long long)((self->halMemAddr << 16) | 0x6C000000) << 32;
         n = 4;
         vif2 = (u_long128*)vif;
         *vif2++ = *(u_long128*)&header;
-        XLib_UpdateCompMat(g_Video);
+        XLib_UpdateCompMat(gXLib);
         Copy4(vif2, D_005390F0, n);
         vif2 += 4;
         i = 0; { cVector* pb = &bmin; int one = 1;
@@ -175,7 +175,7 @@ void cBBoxMan_StartVisibilityTest(cBBoxMan* self)
         D_00542D9C = 0;
         LoadProg(D_00542D2C);
         D_00542D9C++;
-        cVU0Man_RunProg(D_00542D10, 0);
+        cVU0Man_RunProg(gVU0Man, 0);
     }
 }
 static inline void merge_flush_func_003C8750(void) {} /* merge_units */

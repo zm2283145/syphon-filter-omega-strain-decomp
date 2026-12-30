@@ -19,13 +19,13 @@ int NetIMessageField(void) {
 /* merge_units: end medius_2ECFF8 */
 
 /* merge_units: begin medius_2ED000 */
-extern int D_0048C458;
-unsigned int D_0048C4E0[2] = { 0x0, 0x0 };
+extern int DmeInitialized;
+unsigned int GlobalObjectFieldCount[2] = { 0x0, 0x0 };
 int NetIRegisterObjectStart(void)
 {
-    if (D_0048C458 == 0)
+    if (DmeInitialized == 0)
         return 0x11;
-    (*(int*)D_0048C4E0) = 0;
+    (*(int*)GlobalObjectFieldCount) = 0;
     return 0;
 }
 /* merge_units: end medius_2ED000 */
@@ -34,12 +34,12 @@ int NetIRegisterObjectStart(void)
 typedef struct Blk_D028 { int d[4]; } Blk_D028;
 typedef struct Ent_D028 { int a; int b; int c; int d; Blk_D028 info; } Ent_D028;
 #if 0 /* merge_units */
-extern int D_0048C4E0;
+extern int GlobalObjectFieldCount;
 #endif /* merge_units */
-#define D_0048C4E0 (*(int*)&D_0048C4E0) /* merge_units */
+#define GlobalObjectFieldCount (*(int*)&GlobalObjectFieldCount) /* merge_units */
 
-extern unsigned int D_0058DF6C;
-extern Ent_D028 D_00590358[];
+extern unsigned int NetFieldCount;
+extern Ent_D028 NetFieldList[];
 extern unsigned int D_00525408[];
 extern void *memcpy(void *, const void *, unsigned int);
 int NetIObjectField(int *out, int a, int b, int d, int c, Blk_D028 *info)
@@ -49,33 +49,33 @@ int NetIObjectField(int *out, int a, int b, int d, int c, Blk_D028 *info)
     unsigned int sum = 0;
     int i;
     Ent_D028 *e = 0;
-    if (D_0048C458 == 0) return 0x11;
+    if (DmeInitialized == 0) return 0x11;
     if (out == 0) return 0x17;
     if (b <= 0) return 0x17;
     if (c <= 0) return 0x17;
-    n = D_0048C4E0;
+    n = GlobalObjectFieldCount;
     if (n >= 0x40) return 8;
-    cnt = D_0058DF6C;
+    cnt = NetFieldCount;
     if (cnt >= 0x400) return 8;
     for (i = 0; i < n; i++) {
-        sum += D_00590358[cnt - n + i].b * D_00590358[cnt - n + i].c;
+        sum += NetFieldList[cnt - n + i].b * NetFieldList[cnt - n + i].c;
     }
     sum += b * c;
     if (sum >= 0x1DB) return 0x1F;
-    e = &D_00590358[D_0058DF6C];
+    e = &NetFieldList[NetFieldCount];
     if (e == 0) return 0xA;
     e->a = a;
     e->b = b;
     e->d = d;
     e->c = c;
     if (info != 0) memcpy(&e->info, info, sizeof(*info));
-    D_00525408[D_0048C4E0] = D_0058DF6C;
-    *out = D_0048C4E0;
-    D_0048C4E0++;
-    D_0058DF6C++;
+    D_00525408[GlobalObjectFieldCount] = NetFieldCount;
+    *out = GlobalObjectFieldCount;
+    GlobalObjectFieldCount++;
+    NetFieldCount++;
     return 0;
 }
-#undef D_0048C4E0 /* merge_units */
+#undef GlobalObjectFieldCount /* merge_units */
 /* merge_units: end func_002ED028 */
 
 /* merge_units: begin func_002ED168 */

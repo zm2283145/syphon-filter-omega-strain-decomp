@@ -79,14 +79,14 @@ extern double SoftFloat_DoubleDivide(double, double);
 extern unsigned long __fixunsdfdi(double);
 extern int ftoi(unsigned long);
 extern int kprintf(const char *, ...);
-extern void (*D_004861A4)(int);
+extern void (*_putchar)(int);
 void printfloat(double x)
 {
     int e = 0;
     int n;
     if (SoftFloat_UnpackAndCompare(x, 0.0) < 0) {
         x = SoftFloat_DoubleSub(0.0, x);
-        D_004861A4('-');
+        _putchar('-');
     }
     if (SoftFloat_UnpackAndCompare(x, 0.1) < 0) {
         while (SoftFloat_UnpackAndCompare(x, 0.1) < 0) {

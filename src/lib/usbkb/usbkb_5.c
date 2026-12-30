@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_00223360 */
-extern int D_0048AB18;
+extern int semaid_rpc;
 extern char D_004F5820[];
 extern void WaitSema(int);
 extern void SignalSema(int);
@@ -13,12 +13,12 @@ extern int SetResult(void);
 extern int sceSifCheckStatRpc(void *);
 int sceUsbKbSync(int mode, int *out)
 {
-    if (D_0048AB18 == -1) return -1;
+    if (semaid_rpc == -1) return -1;
     switch (mode) {
     case 0:
-        WaitSema(D_0048AB18);
+        WaitSema(semaid_rpc);
         *out = SetResult();
-        SignalSema(D_0048AB18);
+        SignalSema(semaid_rpc);
         return 0;
     case 1:
         if (sceSifCheckStatRpc(D_004F5820) == 0) {
@@ -38,7 +38,7 @@ void iSignalSema(int);
 
 void rpccall_end(void)
 {
-    iSignalSema(D_0048AB18);
+    iSignalSema(semaid_rpc);
 }
 /* merge_units: end func_00223400 */
 

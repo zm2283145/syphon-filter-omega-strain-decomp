@@ -10,14 +10,14 @@
 #pragma global_optimizer off
 typedef union ScriptArg { int i; float f; void* p; } ScriptArg;
 typedef struct E_0ED0 { float v; float pad[3]; } E_0ED0;
-extern E_0ED0 D_004F8190[]; extern E_0ED0 D_004F8194[]; extern E_0ED0 D_004F8198[]; extern E_0ED0 D_004F819C[];
-extern unsigned char D_004F8230;
+extern E_0ED0 NVLockVals[]; extern E_0ED0 D_004F8194[]; extern E_0ED0 D_004F8198[]; extern E_0ED0 D_004F819C[];
+extern unsigned char nvInited;
 /* Stores the night-vision lock colour (and optional alpha) for slot idx. */
 static inline void SetNVLockColor_0ED0(int idx, float f, int b, int g, int r)
 {
-    D_004F8230 = 1;
+    nvInited = 1;
     if (idx < 10) {
-        if (f > 0.0f) D_004F8190[idx].v = f;
+        if (f > 0.0f) NVLockVals[idx].v = f;
         D_004F8194[idx].v = r;
         D_004F8198[idx].v = g;
         D_004F819C[idx].v = b;
@@ -45,7 +45,7 @@ int Script_SetNVLockColor(ScriptArg* args)
 /* merge_units: begin func_00260FB0 */
 #pragma push /* merge_units */
 typedef struct B5fEnt { float v; float pad[3]; } B5fEnt;
-extern B5fEnt D_004F80F0[];
+extern B5fEnt LockVals[];
 extern B5fEnt D_004F80F4[];
 extern B5fEnt D_004F80F8[];
 extern B5fEnt D_004F80FC[];
@@ -71,7 +71,7 @@ int Script_SetLockColor(int* args) {
     ii = idx;
     if (ii < 10) {
         if (!(aa <= 0.0f)) {
-            D_004F80F0[ii].v = aa;
+            LockVals[ii].v = aa;
         }
         D_004F80F4[ii].v = rr;
         D_004F80F8[ii].v = gg;

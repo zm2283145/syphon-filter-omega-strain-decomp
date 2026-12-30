@@ -204,12 +204,12 @@ extern "C" void cMatrix_GetRotation(M44* d, const M34* s);
 struct M44 { float m[4][4]; const V& Row(int i) const { return *(const V*)m[i]; } M44() {} M44(const M34& s) { cMatrix_GetRotation(this, &s); } M44(const Q_001BC4B0& q) { QuatToMtx(this, &q); } } __attribute__((aligned(16)));
 
 extern "C" { void cMessage_ctor_cMessageNameR(void* m, void* t); void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); void* cMessage_dtor(void* m, short f); }
-extern char g_ActorActionMsgClass[]; extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_mName[]; extern char nMSGLIB_cCharActionMsg_vtable[];
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct ActMsg {
     void* vtable; char pad4[0x1C]; unsigned char kind; char pad21[3]; int action; unsigned char on; char pad29[7];
-    ActMsg(int a) { ActMsg* m = this; cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass); m->vtable = D_004E0840; m->action = a; m->on = 0; kind = 1; }
-    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = D_004E0840; cMessage_dtor(this, 0); }
+    ActMsg(int a) { ActMsg* m = this; cMessage_ctor_cMessageNameR(m, nMSGLIB_cCharActionMsg_mName); m->vtable = nMSGLIB_cCharActionMsg_vtable; m->action = a; m->on = 0; kind = 1; }
+    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 } __attribute__((aligned(16)));
 static inline void Send(const ActMsg& m, void* t) { QueueMessage_cMessageR_cSystemP_int((void*)&m, t, 1); }
 struct Root { char pad0[0xB0]; void* parent; char padB4[0xD0 - 0xB4]; float weight; };
@@ -537,7 +537,7 @@ static inline void merge_flush_func_001BC4B0(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
 
-extern unsigned char D_0049E9A0[16];
+extern unsigned char human_PartOfSequence_1_isForward[16];
 static inline void G1(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline void G4(void* d, const void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 struct V_001BD590 { float x, y, z, w; V_001BD590(const V_001BD590& o) { const void* s = &o; void* d = this; G1(d, s); } } __attribute__((aligned(16)));
@@ -593,15 +593,15 @@ extern "C" E* cEulerAngle_T_1_2_ctor_cMatrixR(E* self, const M& rotMatrix)
     float angle2;
     V_001BD590 axis0(*(const V_001BD590*)rotMatrix.m[1]);
     angle2 = Libc_Atan2f(-axis0.x, axis0.y);
-    if (D_0049E9A0[0]) angle2 = -angle2;
+    if (human_PartOfSequence_1_isForward[0]) angle2 = -angle2;
     angle1 = Libc_Atan2f(axis0.z, Sqrt(Sq(axis0.y) + Sq(axis0.x)));
-    if (D_0049E9A0[0]) angle1 = -angle1;
+    if (human_PartOfSequence_1_isForward[0]) angle1 = -angle1;
     {
         M reverse21Matrix = M(M::X_AXIS, -angle1) * M(M::Z_AXIS, -angle2);
         M reversedMatrix = reverse21Matrix * rotMatrix;
         V_001BD590 axis1(*(const V_001BD590*)reversedMatrix.m[0]);
         float a = Libc_Atan2f(-axis1.z, axis1.x);
-        if (D_0049E9A0[0]) a = -a;
+        if (human_PartOfSequence_1_isForward[0]) a = -a;
         self->y = a;
     }
     self->x = angle1;

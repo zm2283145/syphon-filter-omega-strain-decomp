@@ -7,7 +7,7 @@
 /* merge_units: begin func_00121B78 */
 #include "types.h"
 
-extern char D_00489738[];
+extern char _impure_ptr[];
 extern void Libc_Abort(void);
 extern void Libc_Fiprintf(int, int, int, int, int, int, int, int, float, float, float, float, float, float, float, float);
 
@@ -15,7 +15,7 @@ void __assert(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, fl
     int tmp0;
     int tmp1;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     tmp1 = *(int*)((char*)tmp0 + 12);
     Libc_Fiprintf(tmp1, (int)"assertion \"%s\" failed: file \"%s\", line %d
 ", a2, a0, a1, t1, t2, t3, f12, f13, f14, f15, f16, f17, f18, f19);
@@ -84,20 +84,20 @@ void* Libc_Bsearch(const void* key, const void* base, unsigned int nmemb, unsign
 /* merge_units: end func_00121C30 */
 
 /* merge_units: begin func_00121D00 */
-#define D_00489738 D_00489738__mu_func_00121D00 /* merge_units */
-extern void* D_00489738 __asm__("D_00489738");
+#define _impure_ptr D_00489738__mu_func_00121D00 /* merge_units */
+extern void* _impure_ptr __asm__("_impure_ptr");
 extern void Newlib_MallocLock(void* r);
 extern void Newlib_MallocUnlock(void* r);
 extern void* Newlib_CallocR(void* reent, unsigned int n, unsigned int elem_size);
 void* Libc_Calloc(unsigned int n, unsigned int size)
 {
     void* r;
-    Newlib_MallocLock(D_00489738);
-    r = Newlib_CallocR(D_00489738, n, size);
-    Newlib_MallocUnlock(D_00489738);
+    Newlib_MallocLock(_impure_ptr);
+    r = Newlib_CallocR(_impure_ptr, n, size);
+    Newlib_MallocUnlock(_impure_ptr);
     return r;
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end func_00121D00 */
 
 /* merge_units: begin func_00121D68 */

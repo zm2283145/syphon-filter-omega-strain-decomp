@@ -3,7 +3,7 @@
 
 /*
  * Toggle helpers shared by several object classes: when event sending is
- * enabled (g_IsMultiplayer), build a stack event message of type typeSym with
+ * enabled (cDME_m_bIsMultiplayer), build a stack event message of type typeSym with
  * vtable vtableSym (size 0x40, target -1), post it with
  * postFn(msg, self->id) and destroy it; then store newState to the flag
  * at +0x2C. Plain C.
@@ -24,7 +24,7 @@ typedef struct ToggleSender {
     unsigned char state;
 } ToggleSender;
 
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 void cMessage_ctor_cMessageNameR(ToggleEventMsg* msg, void* type);
 void* cMessage_dtor(void* self, short deleteFlag);
 
@@ -34,7 +34,7 @@ void* cMessage_dtor(void* self, short deleteFlag);
     void postFn(ToggleEventMsg* msg, int id);                                 \
     void name(ToggleSender* self)                                             \
     {                                                                         \
-        if (g_IsMultiplayer) {                                                     \
+        if (cDME_m_bIsMultiplayer) {                                                     \
             ToggleEventMsg msg;                                               \
             cMessage_ctor_cMessageNameR(&msg, typeSym);                                   \
             msg.vtable = vtableSym;                                           \

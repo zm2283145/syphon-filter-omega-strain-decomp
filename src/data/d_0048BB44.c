@@ -22,7 +22,7 @@ void *D_0048BB58[2] = { D_004AB508, 0 };
 
 void *D_0048BB60[2] = { D_004AB518, 0 };
 
-void *D_0048BB68[2] = { D_004AB520, 0 };
+void *kMessageTextName[2] = { D_004AB520, 0 };
 
 void *D_0048BB70[2] = { D_004AB528, 0 };
 

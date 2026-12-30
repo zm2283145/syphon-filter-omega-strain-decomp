@@ -25,7 +25,7 @@ extern void GuiWidget_onRemove();
 extern void GuiWidget_onRender();
 extern void GuiWidget_onSleep();
 
-void *D_004DD460[24] = {
+void *GuiAgentDirectoryWidget_vtable[24] = {
     0, 0, &GuiAgentDirectoryWidget_dtor, &GuiWidget_onAdd,
     &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiAgentDirectoryWidget_onWake,
     &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiWidget_onInput,

@@ -14,10 +14,10 @@ int cMessage_ctor_cMessageNameR(char **, char *);
 int nGobjManager_LookupGOBJ_cObjectIdR(int *);                       
 void* cMessage_dtor(void*, short);                           
 int nHudTargets_RemoveHudObjective(int, int);                            
-extern char D_004DE650;
-extern char D_0052ACF8;
-extern unsigned char D_005721D0;
-extern unsigned char D_005723C8;
+extern char cNetRemoveHudObjectiveMsg_vtable;
+extern char cNetRemoveHudObjectiveMsg_m_Name;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bInCallback;
 
 #pragma push
 #pragma opt_common_subs off
@@ -25,21 +25,21 @@ int cNetRemoveHudObjectiveMsg_NetRemoveHudObjectiveMsgCallback(int d0, int d1, i
     struct { char * f20[9]; int f44; int f48[2]; } sl;
     int temp_v0;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
-    if (D_005721D0 != 0) {
-        cMessage_ctor_cMessageNameR(sl.f20, &D_0052ACF8);
-        sl.f20[0] = &D_004DE650;
+    if (cDME_m_bNetSync != 0) {
+        cMessage_ctor_cMessageNameR(sl.f20, &cNetRemoveHudObjectiveMsg_m_Name);
+        sl.f20[0] = &cNetRemoveHudObjectiveMsg_vtable;
         { int *p = &sl.f44; *p = F_(arg3, 0x8, int); sl.f48[0] = *p; }
         temp_v0 = nGobjManager_LookupGOBJ_cObjectIdR(sl.f48);
         if (temp_v0 != 0) {
             nHudTargets_RemoveHudObjective(temp_v0, 1);
         }
-        sl.f20[0] = &D_004DE650;
+        sl.f20[0] = &cNetRemoveHudObjectiveMsg_vtable;
         cMessage_dtor(sl.f20, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0xC;
 }
 
@@ -54,14 +54,14 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_0052ACF0;
+extern int cNetRemoveHudObjectiveMsg_m_uiMsgID;
 extern int cNetRemoveHudObjectiveMsg_NetRemoveHudObjectiveMsgCallback();
 unsigned char cNetRemoveHudObjectiveMsg_InitNet(void) {
     int ok[2];
     int buf[2];
     unsigned char r = 0;
     if (NetRegisterMessageStart() == 0 && cMessage_RegisterFields(buf) != 0 && NetMessageField(buf, ok, 4, 1) == 0 &&
-        NetRegisterMessage(&D_0052ACF0, 2, cNetRemoveHudObjectiveMsg_NetRemoveHudObjectiveMsgCallback) == 0) {
+        NetRegisterMessage(&cNetRemoveHudObjectiveMsg_m_uiMsgID, 2, cNetRemoveHudObjectiveMsg_NetRemoveHudObjectiveMsgCallback) == 0) {
         r = 1;
     }
     return r;
@@ -83,7 +83,7 @@ int cNetRemoveHudObjectiveMsg_Pack(AIDeadMsg* self, int a1, int* type, int a3, i
         self->size = 0x40;
         if (type != 0) {
             r = 0xC;
-            *type = D_0052ACF0;
+            *type = cNetRemoveHudObjectiveMsg_m_uiMsgID;
         }
     }
     return r;

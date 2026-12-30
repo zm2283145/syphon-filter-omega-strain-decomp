@@ -18,14 +18,14 @@ int D_00499E38[50] __attribute__((aligned(8))) = {
     0x79d99db4, 0x44ea7843,
 };
 
-int D_00499F00[8] = {
+int __mprec_bigtens[8] = {
     0x37e08000, 0x4341c379, 0xb5056e16, 0x4693b8b5,
     0xe93ff9f4, 0x4d384f03, 0xf9301d31, 0x5a827748,
 };
 
 int D_00499F20[2] = { 0x7f73bf3b, 0x75154fdd };
 
-int D_00499F28[10] __attribute__((aligned(8))) = {
+int __mprec_tinytens[10] __attribute__((aligned(8))) = {
     0x97d889bc, 0x3c9cd2b2, 0xd5a8a732, 0x3949f623,
     0x44f4a73d, 0x32a50ffd, 0xcf8c979c, 0x255bba08,
     0x64ac6f43, 0xac80628,

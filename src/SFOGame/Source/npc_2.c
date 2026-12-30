@@ -261,7 +261,7 @@ public:
     char pad13E[0x1C0 - 0x13E]; float f1C0; int f1C4;
 };
 extern "C" {
-extern char D_004EE550[];
+extern char nMSGGAME_cAIMessage_name[];
 extern "C" void Event_PackHeader();
 extern "C" void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -274,7 +274,7 @@ namespace mu_func_0014D510 { extern "C" void cAIMessage_dtor(); } /* merge_units
 
 
 extern "C" void cAIMessage_Clone();
-void * const D_004D9340[8] = { (void*)0x0, (void*)0x0, (void*)cAIMessage_dtor, (void*)cAIMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cAIMessage_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cAIMessage_dtor, (void*)cAIMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(AiMsg_f3* m, void* type);
 #endif /* merge_units */
@@ -311,12 +311,12 @@ void cNPC_SetMoveMode(AiChar_f3* c, unsigned char state, int prio)
     if (state != c->state) {
         c->state = state;
         if (state == 0) {
-            cMessage_ctor_cMessageNameR(&msg, D_004EE550);
-            msg.vtable = ((char*)D_004D9340);
+            cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cAIMessage_name);
+            msg.vtable = ((char*)nMSGGAME_cAIMessage_vtable);
             msg.kind = 5;
             msg.node = -1;
             QueueMessage_cMessageR_cSystemP_int(&msg, c, 0);
-            msg.vtable = ((char*)D_004D9340);
+            msg.vtable = ((char*)nMSGGAME_cAIMessage_vtable);
             cMessage_dtor(&msg, 0);
             if (!c->b13D) {
                 c->SetAnim(1, 0x14);
@@ -347,7 +347,7 @@ static inline void merge_flush_func_0014D510(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cAIMessage_dtor, D_004D9340, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cAIMessage_dtor, nMSGGAME_cAIMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_0014D610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014D610 */
@@ -520,8 +520,8 @@ typedef struct Self_0014D900 {
     char pad[0x30]; void* target; char pad34[0x9C - 0x34]; int prio;
     char padA0[0x124 - 0xA0]; int flags; float f128;
 } Self_0014D900;
-extern char g_ActorActionMsgClass[];
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_mName[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_0014D900* msg, void* name);
 #endif /* merge_units */
@@ -533,8 +533,8 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_0014D900* msg, void* target,
 
 
 extern void* cMessage_dtor(void* msg, short flags);
-#define SEND1(V) { Msg_0014D900 msg; cMessage_ctor_cMessageNameR(&msg, g_ActorActionMsgClass); msg.b28 = 0; msg.vtable = D_004E0840; msg.value = V; { void* t = self->target; msg.b20 = 1; QueueMessage_cMessageR_cSystemP_int(&msg, t, 0); } msg.vtable = D_004E0840; cMessage_dtor(&msg, 0); }
-#define SEND0(V) { Msg_0014D900 msg; cMessage_ctor_cMessageNameR(&msg, g_ActorActionMsgClass); msg.b28 = 0; msg.vtable = D_004E0840; msg.value = V; QueueMessage_cMessageR_cSystemP_int(&msg, self->target, 0); msg.vtable = D_004E0840; cMessage_dtor(&msg, 0); }
+#define SEND1(V) { Msg_0014D900 msg; cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cCharActionMsg_mName); msg.b28 = 0; msg.vtable = nMSGLIB_cCharActionMsg_vtable; msg.value = V; { void* t = self->target; msg.b20 = 1; QueueMessage_cMessageR_cSystemP_int(&msg, t, 0); } msg.vtable = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(&msg, 0); }
+#define SEND0(V) { Msg_0014D900 msg; cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cCharActionMsg_mName); msg.b28 = 0; msg.vtable = nMSGLIB_cCharActionMsg_vtable; msg.value = V; QueueMessage_cMessageR_cSystemP_int(&msg, self->target, 0); msg.vtable = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(&msg, 0); }
 int cNPC_DoAction(Self_0014D900* self, unsigned char type, int prio, float f)
 {
     switch (type) {
@@ -843,10 +843,10 @@ struct Npc {
 };
 
 extern "C" {
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0140[], D_004E01A0[], D_004D9320[];
-extern unsigned char g_IsMultiplayer;
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_Vector_vtable[], nMSGLIB_cCharActionMsg_ObjectId_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[];
+extern unsigned char cDME_m_bIsMultiplayer;
 extern unsigned char D_00489DE0, D_00489DE8;
-extern int g_HumanActorClassKey, D_004EA770;
+extern int cHuman_mSubclassId, cNode_mSubclassId;
 #if 0 /* merge_units */
 LNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_3(void*);
 #endif /* merge_units */
@@ -907,22 +907,22 @@ struct MsgB {
 #undef cMessage_dtor /* merge_units */
 };
 struct Msg3D : MsgB {
-    Msg3D(unsigned char k) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = 0x3D; kind = k; }
-    __declspec(weak) __declspec(MSG_DTOR) ~Msg3D() { vtable = D_004E0840; }
+    Msg3D(unsigned char k) : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = 0x3D; kind = k; }
+    __declspec(weak) __declspec(MSG_DTOR) ~Msg3D() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 struct PosMsg : Msg3D {
     int pad2C; V pos;
-    PosMsg(const V& p) : Msg3D(4) { vtable = D_004E0140; pos = p; }
+    PosMsg(const V& p) : Msg3D(4) { vtable = nMSGLIB_cCharActionMsg_Vector_vtable; pos = p; }
     __declspec(weak) __declspec(MSG_DTOR) ~PosMsg() {}
 } __attribute__((aligned(16)));
 struct SerMsg : Msg3D {
     int serial;
-    SerMsg(int* s) : Msg3D(5) { vtable = D_004E01A0; serial = *s; }
+    SerMsg(int* s) : Msg3D(5) { vtable = nMSGLIB_cCharActionMsg_ObjectId_vtable; serial = *s; }
     __declspec(weak) __declspec(MSG_DTOR) ~SerMsg() {}
 };
 struct ByteMsg : Msg3D {
     unsigned char b;
-    ByteMsg(const unsigned char& v) : Msg3D(1) { vtable = D_004D9320; b = v; }
+    ByteMsg(const unsigned char& v) : Msg3D(1) { vtable = nMSGLIB_cCharActionMsg_Bool_vtable; b = v; }
     __declspec(weak) __declspec(MSG_DTOR) ~ByteMsg() {}
 };
 
@@ -980,8 +980,8 @@ static inline void SetLook(Npc* self, Obj* o, float t, signed char idx, int prio
         self->slots[(unsigned char)idx].prio = prio;
     }
 }
-static inline int Key0(void) { int* p = &g_HumanActorClassKey; return *p; }
-static inline int Key1(void) { int* p = &D_004EA770; return *p; }
+static inline int Key0(void) { int* p = &cHuman_mSubclassId; return *p; }
+static inline int Key1(void) { int* p = &cNode_mSubclassId; return *p; }
 static inline int Ld(int* p) { return *p; }
 static inline bool IsKey(Obj* o, int* k) { return o->f4C == *k; }
 static inline bool IsKey2(Obj* o, int* k) { int v = *k; return o->f4C == v; }
@@ -1048,21 +1048,21 @@ void cNPC_UpdateLookAt(Npc* self, float dt)
     }
     if (self->slots[0].on && self->slots[0].h.Get()) {
         if (self->slots[0].f17D) {
-            int* k = &D_004EA770; if (self->slots[0].h.Get()->f4C == Ld(k)) {
+            int* k = &cNode_mSubclassId; if (self->slots[0].h.Get()->f4C == Ld(k)) {
                 V p = self->slots[0].h.Get()->GetPos(-1);
                 p.z += 4.5f;
                 Send(PosMsg(p), self->owner);
-                if (g_IsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, *(int*)&p.x, *(int*)&p.y, *(int*)&p.z, 0);
+                if (cDME_m_bIsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, *(int*)&p.x, *(int*)&p.y, *(int*)&p.z, 0);
             } else {
                 Send(SerMsg(&self->slots[0].h.Get()->serial), self->owner);
-                if (g_IsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, self->slots[0].h.Get()->serial, 0, 0, 0);
+                if (cDME_m_bIsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, self->slots[0].h.Get()->serial, 0, 0, 0);
             }
             self->f1A8 = 1;
             self->slots[0].f17D = 0;
         }
     } else if (self->f1A8) {
         Send(ByteMsg(D_00489DE0), self->owner);
-        if (g_IsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, 0, 0, 0, 0);
+        if (cDME_m_bIsMultiplayer) cNetNPCMsgs_SendMessage(self->owner, 0xE, 4, 0, 0, 0, 0);
         self->f1A8 = 0;
     } else {
         unsigned char g = 0;
@@ -1090,7 +1090,7 @@ static inline void merge_flush_func_0014E0C0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Bool_dtor, D_004D9320, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Bool_dtor, nMSGLIB_cCharActionMsg_Bool_vtable, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0014ED00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014ED00 */
@@ -1100,7 +1100,7 @@ static inline void merge_flush_func_0014ED00(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_dtor, D_004E01A0, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_dtor, nMSGLIB_cCharActionMsg_ObjectId_vtable, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0014ED70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014ED70 */
@@ -1110,7 +1110,7 @@ static inline void merge_flush_func_0014ED70(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Vector_dtor, D_004E0140, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Vector_dtor, nMSGLIB_cCharActionMsg_Vector_vtable, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0014EDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0014EDE0 */

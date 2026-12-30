@@ -9,7 +9,7 @@
 
 - check_match: MATCH, no UNDEF, no DATA lines.
 - The final check ran with no HOLD present. Logged in STATUS.md.
-- Callees: GuiWidget_onRender, XLib_ClearZBuffer, gunList_GunRender. Globals: g_Video, D_00538C64, D_00538C68.
+- Callees: GuiWidget_onRender, XLib_ClearZBuffer, gunList_GunRender. Globals: gXLib, D_00538C64, D_00538C68.
 - All inline asm is EE/VU0 lq/sq/lqc2/vmul and similar.
 
 How it got from N3's c5.c (43 words) to MATCH:

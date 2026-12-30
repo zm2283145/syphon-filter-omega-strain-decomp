@@ -80,7 +80,7 @@ typedef struct Vp374 {
     char pad107;
     long scissor;
 } Vp374;
-extern char g_Video[];
+extern char gXLib[];
 #if 0 /* merge_units */
 extern void cXViewport_BuildPersp(Vp374*);
 #endif /* merge_units */
@@ -142,16 +142,16 @@ void cXViewport_Validate(Vp374* self) {
         cXViewport_BuildPersp(self);
     else
         cXViewport_BuildOrtho(self);
-    sx = self->useView ? XLib_GetFrameBuffSclX(g_Video) * XLib_GetDisplaySclX(g_Video) : 1.0f;
-    sy = self->useView ? XLib_GetFrameBuffSclY(g_Video) * XLib_GetDisplaySclY(g_Video) : 1.0f;
-    ox = self->useView ? XLib_GetFrameBuffOffX(g_Video) + XLib_GetDisplayOffX(g_Video) : 0.0f;
-    oy = self->useView ? XLib_GetFrameBuffOffY(g_Video) + XLib_GetDisplayOffY(g_Video) : 0.0f;
-    w = self->useView ? XLib_GetFullscreenWindow(g_Video)[2] : self->w;
-    h = self->useView ? XLib_GetFullscreenWindow(g_Video)[3] : self->h;
-    a = XLib_GetGuardBandScaleX(g_Video);
-    b = XLib_GetGuardBandScaleY(g_Video);
-    c = XLib_GetZBuffMax(g_Video);
-    half = 0.5f * (c - XLib_GetZBuffMin(g_Video));
+    sx = self->useView ? XLib_GetFrameBuffSclX(gXLib) * XLib_GetDisplaySclX(gXLib) : 1.0f;
+    sy = self->useView ? XLib_GetFrameBuffSclY(gXLib) * XLib_GetDisplaySclY(gXLib) : 1.0f;
+    ox = self->useView ? XLib_GetFrameBuffOffX(gXLib) + XLib_GetDisplayOffX(gXLib) : 0.0f;
+    oy = self->useView ? XLib_GetFrameBuffOffY(gXLib) + XLib_GetDisplayOffY(gXLib) : 0.0f;
+    w = self->useView ? XLib_GetFullscreenWindow(gXLib)[2] : self->w;
+    h = self->useView ? XLib_GetFullscreenWindow(gXLib)[3] : self->h;
+    a = XLib_GetGuardBandScaleX(gXLib);
+    b = XLib_GetGuardBandScaleY(gXLib);
+    c = XLib_GetZBuffMax(gXLib);
+    half = 0.5f * (c - XLib_GetZBuffMin(gXLib));
     hw = 0.5f * self->w;
     hh = 0.5f * self->h;
     self->vs[0] = 16.0f * (a * (hw * sx));
@@ -160,7 +160,7 @@ void cXViewport_Validate(Vp374* self) {
     self->vs[3] = 1.0f;
     self->vo[0] = 16.0f * (2048.0f + (((0.5f * w - hw) - self->x) - ox));
     self->vo[1] = 16.0f * (2048.0f + (((0.5f * h - hh) - self->y) - oy));
-    self->vo[2] = 16.0f * (half + XLib_GetZBuffMin(g_Video));
+    self->vo[2] = 16.0f * (half + XLib_GetZBuffMin(gXLib));
     self->vo[3] = 0.0f;
 #if REGION_KOR
     if (KOR_0054FB90) {
@@ -169,10 +169,10 @@ void cXViewport_Validate(Vp374* self) {
     } else
 #endif
     {
-        sx = XLib_GetFrameBuffSclX(g_Video);
-        sy = XLib_GetFrameBuffSclY(g_Video);
-        ox = XLib_GetFrameBuffOffX(g_Video);
-        oy = XLib_GetFrameBuffOffY(g_Video);
+        sx = XLib_GetFrameBuffSclX(gXLib);
+        sy = XLib_GetFrameBuffSclY(gXLib);
+        ox = XLib_GetFrameBuffOffX(gXLib);
+        oy = XLib_GetFrameBuffOffY(gXLib);
         l = ox + self->x * sx;
         t = oy + self->y * sy;
         r = ox + (l + self->w * sx);

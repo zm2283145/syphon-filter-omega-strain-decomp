@@ -5,31 +5,31 @@
  */
 
 /* merge_units: begin func_00118420 */
-extern volatile int D_004878D8;
-extern int volatile D_004878DC;
-extern int volatile D_004878B4;
-extern int volatile D_004878A8;
-unsigned int D_004878A0[1] = { 0xFFFFFFFF };
-extern int volatile D_00487894;
+extern volatile int sceCdCbfunc_num;
+extern int volatile sceCdCbfunc_number;
+extern int volatile _sceCd_c_cb_sem;
+extern int volatile _sceCd_ncmd_semid;
+unsigned int cb_semid[1] = { 0xFFFFFFFF };
+extern int volatile cb_thid;
 extern void *D_004E9D00;
 extern int iSignalSema(int);
 
 void _sceCd_cd_callback(int *p)
 {
-    D_004878D8 = *p;
-    D_004878DC = D_004878D8;
-    if (D_004878D8 == 11) {
-        D_004878D8 = 0;
-        D_004878B4 = 0;
+    sceCdCbfunc_num = *p;
+    sceCdCbfunc_number = sceCdCbfunc_num;
+    if (sceCdCbfunc_num == 11) {
+        sceCdCbfunc_num = 0;
+        _sceCd_c_cb_sem = 0;
         return;
     }
-    iSignalSema(D_004878A8);
-    if (D_00487894 && D_004E9D00) {
-        iSignalSema((*(int volatile*)D_004878A0));
+    iSignalSema(_sceCd_ncmd_semid);
+    if (cb_thid && D_004E9D00) {
+        iSignalSema((*(int volatile*)cb_semid));
     } else {
-        D_004878B4 = 0;
+        _sceCd_c_cb_sem = 0;
     }
-    D_004878D8 = 0;
+    sceCdCbfunc_num = 0;
 }
 /* merge_units: end func_00118420 */
 
@@ -38,27 +38,27 @@ void _sceCd_cd_callback(int *p)
 register int gp asm("$28");
 
 #if 0 /* merge_units */
-extern int D_004878A0;
+extern int cb_semid;
 #endif /* merge_units */
-#define D_004878A0 (*(int*)&D_004878A0) /* merge_units */
+#define cb_semid (*(int*)&cb_semid) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_004878D8;
+extern int sceCdCbfunc_num;
 #endif /* merge_units */
-#define D_004878D8 (*(int*)&D_004878D8) /* merge_units */
+#define sceCdCbfunc_num (*(int*)&sceCdCbfunc_num) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_004878B4;
+extern int _sceCd_c_cb_sem;
 #endif /* merge_units */
-#define D_004878B4 (*(int*)&D_004878B4) /* merge_units */
+#define _sceCd_c_cb_sem (*(int*)&_sceCd_c_cb_sem) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00487894;
+extern int cb_thid;
 #endif /* merge_units */
-#define D_00487894 (*(int*)&D_00487894) /* merge_units */
+#define cb_thid (*(int*)&cb_thid) /* merge_units */
 
 extern int D_004E9D14;
-extern int D_00487890;
+extern int SCE_CD_debug;
 #if 0 /* merge_units */
 extern int D_004E9D00;
 #endif /* merge_units */
@@ -66,9 +66,9 @@ extern int D_004E9D00;
 
 extern int D_004E9D04;
 #if 0 /* merge_units */
-extern int D_004878DC;
+extern int sceCdCbfunc_number;
 #endif /* merge_units */
-#define D_004878DC (*(int*)&D_004878DC) /* merge_units */
+#define sceCdCbfunc_number (*(int*)&sceCdCbfunc_number) /* merge_units */
 
 extern char D_00498C38[];
 
@@ -81,37 +81,37 @@ void _Cdvd_cbLoop(void *arg)
     int save;
 
     while (1) {
-        WaitSema(D_004878A0);
-        if (D_004878D8 == -1) {
-            D_004878B4 = 0;
+        WaitSema(cb_semid);
+        if (sceCdCbfunc_num == -1) {
+            _sceCd_c_cb_sem = 0;
             // Preserve the shutdown store before preparing the next global address.
             __asm__ volatile("");
-            D_004878D8 = 0;
-            D_00487894 = 0;
+            sceCdCbfunc_num = 0;
+            cb_thid = 0;
             D_004E9D14 = 0;
             ExitDeleteThread();
         }
-        if (D_00487890 > 0) {
-            scePrintf(D_00498C38, D_004E9D00, D_004878DC);
+        if (SCE_CD_debug > 0) {
+            scePrintf(D_00498C38, D_004E9D00, sceCdCbfunc_number);
         }
-        if (D_004E9D00 != 0 && *(volatile int *)&D_004878DC != 0) {
+        if (D_004E9D00 != 0 && *(volatile int *)&sceCdCbfunc_number != 0) {
             // Keep GP saving inside the callback condition, outside its branch delay slot.
             __asm__ volatile("");
             save = gp;
             gp = *(volatile int *)&D_004E9D04;
-            ((void (*)(int))D_004E9D00)(*(volatile int *)&D_004878DC);
+            ((void (*)(int))D_004E9D00)(*(volatile int *)&sceCdCbfunc_number);
             gp = save;
         }
-        *(volatile int *)&D_004878B4 = 0;
+        *(volatile int *)&_sceCd_c_cb_sem = 0;
     }
 }
 
 /* ---- sceCdInitEeCB ---- */
 struct ThreadParam { int status; void (*entry)(void *); void *stack; int stackSize; void *gpReg; int initPriority; int currentPriority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; };
 #if 0 /* merge_units */
-extern int D_00487894;
+extern int cb_thid;
 #endif /* merge_units */
-#define D_00487894 (*(int*)&D_00487894) /* merge_units */
+#define cb_thid (*(int*)&cb_thid) /* merge_units */
 
 extern int D_004E9D18;
 extern struct ThreadParam D_004E9D20;
@@ -128,7 +128,7 @@ int sceCdInitEeCB(int priority, void *stack, int stackSize)
 {
     int r = 1;
 
-    if (D_00487894 == 0) {
+    if (cb_thid == 0) {
         D_004E9D18 = GetThreadId();
         ReferThreadStatus(D_004E9D18, &D_004E9D20);
         D_004E9D50.stackSize = stackSize;
@@ -136,28 +136,28 @@ int sceCdInitEeCB(int priority, void *stack, int stackSize)
         D_004E9D50.entry = _Cdvd_cbLoop;
         D_004E9D50.stack = stack;
         D_004E9D50.initPriority = priority;
-        D_00487894 = CreateThread(&D_004E9D50);
-        StartThread(D_00487894, 0);
+        cb_thid = CreateThread(&D_004E9D50);
+        StartThread(cb_thid, 0);
     } else {
-        ChangeThreadPriority(D_00487894, priority);
+        ChangeThreadPriority(cb_thid, priority);
         r = 0;
     }
     return r;
 }
-#undef D_004878A0 /* merge_units */
-#undef D_004878D8 /* merge_units */
-#undef D_004878B4 /* merge_units */
-#undef D_00487894 /* merge_units */
+#undef cb_semid /* merge_units */
+#undef sceCdCbfunc_num /* merge_units */
+#undef _sceCd_c_cb_sem /* merge_units */
+#undef cb_thid /* merge_units */
 #undef D_004E9D00 /* merge_units */
-#undef D_004878DC /* merge_units */
-#undef D_00487894 /* merge_units */
+#undef sceCdCbfunc_number /* merge_units */
+#undef cb_thid /* merge_units */
 /* merge_units: end func_001184C0 */
 
 /* merge_units: begin func_00118660 */
 #if 0 /* merge_units */
-extern char D_004878D8[];
+extern char sceCdCbfunc_num[];
 #endif /* merge_units */
-#define D_004878D8 ((char*)&D_004878D8) /* merge_units */
+#define sceCdCbfunc_num ((char*)&sceCdCbfunc_num) /* merge_units */
 
 #if 0 /* merge_units */
 extern void _sceCd_cd_callback(char *);
@@ -176,8 +176,8 @@ void _sceCd_cd_read_intr(Req *p){
   unsigned char *dest=p->b,*uncached=(unsigned char *)((unsigned)dest|0x20000000);
   for(i=0;i<p->m;i++) {unsigned char c=p->y[i];uncached[i]=c;dest[i]=c;}
  }
- _sceCd_cd_callback(D_004878D8);
+ _sceCd_cd_callback(sceCdCbfunc_num);
 }
-#undef D_004878D8 /* merge_units */
+#undef sceCdCbfunc_num /* merge_units */
 #undef _sceCd_cd_callback /* merge_units */
 /* merge_units: end func_00118660 */

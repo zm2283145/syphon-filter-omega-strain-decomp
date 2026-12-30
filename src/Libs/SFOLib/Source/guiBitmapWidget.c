@@ -71,7 +71,7 @@ struct Self {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -100,9 +100,9 @@ V4* cVector_ctor_float_float_float_float(V4* o, float x, float y, float z, float
 void XLib_DrawSprites2(char* r);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-#define EntAt(i) ((Ent*)(g_Video + 0xFB0 + (i) * 0x38))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+#define EntAt(i) ((Ent*)(gXLib + 0xFB0 + (i) * 0x38))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -113,7 +113,7 @@ static inline void Emit(const V4& pos, const V4& col, const V4c& uv)
     V4 tmp;
     Ent* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = EntAt(D_00539210);
     cVector_opAssign(e->pos + (D_00539224 - 1) * 16, &pos);
     tIRGBA_opAssign_tRGBAR(e->c30 + (D_00539224 - 1) * 16, &col);
@@ -167,12 +167,12 @@ extern "C" void GuiBitmapWidget_onRender(Self* self)
         e->c2C += D_00539224 * 16;
         e->c30 += D_00539224 * 16;
         e->c34 += D_00539224 * 16;
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
     }
     Emit(p0, self->color, V4c(0.0f, 0.0f, 1.0f, 0.0f));
     Emit(p1, self->color, V4c(us, vs, 1.0f, 0.0f));
-    XLib_DrawSprites2(g_Video);
+    XLib_DrawSprites2(gXLib);
     g_DrawMode = save;
     D_00538C68 = 1;
     D_00538C64--;
@@ -496,7 +496,7 @@ static inline void merge_flush_func_0043CA20(void) {} /* merge_units */
 
 #include "loose05_types.h"
 
-extern char D_004E0FC0[]; /* vtable */
+extern char GuiBitmapWidget_vtable[]; /* vtable */
 #if 0 /* merge_units */
 extern int cTexMan_RemoveTexture(int registry, int handle, int arg);
 #endif /* merge_units */
@@ -531,7 +531,7 @@ int GuiBitmapWidget_onWake(GuiWidget43CB20* self) {
 void* GuiBitmapWidget_ctor(void* arg) {
     GuiWidget43CB20* self = (GuiWidget43CB20*)arg;
     GuiWidget_ctor(self);
-    self->base.vtable = D_004E0FC0;
+    self->base.vtable = GuiBitmapWidget_vtable;
     self->unk50 = 0;
     self->unk54 = 0;
     self->unk58 = 0;

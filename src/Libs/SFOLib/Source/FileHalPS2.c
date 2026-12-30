@@ -11,7 +11,7 @@
 #include "FileHalPS2_types.h"
 /* sceCdRMode */
 typedef struct CdReadMode { unsigned char retries; unsigned char speed; unsigned char pattern; unsigned char pad; } CdReadMode;
-extern int g_FrameCounter;
+extern int nDevices_mFrameTicks;
 extern int g_CdReadStatus;                              /* read status: -1 busy, else callback reason */
 extern int snd_StreamSafeCdSync(int mode);                 /* snd_StreamSafeCdSync: nonzero while busy */
 extern int snd_StreamSafeCdRead(int lsn, int sectors, void* buf, CdReadMode* mode); /* snd_StreamSafeCdRead */
@@ -31,7 +31,7 @@ int cFileIO_ReadFile(FileHalFile* o, int pos)
     while (snd_StreamSafeCdSync(0) && i++ < 10000) ;
     snd_StreamSafeCdRead(o->info.lsn + sector, o->bufSize / CD_SECTOR_SIZE, o->buf, &mode);
     snd_StreamSafeCdCallback(CdCallback);
-    o->startFrame = o->pollFrame = g_FrameCounter;
+    o->startFrame = o->pollFrame = nDevices_mFrameTicks;
     o->timeoutFrames = FILEHAL_TIMEOUT_FRAMES;
     g_CdReadStatus = -1;
     if (o->mode != FILEHAL_MODE_DIRECT) snd_StreamSafeCdSync(0);
@@ -94,9 +94,9 @@ int cFileIO_IsReadDone(FileHalFile* o)
     int r = 1;
     int err = snd_StreamSafeCdGetError();
     int busy = snd_StreamSafeCdSync(r);
-    o->pollFrame = g_FrameCounter;
+    o->pollFrame = nDevices_mFrameTicks;
     if (busy) {
-        if (g_FrameCounter - o->startFrame > o->timeoutFrames) {
+        if (nDevices_mFrameTicks - o->startFrame > o->timeoutFrames) {
             sprintf(msg2, D_004BBDE8);
             printf(D_004BBDF8, msg2);
             r = -1;
@@ -387,11 +387,11 @@ int SoftFloat_DoubleSub(int a, long long b);
 long long SoftFloat_DoubleMultiply(long long a, long long b);
 int SoftFloat_IntToDouble(int v);
 long long SoftFloat_DoubleToInt(int v);
-extern int D_00572538;
+extern int cThreadMgr_m_MillisecondTimer;
 
-/* Soft-float double helper chain on D_00572538 (constant 0x3FB0000000000000 = 0.0625). */
+/* Soft-float double helper chain on cThreadMgr_m_MillisecondTimer (constant 0x3FB0000000000000 = 0.0625). */
 long long cTimer_GetMillisecondTime(void) {
-    int v = D_00572538;
+    int v = cThreadMgr_m_MillisecondTimer;
     int n = SoftFloat_IntToDouble(v);
     return (long long)(SoftFloat_DoubleToInt(SoftFloat_DoubleSub(n, SoftFloat_DoubleMultiply((long long)0x3FB00000 << 0x20, SoftFloat_FloatToDouble((float)v)))) << 0x20) >> 0x20;
 }

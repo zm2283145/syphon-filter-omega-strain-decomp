@@ -1,22 +1,22 @@
 #ifndef NET_LOCAL_ID_H
 #define NET_LOCAL_ID_H
-/* Inlined "local player net id" helpers (lazily initialised id in D_00494178).
-   D_005721A8 is read before the g_IsMultiplayer test: retail loads it ahead of the
+/* Inlined "local player net id" helpers (lazily initialised id in cDME_m_nClientIndex).
+   cDME_m_nConnectionIndex is read before the cDME_m_bIsMultiplayer test: retail loads it ahead of the
    branch. Nested use (NetObjId) needs #pragma inline_depth(10) in the user. */
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bIsMultiplayer;
 int NetGetMyClientIndex(int*, int);
 int NetGetPeerToPeerHostClientIndex(int, int*);
 
 static inline int NetLocalId(void)
 {
     int r;
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     } else r = 0;
     return r;
 }
@@ -25,12 +25,12 @@ static inline int NetLocalId(void)
 static inline int NetObjId(void)
 {
     int id;
-    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         id = NetLocalId();
     } else {
         int tmp[1];
-        NetGetPeerToPeerHostClientIndex(D_005721A8, tmp);
+        NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, tmp);
         id = tmp[0];
     }
     return id;

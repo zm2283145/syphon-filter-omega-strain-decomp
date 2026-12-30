@@ -192,7 +192,7 @@ static inline void merge_flush_func_00269680(void) {}
 /* merge_units: begin func_00269810 */
 #pragma push /* merge_units */
 extern int D_004F83F8;  /* cNodeList script type key */
-extern char D_00555070[];  /* script manager */
+extern char gScriptInterpreter[];  /* script manager */
 extern int cScriptInterpreter_CallEvent(void* manager, void* receiver, void* event);
 extern int* cNodeList_SOBJ_getClassId(void);
 
@@ -216,7 +216,7 @@ int cNodeList_v0B(void) {
 
 /* Script event filter: dispatches to script handlers through the script manager. */
 int cNodeList_ScriptHandleMessage(void* self, void* event) {
-    return cScriptInterpreter_CallEvent(D_00555070, self, event);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, self, event);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00269810(void) {}
@@ -225,13 +225,13 @@ static inline void merge_flush_func_00269810(void) {}
 
 /* merge_units: begin func_00269880 */
 #pragma push /* merge_units */
-extern unsigned char* D_005061D0; /* network write cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network write cursor */
 
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 static inline void write32(int v)

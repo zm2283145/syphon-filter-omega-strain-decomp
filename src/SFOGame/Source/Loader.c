@@ -372,7 +372,7 @@ void std_red_black_tree_1_increment(void*); /* merge_units */
 
 
 extern void* cFileMan_dtor(void* f, short x);
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char D_004FFB8C[];
 extern char D_004FFBC0[];
 static inline int Eq_1BFF40(void* a, void* b) { return a == b; }
@@ -389,7 +389,7 @@ void cLoader_LoadSingleAnimation_FromHogWithLevelSpecificAnimations(void* mgr, c
     void* h;
     void* r;
     if (SkaRegistry_AllModelsHaveKey(mgr, name)) return;
-    sprintf(buf, "%s\\COMMON\\SKALEVEL.HOG", D_0048B2F8);
+    sprintf(buf, "%s\\COMMON\\SKALEVEL.HOG", gDataPath);
     h = cHogList_Get(D_004FFB8C, buf);
     if (!h) return;
     std_basic_string_char_char_traits_char_ctor_charP(&s1, name);
@@ -466,11 +466,11 @@ static inline void merge_flush_func_001C00D0(void) {} /* merge_units */
 extern char D_0049EE30[]; /* format string */
 extern void cHogList_Close(void* target, const char* text);
 
-/* Formats D_0048B2F8 into a local buffer and passes it to cHogList_Close. */
+/* Formats gDataPath into a local buffer and passes it to cHogList_Close. */
 void cLoader_CloseHogWithLevelSpecificAnimations(void* self, void* target)
 {
     char buf[0x80];
-    sprintf(buf, D_0049EE30, D_0048B2F8);
+    sprintf(buf, D_0049EE30, gDataPath);
     cHogList_Close(target, buf);
 }
 static inline void merge_flush_func_001C0130(void) {} /* merge_units */
@@ -489,11 +489,11 @@ int cHogList_Open(void* a, char* name, int b, int c); /* merge_units */
 
 
 
-/* Formats D_0048B2F8 with the D_0049EE30 format and passes the text to cHogList_Open. */
+/* Formats gDataPath with the D_0049EE30 format and passes the text to cHogList_Open. */
 void cLoader_OpenHogWithLevelSpecificAnimations_ForAccessByInitScript(void* self, void* target)
 { extern void cHogList_Open(void* target, char* text, int a, int b); /* merge_units */
     char buf[0x80];
-    sprintf(buf, D_0049EE30, D_0048B2F8);
+    sprintf(buf, D_0049EE30, gDataPath);
     cHogList_Open(target, buf, 1, 0);
 }
 static inline void merge_flush_func_001C0180(void) {} /* merge_units */
@@ -706,9 +706,9 @@ extern "C" void cLoader_LoadCoreAnimations(void* self, void* fs)
     Arc_1C01D0* a;
     int n;
     int i;
-    sprintf(buf, "%s\\COMMON\\SKA.HOG", D_0048B2F8);
+    sprintf(buf, "%s\\COMMON\\SKA.HOG", gDataPath);
     tex = cHogList_Open(fs, buf, 0, 0);
-    sprintf(buf, "%s\\COMMON\\SKAS.HOG", D_0048B2F8);
+    sprintf(buf, "%s\\COMMON\\SKAS.HOG", gDataPath);
     a = cHogList_Open(fs, buf, 0, 0);
     n = a->f148->count;
     for (i = 0; i < n; i++) {
@@ -1052,7 +1052,7 @@ int sprintf(void *, const void *, ...);
 #pragma opt_common_subs off
 typedef struct SkNames_c7 { char* n[3]; } SkNames_c7;
 extern SkNames_c7 D_0048A310;
-extern char D_0053BB70[];
+extern char gSkeletonDataBank[];
 extern int cHogList_OpenProtected(void* a, char* path, int b);
 extern int cSkeletonDataBank_AddSkeletonData_charP_cHogFileR(int* out, void* skel, char* name, int hog);
 void cLoader_LoadSkeletons(void* self, void* fs) { extern int sprintf(void *, const void *, ...); /* merge_units */
@@ -1062,10 +1062,10 @@ void cLoader_LoadSkeletons(void* self, void* fs) { extern int sprintf(void *, co
     int hog;
     char** p;
     names = D_0048A310;
-    sprintf(path, "%s\\COMMON\\SKEL.HOG", D_0048B2F8);
+    sprintf(path, "%s\\COMMON\\SKEL.HOG", gDataPath);
     hog = cHogList_OpenProtected(fs, path, 0);
     for (p = names.n; **p != 0; p++) {
-        cSkeletonDataBank_AddSkeletonData_charP_cHogFileR(&out, D_0053BB70, *p, hog);
+        cSkeletonDataBank_AddSkeletonData_charP_cHogFileR(&out, gSkeletonDataBank, *p, hog);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1194,9 +1194,9 @@ static inline void merge_flush_func_001C0A90(void) {} /* merge_units */
 /* merge_units: begin func_001C0C00 */
 #pragma push /* merge_units */
 typedef struct Pop_001C0C00 { int version; int size; unsigned int base; char* cur; } Pop_001C0C00;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern char g_HotboxList[];
+extern char cHotboxMan_mHotboxList[];
 void Alloc_Lock(int id);
 void EnableIntc(int id);
 #if 0 /* merge_units */
@@ -1258,10 +1258,10 @@ static inline int ReadInt_001C0C00(Pop_001C0C00* r)
 static inline void* Alloc_001C0C00(int size, int line)
 { extern void* cMemMan_Allocate(int heap, int size, char* file, int line); /* merge_units */
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, size, D_0049EE88, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -1305,7 +1305,7 @@ void cLoader_LoadHotboxes(void* self, Pop_001C0C00* r)
                     }
                 }
                 tmp[0] = p;
-                cLList_cHotboxPtr_PushBackActual(g_HotboxList, tmp);
+                cLList_cHotboxPtr_PushBackActual(cHotboxMan_mHotboxList, tmp);
                 nGobjManager_AddGOBJ(p);
             }
         }
@@ -1460,7 +1460,7 @@ struct Node_1C10C0 { char pad[0x64]; unsigned int flags; };
 struct Vec_1C10C0 { int cap; int count; Node_1C10C0** data; };
 extern "C" {
 extern Vec_1C10C0* D_004FFBE0;
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 int cPopulation_SeekBlock(PopReader_1C10C0* r, int tag);
 #endif /* merge_units */
@@ -1510,7 +1510,7 @@ extern "C" void cLoader_LoadNodes(void* a0, PopReader_1C10C0* r)
                 nGobjManager_AddNode(list->data[i]);
                 Node_1C10C0* q = list->data[i];
                 if (q->flags & 0x200)
-                    cGameSystem_AddTeleport(g_Game, q);
+                    cGameSystem_AddTeleport(gGameSystem, q);
             }
         }
     }
@@ -1766,7 +1766,7 @@ namespace mu_func_001C1770 { extern "C" void* cMemMan_Allocate(int heap, int siz
 struct PopReader_1C1770 { int version; int size; unsigned int base; char* cur; };
 struct Light_1C1770 { void* vt; char pad[0x64]; };
 extern "C" {
-extern char D_004DA0B0[];
+extern char cGameDirectionalLight_vtable[];
 #if 0 /* merge_units */
 int cPopulation_SeekBlock(PopReader_1C1770* r, int tag);
 #endif /* merge_units */
@@ -1828,7 +1828,7 @@ extern "C" void cLoader_LoadLights(void* a0, PopReader_1C1770* r)
                     } else {
                         Light_1C1770 tmp;
                         cGameDirectionalLight_ctor(&tmp, r);
-                        tmp.vt = D_004DA0B0;
+                        tmp.vt = cGameDirectionalLight_vtable;
                         cGameLight_dtor(&tmp, 0);
                     }
                 }
@@ -1851,7 +1851,7 @@ typedef struct G4PopReader {
     unsigned int base;
     int* cur;
 } G4PopReader;
-extern char g_LightMgr[];
+extern char gLightMan[];
 #if 0 /* merge_units */
 extern void cMachine_ShowLoadingScreen(void* h, void* s, int f);
 #endif /* merge_units */
@@ -1891,16 +1891,16 @@ void cLoader_PreAllocLights(void* level, G4PopReader* r)
     }
     n = *r->cur;
     r->cur++;
-    cLightMan_AllocateLightSources(g_LightMgr, 16, n);
+    cLightMan_AllocateLightSources(gLightMan, 16, n);
     G4_Align(r);
     if (!(unsigned char)cPopulation_SeekBlock(r, 0x3A524944)) {
         return;
     }
     n = *r->cur;
     r->cur++;
-    cLightMan_AllocateLightSources(g_LightMgr, 2, n);
-    cLightMan_AllocateLightSources(g_LightMgr, 4, 0x18);
-    cLightMan_AllocateLightSources(g_LightMgr, 1, 1);
+    cLightMan_AllocateLightSources(gLightMan, 2, n);
+    cLightMan_AllocateLightSources(gLightMan, 4, 0x18);
+    cLightMan_AllocateLightSources(gLightMan, 1, 1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C1A20(void) {} /* merge_units */
@@ -1940,7 +1940,7 @@ extern "C" void cLoader_LoadSKY(void* a0, void* a1, PopReader_1C1B60* r, void* a
         int h;
         int n;
         cMachine_ShowLoadingScreen(GetMachine(), "Initializing Skybox...", 0);
-        sprintf(name, "%s\\%s\\TEX.HOG", D_0048B2F8, g_LevelDirName, g_LevelDirName);
+        sprintf(name, "%s\\%s\\TEX.HOG", gDataPath, g_LevelDirName, g_LevelDirName);
         h = cHogList_Open(arc, name, 0, 0);
         n = *(int*)r->cur;
         r->cur += 4;
@@ -2028,7 +2028,7 @@ extern int cVisionFxMan_UpdateTxtrIds(int a0);
 
 /* Call nSfxLoader_LoadEffects with the game data root and a2, then cVisionFxMan_UpdateTxtrIds on g_VisionFxMan. */
 int cLoader_LoadEffects(int a0, int a1, int a2) {
-    nSfxLoader_LoadEffects(D_0048B2F8, a2);
+    nSfxLoader_LoadEffects(gDataPath, a2);
     return cVisionFxMan_UpdateTxtrIds(g_VisionFxMan);
 }
 static inline void merge_flush_func_001C1E40(void) {} /* merge_units */
@@ -2090,10 +2090,10 @@ extern char D_0049F050[], D_0049F070[], D_0049F090[], D_0049F0A8[], D_0049F0B8[]
 extern char D_0057124C[], D_005711B0[];
 extern NetState* D_004FFC04;
 extern unsigned char D_004FFBB2;
-extern signed char D_00493A60;
-extern NpcColor D_0055D510[];
+extern signed char savedPlayerSex;
+extern NpcColor savedPlayerSKLs[];
 extern int D_0055DE94;
-extern BodyTbl g_AgentPartCache;
+extern BodyTbl monster;
 extern void* g_ActorList;
 void cFileMan_EncodeFilename_charP_cHogFileR_bool(void* hog, char* name, int h, int b);
 void cMan_LoadIRTextures(void* hog);
@@ -2129,7 +2129,7 @@ static inline void Align(PopReader* r)
         r->cur += 4 - mis;
 }
 
-/* new cNPC(r, 1, &colors[D_00493A60]): the color index is read after the allocation */
+/* new cNPC(r, 1, &colors[savedPlayerSex]): the color index is read after the allocation */
 static inline NpcObj* NewPlayer(PopReader* r)
 {
     NpcObj* p;
@@ -2138,7 +2138,7 @@ static inline NpcObj* NewPlayer(PopReader* r)
         p = (NpcObj*)cMemMan_Allocate(0, 0x35A0, D_0049EE88, 0x32A);
     }
     if (p)
-        p = cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGeneratorParamsP(p, r, 1, &D_0055D510[D_00493A60], 0);
+        p = cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGeneratorParamsP(p, r, 1, &savedPlayerSKLs[savedPlayerSex], 0);
     return p;
 }
 
@@ -2149,8 +2149,8 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
     FileManEntry e;
     cFileMan_ctor_void(&e);
     cMachine_ShowLoadingScreen(GetMachine(), D_0049F050, 0);
-    sprintf(thermal, D_0049F070, D_0048B2F8);
-    sprintf(name, D_0049F090, D_0048B2F8);
+    sprintf(thermal, D_0049F070, gDataPath);
+    sprintf(name, D_0049F090, gDataPath);
     cFileMan_EncodeFilename_charP_cHogFileR_bool(D_0057124C, D_0049F0A8, cHogList_Open(arc, name, 1, 0), 1);
     cFileMan_EncodeFilename_charP_cHogFileR_bool(D_005711B0, D_0049F0B8, cHogList_Open(arc, thermal, 1, 0), 1);
     cMan_LoadIRTextures(D_005711B0);
@@ -2171,8 +2171,8 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
                 if (D_004FFBB2 == 0)
                     local = 1;
                 if (!local) {
-                    if (D_00493A60 == -1)
-                        D_00493A60 = 0;
+                    if (savedPlayerSex == -1)
+                        savedPlayerSex = 0;
                     p = NewPlayer(r);
                 } else {
                     {
@@ -2182,7 +2182,7 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
                     if (p)
                         p = cHuman_ctor_cPopulationR_eCharacterType_SKLP_cGeneratorParamsP(p, r, 1, 0, 0);
                 }
-                cGameSystem_SetPlayer(g_Game, p->actorId);
+                cGameSystem_SetPlayer(gGameSystem, p->actorId);
                 p->SetActive(1);
                 nGobjManager_SetPlayer(p);
                 if (D_0055DE94) {
@@ -2190,7 +2190,7 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
                     int idx = ((p->flagsC & 0x7F000000) >> 24) - 1;
                     if (idx < 0)
                         idx = 0;
-                    int v = g_AgentPartCache.tbl[kind][idx];
+                    int v = monster.tbl[kind][idx];
                     if (v)
                         cMan_AddDisguise(p->sub60, v);
                 }
@@ -2236,7 +2236,7 @@ extern "C" void cLoader_LoadSKMs(void* unused, PopReader* r, void* arc)
             Align(r);
         }
     }
-    Monster_MonsterPartMemory(&g_AgentPartCache);
+    Monster_MonsterPartMemory(&monster);
     cFileMan_dtor(&e, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -2305,7 +2305,7 @@ namespace mu_func_001C24D0 { extern "C" void std_vector_cObjectId_ctor_void(void
 void std_vector_deleter_cObjectId_clear(void*);
 void* std_vector_deleter_cObjectId_dtor(void*, short);
 extern char D_0049EE88[], D_0049F0D0[];
-extern int D_004EE780;
+extern int cTerrain_mSubclassId;
 }
 
 static inline int ActRead(PopReader* r)
@@ -2347,7 +2347,7 @@ extern "C" void cLoader_LoadActivation(void* unused, PopReader* r)
         for (int i = 0; i < n; i++) {
             int a = ActRead(r), b = ActRead(r);
             ActTerrain* t = nGobjManager_LookupGOBJ_int_int(a, b);
-            if (t && t->kind == D_004EE780)
+            if (t && t->kind == cTerrain_mSubclassId)
                 cTerrain_InitializeActivation_cPopulationR(t, r);
             else {
                 int count = ActRead(r);
@@ -2377,7 +2377,7 @@ extern "C" void cLoader_LoadActivation(void* unused, PopReader* r)
             for (int i = 0; i < count; i++) {
                 int a = ActRead(r), b = ActRead(r), index = ActRead(r);
                 ActTerrain* t = nGobjManager_LookupGOBJ_int_int(a, b);
-                if (t && t->kind == D_004EE780)
+                if (t && t->kind == cTerrain_mSubclassId)
                     cTerrain_InitializeActivation_cPopulationR_cArrayP(t, r, lists[index]);
             }
         }
@@ -2620,7 +2620,7 @@ extern "C" void cLoader_LoadVUMs(Level_1C2CB0* l, void* a1, PopReader_1C2CB0* r,
         n = *(int*)r->cur;
         r->cur += 4;
         cMachine_ShowLoadingScreen(GetMachine(), "Initializing Terrain Data...", 0);
-        sprintf(name, D_0049F018, D_0048B2F8, g_LevelDirName, g_LevelDirName);
+        sprintf(name, D_0049F018, gDataPath, g_LevelDirName, g_LevelDirName);
         h = cHogList_Open(arc, name, 0, 0);
         {
             AllocGuard g;
@@ -3103,7 +3103,7 @@ void cLoader_LoadModels(void* l, void* a1, PopReader_1C3940* r, void* arc)
         char name[128];
         int h;
         int mis;
-        sprintf(name, "%s\\%s\\OBJECTS.HOG", D_0048B2F8, g_LevelDirName, g_LevelDirName);
+        sprintf(name, "%s\\%s\\OBJECTS.HOG", gDataPath, g_LevelDirName, g_LevelDirName);
         h = cHogList_Open(arc, name, 1, 0);
         cMachine_ShowLoadingScreen(GetMachine(), "Initializing Terrain and GOBJ's...", 0);
         cLoader_LoadVUMs(l, a1, r, arc);
@@ -3153,11 +3153,11 @@ void cLoader_DeallocateAllAnimationBuffers(Obj_1C3B00* o)
         int g[2];
         while (v->count) {
             void* p = *std_vector_charPtr_back(v);
-            if (g_ProfileLockEnabled)
+            if (cTimerDisable_m_bEnable)
                 Alloc_Lock(9);
             g_ProfileLockDepth++;
             cMemMan_Deallocate(0, p, D_0049EE88, 0x10D);
-            if (g_ProfileLockEnabled)
+            if (cTimerDisable_m_bEnable)
                 EnableIntc(9);
             g_ProfileLockDepth--;
             o->vec->count--;
@@ -3576,10 +3576,10 @@ void cLoader_LoadPop(void* l, void* arc)
     Pop_1C4190 pop;
     int h;
     cMachine_ShowLoadingScreen(GetMachine(), "Loading Level Data...", 0);
-    sprintf(name, "%s\\%s\\DATA.HOG", D_0048B2F8, g_LevelDirName, g_LevelDirName);
+    sprintf(name, "%s\\%s\\DATA.HOG", gDataPath, g_LevelDirName, g_LevelDirName);
     h = cHogList_Open(arc, name, 1, 0);
     cPopulation_ctor(&pop, g_LevelDirName, h);
-    cGameSystem_LoadWeaponDB(g_Game, &pop, arc);
+    cGameSystem_LoadWeaponDB(gGameSystem, &pop, arc);
     cLoader_PreAllocLights(l, &pop);
     cLoader_LoadLights(l, &pop);
     cLoader_LoadCameras(l, &pop);
@@ -3921,7 +3921,7 @@ void std_vector_imp_cArray_int_insert(V1C49F0* v, E1C49F0* pos, unsigned int n, 
     if (n == 0)
         return;
     if (n > 0x600000 || v->count > 0x600000 - n) {
-        Libc_Fprintf(D_00489738->stream, D_0049F2C0);
+        Libc_Fprintf(_impure_ptr->stream, D_0049F2C0);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {
@@ -4103,7 +4103,7 @@ void std_red_black_tree_1_balance_insert(void* node, void* root);
 extern "C" TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR_2(TOTree* tree, TONode* parent, bool left, bool first, const Val_1C4F20* src)
 {
     if (tree->count > 0xFFFFFFFFU - 1) {
-        Libc_Fprintf(D_00489738->stream, D_0049F2E0);
+        Libc_Fprintf(_impure_ptr->stream, D_0049F2E0);
         Libc_Abort();
     }
     TONode* node = (TONode*)TStr_Alloc(0x1C, "allocator.hh", 0x5C);

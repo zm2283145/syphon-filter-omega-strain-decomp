@@ -45,13 +45,13 @@ typedef struct {
 typedef struct { void* vt; char pad4[0x20]; int f24; unsigned char f28; char pad29[3]; int f2C; unsigned char f30; char pad31[3]; int f34; char pad38[8]; } AMsg_L;
 
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern signed char D_004EEF18; extern char D_004EEF20[];
 extern signed char D_004EEF50; extern char D_004EEF60[];
 extern char D_0049DD70[]; extern char D_0049DDA0[]; extern char D_0049DAC0[];
 extern char D_0049DDD0[]; extern char D_0049DDF0[]; extern char D_0049DE10[]; extern char D_0049DE30[];
-extern char D_004DFD80[]; extern char D_004E0840[]; extern char D_004E0140[];
-extern char D_00542B60[]; extern char D_004DA930[];
+extern char D_004DFD80[]; extern char nMSGLIB_cCharActionMsg_vtable[]; extern char nMSGLIB_cCharActionMsg_Vector_vtable[];
+extern char cSkaAnimEndedMessage_mName[]; extern char cSkaAnimEndedMessage_vtable[];
 void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(Root_L* r);
 float* cQuatVec_Translation(void* p);
 void cArray_FixedSize_cSkaAnimEvent_7_ctor_void(void* p);
@@ -86,7 +86,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* name);
 void cHuman_GrabLedge(Act_L* self);
 void Actor_ClearAction(Act_L* a, signed char k);
 extern char D_0049DD30[]; extern char D_0049DCF0[]; extern char D_0049D910[]; extern char D_0049D8D0[];
-extern char D_004DAE30[]; extern char D_004D9DE0[]; extern char D_004DA870[]; extern char g_Game[];
+extern char D_004DAE30[]; extern char cCBData_vtable[]; extern char D_004DA870[]; extern char gGameSystem[];
 extern float g_DefaultMotionTransition;
 void cSndFx_ctor_int_charP_cGOBJP_int(void* s, int a, char* name, void* g, int b);
 void cPlaySoundMsg_ctor_cSndFxR(void* m, void* s, void* g);
@@ -232,11 +232,11 @@ static inline void AddI_L(X_L* x, Range_L* r, int k, void* a) { AddI1_L(x, r, k,
 static inline void NameAssign2_L(Name2_L* dst, char* src) { Name2_L tmp; NAME_COPY_LEN(tmp.c, src, 0x1F) if (dst->c[0] || tmp.c[0]) QCopy2_L(dst, &tmp); }
 static inline void AMsgInit_L(AMsg_L* m)
 {
-    cMessage_ctor_cMessageNameR(m, D_00542B60);
-    m->vt = D_004DA930;
+    cMessage_ctor_cMessageNameR(m, cSkaAnimEndedMessage_mName);
+    m->vt = cSkaAnimEndedMessage_vtable;
     m->f24 = 0; m->f28 = 0; m->f2C = 0; m->f30 = 0; m->f34 = 0;
 }
-static inline void AMsgDtor_L(AMsg_L* m) { m->vt = D_004DA930; cMessage_dtor(m, 0); }
+static inline void AMsgDtor_L(AMsg_L* m) { m->vt = cSkaAnimEndedMessage_vtable; cMessage_dtor(m, 0); }
 static inline void AddR_L(void* s, int* b, signed char mode, void* r, const AMsg_L& m1, const AMsg_L& m2, void* x, float f0, float f1) { void* pg = b + 1; cSkaRequestStream_AddRequest(s, b[0], mode, r, pg, m1, m2, x, f0, f1); }
 static inline void Blend_L(Act_L* self, X_L* x, Name2_L* name, int mode, Rate_L* r)
 {
@@ -301,9 +301,9 @@ static inline void MsgCopy_L(Msg_L* pc, const Msg_L* m)
     pc->vt = D_004DFD80;
     pc->f4 = m->f4; pc->f8 = m->f8; pc->fC = m->fC; pc->f10 = m->f10;
     pc->f14 = m->f14; pc->f18 = m->f18; pc->f1C = m->f1C; pc->f20 = m->f20;
-    pc->vt = D_004E0840;
+    pc->vt = nMSGLIB_cCharActionMsg_vtable;
     pc->action = m->action; pc->paramType = m->paramType;
-    pc->vt = D_004E0140;
+    pc->vt = nMSGLIB_cCharActionMsg_Vector_vtable;
 }
 static inline float HalfW_L(const Q16_L& v) { return 0.5f * v.v[3]; }
 static inline void V4Set_L(Q16_L* p, float x, float y, float z, float w) { p->v[0] = x; p->v[1] = y; p->v[2] = z; p->v[3] = w; }
@@ -328,7 +328,7 @@ static inline void JumpSet_L(Jump_L* j, unsigned char type, const Plc_L* t) { j-
 struct Ev_GL { int time; unsigned char b4; unsigned char b5; char pad6[2]; void* vt; Act_L* actor; unsigned char on; };
 static inline void InitEv_GL(Ev_GL* e, Act_L* a, int time, unsigned char on)
 {
-    e->vt = D_004D9DE0;
+    e->vt = cCBData_vtable;
     e->b4 = 1;
     e->time = time;
     e->b5 = 0;
@@ -406,7 +406,7 @@ extern "C" void cHuman_GrabLedge(Act_L* self)
         cSndFx_ctor_int_charP_cGOBJP_int(snd, 1, D_0049D910, 0, 0);
         cPlaySoundMsg_ctor_cSndFxR(msg, snd, self);
         msg[0x20] = 1;
-        QueueMessage_cMessageR_cSystemP_int(msg, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(msg, gGameSystem, 1);
         *(void**)msg = D_004DAE30;
         cFileMan_dtor(msg + 0x114, -1);
         cFileMan_dtor(msg + 0x78, -1);

@@ -1089,16 +1089,16 @@ static inline void merge_flush_func_00381F30(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define R(a) (*(volatile unsigned int*)(a))
 #if 0 /* merge_units */
-extern int D_00539328;
+extern int cTexMan_path3Model;
 #endif /* merge_units */
-extern char D_00539328 []; /* merge_units */
-#define D_00539328 (*(int*)&D_00539328) /* merge_units */
+extern char cTexMan_path3Model []; /* merge_units */
+#define cTexMan_path3Model (*(int*)&cTexMan_path3Model) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00539330;
+extern int cTexMan_wbuf;
 #endif /* merge_units */
-extern char D_00539330 []; /* merge_units */
-#define D_00539330 (*(int*)&D_00539330) /* merge_units */
+extern char cTexMan_wbuf []; /* merge_units */
+#define cTexMan_wbuf (*(int*)&cTexMan_wbuf) /* merge_units */
 
 #if 0 /* merge_units */
 extern unsigned int D_00539340[][1024];
@@ -1113,18 +1113,18 @@ int cTexMan_VIF1InterruptCB(void)
     while (R(0x1000A000) & 0x100) {
     }
     R(0x1000A020) = 0;
-    R(0x1000A030) = D_00539340[D_00539330][D_00539328] & 0x0FFFFFFF;
+    R(0x1000A030) = D_00539340[cTexMan_wbuf][cTexMan_path3Model] & 0x0FFFFFFF;
     R(0x1000A000) = 0x105;
     asm volatile ("sync");
-    D_00539328++;
+    cTexMan_path3Model++;
     R(0x10003C10) = 8;
     asm volatile ("sync");
     asm volatile ("ei");
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00539328 /* merge_units */
-#undef D_00539330 /* merge_units */
+#undef cTexMan_path3Model /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 #undef D_00539340 /* merge_units */
 static inline void merge_flush_func_00381FB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1133,17 +1133,17 @@ static inline void merge_flush_func_00381FB0(void) {} /* merge_units */
 /* merge_units: begin func_00382060 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_00539328[];
+extern char cTexMan_path3Model[];
 #endif /* merge_units */
-#define D_00539328 (*(char (*)[])&D_00539328) /* merge_units */
+#define cTexMan_path3Model (*(char (*)[])&cTexMan_path3Model) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern char D_00539330[];
+extern char cTexMan_wbuf[];
 #endif /* merge_units */
-#define D_00539330 (*(char (*)[])&D_00539330) /* merge_units */
+#define cTexMan_wbuf (*(char (*)[])&cTexMan_wbuf) /* merge_units */
 
 
 
@@ -1171,16 +1171,16 @@ L00382098:;
     v1 = 0x13000000;
     *(int*)(char*)a1 = v1;
 L003820A0:;
-    *(int*)(char*)D_00539328 = 0;
-    v1 = *(int*)(char*)D_00539330;
+    *(int*)(char*)cTexMan_path3Model = 0;
+    v1 = *(int*)(char*)cTexMan_wbuf;
     v1 = v1 ^ 1;
-    *(int*)(char*)D_00539330 = v1;
+    *(int*)(char*)cTexMan_wbuf = v1;
     goto ret;
 ret:;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00539328 /* merge_units */
-#undef D_00539330 /* merge_units */
+#undef cTexMan_path3Model /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 static inline void merge_flush_func_00382060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00382060 */
@@ -1286,12 +1286,12 @@ struct DmaBuf {
 };
 
 extern "C" {
-extern char D_00537F80[];
+extern char gDmaMan[];
 extern DmaBuf* D_00537F88;
 #if 0 /* merge_units */
-extern int D_00539330;
+extern int cTexMan_wbuf;
 #endif /* merge_units */
-#define D_00539330 (*(int*)&D_00539330) /* merge_units */
+#define cTexMan_wbuf (*(int*)&cTexMan_wbuf) /* merge_units */
 
 #if 0 /* merge_units */
 extern int D_00539340[][1024];
@@ -1344,7 +1344,7 @@ extern "C" void cTexMan_EndLockedBatch(TexCache* self)
         dirty = 1;
     }
     if (dirty) {
-        D_00539340[!D_00539330][self->u480] = D_00537F88->cur;
+        D_00539340[!cTexMan_wbuf][self->u480] = D_00537F88->cur;
         int j;
         for (j = 0; j < self->u18; j++) {
             TexEntry_00382190* e = self->entries[self->list[j]];
@@ -1354,12 +1354,12 @@ extern "C" void cTexMan_EndLockedBatch(TexCache* self)
                 cTexture_UploadBoth(e, self->size, self->size + (e->info->hE + e->info->h1A) - 4);
             }
         }
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 2, 7, 2, 0, 0);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 2, 7, 2, 0, 0);
         *p++ = 0x1000000000008001;
         *p++ = 0xE;
         *p++ = 0;
         *p++ = 0x3F;
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 1, 0, 1);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 1, 0, 1);
         p[0] = 0;
         if (self->u488 || !self->u480) {
             p[1] = 0x93000000;
@@ -1382,7 +1382,7 @@ extern "C" void cTexMan_EndLockedBatch(TexCache* self)
     self->u15 = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00539330 /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 #undef D_00539340 /* merge_units */
 static inline void merge_flush_func_00382190(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1390,7 +1390,7 @@ static inline void merge_flush_func_00382190(void) {} /* merge_units */
 
 /* merge_units: begin func_00382540 */
 #pragma push /* merge_units */
-#define D_00539330 (*(int*)&D_00539330) /* merge_units */
+#define cTexMan_wbuf (*(int*)&cTexMan_wbuf) /* merge_units */
 #define D_00539340 ((int (*)[1024])&D_00539340) /* merge_units */
 #pragma cplusplus on
 
@@ -1432,7 +1432,7 @@ extern "C" void TexMan_UploadSlots(TexCache* self)
         dirty = 1;
     }
     if (dirty) {
-        D_00539340[!D_00539330][self->u480] = D_00537F88->cur;
+        D_00539340[!cTexMan_wbuf][self->u480] = D_00537F88->cur;
         int j;
         for (j = 0; j < self->u18; j++) {
             TexEntry_00382190* e = self->entries[self->list[j]];
@@ -1442,12 +1442,12 @@ extern "C" void TexMan_UploadSlots(TexCache* self)
                 self->u48C += e->info->hE + e->info->h1A;
             }
         }
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 2, 7, 2, 0, 0);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 2, 7, 2, 0, 0);
         *p++ = 0x1000000000008001;
         *p++ = 0xE;
         *p++ = 0;
         *p++ = 0x3F;
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 1, 0, 1);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 1, 0, 1);
         p[0] = 0;
         if (self->u488 || !self->u480) {
             p[1] = 0x93000000;
@@ -1470,7 +1470,7 @@ extern "C" void TexMan_UploadSlots(TexCache* self)
     self->u15 = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00539330 /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 #undef D_00539340 /* merge_units */
 static inline void merge_flush_func_00382540(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1478,7 +1478,7 @@ static inline void merge_flush_func_00382540(void) {} /* merge_units */
 
 /* merge_units: begin func_00382910 */
 #pragma push /* merge_units */
-#define D_00539330 (*(int*)&D_00539330) /* merge_units */
+#define cTexMan_wbuf (*(int*)&cTexMan_wbuf) /* merge_units */
 #define D_00539340 ((int (*)[1024])&D_00539340) /* merge_units */
 #pragma cplusplus on
 
@@ -1522,7 +1522,7 @@ extern "C" void cTexMan_EndBatch(TexCache* self)
         dirty = 1;
     }
     if (dirty) {
-        D_00539340[!D_00539330][self->u480] = D_00537F88->cur;
+        D_00539340[!cTexMan_wbuf][self->u480] = D_00537F88->cur;
         {
             lp2 = self->list;
             n2 = self->u18;
@@ -1535,12 +1535,12 @@ extern "C" void cTexMan_EndBatch(TexCache* self)
                 n2--;
             }
         }
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 2, 7, 2, 0, 0);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 2, 7, 2, 0, 0);
         *p++ = 0x1000000000008001;
         *p++ = 0xE;
         *p++ = 0;
         *p++ = 0x3F;
-        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 1, 0, 1);
+        p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 1, 0, 1);
         p[0] = 0;
         if (self->u488 || !self->u480) {
             p[1] = 0x93000000;
@@ -1562,7 +1562,7 @@ extern "C" void cTexMan_EndBatch(TexCache* self)
     self->u14 = 0;
     self->u15 = 0;
 }
-#undef D_00539330 /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 #undef D_00539340 /* merge_units */
 static inline void merge_flush_func_00382910(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1862,7 +1862,7 @@ extern char D_004BC2B8;
 #endif /* merge_units */
 #define D_004BC2B8 (*(char*)&D_004BC2B8) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * cTexMan_dtor(char * arg0, long long arg1) {
     int temp_s2;
@@ -1968,14 +1968,14 @@ extern "C" {
 
 
 #if 0 /* merge_units */
-extern int D_00539328;
+extern int cTexMan_path3Model;
 #endif /* merge_units */
-#define D_00539328 (*(int*)&D_00539328) /* merge_units */
+#define cTexMan_path3Model (*(int*)&cTexMan_path3Model) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00539330;
+extern int cTexMan_wbuf;
 #endif /* merge_units */
-#define D_00539330 (*(int*)&D_00539330) /* merge_units */
+#define cTexMan_wbuf (*(int*)&cTexMan_wbuf) /* merge_units */
 
 void std_list_deleter_int_ctor(void* self);
 int AddIntcHandler(int cause, void* handler, int next);
@@ -2100,8 +2100,8 @@ extern "C" TexCache_003831D0* cTexMan_ctor(TexCache_003831D0* self, unsigned int
     }
     self->u48C = self->base;
     self->u480 = 0;
-    D_00539328 = 0;
-    D_00539330 = 0;
+    cTexMan_path3Model = 0;
+    cTexMan_wbuf = 0;
     self->u484 = 0;
     self->u488 = 0;
     self->u489 = 0;
@@ -2110,8 +2110,8 @@ extern "C" TexCache_003831D0* cTexMan_ctor(TexCache_003831D0* self, unsigned int
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00539328 /* merge_units */
-#undef D_00539330 /* merge_units */
+#undef cTexMan_path3Model /* merge_units */
+#undef cTexMan_wbuf /* merge_units */
 #undef cTexMan_VIF1InterruptCB /* merge_units */
 #undef cTexMan_UseMrYuckTexture /* merge_units */
 static inline void merge_flush_func_003831D0(void) {} /* merge_units */

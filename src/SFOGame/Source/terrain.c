@@ -122,10 +122,10 @@ void std_vector_cGOBJPtr_push_back(void*, int*);
 }
 extern int D_0048A140;
 #if 0 /* merge_units */
-extern int D_004EE780;
+extern int cTerrain_mSubclassId;
 #endif /* merge_units */
-extern char D_004EE780 []; /* merge_units */
-#define D_004EE780 (*(int*)&D_004EE780) /* merge_units */
+extern char cTerrain_mSubclassId []; /* merge_units */
+#define cTerrain_mSubclassId (*(int*)&cTerrain_mSubclassId) /* merge_units */
 
 
 struct IntArr {
@@ -190,7 +190,7 @@ extern "C" PtrArr* cTerrain_GetActivationSortedByDist(Terrain* self, Xform* xfor
     int kMaxDist = 100000000;
     for (i = 0; i < terrCount; i++) {
         Gobj* actGobj = (Gobj*)self->mActivationList.data[i];
-        if (actGobj && actGobj->Is(D_004EE780)) {
+        if (actGobj && actGobj->Is(cTerrain_mSubclassId)) {
             Terrain* terrGobj = (Terrain*)actGobj;
             delta = keyLoc - Center(&terrGobj->mBBox);
             distList[i] = (int)delta.LenSq();
@@ -224,7 +224,7 @@ extern "C" PtrArr* cTerrain_GetActivationSortedByDist(Terrain* self, Xform* xfor
 }
 #undef std_vector_int_ctor_int_int /* merge_units */
 #undef std_vector_pod_int_reserve /* merge_units */
-#undef D_004EE780 /* merge_units */
+#undef cTerrain_mSubclassId /* merge_units */
 static inline void merge_flush_func_00173980(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00173980 */
@@ -291,9 +291,9 @@ typedef struct Zm_173D60 { char pad[0x204]; Vec_173D60 zones; } Zm_173D60;
 typedef struct Obj_173D60 { char pad[0x4C]; int type; } Obj_173D60;
 
 #if 0 /* merge_units */
-extern int D_004EE780;
+extern int cTerrain_mSubclassId;
 #endif /* merge_units */
-#define D_004EE780 (*(int*)&D_004EE780) /* merge_units */
+#define cTerrain_mSubclassId (*(int*)&cTerrain_mSubclassId) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -450,13 +450,13 @@ void cTerrain_AddActivation(Zm_173D60* self, char* zone, int recurse, char* othe
         int i;
         for (i = 0; i < self->zones.size; i++) {
             Obj_173D60* o = nGobjManager_LookupGOBJ_cObjectIdR(&DATA_173D60(&self->zones)[i]);
-            if (o && o != (Obj_173D60*)self && o->type == D_004EE780)
+            if (o && o != (Obj_173D60*)self && o->type == cTerrain_mSubclassId)
                 cTerrain_AddActivation((Zm_173D60*)o, zone, 0, other);
         }
     }
 }
 #pragma opt_strength_reduction reset
-#undef D_004EE780 /* merge_units */
+#undef cTerrain_mSubclassId /* merge_units */
 static inline void merge_flush_func_00173D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00173D60 */
@@ -742,13 +742,13 @@ struct Terrain_74500 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004EE780[];
+extern char cTerrain_mSubclassId[];
 #endif /* merge_units */
-#define D_004EE780 (*(char (*)[])&D_004EE780) /* merge_units */
+#define cTerrain_mSubclassId (*(char (*)[])&cTerrain_mSubclassId) /* merge_units */
 
 
 
-extern char D_004D9BE0[];
+extern char cTerrain_vtable[];
 extern char D_0049CA58[];
 void cVUM_GOBJ_ctor_cObjectIdR_cSubclassIdR(Terrain_74500* o, int* desc, char* info);
 #if 0 /* merge_units */
@@ -792,8 +792,8 @@ Terrain_74500* cTerrain_ctor(Terrain_74500* self, Reader_74500* r, int a, int b)
     int lo;
     char* s;
     gid = -1;
-    cVUM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, &gid, D_004EE780);
-    *(void**)self = D_004D9BE0;
+    cVUM_GOBJ_ctor_cObjectIdR_cSubclassIdR(self, &gid, cTerrain_mSubclassId);
+    *(void**)self = cTerrain_vtable;
     {
         Vec_74500* v = &self->v1F4;
         int z = 0;
@@ -845,7 +845,7 @@ Terrain_74500* cTerrain_ctor(Terrain_74500* self, Reader_74500* r, int a, int b)
     cFileMan_dtor(&e1, -1);
     return self;
 }
-#undef D_004EE780 /* merge_units */
+#undef cTerrain_mSubclassId /* merge_units */
 #undef std_vector_cGOBJPtr_ctor_uint_cGOBJPR /* merge_units */
 #undef std_vector_cObjectId_ctor_uint_cObjectIdR /* merge_units */
 static inline void merge_flush_func_00174500(void) {} /* merge_units */
@@ -901,7 +901,7 @@ extern "C" { void* std_vector_deleter_cObjectId_dtor(void* m, short f); void std
 extern "C" O_47F0* cTerrain_dtor(O_47F0* self, short del)
 {
     if (self) {
-        self->vt = D_004D9BE0;
+        self->vt = cTerrain_vtable;
         if (self->m214) std_vector_cGOBJPtr_dtor(self->m214, -1);
         if (self->m204) { if (self->m204) { if (self->m204) std_vector_deleter_cObjectId_dtor(self->m204, 0); } }
         if (self->m1F4) std_vector_cGOBJPtr_dtor(self->m1F4, -1);
@@ -941,7 +941,7 @@ extern "C" int std_vector_pod_int_init_uint_uintR(PRVec* v, unsigned int n, cons
 {
     if (n) {
         if (n > 0x1800000) {
-            Libc_Fprintf(D_00489738->stream, D_0049CA60);
+            Libc_Fprintf(_impure_ptr->stream, D_0049CA60);
             Libc_Abort();
         }
         int** pdata = &v->data;
@@ -974,7 +974,7 @@ extern "C" int std_vector_imp_cObjectId_init(V_00174A20* v, unsigned int n, cons
 {
     if (n) {
         if (n > 0x1800000) {
-            Libc_Fprintf(D_00489738->stream, D_0049CA60);
+            Libc_Fprintf(_impure_ptr->stream, D_0049CA60);
             Libc_Abort();
         }
         int** pdata = &v->data;

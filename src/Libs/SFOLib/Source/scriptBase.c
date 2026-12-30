@@ -170,7 +170,7 @@ void* memcpy(void* d, const void* s, unsigned int n);
 int strlen(...);                                    
 extern char D_004BD3B0[];
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * FuncDef_ctor_charP_voidP_intP(char * arg0, int arg1, int arg2, int arg3) {
     int temp_v1;
@@ -963,11 +963,11 @@ extern "C" Owner* ClassDef_dtor(Owner* self, short flag)
 {
     if (self) {
         void* d = self->data;
-        if (g_ProfileLockEnabled)
+        if (cTimerDisable_m_bEnable)
             Alloc_Lock(9);
         g_ProfileLockDepth++;
         cMemMan_Deallocate(0, d, D_004BD3B0, 0x170);
-        if (g_ProfileLockEnabled)
+        if (cTimerDisable_m_bEnable)
             EnableIntc(9);
         g_ProfileLockDepth--;
         for (int i = 0; i < self->items.count; i++) {
@@ -975,11 +975,11 @@ extern "C" Owner* ClassDef_dtor(Owner* self, short flag)
             AllocGuard g;
             if (it) {
                 void* p = it->data;
-                if (g_ProfileLockEnabled)
+                if (cTimerDisable_m_bEnable)
                     Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 cMemMan_Deallocate(0, p, D_004BD3B0, 0x15C);
-                if (g_ProfileLockEnabled)
+                if (cTimerDisable_m_bEnable)
                     EnableIntc(9);
                 g_ProfileLockDepth--;
             }
@@ -1129,7 +1129,7 @@ static inline void merge_flush_func_003D7510(void) {} /* merge_units */
 
 /* merge_units: begin func_003D7590 */
 #pragma push /* merge_units */
-extern char D_00554F28[];
+extern char ScriptPriv_cScriptBase_sClasses[];
 
 int cScriptBase_getClass(int a0) {
     int v0, v1;
@@ -1142,7 +1142,7 @@ int cScriptBase_getClass(int a0) {
 L003D75A0:;
     v0 = a0 + -100;
     v1 = v0 << 2;
-    v0 = *(int*)(char*)D_00554F28;
+    v0 = *(int*)(char*)ScriptPriv_cScriptBase_sClasses;
     v0 = *(int*)((char*)v0 + 8);
     v0 = v0 + v1;
     v0 = *(int*)(char*)v0;
@@ -1157,10 +1157,10 @@ static inline void merge_flush_func_003D7590(void) {} /* merge_units */
 /* merge_units: begin func_003D75C0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern PtrVec* D_00554F30;  /* global enum table, ids start at 10 */
+extern PtrVec* ScriptPriv_cScriptBase_sEnums;  /* global enum table, ids start at 10 */
 #endif /* merge_units */
-extern char D_00554F30 []; /* merge_units */
-#define D_00554F30 (*(PtrVec **)&D_00554F30) /* merge_units */
+extern char ScriptPriv_cScriptBase_sEnums []; /* merge_units */
+#define ScriptPriv_cScriptBase_sEnums (*(PtrVec **)&ScriptPriv_cScriptBase_sEnums) /* merge_units */
 
 
 
@@ -1169,9 +1169,9 @@ extern char D_00554F30 []; /* merge_units */
 int cScriptBase_getEnum(int id) {
     int i = id - 10;
 
-    return D_00554F30->data[i];
+    return ScriptPriv_cScriptBase_sEnums->data[i];
 }
-#undef D_00554F30 /* merge_units */
+#undef ScriptPriv_cScriptBase_sEnums /* merge_units */
 static inline void merge_flush_func_003D75C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D75C0 */
@@ -1246,10 +1246,10 @@ namespace mu_func_003D76D0 { extern "C" void std_vector_FuncDefPtr_push_back(int
 
 
 #if 0 /* merge_units */
-extern int D_00554F20;
+extern int ScriptPriv_cScriptBase_sFuncs;
 #endif /* merge_units */
-extern char D_00554F20 []; /* merge_units */
-#define D_00554F20 (*(int*)&D_00554F20) /* merge_units */
+extern char ScriptPriv_cScriptBase_sFuncs []; /* merge_units */
+#define ScriptPriv_cScriptBase_sFuncs (*(int*)&ScriptPriv_cScriptBase_sFuncs) /* merge_units */
 
 
 
@@ -1273,11 +1273,11 @@ extern "C" void cScriptBase_addGameFunc(char* name, int a, int x4, int n, int* s
     zero = 0;
     std_vector_pod_int_resize(&o->vec, n, &zero);
     for (i = 0; i < n; i++) *At_003D76D0(&o->vec, i) = src[i];
-    std_vector_FuncDefPtr_push_back(D_00554F20, &o);
+    std_vector_FuncDefPtr_push_back(ScriptPriv_cScriptBase_sFuncs, &o);
 }
 #undef FuncDef_ctor_charP_intPintPint_bool /* merge_units */
 #undef std_vector_FuncDefPtr_push_back /* merge_units */
-#undef D_00554F20 /* merge_units */
+#undef ScriptPriv_cScriptBase_sFuncs /* merge_units */
 static inline void merge_flush_func_003D76D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D76D0 */
@@ -1323,36 +1323,36 @@ typedef struct C_3D7960 { void* buf; char pad4[0x10]; void* p14; } C_3D7960;
 struct G_3D7960;
 extern "C" {
 #if 0 /* merge_units */
-extern Pool_3D7960* volatile D_00554F18;
+extern Pool_3D7960* volatile ScriptPriv_cScriptBase_sVars;
 #endif /* merge_units */
-extern char D_00554F18 []; /* merge_units */
-#define D_00554F18 (*(Pool_3D7960 * volatile*)&D_00554F18) /* merge_units */
+extern char ScriptPriv_cScriptBase_sVars []; /* merge_units */
+#define ScriptPriv_cScriptBase_sVars (*(Pool_3D7960 * volatile*)&ScriptPriv_cScriptBase_sVars) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern Pool_3D7960* volatile D_00554F20;
+extern Pool_3D7960* volatile ScriptPriv_cScriptBase_sFuncs;
 #endif /* merge_units */
-#define D_00554F20 (*(Pool_3D7960 * volatile*)&D_00554F20) /* merge_units */
-
-
-
-
-
-#if 0 /* merge_units */
-extern Pool_3D7960* volatile D_00554F28;
-#endif /* merge_units */
-extern char D_00554F28 []; /* merge_units */
-#define D_00554F28 (*(Pool_3D7960 * volatile*)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sFuncs (*(Pool_3D7960 * volatile*)&ScriptPriv_cScriptBase_sFuncs) /* merge_units */
 
 
 
 
 
 #if 0 /* merge_units */
-extern Pool_3D7960* volatile D_00554F30;
+extern Pool_3D7960* volatile ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F30 (*(Pool_3D7960 * volatile*)&D_00554F30) /* merge_units */
+extern char ScriptPriv_cScriptBase_sClasses []; /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(Pool_3D7960 * volatile*)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
+
+
+
+
+
+#if 0 /* merge_units */
+extern Pool_3D7960* volatile ScriptPriv_cScriptBase_sEnums;
+#endif /* merge_units */
+#define ScriptPriv_cScriptBase_sEnums (*(Pool_3D7960 * volatile*)&ScriptPriv_cScriptBase_sEnums) /* merge_units */
 
 
 
@@ -1414,31 +1414,31 @@ static inline void DelD2_3D7960(void* d) { DelD1_3D7960(d); }
 static inline void DelD_3D7960(void* d) { DelD2_3D7960(d); }
 extern "C" void cScriptBase_FreeScriptSyms(void)
 {
-    while (D_00554F30->count > D_00554F50) {
-        Pool_3D7960* p = D_00554F30; A_3D7960* a = (A_3D7960*)p->data[p->count - 1];
+    while (ScriptPriv_cScriptBase_sEnums->count > D_00554F50) {
+        Pool_3D7960* p = ScriptPriv_cScriptBase_sEnums; A_3D7960* a = (A_3D7960*)p->data[p->count - 1];
         DelA_3D7960(a);
-        D_00554F30->count--;
+        ScriptPriv_cScriptBase_sEnums->count--;
     }
-    while (D_00554F20->count > D_00554F40) {
-        Pool_3D7960* p = D_00554F20; void* b = p->data[p->count - 1];
+    while (ScriptPriv_cScriptBase_sFuncs->count > D_00554F40) {
+        Pool_3D7960* p = ScriptPriv_cScriptBase_sFuncs; void* b = p->data[p->count - 1];
         DelB_3D7960(b);
-        D_00554F20->count--;
+        ScriptPriv_cScriptBase_sFuncs->count--;
     }
-    while (D_00554F18->count > D_00554F38) {
-        Pool_3D7960* p = D_00554F18; C_3D7960* c = (C_3D7960*)p->data[p->count - 1];
+    while (ScriptPriv_cScriptBase_sVars->count > D_00554F38) {
+        Pool_3D7960* p = ScriptPriv_cScriptBase_sVars; C_3D7960* c = (C_3D7960*)p->data[p->count - 1];
         DelC_3D7960(c);
-        D_00554F18->count--;
+        ScriptPriv_cScriptBase_sVars->count--;
     }
-    while (D_00554F28->count > D_00554F48) {
-        Pool_3D7960* p = D_00554F28; void* d = p->data[p->count - 1];
+    while (ScriptPriv_cScriptBase_sClasses->count > D_00554F48) {
+        Pool_3D7960* p = ScriptPriv_cScriptBase_sClasses; void* d = p->data[p->count - 1];
         DelD_3D7960(d);
-        D_00554F28->count--;
+        ScriptPriv_cScriptBase_sClasses->count--;
     }
 }
-#undef D_00554F18 /* merge_units */
-#undef D_00554F20 /* merge_units */
-#undef D_00554F28 /* merge_units */
-#undef D_00554F30 /* merge_units */
+#undef ScriptPriv_cScriptBase_sVars /* merge_units */
+#undef ScriptPriv_cScriptBase_sFuncs /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
+#undef ScriptPriv_cScriptBase_sEnums /* merge_units */
 #undef cMemMan_Deallocate /* merge_units */
 #undef FuncDef_dtor /* merge_units */
 #undef ClassDef_dtor /* merge_units */
@@ -1455,9 +1455,9 @@ typedef struct Node4 {
 } Node4;
 
 #if 0 /* merge_units */
-extern Node4* D_00554F18;
+extern Node4* ScriptPriv_cScriptBase_sVars;
 #endif /* merge_units */
-#define D_00554F18 (*(Node4 **)&D_00554F18) /* merge_units */
+#define ScriptPriv_cScriptBase_sVars (*(Node4 **)&ScriptPriv_cScriptBase_sVars) /* merge_units */
 
 
 
@@ -1466,9 +1466,9 @@ extern Node4* D_00554F18;
 
 
 #if 0 /* merge_units */
-extern Node4* D_00554F20;
+extern Node4* ScriptPriv_cScriptBase_sFuncs;
 #endif /* merge_units */
-#define D_00554F20 (*(Node4 **)&D_00554F20) /* merge_units */
+#define ScriptPriv_cScriptBase_sFuncs (*(Node4 **)&ScriptPriv_cScriptBase_sFuncs) /* merge_units */
 
 
 
@@ -1477,9 +1477,9 @@ extern Node4* D_00554F20;
 
 
 #if 0 /* merge_units */
-extern Node4* D_00554F28;
+extern Node4* ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(Node4 **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(Node4 **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -1488,9 +1488,9 @@ extern Node4* D_00554F28;
 
 
 #if 0 /* merge_units */
-extern Node4* D_00554F30;
+extern Node4* ScriptPriv_cScriptBase_sEnums;
 #endif /* merge_units */
-#define D_00554F30 (*(Node4 **)&D_00554F30) /* merge_units */
+#define ScriptPriv_cScriptBase_sEnums (*(Node4 **)&ScriptPriv_cScriptBase_sEnums) /* merge_units */
 
 
 
@@ -1501,15 +1501,15 @@ extern Node4* D_00554F30;
 
 /* Caches the second word of four list heads. */
 void cScriptBase_SetGameSymsAdded(void) {
-    D_00554F48 = D_00554F28->next;
-    D_00554F50 = D_00554F30->next;
-    D_00554F40 = D_00554F20->next;
-    D_00554F38 = D_00554F18->next;
+    D_00554F48 = ScriptPriv_cScriptBase_sClasses->next;
+    D_00554F50 = ScriptPriv_cScriptBase_sEnums->next;
+    D_00554F40 = ScriptPriv_cScriptBase_sFuncs->next;
+    D_00554F38 = ScriptPriv_cScriptBase_sVars->next;
 }
-#undef D_00554F18 /* merge_units */
-#undef D_00554F20 /* merge_units */
-#undef D_00554F28 /* merge_units */
-#undef D_00554F30 /* merge_units */
+#undef ScriptPriv_cScriptBase_sVars /* merge_units */
+#undef ScriptPriv_cScriptBase_sFuncs /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
+#undef ScriptPriv_cScriptBase_sEnums /* merge_units */
 static inline void merge_flush_func_003D7E30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D7E30 */
@@ -1626,9 +1626,9 @@ namespace mu_func_003D7E90 { extern "C" int std_vector_ClassDefPtr_ctor(char * )
 
 extern unsigned char D_00554F10;
 #if 0 /* merge_units */
-extern char * D_00554F18;
+extern char * ScriptPriv_cScriptBase_sVars;
 #endif /* merge_units */
-#define D_00554F18 (*(char **)&D_00554F18) /* merge_units */
+#define ScriptPriv_cScriptBase_sVars (*(char **)&ScriptPriv_cScriptBase_sVars) /* merge_units */
 
 
 
@@ -1636,9 +1636,9 @@ extern char * D_00554F18;
 
 
 #if 0 /* merge_units */
-extern char * D_00554F20;
+extern char * ScriptPriv_cScriptBase_sFuncs;
 #endif /* merge_units */
-#define D_00554F20 (*(char **)&D_00554F20) /* merge_units */
+#define ScriptPriv_cScriptBase_sFuncs (*(char **)&ScriptPriv_cScriptBase_sFuncs) /* merge_units */
 
 
 
@@ -1646,9 +1646,9 @@ extern char * D_00554F20;
 
 
 #if 0 /* merge_units */
-extern char * D_00554F28;
+extern char * ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(char **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(char **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -1656,9 +1656,9 @@ extern char * D_00554F28;
 
 
 #if 0 /* merge_units */
-extern char * D_00554F30;
+extern char * ScriptPriv_cScriptBase_sEnums;
 #endif /* merge_units */
-#define D_00554F30 (*(char **)&D_00554F30) /* merge_units */
+#define ScriptPriv_cScriptBase_sEnums (*(char **)&ScriptPriv_cScriptBase_sEnums) /* merge_units */
 
 
 
@@ -1688,7 +1688,7 @@ extern "C" int cScriptBase_checkInitTypes(void) {
             std_vector_ClassDefPtr_reserve(temp_s0, cArrayCapacity_Int(&sp3C));
             F_(temp_s0, 0xC, signed char) = 0;
         }
-        D_00554F28 = temp_s0;
+        ScriptPriv_cScriptBase_sClasses = temp_s0;
         {
             AllocGuard g;
         temp_s0_2 = cMemMan_Allocate(0, 0x10, D_004BD3B0, 0xDF);
@@ -1699,7 +1699,7 @@ extern "C" int cScriptBase_checkInitTypes(void) {
             std_vector_EnumDefPtr_reserve(temp_s0_2, cArrayCapacity_Int(&sp38));
             F_(temp_s0_2, 0xC, signed char) = 0;
         }
-        D_00554F30 = temp_s0_2;
+        ScriptPriv_cScriptBase_sEnums = temp_s0_2;
         {
             AllocGuard g;
         temp_s0_3 = cMemMan_Allocate(0, 0x10, D_004BD3B0, 0xE0);
@@ -1710,7 +1710,7 @@ extern "C" int cScriptBase_checkInitTypes(void) {
             std_vector_FuncDefPtr_reserve(temp_s0_3, cArrayCapacity_Int(&sp34));
             F_(temp_s0_3, 0xC, signed char) = 0;
         }
-        D_00554F20 = temp_s0_3;
+        ScriptPriv_cScriptBase_sFuncs = temp_s0_3;
         {
             AllocGuard g;
         temp_s0_4 = cMemMan_Allocate(0, 0x10, D_004BD3B0, 0xE1);
@@ -1721,7 +1721,7 @@ extern "C" int cScriptBase_checkInitTypes(void) {
             std_vector_VarDefPtr_reserve(temp_s0_4, cArrayCapacity_Int(&sp30));
             F_(temp_s0_4, 0xC, signed char) = 0;
         }
-        D_00554F18 = temp_s0_4;
+        ScriptPriv_cScriptBase_sVars = temp_s0_4;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1734,10 +1734,10 @@ extern "C" int cScriptBase_checkInitTypes(void) {
 #undef std_vector_EnumDefPtr_ctor /* merge_units */
 #undef std_vector_ClassDefPtr_reserve /* merge_units */
 #undef std_vector_ClassDefPtr_ctor /* merge_units */
-#undef D_00554F18 /* merge_units */
-#undef D_00554F20 /* merge_units */
-#undef D_00554F28 /* merge_units */
-#undef D_00554F30 /* merge_units */
+#undef ScriptPriv_cScriptBase_sVars /* merge_units */
+#undef ScriptPriv_cScriptBase_sFuncs /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
+#undef ScriptPriv_cScriptBase_sEnums /* merge_units */
 static inline void merge_flush_func_003D7E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D7E90 */
@@ -1836,9 +1836,9 @@ typedef char* va_list;
 
 typedef struct ScrMgr { char pad[8]; char** tab; } ScrMgr;
 #if 0 /* merge_units */
-extern ScrMgr* D_00554F28;
+extern ScrMgr* ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(ScrMgr **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(ScrMgr **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -1883,15 +1883,15 @@ int cScriptBase_registerFunc_int_intPintPint_intP_charP_etc(int id, int a1, int 
     va_list ap;
     int i;
 
-    { int k = id - 0x64; o = D_00554F28->tab[k]; }
+    { int k = id - 0x64; o = ScriptPriv_cScriptBase_sClasses->tab[k]; }
     va_start(ap, count);
     for (i = 0; i < count; i++) {
         args[i] = va_arg(ap, int);
     }
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, 0x1C, D_004BD3B0, 0xCA);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     if (p) p = MemberFunc_ctor(p, a3, a1, a2, count, args);
     item = p;
@@ -1899,7 +1899,7 @@ int cScriptBase_registerFunc_int_intPintPint_intP_charP_etc(int id, int a1, int 
     cScriptBase_addGameFunc(a3, a1, a2, count, args, 1);
     return 0;
 }
-#undef D_00554F28 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
 static inline void merge_flush_func_003D84F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D84F0 */
@@ -1977,9 +1977,9 @@ struct Pt2_NType { int pad; char list[1]; };
 struct Pt2_NReg { char pad[8]; Pt2_NType** types; };
 extern "C" {
 #if 0 /* merge_units */
-extern Pt2_NReg* D_00554F28;
+extern Pt2_NReg* ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(Pt2_NReg **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(Pt2_NReg **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -2021,7 +2021,7 @@ extern "C" void cScriptBase_registerField(int type, char* name, int a, int b) {
     Pt2_NType* t;
     Pt2_NEnt* e;
     if (name[0] == 'm' && (D_00499C71[name[1]] & 1)) name++;
-    { int i = type - 100; t = D_00554F28->types[i]; }
+    { int i = type - 100; t = ScriptPriv_cScriptBase_sClasses->types[i]; }
     {
         AllocGuard g;
         e = (Pt2_NEnt*)cMemMan_Allocate(0, 0xC, D_004BD3B0, 0x96);
@@ -2035,7 +2035,7 @@ extern "C" void cScriptBase_registerField(int type, char* name, int a, int b) {
     std_vector_FieldDefPtr_push_back(t->list, tmp);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00554F28 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
 #undef D_00499C71 /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef std_vector_FieldDefPtr_push_back /* merge_units */
@@ -2116,9 +2116,9 @@ extern char D_004BD3C8 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_00554F18;
+extern int ScriptPriv_cScriptBase_sVars;
 #endif /* merge_units */
-#define D_00554F18 (*(int*)&D_00554F18) /* merge_units */
+#define ScriptPriv_cScriptBase_sVars (*(int*)&ScriptPriv_cScriptBase_sVars) /* merge_units */
 
 
 
@@ -2142,23 +2142,23 @@ int cScriptBase_registerGlobalVar(char * arg0, int arg1, int arg2) { extern char
     }
     cScriptBase_checkInitTypes();
     sprintf(sp60, &D_004BD3C8, var_s0);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s2 = cMemMan_Allocate(0, 0x20, D_004BD3B0, 0x89);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
     if (temp_s2 != NULL) {
         temp_v1 = strlen((char*)sp60) + 1; temp_s0 = (temp_v1 + 0x1F) / 32 * 32;
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s1 = cMemMan_Allocate(0, temp_s0, D_004BD3B0, 0x130);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -2173,13 +2173,13 @@ int cScriptBase_registerGlobalVar(char * arg0, int arg1, int arg2) { extern char
         F_(temp_s2, 0x19, signed char) = 0;
     }
     sp16C = temp_s2;
-    std_vector_VarDefPtr_push_back(D_00554F18, &sp16C);
+    std_vector_VarDefPtr_push_back(ScriptPriv_cScriptBase_sVars, &sp16C);
     return 0;
 }
 #pragma pop
 #undef D_00499C71 /* merge_units */
 #undef D_004BD3C8 /* merge_units */
-#undef D_00554F18 /* merge_units */
+#undef ScriptPriv_cScriptBase_sVars /* merge_units */
 static inline void merge_flush_func_003D8A30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D8A30 */
@@ -2242,9 +2242,9 @@ int strrchr(char * , int);
 
 
 #if 0 /* merge_units */
-extern char * D_00554F28;
+extern char * ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(char **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(char **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -2267,12 +2267,12 @@ int cScriptBase_addClass(char * arg0, int arg1, signed char arg2, signed char ar
     if ((F_(var_s4, 0x0, signed char) == 0x63) && (F_(&D_00499C71, F_(var_s4, 0x1, signed char), signed char) & 1)) {
         var_s4 += 1;
     }
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0 = cMemMan_Allocate(0, 0x50, D_004BD3B0, 0x79);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -2290,16 +2290,16 @@ int cScriptBase_addClass(char * arg0, int arg1, signed char arg2, signed char ar
         F_(temp_s0, 0x4C, signed char) = arg3;
     }
     sl.f6C = temp_s0;
-    F_(temp_s0, 0x38, int) = (int) (F_(D_00554F28, 0x4, int) + 0x64);
+    F_(temp_s0, 0x38, int) = (int) (F_(ScriptPriv_cScriptBase_sClasses, 0x4, int) + 0x64);
     F_(sl.f6C, 0x44, signed char) = 1;
-    std_vector_ClassDefPtr_push_back(D_00554F28, &sl.f6C);
+    std_vector_ClassDefPtr_push_back(ScriptPriv_cScriptBase_sClasses, &sl.f6C);
     return F_(sl.f6C, 0x38, int);
 }
 #pragma pop
 #undef D_00499C71 /* merge_units */
 #undef cArray_int_ctor /* merge_units */
 #undef cArray_MemberFuncPtr_ctor /* merge_units */
-#undef D_00554F28 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
 static inline void merge_flush_func_003D8C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D8C50 */
@@ -2473,9 +2473,9 @@ struct SEnum { char* name; EVec items; int pad10; int id; };
 struct SReg { int pad; int base; };
 extern "C" {
 #if 0 /* merge_units */
-extern SReg* D_00554F30;
+extern SReg* ScriptPriv_cScriptBase_sEnums;
 #endif /* merge_units */
-#define D_00554F30 (*(SReg **)&D_00554F30) /* merge_units */
+#define ScriptPriv_cScriptBase_sEnums (*(SReg **)&ScriptPriv_cScriptBase_sEnums) /* merge_units */
 
 #if 0 /* merge_units */
 void cScriptBase_checkInitTypes(void* src);
@@ -2520,7 +2520,7 @@ int cScriptBase_registerEnum(void* src, EItem* items, int n)
     name = buildNameWithPrefix(src);
     e = (SEnum*)SD_Alloc(24, 100);
     if (e) {
-        int base = D_00554F30->base;
+        int base = ScriptPriv_cScriptBase_sEnums->base;
         char* d = Dup(name);
         Resize_8F60(&e->items, n);
         e->name = d;
@@ -2537,12 +2537,12 @@ int cScriptBase_registerEnum(void* src, EItem* items, int n)
         if (c) it->name = c + 1;
         items++;
     }
-    std_vector_EnumDefPtr_push_back(D_00554F30, &r);
+    std_vector_EnumDefPtr_push_back(ScriptPriv_cScriptBase_sEnums, &r);
     return r->id;
 }
 #undef cMemMan_Allocate /* merge_units */
 #undef strlen /* merge_units */
-#undef D_00554F30 /* merge_units */
+#undef ScriptPriv_cScriptBase_sEnums /* merge_units */
 #undef cScriptBase_checkInitTypes /* merge_units */
 #undef buildNameWithPrefix /* merge_units */
 #undef cArray_EnumField_ctor /* merge_units */
@@ -2650,9 +2650,9 @@ static inline void merge_flush_func_003D9280(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct TypeTable003D9400 { char pad[8]; char** types; } TypeTable003D9400;
 #if 0 /* merge_units */
-extern TypeTable003D9400* D_00554F28;
+extern TypeTable003D9400* ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(TypeTable003D9400 **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(TypeTable003D9400 **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 extern void std_vector_int_push_back(void* list, int* value);
@@ -2660,10 +2660,10 @@ extern void std_vector_int_push_back(void* list, int* value);
 void cScriptBase_declareMsgUse(int type, int iface)
 {
     int i = type - 100;
-    std_vector_int_push_back(D_00554F28->types[i] + 0x24, &iface);
+    std_vector_int_push_back(ScriptPriv_cScriptBase_sClasses->types[i] + 0x24, &iface);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00554F28 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
 static inline void merge_flush_func_003D9400(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D9400 */
@@ -2678,9 +2678,9 @@ static inline void merge_flush_func_003D9400(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern PtrVec* D_00554F28;  /* global script type table (ScriptType* entries, ids start at 100) */
+extern PtrVec* ScriptPriv_cScriptBase_sClasses;  /* global script type table (ScriptType* entries, ids start at 100) */
 #endif /* merge_units */
-#define D_00554F28 (*(PtrVec **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(PtrVec **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
@@ -2691,12 +2691,12 @@ extern PtrVec* D_00554F28;  /* global script type table (ScriptType* entries, id
 /* Sets field +0x40 of script type 'typeId'. */
 void cScriptBase_declareParent(int typeId, int value) {
     int i = typeId - 100;
-    ScriptType* type = (ScriptType*)D_00554F28->data[i];
+    ScriptType* type = (ScriptType*)ScriptPriv_cScriptBase_sClasses->data[i];
 
     type->unk40 = value;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00554F28 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
 static inline void merge_flush_func_003D9440(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D9440 */
@@ -2719,7 +2719,7 @@ extern "C" void std_vector_imp_EnumField_init(Vec_9470* v, unsigned int n, const
 {
     if (n) {
         if (n > 0x800000) {
-            Libc_Fprintf(D_00489738->stream, D_004BD3E0);
+            Libc_Fprintf(_impure_ptr->stream, D_004BD3E0);
             Libc_Abort();
         }
         V3_9470** pdata = &v->data;

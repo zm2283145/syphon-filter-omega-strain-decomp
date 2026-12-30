@@ -78,17 +78,17 @@ float D_004B3AC8[36] __attribute__((aligned(8))) = {
     0.9007878f, -0.6592884f, 0.2996236f, 0.15399136f,
 };
 
-float D_004B3B58[2] = { 0.75f, 1.0999999f };
+float PV_TH_0[2] = { 0.75f, 1.0999999f };
 
 float D_004B3B60[2] = { 0.88f, 0.0f };
 
-float D_004B3B68[12] __attribute__((aligned(8))) = {
+float tab_ASK12_V_Means[12] __attribute__((aligned(8))) = {
     1.0302999f, -0.76669997f, 0.2321f, -0.3457f,
     0.1043f, -0.094399996f, 0.1424f, -0.1151f,
     0.055f, -0.106699996f, 0.060399998f, -0.10169999f,
 };
 
-float D_004B3B98[12] __attribute__((aligned(8))) = {
+float tab_ASK12_UV_Means[12] __attribute__((aligned(8))) = {
     0.8053f, -0.3096f, 0.1103f, -0.20699999f,
     0.0064999997f, -0.116399996f, 0.0594f, -0.0918f,
     0.020599999f, -0.0976f, 0.044099998f, -0.083799995f,
@@ -232,7 +232,7 @@ int D_004B41A8[12] __attribute__((aligned(8))) = {
     0x1a, 0x1e, 0x1f, 0,
 };
 
-struct D_004B41D8_s D_004B41D8 __attribute__((aligned(8))) = {
+struct D_004B41D8_s ASK0_1_V_mblk __attribute__((aligned(8))) = {
     " ",
     {
         D_004B3DA8, D_004B3EA8, (void *)0x20, D_004B3FA8,
@@ -322,7 +322,7 @@ int D_004B45F8[12] __attribute__((aligned(8))) = {
     0x18, 0x19, 0x1d, 0,
 };
 
-struct D_004B4628_s D_004B4628 __attribute__((aligned(8))) = {
+struct D_004B4628_s ASK0_1_UV_mblk __attribute__((aligned(8))) = {
     " ",
     {
         D_004B41F8, D_004B42F8, (void *)0x20, D_004B43F8,
@@ -397,7 +397,7 @@ int D_004B4948[14] __attribute__((aligned(8))) = {
     0x1e, 0x1f,
 };
 
-struct D_004B4980_s D_004B4980 = {
+struct D_004B4980_s ASK2_3_mblk = {
 #if REGION_PAL || REGION_KOR
     0x20, D_004B4648, D_004B4748,
 #else
@@ -468,7 +468,7 @@ int D_004B4C20[14] = {
     0x1f, 0,
 };
 
-struct D_004B4C58_s D_004B4C58 __attribute__((aligned(8))) = {
+struct D_004B4C58_s ASK4_5_mblk __attribute__((aligned(8))) = {
     " ",
     {
         D_004B49A0, D_004B4AA0, (void *)0x8, D_004B4BA0,
@@ -530,7 +530,7 @@ int D_004B4EB8[12] __attribute__((aligned(8))) = {
     0x13, 0x16, 0x19, 0x1e,
 };
 
-struct D_004B4EE8_s D_004B4EE8 __attribute__((aligned(8))) = {
+struct D_004B4EE8_s ASK6_7_mblk __attribute__((aligned(8))) = {
 #if REGION_PAL || REGION_KOR
     0x20, D_004B4C78, D_004B4D78,
 #else

@@ -24,7 +24,7 @@ typedef struct KbInfo { int max_connect; int now_connect; int info; unsigned cha
 extern KbCtx D_004F5780;
 extern SifRpcClientData D_004F5820;
 extern KbEnt D_004F5950[];
-extern int D_0048AB18;
+extern int semaid_rpc;
 extern void sceSifInitRpc(int);
 char D_004A4CC8[] = "libusbkb : bind errr\n";
 char D_004A4CE0[] = "libusbkb : CreateSema Error\n";
@@ -59,38 +59,38 @@ int sceUsbKbInit(int *max_connect)
     }
     sp.initCount = 1;
     sp.maxCount = 1;
-    D_0048AB18 = CreateSema(&sp);
-    if (D_0048AB18 == -1) {
+    semaid_rpc = CreateSema(&sp);
+    if (semaid_rpc == -1) {
         scePrintf(D_004A4CE0);
         return -1;
     }
     if (sceUsbKbGetInfo(&info) != 0) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     sceUsbKbSync(0, &r);
     if (r != 0) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     if (info.max_connect <= 0) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     if (info.max_connect >= 0x80) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     D_004F5780.max = info.max_connect;
     *max_connect = info.max_connect;
     D_004F5780.ents = D_004F5950;
     if (D_004F5780.ents == 0) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     for (i = 0; i < info.max_connect; i++) {
@@ -110,8 +110,8 @@ int sceUsbKbInit(int *max_connect)
     D_004F5780.len = 0;
     D_004F5780.handler = AddIntcHandler(3, vblank_e_handler, -1);
     if (D_004F5780.handler < 0) {
-        DeleteSema(D_0048AB18);
-        D_0048AB18 = -1;
+        DeleteSema(semaid_rpc);
+        semaid_rpc = -1;
         return -1;
     }
     EnableIntc(3);
@@ -143,13 +143,13 @@ int sceUsbKbEnd(void)
         scePrintf("libusbkb.a : RemoveIntcHandler() --> error
 ");
     }
-    if (D_0048AB18 != -1) {
-        if (DeleteSema(D_0048AB18) < 0) {
+    if (semaid_rpc != -1) {
+        if (DeleteSema(semaid_rpc) < 0) {
             err++;
             scePrintf("libusbkb.a : DeleteSema() --> error
 ");
         } else {
-            D_0048AB18 = -1;
+            semaid_rpc = -1;
         }
     }
     return err ? -1 : 0;
@@ -182,8 +182,8 @@ extern int sceSifCallRpc(void *cd, int fno, int mode, void *send, int ssize, voi
 int sceUsbKbGetInfo(void *info)
 {
     int r;
-    if (D_0048AB18 == -1) return -1;
-    WaitSema(D_0048AB18);
+    if (semaid_rpc == -1) return -1;
+    WaitSema(semaid_rpc);
     r = sceSifCallRpc(D_004F5820, 1, 1, D_004F5880, 0x10, D_004F58C0, 0x90, rpccall_end, 0);
     if (r != 0) {
         scePrintf("sceUsbKbGetInfo: sceSifCallRpc -> %d
@@ -220,11 +220,11 @@ int sceUsbKbRead(unsigned int port, void *data)
 {
     KbState_00222EE0 *st;
     int r;
-    if (D_0048AB18 == -1) return -1;
+    if (semaid_rpc == -1) return -1;
     st = &D_004F5780;
     if (port >= (unsigned int)st->max) return -0xB;
     D_004F5880[0] = port;
-    WaitSema(D_0048AB18);
+    WaitSema(semaid_rpc);
     r = sceSifCallRpc(D_004F5820, 2, 1, D_004F5880, 0x10, D_004F58C0, 0x50, rpccall_end, 0);
     if (r != 0) {
         scePrintf("sceUsbKbRead: sceSifCallRpc -> %d

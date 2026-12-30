@@ -16,22 +16,22 @@ extern void cSpawnedNPCMsg_dtor();
 extern void cSpawnedNPCMsg_getSOBJClassId();
 extern void cGeneratorMessage_dtor_2();
 
-void *D_004DB600[8] = {
+void *nMSGGAME_cGeneratorMessage_vtable[8] = {
     0, 0, &cGeneratorMessage_dtor_2, &cGeneratorMessage_Clone,
     &cGeneratorMessage_Pack, &cGeneratorMessageBase_getSOBJClassId, 0, 0,
 };
 
-void *D_004DB620[8] = {
+void *nMSGGAME_cDespawnedNPCMsg_vtable[8] = {
     0, 0, &cDespawnedNPCMsg_dtor, &cDespawnedNPCMsg_Clone,
     &cDespawnedNPCMsg_Pack, &cDespawnedNPCMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DB640[8] = {
+void *nMSGGAME_cSpawnedNPCMsg_vtable[8] = {
     0, 0, &cSpawnedNPCMsg_dtor, &cSpawnedNPCMsg_Clone,
     &cSpawnedNPCMsg_Pack, &cSpawnedNPCMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DB660[8] = {
+void *nMSGGAME_cGeneratorMessageBase_vtable[8] = {
     0, 0, &cGeneratorMessageBase_dtor, &cGeneratorMessageBase_Clone,
     &cGeneratorMessageBase_Pack, &cGeneratorMessageBase_getSOBJClassId, 0, 0,
 };

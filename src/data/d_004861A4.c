@@ -2,13 +2,13 @@
 
 extern void serialPutchar();
 
-void *D_004861A4[1] = { &serialPutchar };
+void *_putchar[1] = { &serialPutchar };
 
-int D_004861A8[2] = { 0, 0 };
+int _cmd_init_check[2] = { 0, 0 };
 
-int D_004861B0[2] = { 0, 0 };
+int _sceSifInitCheck[2] = { 0, 0 };
 
-int D_004861B8[32] __attribute__((aligned(8))) = {
+int _sceFs_q[32] __attribute__((aligned(8))) = {
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
@@ -19,4 +19,4 @@ int D_004861B8[32] __attribute__((aligned(8))) = {
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
 };
 
-int D_00486238[1] = { 0 };
+int ee_retbuf_sel[1] = { 0 };

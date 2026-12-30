@@ -36,7 +36,7 @@ typedef struct Ctx {
     void *x42C;
 } Ctx;
 typedef struct Msg { char a; char b; char c; char d; } Msg;
-extern int D_005983E4;
+extern int PacketTypeArbitrateJoin;
 extern int NetGetConnInfo(unsigned int, Ctx **);
 extern int NetGetClientInfo(unsigned int, unsigned int, Cl **);
 extern void NetSetSessionMasterClientIndex(unsigned int, unsigned int, int, Cl *);
@@ -106,7 +106,7 @@ int UpdateClientStatusPacketHandler(unsigned int idx, int a1, unsigned int len, 
             msg.b = NetClientIndexToClientIndexPacket(y->x400);
             msg.c = me->f18;
             msg.d = me->f1C;
-            NetSendDmeMessage(0x50, idx, p->cli, D_005983E4, 4, &msg);
+            NetSendDmeMessage(0x50, idx, p->cli, PacketTypeArbitrateJoin, 4, &msg);
             return 0x10;
         }
     }

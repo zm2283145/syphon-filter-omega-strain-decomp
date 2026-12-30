@@ -15,7 +15,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_0051F0C8;
+extern int nMSGGAME_cNetPathMsg_m_uiMsgID;
 extern int cNetPathMsg_PathCallback(int a0, int a1, int a2, void* packet);
 /* Resets a pair of ids to -1. */
 static inline void IInit2D78C0(Ids2D78C0* i) { i->a = -1; i->b = -1; }
@@ -38,7 +38,7 @@ unsigned char cNetPathMsg_InitNet(void)
     if (err == 0 && cMessage_RegisterFields(&L.file) && err == 0 &&
         NetMessageField(&L.file, p, 12, 1) == 0 &&
         NetMessageField(&L.file, &L.ids, 4, 2) == 0 &&
-        NetRegisterMessage(&D_0051F0C8, 2, cNetPathMsg_PathCallback) == 0)
+        NetRegisterMessage(&nMSGGAME_cNetPathMsg_m_uiMsgID, 2, cNetPathMsg_PathCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -74,7 +74,7 @@ static inline void merge_flush_func_002D79A0(void) {} /* merge_units */
 #define MP_F(p, off) (*(float*)((char*)(p) + (off)))
 #define PACK_BODY(e, b) MP_I(b, 0x8) = MP_I(e, 0x2C); MP_I(b, 0xC) = MP_I(e, 0x30); MP_U(b, 0x10) = MP_U(e, 0x34); MP_F(b, 0x14) = MP_F(e, 0x38); MP_F(b, 0x18) = MP_F(e, 0x3C); MP_F(b, 0x1C) = MP_F(e, 0x40); MP_I(e, 0x1C) = 0x40;
 /* Serializes a path message into the network buffer. */
-DEFINE_MESSAGE_PACK(cNetPathMsg_Pack, 0x20, D_0051F0C8, PACK_BODY)
+DEFINE_MESSAGE_PACK(cNetPathMsg_Pack, 0x20, nMSGGAME_cNetPathMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_002D79D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D79D0 */
@@ -91,13 +91,13 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR_messagebaseR(Evt2D7A80* e, void* type, Arg2D7A80* a);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D7A80* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node2D7A80** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node2D7A80** out, void* in);
-extern char D_004DE510[];
-extern char D_0051F0C0[];
-extern unsigned char D_005721D0;
+extern char nMSGGAME_cNetPathMsg_vtable[];
+extern char nMSGGAME_cNetPathMsg_mName[];
+extern unsigned char cDME_m_bNetSync;
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq2D7A80(Node2D7A80* a, Node2D7A80* b) { return a == b; }
@@ -108,7 +108,7 @@ static inline int Eq2D7A80(Node2D7A80* a, Node2D7A80* b) { return a == b; }
 extern "C" int cNetPathMsg_PathCallback(int a0, int a1, int a2, void* packet) {
     Arg2D7A80* arg = (Arg2D7A80*)packet;
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt2D7A80 e;
         int k[1];
         Node2D7A80* end[1];
@@ -116,10 +116,10 @@ extern "C" int cNetPathMsg_PathCallback(int a0, int a1, int a2, void* packet) {
         int tmp[1];
         Node2D7A80* n;
 Arg2D7A80* a = arg;
-void* m = D_0055C7A0;
+void* m = cNetObj_m_MapOfNetObjs;
 Evt2D7A80* p = &e;
-        cMessage_ctor_cMessageNameR_messagebaseR(p, D_0051F0C0, a);
-        e.vt = D_004DE510;
+        cMessage_ctor_cMessageNameR_messagebaseR(p, nMSGGAME_cNetPathMsg_mName, a);
+        e.vt = nMSGGAME_cNetPathMsg_vtable;
         e.v.x = -1.0f;
         e.v.y = -1.0f;
         e.v.z = -1.0f;
@@ -137,7 +137,7 @@ Evt2D7A80* p = &e;
         std_map_int_netSystemField_end(tmp, m);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq2D7A80(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DE510;
+        e.vt = nMSGGAME_cNetPathMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x20;

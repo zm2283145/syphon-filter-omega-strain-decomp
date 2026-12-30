@@ -22,8 +22,8 @@ extern DFtype SoftFloat_PackDouble(fp_number_type* src);
 static __inline__ int isnan_(fp_number_type* x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
 static __inline__ int isinf_(fp_number_type* x) { return x->class == CLASS_INFINITY; }
 static __inline__ int iszero_(fp_number_type* x) { return x->class == CLASS_ZERO; }
-extern fp_number_type D_00499270;
-static __inline__ fp_number_type* nan_(void) { return &D_00499270; }
+extern fp_number_type __thenan_df;
+static __inline__ fp_number_type* nan_(void) { return &__thenan_df; }
 extern unsigned long UInt64_Multiply(unsigned long a, unsigned long b) __attribute__((const));
 static __inline__ fp_number_type* _fpmul_parts(fp_number_type* a, fp_number_type* b, fp_number_type* tmp)
 {

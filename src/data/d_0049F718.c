@@ -2,7 +2,7 @@
 
 float D_0049F718[2] = { 0.0f, 0.0f };
 
-float D_0049F720[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+float nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 int D_0049F730[24] = {
     0, 0x2, 0x5, 0x9,
@@ -13,7 +13,7 @@ int D_0049F730[24] = {
     0x10, 0, 0, 0,
 };
 
-unsigned char SecondaryStateTable[16] = {
+unsigned char nHumanIk_cHumanIkRoutine_modeList[16] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 

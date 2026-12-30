@@ -2,4 +2,4 @@
 
 char D_004C00F0[16] = "vscrollbar";
 
-float D_004C0100[1] = { 0.0f };
+float kDefaultColor[1] = { 0.0f };

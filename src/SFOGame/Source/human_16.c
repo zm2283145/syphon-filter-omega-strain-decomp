@@ -18,14 +18,14 @@
 #pragma cplusplus on
 
 
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 extern "C" void* const D_004DA8B0[];
 
 struct Msg_0020FEC0 : ClonedMessageBase {
     char b24;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = ((char*)D_004DA8B0); p->b24 = s->b24;
+#define CLONE_BODY(p, s) p->vtable = cNetMsg_vtable; p->vtable = ((char*)D_004DA8B0); p->b24 = s->b24;
 
 extern "C" {
 char D_0049EDA8[] = "human.cc";
@@ -56,13 +56,13 @@ static inline void merge_flush_func_001B9900(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "human_types.h"
 
-extern unsigned char* D_005061D0; /* network write cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network write cursor */
 
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 /* Writes a float to the network stream as its 32-bit pattern, little-endian. */
@@ -104,7 +104,7 @@ static inline void merge_flush_func_001B9AA0(void) {} /* merge_units */
 #include "vc_copy.h"
 extern "C" char D_0049D8D0[];
 extern "C" char D_004DFD80[];
-extern "C" char D_004DA8D0[];
+extern "C" char cNetThrowStarMsg___vt[];
 MSG_CLONE_BEGIN(cNetThrowStarMsg_Clone, 0x40, D_0049D8D0, REGION_KSEL(REGION_SEL(0x331C, 0x3332), 0x3348))
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -115,8 +115,8 @@ MSG_CLONE_BEGIN(cNetThrowStarMsg_Clone, 0x40, D_0049D8D0, REGION_KSEL(REGION_SEL
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
-    p->vt = D_004DA8D0;
+    p->vt = cNetMsg_vtable;
+    p->vt = cNetThrowStarMsg___vt;
     F(int, 0x24) = S(int, 0x24);
     {
         char* d = (char*)p + 0x30;
@@ -132,9 +132,9 @@ static inline void merge_flush_func_001B9AB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Network stream cursor shared by message serializers. */
 #if 0 /* merge_units */
-extern signed char* D_005061D0;
+extern signed char* cNetMsg_sBuffPtr;
 #endif /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 
@@ -145,15 +145,15 @@ extern void cNetMsg_PutGOBJ(int);
 /* Serialize: write the word argument, then one byte. */
 void cNetMeleeAttackMsg_Pack(ArgMsg* msg) {
     cNetMsg_PutGOBJ(msg->arg0);
-    *D_005061D0 = msg->arg1;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->arg1;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 /* Message type id. */
 int cNetMeleeAttackMsg_GetMsgId(void) {
     return D_004EEEF0;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_001B9BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9BD0 */
@@ -164,7 +164,7 @@ static inline void merge_flush_func_001B9BD0(void) {} /* merge_units */
 #include "net_msg_clone.h"
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 #define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
-DEFINE_NET_MSG_CLONE(cNetMeleeAttackMsg_Clone, 0x2C, D_0049D8D0, REGION_KSEL(REGION_SEL(0x3343, 0x3359), 0x336f), D_004DA8F0, NMC_W(0x24); NMC_B(0x28))
+DEFINE_NET_MSG_CLONE(cNetMeleeAttackMsg_Clone, 0x2C, D_0049D8D0, REGION_KSEL(REGION_SEL(0x3343, 0x3359), 0x336f), cNetMeleeAttackMsg___vt, NMC_W(0x24); NMC_B(0x28))
 static inline void merge_flush_func_001B9C30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9C30 */
@@ -172,7 +172,7 @@ static inline void merge_flush_func_001B9C30(void) {} /* merge_units */
 /* merge_units: begin func_001B9D50 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 static inline void QCopy_1B9D50(void* d0, void* s0) { int n = 3; void* s = s0; void* d = d0;
     asm {
         .set noreorder
@@ -205,7 +205,7 @@ static inline void QCopy_1B9D50(void* d0, void* s0) { int n = 3; void* s = s0; v
             p->w18 = self->w18;                                               \
             p->w1C = self->w1C;                                               \
             p->b20 = self->b20;                                               \
-            p->vtable = (char*)D_004E0840;                                    \
+            p->vtable = (char*)nMSGLIB_cCharActionMsg_vtable;                                    \
             NMC_W(0x24); NMC_B(0x28);                                         \
             p->vtable = vtableSym;                                            \
             copy;                                                             \
@@ -215,7 +215,7 @@ static inline void QCopy_1B9D50(void* d0, void* s0) { int n = 3; void* s = s0; v
 
 
 extern "C" { char D_0049EDC8[] = "character.hh"; }
-DEFINE_NET_MSG_CLONE1(cCharActionMsg_ObjectId_AnimName_Scalar_Bool_Clone, 0x70, D_0049EDC8, 0x356, D_004DA910, NMC_W(0x2C); QCopy_1B9D50((char*)p + 0x30, (char*)self + 0x30); NMC_F(0x60); NMC_UB(0x64))
+DEFINE_NET_MSG_CLONE1(cCharActionMsg_ObjectId_AnimName_Scalar_Bool_Clone, 0x70, D_0049EDC8, 0x356, nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable, NMC_W(0x2C); QCopy_1B9D50((char*)p + 0x30, (char*)self + 0x30); NMC_F(0x60); NMC_UB(0x64))
 static inline void merge_flush_func_001B9D50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9D50 */
@@ -250,7 +250,7 @@ static inline void merge_flush_func_001B9D50(void) {} /* merge_units */
         return p;                                                             \
     }
 extern "C" { char D_0049EE00[] = "ska.hh"; }
-DEFINE_NET_MSG_CLONE1(cSkaAnimEndedMessage_Clone, 0x38, D_0049EE00, 0xC8A, D_004DA930, NMC_W(0x24); NMC_B(0x28); NMC_W(0x2C); NMC_UB(0x30); NMC_F(0x34))
+DEFINE_NET_MSG_CLONE1(cSkaAnimEndedMessage_Clone, 0x38, D_0049EE00, 0xC8A, cSkaAnimEndedMessage_vtable, NMC_W(0x24); NMC_B(0x28); NMC_W(0x2C); NMC_UB(0x30); NMC_F(0x34))
 static inline void merge_flush_func_001B9EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B9EA0 */
@@ -302,7 +302,7 @@ static inline void merge_flush_func_001B9FC0(void) {} /* merge_units */
 /* merge_units: begin func_001BA0D0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_VT8_CHAIN_DTOR(cHumanRespawnCB_dtor, D_004DA970, D_004D9DE0)
+DEFINE_VT8_CHAIN_DTOR(cHumanRespawnCB_dtor, D_004DA970, cCBData_vtable)
 static inline void merge_flush_func_001BA0D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA0D0 */
@@ -336,8 +336,8 @@ extern unsigned char g_GameState;
 extern Player_A130* g_LocalPlayer;
 extern Fader_A130* g_Fader;
 extern void* g_VisionFxMan;
-extern unsigned char g_IsMultiplayer;
-extern char D_004D9DE0[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char cCBData_vtable[];
 #if 0 /* merge_units */
 extern void * const D_004DA970[];
 #endif /* merge_units */
@@ -375,12 +375,12 @@ char D_0049ED88[] = "human.cc";
 static inline void SetRespawning(Actor_A130* a, unsigned char v)
 {
     a->b33A4 = v;
-    if (g_IsMultiplayer && a->b14 && a->ghost)
+    if (cDME_m_bIsMultiplayer && a->b14 && a->ghost)
         a->ghost->b34 = v;
 }
 static inline void InitEv(Ev_A130* e, Actor_A130* a, int time, unsigned char on)
 {
-    e->vt = D_004D9DE0;
+    e->vt = cCBData_vtable;
     e->b4 = 1;
     e->time = time;
     e->b5 = 0;
@@ -449,9 +449,9 @@ static inline void merge_flush_func_001BA130(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Network stream cursor shared by message serializers. */
 #if 0 /* merge_units */
-extern signed char* D_005061D0;
+extern signed char* cNetMsg_sBuffPtr;
 #endif /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 
@@ -460,17 +460,17 @@ extern int D_004EF010;
 /* Serialize: write the word argument, then two bytes. */
 void cNetUpdateStatsMsg_Pack(ArgMsg* msg) {
     cNetMsg_PutGOBJ(msg->arg0);
-    *D_005061D0 = msg->arg1;
-    D_005061D0 = D_005061D0 + 1;
-    *D_005061D0 = msg->arg2;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->arg1;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
+    *cNetMsg_sBuffPtr = msg->arg2;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 /* Message type id. */
 int cNetUpdateStatsMsg_v05(void) {
     return D_004EF010;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_001BA510(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA510 */
@@ -478,27 +478,27 @@ static inline void merge_flush_func_001BA510(void) {} /* merge_units */
 /* merge_units: begin func_001BA590 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_NET_MSG_CLONE_PV(cNetUpdateStatsMsg_Clone_void, 0x2C, D_0049D8D0, REGION_KSEL(REGION_SEL(0x4222, 0x4262), 0x4293), D_004DA990, NMC_W(0x24); NMC_B(0x28); NMC_B(0x29))
+DEFINE_NET_MSG_CLONE_PV(cNetUpdateStatsMsg_Clone_void, 0x2C, D_0049D8D0, REGION_KSEL(REGION_SEL(0x4222, 0x4262), 0x4293), cNetUpdateStatsMsg___vt, NMC_W(0x24); NMC_B(0x28); NMC_B(0x29))
 static inline void merge_flush_func_001BA590(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA590 */
 
 /* merge_units: begin func_001BA6B0 */
 #pragma push /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 extern int D_004EF038;
 
 /* Serialize: write the one-byte payload. */
 void cNetForceHolsterMsg_Pack(FlagMsg* msg) {
-    *D_005061D0 = msg->value;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->value;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 /* Message type id. */
 int cNetForceHolsterMsg_v05(void) {
     return D_004EF038;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_001BA6B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA6B0 */
@@ -513,22 +513,22 @@ static inline void merge_flush_func_001BA6F0(void) {} /* merge_units */
 
 /* merge_units: begin func_001BA800 */
 #pragma push /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 extern int D_004EEEA0;
 
 /* Serialize: write the second byte, then the first. */
 void cNetSetFlagMsg_v04(ByteMsg* msg) {
-    *D_005061D0 = msg->b1;
-    D_005061D0 = D_005061D0 + 1;
-    *D_005061D0 = msg->b0;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->b1;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
+    *cNetMsg_sBuffPtr = msg->b0;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 /* Message type id. */
 int cNetSetFlagMsg_v05(void) {
     return D_004EEEA0;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_001BA800(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001BA800 */
@@ -558,7 +558,7 @@ void cNetShockMsg_Pack(cNetShockMsg* self)
 {
     float x;
     float y;
-    *D_005061D0++ = self->type;
+    *cNetMsg_sBuffPtr++ = self->type;
     x = self->x;
     write32(*(int*)&x);
     y = self->y;
@@ -775,17 +775,17 @@ extern "C" void cMatrix_GetRotation(M44* d, const M34* s);
 struct M44 { float m[4][4]; const V& Row(int i) const { return *(const V*)m[i]; } M44() {} M44(const M34& s) { cMatrix_GetRotation(this, &s); } M44(const Q_001BB1D0& q) { QuatToMtx(this, &q); } } __attribute__((aligned(16)));
 
 extern "C" { void cMessage_ctor_cMessageNameR(void* m, void* t); void QueueMessage_cMessageR_cSystemP_int(void* m, void* t, int f); void* cMessage_dtor(void* m, short f); }
-extern char g_ActorActionMsgClass[]; 
+extern char nMSGLIB_cCharActionMsg_mName[]; 
 #if 0 /* merge_units */
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct ActMsg {
     void* vtable; char pad4[0x1C]; unsigned char kind; char pad21[3]; int action; unsigned char on; char pad29[7];
-    ActMsg(int a) { ActMsg* m = this; cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass); m->vtable = D_004E0840; m->action = a; m->on = 0; kind = 1; }
-    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = D_004E0840; cMessage_dtor(this, 0); }
+    ActMsg(int a) { ActMsg* m = this; cMessage_ctor_cMessageNameR(m, nMSGLIB_cCharActionMsg_mName); m->vtable = nMSGLIB_cCharActionMsg_vtable; m->action = a; m->on = 0; kind = 1; }
+    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 } __attribute__((aligned(16)));
 static inline void Send(const ActMsg& m, void* t) { QueueMessage_cMessageR_cSystemP_int((void*)&m, t, 1); }
 struct Root { char pad0[0xB0]; void* parent; char padB4[0xD0 - 0xB4]; float weight; };
@@ -1099,7 +1099,7 @@ extern "C" int cHuman_HandleMoveMessage_cMoveMsgTemplateR(Act* a, Msg* msg) {
     if (0) Send(ActMsg(0x24), a);
     return 1;
 }
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 #undef cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace /* merge_units */
 #undef cQuatVec_Rotation /* merge_units */
 #undef cSkaAnimAnchor_TreeNode_SetSkeletonTargetRotation_WorldSpace /* merge_units */

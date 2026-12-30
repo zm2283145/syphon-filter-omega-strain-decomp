@@ -67,7 +67,7 @@ extern "C" void std_vector_imp_cObjectId_reserve(KV* v, unsigned int n)
 {
     if (v->cap < n) {
         if (n > 0x1800000) {
-            Libc_Fprintf(D_00489738->stream, D_0049CAA0);
+            Libc_Fprintf(_impure_ptr->stream, D_0049CAA0);
             Libc_Abort();
         }
         KV tmp;

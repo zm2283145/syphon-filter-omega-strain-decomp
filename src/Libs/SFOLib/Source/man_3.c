@@ -38,7 +38,7 @@ typedef struct Equip {
     unsigned char mode;      /* 0x2C0C */
 } Equip;
 
-extern signed char D_00571510[][0x30];
+extern signed char indexGunHandMorphs[][0x30];
 extern signed char D_00571528[][0x30];
 
 static inline void EquipAnim_Set(Equip* e, EquipAnim* s, signed char (*tbl)[0x30], int a, int b)
@@ -69,7 +69,7 @@ void cMan_UpdateHandMorphs(Equip* e)
         EquipAnim_Clear(&e->secondaryAnim);
     }
     if (e->primary != 0) {
-        EquipAnim_Set(e, &e->primaryAnim, D_00571510, e->primary->animA, e->primary->animA + 1);
+        EquipAnim_Set(e, &e->primaryAnim, indexGunHandMorphs, e->primary->animA, e->primary->animA + 1);
         if (e->primary->animB != -1) {
             EquipAnim_Set(e, &e->secondaryAnim, D_00571528, e->primary->animB, e->primary->animB);
         }
@@ -146,7 +146,7 @@ struct Self38C820 {
 };
 
 extern "C" {
-extern char g_AgentPartCache[];
+extern char monster[];
 int FindTex__7MonsterF1(char* cache, __int128 name);
 void Monster_FreeTexture(char* cache, int slot);
 int FindPart__7MonsterF1(char* cache, __int128 name);
@@ -158,9 +158,9 @@ extern "C" void cMan_FreeMan(Self38C820* self)
 {
     int i;
     for (i = 0; i < self->x23C0; i++) {
-        int s = FindPart__7MonsterF1(g_AgentPartCache, self->pairs[i].a);
+        int s = FindPart__7MonsterF1(monster, self->pairs[i].a);
         if (s != -1) {
-            Monster_FreePart(g_AgentPartCache, s);
+            Monster_FreePart(monster, s);
         }
         if (self->x2340[i]) {
             DELAY_DELETE_ARRAY(self->x2340[i]);
@@ -168,9 +168,9 @@ extern "C" void cMan_FreeMan(Self38C820* self)
         }
     }
     for (i = 0; i < self->x23C0; i++) {
-        int s = FindTex__7MonsterF1(g_AgentPartCache, self->pairs[i].b);
+        int s = FindTex__7MonsterF1(monster, self->pairs[i].b);
         if (s != -1) {
-            Monster_FreeTexture(g_AgentPartCache, s);
+            Monster_FreeTexture(monster, s);
         }
     }
 }
@@ -233,20 +233,20 @@ typedef struct PartCache {
 } PartCache;
 
 #if 0 /* merge_units */
-extern PartCache g_AgentPartCache;
+extern PartCache monster;
 #endif /* merge_units */
-extern char g_AgentPartCache []; /* merge_units */
-#define g_AgentPartCache (*(PartCache*)&g_AgentPartCache) /* merge_units */
+extern char monster []; /* merge_units */
+#define monster (*(PartCache*)&monster) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_005712F0[];
+extern int morfFaceCount[];
 #endif /* merge_units */
-extern char D_005712F0 []; /* merge_units */
-#define D_005712F0 (*(int (*)[])&D_005712F0) /* merge_units */
+extern char morfFaceCount []; /* merge_units */
+#define morfFaceCount (*(int (*)[])&morfFaceCount) /* merge_units */
 
-extern __int128* D_005712F8[];
+extern __int128* blendNames[];
 extern char D_004BC318[]; extern char D_004BC328[]; extern char D_004BC330[];
 #if 0 /* merge_units */
 extern int FindPart__7MonsterF1(PartCache* cache, __int128 name);
@@ -282,19 +282,19 @@ void cMan_BuildMan(ActorModel* m)
     for (n = 0; m->pairs[n].a; n++) {
         int slot;
         if (m->h22C0[n] == -1) m->h22C0[n] = 0;
-        slot = FindPart__7MonsterF1(&g_AgentPartCache, m->pairs[n].a);
+        slot = FindPart__7MonsterF1(&monster, m->pairs[n].a);
         if (slot == -1) {
             Parts_PartInit(&m->recs[0][n], 0, 0, 0, 0);
             Parts_PartInit(&m->recs[1][n], 0, 0, 1, 0);
         } else {
             int j;
             for (j = 0; j < 2; j++) {
-                m->recs[j][n].id = g_AgentPartCache.recs[slot][j].id;
-                m->recs[j][n].flags = g_AgentPartCache.recs[slot][j].flags;
-                m->recs[j][n].a = g_AgentPartCache.recs[slot][j].a;
-                m->recs[j][n].b = g_AgentPartCache.recs[slot][j].b;
-                m->recs[j][n].x = g_AgentPartCache.recs[slot][j].x;
-                m->recs[j][n].y = g_AgentPartCache.recs[slot][j].y;
+                m->recs[j][n].id = monster.recs[slot][j].id;
+                m->recs[j][n].flags = monster.recs[slot][j].flags;
+                m->recs[j][n].a = monster.recs[slot][j].a;
+                m->recs[j][n].b = monster.recs[slot][j].b;
+                m->recs[j][n].x = monster.recs[slot][j].x;
+                m->recs[j][n].y = monster.recs[slot][j].y;
             }
         }
     }
@@ -309,8 +309,8 @@ void cMan_BuildMan(ActorModel* m)
     m->h2BD8 = 255;
     m->b2BDA = 2;
     m->b2BC0 = 1;
-    cnt = D_005712F0[m->bodyKind];
-    tbl = D_005712F8[m->bodyKind];
+    cnt = morfFaceCount[m->bodyKind];
+    tbl = blendNames[m->bodyKind];
     for (k = 0; k < cnt; k++) {
         if (Eq(tbl[k], m->name)) break;
     }
@@ -328,8 +328,8 @@ void cMan_BuildMan(ActorModel* m)
         m->recs[1][m->mouth].flags = 0;
     }
 }
-#undef g_AgentPartCache /* merge_units */
-#undef D_005712F0 /* merge_units */
+#undef monster /* merge_units */
+#undef morfFaceCount /* merge_units */
 static inline void merge_flush_func_0038C920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0038C920 */
@@ -936,8 +936,8 @@ typedef struct gunList_0038D720 {
 extern "C" {
 extern int D_00542D40;
 extern int D_00542D48;
-extern unsigned int D_004937C0[];
-extern unsigned int D_004937D0[];
+extern unsigned int cVU0Man_uCodeStartEEAddrs[];
+extern unsigned int cVU0Man_uCodeEndEEAddrs[];
 }
 
 static inline void VecAdd(cVector_0038D720* d, const cVector_0038D720* a, const cVector_0038D720* b)
@@ -1000,8 +1000,8 @@ extern "C" void gunList_GunCalcBBox(gunList_0038D720* self)
     {
         int idx = D_00542D40;
         if (idx != D_00542D48) {
-            unsigned int end = D_004937D0[idx];
-            unsigned int start = D_004937C0[idx];
+            unsigned int end = cVU0Man_uCodeEndEEAddrs[idx];
+            unsigned int start = cVU0Man_uCodeStartEEAddrs[idx];
             *(volatile int*)0x10008020 = (end - start) >> 4;
             *(volatile int*)0x10008010 = start;
             *(volatile int*)0x10008000 = 0x101;
@@ -1187,7 +1187,7 @@ extern "C" void cMan_Load(cMan* self, char* name, SKL_0038DB30* sklData, int ide
     }
     cMan_SortParts(self);
     for (texParts = 0; self->skl.manAttribsTable[texParts].b; texParts++) {
-        Monster_FindAddTexture(g_AgentPartCache, self->skl.manAttribsTable[texParts].b, D_005711B0, &self->tex[texParts], &self->tex2[texParts]);
+        Monster_FindAddTexture(monster, self->skl.manAttribsTable[texParts].b, D_005711B0, &self->tex[texParts], &self->tex2[texParts]);
     }
     self->tex[texParts] = 0;
     self->count = SKL_LoadSKLParts(&self->skl, 1, self->SKLName);
@@ -1232,13 +1232,13 @@ void cMan_LoadIRTextures(int arg)
     short tmp;
     __int128* p;
     p = (__int128*)D_00493410;
-    Monster_FindAddTexture(g_AgentPartCache, *p, arg, &D_0053B360, &tmp);
+    Monster_FindAddTexture(monster, *p, arg, &D_0053B360, &tmp);
     p = (__int128*)D_00493420;
-    Monster_FindAddTexture(g_AgentPartCache, *p, arg, &D_0053B362, &tmp);
+    Monster_FindAddTexture(monster, *p, arg, &D_0053B362, &tmp);
     p = (__int128*)D_00493430;
-    Monster_FindAddTexture(g_AgentPartCache, *p, arg, &D_0053B364, &tmp);
-    Monster_FindAddTexture(g_AgentPartCache, *(__int128*)D_00493440, arg, &D_0053B366, &tmp);
-    Monster_FindAddTexture(g_AgentPartCache, *(__int128*)D_00493450, arg, &D_0053B368, &tmp);
+    Monster_FindAddTexture(monster, *p, arg, &D_0053B364, &tmp);
+    Monster_FindAddTexture(monster, *(__int128*)D_00493440, arg, &D_0053B366, &tmp);
+    Monster_FindAddTexture(monster, *(__int128*)D_00493450, arg, &D_0053B368, &tmp);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0038DD40(void) {} /* merge_units */
@@ -1249,9 +1249,9 @@ static inline void merge_flush_func_0038DD40(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern char D_004BC3B0[];
 #if 0 /* merge_units */
-extern unsigned int D_005712F0[];
+extern unsigned int morfFaceCount[];
 #endif /* merge_units */
-#define D_005712F0 (*(unsigned int (*)[])&D_005712F0) /* merge_units */
+#define morfFaceCount (*(unsigned int (*)[])&morfFaceCount) /* merge_units */
 
 static inline int ks0038DE20eq(__int128 a, __int128 b) {
     __int128 t;
@@ -1291,23 +1291,23 @@ int cMan_CountFaceShapes(int idx)
     unsigned int i;
     int n;
     Libc_Strcpy(&key, D_004BC3B0);
-    e = D_005712F8[idx];
+    e = blendNames[idx];
     n = 0;
-    for (i = 0; i < D_005712F0[idx]; i++) {
+    for (i = 0; i < morfFaceCount[idx]; i++) {
         if (ks0038DE20meq(mask, key, e[i]))
             n++;
     }
     return n;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005712F0 /* merge_units */
+#undef morfFaceCount /* merge_units */
 static inline void merge_flush_func_0038DE20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0038DE20 */
 
 /* merge_units: begin func_0038DF00 */
 #pragma push /* merge_units */
-#define D_005712F0 (*(unsigned int (*)[])&D_005712F0) /* merge_units */
+#define morfFaceCount (*(unsigned int (*)[])&morfFaceCount) /* merge_units */
 #if 0 /* merge_units */
 int strcmp(const void *, const void *);
 #endif /* merge_units */
@@ -1344,12 +1344,12 @@ unsigned int cMan_NextFaceShape(Df00Obj* self, int step, unsigned int idx, int t
     char buf[16] __attribute__((aligned(16)));
     __int128 key;
     Libc_Strcpy(buf, "SHAPE_");
-    tbl = D_005712F8[type];
+    tbl = blendNames[type];
     key = *(__int128*)buf;
     do {
         idx += step;
-        if ((int)idx < 0) idx = D_005712F0[type] - 1;
-        if (idx >= D_005712F0[type]) idx = 0;
+        if ((int)idx < 0) idx = morfFaceCount[type] - 1;
+        if (idx >= morfFaceCount[type]) idx = 0;
     } while (!df00eqm(mask, key, tbl[idx]));
     self->idx = idx;
     self->name = tbl[idx];
@@ -1362,7 +1362,7 @@ unsigned int cMan_NextFaceShape(Df00Obj* self, int step, unsigned int idx, int t
     return idx;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005712F0 /* merge_units */
+#undef morfFaceCount /* merge_units */
 static inline void merge_flush_func_0038DF00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0038DF00 */
@@ -1583,7 +1583,7 @@ static inline void KickVif0(u_long128* madr, int qwc)
 static inline void LoadMicro(int i)
 {
     if (i != D_00542D48) {
-        KickVif0((u_long128*)D_004937C0[i], (D_004937D0[i] - D_004937C0[i]) >> 4);
+        KickVif0((u_long128*)cVU0Man_uCodeStartEEAddrs[i], (cVU0Man_uCodeEndEEAddrs[i] - cVU0Man_uCodeStartEEAddrs[i]) >> 4);
         D_00542D48 = i;
     }
 }
@@ -1618,11 +1618,11 @@ extern "C" void cMan_SetGunOffsets(cMan_0038E100* self)
     manGunOffsetPart = SKL_FindPartIndex(&self->skl, "HARD_");
     gunOffsetPart = -1;
     if (manGunOffsetPart != gunOffsetPart) {
-        gunOffsetPart = FindPart__7MonsterF1(g_AgentPartCache, self->skl.manAttribsTable[manGunOffsetPart].name);
+        gunOffsetPart = FindPart__7MonsterF1(monster, self->skl.manAttribsTable[manGunOffsetPart].name);
     } else {
         texName = (char*)&self->skl.gunOffsetPart;
         if (Libc_Strncmp(texName + 1, "HARD", 4) == 0)
-            gunOffsetPart = FindPart__7MonsterF1(g_AgentPartCache, self->skl.gunOffsetPart);
+            gunOffsetPart = FindPart__7MonsterF1(monster, self->skl.gunOffsetPart);
     }
 
     if (gunOffsetPart != -1) {
@@ -2006,9 +2006,9 @@ struct Cache390570 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern Cache390570 g_AgentPartCache;
+extern Cache390570 monster;
 #endif /* merge_units */
-#define g_AgentPartCache (*(Cache390570*)&g_AgentPartCache) /* merge_units */
+#define monster (*(Cache390570*)&monster) /* merge_units */
 
 
 
@@ -2063,11 +2063,11 @@ extern "C" void cMan_SortParts(Self390570* self)
     self->x23C0 = n;
     for (j = 0; j < D_0055DE8C; j++) {
         for (k = 0; k < n; k++) {
-            if (Eq390570(And390570(mask, self->pairs[k].b), And390570(mask, g_AgentPartCache.e[j].key))) {
+            if (Eq390570(And390570(mask, self->pairs[k].b), And390570(mask, monster.e[j].key))) {
                 __int128 ek;
                 __int128 pa;
                 pa = self->pairs[k].a;
-                ek = g_AgentPartCache.e[j].key;
+                ek = monster.e[j].key;
                 int s = 1;
                 if (Eq390570(And390570(D_0055DE00, pa), And390570(D_0055DE00, ek))) s += 2;
                 if (Eq390570(And390570(D_0055DE10, pa), And390570(D_0055DE10, ek))) s += 1;
@@ -2109,7 +2109,7 @@ extern "C" void cMan_SortParts(Self390570* self)
             self->x22C0[bi] = s0;
             self->x2300[bi] = s1;
             self->x2DB0[i] = best;
-            self->x2DD0[i] = g_AgentPartCache.e[best].val;
+            self->x2DD0[i] = monster.e[best].val;
             i++;
         }
     } while (found);
@@ -2119,12 +2119,12 @@ extern "C" void cMan_SortParts(Self390570* self)
             self->x2DD0[i] = 1;
         } else {
             self->x2DB0[i] = D_0055DE8C - 1;
-            self->x2DD0[i] = g_AgentPartCache.e[D_0055DE8C - 1].val;
+            self->x2DD0[i] = monster.e[D_0055DE8C - 1].val;
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 static inline void merge_flush_func_00390570(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00390570 */
@@ -2298,9 +2298,9 @@ static inline void Swap390940(__int128* p, __int128 from, __int128 to) {
     }
 }
 static inline void MeshP390940(Self390940* self, __int128* name) {
-    if (FindPart__7MonsterF1(g_AgentPartCache, *name) == -1) {
+    if (FindPart__7MonsterF1(monster, *name) == -1) {
         self->x2BDB = 1;
-        Monster_LoadAPart(g_AgentPartCache, *name, D_0057124C, self->x20);
+        Monster_LoadAPart(monster, *name, D_0057124C, self->x20);
     }
 }
 
@@ -2358,7 +2358,7 @@ extern "C" void cMan_MergeSKLs(Self390940* self, App390940* src)
         j = SKL_FindPartIndex(src, D_004BC3C8);
         if (j != -1) {
             ((__int128*)self->app.pairs)[s5 * 2] = src->pairs[j].a;
-            SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(g_AgentPartCache, &self->app, self->x1EC0, self->app.pairs[s5].a, src->pairs[j].a,
+            SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(monster, &self->app, self->x1EC0, self->app.pairs[s5].a, src->pairs[j].a,
                           self->x2C0C, self->x2C0D);
         } else {
             j = SKL_FindPartIndex(src, D_004BC3D0);
@@ -2378,13 +2378,13 @@ extern "C" void cMan_MergeSKLs(Self390940* self, App390940* src)
                     Libc_Strcpy(t + 0xA, D_004BC3E8);
                     MeshP390940(self, &tmp);
                     ((__int128*)self->app.pairs)[s5 * 2] = tmp;
-                    SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(g_AgentPartCache, &self->app, self->x1EC0, self->app.pairs[s5].a, tmp,
+                    SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(monster, &self->app, self->x1EC0, self->app.pairs[s5].a, tmp,
                                   self->x2C0C, self->x2C0D);
                 } else if (s4 != -1 && !s3) {
                     Libc_Strcpy(t + 0xA, D_004BC3E0);
                     MeshP390940(self, &tmp);
                     ((__int128*)self->app.pairs)[s5 * 2] = tmp;
-                    SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(g_AgentPartCache, &self->app, self->x1EC0, self->app.pairs[s5].a, tmp,
+                    SwapPartDependencies__7MonsterFR3SKLR8ManParts11UiUi(monster, &self->app, self->x1EC0, self->app.pairs[s5].a, tmp,
                                   self->x2C0C, self->x2C0D);
                 }
             }
@@ -2552,20 +2552,20 @@ extern "C" void cMan_AddDisguise(Self391020* self)
     self->x23C0 = SKL_CountAttribs(&self->app);
     SKL_LoadSKLParts(&self->app, 1, self->x20);
     for (i = 0; self->app.pairs[i].b; i++) {
-        Monster_FindAddTexture(g_AgentPartCache, self->app.pairs[i].b, D_005711B0, &self->x22C0[i], &self->x2300[i]);
+        Monster_FindAddTexture(monster, self->app.pairs[i].b, D_005711B0, &self->x22C0[i], &self->x2300[i]);
     }
     self->x22C0[i] = 0;
     n = SKL_CountAttribs(self->x2C14);
     for (j = 0; j <= n; j++) {
-        int s = FindTex__7MonsterF1(g_AgentPartCache, self->x2C14->pairs[j].b);
+        int s = FindTex__7MonsterF1(monster, self->x2C14->pairs[j].b);
         if (s != -1) {
-            Monster_FreeTexture(g_AgentPartCache, s);
+            Monster_FreeTexture(monster, s);
         }
     }
     for (i = 0; i < n; i++) {
-        int s = FindPart__7MonsterF1(g_AgentPartCache, self->x2C14->pairs[i].a);
+        int s = FindPart__7MonsterF1(monster, self->x2C14->pairs[i].a);
         if (s != -1) {
-            Monster_FreePart(g_AgentPartCache, s);
+            Monster_FreePart(monster, s);
         }
     }
     {
@@ -2662,26 +2662,26 @@ static inline void merge_flush_func_00391210(void) {} /* merge_units */
 
 /* merge_units: begin func_00391300 */
 #pragma push /* merge_units */
-extern int WoundEffectTable[5];
-extern unsigned char D_0053B340;
+extern int bloodEffect[5];
+extern unsigned char wasShotBlend;
 extern unsigned char D_0053B341;
-extern unsigned char D_0053B348;
+extern unsigned char blinkBlend;
 extern unsigned char D_0053B349;
 extern int FindFace(char* name, int which);
 void cMan_ManInit(void)
 {
     int i;
-    if (WoundEffectTable[0] == -1) {
-        WoundEffectTable[0] = 0;
+    if (bloodEffect[0] == -1) {
+        bloodEffect[0] = 0;
     }
     for (i = 1; i < 5; i++) {
-        if (WoundEffectTable[i] == -1) {
-            WoundEffectTable[i] = WoundEffectTable[0];
+        if (bloodEffect[i] == -1) {
+            bloodEffect[i] = bloodEffect[0];
         }
     }
-    D_0053B340 = FindFace("EMO_SHOT", 0);
+    wasShotBlend = FindFace("EMO_SHOT", 0);
     D_0053B341 = FindFace("EMO_SHOT", 1);
-    D_0053B348 = FindFace("BLINKBOTH", 0);
+    blinkBlend = FindFace("BLINKBOTH", 0);
     D_0053B349 = FindFace("BLINKBOTH", 1);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -2923,8 +2923,8 @@ extern "C" {
 typedef struct LpdTab_391B30 { int* data[16]; } LpdTab_391B30;
 extern char D_004BC420[];
 extern char D_0053B370[][16];
-extern LpdTab_391B30 D_0053B470;
-extern unsigned char D_0053B4B0;
+extern LpdTab_391B30 lipSyncPtrs;
+extern unsigned char lipSyncCount;
 extern int D_0053B4B8;
 #if 0 /* merge_units */
 char* cHogFile_GetBlockName(Arc_391B30* a, int i);
@@ -2959,15 +2959,15 @@ extern "C" void cMan_LipSyncLoad(Arc_391B30* a, const char* bank)
         if (strcmp(ext, D_004BC420) == 0) {
             int* base;
             int k;
-            strCpyPad(D_0053B370[D_0053B4B0], 15, name);
-            D_0053B470.data[D_0053B4B0] = cHogFile_GetBlock_int(a, i);
+            strCpyPad(D_0053B370[lipSyncCount], 15, name);
+            lipSyncPtrs.data[lipSyncCount] = cHogFile_GetBlock_int(a, i);
             p = cHogFile_GetBlock_int(a, i);
             base = cHogFile_GetBlock_int(a, i);
             for (k = 0; k <= 21; k++) {
                 off += *p++;
-                D_0053B470.data[D_0053B4B0][k] = (int)(base + off);
+                lipSyncPtrs.data[lipSyncCount][k] = (int)(base + off);
             }
-            D_0053B4B0++;
+            lipSyncCount++;
         }
     }
     D_0053B4B8 = snd_BankLoad(bank, 0);

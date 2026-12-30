@@ -1,5 +1,5 @@
 typedef struct KbState { unsigned int max; char pad[0x8C]; int x90; int x94; void *x98; } KbState;
-extern int D_0048AB18;
+extern int semaid_rpc;
 extern char D_004F5820[];
 extern unsigned char D_004F5880[];
 extern char D_004F58C0[];
@@ -13,11 +13,11 @@ int sceUsbKbGetLocation(int port, void *data)
 {
     KbState *st;
     int r;
-    if (D_0048AB18 == -1) return -1;
+    if (semaid_rpc == -1) return -1;
     st = &D_004F5780;
     if (port >= (int)st->max) return -0xB;
     D_004F5880[0] = port;
-    WaitSema(D_0048AB18);
+    WaitSema(semaid_rpc);
     r = sceSifCallRpc(D_004F5820, 3, 1, D_004F5880, 0x10, D_004F58C0, 0x10, rpccall_end, 0);
     if (r != 0) {
         scePrintf("sceUsbKbGetLocation: sceSifCallRpc -> %d

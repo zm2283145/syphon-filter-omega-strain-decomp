@@ -9,19 +9,19 @@
 int sceOpen(int *, int);                          
 int sceClose(int);                               
 int sceRead(int, signed char *, int);                      
-extern signed char D_004914A8;
+extern signed char gRomName;
 
 signed char *GetRomName(void) {
     int temp_v0;
 
-    if (D_004914A8 == 0) {
+    if (gRomName == 0) {
         temp_v0 = sceOpen(((int*)"rom0:ROMVER"), 1);
         if (temp_v0 >= 0) {
-            sceRead(temp_v0, &D_004914A8, 0xE);
+            sceRead(temp_v0, &gRomName, 0xE);
             sceClose(temp_v0);
         }
     }
-    return &D_004914A8;
+    return &gRomName;
 }
 /* merge_units: end func_00326080 */
 
@@ -35,10 +35,10 @@ int GetRomName();
 
 
 int IsT10K(void) {
-    if (F_(&D_004914A8, 0x0, signed char) == 0) {
+    if (F_(&gRomName, 0x0, signed char) == 0) {
         GetRomName();
     }
-    return F_(&D_004914A8, 0x4, signed char) == 0x54;
+    return F_(&gRomName, 0x4, signed char) == 0x54;
 }
 #undef GetRomName /* merge_units */
 /* merge_units: end func_003260F0 */

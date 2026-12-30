@@ -8,8 +8,8 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct Msg { void* vtable; char pad[0x20]; unsigned char kind; char pad2[0xB]; char data[0x40]; } Msg;
-extern char D_0055D4D8[];
-extern char D_004D9DA0[];
+extern char nMSGLIB_cMoveMsg_Template_mName[];
+extern char nMSGLIB_cMoveMsg_Template_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 #endif /* merge_units */
@@ -50,8 +50,8 @@ void cHuman_SetTransform(void* target, void* obj)
     Msg msg;
     Msg* m = &msg;
     Vec4* v;
-    cMessage_ctor_cMessageNameR(m, D_0055D4D8);
-    msg.vtable = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     msg.kind = 2;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, cMatrix_GetTranslation(obj));
@@ -62,7 +62,7 @@ void cHuman_SetTransform(void* target, void* obj)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, obj, v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9DA0;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -149,8 +149,8 @@ void cHuman_SetRotation(void* target, void* xform)
     PosMsg msg;
     PosMsg* m = &msg;
     Vec4* pos;
-    cMessage_ctor_cMessageNameR(m, D_0055D4D8);
-    m->vtable = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_mName);
+    m->vtable = nMSGLIB_cMoveMsg_Template_vtable;
     m->flag = 1;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&dir, cMatrix_GetTranslation(xform));
@@ -161,7 +161,7 @@ void cHuman_SetRotation(void* target, void* xform)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->xform, xform, pos);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9DA0;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -212,8 +212,8 @@ void cHuman_SetTranslation(void* target, void* pos)
     Msg msg;
     Vec4* v;
     Msg* m = &msg;
-    cMessage_ctor_cMessageNameR(m, D_0055D4D8);
-    msg.vtable = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     msg.kind = 0;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, pos);
@@ -224,7 +224,7 @@ void cHuman_SetTranslation(void* target, void* pos)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, cMatrix_GetUnit(), v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9DA0;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -279,8 +279,8 @@ void cHuman_ApplyLocalRotation(void* target, void* obj)
     Msg msg;
     Msg* m = &msg;
     Vec4* v;
-    cMessage_ctor_cMessageNameR(m, D_0055D4D8);
-    msg.vtable = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     msg.kind = 4;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, cMatrix_GetTranslation(obj));
@@ -291,7 +291,7 @@ void cHuman_ApplyLocalRotation(void* target, void* obj)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, obj, v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9DA0;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -338,8 +338,8 @@ void cHuman_ApplyTranslation(void* target, void* pos)
     Msg msg;
     Vec4* v;
     Msg* m = &msg;
-    cMessage_ctor_cMessageNameR(m, D_0055D4D8);
-    msg.vtable = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     msg.kind = 3;
     if (cMoveMsg_Template_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, pos);
@@ -350,7 +350,7 @@ void cHuman_ApplyTranslation(void* target, void* pos)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, cMatrix_GetUnit(), v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9DA0;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -364,8 +364,8 @@ static inline void merge_flush_func_00184720(void) {} /* merge_units */
 
 /* merge_units: begin func_001847F0 */
 #pragma push /* merge_units */
-extern char g_TeleportMsgClass[];
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
 #endif /* merge_units */
@@ -395,8 +395,8 @@ void cHuman_SetTransform_ResetPhysics(void* target, void* obj)
     Msg msg;
     Msg* m = &msg;
     Vec4* v;
-    cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-    msg.vtable = D_004D9360;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     msg.kind = 2;
     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, cMatrix_GetTranslation(obj));
@@ -407,7 +407,7 @@ void cHuman_SetTransform_ResetPhysics(void* target, void* obj)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, obj, v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9360;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -448,8 +448,8 @@ void cHuman_SetRotation_ResetPhysics(void* target, void* obj)
     Msg msg;
     Msg* m = &msg;
     Vec4* v;
-    cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-    msg.vtable = D_004D9360;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     msg.kind = 1;
     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, cMatrix_GetTranslation(obj));
@@ -460,7 +460,7 @@ void cHuman_SetRotation_ResetPhysics(void* target, void* obj)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, obj, v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9360;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -501,8 +501,8 @@ void cHuman_SetTranslation_ResetPhysics(void* target, void* pos)
     Msg msg;
     Vec4* v;
     Msg* m = &msg;
-    cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-    msg.vtable = D_004D9360;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     msg.kind = 0;
     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
         cVector_Copy_WSet0(&a, pos);
@@ -513,7 +513,7 @@ void cHuman_SetTranslation_ResetPhysics(void* target, void* pos)
     }
     cMatrix_ctor_cMatrixR_cVectorR(m->data, cMatrix_GetUnit(), v);
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 1);
-    msg.vtable = D_004D9360;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */

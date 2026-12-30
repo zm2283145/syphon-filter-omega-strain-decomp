@@ -35,10 +35,10 @@ typedef struct __sFILE {                    /* 0x58 bytes */
 #define __SRW  0x0010
 #define __SERR 0x0040
 
-extern struct _reent *D_00489738;   /* _impure_ptr */
-extern int D_00489740;              /* __mb_cur_max */
-#define _REENT D_00489738
-#define MB_CUR_MAX D_00489740
+extern struct _reent *_impure_ptr;   /* _impure_ptr */
+extern int __mb_cur_max;              /* __mb_cur_max */
+#define _REENT _impure_ptr
+#define MB_CUR_MAX __mb_cur_max
 
 extern int fflush(FILE *);                            /* fflush */
 extern void __sinit(struct _reent *);                  /* __sinit */

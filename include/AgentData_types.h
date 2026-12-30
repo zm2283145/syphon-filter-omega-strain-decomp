@@ -144,7 +144,7 @@ typedef struct ByteVec {
 /* Game object as seen by Global_IsObjectiveComplete; only the class key. */
 typedef struct AgentGObj {
     char pad00[0x4C];
-    int classKey;                     /* 0x4C: compared with g_HumanActorClassKey */
+    int classKey;                     /* 0x4C: compared with cHuman_mSubclassId */
 } AgentGObj;
 
 /* Generic byte-flag holder used by cArray_eRequirementState_ctor / cArray_tAchievement_ctor. */

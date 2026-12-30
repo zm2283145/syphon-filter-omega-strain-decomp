@@ -41,8 +41,8 @@ struct DirLight {
     V4c dir;
 };
 extern "C" {
-extern char D_004D9240[];
-extern char D_004D9280[];
+extern char cLightSrc_vtable[];
+extern char cSpecFx_vtable[];
 extern signed char D_0048A148;
 extern unsigned char g_LevelLightsDirty;
 }
@@ -51,10 +51,10 @@ extern "C" DirLight* cLightSrc_ctor_eLightSrcTypes_tRGBAR(DirLight* l, unsigned 
     V4c v;
     float y, z, w, x;
     float one;
-    l->vt = D_004D9280;
+    l->vt = cSpecFx_vtable;
     l->f0 = D_0048A148;
     l->f1 = 0;
-    l->vt = D_004D9240;
+    l->vt = cLightSrc_vtable;
     l->fC = 0;
     l->f1C = 0;
     l->f1D = 0;

@@ -375,7 +375,7 @@ extern int cSplinedMotion_float_ctor_cSplinedMotionR(CurveChannel* d, CurveChann
 int cSplinedMotion_float_ctor_cSplinedMotionR(); /* merge_units */
 
 
-extern char D_004DA840[]; /* AnimChannel vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[]; /* AnimChannel vtable */
 
 /* Copy constructor (research ANIMATION_CHANNEL_NATIVE.md). */
 #pragma push /* merge_units */
@@ -385,7 +385,7 @@ AnimChannel* cSkaSliderValue_ctor_cSkaSliderValueR(AnimChannel* d, AnimChannel* 
     unsigned char wrap;
 
     cSplinedMotion_float_ctor_cSplinedMotionR(&d->base, &s->base);
-    d->base.vtable = D_004DA840;
+    d->base.vtable = cSplinedMotion_Scalar0To1_vtable;
     wrap = s->wrap;
     d->wrap = wrap;
     return d;
@@ -404,7 +404,7 @@ static inline void merge_flush_human_1BF350(void) {} /* merge_units */
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-extern int D_004DA380;
+extern int cSplinedMotion_float_vtable;
 
 int cSplinedMotion_float_ctor_cSplinedMotionR(int arg0, int arg1) {
     int temp_a2;
@@ -412,7 +412,7 @@ int cSplinedMotion_float_ctor_cSplinedMotionR(int arg0, int arg1) {
 
     temp_a2 = arg0 + 0x18;
     var_v1 = temp_a2;
-    F_(arg0, 0x0, int) = (int)(&D_004DA380);
+    F_(arg0, 0x0, int) = (int)(&cSplinedMotion_float_vtable);
     F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
     F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
     F_(arg0, 0xC, float) = F_(arg1, 0xC, float);

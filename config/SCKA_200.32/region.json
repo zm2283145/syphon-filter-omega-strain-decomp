@@ -185,7 +185,7 @@
       "evidence": "Matched Korean GuiOmegaStrain_onWake loads the \"value_percentage\" pointer at 0x00354098 and 0x0035409C."
     },
     {
-      "symbol": "D_00492BC8",
+      "symbol": "kElementNotAvailable",
       "us_address": "0x00492BC8",
       "region_address": "0x0049F470",
       "evidence": "Matched Korean GuiMissionStatList_StatsUpdated loads the \"---\" pointer at 0x003554F8 and 0x003554FC."
@@ -719,13 +719,13 @@
       "evidence": "Both matched language-name getters load this table at 0x00423AE8/0x00423AEC and 0x00423B04/0x00423B0C. Its eighth entry points to KOREAN at 0x004CDB90."
     },
     {
-      "symbol": "D_0048C404",
+      "symbol": "G_MGCL_uiMaxClients",
       "us_address": "0x0048C404",
       "region_address": "0x0049F55C",
       "evidence": "Matched MGCLInitialize references the same 4-byte block at Korean instructions 0x00358DCC and 0x00358DD4."
     },
     {
-      "symbol": "D_0048C408",
+      "symbol": "geQueuedRequestType",
       "us_address": "0x0048C408",
       "region_address": "0x0049F560",
       "evidence": "Matched MGCLGetQueuedRequest references the same 4-byte block at Korean instructions 0x00358100 and 0x00358104."
@@ -755,7 +755,7 @@
       "evidence": "Unique 592-byte match between matched neighbors at 0x0049E350 and 0x0049E5D0. The key 0x89 record maps its third character to U+007C. All other bytes match."
     },
     {
-      "symbol": "D_004B4EE8",
+      "symbol": "ASK6_7_mblk",
       "us_address": "0x004B4EE8",
       "region_address": "0x004C1D28",
       "evidence": "Unique 544-byte match between matched neighbors at 0x004C1CF8 and 0x004C1F48. All five pointers target the five matched tables immediately before this block."
@@ -927,16 +927,16 @@
       "region_size": 12
     },
     {
-      "symbol": "D_004B4980",
+      "symbol": "ASK2_3_mblk",
       "us_address": "0x004B4980",
       "region_address": "0x004C17C0",
       "evidence": "Between matched D_004B4948 and D_004B49A0. Five pointers reference the preceding five arrays."
     },
     {
-      "symbol": "D_004D9050",
+      "symbol": "std_bad_exception_vtable",
       "us_address": "0x004D9050",
       "region_address": "0x004E6B00",
-      "evidence": "Between matched D_004D9040 and D_004D9060. The type descriptor points 16 bytes into D_004980D8."
+      "evidence": "Between matched std_exception_vtable and D_004D9060. The type descriptor points 16 bytes into D_004980D8."
     },
     {
       "symbol": "D_0049F550",
@@ -955,13 +955,13 @@
       "symbol": "D_004E1D00",
       "us_address": "0x004E1D00",
       "region_address": "0x004EF700",
-      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified D_004B4EE8 table."
+      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified ASK6_7_mblk table."
     },
     {
       "symbol": "D_004E1D08",
       "us_address": "0x004E1D08",
       "region_address": "0x004EF708",
-      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified D_004B4EE8 table."
+      "evidence": "Paired descriptors between matched D_004E1CF4 and D_004E1D18 reference offsets 0x20 and 0x120 in the verified ASK6_7_mblk table."
     },
     {
       "symbol": "D_004979B0",
@@ -1072,7 +1072,7 @@
       "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_0048C3A0",
+      "symbol": "PacketTypeServerCreateGameResponse",
       "us_address": "0x0048C3A0",
       "region_address": "0x0049F4F8",
       "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1084,7 +1084,7 @@
       "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_0048C3A8",
+      "symbol": "PacketTypeServerJoinGameResponse",
       "us_address": "0x0048C3A8",
       "region_address": "0x0049F500",
       "evidence": "Matched function at US 0x002CF648 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1102,7 +1102,7 @@
       "evidence": "Matched function at US 0x002D09B8 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_0048C400",
+      "symbol": "LocalServerMoveGameWorldOnMeCallbackFunctionPtr",
       "us_address": "0x0048C400",
       "region_address": "0x0049F558",
       "evidence": "Matched function at US 0x002CF048 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1120,7 +1120,7 @@
       "evidence": "Matched function at US 0x002CEBE0 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_0048C414",
+      "symbol": "MGCLGlobalInitFlag",
       "us_address": "0x0048C414",
       "region_address": "0x0049F56C",
       "evidence": "Matched function at US 0x002CF078 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1150,7 +1150,7 @@
       "evidence": "Matched function at US 0x003688C0 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00492F68",
+      "symbol": "allowConsolidate",
       "us_address": "0x00492F68",
       "region_address": "0x004A0060",
       "evidence": "Matched function at US 0x0036B070 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1174,85 +1174,85 @@
       "evidence": "Matched function at US 0x0046DFD0 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497CC8",
+      "symbol": "KeepAliveInterval",
       "us_address": "0x00497CC8",
       "region_address": "0x0049F638",
       "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497CCC",
+      "symbol": "KeepAliveTimestamp",
       "us_address": "0x00497CCC",
       "region_address": "0x0049F63C",
       "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497CF0",
+      "symbol": "LastDMENetError",
       "us_address": "0x00497CF0",
       "region_address": "0x0049F660",
       "evidence": "Matched function at US 0x004689F8 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497CF4",
+      "symbol": "ErrorMessageCallbackFunctionPtr",
       "us_address": "0x00497CF4",
       "region_address": "0x0049F664",
       "evidence": "Matched function at US 0x00468500 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D00",
+      "symbol": "AccountGetIDCallbackFunctionPtr",
       "us_address": "0x00497D00",
       "region_address": "0x0049F670",
       "evidence": "Matched function at US 0x0046B140 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D04",
+      "symbol": "AccountLoginCallbackFunctionPtr",
       "us_address": "0x00497D04",
       "region_address": "0x0049F674",
       "evidence": "Matched function at US 0x00469260 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D08",
+      "symbol": "AccountLogoutCallbackFunctionPtr",
       "us_address": "0x00497D08",
       "region_address": "0x0049F678",
       "evidence": "Matched function at US 0x00469318 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D0C",
+      "symbol": "AccountRegistrationCallbackFunctionPtr",
       "us_address": "0x00497D0C",
       "region_address": "0x0049F67C",
       "evidence": "Matched function at US 0x00469458 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D10",
+      "symbol": "AccountUpdateProfileCallbackFunctionPtr",
       "us_address": "0x00497D10",
       "region_address": "0x0049F680",
       "evidence": "Matched function at US 0x00469670 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D14",
+      "symbol": "AccountUpdatePasswordCallbackFunctionPtr",
       "us_address": "0x00497D14",
       "region_address": "0x0049F684",
       "evidence": "Matched function at US 0x00469510 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D18",
+      "symbol": "AccountUpdateStatsCallbackFunctionPtr",
       "us_address": "0x00497D18",
       "region_address": "0x0049F688",
       "evidence": "Matched function at US 0x004695C8 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D1C",
+      "symbol": "AccountGetProfileCallbackFunctionPtr",
       "us_address": "0x00497D1C",
       "region_address": "0x0049F68C",
       "evidence": "Matched function at US 0x004693B8 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D30",
+      "symbol": "CreateGameCallbackFunctionPtr",
       "us_address": "0x00497D30",
       "region_address": "0x0049F6A0",
       "evidence": "Matched function at US 0x004698D0 references this object start at the corresponding linked instruction. All matched callers agree."
     },
     {
-      "symbol": "D_00497D34",
+      "symbol": "CreateGameOnSelfCallbackFunctionPtr",
       "us_address": "0x00497D34",
       "region_address": "0x0049F6A4",
       "evidence": "Matched function at US 0x00469A38 references this object start at the corresponding linked instruction. All matched callers agree."
@@ -1336,13 +1336,13 @@
       "evidence": "GameGOBJ.hh copy 5 of five; the last four have distinct matched code references, with D_004A4A44 and D_004A4A64 bounding copies four and five."
     },
     {
-      "symbol": "D_004937C0",
+      "symbol": "cVU0Man_uCodeStartEEAddrs",
       "us_address": "0x004937C0",
       "region_address": "0x004A08B0",
       "evidence": "Paired descriptors immediately before D_004937E0; both share the two interior pointers into D_00481030."
     },
     {
-      "symbol": "D_004937D0",
+      "symbol": "cVU0Man_uCodeEndEEAddrs",
       "us_address": "0x004937D0",
       "region_address": "0x004A08C0",
       "evidence": "Paired descriptors immediately before D_004937E0; both share the two interior pointers into D_00481030."
@@ -1599,7 +1599,7 @@
       "symbol": "D_00493A40",
       "us_address": "0x00493A40",
       "region_address": "0x004A0B30",
-      "evidence": "Eight language code pointers ending with J and K immediately before D_00493A60."
+      "evidence": "Eight language code pointers ending with J and K immediately before savedPlayerSex."
     },
     {
       "symbol": "D_0048C260",
@@ -1610,8 +1610,8 @@
     {
       "us_address": "0x004928EC",
       "region_address": "0x0049F1AC",
-      "evidence": "Four bytes of alignment fill between D_004928E8 and the _HAIR_ table.",
-      "symbol": "D_004928EC",
+      "evidence": "Four bytes of alignment fill between m_modId and the _HAIR_ table.",
+      "symbol": "m_rpcRunning",
       "region_size": 4
     },
     {
@@ -1625,14 +1625,14 @@
       "us_address": "0x00494010",
       "region_address": "0x004A1108",
       "evidence": "Unique product directory pointer following the separate SFO.CFG descriptor and preceding the character map.",
-      "symbol": "D_00494010",
+      "symbol": "kDirName",
       "region_size": 8
     },
     {
       "us_address": "0x004A9340",
       "region_address": "0x004B5FC0",
       "evidence": "One followed by fill between D_004A9338 and the Backpack_InUse key.",
-      "symbol": "D_004A9340",
+      "symbol": "playerCamera_PartOfSequence_1_isForward",
       "region_size": 8
     },
     {

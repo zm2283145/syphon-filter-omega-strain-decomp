@@ -335,7 +335,7 @@ matches, but a data relocation target differs); `mismatch`.
   * **Second batch: more Korean UI additions.** `GuiPersonnelMenu_SetInfo` looks up `"buttoncircle"` and `"select"` by name
     (instead of the cached widget at 0xA4) and hides both while a voice line plays; `GuiStartMenu_onWake` shows
     `"label_press"` and greys out menu item 6 outside multiplayer (an inline with a `bool` parameter gives the
-    `sltu`/`xori` normalisation of `!g_IsMultiplayer`; Korean has nine item slots, `id` at 0xB4);
+    `sltu`/`xori` normalisation of `!cDME_m_bIsMultiplayer`; Korean has nine item slots, `id` at 0xB4);
     `GuiStartMenu_onMessage` accepts answer 1 as well and restarts with kind `a3 == 0 ? 2 : 1`;
     `GuiEquipmentSetup_onMessage` resets the `"readybutton"` text to `EQS_EQUIP` before opening the equipment screen.
   * **Open signature: unfilled delay slots and aligned labels in Korean-added code.** In `GuiAgentCreate_NextScreen`,
@@ -509,7 +509,7 @@ matches, but a data relocation target differs); `mismatch`.
   * **`cMan_SortParts`.** The selection sort swaps both entries (`int t = which[bi]; which[bi] = which[i]; which[i] = t;`)
     where US only copies one.
   * **`cAgentData_EndLevel`.** The `cGame` pad before the level-code buffer is the PAL size (0x148). The second level
-    code (`g_Game.levelName`) goes through a Korean-only copy helper that copies the first three bytes backwards
+    code (`gGameSystem.levelName`) goes through a Korean-only copy helper that copies the first three bytes backwards
     (`for (j = 2; j >= 0; j--)`), and the record vector is read through a reference accessor on the embedded vector
     (the round 10 form), which hoists its data address.
   * **`cHumanCollisionRoutine_InitLedgeSearchWorkSpace`.** The ranges' upper angle is `-0.0f` (Korean `Libc_Cosf` gets
@@ -918,7 +918,7 @@ matches, but a data relocation target differs); `mismatch`.
 * `cMovieSubtitles_NextFrame`: not resolved.
 * `GuiOnlineOfflineSelect_SetOnlineState`/`onAdvanceTime`/`onWake`/`onInput`/`onMessage`:
   Korean rewrote the class (a Korean-only state function at 0x2A5190, a state word at
-  0x58). SetOnlineState reloads `w48` and `g_MemCard` instead of reusing them and passes
+  0x58). SetOnlineState reloads `w48` and `nDevices_mMemCard` instead of reusing them and passes
   booleans through `sltu`/`andi`; about 15 variants gave at best a 65-line diff.
 * GuiOnlineConnect (17 functions): Korean restructures the object (0x144 bytes vs
   0x124) and the carry-over map points these names at unrelated Korean code.

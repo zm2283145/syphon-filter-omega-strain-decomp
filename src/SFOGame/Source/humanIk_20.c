@@ -14,7 +14,7 @@ typedef struct Elem1D0 { char pad[0x1C0]; Vec16 pos; } Elem1D0;
 typedef struct Table1D2 { char pad[0x20]; Elem1D0* elems; } Table1D2;
 typedef struct Obj1D2 { int unk0; Table1D2* table; } Obj1D2;
 
-extern Slot1D2 UpperBodyNodeTable[];
+extern Slot1D2 nHumanIk_cHumanIkRoutine_boneIkList[];
 extern void cQuaternion_ctor_void(Vec16* v);
 extern void* cQuaternion_opAssign(Vec16* v, void* src);
 extern void* cJointInfo_BoneSpaceToJointSpaceTransform(void* inner);
@@ -38,7 +38,7 @@ void cHumanIkRoutine_OrientHand(Obj1D2* self, void* point, int idx)
     Slot1D2* slot;
     Vec16* pos;
     void* r;
-    slot = &UpperBodyNodeTable[idx];
+    slot = &nHumanIk_cHumanIkRoutine_boneIkList[idx];
     out = slot->out;
     pos = &self->table->elems[idx].pos;
     cQuaternion_ctor_void(&a);

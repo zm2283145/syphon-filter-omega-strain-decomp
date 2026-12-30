@@ -69,14 +69,14 @@ struct cFireObj : cGOBJ_v {
 };
 
 extern "C" {
-extern int D_004F8308[];
-extern void* D_004DC970[];
-extern int D_0048B0E0;
-extern char g_IdentityMatrix[];
-extern unsigned char g_IsMultiplayer;
-extern bool D_005721C0;
-extern int D_005721A8;
-extern int D_00494178;
+extern int cFireObj_mSubclassId[];
+extern void* cFireObj_vtable[];
+extern int FireMaxDmg;
+extern char cMatrix_sUnitMatrix[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern bool cDME_m_bIsHost;
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
 void cGOBJ_ctor(void* p, const cObjectId* id, int cls, int* sub);
 void* nGobjManager_LookupGOBJ_int_int(int, int);
 void cTerrain_AddActivation(void* t, void* o, int b, void* t2);
@@ -85,13 +85,13 @@ void NetGetPeerToPeerHostClientIndex(int a, int* out);
 void cNetObj_AddSystem(int id, int owner, void* sys);
 }
 
-static inline bool IsHost() { bool r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+static inline bool IsHost() { bool r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else r = true; return r; }
 static inline int MyClientIndex(int a)
 {
     int r = 0;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     } else {
         r = 0;
     }
@@ -100,8 +100,8 @@ static inline int MyClientIndex(int a)
 static inline int OwnerIndex()
 {
     int r;
-    if (IsHost()) r = MyClientIndex(D_005721A8);
-    else { int t; NetGetPeerToPeerHostClientIndex(D_005721A8, &t); r = t; }
+    if (IsHost()) r = MyClientIndex(cDME_m_nConnectionIndex);
+    else { int t; NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &t); r = t; }
     return r;
 }
 
@@ -129,9 +129,9 @@ extern "C" cFireObj* cFireObj_ctor_cPopulationR(cFireObj* self, cPopulation& pop
 
     {
         cObjectId t; t.mId = (unsigned)-1;
-        cGOBJ_ctor(self, &t, 0x12, D_004F8308);
+        cGOBJ_ctor(self, &t, 0x12, cFireObj_mSubclassId);
     }
-    *(void**)self = D_004DC970;
+    *(void**)self = cFireObj_vtable;
     self->mOwnerId = -2;
     self->mOwnerPtr = 0;
     { int hi = ReadA<int>(popData); int lo = ReadA<int>(popData); oid.mId = lo | (hi << 16); }
@@ -148,7 +148,7 @@ extern "C" cFireObj* cFireObj_ctor_cPopulationR(cFireObj* self, cPopulation& pop
     self->mCenter = (max + min) * 0.5f;
     self->mRad = (max - min) * 0.5f;
     intensity = ReadB<float>(popData);
-    self->mDamagePerSecond = (int)((float)D_0048B0E0 * intensity / 100.0f);
+    self->mDamagePerSecond = (int)((float)FireMaxDmg * intensity / 100.0f);
     actCount = ReadB<int>(popData);
     for (i = 0; i < actCount; i++) {
         levelID = ReadA<int>(popData);
@@ -158,8 +158,8 @@ extern "C" cFireObj* cFireObj_ctor_cPopulationR(cFireObj* self, cPopulation& pop
             if (terrObj) cTerrain_AddActivation(terrObj, self, 1, 0);
         }
     }
-    self->SetMatrix(g_IdentityMatrix, 0);
-    if (g_IsMultiplayer) {
+    self->SetMatrix(cMatrix_sUnitMatrix, 0);
+    if (cDME_m_bIsMultiplayer) {
         self->mNetId = oid.mId;
         if (!IsHost()) self->mActive = 0;
         { int id = self->mNetId; cNetObj_AddSystem(id, OwnerIndex(), self); }

@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D30[];
-extern char D_00497D34[];
+extern char CreateGameCallbackFunctionPtr[];
+extern char CreateGameOnSelfCallbackFunctionPtr[];
 
 int MediusUniqueCallbackCreateGameResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D30;
+    v0 = *(int*)(char*)CreateGameCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CBD4;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackCreateGameOnSelfResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D34;
+    v0 = *(int*)(char*)CreateGameOnSelfCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CC0C;
     v0 = ((int (*)(void))v0)();

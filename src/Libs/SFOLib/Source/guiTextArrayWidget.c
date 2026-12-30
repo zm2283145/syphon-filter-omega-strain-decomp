@@ -244,7 +244,7 @@ typedef struct Item { char str[0xC]; int flags; char f10; char pad11[3]; int f14
 typedef struct Self { char pad[0x90]; Child* child; int f94; char f98; char pad99[0xA0 - 0x99]; char fA0[0x10]; } Self;
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern char D_00538C68;
 void GuiArrayWidget_onElementRender(Self* self, int a, int b, float* r);
@@ -264,7 +264,7 @@ static inline void SetPos(Child* c, int x, int y) { c->x = x; c->y = y; }
 static inline void SetSize(Child* c, int w, int h) { c->w = w; c->h = h; }
 static inline void SetF10(Child* c, char v) { c->f10 = v; }
 static inline void SetF20(Child* c, int v) { c->f20 = v; }
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -782,7 +782,7 @@ extern "C" void GuiTextArrayWidget_SetSize();
 #define GuiTextArrayWidget_SetSize(a0, a1, a2) (GuiTextArrayWidget_SetSize((guiTextArrayWidget *)(a0), (unsigned int)(a1), (unsigned int)(a2))) /* merge_units */
 
 extern void * const D_004E0DC0[];
-extern char D_004E0D20[];
+extern char GuiArrayWidget_vtable[];
 #if 0 /* merge_units */
 void std_vector_deleter_tTextElement_dtor(TextArrayRow* row, int flags);
 #endif /* merge_units */
@@ -830,7 +830,7 @@ static inline void destroy_store_004268E0(TextArrayStore* store)
 static inline void destroy_widget_base(guiTextArrayWidget* self)
 {
     if (self) {
-        self->vtable = D_004E0D20;
+        self->vtable = GuiArrayWidget_vtable;
         cArray_int_dtor(self->baseState, -1);
         GuiWidget_dtor(self, 0);
     }
@@ -990,7 +990,7 @@ static inline void merge_flush_func_00426DA0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: member, then base, optionally delete. */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_426E90, D_004E0D20, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiArrayWidget_dtor_426E90, GuiArrayWidget_vtable, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
 static inline void merge_flush_func_00426E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00426E90 */

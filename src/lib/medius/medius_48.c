@@ -237,24 +237,24 @@ int rt_comm_platform2_get_avail_bytes_to_read(int a, short *out)
 /* merge_units: end func_002F7590 */
 
 /* merge_units: begin func_002F7628 */
-extern char D_004908A8[];
+extern char gszLocalIP[];
 extern void Libc_Strcpy(char *d, const char *s);
 int rt_comm_platform2_get_local_ip(char *out)
 {
     if (D_004908A0 != 1) return 5;
     if (out == 0) return 2;
-    Libc_Strcpy(out, D_004908A8);
+    Libc_Strcpy(out, gszLocalIP);
     return 0;
 }
 /* merge_units: end func_002F7628 */
 
 /* merge_units: begin func_002F7670 */
-extern char D_004908C0[];
+extern char gszBroadcastIP[];
 int rt_comm_platform2_get_broadcast_ip(char *out)
 {
     if (D_004908A0 != 1) return 5;
     if (out == 0) return 2;
-    Libc_Strcpy(out, D_004908C0);
+    Libc_Strcpy(out, gszBroadcastIP);
     return 0;
 }
 /* merge_units: end func_002F7670 */
@@ -336,14 +336,14 @@ extern char D_00525640[];
 
 
 extern int D_00525580[];
-extern int D_004908D4;
+extern int gInterfaceID;
 extern int sceInetGetInterfaceList(void *a, void *b, int *list, int max);
 extern int sceInetInterfaceControl(void *a, void *b, int sock, int opt, int *out, int len);
 extern int rt_time_start(void *t);
 extern int rt_time_elapsed(void *t, unsigned int *elapsed);
 extern int rt_time_delay(int ms);
 
-/* Polls the socket list until one reports state 3 (stores it in D_004908D4) or ~95 s pass. */
+/* Polls the socket list until one reports state 3 (stores it in gInterfaceID) or ~95 s pass. */
 int rt_comm_platform2_wait_for_interface_startup(void)
 {
     int timer[4];
@@ -362,7 +362,7 @@ int rt_comm_platform2_wait_for_interface_startup(void)
             if (sceInetInterfaceControl(D_00525600, D_00525640, sock, 8, &info, 4)) return 1;
             if ((info & 3) == 3) {
                 found = 1;
-                D_004908D4 = sock;
+                gInterfaceID = sock;
                 break;
             }
         }
@@ -415,9 +415,9 @@ int rt_comm_platform2_get_broadcast_ip_from_stack(char *out)
 {
     char buf[16];
     if (out == 0) return 2;
-    if (D_004908D4 < 0) return 1;
+    if (gInterfaceID < 0) return 1;
     memset(buf, 0, 0x10);
-    if (sceInetInterfaceControl(D_00525600, D_00525640, D_004908D4, 0xB, buf, 0x10)) return 1;
+    if (sceInetInterfaceControl(D_00525600, D_00525640, gInterfaceID, 0xB, buf, 0x10)) return 1;
     return sceBInetAddress2IP(out, buf) != 0;
 }
 #undef D_00525640 /* merge_units */
@@ -654,9 +654,9 @@ int IsNullRCKey(unsigned char *s)
 /* merge_units: begin medius_2F7D68 */
 typedef struct G4Node { int a; struct G4Node* next; int b, c; int id; } G4Node;
 typedef struct G4List { G4Node* head; int x, y; } G4List;
-extern G4List D_004908D8;G4Node* GetKeyMaster(int id)
+extern G4List gpKeyMaster;G4Node* GetKeyMaster(int id)
 {
-    G4Node* p = D_004908D8.head;
+    G4Node* p = gpKeyMaster.head;
     if (p != 0 && p->id != id) {
         G4Node* head = p;
         p = p->next;

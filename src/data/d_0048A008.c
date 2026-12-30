@@ -25,7 +25,7 @@ int D_0048A020[2] = { 0x1, 0 };
 
 int D_0048A028[2] = { 0x2, 0 };
 
-int D_0048A030[2] = { 0xffffffff, 0 };
+int loadingThreadID[2] = { 0xffffffff, 0 };
 
 int D_0048A038[2] = { 0xffffffff, 0 };
 

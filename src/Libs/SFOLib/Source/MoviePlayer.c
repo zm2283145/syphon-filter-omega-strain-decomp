@@ -10,33 +10,33 @@
 
 #include "types.h"
 #if 0 /* merge_units */
-extern unsigned char D_0055C740;
+extern unsigned char cMoviePlayer_isProScan;
 #endif /* merge_units */
-extern char D_0055C740 []; /* merge_units */
-#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
+extern char cMoviePlayer_isProScan []; /* merge_units */
+#define cMoviePlayer_isProScan (*(unsigned char*)&cMoviePlayer_isProScan) /* merge_units */
 
-extern volatile int D_0055C210;
-extern volatile int D_0055C218;
+extern volatile int isCountVblank;
+extern volatile int vblankCount;
 extern int sceGsSyncV(int);
 
 void startDisplay(int id)
 {
-    if (!D_0055C740) {
+    if (!cMoviePlayer_isProScan) {
         while (sceGsSyncV(0) == id) {
         }
     }
-    D_0055C210 = 1;
-    D_0055C218 = 0;
+    isCountVblank = 1;
+    vblankCount = 0;
 }
-#undef D_0055C740 /* merge_units */
+#undef cMoviePlayer_isProScan /* merge_units */
 static inline void merge_flush_func_003F6FA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F6FA0 */
 
 /* merge_units: begin func_003F7010 */
 #pragma push /* merge_units */
-extern volatile int D_0055C220;
-extern char D_0055C460[];
+extern volatile int isFrameEnd;
+extern char cMoviePlayer_voBuf[];
 extern void voBufDecCount(void* p);
 /* sync + ei (enable interrupts) have no C equivalent */
 static inline void EI3F7010(void) { asm { sync }
@@ -45,9 +45,9 @@ static inline void EI3F7010(void) { asm { sync }
 #pragma optimization_level 3
 int handler_endimage(void)
 {
-    if (D_0055C220) {
-        voBufDecCount(D_0055C460);
-        D_0055C220 = 0;
+    if (isFrameEnd) {
+        voBufDecCount(cMoviePlayer_voBuf);
+        isFrameEnd = 0;
     }
     asm { .set reorder } /* scheduling barrier: keeps the beqz delay slot empty and the label padded */
     EI3F7010();
@@ -61,25 +61,25 @@ static inline void merge_flush_func_003F7010(void) {} /* merge_units */
 /* merge_units: begin func_003F7060 */
 #pragma push /* merge_units */
 typedef struct T5EA0 { int m0; void* base; int head; int count; int size; } T5EA0;
-extern volatile int D_0055C228;
-extern char D_0055C230[];
+extern volatile int page;
+extern char cMoviePlayer_db[];
 extern char D_0055C290[];
 extern char D_0055C380[];
 #if 0 /* merge_units */
-extern T5EA0 D_0055C460;
+extern T5EA0 cMoviePlayer_voBuf;
 #endif /* merge_units */
-extern char D_0055C460 []; /* merge_units */
-#define D_0055C460 (*(T5EA0*)&D_0055C460) /* merge_units */
+extern char cMoviePlayer_voBuf []; /* merge_units */
+#define cMoviePlayer_voBuf (*(T5EA0*)&cMoviePlayer_voBuf) /* merge_units */
 
 
-extern volatile int D_0055C5A8;
+extern volatile int cMoviePlayer_vsyncCount;
 #if 0 /* merge_units */
-extern volatile unsigned char D_0055C740;
+extern volatile unsigned char cMoviePlayer_isProScan;
 #endif /* merge_units */
-#define D_0055C740 (*(volatile unsigned char*)&D_0055C740) /* merge_units */
+#define cMoviePlayer_isProScan (*(volatile unsigned char*)&cMoviePlayer_isProScan) /* merge_units */
 
 
-extern char D_00571CF0[];
+extern char gSubtitles[];
 extern int sceGsSyncPath(int, int);
 extern void sceGsSetHalfOffset(unsigned long draw, short cx, short cy, short half);
 extern void* sceDmaGetChan(int);
@@ -98,11 +98,11 @@ int vblankHandler(void)
     volatile int field;
     volatile int r;
     field = (int)((*(volatile unsigned long*)0x12001000 >> 13) & 1);
-    if (D_0055C210) {
-        D_0055C218++;
+    if (isCountVblank) {
+        vblankCount++;
         r = sceGsSyncPath(1, 0);
         if (r == 0) {
-            int* buf = voBufGetTag(&D_0055C460);
+            int* buf = voBufGetTag(&cMoviePlayer_voBuf);
             unsigned long dma;
             T5EA0* q;
             void* d;
@@ -111,9 +111,9 @@ int vblankHandler(void)
                 EI3F7060();
                 return 0;
             }
-            if (D_0055C740) {
-                field = D_0055C228;
-                D_0055C228 ^= 1;
+            if (cMoviePlayer_isProScan) {
+                field = page;
+                page ^= 1;
             }
             if (field & 1)
                 dma = ((unsigned long)D_0055C380 & 0x0FFFFFFF) | 0x20000000;
@@ -121,40 +121,40 @@ int vblankHandler(void)
                 unsigned long a = (unsigned long)D_0055C290;
                 dma = (a & 0x0FFFFFFF) | 0x20000000;
             }
-            if (!D_0055C740)
+            if (!cMoviePlayer_isProScan)
                 sceGsSetHalfOffset(dma, 0x800, 0x800, field ^ 1);
             d = sceDmaGetChan(2);
-            q = &D_0055C460;
+            q = &cMoviePlayer_voBuf;
             { int h = q->head; idx = (q->size + (h - q->count)) % q->size; }
             if (field == 0 && *buf == 2) {
-                cMovieSubtitles_PatchDma(D_00571CF0, idx, 0);
-                sceGsSwapDBuff(D_0055C230, 0);
+                cMovieSubtitles_PatchDma(gSubtitles, idx, 0);
+                sceGsSwapDBuff(cMoviePlayer_db, 0);
                 sceGsSyncPath(0, 0);
                 sceDmaSend(d, (char*)buf + 0x40);
                 *buf = 1;
             } else if (field == 1 && *buf == 1) {
-                cMovieSubtitles_PatchDma(D_00571CF0, idx, 1);
-                sceGsSwapDBuff(D_0055C230, 1);
+                cMovieSubtitles_PatchDma(gSubtitles, idx, 1);
+                sceGsSwapDBuff(cMoviePlayer_db, 1);
                 sceGsSyncPath(0, 0);
                 sceDmaSend(d, (char*)buf + 0x26740);
                 *buf = 0;
-                D_0055C220 = 1;
+                isFrameEnd = 1;
             }
         }
-        D_0055C5A8++;
+        cMoviePlayer_vsyncCount++;
     }
     EI3F7060();
     return 0;
 }
-#undef D_0055C460 /* merge_units */
-#undef D_0055C740 /* merge_units */
+#undef cMoviePlayer_voBuf /* merge_units */
+#undef cMoviePlayer_isProScan /* merge_units */
 static inline void merge_flush_func_003F7060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7060 */
 
 /* merge_units: begin func_003F72D0 */
 #pragma push /* merge_units */
-#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
+#define cMoviePlayer_isProScan (*(unsigned char*)&cMoviePlayer_isProScan) /* merge_units */
 typedef unsigned long u_long64;
 typedef unsigned int u_int;
 typedef __int128 u_long128;
@@ -217,7 +217,7 @@ u_long128* setImageTag(void* buf, u_long128* tex, int skip, int w, int h)
     }
     y1 = h << 4;
     x1 = w << 4;
-    if (D_0055C740) {
+    if (cMoviePlayer_isProScan) {
         x0 = 0x6C00; y0 = 0x7100; dx = 0x2800; dy = 0x1E00;
     } else {
         x0 = 0x6C00; y0 = 0x7880; dx = 0x2800; dy = 0xF00;
@@ -237,7 +237,7 @@ u_long128* setImageTag(void* buf, u_long128* tex, int skip, int w, int h)
     sceGifPkTerminate(&pk);
     return ret;
 }
-#undef D_0055C740 /* merge_units */
+#undef cMoviePlayer_isProScan /* merge_units */
 static inline void merge_flush_func_003F72D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F72D0 */
@@ -473,10 +473,10 @@ static inline void merge_flush_func_003F79F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef unsigned int u32;
 #if 0 /* merge_units */
-extern char D_0055C540;
+extern char cMoviePlayer_audioDec;
 #endif /* merge_units */
-extern char D_0055C540 []; /* merge_units */
-#define D_0055C540 (*(char*)&D_0055C540) /* merge_units */
+extern char cMoviePlayer_audioDec []; /* merge_units */
+#define cMoviePlayer_audioDec (*(char*)&cMoviePlayer_audioDec) /* merge_units */
 
 void audioDecBeginPut(void* q, char** p1, int* n1, char** p2, int* n2);
 void audioDecEndPut(void* q, int n);
@@ -517,7 +517,7 @@ int cMoviePlayer_PcmCallback(void* self, struct Hdr_F7BD0* h, char* ring)
     len = h->size - 4;
     first = (first < len) ? first : len;
     second = len - first;
-    audioDecBeginPut(&D_0055C540, &p1, &n1, &p2, &n2);
+    audioDecBeginPut(&cMoviePlayer_audioDec, &p1, &n1, &p2, &n2);
     {
         a = n1;
         d2 = p2;
@@ -541,10 +541,10 @@ int cMoviePlayer_PcmCallback(void* self, struct Hdr_F7BD0* h, char* ring)
             }
         }
     }
-    audioDecEndPut(&D_0055C540, total);
+    audioDecEndPut(&cMoviePlayer_audioDec, total);
     return total > 0;
 }
-#undef D_0055C540 /* merge_units */
+#undef cMoviePlayer_audioDec /* merge_units */
 static inline void merge_flush_func_003F7BD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F7BD0 */
@@ -554,7 +554,7 @@ static inline void merge_flush_func_003F7BD0(void) {} /* merge_units */
 typedef unsigned long u64_7D90;
 typedef struct Pkt_7D90 { char pad[8]; char* src; unsigned int len; long f10; long f18; } Pkt_7D90;
 typedef struct Ring_7D90 { char data[0x50008]; int end; } Ring_7D90;
-extern char D_0055C480[];
+extern char cMoviePlayer_videoDec[];
 extern void videoDecBeginPut(void* s, int* a, int* sz, int* b, int* bsz);
 extern void videoDecPutTs(void* s, long a, long b, int c, int n);
 extern void videoDecEndPut(void* s, int n);
@@ -575,7 +575,7 @@ int cMoviePlayer_VideoCallback(void* self, Pkt_7D90* p, Ring_7D90* r)
     n1 = (unsigned int)((char*)r + r->end - src);
     n1 = n1 < len ? n1 : len;
     n2 = len - n1;
-    videoDecBeginPut(D_0055C480, &a, &asz, &b, &bsz);
+    videoDecBeginPut(cMoviePlayer_videoDec, &a, &asz, &b, &bsz);
     total = n1 + n2;
     sz = asz;
     d1 = (char*)(((unsigned int)a & 0x0FFFFFFF) | 0x20000000);
@@ -598,8 +598,8 @@ int cMoviePlayer_VideoCallback(void* self, Pkt_7D90* p, Ring_7D90* r)
         }
     }
     if (total > 0)
-        videoDecPutTs(D_0055C480, p->f10, p->f18, a, total);
-    videoDecEndPut(D_0055C480, total);
+        videoDecPutTs(cMoviePlayer_videoDec, p->f10, p->f18, a, total);
+    videoDecEndPut(cMoviePlayer_videoDec, total);
     return total > 0;
 }
 static inline void merge_flush_func_003F7D90(void) {} /* merge_units */
@@ -692,9 +692,9 @@ typedef struct Ply3F8000 {
 typedef struct Hdr3F8000 { char pad[8]; int f8; } Hdr3F8000;
 typedef struct Buf3F8000 { char pad[0x50008]; int f50008; } Buf3F8000;
 #if 0 /* merge_units */
-extern char D_0055C540[];
+extern char cMoviePlayer_audioDec[];
 #endif /* merge_units */
-#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+#define cMoviePlayer_audioDec (*(char (*)[])&cMoviePlayer_audioDec) /* merge_units */
 
 
 int sceMpegDemuxPssRing(Hdr3F8000* h, int p, int n, Buf3F8000* b, int x);
@@ -745,17 +745,17 @@ void cMoviePlayer_ReadMpeg(Ply3F8000* self, Hdr3F8000* hdr, Buf3F8000* buf, void
         if (hdr->f8 > 10) {
             if (self->f232) {
                 endDisplay();
-                if (self->f236) audioDecPause(D_0055C540);
+                if (self->f236) audioDecPause(cMoviePlayer_audioDec);
                 self->f232 = 0;
                 self->f231 = 1;
             }
             if (self->f233) {
                 startDisplay(1);
-                if (self->f236) audioDecResume(D_0055C540);
+                if (self->f236) audioDecResume(cMoviePlayer_audioDec);
                 self->f233 = 0;
                 self->f231 = 0;
             }
-            if (self->f235) videoDecAbort(D_0055C480);
+            if (self->f235) videoDecAbort(cMoviePlayer_videoDec);
         }
         n = readBufBeginPut(buf, &p1);
         if (self->f188 > 0 && n >= 0x10000) {
@@ -770,20 +770,20 @@ void cMoviePlayer_ReadMpeg(Ply3F8000* self, Hdr3F8000* hdr, Buf3F8000* buf, void
             readBufEndGet(buf, n);
             self->f18C -= n;
         }
-        audioDecSendToIOP(D_0055C540);
-        if (!self->f230 && voBufIsFull(D_0055C460)) {
-            int ok = self->f236 ? audioDecIsPreset(D_0055C540) : 1;
+        audioDecSendToIOP(cMoviePlayer_audioDec);
+        if (!self->f230 && voBufIsFull(cMoviePlayer_voBuf)) {
+            int ok = self->f236 ? audioDecIsPreset(cMoviePlayer_audioDec) : 1;
             if (ok) {
                 startDisplay(1);
-                if (self->f236) audioDecStart(D_0055C540);
+                if (self->f236) audioDecStart(cMoviePlayer_audioDec);
                 self->f230 = 1;
             }
         }
     } else {
-        videoDecSetState(D_0055C480, 3);
+        videoDecSetState(cMoviePlayer_videoDec, 3);
     }
 }
-#undef D_0055C540 /* merge_units */
+#undef cMoviePlayer_audioDec /* merge_units */
 static inline void merge_flush_func_003F8000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F8000 */
@@ -803,9 +803,9 @@ typedef struct Sys3F82 {
     bool f236;
 } Sys3F82;
 #if 0 /* merge_units */
-extern char D_0055C540[];
+extern char cMoviePlayer_audioDec[];
 #endif /* merge_units */
-#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+#define cMoviePlayer_audioDec (*(char (*)[])&cMoviePlayer_audioDec) /* merge_units */
 
 
 extern "C" {
@@ -845,26 +845,26 @@ bool cMoviePlayer_NextFrame(Sys3F82* s);
 
 bool cMoviePlayer_NextFrame(Sys3F82* s)
 {
-    cMovieSubtitles_NextFrame(D_00571CF0);
+    cMovieSubtitles_NextFrame(gSubtitles);
     if (!s->done) {
         if (s->f234) {
             s->done = 1;
         }
-        if (videoDecGetState(D_0055C480) != 3) {
-            cMoviePlayer_ReadMpeg(s, D_0055C480, s->f30, s->part58);
+        if (videoDecGetState(cMoviePlayer_videoDec) != 3) {
+            cMoviePlayer_ReadMpeg(s, cMoviePlayer_videoDec, s->f30, s->part58);
         } else if (!s->f231) {
             s->done = 1;
         }
         if (s->done) {
-            while (!videoDecFlush(D_0055C480)) {
+            while (!videoDecFlush(cMoviePlayer_videoDec)) {
                 RotateThreadReadyQueue(5);
             }
-            while (!videoDecIsFlushed(D_0055C480) && videoDecGetState(D_0055C480) != 3) {
+            while (!videoDecIsFlushed(cMoviePlayer_videoDec) && videoDecGetState(cMoviePlayer_videoDec) != 3) {
                 RotateThreadReadyQueue(5);
             }
             endDisplay();
             if (s->f236) {
-                audioDecReset(D_0055C540);
+                audioDecReset(cMoviePlayer_audioDec);
             }
         }
         if (s->f234) {
@@ -876,7 +876,7 @@ bool cMoviePlayer_NextFrame(Sys3F82* s)
     }
     return !s->done;
 }
-#undef D_0055C540 /* merge_units */
+#undef cMoviePlayer_audioDec /* merge_units */
 #undef cMoviePlayer_ReadMpeg /* merge_units */
 #undef cMoviePlayer_Purge /* merge_units */
 #undef cMoviePlayer_Init /* merge_units */
@@ -895,9 +895,9 @@ typedef struct Sys3F83 {
     char part58[4];    /* 0x58 */
 } Sys3F83;
 #if 0 /* merge_units */
-extern char D_0055C540[];
+extern char cMoviePlayer_audioDec[];
 #endif /* merge_units */
-#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+#define cMoviePlayer_audioDec (*(char (*)[])&cMoviePlayer_audioDec) /* merge_units */
 
 extern int D_0055C530;
 #if 0 /* merge_units */
@@ -922,7 +922,7 @@ extern void cMovieSubtitles_Purge(void* obj);
 /* Shuts the subsystem down: stops the device, releases semaphores and handlers, clears the DMA flag. */
 void cMoviePlayer_Purge(Sys3F83* sys) { extern void readBufDelete(void* device); extern void strFileClose(void* part); /* merge_units */
     readBufDelete(sys->device);
-    voBufDelete(D_0055C460);
+    voBufDelete(cMoviePlayer_voBuf);
     TerminateThread(sys->sema50);
     DeleteThread(sys->sema50);
     TerminateThread(sys->sema54);
@@ -930,21 +930,21 @@ void cMoviePlayer_Purge(Sys3F83* sys) { extern void readBufDelete(void* device);
     DisableDmac(2);
     RemoveDmacHandler(2, D_0055C530);
     sceGsSyncVCallback(0);
-    videoDecDelete(D_0055C480);
-    audioDecDelete(D_0055C540);
+    videoDecDelete(cMoviePlayer_videoDec);
+    audioDecDelete(cMoviePlayer_audioDec);
     strFileClose(sys->part58);
     *(volatile unsigned int*)0x1000E000 &= ~2;
     snd_CloseMovieSound();
-    cMovieSubtitles_Purge(D_00571CF0);
+    cMovieSubtitles_Purge(gSubtitles);
 }
-#undef D_0055C540 /* merge_units */
+#undef cMoviePlayer_audioDec /* merge_units */
 static inline void merge_flush_func_003F8390(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F8390 */
 
 /* merge_units: begin func_003F8450 */
 #pragma push /* merge_units */
-#define D_0055C540 (*(char (*)[])&D_0055C540) /* merge_units */
+#define cMoviePlayer_audioDec (*(char (*)[])&cMoviePlayer_audioDec) /* merge_units */
 typedef struct ThreadParam8450 {
     int status;
     void* entry;
@@ -996,11 +996,11 @@ typedef struct Sys8450 {
     unsigned char f235;
     unsigned char f236;
 } Sys8450;
-extern int g_Video;
+extern int gXLib;
 #if 0 /* merge_units */
-extern unsigned char D_0055C740;
+extern unsigned char cMoviePlayer_isProScan;
 #endif /* merge_units */
-#define D_0055C740 (*(unsigned char*)&D_0055C740) /* merge_units */
+#define cMoviePlayer_isProScan (*(unsigned char*)&cMoviePlayer_isProScan) /* merge_units */
 
 #if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
@@ -1081,30 +1081,30 @@ int cMoviePlayer_Init(Sys8450* s)
     char* name;
 #endif
     int n;
-    D_0055C740 = (g_Video & 4) != 0;
+    cMoviePlayer_isProScan = (gXLib & 4) != 0;
 #if REGION_PAL || REGION_KOR
-    D_pal_00567888 = (g_Video & 2) != 0;
+    D_pal_00567888 = (gXLib & 2) != 0;
 #endif
     ClearVram(0, 0, 0, 0x80);
     cTexMan_AllocStaticVram(g_TextureMgr, 0x2D0, 0x240, 0x20);
 #if REGION_KOR
     /* Korean: the subtitle file is a member set up by the constructor */
-    cMovieSubtitles_Init(D_00571CF0, (Obj8450*)s->subFile, s->f22C);
+    cMovieSubtitles_Init(gSubtitles, (Obj8450*)s->subFile, s->f22C);
 #else
     name = s->name;
     len = strlen(name);
     strncpy(path, name, len);
     Libc_Strcpy(path + len - 3, D_004BE1D8);
     cFileMan_ctor_charP_cFileManR(&obj, path, s->part190);
-    cMovieSubtitles_Init(D_00571CF0, &obj, s->f22C);
+    cMovieSubtitles_Init(gSubtitles, &obj, s->f22C);
 #endif
     *(volatile int*)0x10003010 = 0;
     Alloc_Lock(5);
     ChangeThreadPriority(GetThreadId(), 5);
-    if (D_0055C740) {
-        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204, 0, 0, 1);
+    if (cMoviePlayer_isProScan) {
+        sceGsSetDefDBuff(cMoviePlayer_db, 0, D_00538200, D_00538204, 0, 0, 1);
     } else {
-        sceGsSetDefDBuff(D_0055C230, 0, D_00538200, D_00538204 / 2, 0, 0, 1);
+        sceGsSetDefDBuff(cMoviePlayer_db, 0, D_00538200, D_00538204 / 2, 0, 0, 1);
     }
     FlushCache(0);
     *(volatile unsigned int*)0x1000E000 |= 3;
@@ -1123,13 +1123,13 @@ int cMoviePlayer_Init(Sys8450* s)
         break;
     }
     sceMpegInit();
-    videoDecCreate(D_0055C480, s->f18, 0x1CA200, s->f38, s->f10, 0x100, s->f48, 0x200);
-    audioDecCreate(D_0055C540, s->f20, 0xC000, n);
-    videoDecSetStream(D_0055C480, 0, 0, cMoviePlayer_VideoCallback, s->f30);
+    videoDecCreate(cMoviePlayer_videoDec, s->f18, 0x1CA200, s->f38, s->f10, 0x100, s->f48, 0x200);
+    audioDecCreate(cMoviePlayer_audioDec, s->f20, 0xC000, n);
+    videoDecSetStream(cMoviePlayer_videoDec, 0, 0, cMoviePlayer_VideoCallback, s->f30);
     if (s->f236) {
-        videoDecSetStream(D_0055C480, (unsigned char)n, D_0055C750, cMoviePlayer_PcmCallback, s->f30);
+        videoDecSetStream(cMoviePlayer_videoDec, (unsigned char)n, D_0055C750, cMoviePlayer_PcmCallback, s->f30);
     }
-    voBufCreate(D_0055C460, (s->f0 & 0x0FFFFFFF) | 0x20000000, s->f8, 2);
+    voBufCreate(cMoviePlayer_voBuf, (s->f0 & 0x0FFFFFFF) | 0x20000000, s->f8, 2);
     tp.entry = cMoviePlayer_DefMain;
     tp.stack = s->f28;
     tp.stackSize = 0x800;
@@ -1145,7 +1145,7 @@ int cMoviePlayer_Init(Sys8450* s)
     tp.gpReg = D_004E9B70;
     tp.option = 0;
     s->f50 = CreateThread(&tp);
-    StartThread(s->f50, D_0055C480);
+    StartThread(s->f50, cMoviePlayer_videoDec);
     sceGsSyncVCallback(vblankHandler);
     D_0055C530 = AddDmacHandler(2, handler_endimage, 0);
     EnableDmac(2);
@@ -1159,8 +1159,8 @@ int cMoviePlayer_Init(Sys8450* s)
     cFileMan_dtor(&obj, -1);
 #endif
 }
-#undef D_0055C540 /* merge_units */
-#undef D_0055C740 /* merge_units */
+#undef cMoviePlayer_audioDec /* merge_units */
+#undef cMoviePlayer_isProScan /* merge_units */
 static inline void merge_flush_func_003F8450(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F8450 */

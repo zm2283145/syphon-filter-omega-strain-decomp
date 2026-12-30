@@ -14,17 +14,17 @@ extern void cNetThrowStarMsg_GetMsgId();
 extern void cNetThrowStarMsg_Pack();
 extern void cNetThrowStarMsg_dtor();
 
-void *D_004DA8D0[8] = {
+void *cNetThrowStarMsg___vt[8] = {
     0, 0, &cNetThrowStarMsg_dtor, &cNetThrowStarMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetThrowStarMsg_Pack, &cNetThrowStarMsg_GetMsgId,
 };
 
-void *D_004DA8F0[8] = {
+void *cNetMeleeAttackMsg___vt[8] = {
     0, 0, &cNetMeleeAttackMsg_dtor, &cNetMeleeAttackMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetMeleeAttackMsg_Pack, &cNetMeleeAttackMsg_GetMsgId,
 };
 
-void *D_004DA910[8] = {
+void *nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable[8] = {
     0, 0, &cCharActionMsg_ObjectId_AnimName_Scalar_Bool_dtor, &cCharActionMsg_ObjectId_AnimName_Scalar_Bool_Clone,
     &cCharActionMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

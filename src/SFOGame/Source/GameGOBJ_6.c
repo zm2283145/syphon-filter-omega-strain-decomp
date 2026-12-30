@@ -61,8 +61,8 @@ struct Handle { int a, b; };
 struct It { Obj** p; };
 struct Vec;
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 extern char D_0051EE68[];
 extern char D_004DE130[];
 extern char D_004DAEB0[];
@@ -71,7 +71,7 @@ extern void* g_TremorList;
 extern float D_0048A9A0;
 extern float D_0048A9A8;
 extern float D_0048A9B0;
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void* cMessage_dtor(void* m, short flags);
 
@@ -152,8 +152,8 @@ static inline bool Eq(It* a, It* b) { Obj** e = b->p; return a->p == e; }
 static inline bool Ne(It* a, It* b) { return !Eq(a, b); }
 static inline bool Standing(Obj* o) { bool r = false; if (o->b2D && o->b2C) r = true; return r; }
 static inline bool Alive(Obj* o) { bool r = false; if (Standing(o) && ((o->b2E != 0) ^ 1)) r = true; return r; }
-static inline bool DeadOk(void) { unsigned char r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
-static inline int HumanKey(void) { int* p = &g_HumanActorClassKey; return *p; }
+static inline bool DeadOk(void) { unsigned char r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else r = true; return r; }
+static inline int HumanKey(void) { int* p = &cHuman_mSubclassId; return *p; }
 static inline void GetBegin(It* o, Vec* v) { It tb; cArray_cGOBJPtr_Begin(&tb, v); cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(o, &tb); }
 static inline void GetEnd(It* o, Vec* v) { It te; cArray_cGOBJPtr_End(&te, v); cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(o, &te); }
 /* the extra inline level orders the iterator temps like retail */
@@ -162,7 +162,7 @@ static inline void GetEnd2(It* o, Vec* v) { GetEnd(o, v); }
 #pragma opt_rotateloops off
 extern "C" void Blast_Prepare(Obj* obj, int dmg, float fdmg, float r0, float r1, unsigned char flag, V* at, unsigned char skipHumans, int quiet)
 {
-    if (g_IsMultiplayer && !quiet) {
+    if (cDME_m_bIsMultiplayer && !quiet) {
         BlastMsg msg;
         BlastMsg* p = &msg;
         Ref* r = &obj->ref;
@@ -262,7 +262,7 @@ static inline void merge_flush_func_0021A7A0(void) {} /* merge_units */
 
 #include "gobj_types.h"
 
-extern char D_004D9DE0[];
+extern char cCBData_vtable[];
 
 Rec0C* cSafePtr_cGOBJ_ctor_void(Rec0C* r) {
     *(int*)&r->unk4 = -2;
@@ -271,7 +271,7 @@ Rec0C* cSafePtr_cGOBJ_ctor_void(Rec0C* r) {
 }
 
 Rec0C* cCBData_ctor(Rec0C* r, int a1, int a2, int a3) {
-    r->unk8 = D_004D9DE0;
+    r->unk8 = cCBData_vtable;
     r->unk4 = a2;
     r->unk0 = a1;
     r->unk5 = a3;
@@ -360,14 +360,14 @@ public:
 };
 typedef struct C1Obj_21A9 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9** ch; } C1Obj_21A9;
 #if 0 /* merge_units */
-extern "C" unsigned char g_IsMultiplayer;
+extern "C" unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 
 
-extern "C" char g_cDisableMsgClass[];
-extern "C" char D_004E0860[];
+extern "C" char nMSGLIB_cDisableMsg_mName[];
+extern "C" char nMSGLIB_cDisableMsg_vtable[];
 #if 0 /* merge_units */
 extern "C" void cMessage_ctor_cMessageNameR(C1Msg_21A9* m, void* type);
 #endif /* merge_units */
@@ -384,14 +384,14 @@ extern "C" void* cMessage_dtor(void* m, short flags);
 extern "C" void cGameGOBJ_Disable(C1Obj_21A9* o)
 {
     int i;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         C1Msg_21A9 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
-        msg.vtbl = D_004E0860;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
+        msg.vtbl = nMSGLIB_cDisableMsg_vtable;
         msg.id = -1;
         msg.size = 0x40;
         cDisableMsg_SendDisabled(&msg, o->target, -1);
-        msg.vtbl = D_004E0860;
+        msg.vtbl = nMSGLIB_cDisableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     o->flag = 0;
@@ -409,7 +409,7 @@ extern "C" void cGameGOBJ_Disable(C1Obj_21A9* o)
         o->ch[i]->Reset(-1);
 #endif
 }
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 static inline void merge_flush_func_0021A940(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -456,8 +456,8 @@ public:
     virtual void Reset(int arg);
 };
 typedef struct C1Obj_21A9_0021AA20 { char p0[0x10]; int target; char p14[0x2C - 0x14]; unsigned char flag; char p2d[0x78 - 0x2D]; int n; C1Ch_21A9_0021AA20** ch; } C1Obj_21A9_0021AA20;
-extern "C" char g_cEnableMsgClass[];
-extern "C" char D_004E0880[];
+extern "C" char nMSGLIB_cEnableMsg_mName[];
+extern "C" char nMSGLIB_cEnableMsg_vtable[];
 extern "C" void cEnableMsg_SendEnabled(C1Msg_21A9* m, int target);
 
 
@@ -465,14 +465,14 @@ extern "C" void cEnableMsg_SendEnabled(C1Msg_21A9* m, int target);
 extern "C" void cGameGOBJ_Enable(C1Obj_21A9_0021AA20* o)
 {
     int i;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         C1Msg_21A9 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cEnableMsgClass);
-        msg.vtbl = D_004E0880;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cEnableMsg_mName);
+        msg.vtbl = nMSGLIB_cEnableMsg_vtable;
         msg.id = -1;
         msg.size = 0x40;
         cEnableMsg_SendEnabled(&msg, o->target);
-        msg.vtbl = D_004E0880;
+        msg.vtbl = nMSGLIB_cEnableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     o->flag = 1;
@@ -531,7 +531,7 @@ struct Path {
 
 typedef struct cPathedGOBJ { char pad[0x64]; Path* path; /* +0x64 */ } cPathedGOBJ;
 
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 extern "C" void cGOBJ_Deactivate(cPathedGOBJ* self, void* arg);
 #if 0 /* merge_units */
 extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ* obj);
@@ -544,13 +544,13 @@ namespace mu_func_0021ABC0 { extern "C" void cTargetManager_RemoveGobj(void* lis
 
 
 
-/* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(g_TargetVisMgr, self). */
+/* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(gTargetManager, self). */
 extern "C" void cGameGOBJ_Deactivate(cPathedGOBJ* self, void* arg)
 {
     if (self->path)
         self->path->Method60();
     cGOBJ_Deactivate(self, arg);
-    cTargetManager_RemoveGobj(g_TargetVisMgr, self);
+    cTargetManager_RemoveGobj(gTargetManager, self);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cTargetManager_RemoveGobj /* merge_units */
@@ -891,11 +891,11 @@ struct VUM_21ADD0 {
     GObj_21ADD0* owner;
 };
 extern "C" {
-extern char g_GameGobjClassWord[];
+extern char cGameGOBJ_mSubclassId[];
 extern char D_004A4638[];
 extern char D_004A4640[];
 extern char D_0049C088[];
-extern char g_Game[];
+extern char gGameSystem[];
 void cGOBJ_ctor(GObj_21ADD0* o, int* id, int kind, void* info);
 void std_vector_cGOBJPtr_ctor_void(Rel_21ADD0* r);
 #if 0 /* merge_units */
@@ -963,12 +963,12 @@ static inline void* New_21ADD0(int size, char* file, int line)
 static inline int ObjId_21ADD0(void)
 {
     int id;
-    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         id = NetLocalId();
     } else {
         int tmp;
-        NetGetPeerToPeerHostClientIndex(D_005721A8, &tmp);
+        NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &tmp);
         id = tmp;
     }
     return id;
@@ -983,7 +983,7 @@ static inline Name_21ADD0* NewName_21ADD0(void)
     }
     return p;
 }
-static inline int IsAuth_21ADD0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth_21ADD0(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" GObj_21ADD0* cGameGOBJ_ctor(GObj_21ADD0* self, int arg, Reader_21ADD0* r, int kind)
 {
     int got;
@@ -1005,7 +1005,7 @@ extern "C" GObj_21ADD0* cGameGOBJ_ctor(GObj_21ADD0* self, int arg, Reader_21ADD0
     int i;
     int j;
     gid = -1;
-    cGOBJ_ctor(self, &gid, 0xF, g_GameGobjClassWord);
+    cGOBJ_ctor(self, &gid, 0xF, cGameGOBJ_mSubclassId);
     *(void**)self = ((char*)D_004DB4C0);
     {
         RelFlag_21ADD0* rf = &self->r74;
@@ -1069,7 +1069,7 @@ self->name18 = NewName_21ADD0();
     if (self->b60 && cFileMan_Open(&e) == 0) {
         unsigned char have;
         got = 0;
-        have = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, s, &got);
+        have = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, s, &got);
         {
             VUM_21ADD0* v = (VUM_21ADD0*)New_21ADD0(0x1F4, D_004A4550, 0xBC);
             if (v) {
@@ -1080,7 +1080,7 @@ self->name18 = NewName_21ADD0();
         }
         self->vum->owner = self;
         if (!have)
-            cGameSystem_AddVUMGOBJ(g_Game, self->vum, s, 0);
+            cGameSystem_AddVUMGOBJ(gGameSystem, self->vum, s, 0);
         ld.a = &e;
         ld.b = &e;
         ld.c = got;
@@ -1107,7 +1107,7 @@ self->name18 = NewName_21ADD0();
         }
     }
     self->f6C = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (!IsAuth_21ADD0())
             self->b14 = 0;
         int id = self->id10;
@@ -1156,12 +1156,12 @@ typedef struct TriggerEventMsg {
     int source;     /* 0x30 */
 } TriggerEventMsg;
 
-extern int g_TriggerMsgKey;
+extern int cGOBJTriggerEventMsg_mName;
 #if 0 /* merge_units */
-extern int D_004DAF10;
+extern int cGOBJTriggerEventMsg_vtable;
 #endif /* merge_units */
-extern char D_004DAF10 []; /* merge_units */
-#define D_004DAF10 (*(int*)&D_004DAF10) /* merge_units */
+extern char cGOBJTriggerEventMsg_vtable []; /* merge_units */
+#define cGOBJTriggerEventMsg_vtable (*(int*)&cGOBJTriggerEventMsg_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1172,8 +1172,8 @@ extern void cMessage_ctor_cMessageNameR(TriggerEventMsg*, void*);
 
 /* Constructor: cGOBJTriggerEventMsg(event, param, source, other). */
 TriggerEventMsg* cGOBJTriggerEventMsg_ctor(TriggerEventMsg* m, int event, int param, Gobj* source, Gobj* other) { extern void cMessage_ctor_cMessageNameR(TriggerEventMsg*, void*); /* merge_units */
-    cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);
-    m->vtable = &D_004DAF10;
+    cMessage_ctor_cMessageNameR(m, &cGOBJTriggerEventMsg_mName);
+    m->vtable = &cGOBJTriggerEventMsg_vtable;
     m->event = event;
     m->param = param;
     m->source = source != 0 ? source->handle : 0;
@@ -1181,7 +1181,7 @@ TriggerEventMsg* cGOBJTriggerEventMsg_ctor(TriggerEventMsg* m, int event, int pa
     return m;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DAF10 /* merge_units */
+#undef cGOBJTriggerEventMsg_vtable /* merge_units */
 static inline void merge_flush_func_0021B790(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021B790 */
@@ -1210,7 +1210,7 @@ extern "C" Obj0021B830* cDamageCallback_dtor(Obj0021B830* self, short deleteFlag
     if (self) {
         self->vtable = D_004DAEB0;
         if (self)
-            self->vtable = D_004D9DE0;
+            self->vtable = cCBData_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }
@@ -1274,14 +1274,14 @@ static inline void merge_flush_func_0021B890(void) {} /* merge_units */
 #pragma cplusplus on
 
 
-extern "C" char D_004DAED0[];
+extern "C" char cElevatorNotice_vtable[];
 
 struct Msg_0021B970 : ClonedMessageBase {
     int a24;
     int a28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DAED0; p->a24 = s->a24; p->a28 = s->a28;
+#define CLONE_BODY(p, s) p->vtable = cElevatorNotice_vtable; p->a24 = s->a24; p->a28 = s->a28;
 
 extern "C" {
 #if REGION_PAL || REGION_KOR
@@ -1308,7 +1308,7 @@ static inline void merge_flush_func_0021B970(void) {} /* merge_units */
 #pragma cplusplus on
 
 
-extern "C" void* const D_004DAEF0[];
+extern "C" void* const cNetLockElevatorMsg_vtable[];
 
 struct Msg_0021BA80 : ClonedMessageBase {
     int a24;
@@ -1316,7 +1316,7 @@ struct Msg_0021BA80 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAEF0); p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = ((char*)cNetLockElevatorMsg_vtable); p->a24 = s->a24; p->b28 = s->b28;
 
 extern "C" {
 char D_004A4A28[] = GAME_GOBJ_HEADER;
@@ -1332,9 +1332,9 @@ static inline void merge_flush_func_0021BA80(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DAF10[];
+extern "C" char cGOBJTriggerEventMsg_vtable[];
 #endif /* merge_units */
-#define D_004DAF10 (*(char (*)[])&D_004DAF10) /* merge_units */
+#define cGOBJTriggerEventMsg_vtable (*(char (*)[])&cGOBJTriggerEventMsg_vtable) /* merge_units */
 
 
 
@@ -1347,7 +1347,7 @@ struct Msg_0021BB90 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DAF10; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;
+#define CLONE_BODY(p, s) p->vtable = cGOBJTriggerEventMsg_vtable; p->a24 = s->a24; p->a28 = s->a28; p->a2C = s->a2C; p->a30 = s->a30;
 
 extern "C" {
 char D_004A4A38[] = GAME_GOBJ_HEADER;
@@ -1355,7 +1355,7 @@ char D_004A4A38[] = GAME_GOBJ_HEADER;
 }
 DEFINE_MESSAGE_CLONE(cGOBJTriggerEventMsg_Clone, Msg_0021BB90, 52, D_004A4A38, 112, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DAF10 /* merge_units */
+#undef cGOBJTriggerEventMsg_vtable /* merge_units */
 static inline void merge_flush_func_0021BB90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021BB90 */
@@ -1474,7 +1474,7 @@ static inline void merge_flush_func_0021BD90(void) {} /* merge_units */
 #include "vtable_member_base_dtor.h"
 
 namespace mu_func_0021BDD0 { /* merge_units */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(cInteractGOBJ_dtor, D_004DB160, 0x98, std_vector_cGameGOBJPtr_dtor, cGameGOBJ_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(cInteractGOBJ_dtor, cInteractGOBJ_vtable, 0x98, std_vector_cGameGOBJPtr_dtor, cGameGOBJ_dtor)
 } /* merge_units */
 #define cInteractGOBJ_dtor mu_func_0021BDD0::cInteractGOBJ_dtor /* merge_units */
 #define cGameGOBJ_dtor mu_func_0021BDD0::cGameGOBJ_dtor /* merge_units */
@@ -1506,7 +1506,7 @@ static inline void merge_flush_func_0021BE50(void) {} /* merge_units */
 #pragma cplusplus on
 
 namespace mu_func_0021BE60 { /* merge_units */
-DEFINE_VTABLE_BASE_DTOR(cFacingGOBJ_dtor, D_004DB3A0, cGameGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cFacingGOBJ_dtor, cFacingGOBJ_vtable, cGameGOBJ_dtor)
 } /* merge_units */
 #define cFacingGOBJ_dtor mu_func_0021BE60::cFacingGOBJ_dtor /* merge_units */
 #define cGameGOBJ_dtor mu_func_0021BE60::cGameGOBJ_dtor /* merge_units */

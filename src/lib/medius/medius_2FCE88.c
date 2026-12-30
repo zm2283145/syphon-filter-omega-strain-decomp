@@ -7,7 +7,7 @@
 /* merge_units: begin func_002FCE88 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
 extern unsigned char D_004908EC;
-extern int D_004908F8;
+extern int gpScratchBuffer;
 extern int rt_msg_client_get_connection(int, void **);
 extern int rt_circ_buf_get_used(void*, unsigned int*);
 extern int rt_msg_client_set_scratch_buf_min_size(unsigned int);
@@ -35,8 +35,8 @@ int rt_msg_client_idisconnect(unsigned short id)
             if (q != 0 && rt_circ_buf_get_used((char *)q + 0x68, &x) == 0) {
                 if (x != 0) {
                     rt_msg_client_set_scratch_buf_min_size(x);
-                    if (rt_circ_buf_copy(D_004908F8, (char *)q + 0x68, x) == 0)
-                        rt_msg_client_send_buffer(q, D_004908F8, x, 10000);
+                    if (rt_circ_buf_copy(gpScratchBuffer, (char *)q + 0x68, x) == 0)
+                        rt_msg_client_send_buffer(q, gpScratchBuffer, x, 10000);
                 }
                 rt_msg_client_change_state(c, 9);
                 rt_msg_client_send_disconnect(q);
@@ -56,7 +56,7 @@ int rt_msg_client_idisconnect(unsigned short id)
 /* merge_units: end func_002FCE88 */
 
 /* merge_units: begin func_002FCFE8 */
-extern unsigned short D_004908F0;
+extern unsigned short gnConnectionArraySize;
 extern int rt_msg_client_is_valid_connection_id(unsigned short);
 extern int rt_msg_client_idisconnect(unsigned short);
 int rt_msg_client_idisconnect_all(void)
@@ -64,7 +64,7 @@ int rt_msg_client_idisconnect_all(void)
     unsigned int i = 0;
     int r;
     if (D_004908EC != 1) return 5;
-    for (; i < D_004908F0; i++) {
+    for (; i < gnConnectionArraySize; i++) {
         if (rt_msg_client_is_valid_connection_id(i) == 1) {
             r = rt_msg_client_idisconnect(i);
             if (r) return r;

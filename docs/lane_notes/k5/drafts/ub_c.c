@@ -68,7 +68,7 @@ struct cTexture {
 };
 
 extern "C" {
-extern char D_00537F80[];
+extern char gDmaMan[];
 u64_t* cDmaMan_BeginChain_eDmaChannel_int(void* dm, int chan, int size);
 void cDmaMan_EndChain_int_ulongP(void* dm, int chan, u64_t* end);
 void cTexture_UploadBoth(cTexture* self, unsigned int texAddr, unsigned int clutAddr);
@@ -143,13 +143,13 @@ void cTexture_UploadBoth(cTexture* self, unsigned int texAddr, unsigned int clut
             dataPtr++;
         }
         bothSize = self->info->imageDmaSize + self->info->mapDmaSize;
-        gif = cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 2, bothSize);
+        gif = cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 2, bothSize);
         R(0x1000D020) = bothSize >> 4;
         R(0x1000D080) = (unsigned int)data;
         R(0x1000D010) = (unsigned int)gif & 0x0FFFFFFF;
         R(0x1000D000) = 0x100;
         asm volatile ("sync");
         gif += bothSize >> 3;
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 2, gif);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 2, gif);
     }
 }

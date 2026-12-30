@@ -56,11 +56,11 @@ struct Path {
 struct Msg { void* vt; char pad[0x20]; unsigned char kind; char pad25[3]; int id; char pad2c[4]; };
 struct Msg2 { void* vt; char pad[0x28]; int ids[3]; float f38; float f3C; float f40; char pad44[0xC]; };
 extern "C" {
-extern char D_004ED9B8[];
-extern void* const D_004D9760[];
-extern char D_0051F0C0[];
-extern char D_004DE510[];
-extern unsigned char g_IsMultiplayer;
+extern char nMSGGAME_cPathMessage_name[];
+extern void* const nMSGGAME_cPathMessage_vtable[];
+extern char nMSGGAME_cNetPathMsg_mName[];
+extern char nMSGGAME_cNetPathMsg_vtable[];
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 PNode* cAIPathData_GetNode(int id);
 #endif /* merge_units */
@@ -127,8 +127,8 @@ namespace mu_func_00160220 { extern "C" void cNetPathMsg_SendPath(Msg2* m, int a
 
 }
 static inline void Push(Route* r, int v) { r->nodes[r->count] = v; r->count++; }
-static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = kind; m->id = id; }
-static inline void Destroy(Msg* loc) { loc->vt = ((char*)D_004D9760); cMessage_dtor(loc, 0); }
+static inline void Construct(Msg* m, unsigned char kind, int id) { cMessage_ctor_cMessageNameR(m, nMSGGAME_cPathMessage_name); m->vt = ((char*)nMSGGAME_cPathMessage_vtable); m->kind = kind; m->id = id; }
+static inline void Destroy(Msg* loc) { loc->vt = ((char*)nMSGGAME_cPathMessage_vtable); cMessage_dtor(loc, 0); }
 static inline void Notify(Path* p, unsigned char kind, int id)
 {
     Msg msg;
@@ -198,7 +198,7 @@ extern "C" void cPathNavigator_Update(Path* self)
             Notify5(self, 5);
             self->held = !cPathNavigator_StartPathSegment_int(self, next);
             self->f5C = cAIPathData_GetNode(self->seg)->f7C;
-            if (g_IsMultiplayer && self->actor->f14) {
+            if (cDME_m_bIsMultiplayer && self->actor->f14) {
                 Route* r = self->route;
                 if (r->nodes) {
                     r->count = 0;
@@ -209,15 +209,15 @@ extern "C" void cPathNavigator_Update(Path* self)
                         Msg2 m2;
                         Msg2* m = &m2;
                         int i;
-                        cMessage_ctor_cMessageNameR(m, D_0051F0C0);
-                        m->vt = D_004DE510;
+                        cMessage_ctor_cMessageNameR(m, nMSGGAME_cNetPathMsg_mName);
+                        m->vt = nMSGGAME_cNetPathMsg_vtable;
                         m->f38 = -1.0f;
                         m->f3C = -1.0f;
                         m->f40 = -1.0f;
                         for (i = 0; i != 2; i++)
                             m->ids[i] = -1;
                         cNetPathMsg_SendPath(&m2, self->actor->f10, self->route);
-                        m2.vt = D_004DE510;
+                        m2.vt = nMSGGAME_cNetPathMsg_vtable;
                         cMessage_dtor(&m2, 0);
                     }
                 }
@@ -249,7 +249,7 @@ static inline void merge_flush_func_00160220(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cNetPathMsg_dtor, D_004DE510, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetPathMsg_dtor, nMSGGAME_cNetPathMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001606C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001606C0 */
@@ -500,12 +500,12 @@ static inline RsActor* Root(RsActor* a) { RsActor* o = a->owner; return o == 0 ?
 static inline void Notify_00160A00(RsPath* p, unsigned char kind, int id)
 {
     RsMsg m;
-    cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
-    m.vt = ((char*)D_004D9760);
+    cMessage_ctor_cMessageNameR(&m, nMSGGAME_cPathMessage_name);
+    m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
     m.kind = kind;
     m.id = id;
     QueueMessage_cMessageR_cSystemP_int(&m, Root(p->actor), 0);
-    m.vt = ((char*)D_004D9760);
+    m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
     cMessage_dtor(&m, 0);
 }
 extern "C" unsigned char cPathNavigator_NextPathSegment(RsPath* p)
@@ -614,7 +614,7 @@ struct CxStartRoute{char pad[0x10];int type;char pad14[0xC];int*nodes;int unknow
 struct CxStartPath{char pad[0x48];int remaining;int node;int segB;int segA;int type;int unknown;unsigned long long hold:1;unsigned long long flag1:1;unsigned long long flag2:1;unsigned long long stopped:1;unsigned long long rest:4;char pad64[0xC];CxStartActor*actor;CxStartRoute*route;};
 struct CxStartMsg{void*vt;char pad[0x28];int a,b;int unk34;float x,y,z;};
 extern "C" {
-extern char D_0051F0C0[],D_004DE510[];
+extern char nMSGGAME_cNetPathMsg_mName[],nMSGGAME_cNetPathMsg_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(CxStartMsg*,void*);
 #endif /* merge_units */
@@ -649,11 +649,11 @@ namespace mu_func_00160CE0 { extern "C" int cPathNavigator_NextPathSegment(CxSta
 
 
 }
-static inline void CxStart_Construct(CxStartMsg*m,CxStartMsg*loc){cMessage_ctor_cMessageNameR(m,D_0051F0C0);loc->x=-1.0f;loc->vt=D_004DE510;loc->y=-1.0f;loc->z=-1.0f;m->a=-1;m->b=-1;}
-static inline void CxStart_Destroy(CxStartMsg*m,CxStartMsg*loc){loc->vt=D_004DE510;cMessage_dtor(m,0);}
+static inline void CxStart_Construct(CxStartMsg*m,CxStartMsg*loc){cMessage_ctor_cMessageNameR(m,nMSGGAME_cNetPathMsg_mName);loc->x=-1.0f;loc->vt=nMSGGAME_cNetPathMsg_vtable;loc->y=-1.0f;loc->z=-1.0f;m->a=-1;m->b=-1;}
+static inline void CxStart_Destroy(CxStartMsg*m,CxStartMsg*loc){loc->vt=nMSGGAME_cNetPathMsg_vtable;cMessage_dtor(m,0);}
 #pragma opt_propagation off
 extern "C" int cPathNavigator_NewPath(CxStartPath*self){
- if(g_IsMultiplayer && self->actor->networked){CxStartMsg msg;CxStartMsg*m=&msg;CxStart_Construct(m,&msg);cNetPathMsg_SendPath(m,self->actor->id,self->route);CxStart_Destroy(m,&msg);}
+ if(cDME_m_bIsMultiplayer && self->actor->networked){CxStartMsg msg;CxStartMsg*m=&msg;CxStart_Construct(m,&msg);cNetPathMsg_SendPath(m,self->actor->id,self->route);CxStart_Destroy(m,&msg);}
  if(self->hold){self->hold=0;cPathNavigator_SetNodeIndex(self,-1);}
  self->remaining=self->route->count;
  int n=self->remaining;
@@ -736,8 +736,8 @@ public:
     Actor_00160F60* owner;
 };
 extern "C" {
-extern char g_Game[];
-extern char g_NpcRouteMgr[];
+extern char gGameSystem[];
+extern char cPathSystem_name[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, void* file, int line);
 #endif /* merge_units */
@@ -869,7 +869,7 @@ extern "C" void cPathNavigator_Activate(Path_00160F60* self)
     Route_00160F60* r = self->route;
     r->Reserve();
     if (r->x14 >= 0)
-        cPathSystem_RestorePath(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), r->x14, r->x18, r);
+        cPathSystem_RestorePath(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), r->x14, r->x18, r);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Allocate /* merge_units */
@@ -1117,7 +1117,7 @@ extern "C" void cPathTransfer_Put(void* src, S_14C0* self)
         self->buf = p;
     }
     if (self->id >= 0)
-        cPathSystem_RestorePath(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), self->id, self->arg, self);
+        cPathSystem_RestorePath(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), self->id, self->arg, self);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Allocate /* merge_units */
@@ -1415,24 +1415,24 @@ extern "C" unsigned char cNodeRequest_Update(Pt1SnSelf* self)
         self->reported = 1;
         b = self->target2;
         a = self->target;
-        cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
+        cMessage_ctor_cMessageNameR(&m, nMSGGAME_cPathMessage_name);
         m.node = a;
         m.node2 = b;
-        m.vt = ((char*)D_004D9760);
+        m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
         m.found = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, Pt1Sn_Owner(self), 1);
-        m.vt = ((char*)D_004D9760);
+        m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
         cMessage_dtor(&m, 0);
         done = 1;
     } else if (!self->count) {
         Pt1SnMsg m;
         self->reported = 1;
-        cMessage_ctor_cMessageNameR(&m, D_004ED9B8);
-        m.vt = ((char*)D_004D9760);
+        cMessage_ctor_cMessageNameR(&m, nMSGGAME_cPathMessage_name);
+        m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
         m.found = 1;
         m.node = -1;
         QueueMessage_cMessageR_cSystemP_int(&m, Pt1Sn_Owner(self), 1);
-        m.vt = ((char*)D_004D9760);
+        m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
         cMessage_dtor(&m, 0);
         done = 1;
     }
@@ -1458,7 +1458,7 @@ struct Node_1BC0 { char pad[0x64]; unsigned int flags; };
 struct List_1BC0 { char pad[8]; Node_1BC0** items; };
 struct Route_1BC0 { char pad0[0x450]; V_00161BC0 pos; char pad460[0x482 - 0x460]; unsigned char crouch; };
 extern "C" {
-extern char D_004D9180[], g_Game[], g_LosRequestMsgClass[], g_LosCheckService[], g_NpcRouteMgr[];
+extern char cLosRequestMessage_vtable[], gGameSystem[], cLosRequestMessage_mName[], cLosManager_cCollisionModelList_Game_mSystemName[], cPathSystem_name[];
 #if 0 /* merge_units */
 extern List_1BC0* D_004FFBE0;
 #endif /* merge_units */
@@ -1467,10 +1467,10 @@ extern char D_004FFBE0 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern unsigned char D_004ED9D0;
+extern unsigned char losRequestMode;
 #endif /* merge_units */
-extern char D_004ED9D0 []; /* merge_units */
-#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+extern char losRequestMode []; /* merge_units */
+#define losRequestMode (*(unsigned char*)&losRequestMode) /* merge_units */
 
 void cMessage_ctor_cMessageNameR(void*, void*);
 
@@ -1503,28 +1503,28 @@ struct MsgB {
 };
 struct MsgLos : MsgB {
     void* a24; void* a28; int a2C; V_00161BC0 pos; V_00161BC0 dir; int a50; int a54; int n; unsigned char b5C;
-    MsgLos(void* s, void* u, const V_00161BC0& p, const V_00161BC0& d) : MsgB(g_LosRequestMsgClass) {
-        vtable = D_004D9180; a24 = s; a28 = u; a2C = 0; V_00161BC0* dp = &pos; Q16(dp, &p); dir = d; a50 = 0; a54 = 0; n = 4; b5C = 2; pos.w = 1.0f; dir.w = 0.0f; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgLos() { vtable = D_004D9180; }
+    MsgLos(void* s, void* u, const V_00161BC0& p, const V_00161BC0& d) : MsgB(cLosRequestMessage_mName) {
+        vtable = cLosRequestMessage_vtable; a24 = s; a28 = u; a2C = 0; V_00161BC0* dp = &pos; Q16(dp, &p); dir = d; a50 = 0; a54 = 0; n = 4; b5C = 2; pos.w = 1.0f; dir.w = 0.0f; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgLos() { vtable = cLosRequestMessage_vtable; }
 } __attribute__((aligned(16)));
 void cNodeRequest_SendLOSRequest(Route_1BC0* r, int idx, unsigned int mask)
 {
     V_00161BC0 p = r->pos;
     if (!r->crouch) p.z += 4.5f;
     else p.z += 2.6f;
-    Svc* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+    Svc* svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
     Node_1BC0* n = D_004FFBE0->items[idx];
     V_00161BC0 t = cNode_GetLoc(n);
     VSub_00161BC0(&t, &t, &r->pos);
     if (mask & n->flags & 4) t.z -= 3.0f;
     {
-        MsgLos m(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), (char*)r + 8, p, t);
+        MsgLos m(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), (char*)r + 8, p, t);
         svc->Post(&m);
     }
-    D_004ED9D0 = 1;
+    losRequestMode = 1;
 }
 #undef D_004FFBE0 /* merge_units */
-#undef D_004ED9D0 /* merge_units */
+#undef losRequestMode /* merge_units */
 #undef cSystemContainer_GetSystem /* merge_units */
 #undef cNode_GetLoc /* merge_units */
 static inline void merge_flush_func_00161BC0(void) {} /* merge_units */
@@ -1695,10 +1695,10 @@ static inline void merge_flush_func_00162010(void) {} /* merge_units */
 namespace mu_func_00162080 { extern "C" Svc* cSystemContainer_GetSystem(void*, void*); } /* merge_units */
 #pragma pop /* merge_units */
 #define cSystemContainer_GetSystem mu_func_00162080::cSystemContainer_GetSystem /* merge_units */
-#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+#define losRequestMode (*(unsigned char*)&losRequestMode) /* merge_units */
 /* 00162080 cPathRequest::Update() (path.cc), rebuilt from the prototype DWARF/.line data.
- * Statics: D_004EA798 cellPoolIndex, D_004EA7B0 cellPool, D_004ED9F0 nodeRequest, D_004EE010 destinationNodeList,
- * D_004ED9D0 losRequestMode. Message temporaries are C++ classes with weak inline destructors (.dtors_drop). */
+ * Statics: cPathRequest_cellPoolIndex cellPoolIndex, cPathRequest_cellPool cellPool, cPathRequest_nodeRequest nodeRequest, cPathRequest_destinationNodeList destinationNodeList,
+ * losRequestMode losRequestMode. Message temporaries are C++ classes with weak inline destructors (.dtors_drop). */
 #pragma cplusplus on
 #pragma inline_depth(8)
 #pragma enumsalwaysint off
@@ -1787,27 +1787,27 @@ struct cPathCell;
 struct cPriorityQueue;
 struct cNode;
 extern "C" {
-extern int D_004EA798;
+extern int cPathRequest_cellPoolIndex;
 #if 0 /* merge_units */
-extern cPathCell D_004EA7B0[];
+extern cPathCell cPathRequest_cellPool[];
 #endif /* merge_units */
-extern char D_004EA7B0 []; /* merge_units */
-#define D_004EA7B0 (*(cPathCell (*)[])&D_004EA7B0) /* merge_units */
+extern char cPathRequest_cellPool []; /* merge_units */
+#define cPathRequest_cellPool (*(cPathCell (*)[])&cPathRequest_cellPool) /* merge_units */
 
 #if 0 /* merge_units */
-extern cNodeRequest D_004ED9F0;
+extern cNodeRequest cPathRequest_nodeRequest;
 #endif /* merge_units */
-extern char D_004ED9F0 []; /* merge_units */
-#define D_004ED9F0 (*(cNodeRequest*)&D_004ED9F0) /* merge_units */
+extern char cPathRequest_nodeRequest []; /* merge_units */
+#define cPathRequest_nodeRequest (*(cNodeRequest*)&cPathRequest_nodeRequest) /* merge_units */
 
 #if 0 /* merge_units */
-extern cDestList D_004EE010;
+extern cDestList cPathRequest_destinationNodeList;
 #endif /* merge_units */
-extern char D_004EE010 []; /* merge_units */
-#define D_004EE010 (*(cDestList*)&D_004EE010) /* merge_units */
+extern char cPathRequest_destinationNodeList []; /* merge_units */
+#define cPathRequest_destinationNodeList (*(cDestList*)&cPathRequest_destinationNodeList) /* merge_units */
 
-extern char g_Game[], g_LosCheckService[], g_NpcRouteMgr[];
-extern char g_LosRequestMsgClass[]; extern char D_004D9180[]; 
+extern char gGameSystem[], cLosManager_cCollisionModelList_Game_mSystemName[], cPathSystem_name[];
+extern char cLosRequestMessage_mName[]; extern char cLosRequestMessage_vtable[]; 
 extern const int D_00489FF8;
 extern float g_LevelFarDistance;
 #if 0 /* merge_units */
@@ -2015,9 +2015,9 @@ struct cLosRequestMessage : cMessage {
     int mIgnoreFlags;
     eRequestPriority mPriority;
     cLosRequestMessage(void* req, int* handle, void* result, const cVector& start, const cVector& vec, cGOBJ* e0, cGOBJ* e1, int flags, eRequestPriority prio)
-        : cMessage(g_LosRequestMsgClass)
+        : cMessage(cLosRequestMessage_mName)
     {
-        vt = D_004D9180;
+        vt = cLosRequestMessage_vtable;
         mRequester = req;
         mReturnHandle = handle;
         mResult = result;
@@ -2030,14 +2030,14 @@ struct cLosRequestMessage : cMessage {
         mLosStartPoint.w = 1.0f;
         mLosVector.w = 0.0f;
     }
-    __declspec(weak) __declspec(MSG_DTOR) ~cLosRequestMessage() { vt = D_004D9180; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cLosRequestMessage() { vt = cLosRequestMessage_vtable; }
 };
 struct cPathMessage : cMessage {
     signed char id;
     int data;
     int companionData;
-    cPathMessage(signed char i, int d) : cMessage(D_004ED9B8) { vt = ((char*)D_004D9760); id = i; data = d; }
-    __declspec(weak) __declspec(MSG_DTOR) ~cPathMessage() { vt = ((char*)D_004D9760); }
+    cPathMessage(signed char i, int d) : cMessage(nMSGGAME_cPathMessage_name) { vt = ((char*)nMSGGAME_cPathMessage_vtable); id = i; data = d; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cPathMessage() { vt = ((char*)nMSGGAME_cPathMessage_vtable); }
 };
 
 
@@ -2068,11 +2068,11 @@ struct cPathRequest : cPathSystemRequest {
     }
 };
 
-#define FAIL() do { D_004ED9F0.requestDone = 1; QueueMessage_cMessageR_cSystemP_int(&cPathMessage(3, -1), self->Target(), 1); } while (0)
+#define FAIL() do { cPathRequest_nodeRequest.requestDone = 1; QueueMessage_cMessageR_cSystemP_int(&cPathMessage(3, -1), self->Target(), 1); } while (0)
 static inline cPathCell* AllocCell()
 {
     cPathCell* c = 0;
-    if (D_004EA798 < 400) c = &D_004EA7B0[D_004EA798++];
+    if (cPathRequest_cellPoolIndex < 400) c = &cPathRequest_cellPool[cPathRequest_cellPoolIndex++];
     return c;
 }
 
@@ -2083,10 +2083,10 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
         self->newRequestFlag = 0;
         self->pathFound = 0;
         if (self->cellPoolIndexRestore == 0)
-            self->cellPoolIndexRestore = D_004EA798;
+            self->cellPoolIndexRestore = cPathRequest_cellPoolIndex;
         self->openList.Clear();
         self->closedList.Clear();
-        cArray_FixedCapacity_int_64_ResizeActual(&D_004EE010, 0, &D_00489FF8);
+        cArray_FixedCapacity_int_64_ResizeActual(&cPathRequest_destinationNodeList, 0, &D_00489FF8);
         if (self->startNodeIndex >= 0) {
             cPathRequest_AddStartNodeToList(self, self->startNodeIndex);
             if (self->startNodeIndex2 >= 0) {
@@ -2103,12 +2103,12 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
                 self->pathMode = 2;
                 cVector targetBonePosition = self->destinationPosition;
                 targetBonePosition.z += 2.6f;
-                cLosSystem& losManager = *(cLosSystem*)cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                cLosSystem& losManager = *(cLosSystem*)cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                 cVector delta = self->startPosition;
                 eRequestPriority priority = PRIORITY_QUEUEUP;
                 delta -= self->destinationPosition;
-                losManager.HandleMessage(cLosRequestMessage(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), &self->losHandle, 0, targetBonePosition, delta, 0, 0, 4, priority));
-                D_004ED9D0 = 1;
+                losManager.HandleMessage(cLosRequestMessage(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), &self->losHandle, 0, targetBonePosition, delta, 0, 0, 4, priority));
+                losRequestMode = 1;
             } else {
                 self->pathMode = 0;
                 if (self->gobj.Get()->mController && (self->gobj.Get()->mController->GetControllerType() == 1 || self->gobj.Get()->mController->GetControllerType() == 2)) {
@@ -2125,24 +2125,24 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
                     }
                 }
             }
-            D_004ED9F0.position = self->startPosition;
-            D_004ED9F0.targetPosition = self->startPosition;
-            D_004ED9F0.groupIndex = self->startGroupIndex;
+            cPathRequest_nodeRequest.position = self->startPosition;
+            cPathRequest_nodeRequest.targetPosition = self->startPosition;
+            cPathRequest_nodeRequest.groupIndex = self->startGroupIndex;
         }
         if (self->pathMode != 3) {
-            D_004ED9F0.Reset(self->gobj.Get(), 2);
-            D_004ED9F0.evaluation = cNodePickerParameters();
-            D_004ED9F0.typeMask = 128;
-            D_004ED9F0.losCheck = 1;
-            D_004ED9F0.SetDist(g_LevelFarDistance);
-            D_004ED9F0.nodeIndexToExclude = -1;
-            D_004ED9F0.checkingCompanionLOS = 0;
-            D_004ED9F0.checkAllNodes = 1;
-            D_004ED9F0.pathNodeRequest = 1;
+            cPathRequest_nodeRequest.Reset(self->gobj.Get(), 2);
+            cPathRequest_nodeRequest.evaluation = cNodePickerParameters();
+            cPathRequest_nodeRequest.typeMask = 128;
+            cPathRequest_nodeRequest.losCheck = 1;
+            cPathRequest_nodeRequest.SetDist(g_LevelFarDistance);
+            cPathRequest_nodeRequest.nodeIndexToExclude = -1;
+            cPathRequest_nodeRequest.checkingCompanionLOS = 0;
+            cPathRequest_nodeRequest.checkAllNodes = 1;
+            cPathRequest_nodeRequest.pathNodeRequest = 1;
         }
     }
     if (self->pathMode == 0) {
-        if (cNodeRequest_Update(&D_004ED9F0) != 0) {
+        if (cNodeRequest_Update(&cPathRequest_nodeRequest) != 0) {
             if (self->openList.size == 0) {
                 FAIL();
                 doneFlag = 1;
@@ -2151,39 +2151,39 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
             } else {
                 self->pathMode = 1;
             }
-            D_004ED9F0.newRequestFlag = 1;
+            cPathRequest_nodeRequest.newRequestFlag = 1;
         }
     } else if (self->pathMode == 1) {
-        if (D_004ED9F0.newRequestFlag) {
-            D_004ED9F0.position = self->destinationPosition;
-            D_004ED9F0.targetPosition = self->destinationPosition;
-            D_004ED9F0.groupIndex = self->destinationGroupIndex;
+        if (cPathRequest_nodeRequest.newRequestFlag) {
+            cPathRequest_nodeRequest.position = self->destinationPosition;
+            cPathRequest_nodeRequest.targetPosition = self->destinationPosition;
+            cPathRequest_nodeRequest.groupIndex = self->destinationGroupIndex;
             if (self->startNodeIndex2 >= 0)
-                D_004ED9F0.typeMask |= 8;
+                cPathRequest_nodeRequest.typeMask |= 8;
         }
-        if (cNodeRequest_Update(&D_004ED9F0) != 0) {
-            if (D_004EE010.size == 0) {
+        if (cNodeRequest_Update(&cPathRequest_nodeRequest) != 0) {
+            if (cPathRequest_destinationNodeList.size == 0) {
                 FAIL();
                 doneFlag = 1;
             } else {
                 self->pathMode = 3;
             }
-            D_004ED9F0.newRequestFlag = 1;
+            cPathRequest_nodeRequest.newRequestFlag = 1;
         }
     } else if (self->pathMode == 2) {
-        if (!D_004ED9F0.newRequestFlag) {
-            if (D_004ED9F0.result) {
+        if (!cPathRequest_nodeRequest.newRequestFlag) {
+            if (cPathRequest_nodeRequest.result) {
                 self->path->size = 0;
                 if (self->destinationNodeIndex >= 0)
                     self->path->Add(self->destinationNodeIndex);
                 self->path->destination = self->destinationPosition;
                 self->path->SetDNI(self->destinationNodeIndex);
-                D_004ED9F0.requestDone = 1;
+                cPathRequest_nodeRequest.requestDone = 1;
                 QueueMessage_cMessageR_cSystemP_int(&cPathMessage(2, -1), self->Target(), 1);
                 doneFlag = 1;
             } else {
                 self->pathMode = 0;
-                D_004ED9F0.newRequestFlag = 1;
+                cPathRequest_nodeRequest.newRequestFlag = 1;
             }
         }
     } else {
@@ -2195,7 +2195,7 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
                     doneFlag = 1;
                 } else {
                     int* iterator;
-                    for (iterator = D_004EE010.begin(); iterator != D_004EE010.end(); iterator++) {
+                    for (iterator = cPathRequest_destinationNodeList.begin(); iterator != cPathRequest_destinationNodeList.end(); iterator++) {
                         if (cell->Cost2() == *iterator) {
                             doneFlag = 1;
                             break;
@@ -2210,7 +2210,7 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
                     }
                     self->path->destination = self->destinationPosition;
                     self->path->SetDNI(self->destinationOnNode ? self->destinationNodeIndex : -1);
-                    D_004ED9F0.requestDone = 1;
+                    cPathRequest_nodeRequest.requestDone = 1;
                     if (self->gobj.Get())
                         QueueMessage_cMessageR_cSystemP_int(&cPathMessage(2, -1), self->Target(), 1);
                     self->pathFound = 1;
@@ -2255,7 +2255,7 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
             }
             cell->listMembership = 2;
             cPriorityQueue_cPathCell_Push(&self->closedList, cell);
-            if (D_004EA798 >= 400) {
+            if (cPathRequest_cellPoolIndex >= 400) {
                 FAIL();
                 doneFlag = 1;
                 break;
@@ -2266,14 +2266,14 @@ extern "C" unsigned char cPathRequest_Update(cPathRequest* self)
         doneFlag = 1;
     }
     if (doneFlag)
-        D_004EA798 = self->cellPoolIndexRestore;
+        cPathRequest_cellPoolIndex = self->cellPoolIndexRestore;
     return doneFlag;
 }
 #undef cSystemContainer_GetSystem /* merge_units */
-#undef D_004ED9D0 /* merge_units */
-#undef D_004EA7B0 /* merge_units */
-#undef D_004ED9F0 /* merge_units */
-#undef D_004EE010 /* merge_units */
+#undef losRequestMode /* merge_units */
+#undef cPathRequest_cellPool /* merge_units */
+#undef cPathRequest_nodeRequest /* merge_units */
+#undef cPathRequest_destinationNodeList /* merge_units */
 #undef cArray_FixedCapacity_int_64_ResizeActual /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cAIPathData_GetNode /* merge_units */
@@ -2363,9 +2363,9 @@ struct Search { char pad[0x20]; V_00163410 goal; V_00163410 start; char pad40[0x
 struct PNode;
 extern "C" {
 #if 0 /* merge_units */
-extern ROpen D_004EA7B0[];
+extern ROpen cPathRequest_cellPool[];
 #endif /* merge_units */
-#define D_004EA7B0 (*(ROpen (*)[])&D_004EA7B0) /* merge_units */
+#define cPathRequest_cellPool (*(ROpen (*)[])&cPathRequest_cellPool) /* merge_units */
 
 #if 0 /* merge_units */
 PNode* cAIPathData_GetNode(int);
@@ -2394,8 +2394,8 @@ static inline ROpen* AllocOpen()
     ROpen* n;
     int c;
     n = 0;
-    c = D_004EA798;
-    if (c < 400) { n = &D_004EA7B0[c]; D_004EA798 = c + 1; }
+    c = cPathRequest_cellPoolIndex;
+    if (c < 400) { n = &cPathRequest_cellPool[c]; cPathRequest_cellPoolIndex = c + 1; }
     return n;
 }
 #pragma opt_propagation off
@@ -2452,7 +2452,7 @@ bool cPathRequest_AddStartNodeToList(Search* self, int node)
 #define cPathRequest_AddStartNodeToList mu_func_00163410::cPathRequest_AddStartNodeToList /* merge_units */
 
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EA7B0 /* merge_units */
+#undef cPathRequest_cellPool /* merge_units */
 #undef cAIPathData_GetNode /* merge_units */
 #undef cNode_GetLoc /* merge_units */
 #undef cPriorityQueue_cPathCell_Push /* merge_units */
@@ -2465,16 +2465,16 @@ static inline void merge_flush_func_00163410(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct CxRouteSearch { char pad[0x10]; unsigned char state; } CxRouteSearch;
 #if 0 /* merge_units */
-extern char D_004ED9F0[];
+extern char cPathRequest_nodeRequest[];
 #endif /* merge_units */
-#define D_004ED9F0 (*(char (*)[])&D_004ED9F0) /* merge_units */
+#define cPathRequest_nodeRequest (*(char (*)[])&cPathRequest_nodeRequest) /* merge_units */
 
 extern unsigned char D_004ED9FD;
 extern int D_004EDE68;
 #if 0 /* merge_units */
-extern unsigned int D_004EE010;
+extern unsigned int cPathRequest_destinationNodeList;
 #endif /* merge_units */
-#define D_004EE010 (*(unsigned int*)&D_004EE010) /* merge_units */
+#define cPathRequest_destinationNodeList (*(unsigned int*)&cPathRequest_destinationNodeList) /* merge_units */
 
 extern int D_004EE014[];
 #if 0 /* merge_units */
@@ -2499,25 +2499,25 @@ void cPathRequest_UpdateLOSResult(CxRouteSearch* self, unsigned char* blocked) {
         D_004ED9FD = 0;
         D_004EDE68 = (unsigned char)!*blocked;
     } else if (state == 0) {
-        cNodeRequest_UpdateLOSResult(D_004ED9F0, blocked);
+        cNodeRequest_UpdateLOSResult(cPathRequest_nodeRequest, blocked);
         if (D_004EDE68 >= 0) {
             cPathRequest_AddStartNodeToList(self, D_004EDE68);
             D_004EDE68 = -1;
         }
     } else if (state == 1) {
-        cNodeRequest_UpdateLOSResult(D_004ED9F0, blocked);
+        cNodeRequest_UpdateLOSResult(cPathRequest_nodeRequest, blocked);
         if (D_004EDE68 >= 0) {
-            if (D_004EE010 < 64) {
-                D_004EE014[D_004EE010] = D_004EDE68;
-                D_004EE010++;
+            if (cPathRequest_destinationNodeList < 64) {
+                D_004EE014[cPathRequest_destinationNodeList] = D_004EDE68;
+                cPathRequest_destinationNodeList++;
             }
             D_004EDE68 = -1;
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004ED9F0 /* merge_units */
-#undef D_004EE010 /* merge_units */
+#undef cPathRequest_nodeRequest /* merge_units */
+#undef cPathRequest_destinationNodeList /* merge_units */
 static inline void merge_flush_func_00163580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163580 */
@@ -2564,29 +2564,29 @@ struct VtableChainObject* cInsertList_cNodeIndex_cStartNode_dtor(struct VtableCh
 
 
 
-extern void * const D_004D9720[];
-extern void * const D_004D9730[];
-extern void * const D_004D9740[];
-extern void * const D_004D9750[];
+extern void * const cParticleListItem_cNodeIndex_vtable[];
+extern void * const cInsertList_cNodeIndex_cStartNode_vtable[];
+extern void * const cInsertList_cNodeIndex_vtable[];
+extern void * const cPriorityQueue_cNodeIndex_vtable[];
 typedef struct V_3680 { void* vt; } V_3680;
 V_3680* cPriorityQueue_cNodeIndex_dtor(V_3680* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)((char*)D_004D9750));
+        self->vt = ((char*)((char*)cPriorityQueue_cNodeIndex_vtable));
         if (self) {
             V_3680* m;
-            self->vt = ((char*)((char*)D_004D9740));
+            self->vt = ((char*)((char*)cInsertList_cNodeIndex_vtable));
             m = (V_3680*)((char*)self + 0x10);
             if (m) {
-                self[4].vt = ((char*)((char*)D_004D9730));
+                self[4].vt = ((char*)((char*)cInsertList_cNodeIndex_cStartNode_vtable));
                 if (m)
-                    self[4].vt = ((char*)((char*)D_004D9720));
+                    self[4].vt = ((char*)((char*)cParticleListItem_cNodeIndex_vtable));
             }
             m = (V_3680*)((char*)self + 0x4);
             if (m) {
-                self[1].vt = ((char*)((char*)D_004D9730));
+                self[1].vt = ((char*)((char*)cInsertList_cNodeIndex_cStartNode_vtable));
                 if (m)
-                    self[1].vt = ((char*)((char*)D_004D9720));
+                    self[1].vt = ((char*)((char*)cParticleListItem_cNodeIndex_vtable));
             }
         }
         if (flag > 0)
@@ -2594,10 +2594,10 @@ V_3680* cPriorityQueue_cNodeIndex_dtor(V_3680* self, short flag)
     }
     return self;
 }
-void * const D_004D9720[4] = { (void*)0x0, (void*)0x0, (void*)cParticleListItem_cNodeIndex_dtor, (void*)0x0 };
-void * const D_004D9730[4] = { (void*)0x0, (void*)0x0, (void*)cInsertList_cNodeIndex_cStartNode_dtor, (void*)0x0 };
-void * const D_004D9740[4] = { (void*)0x0, (void*)0x0, (void*)cInsertList_cNodeIndex_dtor, (void*)0x0 };
-void * const D_004D9750[4] = { (void*)0x0, (void*)0x0, (void*)cPriorityQueue_cNodeIndex_dtor, (void*)0x0 };
+void * const cParticleListItem_cNodeIndex_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cParticleListItem_cNodeIndex_dtor, (void*)0x0 };
+void * const cInsertList_cNodeIndex_cStartNode_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cInsertList_cNodeIndex_cStartNode_dtor, (void*)0x0 };
+void * const cInsertList_cNodeIndex_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cInsertList_cNodeIndex_dtor, (void*)0x0 };
+void * const cPriorityQueue_cNodeIndex_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cPriorityQueue_cNodeIndex_dtor, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00163680(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2629,18 +2629,18 @@ S_3730* cNodeRequest_dtor(S_3730* self, short del)
     if (self) {
         __destroy_array(self->arr, cNodeIndex_dtor, 0x20, 0x20);
         if (&self->vt10) {
-            self->vt10 = ((char*)D_004D9750);
+            self->vt10 = ((char*)cPriorityQueue_cNodeIndex_vtable);
             if (&self->vt10) {
-                self->vt10 = ((char*)D_004D9740);
+                self->vt10 = ((char*)cInsertList_cNodeIndex_vtable);
                 if (&self->vt20) {
-                    self->vt20 = ((char*)D_004D9730);
+                    self->vt20 = ((char*)cInsertList_cNodeIndex_cStartNode_vtable);
                     if (&self->vt20)
-                        self->vt20 = ((char*)D_004D9720);
+                        self->vt20 = ((char*)cParticleListItem_cNodeIndex_vtable);
                 }
                 if (&self->vt14) {
-                    self->vt14 = ((char*)D_004D9730);
+                    self->vt14 = ((char*)cInsertList_cNodeIndex_cStartNode_vtable);
                     if (&self->vt14)
-                        self->vt14 = ((char*)D_004D9720);
+                        self->vt14 = ((char*)cParticleListItem_cNodeIndex_vtable);
                 }
             }
         }
@@ -2689,12 +2689,12 @@ namespace mu_func_00163820 { extern "C" void cPriorityQueueItem_cNodeIndex_dtor(
 
 
 
-extern void * const D_004D9700[];
-extern void * const D_004D9710[];
+extern void * const cPriorityQueueItem_cNodeIndex_vtable[];
+extern void * const cNodeIndex_vtable[];
 #if 0 /* merge_units */
-extern "C" void* const D_004D9720[];
+extern "C" void* const cParticleListItem_cNodeIndex_vtable[];
 #endif /* merge_units */
-#define D_004D9720 (*(void * const (*)[])&D_004D9720) /* merge_units */
+#define cParticleListItem_cNodeIndex_vtable (*(void * const (*)[])&cParticleListItem_cNodeIndex_vtable) /* merge_units */
 
 
 
@@ -2705,28 +2705,28 @@ extern "C" VtableChainObject* cNodeIndex_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004D9710));
+        self->vtable = ((char*)((char*)cNodeIndex_vtable));
         if (self) {
-            self->vtable = ((char*)((char*)D_004D9700));
+            self->vtable = ((char*)((char*)cPriorityQueueItem_cNodeIndex_vtable));
             if (self)
-                self->vtable = ((char*)D_004D9720);
+                self->vtable = ((char*)cParticleListItem_cNodeIndex_vtable);
         }
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004D9700[4] = { (void*)0x0, (void*)0x0, (void*)cPriorityQueueItem_cNodeIndex_dtor, (void*)0x0 };
-void * const D_004D9710[4] = { (void*)0x0, (void*)0x0, (void*)cNodeIndex_dtor, (void*)0x0 };
+void * const cPriorityQueueItem_cNodeIndex_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cPriorityQueueItem_cNodeIndex_dtor, (void*)0x0 };
+void * const cNodeIndex_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cNodeIndex_dtor, (void*)0x0 };
 #undef cPriorityQueueItem_cNodeIndex_dtor /* merge_units */
-#undef D_004D9720 /* merge_units */
+#undef cParticleListItem_cNodeIndex_vtable /* merge_units */
 static inline void merge_flush_func_00163820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163820 */
 
 /* merge_units: begin func_00163890 */
 #pragma push /* merge_units */
-#define D_004D9720 (*(void * const (*)[])&D_004D9720) /* merge_units */
+#define cParticleListItem_cNodeIndex_vtable (*(void * const (*)[])&cParticleListItem_cNodeIndex_vtable) /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
  * Constructor that only installs vtables (base to derived).
@@ -2741,12 +2741,12 @@ typedef struct PathPolyObj {
 } PathPolyObj;
 
 PathPolyObj* cNodeIndex_ctor(PathPolyObj* self) {
-    self->vtable = ((char*)D_004D9720);
-    self->vtable = ((char*)D_004D9700);
-    self->vtable = ((char*)D_004D9710);
+    self->vtable = ((char*)cParticleListItem_cNodeIndex_vtable);
+    self->vtable = ((char*)cPriorityQueueItem_cNodeIndex_vtable);
+    self->vtable = ((char*)cNodeIndex_vtable);
     return self;
 }
-#undef D_004D9720 /* merge_units */
+#undef cParticleListItem_cNodeIndex_vtable /* merge_units */
 static inline void merge_flush_func_00163890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163890 */
@@ -2760,7 +2760,7 @@ static inline void merge_flush_func_00163890(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2_PV(cPriorityQueueItem_cNodeIndex_dtor, D_004D9700, D_004D9720)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cPriorityQueueItem_cNodeIndex_dtor, cPriorityQueueItem_cNodeIndex_vtable, cParticleListItem_cNodeIndex_vtable)
 static inline void merge_flush_func_001638C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001638C0 */
@@ -2768,7 +2768,7 @@ static inline void merge_flush_func_001638C0(void) {} /* merge_units */
 /* merge_units: begin func_00163920 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cParticleListItem_cNodeIndex_dtor, D_004D9720)
+DEFINE_VTABLE_CHAIN_DTOR1_DECLARED(cParticleListItem_cNodeIndex_dtor, cParticleListItem_cNodeIndex_vtable)
 static inline void merge_flush_func_00163920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163920 */
@@ -2794,13 +2794,13 @@ PathLinkedPair* cPriorityQueue_cNodeIndex_ctor(PathLinkedPair* self) {
     PathLinkedSub* second;
     void* subVtable;
 
-    self->vtable = ((char*)D_004D9740);
-    subVtable = ((char*)D_004D9730);
+    self->vtable = ((char*)cInsertList_cNodeIndex_vtable);
+    subVtable = ((char*)cInsertList_cNodeIndex_cStartNode_vtable);
     second = &self->second;
-    subBaseVtable = ((char*)D_004D9720);
+    subBaseVtable = ((char*)cParticleListItem_cNodeIndex_vtable);
     first = &self->first;
     self->first.vtable = subBaseVtable;
-    vtable = ((char*)D_004D9750);
+    vtable = ((char*)cPriorityQueue_cNodeIndex_vtable);
     self->first.vtable = subVtable;
     self->second.vtable = subBaseVtable;
     self->second.vtable = subVtable;
@@ -2836,16 +2836,16 @@ struct Obj_3A3210 {
 static inline void MemberDtor_3A3210(Member_3A3210* m)
 {
     if (m) {
-        m->vtable = ((char*)D_004D9730);
+        m->vtable = ((char*)cInsertList_cNodeIndex_cStartNode_vtable);
         if (m)
-            m->vtable = ((char*)D_004D9720);
+            m->vtable = ((char*)cParticleListItem_cNodeIndex_vtable);
     }
 }
 
 extern "C" Obj_3A3210* cInsertList_cNodeIndex_dtor(Obj_3A3210* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D9740);
+        self->vtable = ((char*)cInsertList_cNodeIndex_vtable);
         MemberDtor_3A3210(&self->b);
         MemberDtor_3A3210(&self->a);
         if (deleteFlag > 0)
@@ -2863,7 +2863,7 @@ static inline void merge_flush_func_001639D0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2_PV(cInsertList_cNodeIndex_cStartNode_dtor, D_004D9730, D_004D9720)
+DEFINE_VTABLE_CHAIN_DTOR2_PV(cInsertList_cNodeIndex_cStartNode_dtor, cInsertList_cNodeIndex_cStartNode_vtable, cParticleListItem_cNodeIndex_vtable)
 static inline void merge_flush_func_00163A70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00163A70 */
@@ -2885,19 +2885,19 @@ struct CxRuManager { char pad[0x20]; CxRuList queue;};
 struct CxRuIt { CxRuLink* link;};
 extern "C" {
 #if 0 /* merge_units */
-extern unsigned char D_004ED9D0;
+extern unsigned char losRequestMode;
 #endif /* merge_units */
-#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+#define losRequestMode (*(unsigned char*)&losRequestMode) /* merge_units */
 
 
 
 
 extern int g_VideoFrameCounter;
 #if 0 /* merge_units */
-extern int g_NpcRegionTable[];
+extern int cPathSystem_playerNodeGroup[];
 #endif /* merge_units */
-extern char g_NpcRegionTable []; /* merge_units */
-#define g_NpcRegionTable (*(int (*)[])&g_NpcRegionTable) /* merge_units */
+extern char cPathSystem_playerNodeGroup []; /* merge_units */
+#define cPathSystem_playerNodeGroup (*(int (*)[])&cPathSystem_playerNodeGroup) /* merge_units */
 
 
 
@@ -2942,7 +2942,7 @@ int cAIPathData_GetGroupIndex(const CxRuV4*,int);
 static inline CxRuActor* CxRu_Get(CxRuReq* req){ bool isNull;bool ok;CxRuActor* actor;actor=req->actor;isNull=!actor;ok=true;if(!isNull)if(actor->serial!=req->serial)ok=false;return ok ? actor:0;}
 
 extern "C" void cPathSystem_NextFrame(CxRuManager* self){
-    if(self->queue.count && !D_004ED9D0){
+    if(self->queue.count && !losRequestMode){
         CxRuReq* req;
         CxRuLink** head;
         head=&self->queue.head;
@@ -2963,14 +2963,14 @@ extern "C" void cPathSystem_NextFrame(CxRuManager* self){
     int slot=g_VideoFrameCounter&3;
     if(slot<4 && cNetObj_GetPlayer(slot)){
         const CxRuV4* pos=cNetObj_GetPlayer(slot)->Matrix().Pos();
-        int* region=&g_NpcRegionTable[slot];
+        int* region=&cPathSystem_playerNodeGroup[slot];
         int id=cAIPathData_GetGroupIndex(pos,*region);
         if(id>=0)*region=id;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004ED9D0 /* merge_units */
-#undef g_NpcRegionTable /* merge_units */
+#undef losRequestMode /* merge_units */
+#undef cPathSystem_playerNodeGroup /* merge_units */
 #undef cPathRequest_Update /* merge_units */
 #undef cNodeRequest_Update /* merge_units */
 #undef std_list_deleter_voidPtr_erase_listdeleter /* merge_units */
@@ -2981,7 +2981,7 @@ static inline void merge_flush_func_00163AD0(void) {} /* merge_units */
 
 /* merge_units: begin func_00163C50 */
 #pragma push /* merge_units */
-#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+#define losRequestMode (*(unsigned char*)&losRequestMode) /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(12)
 struct CxRelActor{char pad[0xC];int serial;};
@@ -3030,7 +3030,7 @@ extern "C" int cPathSystem_ClearRequests(CxRelManager*self,CxRelActor*actor){
         for(;cur.link!=CxRel_End(&self->queue);cur.link=cur.link->prev){
             if(actor){int*serial=&actor->serial;int id=CxRel_Get(cur.link->req)->serial;if(id!=*serial)continue;}
             {
-                if(cur.link==first && D_004ED9D0==1)D_004ED9D0=2;
+                if(cur.link==first && losRequestMode==1)losRequestMode=2;
                 cPathSystem_FreeRequest(self,cur.link->req);
                 ErWrap(&self->queue,&cur.link->req);
                 removed=true;
@@ -3041,7 +3041,7 @@ extern "C" int cPathSystem_ClearRequests(CxRelManager*self,CxRelActor*actor){
     }while(removed);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004ED9D0 /* merge_units */
+#undef losRequestMode /* merge_units */
 #undef cPathSystem_FreeRequest /* merge_units */
 static inline void merge_flush_func_00163C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3308,39 +3308,39 @@ extern void cNodeRequest_UpdateLOSResult(CxRequest*, void*);
 
 
 #if 0 /* merge_units */
-extern int D_004ED9B8;
+extern int nMSGGAME_cPathMessage_name;
 #endif /* merge_units */
-extern char D_004ED9B8 []; /* merge_units */
-#define D_004ED9B8 (*(int*)&D_004ED9B8) /* merge_units */
+extern char nMSGGAME_cPathMessage_name []; /* merge_units */
+#define nMSGGAME_cPathMessage_name (*(int*)&nMSGGAME_cPathMessage_name) /* merge_units */
 
 #if 0 /* merge_units */
-extern unsigned char D_004ED9D0;
+extern unsigned char losRequestMode;
 #endif /* merge_units */
-#define D_004ED9D0 (*(unsigned char*)&D_004ED9D0) /* merge_units */
+#define losRequestMode (*(unsigned char*)&losRequestMode) /* merge_units */
 
 
 
 
 
 
-extern int g_LosResultMsgClass;
-extern int D_005436B0;
+extern int cLosResultReadyMessage_mName;
+extern int nMSGLIB_cNextFrameMsg_mName;
 
 unsigned char cPathSystem_HandleMessage(CxRouter* self, char* event) { extern void cPathSystem_NextFrame(CxRouter*); extern void cPathRequest_UpdateLOSResult(CxRequest*, void*); extern void cNodeRequest_UpdateLOSResult(CxRequest*, void*); /* merge_units */
     unsigned char handled=1;
     int type=*cMessage_Name(event);
-    if(type==D_005436B0) {
+    if(type==nMSGLIB_cNextFrameMsg_mName) {
         cPathSystem_NextFrame(self);
     } else {
         type=*cMessage_Name(event);
-        if(type!=D_004ED9B8) {
+        if(type!=nMSGGAME_cPathMessage_name) {
             type=*cMessage_Name(event);
-            if(type==g_LosResultMsgClass) {
-                if(D_004ED9D0==2) {
-                    D_004ED9D0=0;
+            if(type==cLosResultReadyMessage_mName) {
+                if(losRequestMode==2) {
+                    losRequestMode=0;
                 } else if(self->count>0) {
                     CxRequest* request=self->first->request;
-                    D_004ED9D0=0;
+                    losRequestMode=0;
                     if(request->kind==1) cPathRequest_UpdateLOSResult(request,event+0x30);
                     else cNodeRequest_UpdateLOSResult(request,event+0x30);
                 }
@@ -3349,8 +3349,8 @@ unsigned char cPathSystem_HandleMessage(CxRouter* self, char* event) { extern vo
     }
     return handled;
 }
-#undef D_004ED9B8 /* merge_units */
-#undef D_004ED9D0 /* merge_units */
+#undef nMSGGAME_cPathMessage_name /* merge_units */
+#undef losRequestMode /* merge_units */
 static inline void merge_flush_func_00164180(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00164180 */
@@ -3457,8 +3457,8 @@ extern char D_0049C1B8 []; /* merge_units */
 
 
 
-extern int D_004EE118;
-extern unsigned char g_ProfileLockEnabled;
+extern int cAIPathData_groupBox;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 static inline int Identity(int p){return p;}
 #define DECLS int sp48; int sp44; int sp40;
@@ -3475,7 +3475,7 @@ extern "C" void cPathSystem_Clear(char *arg0) {
     cMemMan_Deallocate(0, temp_s1, &D_0049C1B8, 0x41);
     }
     { int sp48; int sp44; int sp40; sp40 = Identity((int)(arg0 + 0x30)); sp44 = F_(arg0, 0x34, int); std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&sp48, arg0 + 0x2C, &sp44, &sp40); }
-    temp_s0 = D_004EE118;
+    temp_s0 = cAIPathData_groupBox;
     if (temp_s0 != 0) {
         {
             AllocGuard g;
@@ -3484,7 +3484,7 @@ extern "C" void cPathSystem_Clear(char *arg0) {
         }
         cMemMan_Deallocate(0, temp_s0, &D_0049C1B8, 0xB2E);
         }
-        D_004EE118 = 0;
+        cAIPathData_groupBox = 0;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -3548,9 +3548,9 @@ extern char D_0049C1B8;
 
 
 #if 0 /* merge_units */
-extern int g_NpcRegionTable;
+extern int cPathSystem_playerNodeGroup;
 #endif /* merge_units */
-#define g_NpcRegionTable (*(int*)&g_NpcRegionTable) /* merge_units */
+#define cPathSystem_playerNodeGroup (*(int*)&cPathSystem_playerNodeGroup) /* merge_units */
 
 
 
@@ -3559,9 +3559,9 @@ extern int D_004ED9C4;
 extern int D_004ED9C8;
 extern int D_004ED9CC;
 #if 0 /* merge_units */
-extern signed char D_004ED9D0;
+extern signed char losRequestMode;
 #endif /* merge_units */
-#define D_004ED9D0 (*(signed char*)&D_004ED9D0) /* merge_units */
+#define losRequestMode (*(signed char*)&losRequestMode) /* merge_units */
 
 
 
@@ -3602,27 +3602,27 @@ extern "C" void cPathSystem_Init(char *arg0) {
         var_s0 += 4;
         sp6C += 0x610;
     } while (var_s2 < 0x10);
-    D_004ED9D0 = 0;
+    losRequestMode = 0;
 #if REGION_KOR
     D_004ED9CC = -1;
     D_004ED9C8 = -1;
     D_004ED9C4 = -1;
-    g_NpcRegionTable = -1;
+    cPathSystem_playerNodeGroup = -1;
 #else
-    g_NpcRegionTable = -1;
+    cPathSystem_playerNodeGroup = -1;
     D_004ED9C4 = -1;
     D_004ED9C8 = -1;
     D_004ED9CC = -1;
 #endif
-    D_004EA798 = 0;
+    cPathRequest_cellPoolIndex = 0;
 }
 #pragma pop
 #undef cMemMan_Allocate /* merge_units */
 #undef std_list_deleter_voidPtr_erase_listdeleter_listdeleter /* merge_units */
 #undef std_list_cPathSystemRequestPtr_push_back /* merge_units */
 #undef D_0049C1B8 /* merge_units */
-#undef g_NpcRegionTable /* merge_units */
-#undef D_004ED9D0 /* merge_units */
+#undef cPathSystem_playerNodeGroup /* merge_units */
+#undef losRequestMode /* merge_units */
 static inline void merge_flush_func_001644B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001644B0 */
@@ -3636,13 +3636,13 @@ static inline void merge_flush_func_001644B0(void) {} /* merge_units */
 
 
 
-extern void* const D_004D96C0[]; /* PathReceiver vtable */
+extern void* const cPathSystem_vtable[]; /* PathReceiver vtable */
 extern void* cSystem_ctor(void* self, void* info);
 extern PathList* std_list_deleter_voidPtr_ctor_void(PathList* list);
 
 PathReceiver* cPathSystem_ctor(PathReceiver* self) {
-    cSystem_ctor(self, g_NpcRouteMgr);
-    self->vtable = ((char*)D_004D96C0);
+    cSystem_ctor(self, cPathSystem_name);
+    self->vtable = ((char*)cPathSystem_vtable);
     std_list_deleter_voidPtr_ctor_void(&self->listA);
     std_list_deleter_voidPtr_ctor_void(&self->listB);
     return self;
@@ -3656,9 +3656,9 @@ static inline void merge_flush_func_00164620(void) {} /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
 #if 0 /* merge_units */
-extern "C" void* const D_004D9760[];
+extern "C" void* const nMSGGAME_cPathMessage_vtable[];
 #endif /* merge_units */
-#define D_004D9760 (*(void * const (*)[])&D_004D9760) /* merge_units */
+#define nMSGGAME_cPathMessage_vtable (*(void * const (*)[])&nMSGGAME_cPathMessage_vtable) /* merge_units */
 
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cPathMessage_Clone, 0x30, "path.hh", 0x34)
@@ -3671,12 +3671,12 @@ MSG_CLONE_BEGIN(cPathMessage_Clone, 0x30, "path.hh", 0x34)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = ((char*)D_004D9760);
+    p->vt = ((char*)nMSGGAME_cPathMessage_vtable);
     F(char, 0x24) = S(char, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);
 MSG_CLONE_END
-#undef D_004D9760 /* merge_units */
+#undef nMSGGAME_cPathMessage_vtable /* merge_units */
 static inline void merge_flush_func_00164670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00164670 */
@@ -3949,7 +3949,7 @@ void std_vector_imp_cBox_insert(V_00164CA0* v, T* pos, unsigned int n, const T* 
         return;
     unsigned int max = 0x300000;
     if (n > max || v->count > max - n) {
-        Libc_Fprintf(D_00489738->stream, D_0049C1C0);
+        Libc_Fprintf(_impure_ptr->stream, D_0049C1C0);
         Libc_Abort();
     }
     unsigned int cap = v->cap; unsigned int cnt = v->count;

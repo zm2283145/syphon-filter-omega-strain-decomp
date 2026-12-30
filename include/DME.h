@@ -7,20 +7,20 @@
  * callbacks (DME_On*) are registered with NetHostPeerToPeer / Net_ConnectGame.
  *
  * Shared globals (declared per file because their extern types differ):
- *   D_005724B0  connection state, DmeConnState
- *   D_005721A8  network session handle
- *   D_005721C0  this machine is the host (set when NetHostPeerToPeer succeeds)
- *   g_IsMultiplayer  online flag
- *   D_005723C8  network-callback busy byte (set on entry, cleared on exit)
- *   D_005721D8  disconnect pending; reason string in D_005721E0[16]
+ *   cDME_m_CurrState  connection state, DmeConnState
+ *   cDME_m_nConnectionIndex  network session handle
+ *   cDME_m_bIsHost  this machine is the host (set when NetHostPeerToPeer succeeds)
+ *   cDME_m_bIsMultiplayer  online flag
+ *   cDME_m_bInCallback  network-callback busy byte (set on entry, cleared on exit)
+ *   cDME_m_bQuit  disconnect pending; reason string in cDME_m_ErrStr[16]
  *   D_005723F0  connected client count
  *   D_00572418  per-client "disconnected" flags, indexed by client id
  *   D_00572428  per-client level-info send state (== g_DmeClientLevelInfo[1..3])
- *   D_00572528  DME thread running
- *   D_00572538  Timer0 tick counter (incremented by cThreadMgr_ThreadInterruptHandler)
+ *   cThreadMgr_m_bRunning  DME thread running
+ *   cThreadMgr_m_MillisecondTimer  Timer0 tick counter (incremented by cThreadMgr_ThreadInterruptHandler)
  */
 
-/* D_005724B0 */
+/* cDME_m_CurrState */
 enum DmeConnState {
     DME_STATE_CONNECTING = 5,
     DME_STATE_CONNECTED = 6,

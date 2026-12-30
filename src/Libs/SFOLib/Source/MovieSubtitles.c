@@ -697,7 +697,7 @@ struct cTexInfo { int pad0; unsigned short w; unsigned short h; };
 struct cTexture { char pad[0x44]; cTexInfo* info; };
 struct cTexMan { char pad[8]; cTexture** texs; cTexture** Texs() { return texs; } cTexture* Get(int i) { return texs[i]; } };
 
-/* The texture manager pointer (symbol g_TextureMgr, 0x539248) is a member of the XLib object g_Video (0x5381F0). */
+/* The texture manager pointer (symbol g_TextureMgr, 0x539248) is a member of the XLib object gXLib (0x5381F0). */
 struct XLib { char pad[0x1058]; cTexMan* texMan; cTexMan* TexMan() const { return texMan; } };
 struct cSubtitleFont {
     int tex;
@@ -720,7 +720,7 @@ struct cSubtitleFont {
 };
 
 extern "C" {
-extern XLib g_Video;
+extern XLib gXLib;
 #if 0 /* merge_units */
 const float* XLib_GetVPScale(const XLib*);
 #endif /* merge_units */
@@ -755,9 +755,9 @@ int nSFO_Macros_FTOI(float);
 
 static inline void Project(const cVector& pos, int& sx, int& sy)
 {
-    const float* scale = XLib_GetVPScale(&g_Video);
-    const float* offset = XLib_GetVPOffset(&g_Video);
-    cVector p = cMatrix_opMul_cVectorR(XLib_GetCompMat(&g_Video), &pos);
+    const float* scale = XLib_GetVPScale(&gXLib);
+    const float* offset = XLib_GetVPOffset(&gXLib);
+    cVector p = cMatrix_opMul_cVectorR(XLib_GetCompMat(&gXLib), &pos);
     float q = 1.0f / p.w;
     p.x *= scale[0] * q;
     p.y *= scale[1] * q;
@@ -817,8 +817,8 @@ extern "C" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsig
      * the hoisted iy - charH and its loads move behind the maxx/miny/maxy stores. */
     const float charH = self->scale * self->charHeight;
     int active = self->tex;
-    float imageW = (int)g_Video.TexMan()->Get(self->tex)->info->w;
-    float imageH = (int)g_Video.TexMan()->Get(self->tex)->info->h;
+    float imageW = (int)gXLib.TexMan()->Get(self->tex)->info->w;
+    float imageH = (int)gXLib.TexMan()->Get(self->tex)->info->h;
     float scale = (float)(self->scale - 2) / (KOR_004A11A8 - 1);
     /* MW38: reuse the numerator register for the scale. The move coalesces. */
     asm { mov.s $f5, scale }
@@ -948,8 +948,8 @@ extern "C" unsigned long* cSubtitleFont_Display(const cSubtitleFont* self, unsig
     /* const: keeps charH a variable computed here (prototype: charH in $f2); a non-const charH is propagated into
      * the hoisted iy - charH and its loads move behind the maxx/miny/maxy stores. */
     const float charH = self->scale * self->charHeight;
-    float imageW = (int)g_Video.TexMan()->Get(self->tex)->info->w;
-    float imageH = (int)g_Video.TexMan()->Get(self->tex)->info->h;
+    float imageW = (int)gXLib.TexMan()->Get(self->tex)->info->w;
+    float imageH = (int)gXLib.TexMan()->Get(self->tex)->info->h;
     float minx = 0.5f * -disp.w;
     float maxx = 0.5f * disp.w;
     float miny = 0.5f * -disp.h;

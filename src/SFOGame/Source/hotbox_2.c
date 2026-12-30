@@ -12,14 +12,14 @@ struct Eq_0DB0 {};
 struct Pred_0DB0 { Eq_0DB0 op; int* ref; Pred_0DB0(const Eq_0DB0& e, int* r) : op(e), ref(r) {} };
 struct S_0DB0 { char pad[0x28]; char list[4]; };
 extern "C" {
-extern char g_HotboxList[];
+extern char cHotboxMan_mHotboxList[];
 void std_list_imp_voidPtr_remove_if(void* list, Pred_0DB0 p);
 }
 extern "C" void cHotboxMan_RemoveHotbox(S_0DB0* self, int id)
 {
     Eq_0DB0 e1;
     Eq_0DB0 e2;
-    std_list_imp_voidPtr_remove_if(g_HotboxList, Pred_0DB0(e1, &id));
+    std_list_imp_voidPtr_remove_if(cHotboxMan_mHotboxList, Pred_0DB0(e1, &id));
     std_list_imp_voidPtr_remove_if(self->list, Pred_0DB0(e2, &id));
 }
 static inline void merge_flush_func_00170DB0(void) {} /* merge_units */
@@ -109,7 +109,7 @@ HotboxH* cHotboxMan_CreateInteractBox(void* unused, void* o, int flag, int big)
     h->box = CalculateInteractBoxDimensionsAndLocation(o, flag);
     {
         HotboxH* t = h;
-        cLList_cHotboxPtr_PushBackActual(g_HotboxList, &t);
+        cLList_cHotboxPtr_PushBackActual(cHotboxMan_mHotboxList, &t);
     }
     nGobjManager_AddGOBJ(h);
     cHotbox_AddTarget(h, o);
@@ -336,9 +336,9 @@ class IObj_f4;
 class IObj_f4 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void Interact(void*); char pad4[0x8C]; int kind; };
 typedef struct IMsg_f4 { void* vt; char base[0x1C]; unsigned char mode; char pad21[3]; int action; int kind; int zero; void* actor; char pad34[4]; } IMsg_f4;
 struct Act_f4 { char pad[0x20]; void* actor; float timer; };
-extern "C" unsigned char g_IsMultiplayer;
-extern "C" char D_004EE698[];
-extern "C" char D_004D9940[];
+extern "C" unsigned char cDME_m_bIsMultiplayer;
+extern "C" char cHotboxMsg_mName[];
+extern "C" char cHotboxMsg_vtable[];
 #if 0 /* merge_units */
 extern "C" IObj_f4* cHotboxMan_CanInteract(Act_f4*, int);
 #endif /* merge_units */
@@ -363,21 +363,21 @@ extern "C" int cHotboxMan_Interact(Act_f4* self, void* who, int setTimer, int id
 {
     IObj_f4* obj = cHotboxMan_CanInteract(self, id);
     if (obj) {
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             void* actor;
             int kind = obj->kind;
             if (kind == 12) {
                 actor = self->actor;
                 IMsg_f4 msg;
-                cMessage_ctor_cMessageNameR(&msg, D_004EE698);
-                msg.vt = D_004D9940;
+                cMessage_ctor_cMessageNameR(&msg, cHotboxMsg_mName);
+                msg.vt = cHotboxMsg_vtable;
                 msg.kind = kind;
                 msg.action = 3;
                 msg.actor = actor;
                 msg.mode = 2;
                 msg.zero = 0;
                 QueueMessage_cMessageR_cSystemP_int(&msg, obj, 0);
-                msg.vt = D_004D9940;
+                msg.vt = cHotboxMsg_vtable;
                 cMessage_dtor(&msg, 0);
             } else {
                 obj->Interact(who);
@@ -423,14 +423,14 @@ struct Trk_1600 { virtual void v0(); virtual void v1(); virtual void v2(); virtu
 typedef struct Src_1600 { char pad[0x14]; unsigned char on; char pad15[0x3B]; Trk_1600* trk; } Src_1600;
 typedef struct HT_1600 { char pad[0x20]; Src_1600* src; } HT_1600;
 extern "C" int* cMessage_Name(void* e);
-extern "C" int D_005436B0;
+extern "C" int nMSGLIB_cNextFrameMsg_mName;
 extern "C" void cHotboxMan_Update(HT_1600* self, V4_1600 pos, int f);
 static inline V4_1600 Trans_1600(M4_1600 m) { return m.r[3]; }
 static inline V4_1600 TransR_1600(const M4_1600& m) { return m.r[3]; }
 extern "C" int cHotboxMan_HandleMessage(HT_1600* self, void* e)
 {
     int ty = *cMessage_Name(e);
-    if (ty == D_005436B0) {
+    if (ty == nMSGLIB_cNextFrameMsg_mName) {
         Src_1600* s = self->src;
         if (s && s->on) {
             Trk_1600* t = s->trk;
@@ -448,14 +448,14 @@ static inline void merge_flush_func_00171600(void) {} /* merge_units */
 
 /* merge_units: begin func_001716E0 */
 #pragma push /* merge_units */
-extern char D_004D9960[];  /* class table */
-extern char D_004EE6C0[];
+extern char cHotboxMan_vtable[];  /* class table */
+extern char cHotboxMan_name[];
 extern void cSystem_ctor(void* self, void* type);
 extern void std_list_deleter_voidPtr_ctor_void(void* self);
 
 HotboxReceiver* cHotboxMan_ctor(HotboxReceiver* self, int unk20) {
-    cSystem_ctor(self, D_004EE6C0);
-    self->vtable = D_004D9960;
+    cSystem_ctor(self, cHotboxMan_name);
+    self->vtable = cHotboxMan_vtable;
     std_list_deleter_voidPtr_ctor_void(self->unk28);
     self->unk20 = unk20;
     self->unk24 = 0;
@@ -502,10 +502,10 @@ namespace mu_func_001717A0 { extern "C" int* cMessage_Name(TZEvt* e); } /* merge
 
 
 #if 0 /* merge_units */
-extern "C" int D_004EE698;
+extern "C" int cHotboxMsg_mName;
 #endif /* merge_units */
-extern char D_004EE698 []; /* merge_units */
-#define D_004EE698 (*(int*)&D_004EE698) /* merge_units */
+extern char cHotboxMsg_mName []; /* merge_units */
+#define cHotboxMsg_mName (*(int*)&cHotboxMsg_mName) /* merge_units */
 
 
 
@@ -529,7 +529,7 @@ namespace mu_func_001717A0 { extern "C" void cHotbox_HandleExit(TZ* self, int a)
 extern "C" unsigned char cBuddyHotbox_HandleMessage(TZ* self, TZEvt* e) {
     unsigned char r;
     int t = *cMessage_Name(e);
-    if (t == D_004EE698) {
+    if (t == cHotboxMsg_mName) {
         switch (e->kind) {
         case 0: cHotbox_HandleEnter(self, e->arg); break;
         case 1: break;
@@ -542,7 +542,7 @@ extern "C" unsigned char cBuddyHotbox_HandleMessage(TZ* self, TZEvt* e) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMessage_Name /* merge_units */
-#undef D_004EE698 /* merge_units */
+#undef cHotboxMsg_mName /* merge_units */
 #undef cHotbox_HandleEnter /* merge_units */
 #undef cHotbox_HandleExit /* merge_units */
 static inline void merge_flush_func_001717A0(void) {} /* merge_units */
@@ -568,31 +568,31 @@ int QueueMessage_cMessageR_cSystemP_int(Msg_1880*, void*, int);
 void* cMessage_dtor(void*, short);
 
 
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 
 
-extern char D_004DAF10[];
-static inline unsigned char IsLocal_1880(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }
+extern char cGOBJTriggerEventMsg_vtable[];
+static inline unsigned char IsLocal_1880(void) { unsigned char v; if (cDME_m_bIsMultiplayer) v = cDME_m_bIsHost; else v = 1; return v; }
 /* send a trigger event (type 7) to the linked target when networked */
 int cBuddyHotbox_HandleInteract(Obj_1880* self, int arg)
 { extern void cGOBJTriggerEventMsg_ctor(Msg_1880* m, int type, int a, int b, Obj_1880* src); extern int QueueMessage_cMessageR_cSystemP_int(Msg_1880*, void*, int); /* merge_units */
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_1880 m;
         cGOBJTriggerEventMsg_ctor(&m, 7, self->x94, arg, self);
         m.kind = IsLocal_1880() ? 1 : 2;
         QueueMessage_cMessageR_cSystemP_int(&m, self->link->target, 0);
-        m.vt = D_004DAF10;
+        m.vt = cGOBJTriggerEventMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_00171880(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00171880 */
@@ -602,7 +602,7 @@ static inline void merge_flush_func_00171880(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cGOBJTriggerEventMsg_dtor, D_004DAF10, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cGOBJTriggerEventMsg_dtor, cGOBJTriggerEventMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00171920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00171920 */
@@ -719,7 +719,7 @@ extern void cGOBJ_SetRotation();
 extern void cGOBJ_SetTransform();
 extern void cGOBJ_Deactivate();
 extern void cGOBJ_ProcessMessage();
-void * const D_004D99A0[72] = { (void*)0x0, (void*)0x0, (void*)cBuddyHotbox_dtor, (void*)cBuddyHotbox_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cHotbox_IsNetworked, (void*)cSystem_SendCreated, (void*)cHotbox_NetActivate, (void*)cHotbox_NetDeactivate, (void*)cHotbox_NetEnable, (void*)cHotbox_NetDisable, (void*)cHotbox_IsDeliverable, (void*)cHotbox_getSOBJClassId, (void*)cHotbox_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cHotbox_Init, (void*)cHotbox_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cHotbox_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cHotbox_Enable, (void*)cHotbox_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cHotbox_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cHotbox_Intersects, (void*)cBuddyHotbox_HandleInteract, (void*)0x0, (void*)0x0 };
+void * const cBuddyHotbox_vtable[72] = { (void*)0x0, (void*)0x0, (void*)cBuddyHotbox_dtor, (void*)cBuddyHotbox_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cHotbox_IsNetworked, (void*)cSystem_SendCreated, (void*)cHotbox_NetActivate, (void*)cHotbox_NetDeactivate, (void*)cHotbox_NetEnable, (void*)cHotbox_NetDisable, (void*)cHotbox_IsDeliverable, (void*)cHotbox_getSOBJClassId, (void*)cHotbox_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cHotbox_Init, (void*)cHotbox_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cHotbox_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cHotbox_Enable, (void*)cHotbox_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cHotbox_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cHotbox_Intersects, (void*)cBuddyHotbox_HandleInteract, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cHotbox_ctor_cPopulationR_int(cHotbox* self, int a1, int a2);
 #endif /* merge_units */
@@ -737,7 +737,7 @@ struct Hotbox* cHotbox_ctor_cPopulationR_int(struct Hotbox* self, struct Reader*
 /* Trigger-zone constructor: a cHotbox with its own class table. */
 cHotbox* cBuddyHotbox_ctor(cHotbox* self, int a1) { extern void cHotbox_ctor_cPopulationR_int(cHotbox* self, int a1, int a2); /* merge_units */
     cHotbox_ctor_cPopulationR_int(self, a1, 12);
-    self->vtable = ((char*)D_004D99A0);
+    self->vtable = ((char*)cBuddyHotbox_vtable);
     return self;
 }
 static inline void merge_flush_func_00171980(void) {} /* merge_units */
@@ -868,9 +868,9 @@ namespace mu_func_00171B60 { extern "C" int* cMessage_Name(F6HbEvt*); } /* merge
 
 
 #if 0 /* merge_units */
-extern "C" int D_004EE698;
+extern "C" int cHotboxMsg_mName;
 #endif /* merge_units */
-#define D_004EE698 (*(int*)&D_004EE698) /* merge_units */
+#define cHotboxMsg_mName (*(int*)&cHotboxMsg_mName) /* merge_units */
 
 
 struct F6Hb { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void Handle(int a); };
@@ -894,7 +894,7 @@ namespace mu_func_00171B60 { extern "C" void cHotbox_HandleExit(F6Hb*, int); } /
 extern "C" int cHotbox_HandleMessage(F6Hb* self, F6HbEvt* e)
 {
     int t = *cMessage_Name(e);
-    if (t == D_004EE698) {
+    if (t == cHotboxMsg_mName) {
         switch (e->kind) {
         case 0:
             cHotbox_HandleEnter(self, e->arg);
@@ -914,7 +914,7 @@ extern "C" int cHotbox_HandleMessage(F6Hb* self, F6HbEvt* e)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMessage_Name /* merge_units */
-#undef D_004EE698 /* merge_units */
+#undef cHotboxMsg_mName /* merge_units */
 #undef cHotbox_HandleEnter /* merge_units */
 #undef cHotbox_HandleExit /* merge_units */
 static inline void merge_flush_func_00171B60(void) {} /* merge_units */
@@ -968,9 +968,9 @@ void * std_vector_pod_int_data(); /* merge_units */
 #define std_vector_pod_int_data(...) ((int * *)std_vector_pod_int_data(__VA_ARGS__)) /* merge_units */
 
 #if 0 /* merge_units */
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 #if REGION_KOR
 /* Korean: the item array pointer is read through its address (the address is hoisted out of the loop). */
@@ -981,7 +981,7 @@ static inline int** DataP_1C90(PtrVec* v) { return (int**)&v->data; }
 #undef ITEM_1C90 /* merge_units */
 #define ITEM_1C90(self, i) ((self)->items.data[i])
 #endif
-static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }
+static inline unsigned char IsLocal_1C90(void) { unsigned char v; if (cDME_m_bIsMultiplayer) v = cDME_m_bIsHost; else v = 1; return v; }
 static inline Leaf_1C90* First_1C90(PtrVec* v) { return cArray_cGameGOBJPtr_Size(v) ? (Leaf_1C90*)*cArray_cGameGOBJPtr_opIndex(v, 0) : 0; }
 #pragma push
 #pragma opt_strength_reduction off
@@ -994,7 +994,7 @@ int cHotbox_HandleInteract(Obj_1C90* self, int arg)
     for (i = 0; i < self->items.count; i++) {
         Msg_1C90 m;
         cGOBJTriggerEventMsg_ctor(&m, 4, self->f94, arg, self);
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             int owned = 0;
             if (self->f94 == -1 && ((Item_1C90*)ITEM_1C90(self, i))->f49 == 0xE) {
                 Item_1C90* it = (Item_1C90*)(*std_vector_pod_int_data(&self->items))[i];
@@ -1009,7 +1009,7 @@ int cHotbox_HandleInteract(Obj_1C90* self, int arg)
                 m.kind = IsLocal_1C90() ? 1 : 2;
         }
         QueueMessage_cMessageR_cSystemP_int(&m, (void*)ITEM_1C90(self, i), 0);
-        m.vt = D_004DAF10;
+        m.vt = cGOBJTriggerEventMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     return 1;
@@ -1018,7 +1018,7 @@ int cHotbox_HandleInteract(Obj_1C90* self, int arg)
 }
 #pragma pop
 #undef std_vector_pod_int_data /* merge_units */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_00171C90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00171C90 */
@@ -1058,20 +1058,20 @@ typedef struct T171 { char pad[0x49]; unsigned char b49; } T171;
 typedef struct E171 { char pad[0xC]; int fc; } E171;
 typedef struct O171 { char pad[0x64]; int n; T171** items; char pad2[0x24]; int type; int f94; } O171;
 extern "C" {
-extern char g_cDisableMsgClass[];
-extern void* const D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern void* const nMSGLIB_cDisableMsg_vtable[];
 #if 0 /* merge_units */
-extern char D_004EE698[];
+extern char cHotboxMsg_mName[];
 #endif /* merge_units */
-#define D_004EE698 (*(char (*)[])&D_004EE698) /* merge_units */
+#define cHotboxMsg_mName (*(char (*)[])&cHotboxMsg_mName) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004D9940[];
+extern char cHotboxMsg_vtable[];
 #endif /* merge_units */
-#define D_004D9940 (*(char (*)[])&D_004D9940) /* merge_units */
+#define cHotboxMsg_vtable (*(char (*)[])&cHotboxMsg_vtable) /* merge_units */
 
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern void* D_004FFBD4;
 #endif /* merge_units */
@@ -1137,24 +1137,24 @@ static inline T171**& Items171(A171* v) { return v->data; }
     if (((V171*)(o))->v25()) { \
         int i; \
         for (i = 0; i < (o)->n; i++) { \
-            if (g_IsMultiplayer) { \
+            if (cDME_m_bIsMultiplayer) { \
                 int id = -1; \
                 if (ev) id = cNetObj_GetOwner((ev)->fc); \
-                cMessage_ctor_cMessageNameR(&mi, g_cDisableMsgClass); \
-                mi.vt = ((char*)D_004E0860); \
+                cMessage_ctor_cMessageNameR(&mi, nMSGLIB_cDisableMsg_mName); \
+                mi.vt = ((char*)nMSGLIB_cDisableMsg_vtable); \
                 mi.f24 = id; \
                 mi.f1c = 0x40; \
                 mi.b20 = 2; \
                 QueueMessage_cMessageR_cSystemP_int(&mi, ITEMS171(o)[i], 0); \
-                mi.vt = ((char*)D_004E0860); \
+                mi.vt = ((char*)nMSGLIB_cDisableMsg_vtable); \
                 cMessage_dtor(&mi, 0); \
             } else { \
-                cMessage_ctor_cMessageNameR(&me, g_cDisableMsgClass); \
-                me.vt = ((char*)D_004E0860); \
+                cMessage_ctor_cMessageNameR(&me, nMSGLIB_cDisableMsg_mName); \
+                me.vt = ((char*)nMSGLIB_cDisableMsg_vtable); \
                 me.f24 = -1; \
                 me.f1c = 0x40; \
                 QueueMessage_cMessageR_cSystemP_int(&me, ITEMS171(o)[i], 0); \
-                me.vt = ((char*)D_004E0860); \
+                me.vt = ((char*)nMSGLIB_cDisableMsg_vtable); \
                 cMessage_dtor(&me, 0); \
             } \
         } \
@@ -1182,42 +1182,42 @@ extern "C" void cHotbox_HandleExit(O171* o, E171* ev) {
     }
     case 8: case 12: case 13: case 14: case 18: {
         int x = o->f94;
-        cMessage_ctor_cMessageNameR(&m8, D_004EE698);
-        m8.vt = D_004D9940;
+        cMessage_ctor_cMessageNameR(&m8, cHotboxMsg_mName);
+        m8.vt = cHotboxMsg_vtable;
         m8.f24 = 2;
         m8.f28 = type;
         m8.f2c = x;
         m8.f30 = (int)ev;
         QueueMessage_cMessageR_cSystemP_int(&m8, ev, 0);
-        m8.vt = D_004D9940;
+        m8.vt = cHotboxMsg_vtable;
         cMessage_dtor(&m8, 0);
         break;
     }
     case 9: case 15: case 16: {
         int x = o->f94;
-        cMessage_ctor_cMessageNameR(&m9, D_004EE698);
+        cMessage_ctor_cMessageNameR(&m9, cHotboxMsg_mName);
         m9.f30 = (int)ev;
-        m9.vt = D_004D9940;
+        m9.vt = cHotboxMsg_vtable;
         m9.f28 = type;
         m9.f24 = 2;
         m9.f2c = x;
         m9.b20 = 8;
         m9.f1c = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m9, ev, 0);
-        m9.vt = D_004D9940;
+        m9.vt = cHotboxMsg_vtable;
         cMessage_dtor(&m9, 0);
         break;
     }
     case 11:
-        if (o->n && o->items[0]->b49 == 9) cGameSystem_RemoveCamera(g_Game, o->items[0]);
+        if (o->n && o->items[0]->b49 == 9) cGameSystem_RemoveCamera(gGameSystem, o->items[0]);
         break;
     case 0: case 2: case 3: case 4: case 6: case 10: case 17:
         break;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE698 /* merge_units */
-#undef D_004D9940 /* merge_units */
+#undef cHotboxMsg_mName /* merge_units */
+#undef cHotboxMsg_vtable /* merge_units */
 #undef D_004FFBD4 /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
@@ -1259,7 +1259,7 @@ static inline void merge_flush_func_001723F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00172400 */
 #pragma push /* merge_units */
-#define D_004D9940 (*(char (*)[])&D_004D9940) /* merge_units */
+#define cHotboxMsg_vtable (*(char (*)[])&cHotboxMsg_vtable) /* merge_units */
 #pragma push
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -1296,13 +1296,13 @@ void cGameSystem_PushCamera(void*,void*);
 void cGOBJTriggerEventMsg_ctor(void*,int,int,void*,int);
 void* cMatrix_ctor_cMatrixR_cVectorR(void*,void*,void*);
 int* std_vector_cGOBJPtr_opIndex(PtrVec*,int);
-extern char D_004D9360[]; extern char D_004DB8D0[]; extern void* const D_004E0880[]; 
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[]; extern char cAddCheckpointMsg_vtable[]; extern void* const nMSGLIB_cEnableMsg_vtable[]; 
 #if 0 /* merge_units */
-extern char D_004EE698[];
+extern char cHotboxMsg_mName[];
 #endif /* merge_units */
-#define D_004EE698 (*(char (*)[])&D_004EE698) /* merge_units */
+#define cHotboxMsg_mName (*(char (*)[])&cHotboxMsg_mName) /* merge_units */
 
-extern char D_004F7930[]; extern char g_TeleportMsgClass[]; extern char g_cEnableMsgClass[];
+extern char D_004F7930[]; extern char nMSGLIB_cMoveMsg_Template_1_mName[]; extern char nMSGLIB_cEnableMsg_mName[];
 #if 0 /* merge_units */
 extern int D_004FFBD4;
 #endif /* merge_units */
@@ -1360,8 +1360,8 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         var_s4 = 0;
         if (0 < arg0->unk60.count) {
             do {
-                cMessage_ctor_cMessageNameR(&sp2B0, &g_cEnableMsgClass);
-                sp2B0.vtable = ((char*)D_004E0880);
+                cMessage_ctor_cMessageNameR(&sp2B0, &nMSGLIB_cEnableMsg_mName);
+                sp2B0.vtable = ((char*)nMSGLIB_cEnableMsg_vtable);
 #if REGION_KOR
                 /* Korean code hoists all three field addresses before the target vector. */
                 int& player = sp2B0.player;
@@ -1376,7 +1376,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
                 sp2B0.kind = 1;
 #endif
                 QueueMessage_cMessageR_cSystemP_int(&sp2B0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s4], 0);
-                sp2B0.vtable = ((char*)D_004E0880);
+                sp2B0.vtable = ((char*)nMSGLIB_cEnableMsg_vtable);
                 cMessage_dtor(&sp2B0, 0);
                 var_s4 += 1;
             } while (var_s4 < arg0->unk60.count);
@@ -1388,9 +1388,9 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         temp_s1_2 = g_LocalPlayer;
         cNode_GetLoc(&sp2A0, (void*)*arg0->unk60.data);
         tp=&sp130;
-        cMessage_ctor_cMessageNameR(tp, &g_TeleportMsgClass);
+        cMessage_ctor_cMessageNameR(tp, &nMSGLIB_cMoveMsg_Template_1_mName);
         sp130.mode = 0;
-        sp130.vtable = D_004D9360;
+        sp130.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
         temp_s0 = cMatrix_GetUnit();
         cVector_Copy_WSet1(&sp70, &sp2A0);
         void* dest=(char*)tp+0x30;
@@ -1398,7 +1398,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         asm { .set reorder }
         cMatrix_ctor_cMatrixR_cVectorR(dest,temp_s0,&sp70);
         QueueMessage_cMessageR_cSystemP_int(tp, temp_s1_2, 0);
-        sp130.vtable = D_004D9360;
+        sp130.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
         cMessage_dtor(tp, 0);
         goto done;
     case 3:
@@ -1407,7 +1407,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
             do {
                 cGOBJTriggerEventMsg_ctor(&spF0, 0, 0, arg0,0);
                 QueueMessage_cMessageR_cSystemP_int(&spF0, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1], 0);
-                spF0.vtable = D_004DAF10;
+                spF0.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&spF0, 0);
                 var_s1 += 1;
             } while (var_s1 < arg0->unk60.count);
@@ -1420,7 +1420,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
             do {
                 cGOBJTriggerEventMsg_ctor(&sp260, 1, *(int*)arg0->pad94, arg0,0);
                 QueueMessage_cMessageR_cSystemP_int(&sp260, (void*)HOTBOX_TARGETS(arg0->unk60)[var_s1_2], 0);
-                sp260.vtable = D_004DAF10;
+                sp260.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&sp260, 0);
                 var_s1_2 += 1;
             } while (var_s1_2 < arg0->unk60.count);
@@ -1438,20 +1438,20 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
     case 14:
     case 18:
         temp_s0_2 = *(int*)arg0->pad94;
-        cMessage_ctor_cMessageNameR(&spB0, &D_004EE698);
-        spB0.vtable = D_004D9940;
+        cMessage_ctor_cMessageNameR(&spB0, &cHotboxMsg_mName);
+        spB0.vtable = cHotboxMsg_vtable;
         spB0.code = temp_s1;
         spB0.value = temp_s0_2;
         spB0.who = arg1;
         spB0.action = 0;
         QueueMessage_cMessageR_cSystemP_int(&spB0, arg1, 0);
-        spB0.vtable = D_004D9940;
+        spB0.vtable = cHotboxMsg_vtable;
         cMessage_dtor(&spB0, 0);
         goto done;
     case 13:
         temp_s0_3 = *(int*)arg0->pad94;
-        cMessage_ctor_cMessageNameR(&sp220, &D_004EE698);
-        sp220.vtable = D_004D9940;
+        cMessage_ctor_cMessageNameR(&sp220, &cHotboxMsg_mName);
+        sp220.vtable = cHotboxMsg_vtable;
         sp220.code = temp_s1;
         sp220.value = temp_s0_3;
         sp220.kind = 5;
@@ -1459,18 +1459,18 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         sp220.who = arg1;
         sp220.action = 0;
         QueueMessage_cMessageR_cSystemP_int(&sp220, arg1, 0);
-        sp220.vtable = D_004D9940;
+        sp220.vtable = cHotboxMsg_vtable;
         cMessage_dtor(&sp220, 0);
         goto done;
     case 10:
         if (arg0->unk60.count != 0) {
             temp_s0_4 = *std_vector_cGOBJPtr_opIndex(&arg0->unk60, 0);
             cMessage_ctor_cMessageNameR(&sp80, &D_004F7930);
-            sp80.vtable = D_004DB8D0;
+            sp80.vtable = cAddCheckpointMsg_vtable;
             sp80.object = temp_s0_4;
             sp80.unknown = 0;
             QueueMessage_cMessageR_cSystemP_int(&sp80, arg1, 0);
-            sp80.vtable = D_004DB8D0;
+            sp80.vtable = cAddCheckpointMsg_vtable;
             cMessage_dtor(&sp80, 0);
             goto done;
         }
@@ -1479,15 +1479,15 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         if (arg0->unk60.count != 0) {
             temp_a1 = (SfGameObject*)*arg0->unk60.data;
             if (temp_a1->classByte == 9) {
-                cGameSystem_PushCamera(&g_Game, temp_a1);
+                cGameSystem_PushCamera(&gGameSystem, temp_a1);
                 goto done;
             }
         }
         break;
     case 9:
         temp_s0_5 = *(int*)arg0->pad94;
-        cMessage_ctor_cMessageNameR(&sp1E0, &D_004EE698);
-        sp1E0.vtable = D_004D9940;
+        cMessage_ctor_cMessageNameR(&sp1E0, &cHotboxMsg_mName);
+        sp1E0.vtable = cHotboxMsg_vtable;
         sp1E0.code = temp_s1;
         sp1E0.value = temp_s0_5;
         sp1E0.kind = 8;
@@ -1495,14 +1495,14 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         sp1E0.who = arg1;
         sp1E0.action = 0;
         QueueMessage_cMessageR_cSystemP_int(&sp1E0, arg1, 0);
-        sp1E0.vtable = D_004D9940;
+        sp1E0.vtable = cHotboxMsg_vtable;
         cMessage_dtor(&sp1E0, 0);
         goto done;
     case 15:
     case 16:
         temp_s0_6 = ((SfGameObject*)*arg0->unk60.data)->id;
-        cMessage_ctor_cMessageNameR(&sp1A0, &D_004EE698);
-        sp1A0.vtable = D_004D9940;
+        cMessage_ctor_cMessageNameR(&sp1A0, &cHotboxMsg_mName);
+        sp1A0.vtable = cHotboxMsg_vtable;
         sp1A0.code = temp_s1;
         sp1A0.value = temp_s0_6;
         sp1A0.kind = 8;
@@ -1510,7 +1510,7 @@ extern "C" void cHotbox_HandleEnter(cHotbox *arg0, SfGameObject *arg1) {
         sp1A0.who = arg1;
         sp1A0.action = 0;
         QueueMessage_cMessageR_cSystemP_int(&sp1A0, arg1, 0);
-        sp1A0.vtable = D_004D9940;
+        sp1A0.vtable = cHotboxMsg_vtable;
         cMessage_dtor(&sp1A0, 0);
         break;
     }
@@ -1520,10 +1520,10 @@ done:
 #undef HOTBOX_TARGETS
 
 #pragma pop
-#undef D_004D9940 /* merge_units */
+#undef cHotboxMsg_vtable /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cEnvMan_SetCurrent /* merge_units */
-#undef D_004EE698 /* merge_units */
+#undef cHotboxMsg_mName /* merge_units */
 #undef D_004FFBD4 /* merge_units */
 static inline void merge_flush_func_00172400(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1533,7 +1533,7 @@ static inline void merge_flush_func_00172400(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cAddCheckpointMsg_dtor, D_004DB8D0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cAddCheckpointMsg_dtor, cAddCheckpointMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00172930(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00172930 */
@@ -1552,7 +1552,7 @@ static inline void merge_flush_func_00172990(void) {} /* merge_units */
 
 /* merge_units: begin func_001729B0 */
 #pragma push /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 #pragma cplusplus on
 #include "vslot_pad.h"
 class O_29B0 {
@@ -1566,7 +1566,7 @@ struct Ev_29B0 { char pad[0x24]; unsigned char kind; };
 extern "C" {
 }
 struct T_29B0 { int id; bool operator==(const T_29B0& o) const { return id == o.id; } };
-extern "C" { extern T_29B0 g_TriggerMsgKey; 
+extern "C" { extern T_29B0 cGOBJTriggerEventMsg_mName; 
 #if 0 /* merge_units */
 T_29B0* cMessage_Name(Ev_29B0* e);
 #endif /* merge_units */
@@ -1576,12 +1576,12 @@ namespace mu_func_001729B0 { extern "C" T_29B0* cMessage_Name(Ev_29B0* e); } /* 
 }
 extern "C" int cHotbox_IsDeliverable(O_29B0* self, Ev_29B0* e)
 {
-    int ok = g_IsMultiplayer ? D_005721C0 : 1;
-    if (ok && self->state == 8 && *cMessage_Name(e) == g_TriggerMsgKey && e->kind == 4)
+    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
+    if (ok && self->state == 8 && *cMessage_Name(e) == cGOBJTriggerEventMsg_mName && e->kind == 4)
         return self->Handle();
     return 1;
 }
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 #undef cMessage_Name /* merge_units */
 static inline void merge_flush_func_001729B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1879,7 +1879,7 @@ extern "C" void cGOBJ_Deactivate();
 extern "C" void cGOBJ_ProcessMessage();
 #endif /* merge_units */
 
-extern void * const D_004D9AC0[];
+extern void * const cHotbox_vtable[];
 void* std_vector_cGOBJPtr_dtor(void* self, short deleteFlag);
 void* cGOBJ_dtor(void* self, short deleteFlag);
 }
@@ -1887,7 +1887,7 @@ extern "C" VtableMemberObject* cHotbox_dtor(VtableMemberObject* self,
                                     short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004D9AC0));
+        self->vtable = ((char*)((char*)cHotbox_vtable));
         char* member = (char*)self + (0x60);
         if (member)
             std_vector_cGOBJPtr_dtor(member, -1);
@@ -1897,7 +1897,7 @@ extern "C" VtableMemberObject* cHotbox_dtor(VtableMemberObject* self,
     }
     return self;
 }
-void * const D_004D9AC0[72] = { (void*)0x0, (void*)0x0, (void*)cHotbox_dtor, (void*)cHotbox_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cHotbox_IsNetworked, (void*)cSystem_SendCreated, (void*)cHotbox_NetActivate, (void*)cHotbox_NetDeactivate, (void*)cHotbox_NetEnable, (void*)cHotbox_NetDisable, (void*)cHotbox_IsDeliverable, (void*)cHotbox_getSOBJClassId, (void*)cHotbox_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cHotbox_Init, (void*)cHotbox_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cHotbox_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cHotbox_Enable, (void*)cHotbox_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cHotbox_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cHotbox_Intersects, (void*)cHotbox_HandleInteract, (void*)0x0, (void*)0x0 };
+void * const cHotbox_vtable[72] = { (void*)0x0, (void*)0x0, (void*)cHotbox_dtor, (void*)cHotbox_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cHotbox_IsNetworked, (void*)cSystem_SendCreated, (void*)cHotbox_NetActivate, (void*)cHotbox_NetDeactivate, (void*)cHotbox_NetEnable, (void*)cHotbox_NetDisable, (void*)cHotbox_IsDeliverable, (void*)cHotbox_getSOBJClassId, (void*)cHotbox_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cHotbox_Init, (void*)cHotbox_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cHotbox_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cHotbox_Enable, (void*)cHotbox_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cHotbox_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cHotbox_Intersects, (void*)cHotbox_HandleInteract, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cHotbox_Intersects /* merge_units */
 #undef cHotbox_HandleMessage /* merge_units */
@@ -1909,7 +1909,7 @@ static inline void merge_flush_func_00172A60(void) {} /* merge_units */
 
 /* merge_units: begin func_00172AE0 */
 #pragma push /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 #pragma cplusplus on
 #pragma exceptions off
 struct V4_00172AE0 { float x, y, z, w; } __attribute__((aligned(16)));
@@ -1933,10 +1933,10 @@ struct Hotbox {
     int fA0;
 };
 extern "C" {
-extern char D_004EE6B8[];
+extern char cHotbox_mSubclassId[];
 
-extern int D_00494178;
-extern int D_005721A8;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
 void cGOBJ_ctor(Hotbox*, int*, int, void*);
 void std_vector_cGOBJPtr_ctor_void(Items_172AE0*);
 void cMatrix_SetAxes(Mtx_00172AE0* m, V4_00172AE0* a, V4_00172AE0* b, V4_00172AE0* c);
@@ -1998,7 +1998,7 @@ static inline void ReadV(Reader* r, V4_00172AE0* v, float w)
 }
 static inline void QR(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline void GC1L(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(dd), "r"(ss) : "memory"); }
-static inline void Init(Msg_172AE0* pm) { cMessage_ctor_cMessageNameR(pm, g_cDisableMsgClass); pm->vt = ((char*)D_004E0860); pm->f24 = -1; pm->f1c = 0x40; }
+static inline void Init(Msg_172AE0* pm) { cMessage_ctor_cMessageNameR(pm, nMSGLIB_cDisableMsg_mName); pm->vt = ((char*)nMSGLIB_cDisableMsg_vtable); pm->f24 = -1; pm->f1c = 0x40; }
 static inline bool IsIdent(float* m) {
     return m[0] == 1.0f && m[1] == 0.0f && m[2] == 0.0f && m[3] == 0.0f &&
            m[4] == 0.0f && m[5] == 1.0f && m[6] == 0.0f && m[7] == 0.0f &&
@@ -2006,9 +2006,9 @@ static inline bool IsIdent(float* m) {
            m[12] == 0.0f && m[13] == 0.0f && m[14] == 0.0f && m[15] == 1.0f;
 }
 static inline Leaf_172AE0* First(PtrVec* v) { return cArray_cGameGOBJPtr_Size(v) ? (Leaf_172AE0*)*cArray_cGameGOBJPtr_opIndex(v, 0) : 0; }
-static inline unsigned char IsLocal(void) { unsigned char v; if (g_IsMultiplayer) v = D_005721C0; else v = 1; return v; }
+static inline unsigned char IsLocal(void) { unsigned char v; if (cDME_m_bIsMultiplayer) v = cDME_m_bIsHost; else v = 1; return v; }
 #pragma inline_depth(10)
-static inline int LocalId() { int r=0;int a=D_005721A8;if(g_IsMultiplayer) { if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,a);r=D_00494178; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
+static inline int LocalId() { int r=0;int a=cDME_m_nConnectionIndex;if(cDME_m_bIsMultiplayer) { if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,a);r=cDME_m_nClientIndex; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
 #pragma opt_rotateloops off
@@ -2028,8 +2028,8 @@ extern "C" Hotbox* cHotbox_ctor_cPopulationR_int(Hotbox* self, Reader* r, int ty
     int hi, lo, n, i, n2, j;
     int tmp;
     Msg_172AE0* pm;
-    cGOBJ_ctor(self, &gid, 8, D_004EE6B8);
-    *(void**)self = ((char*)D_004D9AC0);
+    cGOBJ_ctor(self, &gid, 8, cHotbox_mSubclassId);
+    *(void**)self = ((char*)cHotbox_vtable);
     { Items_172AE0* it = &self->items; std_vector_cGOBJPtr_ctor_void(it); it->bC = 1; }
     self->bmin.x = 3.4028235e38f;
     self->bmin.y = 3.4028235e38f;
@@ -2081,7 +2081,7 @@ extern "C" Hotbox* cHotbox_ctor_cPopulationR_int(Hotbox* self, Reader* r, int ty
                 pm = &msg;
                 Init(pm);
                 QueueMessage_cMessageR_cSystemP_int(&msg, c, 0);
-                msg.vt = ((char*)D_004E0860);
+                msg.vt = ((char*)nMSGLIB_cDisableMsg_vtable);
                 cMessage_dtor(&msg, 0);
             }
         }
@@ -2113,16 +2113,16 @@ extern "C" Hotbox* cHotbox_ctor_cPopulationR_int(Hotbox* self, Reader* r, int ty
     }
     self->h10 = id;
     if (!IsLocal()) self->b14 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int t = self->h10.v;
         int nid;
-        if (IsLocal()) nid = LocalId(); else { NetGetPeerToPeerHostClientIndex(D_005721A8, &tmp); nid = tmp; }
+        if (IsLocal()) nid = LocalId(); else { NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &tmp); nid = tmp; }
         cNetObj_AddSystem(t, nid, self);
     }
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 #undef std_vector_cGOBJPtr_push_back /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */

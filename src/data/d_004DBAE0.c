@@ -10,7 +10,7 @@ void *D_004DBAE0[8] = {
     &cSfxScheduler_Render, 0, 0, 0,
 };
 
-void *D_004DBB00[8] = {
+void *cParticleBundle_vtable[8] = {
     0, 0, &cParticleBundle_dtor, &cSfxScheduler_NextFrame,
     &cSfxScheduler_Render, 0, 0, 0,
 };

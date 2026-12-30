@@ -6,8 +6,8 @@
 
 /* merge_units: begin func_00118310 */
 typedef struct HEnt { void *fn; void *arg; int gp; int pad; } HEnt;
-extern HEnt *D_00487868;
-extern int D_0048786C;
+extern HEnt *g_pUserRebootBuf;
+extern int g_iUserRebootSize;
 extern HEnt D_004E9AC8[];
 extern int DIntr(void);
 extern void EIntr(void);
@@ -20,8 +20,8 @@ int sceSifExecNotifyHandler(int which, int arg)
         tbl = D_004E9AC8;
         cnt = 32;
     } else {
-        tbl = D_00487868;
-        cnt = D_0048786C;
+        tbl = g_pUserRebootBuf;
+        cnt = g_iUserRebootSize;
     }
     __asm__ volatile ("move %0, $gp" : "=r" (oldgp));
     p = tbl;

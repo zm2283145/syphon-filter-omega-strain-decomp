@@ -103,19 +103,19 @@ void cMessage_dtor(EvM_A* e, int f);
 int cNetObj_GetNetSystem(int id);
 void cHuman_SetupNetworkFields(NpcO_A* o, int v);
 extern char D_004A4A90[];
-extern char g_TeleportMsgClass[];
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 extern void* g_ActorList;
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 }
 
 inline Hnd_A::Hnd_A(NpcO_A* o) { int none; int m = -1; serial = m; t = o; serial = *(o ? &o->serial : (none = m, &none)); }
 
 
 static inline bool NotE(Gen_A* s) { return !s->b2E; }
-inline EvM_A::~EvM_A() { vt = D_004D9360; cMessage_dtor(this, 0); }
-inline EvM_A::EvM_A(const Mtx_A& mm) { EvM_A* t = this; cMessage_ctor_cMessageNameR(t, g_TeleportMsgClass); t->vt = D_004D9360; t->b24 = 2; t->m = mm; }
+inline EvM_A::~EvM_A() { vt = nMSGLIB_cMoveMsg_Template_1_vtable; cMessage_dtor(this, 0); }
+inline EvM_A::EvM_A(const Mtx_A& mm) { EvM_A* t = this; cMessage_ctor_cMessageNameR(t, nMSGLIB_cMoveMsg_Template_1_mName); t->vt = nMSGLIB_cMoveMsg_Template_1_vtable; t->b24 = 2; t->m = mm; }
 static inline void SendM(NpcO_A* p, const Mtx_A& m) {
         EvM_A e(m);
         QueueMessage_cMessageR_cSystemP_int_int(&e, p, 1, 0);
@@ -198,8 +198,8 @@ extern "C" void cGenerator_NetSpawn(Gen_A* self, Info_A* info)
         void* k = self->key; cNetObj_AddSystem(id, cGenInfoObject_GetOwner(ctx, k), p);
     }
     unsigned char net;
-    if (g_IsMultiplayer)
-        net = D_005721C0;
+    if (cDME_m_bIsMultiplayer)
+        net = cDME_m_bIsHost;
     else
         net = 1;
     if (net) {

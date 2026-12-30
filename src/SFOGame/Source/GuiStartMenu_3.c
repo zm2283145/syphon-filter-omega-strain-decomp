@@ -18,8 +18,8 @@ struct cArray { int f0; int count; tInvItem* data; int fC; tInvItem& operator[](
 struct cInventory { cArray mItems; void* mOwner; };
 struct cHuman { char pad[0x4C]; int type; char pad50[0x3524 - 0x50]; cWeapon* mWeapon; cInventory* mInventory; };
 struct cPlayer { char pad[0x30]; cHuman* mActor;
-    cHuman* GetHuman() { return (mActor && mActor->type == g_HumanActorClassKey) ? mActor : 0; }
-    static int g_HumanActorClassKey;
+    cHuman* GetHuman() { return (mActor && mActor->type == cHuman_mSubclassId) ? mActor : 0; }
+    static int cHuman_mSubclassId;
 };
 struct GuiWeaponDisplay { char pad[0x48]; int mWeapon; };
 struct GuiWidget;
@@ -27,13 +27,13 @@ struct GuiEquipmentPane { char pad[0x48]; GuiWeaponDisplay* mWeaponDisplay; void
 
 extern "C" {
 extern cPlayer* g_LocalPlayer;
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 GuiWidget* Gui_Canvas(void);
 void GuiWidget_SendMessage(void* to, GuiWidget* from, int msg, int a, int b);
 namespace EquipmentSelectCalls { extern "C" void GuiEquipmentPane_SetWeapon(GuiEquipmentPane* o, cHuman* h, int id); }
 }
 
-static inline cHuman* GetHuman(cPlayer* p) { cHuman* a = p->mActor; return (a && a->type == g_HumanActorClassKey) ? a : 0; }
+static inline cHuman* GetHuman(cPlayer* p) { cHuman* a = p->mActor; return (a && a->type == cHuman_mSubclassId) ? a : 0; }
 
 extern "C" void GuiEquipmentPane_SelectNext(GuiEquipmentPane* self, int next)
 {
@@ -239,7 +239,7 @@ void GuiEquipmentPane_onWake(O_455550* o)
             GuiEquipmentPane_SelectNext((struct GuiEquipmentPane*)o, 1);
         } else {
             A_455550* a = g->f30;
-            a = (a && a->type == g_HumanActorClassKey) ? a : 0;
+            a = (a && a->type == cHuman_mSubclassId) ? a : 0;
             GuiEquipmentPane_SetWeapon((struct O_455260*)o, (struct A_455260*)a, cPlayer_GetActiveWeapon(g));
         }
     }
@@ -515,7 +515,7 @@ static inline void merge_flush_func_00455B60(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct FlagByte { unsigned char flag : 1; unsigned char rest : 7; } FlagByte;
 typedef struct FlagRow { FlagByte b[16]; } FlagRow;
-extern unsigned char* D_004EE620;
+extern unsigned char* cTeam_team;
 
 
 
@@ -524,7 +524,7 @@ extern unsigned char* D_004EE620;
 /* Clears flag bit 0 of byte [col] in row [row] of the global flag table. */
 void TeamDelEnemy_int_int_3(int row, int col)
 {
-    ((FlagRow*)D_004EE620)[row].b[col].flag = 0;
+    ((FlagRow*)cTeam_team)[row].b[col].flag = 0;
 }
 static inline void merge_flush_func_00455BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -542,9 +542,9 @@ typedef struct SlotFlags {
 
 
 
-/* Sets flag bit 0 of byte `col` in row `row` of the D_004EE620 table. */
+/* Sets flag bit 0 of byte `col` in row `row` of the cTeam_team table. */
 void TeamSetEnemy_int_int_3(int row, int col) {
-    SlotFlags* flags = (SlotFlags*)(D_004EE620 + row * 16 + col);
+    SlotFlags* flags = (SlotFlags*)(cTeam_team + row * 16 + col);
     flags->set = 1;
 }
 static inline void merge_flush_func_00455C20(void) {} /* merge_units */
@@ -555,7 +555,7 @@ static inline void merge_flush_func_00455C20(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "grid16_flag_test.h"
 
-DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_3, D_004EE620)
+DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_3, cTeam_team)
 static inline void merge_flush_func_00455C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00455C50 */
@@ -659,7 +659,7 @@ typedef struct O_455E10 { char pad[0x48]; void* f48; } O_455E10;
 extern "C" {
 extern void* g_Hud;
 
-extern char g_Game[];
+extern char gGameSystem[];
 void GuiMLTextWidget_ScrollUp(void* p, int v);
 void GuiMLTextWidget_ScrollDown(void* p, int v);
 #if 0 /* merge_units */
@@ -707,7 +707,7 @@ int GuiBriefingPane_onInput(O_455E10* o, Ev_455E10* ev)
     if (Plain2_455E10(ev, 0x800)) {
         Gui_Canvas()->v24(o);
         cHud_DeactivateObjectiveMenu(g_Hud);
-        cGameSystem_PauseGame(g_Game, 0);
+        cGameSystem_PauseGame(gGameSystem, 0);
         return 1;
     }
     return 0;
@@ -831,12 +831,12 @@ extern "C" void cGameSystem_PauseGame(void* p, int n);
 
 
 
-/* Hands self to the manager (virtual +0x68), then cHud_DeactivateObjectiveMenu(g_Hud) and cGameSystem_PauseGame(g_Game, 0). */
+/* Hands self to the manager (virtual +0x68), then cHud_DeactivateObjectiveMenu(g_Hud) and cGameSystem_PauseGame(gGameSystem, 0). */
 extern "C" void GuiStartMenu_PopStartMenu(void* self)
 {
     Gui_Canvas()->Method68(self);
     cHud_DeactivateObjectiveMenu(g_Hud);
-    cGameSystem_PauseGame(g_Game, 0);
+    cGameSystem_PauseGame(gGameSystem, 0);
 }
 #undef Gui_Canvas /* merge_units */
 static inline void merge_flush_func_00456100(void) {} /* merge_units */
@@ -928,7 +928,7 @@ struct Ui_4562E0 {
 extern "C" {
 extern void* D_004FFC04;
 extern unsigned char g_GameState;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 
 int cGameFrontEnd_PushMessageBox(void* ui, int a, char* b, char* c, Self_4562E0* d, int e REGION_PAL_ARG(int) REGION_KARG(int));
@@ -1034,7 +1034,7 @@ extern "C" void GuiStartMenu_ActivateOption(Self_4562E0* self, int which)
         pg = GuiManager_OpenGui(Gui_Manager(), D_004C1BB0, D_004C1BC8);
         break;
     case 4:
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             pg = GuiManager_OpenGui(Gui_Manager(), D_004C1BD0, D_004C1BE0);
         } else {
             pg = GuiManager_OpenGui(Gui_Manager(), D_004C1BD0, D_004C1BE8);
@@ -1180,13 +1180,13 @@ int GuiStartMenu_onInput(O_4566D0* o, Ev_4566D0* ev)
     if (Plain2_4566D0(ev, 0x10) && Gui_Canvas()->sel->f1C == o->fAC) {
         cHud_DeactivateObjectiveMenu(g_Hud);
         if (D_004FFBB7)
-            cGameSystem_PauseGame(g_Game, 0);
+            cGameSystem_PauseGame(gGameSystem, 0);
         return 1;
     }
     if (Plain2_4566D0(ev, 0x800)) {
         cHud_DeactivateObjectiveMenu(g_Hud);
         if (D_004FFBB7)
-            cGameSystem_PauseGame(g_Game, 0);
+            cGameSystem_PauseGame(gGameSystem, 0);
         return 1;
     }
     return GuiObjectives_onInput(o, ev);
@@ -1288,8 +1288,8 @@ extern "C" int GuiStartMenu_onMessage(W456830* self, Ev45* ev, int code, int a3,
     if (c == 0x1A && REGION_KSEL(a3 == 0, (a3 == 0 || a3 == 1))) {
         if (g_GameState != 0x13 && g_GameState != 0x14) {
             cHud_DeactivateObjectiveMenu(g_Hud);
-            cGameSystem_Restart(g_Game, REGION_KSEL(2, a3 == 0 ? 2 : 1));
-            cGameSystem_PauseGame(g_Game, 0);
+            cGameSystem_Restart(gGameSystem, REGION_KSEL(2, a3 == 0 ? 2 : 1));
+            cGameSystem_PauseGame(gGameSystem, 0);
         }
         return 1;
     }
@@ -1412,7 +1412,7 @@ extern "C" void GuiStartMenu_onWake(W_456AB0* self)
         C_456AB0* w;
         if ((w = (C_456AB0*)GuiWidget_FindChild_charP(self, "label_press")) != 0) w->flags &= ~2;
     }
-    if (self->items[6]) KSetGrey_456AB0((C_456AB0*)self->items[6], !g_IsMultiplayer);
+    if (self->items[6]) KSetGrey_456AB0((C_456AB0*)self->items[6], !cDME_m_bIsMultiplayer);
 #endif
 }
 #undef GuiWidget_FindChild_charP /* merge_units */
@@ -1587,11 +1587,11 @@ int cInfoBar_SetVisible(int, int);
 int GuiWidget_onSleep(int);
 #endif /* merge_units */
                                
-extern int D_004F2CC0;
+extern int cGameSound_mSystemName;
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 #if 0 /* merge_units */
 extern int g_Hud;
@@ -1600,13 +1600,13 @@ extern int g_Hud;
 
 
 void GuiStartMenuBackdrop_OnSleep(int arg0) { extern int GuiWidget_onSleep(int); /* merge_units */
-    if (g_IsMultiplayer == 0) {
-        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&g_Game, &D_004F2CC0), 0);
+    if (cDME_m_bIsMultiplayer == 0) {
+        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&gGameSystem, &cGameSound_mSystemName), 0);
     }
     cInfoBar_SetVisible(g_Hud + 0x100, 1);
     GuiWidget_onSleep(arg0);
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef g_Hud /* merge_units */
 static inline void merge_flush_func_00456E60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1614,7 +1614,7 @@ static inline void merge_flush_func_00456E60(void) {} /* merge_units */
 
 /* merge_units: begin func_00456ED0 */
 #pragma push /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 #define g_Hud (*(int*)&g_Hud) /* merge_units */
                             
 #if 0 /* merge_units */
@@ -1623,13 +1623,13 @@ int GuiWidget_onWake(int);
 
 
 void GuiStartMenuBackdrop_OnWake(int arg0) { extern int GuiWidget_onWake(int); /* merge_units */
-    if (g_IsMultiplayer == 0) {
-        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&g_Game, &D_004F2CC0), 1);
+    if (cDME_m_bIsMultiplayer == 0) {
+        SoundMgr_SetGroupsPaused(cSystemContainer_GetSystem(&gGameSystem, &cGameSound_mSystemName), 1);
     }
     cInfoBar_SetVisible(g_Hud + 0x100, 0);
     GuiWidget_onWake(arg0);
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef g_Hud /* merge_units */
 static inline void merge_flush_func_00456ED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1684,7 +1684,7 @@ extern "C" void GuiStartMenuBackdrop_onAdd(void* w) {
     p = GuiWidget_FindChild_charP(w, "value_agentname");
     p = (p && p->v20(D_004A7520)) ? p : 0;
     if (p) {
-        char* s = cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1));
+        char* s = cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1));
         GuiTextWidget_SetText(p, s ? s : D_004C1A38, 0);
     }
 }

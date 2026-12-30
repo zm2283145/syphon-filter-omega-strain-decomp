@@ -1478,7 +1478,7 @@ extern Mgr_28A5C0* D_004FFC04;
 
 
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004A9880[];
 extern char D_004A9870[];
 extern char D_004A7520[];
@@ -1511,7 +1511,7 @@ extern "C" void GuiAccountLogin_onAdd(S_28A5C0* self)
 {
     W28A5C0* p;
     GuiLobbyScreen_onAdd();
-    self->f9C = cGameSystem_GetAgentData(g_Game, -1);
+    self->f9C = cGameSystem_GetAgentData(gGameSystem, -1);
     self->p88 = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B400));
     p = GuiWidget_FindChild_charP(self, FC_NAME_28A5C0(D_0048B408));
     p = (p && p->IsA(D_004A9880)) ? p : 0;

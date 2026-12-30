@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_0051F068;
+extern char *nMSGGAME_cNetGeneratorDeleteMsg_m_Name;
 
 void StaticInit_NetGeneratorDelete(void) {
-    D_0051F068 = "MSGGAME_NET_GENERATORDELETE_REQUEST";
+    nMSGGAME_cNetGeneratorDeleteMsg_m_Name = "MSGGAME_NET_GENERATORDELETE_REQUEST";
 }

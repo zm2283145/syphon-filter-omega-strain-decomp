@@ -12,7 +12,7 @@
 
 /* Clone a network message. */
 extern "C" { char D_004A9540[] = "tank.hh"; }
-DEFINE_NET_MSG_CLONE(cNetUpdateTankMsg_Clone, 0x30, D_004A9540, 0xCD, D_004DCF50,
+DEFINE_NET_MSG_CLONE(cNetUpdateTankMsg_Clone, 0x30, D_004A9540, 0xCD, cNetUpdateTankMsg_vtable,
                      NMC_B(0x24); NMC_W(0x28); (*(float*)((char*)p + (0x2C)) = *(float*)((char*)self + (0x2C))))
 static inline void merge_flush_func_00282990(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -71,30 +71,30 @@ struct Sub282AF0 { char p[0x54]; unsigned char b54; };
 struct Tank282AF0 { char p[0x6C]; Sub282AF0* sub; };
 struct Msg282AF0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
-extern char D_00506260[];
-extern char D_004DCF50[];
-extern char D_004DCF10[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
+extern char cNetUpdateTankMsg_m_Name[];
+extern char cNetUpdateTankMsg_vtable[];
+extern char cNetMsg_vtable[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 void* cMessage_dtor(void* m, short flags);
 }
-static inline int IsAuth282AF0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth282AF0(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" int Script_cTank_StopFiring(Tank282AF0** args) {
     Tank282AF0* self = args[0];
     if (self->sub) self->sub->b54 = 1;
-    if (g_IsMultiplayer && IsAuth282AF0()) {
+    if (cDME_m_bIsMultiplayer && IsAuth282AF0()) {
         Msg282AF0 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.b24 = 4;
 m.b20 = 4;
 m.f1C = 0x40;
 m.f2C = 0;
 m.f28 = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -135,7 +135,7 @@ typedef struct NotifyMsg {
     int pad2C;
 } NotifyMsg;
 
-extern int g_NetCreateTankMsgKey;
+extern int cNetCreateTankMsg_m_Name;
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
 extern void cNetCreateTankMsg_dtor();
@@ -174,7 +174,7 @@ int Script_cTank_NetCreate(Obj60** args) { extern void cMessage_ctor_cMessageNam
     Obj60* o = *args;
     NotifyMsg msg;
     int* idField;
-    cMessage_ctor_cMessageNameR(&msg, &g_NetCreateTankMsgKey);
+    cMessage_ctor_cMessageNameR(&msg, &cNetCreateTankMsg_m_Name);
     idField = &msg.id;
     msg.vtable = (void*)cNetCreateTankMsg_vtable;
     *idField = -1;
@@ -183,7 +183,7 @@ int Script_cTank_NetCreate(Obj60** args) { extern void cMessage_ctor_cMessageNam
     msg.kind = 4;
     msg.size = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
     return 0;
 }
@@ -197,7 +197,7 @@ static inline void merge_flush_func_00282C00(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cNetCreateTankMsg_dtor, cNetCreateTankMsg_vtable, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetCreateTankMsg_dtor, cNetCreateTankMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00282C90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00282C90 */
@@ -299,7 +299,7 @@ namespace mu_func_00282E10 { extern "C" void cNIEventBase_SetSpeed(Gun282E10*, f
 
 
 }
-static inline int IsAuth282E10(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth282E10(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 union Arg282E10 { int i; float f; void* p; };
 extern "C" int Script_cTank_Move(Arg282E10* args) {
     float v;
@@ -313,17 +313,17 @@ int tmp;
     cNIEventBase_SetSpeed(t, v);
     t->Fire();
     if (self->sub) self->sub->gun->Arm(1);
-    if (g_IsMultiplayer && IsAuth282E10()) {
+    if (cDME_m_bIsMultiplayer && IsAuth282E10()) {
         Msg282E10 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.f28 = 0;
         m.b24 = 1;
         m.f2C = v;
         m.b20 = 4;
         m.f1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -427,22 +427,22 @@ struct Tank283020 { char p[0x6C]; Sub283020* sub; unsigned char b70; };
 struct Msg283020 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
 extern "C" {
 }
-static inline int IsAuth283020(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth283020(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" int Script_cTank_ResumeAiming(Tank283020** args) {
     Tank283020* self = args[0];
     if (self->sub) self->sub->b54 = 0;
     self->b70 = 1;
-    if (g_IsMultiplayer && IsAuth283020()) {
+    if (cDME_m_bIsMultiplayer && IsAuth283020()) {
         Msg283020 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.f2C = 0;
 m.b24 = 2;
 m.f28 = 0;
 m.b20 = 4;
 m.f1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -673,8 +673,8 @@ static inline void merge_flush_func_002835A0(void) {} /* merge_units */
 
 
 extern int D_00506278;   /* cTank class type id */
-extern int D_00506280;   /* cTank script type */
-extern char D_00555070[];
+extern int cTank_SOBJClassId;   /* cTank script type */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -683,7 +683,7 @@ extern void cScriptBase_declareParent(int type, int parentType);
 void cTank_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_00506280, *parent);
+    cScriptBase_declareParent(cTank_SOBJClassId, *parent);
 }
 
 /* Identity casts; volatile mirrors the original stack temporary. */
@@ -718,7 +718,7 @@ int cTank_getSOBJClassId(void) {
 }
 
 int cTank_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00283740(void) {} /* merge_units */
@@ -749,7 +749,7 @@ extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int);
 void cTank_NetCreate(Obj60* o) { extern void cMessage_ctor_cMessageNameR(NotifyMsg*, void*); extern void QueueMessage_cMessageR_cSystemP_int(NotifyMsg*, void*, int); /* merge_units */
     NotifyMsg msg;
     int* idField;
-    cMessage_ctor_cMessageNameR(&msg, &g_NetCreateTankMsgKey);
+    cMessage_ctor_cMessageNameR(&msg, &cNetCreateTankMsg_m_Name);
     idField = &msg.id;
     msg.vtable = (void*)cNetCreateTankMsg_vtable;
     *idField = -1;
@@ -758,7 +758,7 @@ void cTank_NetCreate(Obj60* o) { extern void cMessage_ctor_cMessageNameR(NotifyM
     msg.kind = 4;
     msg.size = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -800,10 +800,10 @@ extern void* cMessage_dtor(void* m, short flags);
 void cNetUpdateTankMsg_NetReceive(void* target)
 { extern void cMessage_ctor_cMessageNameR(TankUpdateMsg_2838C0* m, void* type); extern void cNetUpdateTankMsg_UnpackAndProcess(TankUpdateMsg_2838C0* m, void* target); /* merge_units */
     TankUpdateMsg_2838C0 msg;
-    cMessage_ctor_cMessageNameR(&msg, D_00506260);
-    msg.vtable = D_004DCF50;
+    cMessage_ctor_cMessageNameR(&msg, cNetUpdateTankMsg_m_Name);
+    msg.vtable = cNetUpdateTankMsg_vtable;
     cNetUpdateTankMsg_UnpackAndProcess(&msg, target);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -816,7 +816,7 @@ static inline void merge_flush_func_002838B0(void) {} /* merge_units */
 #pragma cplusplus on
 typedef struct M_00283910 { void* vtable; char pad4[0x18]; int flags; unsigned char cls; char pad21[3]; unsigned char type; char pad25[3]; int w; float f; } M_00283910;
 extern "C" {
-extern unsigned char* D_005061D0;
+extern unsigned char* cNetMsg_sBuffPtr;
 void cNetMsg_GetGOBJ(int* p);
 #if 0 /* merge_units */
 void cTank_AimAt(void* t, int w);
@@ -848,18 +848,18 @@ struct A_00283910 { virtual int v0(); virtual int v1(); virtual int v2(); virtua
 struct B_00283910 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39(); virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44(); virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48(); virtual int v49(); virtual int v50(); virtual int v51(); virtual int v52(); virtual int v53(); virtual int v54(); virtual int v55(); virtual int v56(); virtual int v57(); virtual int v58(); virtual int v59(); virtual int v60(); virtual int v61(); virtual int v62(); virtual int v63(); virtual int v64(); virtual int v65(); virtual int v66(); virtual int v67(); virtual void v68(int a); };
 typedef struct X_00283910 { B_00283910* obj; char pad[0x50]; unsigned char b54; } X_00283910;
 typedef struct T_00283910 { char pad[0x60]; A_00283910* a; char pad64[8]; X_00283910* x; unsigned char b70; } T_00283910;
-static inline short R16_00283910(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_00283910(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00283910(void) { unsigned short lo = R16_00283910(); return lo + ((unsigned short)R16_00283910() << 16); }
-static inline char R8_00283910(void) { return *(char*)D_005061D0++; }
+static inline char R8_00283910(void) { return *(char*)cNetMsg_sBuffPtr++; }
 static inline float RF_00283910(void) { int i = R32_00283910(); return *(float*)&i; }
-static inline int Ok_00283910(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Ok_00283910(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline void Send_00283910(T_00283910* t, int type, int w, float f) {
     M_00283910 m;
-    cMessage_ctor_cMessageNameR(&m, D_00506260);
-    m.vtable = D_004DCF50;
+    cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+    m.vtable = cNetUpdateTankMsg_vtable;
     m.type = type; m.cls = 4; m.flags = 0x40; m.f = f; m.w = w;
     QueueMessage_cMessageR_cSystemP_int(&m, t, 0);
-    m.vtable = D_004DCF10;
+    m.vtable = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 extern "C" void cNetUpdateTankMsg_UnpackAndProcess(M_00283910* p, T_00283910* t) {
@@ -877,13 +877,13 @@ extern "C" void cNetUpdateTankMsg_UnpackAndProcess(M_00283910* p, T_00283910* t)
             mu_func_00283910::cNIEventBase_SetSpeed(f, a);
             a->v67();
             if (t->x) t->x->obj->v68(1);
-            if (g_IsMultiplayer && Ok_00283910()) Send_00283910(t, 1, 0, f);
+            if (cDME_m_bIsMultiplayer && Ok_00283910()) Send_00283910(t, 1, 0, f);
             break;
         }
         case 2:
             if (t->x) t->x->b54 = 0;
             t->b70 = 1;
-            if (g_IsMultiplayer && Ok_00283910()) Send_00283910(t, 2, 0, 0.0f);
+            if (cDME_m_bIsMultiplayer && Ok_00283910()) Send_00283910(t, 2, 0, 0.0f);
             break;
         case 3:
             if (t->x) {
@@ -893,7 +893,7 @@ extern "C" void cNetUpdateTankMsg_UnpackAndProcess(M_00283910* p, T_00283910* t)
             break;
         case 4:
             if (t->x) t->x->b54 = 1;
-            if (g_IsMultiplayer && Ok_00283910()) Send_00283910(t, 4, 0, 0.0f);
+            if (cDME_m_bIsMultiplayer && Ok_00283910()) Send_00283910(t, 4, 0, 0.0f);
             break;
         }
     }
@@ -908,17 +908,17 @@ static inline void merge_flush_func_00283910(void) {} /* merge_units */
 /* merge_units: begin func_00283CA0 */
 #pragma push /* merge_units */
 #include "types.h"
-extern unsigned char* D_005061D0;
-static inline void W16_00283CA0(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+extern unsigned char* cNetMsg_sBuffPtr;
+static inline void W16_00283CA0(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00283CA0(int v) { W16_00283CA0((unsigned short)v); W16_00283CA0(v >> 16); }
 static inline void WF_00283CA0(float f) { W32_00283CA0(*(int*)&f); }
-static inline short R16_00283CA0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_00283CA0(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00283CA0(void) { unsigned short lo = R16_00283CA0(); return lo + ((unsigned short)R16_00283CA0() << 16); }
 static inline float RF_00283CA0(void) { int i = R32_00283CA0(); return *(float*)&i; }
 typedef struct M_00283CA0 { char pad[0x24]; unsigned char b; char p25[3]; void* obj; float f; } M_00283CA0;
 extern void cNetMsg_PutGOBJ(void* o);
 void cNetUpdateTankMsg_Pack(M_00283CA0* m) {
-    *D_005061D0++ = m->b;
+    *cNetMsg_sBuffPtr++ = m->b;
     cNetMsg_PutGOBJ(m->obj);
     WF_00283CA0(m->f);
 }
@@ -929,7 +929,7 @@ static inline void merge_flush_func_00283CA0(void) {} /* merge_units */
 /* merge_units: begin func_00283DA0 */
 #pragma push /* merge_units */
 typedef struct CreateTankMsg_283DA0 { void* vtable; char pad[0x24]; int value; char pad2[4]; } CreateTankMsg_283DA0;
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 #if 0 /* merge_units */
 extern void cNetCreateTankMsg_UnpackAndProcess(CreateTankMsg_283DA0* m, void* target);
@@ -946,11 +946,11 @@ extern void* cMessage_dtor(void* m, short flags);
 void cNetCreateTankMsg_NetReceive(void* target)
 {
     CreateTankMsg_283DA0 msg;
-    cMessage_ctor_cMessageNameR(&msg, &g_NetCreateTankMsgKey);
+    cMessage_ctor_cMessageNameR(&msg, &cNetCreateTankMsg_m_Name);
     msg.vtable = (void*)cNetCreateTankMsg_vtable;
     msg.value = -1;
     cNetCreateTankMsg_UnpackAndProcess(&msg, target);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cNetCreateTankMsg_UnpackAndProcess /* merge_units */
@@ -1082,8 +1082,8 @@ extern void cTank_NetPack(struct T_00284750* tank);
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 /* cNetCreateTankMsg virtual 4: writes the 32-bit value little-endian, then serializes the tank. */
@@ -1168,7 +1168,7 @@ static inline void merge_flush_func_00284100(void) {}
 #pragma cplusplus on
 #pragma inline_depth(10)
 extern "C" {
-extern unsigned char* D_005061D0;
+extern unsigned char* cNetMsg_sBuffPtr;
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
 #endif /* merge_units */
@@ -1183,7 +1183,7 @@ struct Seg_002842F0 { void* a; O_002842F0* b; char pad8[0x1C]; float f; unsigned
     Seg_002842F0(void* a_, O_002842F0* b_) { b = b_; a = a_; f = b->f; flag = 0; } };
 typedef struct T_002842F0 { char pad[0x64]; struct Seg_002842F0* s0; Seg_002842F0* s1; void* turret; unsigned char b70; } T_002842F0;
 static inline void* RO_002842F0(void** x) { cNetMsg_GetGOBJ((int*)x); return *x; }
-static inline char R8_002842F0(void) { return (char)*D_005061D0++; }
+static inline char R8_002842F0(void) { return (char)*cNetMsg_sBuffPtr++; }
 namespace TankUnpackTurretView {
 extern "C" void* cTurret_ctor(void* mem, void* a, void* b, void* c, int d, void* t);
 }
@@ -1230,10 +1230,10 @@ static inline void merge_flush_func_002842F0(void) {}
 typedef struct S_00284D80 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x18]; int c; } S_00284D80;
 void cTurret_NetPack(S_00284D80* p); /* gsynth: defined below */
 #pragma cplusplus on
-static inline void W16_00284750(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00284750(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00284750(int v) { W16_00284750((unsigned short)v); W16_00284750(v >> 16); }
 static inline void WF_00284750(float f) { W32_00284750(*(int*)&f); }
-static inline short R16_00284750(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_00284750(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00284750(void) { unsigned short lo = R16_00284750(); return lo + ((unsigned short)R16_00284750() << 16); }
 static inline float RF_00284750(void) { int i = R32_00284750(); return *(float*)&i; }
 typedef struct P_00284750 { void* a; void* b; void* c; } P_00284750;
@@ -1251,9 +1251,9 @@ namespace mu_func_00284750 { extern "C" void cTurret_NetPack(P_00284750* p); } /
 extern "C" void cTank_NetPack(T_00284750* t) {
     bool n = t->s0 && t->s1;
     bool tu = t->turret != 0;
-    *D_005061D0++ = n;
-    *D_005061D0++ = tu;
-    *D_005061D0++ = t->b70;
+    *cNetMsg_sBuffPtr++ = n;
+    *cNetMsg_sBuffPtr++ = tu;
+    *cNetMsg_sBuffPtr++ = t->b70;
     if (n) {
         cNetMsg_PutGOBJ(t->s0->a);
         cNetMsg_PutGOBJ(t->s0->b);
@@ -1275,7 +1275,7 @@ static inline void merge_flush_func_00284750(void) {} /* merge_units */
 
 /* merge_units: begin func_00284870 */
 #pragma push /* merge_units */
-static inline short R16_00284870(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_00284870(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00284870(void) { unsigned short lo = R16_00284870(); return lo + ((unsigned short)R16_00284870() << 16); }
 static inline float RF_00284870(void) { int i = R32_00284870(); return *(float*)&i; }
 typedef struct S_00284870 { char pad[0x18]; float a[6]; char pad30[0x20]; float b; char pad54[0x14]; void* w; int id; } S_00284870;
@@ -1298,7 +1298,7 @@ static inline void merge_flush_func_00284870(void) {} /* merge_units */
 
 /* merge_units: begin func_00284D80 */
 #pragma push /* merge_units */
-static inline void W16_00284D80(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00284D80(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00284D80(int v) { W16_00284D80((unsigned short)v); W16_00284D80(v >> 16); }
 static inline void WF_00284D80(float f) { W32_00284D80(*(int*)&f); }
 
@@ -1452,28 +1452,28 @@ struct Sub285410 { char p[0x54]; unsigned char b54; };
 struct Tank285410 { char p[0x6C]; Sub285410* sub; };
 struct Msg285410 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
-extern char D_00506260[];
-extern char D_004DCF50[];
-extern char D_004DCF10[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
+extern char cNetUpdateTankMsg_m_Name[];
+extern char cNetUpdateTankMsg_vtable[];
+extern char cNetMsg_vtable[];
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 void* cMessage_dtor(void* m, short flags);
 }
-static inline int IsAuth285410(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth285410(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" void cTank_StopFiring(Tank285410* self) {
     if (self->sub) self->sub->b54 = 1;
-    if (g_IsMultiplayer && IsAuth285410()) {
+    if (cDME_m_bIsMultiplayer && IsAuth285410()) {
         Msg285410 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.b24 = 4;
 m.b20 = 4;
 m.f1C = 0x40;
 m.f2C = 0;
 m.f28 = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
 }
@@ -1489,21 +1489,21 @@ struct Tank2854D0 { char p[0x6C]; Sub2854D0* sub; unsigned char b70; };
 struct Msg2854D0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; int f28; int f2C; };
 extern "C" {
 }
-static inline int IsAuth2854D0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth2854D0(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" void cTank_ResumeAiming(Tank2854D0* self) {
     if (self->sub) self->sub->b54 = 0;
     self->b70 = 1;
-    if (g_IsMultiplayer && IsAuth2854D0()) {
+    if (cDME_m_bIsMultiplayer && IsAuth2854D0()) {
         Msg2854D0 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.f2C = 0;
 m.b24 = 2;
 m.f28 = 0;
 m.b20 = 4;
 m.f1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
 }
@@ -1520,7 +1520,7 @@ struct Tank285590 { char p[0x6C]; Sub285590* sub; unsigned char b70; };
 struct Msg285590 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3]; unsigned char b24; char p25[3]; Obj285590* f28; int f2C; };
 extern "C" {
 }
-static inline int IsAuth285590(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth285590(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline void SetT285590(Sub285590* s, Obj285590* t) { int none; s->tgt = t; s->tid = *(t ? &t->id : (none = -1, &none)); }
 extern "C" void cTank_AimAt(Tank285590* self, Obj285590* t) {
     if (self->sub) {
@@ -1528,17 +1528,17 @@ extern "C" void cTank_AimAt(Tank285590* self, Obj285590* t) {
         SetT285590(self->sub, t);
     }
     self->b70 = 0;
-    if (g_IsMultiplayer && IsAuth285590()) {
+    if (cDME_m_bIsMultiplayer && IsAuth285590()) {
         Msg285590 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.f28 = t;
 m.b20 = 4;
 m.b24 = 0;
 m.f1C = 0x40;
 m.f2C = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
 }
@@ -1601,23 +1601,23 @@ namespace mu_func_00285710 { extern "C" void cNIEventBase_SetSpeed(Gun285710*, f
 #define cNIEventBase_SetSpeed mu_func_00285710::cNIEventBase_SetSpeed /* merge_units */
 
 }
-static inline int IsAuth285710(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth285710(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" void cTank_Move(Tank285710* self, float v) {
     Gun285710* t = self->turret;
     cNIEventBase_SetSpeed(t, v);
     t->Fire();
     if (self->sub) self->sub->gun->Arm(1);
-    if (g_IsMultiplayer && IsAuth285710()) {
+    if (cDME_m_bIsMultiplayer && IsAuth285710()) {
         Msg285710 m;
-        cMessage_ctor_cMessageNameR(&m, D_00506260);
-        m.vtable = D_004DCF50;
+        cMessage_ctor_cMessageNameR(&m, cNetUpdateTankMsg_m_Name);
+        m.vtable = cNetUpdateTankMsg_vtable;
         m.f28 = 0;
 m.b24 = 1;
 m.f2C = v;
 m.b20 = 4;
 m.f1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
 }
@@ -1717,7 +1717,7 @@ namespace mu_func_00285810 { extern "C" int cTread_ctor(Part_285810* p); } /* me
 }
 static inline bool Null_285810(void* p) { return !p; }
 static inline bool NotNull_285810(void* p) { return p != 0; }
-static inline int Flag_285810(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Flag_285810(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 
 static inline int Valid_285810(Target_285810* tgt, Turret_285810* t) { if (tgt == 0) return 1; if (tgt->id == t->targetId) return 1; return 0; }
 static inline void Part_Update_285810(Part_285810* p)
@@ -1754,7 +1754,7 @@ extern "C" void cTank_NextFrame(Tank_285810* self, float dt)
         if (!Null_285810(tgt) && tgt->id != t->targetId) valid = 0;
         tgt = valid ? tgt : 0;
         if (tgt && !t->busy && r && t->cooldown <= 0.0f) {
-            if (!g_IsMultiplayer || Flag_285810() || !(t->aux->f <= 1.0f))
+            if (!cDME_m_bIsMultiplayer || Flag_285810() || !(t->aux->f <= 1.0f))
                 cTurret_Fire(t, tgt, valid, r);
         }
         if (!(self->timer <= 0.0f)) {
@@ -1802,7 +1802,7 @@ extern char D_004A93D0 []; /* merge_units */
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 typedef struct PS0_00285AA0 { char p0[104]; int f68; } PS0_00285AA0;
 extern "C" void cTank_SetRightTread(PS0_00285AA0 *arg0, int arg1, char * arg2) {
@@ -1944,7 +1944,7 @@ static inline void merge_flush_func_00285D60(void) {} /* merge_units */
 struct T285EE0 { void* vt; char pad[0x5C]; int x60; void* p64; void* p68; void* p6C; };
 extern "C" {
 extern void* const cTank_vtable[];
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 void cTargetManager_RemoveGobj(void* mgr, int id);
 void* cGOBJ_dtor(void* p, short f);
 void operator_delete(void* p);
@@ -1963,7 +1963,7 @@ extern "C" T285EE0* cTank_dtor(T285EE0* self, short del)
         Rel285EE0(self->p64, 0x1DA);
         Rel285EE0(self->p68, 0x1DD);
         Rel285EE0(self->p6C, 0x1E0);
-        cTargetManager_RemoveGobj(g_TargetVisMgr, self->x60);
+        cTargetManager_RemoveGobj(gTargetManager, self->x60);
         cGOBJ_dtor(self, 0);
         if (del > 0)
             operator_delete(self);
@@ -2028,7 +2028,7 @@ namespace mu_func_002860F0 { extern "C" void cGOBJ_ctor(Tank_60F0* o, void* id, 
 
 }
 namespace TankSpawnId { extern "C" void nGobjManager_GetNextId(void* out, int kind); }
-static inline int NetHostOk_60F0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int NetHostOk_60F0(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" Tank_60F0* cTank_ctor_cNIEventOBJP(Tank_60F0* o, int arg1)
 {
     char id[4];
@@ -2042,11 +2042,11 @@ extern "C" Tank_60F0* cTank_ctor_cNIEventOBJP(Tank_60F0* o, int arg1)
     o->f68 = 0;
     o->f64 = 0;
     o->b70 = 1;
-    cTargetManager_AddGobj(g_TargetVisMgr, arg1);
+    cTargetManager_AddGobj(gTargetManager, arg1);
     nGobjManager_AddGOBJ(o);
     o->activate(1);
     o->f74 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         o->id10 = o->idC;
         if (!NetHostOk_60F0()) o->b14 = 0;
         {
@@ -2115,7 +2115,7 @@ namespace mu_func_00286270 { extern "C" void cGOBJ_ctor(Tank_6270* o, void* id, 
 
 
 }
-static inline int NetHostOk_6270(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int NetHostOk_6270(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" Tank_6270* cTank_ctor_cNIEventOBJP_cObjectIdR(Tank_6270* o, int arg1, void* id)
 {
     int z[1];
@@ -2127,11 +2127,11 @@ extern "C" Tank_6270* cTank_ctor_cNIEventOBJP_cObjectIdR(Tank_6270* o, int arg1,
     o->f68 = 0;
     o->f64 = 0;
     o->b70 = 1;
-    cTargetManager_AddGobj(g_TargetVisMgr, arg1);
+    cTargetManager_AddGobj(gTargetManager, arg1);
     nGobjManager_AddGOBJ(o);
     o->activate(1);
     o->f74 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         o->id10 = o->idC;
         if (!NetHostOk_6270()) o->b14 = 0;
         {
@@ -2189,7 +2189,7 @@ namespace mu_func_002863E0 { extern "C" int cNetObj_AddSystem(int id, int owner,
 
 
 }
-static inline int NetHostOk_63E0(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int NetHostOk_63E0(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" void cTank_init(Obj_63E0* o, int arg1)
 {
     o->f60 = arg1;
@@ -2197,11 +2197,11 @@ extern "C" void cTank_init(Obj_63E0* o, int arg1)
     o->f68 = 0;
     o->f64 = 0;
     o->b70 = 1;
-    cTargetManager_AddGobj(g_TargetVisMgr);
+    cTargetManager_AddGobj(gTargetManager);
     nGobjManager_AddGOBJ(o);
     o->activate(1);
     o->f74 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         o->id10 = o->idC;
         if (!NetHostOk_63E0()) o->b14 = 0;
         {
@@ -2312,7 +2312,7 @@ struct Obj_286570 {
 };
 struct Own_286570 { Obj_286570* obj; };
 static inline bool Null_286570(void* p) { return !p; }
-static inline int Flag_286570(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Flag_286570(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 
 extern "C" int cTurret_Stop(Own_286570* self)
 {
@@ -2331,7 +2331,7 @@ extern "C" void cTurret_NextFrame(Turret_286570* t, float dt)
     if (!Null_286570(tgt) && tgt->id != t->targetId) valid = 0;
     tgt = valid ? tgt : 0;
     if (tgt && !t->busy && r && t->cooldown <= 0.0f) {
-        if (!g_IsMultiplayer || Flag_286570() || !(t->aux->f <= 1.0f))
+        if (!cDME_m_bIsMultiplayer || Flag_286570() || !(t->aux->f <= 1.0f))
             cTurret_Fire(t, tgt, valid, r);
     }
 }
@@ -2421,13 +2421,13 @@ struct Gun { VPAD32(a) VPAD32(b) VPAD2(c) VPAD1(d) virtual void Start(); virtual
 /* message destructors are inlined; the out-of-line weak copies go to .dtors_drop (dropped at link) */
 struct MsgB {
     void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[3];
-    MsgB() { MsgB* m = this; cMessage_ctor_cMessageNameR(m, D_00506260); m->vtable = D_004DCF10; }
+    MsgB() { MsgB* m = this; cMessage_ctor_cMessageNameR(m, cNetUpdateTankMsg_m_Name); m->vtable = cNetMsg_vtable; }
     __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor(this, 0); }
 };
 struct Msg : MsgB {
     unsigned char b24; char p25[3]; int f28; float f2C;
-    Msg(unsigned char type) { Msg* m = this; m->vtable = D_004DCF50; m->b24 = type; m->f2C = 0.0f; m->f28 = 0; m->b20 = 4; m->f1C = 0x40; }
-    __declspec(weak) __declspec(MSG_DTOR) ~Msg() { vtable = D_004DCF10; }
+    Msg(unsigned char type) { Msg* m = this; m->vtable = cNetUpdateTankMsg_vtable; m->b24 = type; m->f2C = 0.0f; m->f28 = 0; m->b20 = 4; m->f1C = 0x40; }
+    __declspec(weak) __declspec(MSG_DTOR) ~Msg() { vtable = cNetMsg_vtable; }
 };
 struct Turret {
     char pad0[0x8];
@@ -2440,7 +2440,7 @@ struct Turret {
     char pad5C[0x68 - 0x5C];
     Aux* aux;
 };
-static inline unsigned char IsAuth(void) { unsigned char r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+static inline unsigned char IsAuth(void) { unsigned char r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else r = true; return r; }
 extern "C" void cTurret_Fire(Turret* t, void* tgt, unsigned char valid, unsigned char r)
 {
     t->cooldown = 1.0f / t->aux->rate;
@@ -2461,7 +2461,7 @@ extern "C" void cTurret_Fire(Turret* t, void* tgt, unsigned char valid, unsigned
     cNIEventBase_SetSpeed(t->gun, 3.0f);
     t->gun->Fire();
     t->gun->Start();
-    if (g_IsMultiplayer && IsAuth() && t->aux->rate <= 1.0f) {
+    if (cDME_m_bIsMultiplayer && IsAuth() && t->aux->rate <= 1.0f) {
         Msg m(3);
         QueueMessage_cMessageR_cSystemP_int(&m, t->owner, 0);
     }
@@ -2578,9 +2578,9 @@ extern float D_0048B390;
 extern float D_0048B388;
 extern float D_0048B3E0;
 extern char D_004A93D8[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 void cMatrix_InvertRot(M* m);
 int cMatrix_IsZeroTranslation(M* m);
 V* cMatrix_GetTranslation(M* m);
@@ -2733,7 +2733,7 @@ extern "C" unsigned char cTurret_Aim(cTurret* self, float timeStep)
                 cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, D_004A93D8, 0, 0);
                 cPlaySoundMsg_ctor_cSndFxR(&ev, &req, self->mTurret);
                 ev.kind = 1;
-                QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
                 ev.vtable = D_004DAE30;
                 cFileMan_dtor(&ev.req.b, -1);
                 cFileMan_dtor(&ev.req.a, -1);
@@ -2748,8 +2748,8 @@ extern "C" unsigned char cTurret_Aim(cTurret* self, float timeStep)
             cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, D_004A93D8, 0, 0);
             cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev, &req, self->mTurret);
             ev.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
-            ev.vtable = D_004DADF0;
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
+            ev.vtable = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(&ev.req.b, -1);
             cFileMan_dtor(&ev.req.a, -1);
             cMessage_dtor(&ev, 0);
@@ -2789,7 +2789,7 @@ static inline void merge_flush_func_00286990(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_7, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_7, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_cStopSoundMsg_dtor_7(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopSoundMsg_dtor_7 */

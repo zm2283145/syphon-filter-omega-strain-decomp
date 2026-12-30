@@ -5,33 +5,33 @@
  */
 
 /* merge_units: begin func_001261B0 */
-int D_00489BA0 = -1;
-int D_00489BA4 = 0;
-extern int D_004868D0;
+int __malloc_lock_owner = -1;
+int call_count = 0;
+extern int __sce_sema_id;
 extern int GetThreadId(void);
 extern void WaitSema(int);
 void Newlib_MallocLock(void)
 {
     int self = GetThreadId();
-    if (D_00489BA0 == self) {
-        D_00489BA4++;
+    if (__malloc_lock_owner == self) {
+        call_count++;
         return;
     }
-    WaitSema(D_004868D0);
-    D_00489BA0 = self;
-    D_00489BA4++;
+    WaitSema(__sce_sema_id);
+    __malloc_lock_owner = self;
+    call_count++;
 }
 /* merge_units: end func_001261B0 */
 
 /* merge_units: begin func_00126230 */
-extern int D_00489BA4;
-extern int D_00489BA0;
+extern int call_count;
+extern int __malloc_lock_owner;
 extern void SignalSema(int);
 void Newlib_MallocUnlock(void)
 {
-    if (--D_00489BA4 == 0) {
-        D_00489BA0 = -1;
-        SignalSema(D_004868D0);
+    if (--call_count == 0) {
+        __malloc_lock_owner = -1;
+        SignalSema(__sce_sema_id);
     }
 }
 /* merge_units: end func_00126230 */

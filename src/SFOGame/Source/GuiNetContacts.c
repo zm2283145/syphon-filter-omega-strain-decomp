@@ -149,8 +149,8 @@ extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
-extern void * const D_004DDC20[];
-extern char D_004DE8A0[];
+extern void * const GuiNetContacts_vtable[];
+extern char GuiMissionLobbyScreen_vtable[];
 extern void* String_Dtor(void* p, short f);
 extern void* SFOLobbyList_dtor(void* p, short f);
 extern void* GuiLobbyScreen_dtor(void* p, short f);
@@ -161,7 +161,7 @@ extern void operator_delete(void* p);
 static inline void Base2AD920(O2AD920* p)
 {
     if (p) {
-        p->vt = D_004DE8A0;
+        p->vt = GuiMissionLobbyScreen_vtable;
         if (p->m104)
             String_Dtor(p->m104, 0);
         SFOLobbyList_dtor(p->mE4, -1);
@@ -173,14 +173,14 @@ static inline void Base2AD920(O2AD920* p)
 O2AD920* GuiNetContacts_dtor(O2AD920* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004DDC20);
+        self->vt = ((char*)GuiNetContacts_vtable);
         Base2AD920(self);
         if (del > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DDC20[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetContacts_dtor, (void*)GuiNetContacts_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetContacts_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetContacts_GetClassName, (void*)GuiNetContacts_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetContacts_Activate, (void*)GuiNetContacts_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiNetContacts_SelectAgentRemove, (void*)0x0 };
+void * const GuiNetContacts_vtable[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetContacts_dtor, (void*)GuiNetContacts_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetContacts_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetContacts_GetClassName, (void*)GuiNetContacts_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetContacts_Activate, (void*)GuiNetContacts_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiNetContacts_SelectAgentRemove, (void*)0x0 };
 static inline void merge_flush_GuiMissionList_2AD920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiMissionList_2AD920 */
@@ -530,7 +530,7 @@ extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self);
 /* GuiNetContacts constructor. */
 GuiNetListScreen* GuiNetContacts_ctor(GuiNetListScreen* self) {
     GuiMissionLobbyScreen_ctor(&self->base);
-    self->base.base.base.base.vtable = ((char*)D_004DDC20);
+    self->base.base.base.base.vtable = ((char*)GuiNetContacts_vtable);
     self->base.base.screenId = 4;
     self->unk160 = 0;
     self->unk164 = 0;

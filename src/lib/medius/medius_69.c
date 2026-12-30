@@ -6,9 +6,9 @@
 
 /* merge_units: begin medius_305A48 */
 extern unsigned char D_004912E8;
-extern void *D_004912EC;
-extern int D_004912F0; extern int D_004912F4;
-extern int *D_004912F8;
+extern void *gpTempBuf;
+extern int gapfParsers; extern int gaTypeCount;
+extern int *gaExecutionCount;
 extern unsigned int D_00529808; extern unsigned int D_0052980C;
 extern unsigned int D_00529810;
 typedef int (*NetMsgCb)(int, int, int, void *);
@@ -27,10 +27,10 @@ int rt_parse_execute(int a0, int a1, int a2, unsigned char *data, unsigned int l
     unsigned int type, sub;
     int n;
     if (D_004912E8 != 1) return 3;
-    if (D_004912F0 == 0) return 3;
-    if (D_004912F4 == 0) return 3;
-    if (D_004912EC == 0) return 3;
-    if (D_004912F8 == 0) return 3;
+    if (gapfParsers == 0) return 3;
+    if (gaTypeCount == 0) return 3;
+    if (gpTempBuf == 0) return 3;
+    if (gaExecutionCount == 0) return 3;
     if (data == 0) return 2;
     if (len < 2) return 2;
     if (len > D_00529810) return 2;
@@ -45,9 +45,9 @@ int rt_parse_execute(int a0, int a1, int a2, unsigned char *data, unsigned int l
         if (type >= D_0052980C || sub >= D_00529808) return 7;
         if (rt_parse_get_callback(type, sub, &cb) != 0) return 7;
         if (cb == 0) return 7;
-        D_004912F8[type * D_00529808 + sub]++;
-        memcpy(D_004912EC, data + off, len - off);
-        n = cb(a, b, c, D_004912EC);
+        gaExecutionCount[type * D_00529808 + sub]++;
+        memcpy(gpTempBuf, data + off, len - off);
+        n = cb(a, b, c, gpTempBuf);
         if (n < 0) { return 7; }
         off += n;
         if (off > len) return 7;
@@ -65,14 +65,14 @@ extern unsigned char D_004912E8[];
 #define D_004912E8 ((unsigned char*)&D_004912E8) /* merge_units */
 
 #if 0 /* merge_units */
-extern int* D_004912F0[];
+extern int* gapfParsers[];
 #endif /* merge_units */
-#define D_004912F0 ((int **)&D_004912F0) /* merge_units */
+#define gapfParsers ((int **)&gapfParsers) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_004912F4[];
+extern int gaTypeCount[];
 #endif /* merge_units */
-#define D_004912F4 ((int*)&D_004912F4) /* merge_units */
+#define gaTypeCount ((int*)&gaTypeCount) /* merge_units */
 
 #if 0 /* merge_units */
 extern unsigned int D_0052980C[];
@@ -89,17 +89,17 @@ int rt_parse_get_callback(unsigned int a, unsigned int b, int* out)
     if (out == 0) return 2;
     *out = 0;
     if (D_004912E8[0] != 1) return 3;
-    if (D_004912F0[0] == 0) return 3;
-    if (D_004912F4[0] == 0) return 3;
+    if (gapfParsers[0] == 0) return 3;
+    if (gaTypeCount[0] == 0) return 3;
     if (a >= D_0052980C[0]) return 2;
     if (b >= D_00529808[0]) return 2;
-    *out = D_004912F0[0][a * D_00529808[0] + b];
+    *out = gapfParsers[0][a * D_00529808[0] + b];
     if (*out != 0) return 0;
     return 2;
 }
 #undef D_004912E8 /* merge_units */
-#undef D_004912F0 /* merge_units */
-#undef D_004912F4 /* merge_units */
+#undef gapfParsers /* merge_units */
+#undef gaTypeCount /* merge_units */
 #undef D_0052980C /* merge_units */
 #undef D_00529808 /* merge_units */
 /* merge_units: end medius_305C40 */
@@ -112,9 +112,9 @@ int rt_parse_zero_execution_counts(unsigned int idx)
     int ret = 3;
     int *p;
     if (D_004912E8 != 1) return ret;
-    if (D_004912F0 == 0) return ret;
-    if (D_004912F4 == 0) return ret;
-    p = D_004912F8;
+    if (gapfParsers == 0) return ret;
+    if (gaTypeCount == 0) return ret;
+    p = gaExecutionCount;
     if (p == 0) return ret;
     if (idx >= D_0052980C) return 2;
     memset((int)p + (int)(idx * D_00529808 * 4), 0, D_00529808 * 4);
@@ -127,14 +127,14 @@ int rt_parse_get_execution_counts(unsigned int idx, int *out, unsigned int n)
 {
     unsigned int i;
     if (D_004912E8 != 1) return 3;
-    if (D_004912F0 == 0) return 3;
-    if (D_004912F4 == 0) return 3;
-    if (D_004912F8 == 0) return 3;
+    if (gapfParsers == 0) return 3;
+    if (gaTypeCount == 0) return 3;
+    if (gaExecutionCount == 0) return 3;
     if (idx >= D_0052980C) return 2;
     if (out == 0) return 2;
     if (n < D_00529808) return 2;
     for (i = 0; i < D_00529808; i++)
-        *out++ = D_004912F8[idx * D_00529808 + i];
+        *out++ = gaExecutionCount[idx * D_00529808 + i];
     return 0;
 }
 /* merge_units: end func_00305D58 */

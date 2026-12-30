@@ -73,7 +73,7 @@ int sprintf(char*, const char*, ...); /* merge_units */
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 int LoadInterface_charP_cHogFileR(int arg0, int arg1) { extern int cMemMan_Allocate(int, int, char *, int); extern int sprintf(char *, char *, int); /* merge_units */
@@ -84,12 +84,12 @@ int LoadInterface_charP_cHogFileR(int arg0, int arg1) { extern int cMemMan_Alloc
     cFileMan_ctor_void(sp30);
     sprintf(spD0, "%s.IE", arg0);
     cFileMan_EncodeFilename_charP_cHogFileR_bool(sp30, spD0, arg1, 0);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     var_s0 = cMemMan_Allocate(0, 8, "hud.cc", REGION_KSEL(REGION_SEL(0x704, 0x707), 0x70B));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -153,7 +153,7 @@ int sprintf();
 
 
 
-extern char D_0048B2F8;
+extern char gDataPath;
 extern char D_004A7208;
 #if 0 /* merge_units */
 extern char D_004A7210;
@@ -170,15 +170,15 @@ int LoadInterface_charP_cHogListR(char *arg0, int arg1) { extern int cFileMan_En
     int var_s0;
 
     cFileMan_ctor_void(sp30);
-    sprintf(spF0, "%s\\COMMON\\%s.HOG", &D_0048B2F8, arg0);
+    sprintf(spF0, "%s\\COMMON\\%s.HOG", &gDataPath, arg0);
     sprintf(spD0, &D_004A7208, arg0);
     cFileMan_EncodeFilename_charP_cHogFileR_bool(sp30, spD0, cHogList_Open(arg1, spF0, 0, 0), 0);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     var_s0 = cMemMan_Allocate(0, 8, &D_004A7210, REGION_KSEL(REGION_SEL(0x6F1, 0x6f4), 0x6f8));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -255,12 +255,12 @@ extern char g_HudTextColour []; /* merge_units */
 #define g_HudTextColour (*(Color4*)&g_HudTextColour) /* merge_units */
 
 #if 0 /* merge_units */
-extern Color4 g_NvHudTextColour;
+extern Color4 NVInterfaceTextColor;
 #endif /* merge_units */
-extern char g_NvHudTextColour []; /* merge_units */
-#define g_NvHudTextColour (*(Color4*)&g_NvHudTextColour) /* merge_units */
+extern char NVInterfaceTextColor []; /* merge_units */
+#define NVInterfaceTextColor (*(Color4*)&NVInterfaceTextColor) /* merge_units */
 
-extern float g_TextColourBlock;
+extern float cInterfaceElement_sGlobalTextColor;
 extern float D_0055A284;
 extern float D_0055A288;
 extern float D_0055A28C;
@@ -270,16 +270,16 @@ extern void nHud_UseNightVisionColors(int);
 void cHud_UseNightVisionColors(Obj6E4* o, int alt) {
     Color4* c;
     nHud_UseNightVisionColors(alt);
-    o->color = alt ? &g_NvHudTextColour : &g_HudTextColour;
+    o->color = alt ? &NVInterfaceTextColor : &g_HudTextColour;
     c = o->color;
-    g_TextColourBlock = c->r;
+    cInterfaceElement_sGlobalTextColor = c->r;
     D_0055A284 = c->g;
     D_0055A288 = c->b;
     D_0055A28C = c->a;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef g_HudTextColour /* merge_units */
-#undef g_NvHudTextColour /* merge_units */
+#undef NVInterfaceTextColor /* merge_units */
 static inline void merge_flush_func_00241E30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00241E30 */
@@ -774,10 +774,10 @@ extern void cJoystick_Debounce(void* p);
 int cJoystick_Debounce(...); /* merge_units */
 
 
-extern char D_0055A300[];void cHud_DeactivateQuickChat(Obj2426* s) { extern void cJoystick_Debounce(void* p); /* merge_units */
+extern char nDevices_mJoystick[];void cHud_DeactivateQuickChat(Obj2426* s) { extern void cJoystick_Debounce(void* p); /* merge_units */
     if (!s->b6AA || !s->snd) return;
     GuiGameScreen_ActivateQuickChat(s->snd, 0);
-    cJoystick_Debounce(D_0055A300);
+    cJoystick_Debounce(nDevices_mJoystick);
     s->b6AA = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -789,7 +789,7 @@ static inline void merge_flush_func_002426E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 void cHud_ActivateQuickChat(Obj2426* s) {
     if (s->b6AA || !s->snd) return;
-    cJoystick_Debounce(D_0055A300);
+    cJoystick_Debounce(nDevices_mJoystick);
     GuiGameScreen_ActivateQuickChat(s->snd, 1);
     s->b6AA = 1;
 }
@@ -913,17 +913,17 @@ int Gui_Manager(...);
 void **Gui_Canvas(...);
 int GuiManager_FindOpenGui(...);
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_0055A300;
+extern char nDevices_mJoystick;
 #endif /* merge_units */
-extern char D_0055A300 []; /* merge_units */
-#define D_0055A300 (*(char*)&D_0055A300) /* merge_units */
+extern char nDevices_mJoystick []; /* merge_units */
+#define nDevices_mJoystick (*(char*)&nDevices_mJoystick) /* merge_units */
 
 
 
@@ -947,16 +947,16 @@ extern "C" void cHud_DeactivateObjectiveMenu(char * arg0) {
             temp_v0_4 = Gui_Canvas();
             ((VC00242900 *)(temp_v0_4))->v24(temp_v0_3);
         }
-        cJoystick_Debounce(&D_0055A300);
+        cJoystick_Debounce(&nDevices_mJoystick);
         if (D_004FFBB7 != 0) {
-            cGameSystem_PauseGame(&g_Game, 0);
+            cGameSystem_PauseGame(&gGameSystem, 0);
         }
         F_(arg0, 0x6A8, unsigned char) = 0U;
     }
 }
 #pragma pop
-#undef g_Game /* merge_units */
-#undef D_0055A300 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nDevices_mJoystick /* merge_units */
 static inline void merge_flush_func_00242900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00242900 */
@@ -1028,9 +1028,9 @@ namespace mu_func_002429F0 { extern "C" void cJoystick_Debounce(void* p); } /* m
 void GuiGameScreen_ActivateWeaponSelect(void* p, int v);
 void cHeadSet_Record(int v);
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
 
 
@@ -1040,9 +1040,9 @@ extern char D_004A7248[];
 }
 extern "C" void cHud_ActivateObjectiveMenu(Obj2426_002429F0* s) {
     if (s->b6A8) return;
-    cGameSystem_PauseGame(g_Game, 1);
+    cGameSystem_PauseGame(gGameSystem, 1);
     if (s->b6A9) cHud_DeactivateMap(s);
-    if (!Hud_IsGuiFocused(s)) cJoystick_Debounce(D_0055A300);
+    if (!Hud_IsGuiFocused(s)) cJoystick_Debounce(nDevices_mJoystick);
     {
         void* x = GuiManager_OpenGui(Gui_Manager(), D_004A7260, "GAMEBACK");
         Gui_Canvas()->s23(x, -1);
@@ -1062,7 +1062,7 @@ extern "C" void cHud_ActivateObjectiveMenu(Obj2426_002429F0* s) {
 #undef cHud_DeactivateMap /* merge_units */
 #undef Hud_IsGuiFocused /* merge_units */
 #undef cJoystick_Debounce /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_002429F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002429F0 */
@@ -1098,9 +1098,9 @@ typedef struct Ent_242B40 { int key; int x4; int id; int c; int d; } Ent_242B40;
 typedef struct Node_242B40 { struct Node_242B40* prev; struct Node_242B40* next; Ent_242B40* ent; } Node_242B40;
 typedef struct It_242B40 { Node_242B40* n; } It_242B40;
 
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_0051EE48[];
-extern char D_004DE0F0[];
+extern char cNetCalloutMsg_vtable[];
 #if 0 /* merge_units */
 extern char D_004A7210[];
 #endif /* merge_units */
@@ -1182,9 +1182,9 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
     It_242B40 b8;
     It_242B40 b4;
     int gap;
-    if (g_IsMultiplayer && send) {
+    if (cDME_m_bIsMultiplayer && send) {
         cMessage_ctor_cMessageNameR(&m, D_0051EE48);
-        m.vtable = D_004DE0F0;
+        m.vtable = cNetCalloutMsg_vtable;
         m.x24 = 1;
         m.key = *key;
         m.x1C = 0x40;
@@ -1193,7 +1193,7 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
         m.flag = flag;
         m.x49 = 0;
         cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-        m.vtable = D_004DE0F0;
+        m.vtable = cNetCalloutMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     { int* p = &gap; }
@@ -1207,7 +1207,7 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
             }
             e = it.n->ent;
             {
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 if (e) {
                     if (e->c)
@@ -1216,7 +1216,7 @@ int cHud_ClearCallout(char* o, int* key, int id, signed char flag, int send)
                         cIE_GOBJ_AnimateOff(e->d);
                 }
                 cMemMan_Deallocate(0, e, D_004A7210, REGION_KSEL(REGION_SEL(0x55F, 0x562), 0x562));
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
             }
             EraseI_(o + 0x6E8, it.n);
@@ -1236,7 +1236,7 @@ static inline void merge_flush_func_00242B40(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cNetCalloutMsg_dtor, D_004DE0F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetCalloutMsg_dtor, cNetCalloutMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00242DD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00242DD0 */
@@ -1297,12 +1297,12 @@ void cHud_SetCalloutLabel(int a0, int* a1, float f0, float f1, char* key, int a3
     int text = nGlobalization_GetString_charP(key);
     if (text) {
         cHud_SetCallout(a0, a1, f0, f1, text, a3, c0, c1);
-        if (g_IsMultiplayer && send) {
+        if (cDME_m_bIsMultiplayer && send) {
             Msg_242E40 m;
             Msg_242E40* p = &m;
             cMessage_ctor_cMessageNameR(p, D_0051EE48);
             m.b24 = 0;
-            m.vt = D_004DE0F0;
+            m.vt = cNetCalloutMsg_vtable;
             m.id = *a1;
             m.f0 = f0;
             m.f1 = f1;
@@ -1315,7 +1315,7 @@ void cHud_SetCalloutLabel(int a0, int* a1, float f0, float f1, char* key, int a3
             m.w1C = 0x40;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE0F0;
+            m.vt = cNetCalloutMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -1486,10 +1486,10 @@ int cHud_SetCallout(char* o, float scale, float fade, int* key, int a2, int id, 
     End__00242FA0(&e2, o + 0x6E8);
     if (it.n == e2.n) {
         Ent_242FA0* e;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         e = cMemMan_Allocate(0, 0x1C, D_004A7210, REGION_KSEL(REGION_SEL(0x505, 0x508), 0x508));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (e) {
             cObjectId_ctor_cObjectIdR(e, key);
@@ -1664,7 +1664,7 @@ extern void cGOBJ_HandleMessage();
 extern void cPROJECTED_GOBJ_dtor();
 extern void cPROJECTED_GOBJ_UpdatePosition();
 extern void cIE_GOBJ_NextFrame();
-void * const D_004E0240[72] = { (void*)0x0, (void*)0x0, (void*)cPROJECTED_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cPROJECTED_GOBJ_UpdatePosition, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cPROJECTED_GOBJ_vtable[72] = { (void*)0x0, (void*)0x0, (void*)cPROJECTED_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cPROJECTED_GOBJ_UpdatePosition, (void*)0x0, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void* cIE_GOBJ_ctor(void* self, int a1, int a2);
 #endif /* merge_units */
@@ -1687,7 +1687,7 @@ int cInterfaceElement_GetTextArea(HudElement* self) {
 /* Constructor: base constructor cIE_GOBJ_ctor, then vtable 0x004E0240. */
 void* cPROJECTED_GOBJ_ctor(void* self, int a1, int a2) { extern void* cIE_GOBJ_ctor(void* self, int a1, int a2); /* merge_units */
     cIE_GOBJ_ctor(self, a1, a2);
-    *(void**)self = ((char*)D_004E0240);
+    *(void**)self = ((char*)cPROJECTED_GOBJ_vtable);
     return self;
 }
 static inline void merge_flush_TextObj_SetAlign(void) {} /* merge_units */
@@ -2776,7 +2776,7 @@ struct Mgr_244B90 { virtual void v0(); virtual void v1(); virtual void v2(); vir
 struct W_244B90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void Draw(); };
 extern "C" {
 extern unsigned char g_LoadoutPending;
-extern char g_Video[];
+extern char gXLib[];
 void HudRadar_ComputeMarkerMatrix(char* o);
 void XLib_ClearZBuffer(void* a);
 #if 0 /* merge_units */
@@ -2818,7 +2818,7 @@ extern "C" void cHud_Render(char* o)
     Word e2; int r; Word tmp; Word e;
     HudRadar_ComputeMarkerMatrix(o);
     if (!g_LoadoutPending) {
-        XLib_ClearZBuffer(g_Video);
+        XLib_ClearZBuffer(gXLib);
         if (F_(o, 0x6A0, int) && F_(o, 0x6A9, unsigned char)) {
             Gui_Canvas()->Refresh();
             for (n = Begin_244B90(o + 0x6E8); n != End_244B90(o + 0x6E8); n = F_(n, 4, char*)) {
@@ -2829,7 +2829,7 @@ extern "C" void cHud_Render(char* o)
                 }
             }
             cInterface_Render(F_(o, 0x54, int));
-            XLib_ClearZBuffer(g_Video);
+            XLib_ClearZBuffer(gXLib);
         } else {
             cHud_UpdateEdgeCallouts(o);
             cInterface_Render(F_(o, 0x54, int));
@@ -2994,7 +2994,7 @@ struct Obj_244FA0 {
     int i6E8;
 };
 extern "C" {
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern unsigned char g_GameState;
 extern float D_004F7DD8;
 extern char g_LevelDirName[];
@@ -3005,7 +3005,7 @@ extern char D_004F7DB8[];
 
 extern char D_004F7A08[];
 extern char D_004DBA00[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern Tgt_244FA0* g_LocalPlayer;
 #endif /* merge_units */
@@ -3103,7 +3103,7 @@ extern "C" void cHud_NextFrame(Obj_244FA0* o, float dt)
 {
     if (!D_004FFBB7) {
         o->f6DC += dt;
-        unsigned char flag = g_IsMultiplayer;
+        unsigned char flag = cDME_m_bIsMultiplayer;
         float cur = cHud_GetMissionTime();
         float max = (float)cAgentData_GetParTime(g_LevelDirName, flag);
         float q = max / 4.0f;
@@ -3144,7 +3144,7 @@ extern "C" void cHud_NextFrame(Obj_244FA0* o, float dt)
         m.i24 = 1;
         m.b20 = 2;
         QueueMessage_cMessageR_cSystemP_int(&m, g_LocalPlayer->x30, 0);
-        m.vt = D_004DCF10;
+        m.vt = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     int busy = o->b6B0 != 0;
@@ -3154,18 +3154,18 @@ extern "C" void cHud_NextFrame(Obj_244FA0* o, float dt)
             busy = 0;
     }
     if (!busy && HudTimer_Update(o->t6C4, cHud_GetGlobalTime(o))) {
-        if (!g_IsMultiplayer || (g_IsMultiplayer ? D_005721C0 : 1)) {
+        if (!cDME_m_bIsMultiplayer || (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
             Msg_244FA0 m;
             cMessage_ctor_cMessageNameR(&m, D_004F7A08);
             m.vt = D_004DBA00;
             m.i24 = 0;
             m.b20 = 1;
             QueueMessage_cMessageR_cSystemP_int(&m, g_LocalPlayer->x30, 0);
-            m.vt = D_004DCF10;
+            m.vt = cNetMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
-    if (!g_LoadoutPending || g_IsMultiplayer) {
+    if (!g_LoadoutPending || cDME_m_bIsMultiplayer) {
         GuiManager_NextFrame(Gui_Manager(), dt);
         if (g_GameState != 0x13)
             GuiCanvas_ProcessInput_void(Gui_Canvas());
@@ -3217,11 +3217,11 @@ struct Msg_245400 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern char D_004A72A8[];
 #if 0 /* merge_units */
 void cFileMan_ctor_void(void* m);
@@ -3273,8 +3273,8 @@ extern "C" void PlayCommanderQuip(int a, int b)
         cSndFx_SetSndFx(p, 4, buf, 0, 0);
         SoundMsg_WrapAction(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
-        m.vtbl = D_004DAE10;
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
+        m.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
         cMessage_dtor(&m, 0);
@@ -3284,7 +3284,7 @@ extern "C" void PlayCommanderQuip(int a, int b)
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef cFileMan_ctor_void /* merge_units */
 static inline void merge_flush_func_00245400(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3292,7 +3292,7 @@ static inline void merge_flush_func_00245400(void) {} /* merge_units */
 
 /* merge_units: begin func_00245560 */
 #pragma push /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 typedef struct Msg_245560 {
     void* vt; char pad04[0x18]; int w1C; signed char kind; char pad21[3]; float f; char key[16];
 } Msg_245560;
@@ -3306,7 +3306,7 @@ typedef struct EMsg_245560 {
 } EMsg_245560;
 typedef struct Net_245560 { void* owner; } Net_245560;
 extern char D_004F7DC0[];
-extern char D_004DC310[];
+extern char cNetTimerMsg___vt[];
 extern char D_004DAE30[];
 extern char D_004F0F90[];
 #if 0 /* merge_units */
@@ -3350,12 +3350,12 @@ void cHud_StartGlobalTimer(char* o, char* key, float f)
     cHud_cHudTimer_ScheduleExpiration(o + 0x6C4, key ? nGlobalization_GetString_charP(key) : 0, t);
     EffectMsg_WrapRequest(&em, D_004F0F90);
     em.b20 = 1;
-    QueueMessage_cMessageR_cSystemP_int(&em, g_Game, 0);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    QueueMessage_cMessageR_cSystemP_int(&em, gGameSystem, 0);
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg_245560 m;
         Msg_245560* p = &m;
         cMessage_ctor_cMessageNameR(p, D_004F7DC0);
-        m.vt = D_004DC310;
+        m.vt = cNetTimerMsg___vt;
         m.f = t;
         m.kind = 4;
         m.w1C = 0x40;
@@ -3365,7 +3365,7 @@ void cHud_StartGlobalTimer(char* o, char* key, float f)
             p->key[0] = 0;
         }
         QueueMessage_cMessageR_cSystemP_int(&m, *(void**)(g_LocalPlayer + 0x30), 0);
-        m.vt = D_004DCF10;
+        m.vt = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     em.vtable = D_004DAE30;
@@ -3374,7 +3374,7 @@ void cHud_StartGlobalTimer(char* o, char* key, float f)
     cMessage_dtor(&em, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef g_LocalPlayer /* merge_units */
 static inline void merge_flush_func_00245560(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3385,7 +3385,7 @@ static inline void merge_flush_func_00245560(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
-DEFINE_VTABLE2_BASE_DTOR(cNetTimerMsg_dtor, D_004DC310, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetTimerMsg_dtor, cNetTimerMsg___vt, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_002456E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002456E0 */
@@ -3409,17 +3409,17 @@ void HudTimer_Start_Thunk(char* self, int a1, float f); /* merge_units */
 void* cMessage_dtor(void*, short);
 
 #if 0 /* merge_units */
-extern char D_004DC310;
+extern char cNetTimerMsg___vt;
 #endif /* merge_units */
-#define D_004DC310 (*(char*)&D_004DC310) /* merge_units */
+#define cNetTimerMsg___vt (*(char*)&cNetTimerMsg___vt) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -3434,9 +3434,9 @@ extern char D_004F7DC0 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
@@ -3447,19 +3447,19 @@ void cNetTimerMsg_NetReceive(void) { extern void HudTimer_Start_Thunk(int, int, 
     int text;
 
     cMessage_ctor_cMessageNameR(sl.f40, &D_004F7DC0);
-    sl.f40[0] = &D_004DC310;
+    sl.f40[0] = &cNetTimerMsg___vt;
     sl.s[0] = 0;
     cNetMsg_GetFloat_floatR(&sl.f);
     cNetMsg_GetString(sl.s, 16);
     text = sl.s[0] ? nGlobalization_GetString_charP(sl.s) : 0;
-    HudTimer_Start_Thunk(cGameSystem_GetHud(&g_Game), text, sl.f);
-    sl.f40[0] = &D_004DCF10;
+    HudTimer_Start_Thunk(cGameSystem_GetHud(&gGameSystem), text, sl.f);
+    sl.f40[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f40, 0);
 }
-#undef D_004DC310 /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetTimerMsg___vt /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004F7DC0 /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_00245750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00245750 */
@@ -3497,7 +3497,7 @@ int cMemMan_Deallocate();
 typedef struct B5bObj { char pad[0x6DC]; float a; float b; } B5bObj;
 extern int cDME_GetTime(int);float cHud_GetGlobalTime(B5bObj* o) {
     float t;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         t = (float)cDME_GetTime(0) / 1000.0f;
         if (o->b < 0.0f) {
             o->b = t;
@@ -3523,7 +3523,7 @@ float cHud_GetGlobalTime();
 
 
 float cHud_GetMissionTime(int arg0) { extern float cHud_GetGlobalTime(); /* merge_units */
-    if (g_IsMultiplayer != 0) {
+    if (cDME_m_bIsMultiplayer != 0) {
         return cHud_GetGlobalTime() - F_(arg0, 0x6E0, float);
     }
     return F_(arg0, 0x6DC, float);
@@ -3560,7 +3560,7 @@ extern char D_004A7210[];
 
 
 
-extern char D_004DC4A0[];
+extern char cHudWeapon_vtable[];
 #if 0 /* merge_units */
 extern int D_004FFC04;
 #endif /* merge_units */
@@ -3675,7 +3675,7 @@ extern "C" Self_2458E0* cHud_dtor(Self_2458E0* self, short flag)
         if (self->x6E8)
             std_list_tCalloutPtr_dtor(self->x6E8, 0);
         if (&self->x634) {
-            self->x634 = D_004DC4A0;
+            self->x634 = cHudWeapon_vtable;
             cGOBJ_dtor(&self->x634, 0);
         }
         cInfoBar_dtor(self->x100, -1);
@@ -4225,7 +4225,7 @@ static inline void merge_flush_func_00245F00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cHudWeapon_dtor, D_004DC4A0, cGOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cHudWeapon_dtor, cHudWeapon_vtable, cGOBJ_dtor)
 static inline void merge_flush_func_002464B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002464B0 */
@@ -4321,9 +4321,9 @@ static inline void merge_flush_func_00246640(void) {} /* merge_units */
 /* merge_units: begin func_00246690 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern float g_NvHudTextColour;
+extern float NVInterfaceTextColor;
 #endif /* merge_units */
-#define g_NvHudTextColour (*(float*)&g_NvHudTextColour) /* merge_units */
+#define NVInterfaceTextColor (*(float*)&NVInterfaceTextColor) /* merge_units */
 
 extern float D_004F7D74;
 extern float D_004F7D78;
@@ -4333,12 +4333,12 @@ extern float D_004F7D7C;
 void Global_SetNVInterfaceTextColor(int r, int g, int b, float a)
 {
     D_004F7D7C = a;
-    g_NvHudTextColour = (float)r / 255.0f;
+    NVInterfaceTextColor = (float)r / 255.0f;
     D_004F7D74 = (float)g / 255.0f;
     D_004F7D78 = (float)b / 255.0f;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_NvHudTextColour /* merge_units */
+#undef NVInterfaceTextColor /* merge_units */
 static inline void merge_flush_func_00246690(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00246690 */
@@ -4432,14 +4432,14 @@ static inline void merge_flush_func_002467A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct cNetTimerMsg { char pad[0x24]; float time; char sub[1]; } cNetTimerMsg;
 
-extern unsigned char* D_005061D0; /* network write cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network write cursor */
 extern void cNetMsg_PutString(void* sub);
 
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 /* cNetTimerMsg virtual 4: writes the time (raw float bits) little-endian, then serializes the payload. */
@@ -4481,15 +4481,15 @@ extern "C" char D_004A7210[];
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DC310[];
+extern "C" char cNetTimerMsg___vt[];
 #endif /* merge_units */
-#define D_004DC310 (*(char (*)[])&D_004DC310) /* merge_units */
+#define cNetTimerMsg___vt (*(char (*)[])&cNetTimerMsg___vt) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 #endif /* merge_units */
-#define D_004DCF10 (*(char (*)[])&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char (*)[])&cNetMsg_vtable) /* merge_units */
 
 
 extern "C" char D_004DFD80[];
@@ -4504,14 +4504,14 @@ MSG_CLONE_BEGIN(cNetTimerMsg_Clone, 0x38, D_004A7210, 0x1FF)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
-    p->vt = D_004DC310;
+    p->vt = cNetMsg_vtable;
+    p->vt = cNetTimerMsg___vt;
     F(float, 0x24) = S(float, 0x24);
     F(Chars16, 0x28) = S(Chars16, 0x28);
 MSG_CLONE_END
 #undef D_004A7210 /* merge_units */
-#undef D_004DC310 /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetTimerMsg___vt /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 static inline void merge_flush_func_002468B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002468B0 */

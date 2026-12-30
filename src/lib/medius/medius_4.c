@@ -52,16 +52,16 @@ void MGCLSetNATServiceAddress(B2CECB0 x) { D_0051EFF0 = x; }
 
 #include "types.h"
 
-unsigned int D_0048C3E8[1] = { 0x0 };
-extern char D_0048C3F4[];
-extern char D_0048C3F8[];
-extern char D_0048C3FC[];
+unsigned int LocalServerCreateGameCallbackFunctionPtr[1] = { 0x0 };
+extern char LocalServerWorldStatusCallbackFunctionPtr[];
+extern char LocalServerCreateGameOnMeCallbackFunctionPtr[];
+extern char LocalServerEndGameOnMeCallbackFunctionPtr[];
 
 int GlobalMediusTypeServerCreateGameCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)((char*)D_0048C3E8);
+    v0 = *(int*)(char*)((char*)LocalServerCreateGameCallbackFunctionPtr);
     cond = v0 == 0;
     if (cond) goto L002CED44;
     v0 = ((int (*)(void))v0)();
@@ -76,7 +76,7 @@ int GlobalMediusTypeServerCreateGameOnMeCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0048C3F8;
+    v0 = *(int*)(char*)LocalServerCreateGameOnMeCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L002CED74;
     v0 = ((int (*)(void))v0)();
@@ -91,7 +91,7 @@ int GlobalMediusTypeServerEndGameOnMeCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0048C3FC;
+    v0 = *(int*)(char*)LocalServerEndGameOnMeCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L002CEDA4;
     v0 = ((int (*)(void))v0)();
@@ -106,7 +106,7 @@ int GlobalMediusTypeServerWorldStatusCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0048C3F4;
+    v0 = *(int*)(char*)LocalServerWorldStatusCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L002CEDD4;
     v0 = ((int (*)(void))v0)();
@@ -134,7 +134,7 @@ typedef struct Req_EDE8 {
     B40_EDE8 b;
     char pad74[0xC];
 } Req_EDE8;
-extern int (*D_0048C3EC)(int, int, int, Src_EDE8 *);
+extern int (*LocalServerJoinGameCallbackFunctionPtr)(int, int, int, Src_EDE8 *);
 extern void NetSetDefaultIncomingClientParams(Req_EDE8 *);
 extern void NetIncomingClient(Req_EDE8 *, int *);
 int GlobalMediusTypeServerJoinGameCallback(int a0, int a1, int a2, Src_EDE8 *s)
@@ -142,7 +142,7 @@ int GlobalMediusTypeServerJoinGameCallback(int a0, int a1, int a2, Src_EDE8 *s)
     Req_EDE8 req;
     int out[4];
     int r = 0;
-    if (D_0048C3EC != 0) r = D_0048C3EC(a0, a1, a2, s);
+    if (LocalServerJoinGameCallbackFunctionPtr != 0) r = LocalServerJoinGameCallbackFunctionPtr(a0, a1, a2, s);
     if (r == 0 && s->f18 == 2) {
         NetSetDefaultIncomingClientParams(&req);
         req.a = s->a;

@@ -259,23 +259,23 @@ static inline void merge_flush_func_003D18D0(void) {} /* merge_units */
 extern "C" void operator_delete(void* allocation);
 extern "C" void cCellAnimTexture_Reset();
 extern "C" void cCellAnimTexture_Update();
-extern void * const D_004E0060[];
-extern const unsigned int D_004E0080[];
+extern void * const cCellAnimTexture_vtable[];
+extern const unsigned int cAnimTexture_vtable[];
 struct VC_003D18F0 { char pad[0x10]; void* vtable; };
 /* Deleting destructor for cCellAnimTexture. */
 extern "C" VC_003D18F0* cCellAnimTexture_dtor(VC_003D18F0* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E0060);
+        self->vtable = ((char*)cCellAnimTexture_vtable);
         if (self)
-            self->vtable = ((char*)D_004E0080);
+            self->vtable = ((char*)cAnimTexture_vtable);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004E0060[8] = { (void*)0x0, (void*)0x0, (void*)cCellAnimTexture_Update, (void*)cCellAnimTexture_Reset, (void*)cCellAnimTexture_dtor, (void*)0x0, (void*)0x0, (void*)0x0 };
-const unsigned int D_004E0080[4] = { 0x0, 0x0, 0x0, 0x0 };
+void * const cCellAnimTexture_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cCellAnimTexture_Update, (void*)cCellAnimTexture_Reset, (void*)cCellAnimTexture_dtor, (void*)0x0, (void*)0x0, (void*)0x0 };
+const unsigned int cAnimTexture_vtable[4] = { 0x0, 0x0, 0x0, 0x0 };
 static inline void merge_flush_func_003D18F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D18F0 */

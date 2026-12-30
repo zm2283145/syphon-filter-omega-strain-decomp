@@ -224,7 +224,7 @@ typedef struct Sub411DB0 {
 } Sub411DB0;
 
 extern "C" {
-extern unsigned int D_0055C5A8;
+extern unsigned int cMoviePlayer_vsyncCount;
 #if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_00567888; /* PAL: 50 Hz video mode */
 #endif
@@ -447,9 +447,9 @@ extern "C" void cMovieSubtitles_NextFrame(Sub411DB0* s)
         }
     }
 #if REGION_PAL || REGION_KOR
-    if (D_pal_00567888) s->time = (float)D_0055C5A8 / 50.0f; else
+    if (D_pal_00567888) s->time = (float)cMoviePlayer_vsyncCount / 50.0f; else
 #endif
-    s->time = (float)D_0055C5A8 / 60.0f;
+    s->time = (float)cMoviePlayer_vsyncCount / 60.0f;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSubtitleFeed_ItemPending /* merge_units */
@@ -809,7 +809,7 @@ typedef struct Self_412320 {
 } Self_412320;
 extern "C" {
 extern char D_004BEE90[];
-extern Slot_412320 g_Video[];
+extern Slot_412320 gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
@@ -826,7 +826,7 @@ extern "C" void cMovieSubtitles_Purge(Self_412320* self)
     D_00538C60--;
     {
         int idx = D_00538C60;
-        ((Row_412320*)&g_Video[idx])->f2F6 = 1;
+        ((Row_412320*)&gXLib[idx])->f2F6 = 1;
         sceGsSyncPath(0, 0, idx, 1);
     }
     for (i = 0; i < 2; i++) {
@@ -919,11 +919,11 @@ struct Self {
 extern "C" {
 extern char D_004BEEE8[];
 extern void* D_004E08B8[];
-extern int D_0055C5D0;
+extern int cMoviePlayer_mFontHog;
 #if 0 /* merge_units */
-extern char g_Video[];
+extern char gXLib[];
 #endif /* merge_units */
-#define g_Video ((char*)&g_Video) /* merge_units */
+#define gXLib ((char*)&gXLib) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1015,8 +1015,8 @@ static inline void AddId(IdList* l, int id) {
     }
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -1060,12 +1060,12 @@ extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
 #else
             self->p54 = NewVBig();
 #endif
-            cFont_Load(self->p54, &D_0055C5D0, name);
+            cFont_Load(self->p54, &cMoviePlayer_mFontHog, name);
             { IdList* l = g_TextureMgr; l->n = 0; l->f16 = 0; }
             AddId(g_TextureMgr, *(int*)self->p54);
             cTexMan_EndBatch(g_TextureMgr);
-            XLib_NextFrame(g_Video);
-            XLib_NextFrame(g_Video);
+            XLib_NextFrame(gXLib);
+            XLib_NextFrame(gXLib);
         }
     }
     self->rect.r = 20.0f; self->rect.g = 20.0f; self->rect.b = 600.0f; self->rect.a = 440.0f;
@@ -1093,7 +1093,7 @@ extern "C" void cMovieSubtitles_Init(Self* self, void* file, int lang)
     D_00538C68 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 #undef FlushCache /* merge_units */
 static inline void merge_flush_func_00412600(void) {} /* merge_units */

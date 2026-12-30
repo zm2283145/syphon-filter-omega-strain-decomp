@@ -58,12 +58,12 @@ void *D_004DADD0[8] = {
     &Event_PackHeader, &cStartLevelMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DADF0[8] = {
+void *nMSGGAME_cStopSoundMsg_vtable[8] = {
     0, 0, &cStopSoundMsg_dtor, &cStopSoundMsg_Clone,
     &cStopSoundMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DAE10[8] = {
+void *nMSGGAME_cPlaySoundMsg_vtable[8] = {
     0, 0, &cPlaySoundMsg_dtor_18C940, &cPlaySoundMsg_Clone,
     &cPlaySoundMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

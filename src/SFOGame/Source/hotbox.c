@@ -19,7 +19,7 @@
 #pragma cplusplus on
 
 /* Three-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE3_BASE_DTOR(cAISoundSystemGobjToGobjMessage_dtor, D_004D9870, D_004D92C0, D_004D92A0, cMessage_dtor)
+DEFINE_VTABLE3_BASE_DTOR(cAISoundSystemGobjToGobjMessage_dtor, D_004D9870, nMSGGAME_cAISoundSystemGOBJMessage_vtable, nMSGGAME_cAISoundSystemMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_0016F890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016F890 */
@@ -101,7 +101,7 @@ typedef struct Hotbox16F {
 } Hotbox16F;
 extern "C" {
 extern char D_004DFD80[];
-extern char D_004D9940[];
+extern char cHotboxMsg_vtable[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
@@ -128,7 +128,7 @@ extern "C" Hotbox16F* cHotboxMsg_Clone(Hotbox16F* self)
         p->a[5] = self->a[5];
         p->a[6] = self->a[6];
         p->b = self->b;
-        p->vt = D_004D9940;
+        p->vt = cHotboxMsg_vtable;
         p->c[0] = self->c[0];
         p->c[1] = self->c[1];
         p->c[2] = self->c[2];
@@ -217,12 +217,12 @@ static inline void merge_flush_func_0016FBB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg_1C5680 { void* vtable; char pad04[0x18]; int size; int pad20; int target; char pad28[0x8]; } Msg_1C5680;
 typedef struct S_1C5680 { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
 
 void* cMessage_dtor(void* msg, short flags);
 
-extern char g_cDisableMsgClass[];
+extern char nMSGLIB_cDisableMsg_mName[];
 #if 0 /* merge_units */
 extern void cDisableMsg_dtor();
 #endif /* merge_units */
@@ -232,18 +232,18 @@ void* cDisableMsg_dtor(void* self, short deleteFlag); /* merge_units */
 extern void cDisableMsg_Clone();
 extern void cDisableMsg_Pack();
 extern void cDisableMsg_getSOBJClassId();
-void * const D_004E0860[8] = { (void*)0x0, (void*)0x0, (void*)cDisableMsg_dtor, (void*)cDisableMsg_Clone, (void*)cDisableMsg_Pack, (void*)cDisableMsg_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGLIB_cDisableMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cDisableMsg_dtor, (void*)cDisableMsg_Clone, (void*)cDisableMsg_Pack, (void*)cDisableMsg_getSOBJClassId, (void*)0x0, (void*)0x0 };
 void cDisableMsg_SendDisabled(Msg_1C5680* msg, int id, int x);
 void cHotbox_Disable(S_1C5680* self)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_1C5680 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
-        msg.vtable = ((char*)D_004E0860);
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
+        msg.vtable = ((char*)nMSGLIB_cDisableMsg_vtable);
         msg.target = -1;
         msg.size = 0x40;
         cDisableMsg_SendDisabled(&msg, self->id, -1);
-        msg.vtable = ((char*)D_004E0860);
+        msg.vtable = ((char*)nMSGLIB_cDisableMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     self->state = 0;
@@ -257,7 +257,7 @@ static inline void merge_flush_func_0016FBE0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cDisableMsg_dtor, D_004E0860, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cDisableMsg_dtor, nMSGLIB_cDisableMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0016FC70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016FC70 */
@@ -297,7 +297,7 @@ static inline void merge_flush_func_0016FCD0(void) {} /* merge_units */
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1))) /* merge_units */
 
 /* Post the "on" event and set the state flag. */
-extern char g_cEnableMsgClass[];
+extern char nMSGLIB_cEnableMsg_mName[];
 #if 0 /* merge_units */
 extern void cEnableMsg_dtor();
 #endif /* merge_units */
@@ -307,18 +307,18 @@ void* cEnableMsg_dtor(void* self, short deleteFlag); /* merge_units */
 extern void cEnableMsg_Clone();
 extern void cEnableMsg_Pack();
 extern void cEnableMsg_getSOBJClassId();
-void * const D_004E0880[8] = { (void*)0x0, (void*)0x0, (void*)cEnableMsg_dtor, (void*)cEnableMsg_Clone, (void*)cEnableMsg_Pack, (void*)cEnableMsg_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGLIB_cEnableMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cEnableMsg_dtor, (void*)cEnableMsg_Clone, (void*)cEnableMsg_Pack, (void*)cEnableMsg_getSOBJClassId, (void*)0x0, (void*)0x0 };
 void cEnableMsg_SendEnabled(ToggleEventMsg* msg, int id);
 void cHotbox_Enable(ToggleSender* self)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         ToggleEventMsg msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cEnableMsgClass);
-        msg.vtable = ((char*)D_004E0880);
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cEnableMsg_mName);
+        msg.vtable = ((char*)nMSGLIB_cEnableMsg_vtable);
         msg.target = -1;
         msg.size = 0x40;
         cEnableMsg_SendEnabled(&msg, self->id);
-        msg.vtable = ((char*)D_004E0880);
+        msg.vtable = ((char*)nMSGLIB_cEnableMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     self->state = (1);
@@ -332,17 +332,17 @@ static inline void merge_flush_func_0016FD00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cEnableMsg_dtor, D_004E0880, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cEnableMsg_dtor, nMSGLIB_cEnableMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0016FD90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0016FD90 */
 
 /* merge_units: begin func_0016FDF0 */
 #pragma push /* merge_units */
-extern int D_004EE700;   /* cHotboxMsg type id */
+extern int cHotboxMsg_SOBJ_classId;   /* cHotboxMsg type id */
 extern int D_004EE738;   /* cHotbox class type id */
-extern int D_004EE740;   /* cHotbox script type */
-extern char D_00555070[];
+extern int cHotbox_SOBJClassId;   /* cHotbox script type */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern int cScriptBase_declareMsgUse(int type, int messageType);
@@ -352,8 +352,8 @@ extern void cScriptBase_declareParent(int type, int parentType);
 int cHotbox_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_004EE740, *parent);
-    return cScriptBase_declareMsgUse(D_004EE740, D_004EE700);
+    cScriptBase_declareParent(cHotbox_SOBJClassId, *parent);
+    return cScriptBase_declareMsgUse(cHotbox_SOBJClassId, cHotboxMsg_SOBJ_classId);
 }
 
 void* cHotbox_SOBJ_convert(void* self) {
@@ -369,7 +369,7 @@ int cHotbox_getSOBJClassId(void) {
 }
 
 int cHotbox_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 static inline void merge_flush_func_0016FDF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -427,7 +427,7 @@ static inline void merge_flush_func_0016FF20(void) {} /* merge_units */
 
 /* merge_units: begin func_0016FFC0 */
 #pragma push /* merge_units */
-extern int D_004EE708;   /* cHotboxMsg script type */
+extern int cHotboxMsg_SOBJClassId;   /* cHotboxMsg script type */
 extern int cGOBJ_SOBJ_toInt(void*);
 extern void* cGOBJ_SOBJ_convert(int);
 extern int Global_MakeGOBJInteractable(void* gobj);
@@ -452,11 +452,11 @@ int Script_cHotboxMsg_Action(HotboxScriptArg* args) {
 void cHotboxMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_004EE708, *parent);
+    cScriptBase_declareParent(cHotboxMsg_SOBJClassId, *parent);
 }
 
 int cHotboxMsg_getSOBJClassId(void) {
-    return D_004EE700;
+    return cHotboxMsg_SOBJ_classId;
 }
 
 /* volatile mirrors the original stack temporary. */
@@ -479,10 +479,10 @@ static inline void merge_flush_func_0016FFC0(void) {} /* merge_units */
 #include "net_register_type.h"
 typedef struct Proto_0080 { int a; int b; int c; int d; } Proto_0080;
 #if 0 /* merge_units */
-extern char D_004EE6A0[];
+extern char cHotboxMsg_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_004EE6A0; /* merge_units */
-#define D_004EE6A0 ((char*)&D_004EE6A0) /* merge_units */
+extern int cHotboxMsg_m_uiMsgID; /* merge_units */
+#define cHotboxMsg_m_uiMsgID ((char*)&cHotboxMsg_m_uiMsgID) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cHotboxMsg_HotBoxMsgCallback(void);
@@ -499,8 +499,8 @@ NETREG_BEGIN_KEEP(cHotboxMsg_InitNet, Proto_0080)
     NETREG_FIELD(b, 4, 1)
     NETREG_FIELD(d, 4, 1)
     NETREG_FIELD(c, 4, 1)
-NETREG_END(D_004EE6A0, cHotboxMsg_HotBoxMsgCallback)
-#undef D_004EE6A0 /* merge_units */
+NETREG_END(cHotboxMsg_m_uiMsgID, cHotboxMsg_HotBoxMsgCallback)
+#undef cHotboxMsg_m_uiMsgID /* merge_units */
 #undef cHotboxMsg_HotBoxMsgCallback /* merge_units */
 static inline void merge_flush_func_00170080(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -512,7 +512,7 @@ static inline void merge_flush_func_00170080(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x24); MP_I(b, 0xC) = MP_I(e, 0x28); MP_I(b, 0x10) = MP_I(e, 0x2C); MP_I(b, 0x14) = MP_I(MP_P(e, 0x30), 0xC);
 
-DEFINE_MESSAGE_PACK(cHotboxMsg_Pack, 0x18, D_004EE6A0, PACK_BODY)
+DEFINE_MESSAGE_PACK(cHotboxMsg_Pack, 0x18, cHotboxMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_00170160(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00170160 */
@@ -525,10 +525,10 @@ typedef struct Msg70200 { void* vt; char p4[0x20]; int f24; int f28; int f2C; vo
 typedef struct Hb70200 { char p0[0x24]; unsigned char action; } Hb70200;
 typedef struct Obj70200 { char p0[0x98]; int f98; } Obj70200;
 extern "C" {
-extern unsigned char D_005723C8;
-extern unsigned char D_005721D0;
-extern unsigned char D_005721C0;
-extern char D_004EE698[], D_004D9940[];
+extern unsigned char cDME_m_bInCallback;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bIsHost;
+extern char cHotboxMsg_mName[], cHotboxMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg70200* e, void* type);
 #endif /* merge_units */
@@ -546,14 +546,14 @@ extern void* cMessage_dtor(void*, short);
 }
 #pragma define_section GUARD_70200_DTOR ".dtors_drop" far_absolute RX
 struct Guard_70200 {
-    Guard_70200() { if (!D_005723C8) D_005723C8 = 1; }
-    __declspec(weak) __declspec(GUARD_70200_DTOR) ~Guard_70200() { D_005723C8 = 0; }
+    Guard_70200() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
+    __declspec(weak) __declspec(GUARD_70200_DTOR) ~Guard_70200() { cDME_m_bInCallback = 0; }
 };
 #pragma opt_propagation off
 #pragma opt_common_subs off
 extern "C" int cHotboxMsg_HotBoxMsgCallback(int a0, int a1, int a2, Pk70200* arg) {
     Guard_70200 g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Msg70200 msg;
         int id1;
         int id0;
@@ -561,8 +561,8 @@ extern "C" int cHotboxMsg_HotBoxMsgCallback(int a0, int a1, int a2, Pk70200* arg
         Pk70200* p = arg;
         Msg70200* m;
         m = &msg;
-        cMessage_ctor_cMessageNameR(m, D_004EE698);
-        msg.vt = D_004D9940;
+        cMessage_ctor_cMessageNameR(m, cHotboxMsg_mName);
+        msg.vt = cHotboxMsg_vtable;
         msg.f24 = p->f8;
         msg.f28 = p->fC;
         msg.f2C = p->f10;
@@ -572,7 +572,7 @@ extern "C" int cHotboxMsg_HotBoxMsgCallback(int a0, int a1, int a2, Pk70200* arg
         obj = nGobjManager_LookupGOBJ_cObjectIdR(&id1);
         if (obj) {
             QueueMessage_cMessageR_cSystemP_int_int(&msg, obj, 0, 0);
-            if (g_IsMultiplayer ? D_005721C0 : 1) {
+            if (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) {
                 int act = (unsigned char)msg.f24;
                 if (act == 0) {
                     obj->f98++;
@@ -583,7 +583,7 @@ extern "C" int cHotboxMsg_HotBoxMsgCallback(int a0, int a1, int a2, Pk70200* arg
                 }
             }
         }
-        msg.vt = D_004D9940;
+        msg.vt = cHotboxMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     return 0x18;
@@ -608,34 +608,34 @@ int cHotboxMan_CreateInteractBox(void* owner, void* gobj, int a2, int a3); /* me
 
 int NetGetMyClientIndex(int*, int);
 int NetGetPeerToPeerHostClientIndex(int, int*);
-extern int D_00494178;
+extern int cDME_m_nClientIndex;
 #if 0 /* merge_units */
 extern int g_HotboxTracker;
 #endif /* merge_units */
 extern char g_HotboxTracker []; /* merge_units */
 #define g_HotboxTracker (*(int*)&g_HotboxTracker) /* merge_units */
 
-extern int D_005721A8;
+extern int cDME_m_nConnectionIndex;
 #pragma inline_depth(10)
 static inline int LocalId_0360(void)
 {
     int r;
-    int a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    int a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     } else r = 0;
     return r;
 }
 static inline int NetId_0360(void)
 {
     int id;
-    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         id = LocalId_0360();
     } else {
         int tmp[1];
-        NetGetPeerToPeerHostClientIndex(D_005721A8, tmp);
+        NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, tmp);
         id = tmp[0];
     }
     return id;
@@ -645,7 +645,7 @@ void MakeNPCNetInteractable(int arg0, int* arg1)
     Obj_0360* o = cHotboxMan_CreateInteractBox(g_HotboxTracker, arg0, 1, 0);
     o->idC = *arg1;
     o->id10 = *arg1;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int t = o->id10;
         cNetObj_AddSystem(t, NetId_0360(), o);
     }
@@ -693,7 +693,7 @@ T_0460* Global_MakeNPCInteractable(S_0460* self)
     T_0460* t = cHotboxMan_CreateInteractBox(g_HotboxTracker, self->obj, 1, 0);
     t->mode = 3;
     std_vector_cHotboxPtr_push_back(g_RuntimeHotboxes, &t);
-    if (g_IsMultiplayer)
+    if (cDME_m_bIsMultiplayer)
         cNetNPCMsgs_SendMessage(self->obj, 0x2A, 4, self->obj->id, t->id, 0, 0);
     return t;
 }
@@ -750,7 +750,7 @@ struct Eq_0570 {};
 struct Pred_0570 { Eq_0570 op; int* ref; Pred_0570(const Eq_0570& e, int* r) : op(e), ref(r) {} };
 struct M_0570 { char pad[0x28]; char list[4]; };
 extern "C" {
-extern char g_HotboxList[];
+extern char cHotboxMan_mHotboxList[];
 
 extern int D_004EE6E4;
 #if 0 /* merge_units */
@@ -779,7 +779,7 @@ extern "C" void ResetInteractBoxes(void)
     int i;
     for (i = 0; i < D_004EE6E4; i++) {
         key = *std_vector_cHotboxPtr_opIndex(g_RuntimeHotboxes, i);
-        std_list_imp_voidPtr_remove_if(g_HotboxList, Pred_0570(e1, &key));
+        std_list_imp_voidPtr_remove_if(cHotboxMan_mHotboxList, Pred_0570(e1, &key));
         std_list_imp_voidPtr_remove_if(mgr->list, Pred_0570(e2, &key));
     }
     D_004EE6E4 = 0;
@@ -834,8 +834,8 @@ void std_list_cHotboxPtr_generic_iterator_opCast(void*,void*);
 void std_list_cHotboxPtr_begin(void*,void*);
 void cLListIterator_cHotboxPtr_ctor_listR(void*,void*);
 void std_list_cHotboxPtr_end_void(void*,void*);
-extern char D_004D9940[],g_HotboxList[],D_004EE698[];
-extern unsigned char D_005721C0,g_IsMultiplayer;
+extern char cHotboxMsg_vtable[],cHotboxMan_mHotboxList[],cHotboxMsg_mName[];
+extern unsigned char cDME_m_bIsHost,cDME_m_bIsMultiplayer;
 }
 #pragma push
 #pragma bool off
@@ -896,7 +896,7 @@ extern "C" void cHotboxMan_Update(HotboxReceiver* arg0, void* arg1, void* arg2) 
     if (arg2 == 0) {
         arg2 = arg0->unk28;
     }
-    std_list_cHotboxPtr_end_void(&sp140, &g_HotboxList);
+    std_list_cHotboxPtr_end_void(&sp140, &cHotboxMan_mHotboxList);
     cLListIterator_cHotboxPtr_ctor_listR(&sp170, &sp140);
     std_list_cHotboxPtr_begin(&sp13C, arg2);
     cLListIterator_cHotboxPtr_ctor_listR(&sp16C, &sp13C);
@@ -910,9 +910,9 @@ extern "C" void cHotboxMan_Update(HotboxReceiver* arg0, void* arg1, void* arg2) 
             temp_s2 = (cHotbox*)sp17C.p->value;
             if (((HotboxV*)temp_s2)->Test(arg1) == 0 || (var_v0=Active((SfGameObject*)temp_s2), var_v0==0)) {
 
-                if (g_IsMultiplayer != 0) {
-                    if (g_IsMultiplayer != 0) {
-                        var_v0_2 = D_005721C0;
+                if (cDME_m_bIsMultiplayer != 0) {
+                    if (cDME_m_bIsMultiplayer != 0) {
+                        var_v0_2 = cDME_m_bIsHost;
                     } else {
                         var_v0_2 = 1;
                     }
@@ -928,8 +928,8 @@ block_19:
                 }
                 temp_s1 = arg0->unk20;
                 temp_s0 = temp_s2->type;
-                cMessage_ctor_cMessageNameR(&spE0, &D_004EE698);
-                spE0.vtable = D_004D9940;
+                cMessage_ctor_cMessageNameR(&spE0, &cHotboxMsg_mName);
+                spE0.vtable = cHotboxMsg_vtable;
                 spE0.action = 2;
                 spE0.code = temp_s0;
                 spE0.who = temp_s1;
@@ -942,7 +942,7 @@ block_19:
                 }
                 spE0.flags = 0x40;
                 QueueMessage_cMessageR_cSystemP_int(&spE0, temp_s2, 0);
-                spE0.vtable = D_004D9940;
+                spE0.vtable = cHotboxMsg_vtable;
                 cMessage_dtor(&spE0, 0);
                 std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&sp144, &sp17C);
                 std_list_cHotboxPtr_generic_iterator_opCast(&sp130, &sp144);
@@ -955,11 +955,11 @@ block_19:
             }
         } while (sp178.p != sp17C.p);
     }
-    std_list_cHotboxPtr_end_void(&sp12C, &g_HotboxList);
+    std_list_cHotboxPtr_end_void(&sp12C, &cHotboxMan_mHotboxList);
     cLListIterator_cHotboxPtr_ctor_listR(&sp158, &sp12C);
     sp15C.p = sp158;
     sp114 = sp15C;
-    std_list_cHotboxPtr_begin(&sp128, &g_HotboxList);
+    std_list_cHotboxPtr_begin(&sp128, &cHotboxMan_mHotboxList);
     cLListIterator_cHotboxPtr_ctor_listR(&sp154, &sp128);
     sp17C = sp154;
     var_a0 = sp17C.p;
@@ -987,9 +987,9 @@ loop_40:
                 }
                 cLListIterator_cHotboxPtr_ctor_cLListIteratorR(&sp150, &sp120);
                 if (sp150 == sp14C) {
-                    if (g_IsMultiplayer != 0) {
-                        if (g_IsMultiplayer != 0) {
-                            var_v0_3 = D_005721C0;
+                    if (cDME_m_bIsMultiplayer != 0) {
+                        if (cDME_m_bIsMultiplayer != 0) {
+                            var_v0_3 = cDME_m_bIsHost;
                         } else {
                             var_v0_3 = 1;
                         }
@@ -1007,8 +1007,8 @@ block_49:
                     std_list_cHotboxPtr_push_back(arg2, &sp174);
                     temp_s2_2 = arg0->unk20;
                     temp_s1_2 = sp174->type;
-                    cMessage_ctor_cMessageNameR(&spA0, &D_004EE698);
-                    spA0.vtable = D_004D9940;
+                    cMessage_ctor_cMessageNameR(&spA0, &cHotboxMsg_mName);
+                    spA0.vtable = cHotboxMsg_vtable;
                     spA0.action = 0;
                     spA0.code = temp_s1_2;
                     spA0.who = temp_s2_2;
@@ -1021,7 +1021,7 @@ block_49:
                     }
                     spA0.flags = 0x40;
                     QueueMessage_cMessageR_cSystemP_int(&spA0, sp174, 0);
-                    spA0.vtable = D_004D9940;
+                    spA0.vtable = cHotboxMsg_vtable;
                     cMessage_dtor(&spA0, 0);
                 }
             }

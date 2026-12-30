@@ -258,7 +258,7 @@ typedef struct InvMsg_h5 {
     unsigned char count; /* 0x26 */
     unsigned char added; /* 0x27 */
 } InvMsg_h5;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_00587FC0[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -288,7 +288,7 @@ int cNetInventoryMsg_v05(); /* merge_units */
 
 extern void cNetMsg_Pack();
 void * const D_004E1AC0[8] = { (void*)0x0, (void*)0x0, (void*)cNetInventoryMsg_dtor, (void*)cNetInventoryMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetInventoryMsg_Pack, (void*)cNetInventoryMsg_v05 };
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(InvMsg_h5* msg, void* name);
 #endif /* merge_units */
@@ -325,7 +325,7 @@ int cInventory_Remove_int_int_bool(Inventory_h5* inv, int item, int n, int silen
                 removed = inv->data[i].count;
                 inv->data[i].count = 0;
             }
-            if (g_IsMultiplayer && !silent) {
+            if (cDME_m_bIsMultiplayer && !silent) {
                 InvMsg_h5 msg;
                 cMessage_ctor_cMessageNameR(&msg, D_00587FC0);
                 msg.vtable = ((char*)D_004E1AC0);
@@ -335,7 +335,7 @@ int cInventory_Remove_int_int_bool(Inventory_h5* inv, int item, int n, int silen
                 msg.count = n;
                 msg.added = 0;
                 QueueMessage_cMessageR_cSystemP_int(&msg, inv->owner, 0);
-                msg.vtable = D_004DCF10;
+                msg.vtable = cNetMsg_vtable;
                 cMessage_dtor(&msg, 0);
             }
             return removed;
@@ -358,7 +358,7 @@ static inline void merge_flush_func_004706C0(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cNetInventoryMsg_dtor, D_004E1AC0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetInventoryMsg_dtor, D_004E1AC0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00470800(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00470800 */
@@ -395,7 +395,7 @@ void cInventory_Add_int_int_bool(Inventory_h5* inv, int item, int n, int silent)
     pair.item = item;
     pair.count = n;
     std_vector_imp_tItem_insert(inv, &inv->data[inv->size], 1, &pair);
-    if (g_IsMultiplayer && !silent) {
+    if (cDME_m_bIsMultiplayer && !silent) {
         InvMsg_h5 msg;
         cMessage_ctor_cMessageNameR(&msg, D_00587FC0);
         msg.vtable = ((char*)D_004E1AC0);
@@ -405,7 +405,7 @@ void cInventory_Add_int_int_bool(Inventory_h5* inv, int item, int n, int silent)
         msg.count = n;
         msg.added = 1;
         QueueMessage_cMessageR_cSystemP_int(&msg, inv->owner, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -463,11 +463,11 @@ static inline void merge_flush_func_00470A70(void) {} /* merge_units */
 
 /* merge_units: begin func_00470B20 */
 #pragma push /* merge_units */
-extern char* D_005061D0;
-static inline short R16_00470B20(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+extern char* cNetMsg_sBuffPtr;
+static inline short R16_00470B20(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00470B20(void) { unsigned short lo = R16_00470B20(); return lo + ((unsigned short)R16_00470B20() << 16); }
 static inline float RF_00470B20(void) { int i = R32_00470B20(); return *(float*)&i; }
-static inline char R8_00470B20(void) { return *D_005061D0++; }
+static inline char R8_00470B20(void) { return *cNetMsg_sBuffPtr++; }
 typedef struct M_00470B20 { void* vtable; char pad[0x20]; short a; char b; char c; char pad28[8]; } M_00470B20;
 typedef struct T_00470B20 { char pad[0x3528]; void* mgr; } T_00470B20;
 #if 0 /* merge_units */
@@ -516,7 +516,7 @@ void cNetInventoryMsg_NetReceive(T_00470B20* t) {
         if (m.c) cInventory_Add_int_int_bool(t->mgr, m.a, m.b, 1);
         else cInventory_Remove_int_int_bool(t->mgr, m.a, m.b, 1);
     }
-    m.vtable = D_004DCF10;
+    m.vtable = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -540,9 +540,9 @@ static inline void merge_flush_func_00470B20(void) {} /* merge_units */
 
 /* Network stream cursor shared by message serializers. */
 #if 0 /* merge_units */
-extern signed char* D_005061D0;
+extern signed char* cNetMsg_sBuffPtr;
 #endif /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 
@@ -553,20 +553,20 @@ extern int D_00587FC8;      /* cNetInventoryMsg message type id */
 void cNetInventoryMsg_Pack(cNetInventoryMsg* msg) {
     short v = msg->unk24;
 
-    *D_005061D0 = v;
-    D_005061D0 = D_005061D0 + 1;
-    *D_005061D0 = v >> 8;
-    D_005061D0 = D_005061D0 + 1;
-    *D_005061D0 = msg->unk26;
-    D_005061D0 = D_005061D0 + 1;
-    *D_005061D0 = msg->unk27;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = v;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
+    *cNetMsg_sBuffPtr = v >> 8;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
+    *cNetMsg_sBuffPtr = msg->unk26;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
+    *cNetMsg_sBuffPtr = msg->unk27;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 
 int cNetInventoryMsg_v05(void) {
     return D_00587FC8;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_00470C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00470C40 */
@@ -577,9 +577,9 @@ static inline void merge_flush_func_00470C40(void) {} /* merge_units */
 #include "msg_clone.h"
 extern "C" char D_004C3348[];
 #if 0 /* merge_units */
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 #endif /* merge_units */
-#define D_004DCF10 ((char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable ((char*)&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -600,13 +600,13 @@ MSG_CLONE_BEGIN(cNetInventoryMsg_Clone, 0x28, D_004C3348, 0x36)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
+    p->vt = cNetMsg_vtable;
     p->vt = ((char*)D_004E1AC0);
     F(short, 0x24) = S(short, 0x24);
     F(char, 0x26) = S(char, 0x26);
     F(char, 0x27) = S(char, 0x27);
 MSG_CLONE_END
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004E1AC0 /* merge_units */
 static inline void merge_flush_func_00470CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -686,7 +686,7 @@ extern "C" void name(name##_V* v, T* pos, unsigned int n, const T* value)     \
     if (n == 0)                                                               \
         return;                                                               \
     if (n > (maxN) || v->count > (maxN) - n) {                                \
-        Libc_Fprintf(D_00489738->stream, errSym);                            \
+        Libc_Fprintf(_impure_ptr->stream, errSym);                            \
         Libc_Abort();                                                      \
     }                                                                         \
     unsigned int cnt_ = v->count;                                             \

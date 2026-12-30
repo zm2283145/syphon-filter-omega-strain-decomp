@@ -98,7 +98,7 @@ struct W_414BE0 {
 struct N_414BE0 { int prev; int next; W_414BE0* obj; };
 struct O_414BE0 { char pad[0x20]; W_414BE0* f20; char pad24[4]; int f28; N_414BE0* f2C; char pad30[0x24]; char l54[0xC]; unsigned char b60; };
 extern "C" {
-extern char D_0055A300[];
+extern char nDevices_mJoystick[];
 int std_list_deleter_voidPtr_erase_listdeleter(...);
 int std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(...);
 int opNe_cLListIteratorR_cLListIteratorR_6(...);
@@ -184,7 +184,7 @@ loop_2:
     if ((int)r2 == e3b) return;
     w->f1C = 0;
     hp = &o->f2C;
-    if (o->f2C->obj == w) cJoystick_Debounce(D_0055A300);
+    if (o->f2C->obj == w) cJoystick_Debounce(nDevices_mJoystick);
     c = ((N_414BE0*)r2)->obj;
     if (c) {
         if (c->flags & 8) c->f44->v6();
@@ -320,7 +320,7 @@ extern "C" void GuiCanvas_PushGui(W_414F00* o, W_414F00* w, int pri)
     w->comp->Show();
     GuiWidget_SendMessage(o, w, 0x18, 0, 0);
     if (o->children.size > 0 && o->children.first->value == w) {
-        cJoystick_Debounce(D_0055A300);
+        cJoystick_Debounce(nDevices_mJoystick);
         if (o->focus) o->focus->comp->Unfocus();
         o->focus = w->focus;
         if (o->focus == 0) o->focus = w->DefaultFocus();
@@ -620,7 +620,7 @@ static inline void merge_flush_func_00415510(void) {} /* merge_units */
 
 /* merge_units: begin func_00415870 */
 #pragma push /* merge_units */
-extern char D_0055A700[];
+extern char nDevices_mKeyboard[];
 #if 0 /* merge_units */
 extern int GuiCanvas_ProcessInput_cUSBKeybdR(Unk415870*, void*);
 #endif /* merge_units */
@@ -637,9 +637,9 @@ extern int GuiCanvas_ProcessInput_cJoystickR(Unk415870*, void*);
 /* If flag bit 2 is set, calls GuiCanvas_ProcessInput_cJoystickR and, when byte +0x51 is set, GuiCanvas_ProcessInput_cUSBKeybdR. */
 void GuiCanvas_ProcessInput_void(Unk415870* self) {
     if ((self->flags & 4) != 0) {
-        GuiCanvas_ProcessInput_cJoystickR(self, D_0055A300);
+        GuiCanvas_ProcessInput_cJoystickR(self, nDevices_mJoystick);
         if (self->unk51 != 0) {
-            GuiCanvas_ProcessInput_cUSBKeybdR(self, D_0055A700);
+            GuiCanvas_ProcessInput_cUSBKeybdR(self, nDevices_mKeyboard);
         }
     }
 }
@@ -659,8 +659,8 @@ void GuiCanvas_Activate(W4158C0* w, int on)
     if ((unsigned char)on == ((w->flags & 4) != 0)) return;
     if (on) w->flags |= 4; else w->flags &= ~4;
     if (w->b52 && (w->flags & 4) && w->b51) {
-        cUSBKeybd_Init(D_0055A700);
-        cUSBKeybd_SetKeyMode(D_0055A700);
+        cUSBKeybd_Init(nDevices_mKeyboard);
+        cUSBKeybd_SetKeyMode(nDevices_mKeyboard);
     }
 }
 static inline void merge_flush_func_004158C0(void) {} /* merge_units */
@@ -880,9 +880,9 @@ struct W { char pad0[0x14]; unsigned short flags; char pad16[0x44 - 0x16]; Draw*
 struct Self { char pad0[0x14]; unsigned short flags; char pad16[0x28 - 0x16]; char children[0xC]; };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538318;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern long long D_005392D8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -919,8 +919,8 @@ void cLListIterator_GuiWidgetPtr_ctor_listR(LIt* out, LIt* in);
 void XLib_ClearZBuffer(char* r);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void MM(void* d, void* a, void* b)
@@ -939,7 +939,7 @@ extern "C" void GuiCanvas_Render(Self* self)
         LIt endTmp;
         int save;
         D_00538318 = 0;
-        { long long t = D_004BC1B0; int i = D_00538C64; D_005392D8 = t; GQR(MtxAt(i + 1), MtxAt(i)); }
+        { long long t = XLib_alphaBlendModes; int i = D_00538C64; D_005392D8 = t; GQR(MtxAt(i + 1), MtxAt(i)); }
         D_00538C64++;
         UM(MtxAt(D_00538C64));
         D_00538C68 = 1;
@@ -962,7 +962,7 @@ extern "C" void GuiCanvas_Render(Self* self)
         std_list_GuiWidgetPtr_generic_iterator_ctor(&first, &beginTmp);
         for (it = first; std_list_GuiWidgetPtr_end(&endTmp, self->children), cLListIterator_GuiWidgetPtr_ctor_listR(&last, &endTmp), it.node != last.node; it.node = it.node->next) {
             if (it.node->value->flags & 2) {
-                XLib_ClearZBuffer(g_Video);
+                XLib_ClearZBuffer(gXLib);
                 it.node->value->d->Paint();
             }
         }

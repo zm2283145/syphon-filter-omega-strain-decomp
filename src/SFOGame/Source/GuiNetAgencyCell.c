@@ -82,7 +82,7 @@ extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
 extern void * const D_004DDD40[];
-extern char D_004DE8A0[];
+extern char GuiMissionLobbyScreen_vtable[];
 extern void* String_Dtor(void* p, short f);
 extern void* SFOLobbyList_dtor(void* p, short f);
 extern void* GuiLobbyScreen_dtor(void* p, short f);
@@ -90,7 +90,7 @@ extern void operator_delete(void* p);
 static inline void Base2AEF40(O2AEF40* p)
 {
     if (p) {
-        p->vt = D_004DE8A0;
+        p->vt = GuiMissionLobbyScreen_vtable;
         if (p->m104)
             String_Dtor(p->m104, 0);
         SFOLobbyList_dtor(p->mE4, -1);
@@ -442,7 +442,7 @@ extern "C" {
     int SFOLobby_CellRemoveAgent(int,int);
     int SFOLobby_GetAgentID(int,char*);
     unsigned char SFOLobby_GetErrorDetails(int,int);
-    extern char D_004ABCD0[],D_004ABCD8[],D_004ABCE8[],g_Game[];
+    extern char D_004ABCD0[],D_004ABCD8[],D_004ABCE8[],gGameSystem[];
     extern int D_004FFC04;
 }
 #if REGION_PAL || REGION_KOR
@@ -471,7 +471,7 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
     if (temp_v1 == 2) {
 
         if (arg1 == temp_s4->unk164) {
-            selected = cGameSystem_GetAgentData(g_Game, -1) + 0x8BC;
+            selected = cGameSystem_GetAgentData(gGameSystem, -1) + 0x8BC;
             cGameFrontEnd_PushMessageBox(D_004FFC04, 5, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, (temp_s4->unk170 != 0) ? 0x45 : 0x44, 0, (char*)selected), temp_s4, REGION_KSEL(REGION_SEL(17, 18), 18) REGION_KARG(0));
             return 1;
         }
@@ -533,15 +533,15 @@ extern "C" int GuiNetAgencyCell_onMessage(Screen* arg0, int arg1, int arg2, int 
         if (arg3 == AC(17)) {
             int temp_v0_5 = cDME_GetLobby();
             if (temp_v0_5 != 0) {
-                selected = cGameSystem_GetAgentData(g_Game, -1);
+                selected = cGameSystem_GetAgentData(gGameSystem, -1);
                 int temp_s0_2 = D_004FFC04;
                 int temp_s1_3 = cGameFrontEnd_PushMessageBox(temp_s0_2, 0, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x46, 0, (char*)selected + 0x8BC) REGION_KARG(0));
                 if (SFOLobby_CellResign(temp_v0_5) != 0) {
-                    selected = cGameSystem_GetAgentData(g_Game, -1);
+                    selected = cGameSystem_GetAgentData(gGameSystem, -1);
                     int temp_s0_3 = D_004FFC04;
                     cGameFrontEnd_PushMessageBox(temp_s0_3, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x47, 0, (char*)selected + 0x8BC), temp_s4, AC(15) REGION_KARG(0));
                 } else {
-                    selected = cGameSystem_GetAgentData(g_Game, -1);
+                    selected = cGameSystem_GetAgentData(gGameSystem, -1);
                     int temp_s0_4 = D_004FFC04;
                     cGameFrontEnd_PushMessageBox(temp_s0_4, 2, D_004ABCD0, GuiLobbyScreen_GetLobbyString(temp_s4, 0x48, 0, (char*)selected + 0x8BC) REGION_KARG(0));
                 }
@@ -667,7 +667,7 @@ struct Self_002AFA80 {
     Str_002AFA80 s174;
 };
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004ABCD0[];
 extern char* D_0048BCF0;
 extern char D_004A7520[];
@@ -743,7 +743,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
 #endif
             if (n) {
 #if REGION_PAL || REGION_KOR
-                ag = cGameSystem_GetAgentData(g_Game, -1);
+                ag = cGameSystem_GetAgentData(gGameSystem, -1);
                 Str_002AFA80 tmp;
                 Str_002AFA80 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&tmp, n);
@@ -755,7 +755,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
                 String_Dtor(&tmp, 0);
 #else
                 Str_002AFA80 s;
-                Libc_Strcpy(cGameSystem_GetAgentData(g_Game, -1)->name, n);
+                Libc_Strcpy(cGameSystem_GetAgentData(gGameSystem, -1)->name, n);
                 std_basic_string_char_char_traits_char_ctor_charP(&s, n);
                 std_basic_string_char_char_traits_char_assign_basicstringR(&self->s174, &s);
                 String_Dtor(&s, 0);
@@ -784,7 +784,7 @@ extern "C" void GuiNetAgencyCell_Activate(Self_002AFA80* self)
     }
     w = FindAs_002AFA80(self, D_0048BCF0, D_004A7520);
     if (w)
-        GuiTextWidget_SetText(w, cGameSystem_GetAgentData(g_Game, -1)->name, 0);
+        GuiTextWidget_SetText(w, cGameSystem_GetAgentData(gGameSystem, -1)->name, 0);
     SetVis_002AFA80(self, self->p168);
     SetVis_002AFA80(self, self->p16C);
     SetVis_002AFA80(self, self->pA4);

@@ -6,7 +6,7 @@
 
 /* merge_units: begin libkernl_116790 */
 const unsigned int D_00498C30[2] = { 0x0, 0x0 };
-extern char *D_004865E0;
+extern char *_kExecArg;
 extern int SetArg(void *, int, int);
 extern void TerminateLibrary(void);
 extern int _ExecPS2(int, int, int, char *);
@@ -15,7 +15,7 @@ int ExecPS2_2(int a0, int a1, int a2, int a3)
 {
     SetArg(((char*)D_00498C30), a2, a3);
     TerminateLibrary();
-    return _ExecPS2(a0, a1, a2, D_004865E0 + 4);
+    return _ExecPS2(a0, a1, a2, _kExecArg + 4);
 }
 /* merge_units: end libkernl_116790 */
 
@@ -27,7 +27,7 @@ void LoadExecPS2_2(int d0, int arg1)
 {
     int s0 = SetArg();
     TerminateLibrary();
-    _LoadExecPS2(s0, arg1, D_004865E0 + 4);
+    _LoadExecPS2(s0, arg1, _kExecArg + 4);
 }
 #undef SetArg /* merge_units */
 /* merge_units: end libkernl_116800 */
@@ -57,7 +57,7 @@ extern int D_00498C30 __asm__("D_00498C30");
 void ExecOSD_2(int arg0, int arg1) {
     SetArg(&D_00498C30, arg0, arg1);
     TerminateLibrary();
-    _ExecOSD(arg0, D_004865E0 + 4);
+    _ExecOSD(arg0, _kExecArg + 4);
 }
 #undef SetArg /* merge_units */
 #undef D_00498C30 /* merge_units */

@@ -23,7 +23,7 @@ template <class Payload> struct TransferAllocationNode {
 };
 
 extern "C" {
-extern Unk489738* D_00489738;
+extern Unk489738* _impure_ptr;
 extern char D_004BFB10[];
 void Libc_Fprintf(int channel, const char* message);
 void Libc_Abort(void);
@@ -47,7 +47,7 @@ struct TransferTreeAllocator {
     {
         /* This form retains the retail unsigned relational comparison. */
         if ((unsigned int)tree->count > max_size() - 1) {
-            Libc_Fprintf(D_00489738->unk0C, D_004BFB10);
+            Libc_Fprintf(_impure_ptr->unk0C, D_004BFB10);
             Libc_Abort();
         }
         Node* node;

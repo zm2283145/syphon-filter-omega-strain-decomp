@@ -34,7 +34,7 @@ char* cMemMan_Allocate(...); /* merge_units */
                       
 int std_tree_pair_tNPCInfoPtr_value_compare_insert_one(char *, char *, void **);                 
 extern char D_004BFCA0;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_00582B50;
 
@@ -44,12 +44,12 @@ void cNPCInfoObject_SetInActiveTerrain(int d0, char * arg1, signed char arg2) {
     struct { char pad40[8]; char * f48; signed char f4C[4]; int f50[4]; } sl;
     char * temp_s0;
 
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x300);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -100,12 +100,12 @@ void cNPCInfoObject_AddPendingOwnership(int d0, char * arg1) {
     char * sp3C;
     char * temp_s0;
 
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x2F4);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -301,24 +301,24 @@ static inline void merge_flush_func_00435070(void) {} /* merge_units */
 
 /* merge_units: begin func_004352C0 */
 #pragma push /* merge_units */
-#define LOCALID_(X) { int ld_a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */ if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID_(X) { int ld_a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */ if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 #pragma mpwc_relax on
 int NetGetObject(void **, int);                      
 int NetGetMyClientIndex(int *, int);                        
 int NetReleaseObjectPrivateOwnership(int);                               
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern unsigned char D_005827A0;
 extern unsigned char D_005827A8;
 extern unsigned char D_005827B0;
 extern unsigned char D_005827B8;
 extern unsigned char D_005827C0;
-extern int D_00582A78;
-extern int D_00582A80;
-extern int D_00582A88;
-extern int D_00582A90;
-extern int D_00582A98;
+extern int cNPCInfoObject_DMEInstanceID1;
+extern int cNPCInfoObject_DMEInstanceID2;
+extern int cNPCInfoObject_DMEInstanceID3;
+extern int cNPCInfoObject_DMEInstanceID4;
+extern int cNPCInfoObject_DMEInstanceID5;
 
 void cNPCInfoObject_CheckForPendingRelease(void) {
     int sp3C;
@@ -338,7 +338,7 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
     int var_a0_5;
 
     if (D_005827A0 != 0) {
-        temp_s0 = D_00582A78;
+        temp_s0 = cNPCInfoObject_DMEInstanceID1;
         NetGetObject(&sp3C, temp_s0);
         if (sp3C != NULL) {
             LOCALID_(var_a0)
@@ -349,7 +349,7 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
         D_005827A0 = 0;
     }
     if (D_005827A8 != 0) {
-        temp_s0_2 = D_00582A80;
+        temp_s0_2 = cNPCInfoObject_DMEInstanceID2;
         NetGetObject(&sp38, temp_s0_2);
         if (sp38 != NULL) {
             LOCALID_(var_a0_2)
@@ -360,7 +360,7 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
         D_005827A8 = 0;
     }
     if (D_005827B0 != 0) {
-        temp_s0_3 = D_00582A88;
+        temp_s0_3 = cNPCInfoObject_DMEInstanceID3;
         NetGetObject(&sp34, temp_s0_3);
         if (sp34 != NULL) {
             LOCALID_(var_a0_3)
@@ -371,7 +371,7 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
         D_005827B0 = 0;
     }
     if (D_005827B8 != 0) {
-        temp_s0_4 = D_00582A90;
+        temp_s0_4 = cNPCInfoObject_DMEInstanceID4;
         NetGetObject(&sp30, temp_s0_4);
         if (sp30 != NULL) {
             LOCALID_(var_a0_4)
@@ -382,7 +382,7 @@ void cNPCInfoObject_CheckForPendingRelease(void) {
         D_005827B8 = 0;
     }
     if (D_005827C0 != 0) {
-        temp_s0_5 = D_00582A98;
+        temp_s0_5 = cNPCInfoObject_DMEInstanceID5;
         NetGetObject(&sp2C, temp_s0_5);
         if (sp2C != NULL) {
             LOCALID_(var_a0_5)
@@ -415,10 +415,10 @@ extern char D_004BFCA0[];
 #define D_004BFCA0 ((char*)&D_004BFCA0) /* merge_units */
 
 extern unsigned char D_005721B8;
-extern unsigned char D_005721C0;
-extern unsigned char D_005721D0;
-extern unsigned char D_00582778;
-extern unsigned char D_00582780;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cNPCInfoObject_m_bCreated;
+extern unsigned char cNPCInfoObject_m_bCreateNetVersion;
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
 #endif /* merge_units */
@@ -436,11 +436,11 @@ struct E_004355D0 {
     void Init() { id = -1; a = 0xFF; b = 0xFF; c[0] = 0; d[0] = 1; c[1] = 0; d[1] = 1; c[2] = 0; d[2] = 1; c[3] = 0; d[3] = 1; }
 };
 extern "C" {
-extern E_004355D0* D_005827F0;
-extern E_004355D0* D_005827F8;
-extern E_004355D0* D_00582800;
-extern E_004355D0* D_00582808;
-extern E_004355D0* D_00582810;
+extern E_004355D0* cNPCInfoObject_m_NpcInfo1;
+extern E_004355D0* cNPCInfoObject_m_NpcInfo2;
+extern E_004355D0* cNPCInfoObject_m_NpcInfo3;
+extern E_004355D0* cNPCInfoObject_m_NpcInfo4;
+extern E_004355D0* cNPCInfoObject_m_NpcInfo5;
 }
 inline void* operator new(unsigned int, void* p) { return p; }
 static inline void* New_004355D0(int size, int line) { AllocGuard g; return cMemMan_Allocate(0, size, D_004BFCA0, line); }
@@ -449,33 +449,33 @@ static inline void Del_004355D0(void* p, int line) { if (p) { AllocGuard g; cMem
 extern "C" void cNPCInfoObject_Setup(int arg)
 {
     if (D_005721B8) return;
-    if (D_005721D0) {
-        if (D_00582778 && !D_00582780) {
-            if (g_IsMultiplayer ? D_005721C0 : 1) {
-                E_004355D0* p0 = D_005827F0;
-                E_004355D0* p1 = D_005827F8;
-                E_004355D0* p2 = D_00582800;
-                E_004355D0* p3 = D_00582808;
-                E_004355D0* p4 = D_00582810;
+    if (cDME_m_bNetSync) {
+        if (cNPCInfoObject_m_bCreated && !cNPCInfoObject_m_bCreateNetVersion) {
+            if (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) {
+                E_004355D0* p0 = cNPCInfoObject_m_NpcInfo1;
+                E_004355D0* p1 = cNPCInfoObject_m_NpcInfo2;
+                E_004355D0* p2 = cNPCInfoObject_m_NpcInfo3;
+                E_004355D0* p3 = cNPCInfoObject_m_NpcInfo4;
+                E_004355D0* p4 = cNPCInfoObject_m_NpcInfo5;
                 cNPCInfoObject_CreateNPCInfoStruct(arg);
                 Del_004355D0(p0, 0x24E);
                 Del_004355D0(p1, 0x251);
                 Del_004355D0(p2, 0x254);
                 Del_004355D0(p3, 0x257);
                 Del_004355D0(p4, 0x25A);
-                D_00582780 = 1;
+                cNPCInfoObject_m_bCreateNetVersion = 1;
             }
         }
         cNPCInfoObject_CheckForScheduledRequest(arg);
         return;
     }
-    if (!D_00582778 && g_IsMultiplayer) {
-        NEWARR(D_005827F0, 0x269);
-        NEWARR(D_005827F8, 0x26A);
-        NEWARR(D_00582800, 0x26B);
-        NEWARR(D_00582808, 0x26C);
-        NEWARR(D_00582810, 0x26D);
-        D_00582778 = 1;
+    if (!cNPCInfoObject_m_bCreated && cDME_m_bIsMultiplayer) {
+        NEWARR(cNPCInfoObject_m_NpcInfo1, 0x269);
+        NEWARR(cNPCInfoObject_m_NpcInfo2, 0x26A);
+        NEWARR(cNPCInfoObject_m_NpcInfo3, 0x26B);
+        NEWARR(cNPCInfoObject_m_NpcInfo4, 0x26C);
+        NEWARR(cNPCInfoObject_m_NpcInfo5, 0x26D);
+        cNPCInfoObject_m_bCreated = 1;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -522,10 +522,10 @@ void cNPCInfoObject_DisconnectOwner(int self, int key, unsigned char v)
         r = cNPCInfoObject_Find(key, &h);
         if (r) {
             NpcInfoMsg* t;
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             t = (NpcInfoMsg*)cMemMan_Allocate(0, 0x14, D_004BFCA0, 0x20E);
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
             if (t) NPC_INFO_COPY(*t, r)
             m = t;
@@ -555,33 +555,33 @@ static inline void merge_flush_func_00435D80(void) {} /* merge_units */
 /* merge_units: begin func_00435F30 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern NpcInfoRec* D_005827F0;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo1;
 #endif /* merge_units */
-#define D_005827F0 (*(NpcInfoRec **)&D_005827F0) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo1 (*(NpcInfoRec **)&cNPCInfoObject_m_NpcInfo1) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern NpcInfoRec* D_005827F8;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo2;
 #endif /* merge_units */
-#define D_005827F8 (*(NpcInfoRec **)&D_005827F8) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo2 (*(NpcInfoRec **)&cNPCInfoObject_m_NpcInfo2) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern NpcInfoRec* D_00582800;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo3;
 #endif /* merge_units */
-#define D_00582800 (*(NpcInfoRec **)&D_00582800) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo3 (*(NpcInfoRec **)&cNPCInfoObject_m_NpcInfo3) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern NpcInfoRec* D_00582808;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo4;
 #endif /* merge_units */
-#define D_00582808 (*(NpcInfoRec **)&D_00582808) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo4 (*(NpcInfoRec **)&cNPCInfoObject_m_NpcInfo4) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern NpcInfoRec* D_00582810;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo5;
 #endif /* merge_units */
-#define D_00582810 (*(NpcInfoRec **)&D_00582810) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo5 (*(NpcInfoRec **)&cNPCInfoObject_m_NpcInfo5) /* merge_units */
 
 void cNPCInfoObject_Setup(int self);
 #if 0 /* merge_units */
@@ -596,7 +596,7 @@ void cNPCInfoObject_AddPendingAdd(int self, NpcInfoMsg* m);
 void cNPCInfoObject_Add(int self, int* key, unsigned char v)
 {
     cNPCInfoObject_Setup(self);
-    if (D_00582780) {
+    if (cNPCInfoObject_m_bCreateNetVersion) {
         NpcInfoMsg m;
         int j;
         m.key = -1;
@@ -607,35 +607,35 @@ void cNPCInfoObject_Add(int self, int* key, unsigned char v)
         m.key = *key;
         m.b4 = v;
         cNPCInfoObject_AddPendingAdd(self, &m);
-        cNPCInfoObject_GetPrivateCopy(self, D_00582A78);
-        cNPCInfoObject_GetPrivateCopy(self, D_00582A80);
-        cNPCInfoObject_GetPrivateCopy(self, D_00582A88);
-        cNPCInfoObject_GetPrivateCopy(self, D_00582A90);
-        cNPCInfoObject_GetPrivateCopy(self, D_00582A98);
+        cNPCInfoObject_GetPrivateCopy(self, cNPCInfoObject_DMEInstanceID1);
+        cNPCInfoObject_GetPrivateCopy(self, cNPCInfoObject_DMEInstanceID2);
+        cNPCInfoObject_GetPrivateCopy(self, cNPCInfoObject_DMEInstanceID3);
+        cNPCInfoObject_GetPrivateCopy(self, cNPCInfoObject_DMEInstanceID4);
+        cNPCInfoObject_GetPrivateCopy(self, cNPCInfoObject_DMEInstanceID5);
     } else {
         int i = 0;
         NpcInfoRec* r = cNPCInfoObject_Find(key, 0);
         if (!r) {
-            for (i = 0; i != 29; i++) if (D_005827F0[i].key == -1) { r = &D_005827F0[i]; break; }
+            for (i = 0; i != 29; i++) if (cNPCInfoObject_m_NpcInfo1[i].key == -1) { r = &cNPCInfoObject_m_NpcInfo1[i]; break; }
             if (i == 29) {
-                for (i = 0; i != 29; i++) if (D_005827F8[i].key == -1) { r = &D_005827F8[i]; break; }
+                for (i = 0; i != 29; i++) if (cNPCInfoObject_m_NpcInfo2[i].key == -1) { r = &cNPCInfoObject_m_NpcInfo2[i]; break; }
                 if (i == 29)
-                    for (i = 0; i != 29; i++) if (D_00582800[i].key == -1) { r = &D_00582800[i]; break; }
+                    for (i = 0; i != 29; i++) if (cNPCInfoObject_m_NpcInfo3[i].key == -1) { r = &cNPCInfoObject_m_NpcInfo3[i]; break; }
                 if (i == 29)
-                    for (i = 0; i != 29; i++) if (D_00582808[i].key == -1) { r = &D_00582808[i]; break; }
+                    for (i = 0; i != 29; i++) if (cNPCInfoObject_m_NpcInfo4[i].key == -1) { r = &cNPCInfoObject_m_NpcInfo4[i]; break; }
                 if (i == 29)
-                    for (i = 0; i != 29; i++) if (D_00582810[i].key == -1) { r = &D_00582810[i]; break; }
+                    for (i = 0; i != 29; i++) if (cNPCInfoObject_m_NpcInfo5[i].key == -1) { r = &cNPCInfoObject_m_NpcInfo5[i]; break; }
             }
         }
         if (i < 29) r->key = *key;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005827F0 /* merge_units */
-#undef D_005827F8 /* merge_units */
-#undef D_00582800 /* merge_units */
-#undef D_00582808 /* merge_units */
-#undef D_00582810 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo1 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo2 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo3 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo4 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo5 /* merge_units */
 #undef cNPCInfoObject_Find /* merge_units */
 static inline void merge_flush_func_00435F30(void) {} /* merge_units */
 #pragma pop /* merge_units */

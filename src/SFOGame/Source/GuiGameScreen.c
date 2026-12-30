@@ -150,10 +150,10 @@ int GuiGameScreen_CloseChooseMenu();
 
                             
 #if 0 /* merge_units */
-extern char D_004DC330;
+extern char cMenuChoiceMsg_vtable;
 #endif /* merge_units */
-extern char D_004DC330 []; /* merge_units */
-#define D_004DC330 (*(char*)&D_004DC330) /* merge_units */
+extern char cMenuChoiceMsg_vtable []; /* merge_units */
+#define cMenuChoiceMsg_vtable (*(char*)&cMenuChoiceMsg_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -180,9 +180,9 @@ int GuiGameScreen_AcceptChooseMenu(char * arg0) { extern int QueueMessage_cMessa
             cMessage_ctor_cMessageNameR(sl.f40, &D_004F7E48);
             sl.f64 = temp_s2;
             sl.f68[0] = temp_s0;
-            sl.f40[0] = &D_004DC330;
+            sl.f40[0] = &cMenuChoiceMsg_vtable;
             QueueMessage_cMessageR_cSystemP_int(sl.f40, F_(arg0, 0xEC, int), 0);
-            sl.f40[0] = &D_004DC330;
+            sl.f40[0] = &cMenuChoiceMsg_vtable;
             cMessage_dtor(sl.f40, 0);
         }
         GuiGameScreen_CloseChooseMenu(arg0);
@@ -190,7 +190,7 @@ int GuiGameScreen_AcceptChooseMenu(char * arg0) { extern int QueueMessage_cMessa
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DC330 /* merge_units */
+#undef cMenuChoiceMsg_vtable /* merge_units */
 #undef D_004F7E48 /* merge_units */
 static inline void merge_flush_func_0045BDF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -298,9 +298,9 @@ extern int D_004F7E48;
 
 
 #if 0 /* merge_units */
-extern int D_004DC330;
+extern int cMenuChoiceMsg_vtable;
 #endif /* merge_units */
-#define D_004DC330 (*(int*)&D_004DC330) /* merge_units */
+#define cMenuChoiceMsg_vtable (*(int*)&cMenuChoiceMsg_vtable) /* merge_units */
 
 
 
@@ -336,10 +336,10 @@ void GuiGameScreen_CloseChooseMenu(ObjF0* o) { extern void cMessage_ctor_cMessag
     if (owner != 0) {
         cMessage_ctor_cMessageNameR(&msg, &D_004F7E48);
         msg.owner = owner;
-        msg.vtable = &D_004DC330;
+        msg.vtable = &cMenuChoiceMsg_vtable;
         msg.code = -0xFF;
         QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);
-        msg.vtable = &D_004DC330;
+        msg.vtable = &cMenuChoiceMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     o->target = 0;
@@ -347,7 +347,7 @@ void GuiGameScreen_CloseChooseMenu(ObjF0* o) { extern void cMessage_ctor_cMessag
     GuiGameScreen_ReleaseInput(o);
 }
 #undef D_004F7E48 /* merge_units */
-#undef D_004DC330 /* merge_units */
+#undef cMenuChoiceMsg_vtable /* merge_units */
 static inline void merge_flush_func_0045BF80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045BF80 */
@@ -430,7 +430,7 @@ struct Screen_C0F0 {
     int shown;
 };
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern char D_00538C68;
 #if 0 /* merge_units */
@@ -475,7 +475,7 @@ void GuiGameScreen_DrawWeaponPanelText(Screen_C0F0* o);
 }
 static inline void SetPos(Text_C0F0* c, int x, int y) { c->x = x; c->y = y; }
 static inline void SetSize(Text_C0F0* c, int w, int h) { c->w = w; c->h = h; }
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -1040,8 +1040,8 @@ typedef struct SoundMsg {
 } SoundMsg; /* size 0x1C0 */
 typedef struct Sub_5CE10 { char pad[0x14]; unsigned short flags; char pad16[0x78 - 0x16]; int x78; } Sub_5CE10;
 typedef struct Scr_5CE10 { char pad[0x68]; Sub_5CE10* sub; } Scr_5CE10;
-extern char g_Game[];
-extern char D_004DAE10[];
+extern char gGameSystem[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern char D_004C21F8[];
 extern char* nGlobalization_GetString_charP(char* key);
 extern int GuiSubTitleDisplay_AddMessage(Sub_5CE10* d, char* text);
@@ -1080,8 +1080,8 @@ void GuiGameScreen_AddXAAudio(Scr_5CE10* self, char* name, int unused, int sound
         cFileMan_dtor(req.partB, -1);
         cFileMan_dtor(req.partA, -1);
         msg.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
-        msg.vtbl = D_004DAE10;
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
+        msg.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(msg.partB, -1);
         cFileMan_dtor(msg.partA, -1);
         cMessage_dtor(&msg, 0);

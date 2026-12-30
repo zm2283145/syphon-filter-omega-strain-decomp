@@ -418,7 +418,7 @@ extern char g_HumanColBufA []; /* merge_units */
 #define g_HumanColBufA (*(int*)&g_HumanColBufA) /* merge_units */
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 namespace hc8_preset { extern "C" void cHumanCollisionRoutine_cIntermediateLedgeSearchInfo_dtor(void); }
 /* Destroy and free the preset manager and both buffers. */
@@ -760,7 +760,7 @@ extern char D_00497F00 []; /* merge_units */
 
 
 
-extern char D_004DA330[], D_004DAD00[], D_004DA3E0[], D_004DA810[], D_004DA800[], D_004DA820[];
+extern char D_004DA330[], D_004DAD00[], cSplinedMotion_Scalar_vtable[], cSkaAnimAnchor_cDeltaPosModificationFunction_vtable[], D_004DA800[], D_004DA820[];
 extern float D_0048A968[], D_0048A970[];
 extern float D_004A03E0;
 extern V_001EB990 D_004A03F0;
@@ -913,7 +913,7 @@ struct R {
     char p3C[4];
     float q40[4]; float v50[4]; float f60; char p64[0xC];
     float q70[4]; float v80[4]; float f90; char p94[0xC];
-    struct Spl { void* vt; char p[0x34]; void Init() { Spl* t = this; cSplinedMotion_float_ctor_floatR_floatR(t, D_0048A968, D_0048A970); t->vt = D_004DA3E0; } } spl; /* 0x0A0 */
+    struct Spl { void* vt; char p[0x34]; void Init() { Spl* t = this; cSplinedMotion_float_ctor_floatR_floatR(t, D_0048A968, D_0048A970); t->vt = cSplinedMotion_Scalar_vtable; } } spl; /* 0x0A0 */
     int iD8; unsigned char bDC, bDD, bDE; char pDF;
     int iE0, iE4; unsigned char bE8; char pE9[7];
     Plane floorPlane;             /* 0x0F0 */
@@ -949,8 +949,8 @@ struct R {
     V_001EB990 ladder; float f990, f994, f998; struct ST { unsigned char e[10]; void Init(const unsigned char& v) { int i = 0; goto t2; l2: e[(unsigned)i] = v; i++; t2: if (i <= 9) goto l2; } } st; char p9A6; unsigned char b9A7; char p9A8[8];
     V_001EB990 v9B0; unsigned char b9C0; char p9C1[0xF];
     V_001EB990 v9D0;
-    struct Fl { void* vt; char p[0xC]; V_001EB990 n; void Init() { Fl* t = this; t->vt = D_004DA810; t->vt = D_004DA800; t->n = V_001EB990(0.0f, 0.0f, 1.0f, 0.0f); } };
-    struct Le { void* vt; char p[0xC]; V_001EB990 d; void Init() { Le* t = this; t->vt = D_004DA810; t->vt = D_004DA820; t->d = V_001EB990(1.0f, 0.0f, 0.0f, 0.0f); } };
+    struct Fl { void* vt; char p[0xC]; V_001EB990 n; void Init() { Fl* t = this; t->vt = cSkaAnimAnchor_cDeltaPosModificationFunction_vtable; t->vt = D_004DA800; t->n = V_001EB990(0.0f, 0.0f, 1.0f, 0.0f); } };
+    struct Le { void* vt; char p[0xC]; V_001EB990 d; void Init() { Le* t = this; t->vt = cSkaAnimAnchor_cDeltaPosModificationFunction_vtable; t->vt = D_004DA820; t->d = V_001EB990(1.0f, 0.0f, 0.0f, 0.0f); } };
     struct DPM { Fl fl; Le le; void Init() { DPM* t = this; t->fl.Init(); t->le.Init(); } } dpm;
     float fA20;
 };

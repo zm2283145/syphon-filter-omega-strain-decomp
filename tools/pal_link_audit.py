@@ -101,8 +101,8 @@ def link_section(obj, sec, us, src, calls, data):
 
 
 def template_locations(calls, korean):
-    globals_ = dict(g_ProfileLockEnabled=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
-                    D_00489738=0x4904B8, D_0049ADE0=0x4A1F70, D_0049AE90=0x4A2020,
+    globals_ = dict(cTimerDisable_m_bEnable=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
+                    _impure_ptr=0x4904B8, D_0049ADE0=0x4A1F70, D_0049AE90=0x4A2020,
                     dat_00493A20=0x49B000)
 
     def strings(errors, terminator):
@@ -116,8 +116,8 @@ def template_locations(calls, korean):
                 0x135FB0: [(0x29F240, {}, {0x13A130: calls[0x4145A0]})],
                 0x134E80: [(0x29F2B0, {}, {0x134EE0: calls[0x4145A0]})]}
     if korean:
-        globals_ = dict(g_ProfileLockEnabled=0x54B4A0, g_ProfileLockDepth=0x54B4A8,
-                        D_00489738=0x495D38, D_0049ADE0=0x4A7B10, D_0049AE90=0x4A7BC0,
+        globals_ = dict(cTimerDisable_m_bEnable=0x54B4A0, g_ProfileLockDepth=0x54B4A8,
+                        _impure_ptr=0x495D38, D_0049ADE0=0x4A7B10, D_0049AE90=0x4A7BC0,
                         dat_00493A20=0x4A0B10)
         globals_.update(strings(0x4B64C0, 0x497A40))
         variants[0x138B70] = [(a, {}, {}) for a in (0x289610, 0x2921C0, 0x295990, 0x335200)]
@@ -258,7 +258,7 @@ def supplemental_bindings(serial):
                         SubtitleFont_ctor=0x4384C0, cFont_ctor=0x390280, File_Init=0x393770,
                         File_Destroy=0x3934E0, AddTexture=0x3A5B60, CharMap_Load=0x466C00,
                         cTexMan_EndBatch=0x3A7AC0, XLib_NextFrame=0x39FC10, Alloc_Lock=0x10DC40,
-                        EnableIntc=0x10DCA8, g_ProfileLockEnabled=0x54B4A0, g_ProfileLockDepth=0x54B4A8,
+                        EnableIntc=0x10DCA8, cTimerDisable_m_bEnable=0x54B4A0, g_ProfileLockDepth=0x54B4A8,
                         cMemMan_Deallocate=0x3903F0, operator_delete=0x100740)
     korean = serial == "SCKA_200.32"
     if korean:
@@ -267,7 +267,7 @@ def supplemental_bindings(serial):
     else:
         bindings.update(Globalization_LocalToUtf8=0x41ED90, cMemMan_Allocate=0x38CF80,
                         MapReady=0x568690, GlobalizationFile=0x4C7ED0, LocalMap=0x567BD0,
-                        g_ProfileLockEnabled=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
+                        cTimerDisable_m_bEnable=0x53E9B0, g_ProfileLockDepth=0x53E9B8,
                         cMemMan_Deallocate=0x38CF30, String_Text=0x1C04D0, String_Init=0x13B820,
                         String_Assign=0x13DA20, Alloc_Lock=0x10DC40, EnableIntc=0x10DCA8)
     bindings.update(NetStatus_Parse=0x364AB8 if korean else 0x3628A8,

@@ -91,7 +91,7 @@ static inline void merge_flush_func_002592F0(void) {} /* merge_units */
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 int gunList_GunRender(int, int, char *, int);
-extern char g_IdentityMatrix;
+extern char cMatrix_sUnitMatrix;
 
 void cHudWeapon_Render(char * arg0) {
     int var_a0;
@@ -105,7 +105,7 @@ void cHudWeapon_Render(char * arg0) {
         }
     }
     if (var_a0 != 0) {
-        gunList_GunRender(var_a0, F_(arg0, 0x38, int), &g_IdentityMatrix, 1);
+        gunList_GunRender(var_a0, F_(arg0, 0x38, int), &cMatrix_sUnitMatrix, 1);
     }
 }
 static inline void merge_flush_func_002593B0(void) {} /* merge_units */
@@ -125,7 +125,7 @@ typedef struct Obj68 {
     unsigned char unk64;
 } Obj68;
 
-extern int D_004DC4A0;
+extern int cHudWeapon_vtable;
 extern void nGobjManager_GetNextId(int*, int);
 extern void cGOBJ_ctor(Obj68*, int*, int, int*);
 
@@ -135,7 +135,7 @@ Obj68* cHudWeapon_ctor(Obj68* o) {
     int extra = 0;
     nGobjManager_GetNextId(&res, 0xF5);
     cGOBJ_ctor(o, &res, 3, &extra);
-    o->vtable = &D_004DC4A0;
+    o->vtable = &cHudWeapon_vtable;
     o->unk60 = 0;
     o->unk64 = 7;
     o->unk2F = 1;

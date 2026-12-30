@@ -139,7 +139,7 @@ void *D_004DE830[28] = {
     &GuiScreen_PollLobby, &GuiLobbyScreen_StartLobbyScreen, &GuiLobbyScreen_ExitLobbyScreen, 0,
 };
 
-void *D_004DE8A0[32] = {
+void *GuiMissionLobbyScreen_vtable[32] = {
     0, 0, &GuiMissionLobbyScreen_dtor, &GuiMissionLobbyScreen_onAdd,
     &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiMissionLobbyScreen_onWake,
     &GuiMissionLobbyScreen_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiMissionLobbyScreen_onInput,

@@ -25,7 +25,7 @@ extern int* cMessage_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parentType);
 
 /* Global script filter used by v0C dispatch slots. */
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 
 /* Script object handle -> object (identity in retail). */

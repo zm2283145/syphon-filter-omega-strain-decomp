@@ -51,7 +51,7 @@ extern "C" void GuiArrayWidget_onAdd(Screen* self)
 
 #include "loose04_types.h"
 
-extern char D_004E0D20[];         /* GuiWidget424C50 vtable */
+extern char GuiArrayWidget_vtable[];         /* GuiWidget424C50 vtable */
 extern int std_vector_int_push_back(L4OwnedVec*, void*);
 extern int std_vector_int_ctor_void(L4OwnedVec*);
 extern GuiWidget* GuiWidget_ctor(GuiWidget*);
@@ -62,7 +62,7 @@ GuiWidget424C50* GuiArrayWidget_ctor(GuiWidget424C50* self) {
 
     GuiWidget_ctor(&self->base);
     vec = &self->unk60;
-    self->base.vtable = D_004E0D20;
+    self->base.vtable = GuiArrayWidget_vtable;
     std_vector_int_ctor_void(vec);
     vec->owned = 1;
     self->unk58 = 0;

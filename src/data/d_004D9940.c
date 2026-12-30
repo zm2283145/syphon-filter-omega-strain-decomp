@@ -5,7 +5,7 @@ extern void cHotboxMsg_Pack();
 extern void cHotboxMsg_dtor();
 extern void cHotboxMsg_getSOBJClassId();
 
-void *D_004D9940[8] = {
+void *cHotboxMsg_vtable[8] = {
     0, 0, &cHotboxMsg_dtor, &cHotboxMsg_Clone,
     &cHotboxMsg_Pack, &cHotboxMsg_getSOBJClassId, 0, 0,
 };

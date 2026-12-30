@@ -80,7 +80,7 @@ these shared PAL and Korean guards.
   * a data symbol whose PAL address comes only from a small (<= 8 bytes), all-zero data
     block placed by the carry-over between its neighbours (`Carry.weak_data`) may be
     re-voted by compiled references; the vote is then validated like any other
-    (for example `D_0048B374`, sceNetcnfifTerm's flag, PAL 0x4920E4, not 0x4920CC).
+    (for example `ginit`, sceNetcnfifTerm's flag, PAL 0x4920E4, not 0x4920CC).
 * **`tools/region_autosel.py`** automates the most common case: functions whose PAL code
   differs only in 16-bit immediates.
   * `apply` wraps the source literals in `REGION_SEL`.
@@ -328,7 +328,7 @@ After `ninja -t clean`, `ninja report` needs the target objects again
     where the constant is shared with the compare and `mode` is live). About 135 natural
     forms coalesce; function-level optimisation pragmas change nothing. The source uses
     `int none = -2; asm { move v0, none } int box = none;`: the asm statement emits no
-    instruction and ties `none` to `$v0`. Also needed: PAL's `g_Game.mFrontEnd` is at +0xBC
+    instruction and ties `none` to `$v0`. Also needed: PAL's `gGameSystem.mFrontEnd` is at +0xBC
     (US +0xB4); the quick compare masks relocations and did not show it.
   * None of the three MWCC residues comes from the compiler build: the units are b38 in the US
     configuration, b50 and b52 give identical PAL code, 3.0.3 and the 3.0.1 builds differ in

@@ -12,12 +12,12 @@ extern void cNetMsg_Pack();
 extern void cNextFrameMsg_Clone();
 extern void cNextFrameMsg_dtor();
 
-void *D_004D9160[8] = {
+void *nMSGLIB_cNextFrameMsg_vtable[8] = {
     0, 0, &cNextFrameMsg_dtor, &cNextFrameMsg_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004D9180[8] = {
+void *cLosRequestMessage_vtable[8] = {
     0, 0, &cLosRequestMessage_dtor, &cLosRequestMessage_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

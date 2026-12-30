@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_004F80B8;
+extern char *nMSGGAME_cSwitchBodiesMsg_m_Name;
 
 void StaticInit_SwitchBodies(void) {
-    D_004F80B8 = "MSGGAME_SWITCH_BODIES_REQUEST";
+    nMSGGAME_cSwitchBodiesMsg_m_Name = "MSGGAME_SWITCH_BODIES_REQUEST";
 }

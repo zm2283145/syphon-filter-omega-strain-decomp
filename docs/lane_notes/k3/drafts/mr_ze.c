@@ -314,9 +314,9 @@ extern int D_00538164;
 extern int D_00538168;
 extern int D_0053816C;
 extern int D_00538170;
-extern int D_004932C0[];
-extern int D_004932E0[];
-extern char D_00537F80[];
+extern int cVU1Man_uCodeStartEEAddrs[];
+extern int cVU1Man_uCodeEndEEAddrs[];
+extern char gDmaMan[];
 extern int D_0053B358;
 extern u32 D_005383C8;
 extern M D_0055DF00;
@@ -350,7 +350,7 @@ typedef char* (*DrawCpu4)(Skm*, char*, int, int);
 static inline void SetFog(int v) { D_005382C8 = 1; D_005382CC = 5; D_005382D0 = v; D_005382D4 = 3; }
 static inline void SetTex(int v) {
     if (v != D_00538170) {
-        cDmaMan_InsertChain(D_00537F80, 1, D_004932C0[v], D_004932E0[v]);
+        cDmaMan_InsertChain(gDmaMan, 1, cVU1Man_uCodeStartEEAddrs[v], cVU1Man_uCodeEndEEAddrs[v]);
         D_00538170 = v;
     }
     D_005381C4++;
@@ -497,7 +497,7 @@ extern "C" void cMan_ManRender(Skm* s, Skel* k, void* cam, int a3, int t0, int b
             int size = s->u23C0 * 4 + 0x1B1 + n * 0x57;
             if (s->i2C08) size += 0xF0;
             if (s->c2C12) size += s->c2C12 * 18 + 12;
-            pk = (char*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, size);
+            pk = (char*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, size);
             *(U64*)pk = ((U64)(u32)D_0047DB00 << 32) + 0x3000000A; pk += 8;
             *(U64*)pk = 0; pk += 8;
         }
@@ -676,7 +676,7 @@ extern "C" void cMan_ManRender(Skm* s, Skel* k, void* cam, int a3, int t0, int b
             pk = cMan_ManDMAShells(s, pk, level);
         }
         s->x2DA8 = TIMER;
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, pk);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, pk);
         XLib_Restore(&D_005381F0);
     }
     Pop(s);

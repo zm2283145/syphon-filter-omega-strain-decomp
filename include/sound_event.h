@@ -9,7 +9,7 @@
  *   (req, type, name, voice, x180); two FileManEntry at +0x48/+0xE4.
  * SoundEvent (0x1D0) = CMsg header + SoundRequest at +0x30 + 0x10 tail,
  *   built by cStopSoundMsg_ctor_cSndFxR_bool 0x0020ECB0 (ev, action, 0). After QueueMessage_cMessageR_cSystemP_int
- *   the vtable is reset to D_004DADF0 (or D_004DAE30), then
+ *   the vtable is reset to nMSGGAME_cStopSoundMsg_vtable (or D_004DAE30), then
  *     cFileMan_dtor(&ev.req.b, -1); cFileMan_dtor(&ev.req.a, -1);
  *     cMessage_dtor(&ev, 0);
  * SoundEventP (0x1C0, aligned 16) is the shorter form built by

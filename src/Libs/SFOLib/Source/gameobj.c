@@ -217,23 +217,23 @@ extern "C" int Script_cPARTICLE_GOBJ_Enable(ScriptArg_00392640* args)
 
 #include "loose03_types.h"
 
-extern int D_0053B500;
-extern int D_0053B508;          /* cPARTICLE_GOBJ script type */
-extern char D_00555070[];       /* script filter context */
+extern int cPARTICLE_GOBJ_SOBJ_classId;
+extern int cPARTICLE_GOBJ_SOBJClassId;          /* cPARTICLE_GOBJ script type */
+extern char gScriptInterpreter[];       /* script filter context */
 extern int cScriptInterpreter_CallEvent(void* ctx, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parent);
 
 void cPARTICLE_GOBJ_SOBJ_init(void) {
-    cScriptBase_declareParent(D_0053B508, *cGOBJ_SOBJ_getClassId());
+    cScriptBase_declareParent(cPARTICLE_GOBJ_SOBJClassId, *cGOBJ_SOBJ_getClassId());
 }
 
 int cPARTICLE_GOBJ_getSOBJClassId(void) {
-    return D_0053B500;
+    return cPARTICLE_GOBJ_SOBJ_classId;
 }
 
 int cPARTICLE_GOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_00392670 */
@@ -247,10 +247,10 @@ int cPARTICLE_GOBJ_ScriptHandleMessage(int a0, int a1) {
 
 #include "gobj_types.h"
 
-extern int D_0053B4F0;   /* cVUM_GOBJ script-type value */
-extern int D_0053B4F8;   /* cVUM_GOBJ script-type key */
-extern char D_0053BB70[];
-extern char D_00555070[];
+extern int cVUM_GOBJ_SOBJ_classId;   /* cVUM_GOBJ script-type value */
+extern int cVUM_GOBJ_SOBJClassId;   /* cVUM_GOBJ script-type key */
+extern char gSkeletonDataBank[];
+extern char gScriptInterpreter[];
 #if 0 /* merge_units */
 extern int cSkeleton_Reset(int* ctx, ModelCtxParams* params);
 #endif /* merge_units */
@@ -266,15 +266,15 @@ void cVUM_GOBJ_SOBJ_init(void) {
     int* base;
 
     base = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_0053B4F8, *base);
+    cScriptBase_declareParent(cVUM_GOBJ_SOBJClassId, *base);
 }
 
 int cVUM_GOBJ_getSOBJClassId(void) {
-    return D_0053B4F0;
+    return cVUM_GOBJ_SOBJ_classId;
 }
 
 int cVUM_GOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /*
@@ -285,7 +285,7 @@ void cSKM_GOBJ_ResetSkeleton(cVUM_GOBJ* self, int a1) { extern int cSkeleton_Res
     ModelCtxParams params;
     int skel;
 
-    skel = cSkeletonDataBank_GetSkeletonData(D_0053BB70, a1);
+    skel = cSkeletonDataBank_GetSkeletonData(gSkeletonDataBank, a1);
     params.unk04 = self->base.unk50;
     params.unk10 = 1.0f;
     params.unk14 = 0.5f;
@@ -357,7 +357,7 @@ extern "C" void cSKM_GOBJ_CloneMan(Skel3927A0* s, Def3927A0* def)
     if (QCmp_3927A0(oldKey, s->def.key) != -1) {
         Sc3927A0 sc;
         Prm3927A0 p;
-        void* m = cSkeletonDataBank_GetSkeletonData(D_0053BB70, &s->def.key);
+        void* m = cSkeletonDataBank_GetSkeletonData(gSkeletonDataBank, &s->def.key);
         sc.a = 1.0f; sc.b = 0.5f; sc.c = 0.2f; sc.d = 0.2f; sc.e = 0.2f;
         p.x = s->x50;
         p.sc = sc;
@@ -652,7 +652,7 @@ void cSKM_GOBJ_Load(Pt2_SkelActor* a, int* desc) { extern void* cSkeletonDataBan
     void* s;
     cMan_Load(a->app, desc[0], desc[1], desc[2]);
     a->p2C64 = a->ctx;
-    s = cSkeletonDataBank_GetSkeletonData(D_0053BB70, a->xD0);
+    s = cSkeletonDataBank_GetSkeletonData(gSkeletonDataBank, a->xD0);
     {
         int p = a->x50;
         float c = 0.2f;
@@ -882,7 +882,7 @@ int std_vector_deleter_cSkaSwitchValue_dtor(...);
 int std_vector_deleter_cSkaAnimAnchorListEntry_dtor(...);                            
 int std_deque_deleter_cSkaSystem_Request_dtor(...);                            
 void operator_delete(void*);
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 namespace ska_cleanup { extern "C" {
 int std_list_cSkaTransPlaybackPtr_dtor(...);
@@ -1829,11 +1829,11 @@ extern "C" {
 int cSplinedMotion_float_ctor_floatR_floatR(...);
 static const unsigned int dat_00493460[2] = { 0x0, 0x0 };
 static const unsigned int dat_00493468[2] = { 0x0, 0x0 };
-extern int D_004DA840;
+extern int cSplinedMotion_Scalar0To1_vtable;
 }
 extern "C" int cSkaSliderValue_ctor_float(char *arg0, float farg0) {
     cSplinedMotion_float_ctor_floatR_floatR(arg0, &(*(int*)dat_00493460), &(*(int*)dat_00493468));
-    F_(arg0, 0x0, int) = (int)(&D_004DA840);
+    F_(arg0, 0x0, int) = (int)(&cSplinedMotion_Scalar0To1_vtable);
     F_(arg0, 0x38, signed char) = 0;
     F_(arg0, 0x10, float) = farg0;
     F_(arg0, 0x8, float) = farg0;
@@ -2173,7 +2173,7 @@ void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 extern "C" {
 int cParticle_dtor(...);                            
                          
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 namespace GameObjectParticle { extern "C" int cGOBJ_Deactivate(...); }
 #pragma opt_common_subs off
@@ -2449,13 +2449,13 @@ static inline void merge_flush_func_00394590(void) {} /* merge_units */
 
 /* merge_units: begin func_00394720 */
 #pragma push /* merge_units */
-extern char D_0053B540[];
+extern char gParticleSystem[];
 extern void cParticleSystem_RequestEffectLoad(void* list, int value, void* item);
 
-/* Registers the object's +0x60 sub-object in the global list D_0053B540. */
+/* Registers the object's +0x60 sub-object in the global list gParticleSystem. */
 void cPARTICLE_GOBJ_Load(char* self, int* arg)
 {
-    cParticleSystem_RequestEffectLoad(D_0053B540, *arg, self + 0x60);
+    cParticleSystem_RequestEffectLoad(gParticleSystem, *arg, self + 0x60);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00394720(void) {} /* merge_units */
@@ -2729,7 +2729,7 @@ extern unsigned int g_DrawMode;
 namespace GameObjectLightBox { extern "C" cVector D_00535D40, D_00535D50; }
 extern unsigned char D_00535D60;
 extern unsigned char D_00535D61;
-extern char D_00543790[];
+extern char gShadowMan[];
 void cShadowMan_PreRenderReceiver(void* r, cVUM_GOBJ_00394AD0* o);
 void cVU1Model_Render(cVU1Model* m, unsigned int a, cMatrix* mtx);
 }
@@ -2760,14 +2760,14 @@ extern "C" void cVUM_GOBJ_Render(cVUM_GOBJ_00394AD0* self)
                 SetLightBox(wbox.min, wbox.max);
             }
             if (self->isShadowed && (self->mModel->flags & 0x60))
-                cShadowMan_PreRenderReceiver(D_00543790, self);
+                cShadowMan_PreRenderReceiver(gShadowMan, self);
         } else {
             if (self->isLit) {
                 cVector& bmin = self->mModel->info->bmin;
                 SetLightBox(bmin, (&bmin)[1]);
             }
             if (self->isShadowed && (self->mModel->flags & 0x60))
-                cShadowMan_PreRenderReceiver(D_00543790, self);
+                cShadowMan_PreRenderReceiver(gShadowMan, self);
         }
         if (!self->isLit) setCtxt &= ~0x10;
         if (!self->isShadowed) setCtxt &= ~0x60;
@@ -3326,7 +3326,7 @@ struct S00395910 {
     unsigned char f1F2;
     unsigned char f1F3;
 };
-extern "C" char g_IdentityMatrix[];
+extern "C" char cMatrix_sUnitMatrix[];
 extern "C" int cVUM_GOBJ_Init(S00395910* p) {
     p->f68 = 0;
     p->f70 = 0;
@@ -3336,7 +3336,7 @@ extern "C" int cVUM_GOBJ_Init(S00395910* p) {
     p->f1EC = 0;
     p->f1F2 = 0;
     p->f1F3 = 0;
-    return p->Set(g_IdentityMatrix, 0);
+    return p->Set(cMatrix_sUnitMatrix, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00395910(void) {} /* merge_units */
@@ -3347,7 +3347,7 @@ static inline void merge_flush_func_00395910(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern char D_004DF970[];
+extern char cVUM_GOBJ_vtable[];
 void* cGOBJ_dtor(void* self, short flag);
 void* cHogFile_dtor(void* p, short flag);
 void* cFileMan_dtor(void* p, short flag);
@@ -3366,7 +3366,7 @@ struct S_00395950 {
 extern "C" S_00395950* cVUM_GOBJ_dtor(S_00395950* self, short flag)
 {
     if (self) {
-        self->vt = D_004DF970;
+        self->vt = cVUM_GOBJ_vtable;
         if (self->i64 == 0 && self->b1F2) {
             DelA_00395950(self->p1E0, 0x3B);
             self->p1E0 = 0;
@@ -3420,7 +3420,7 @@ extern int cHogFile_ctor(int* p);
 
 cVUM_GOBJ* cVUM_GOBJ_ctor_cObjectIdR_cSubclassIdR(cVUM_GOBJ* self, int* desc, int* a2) { extern cGOBJ* cGOBJ_ctor(cGOBJ* self, int* desc, int a2, int* a3); /* merge_units */
     cGOBJ_ctor(&self->base, desc, 1, a2);
-    self->base.vtable = D_004DF970;
+    self->base.vtable = cVUM_GOBJ_vtable;
     self->self = self;
     self->unk70 = 0;
     cHogFile_ctor(&self->unk74);
@@ -3437,7 +3437,7 @@ cVUM_GOBJ* cVUM_GOBJ_ctor_cObjectIdR(cVUM_GOBJ* self, int* desc) { extern cGOBJ*
     int zero = 0;
 
     cGOBJ_ctor(&self->base, desc, 1, &zero);
-    self->base.vtable = D_004DF970;
+    self->base.vtable = cVUM_GOBJ_vtable;
     self->self = self;
     self->unk70 = 0;
     cHogFile_ctor(&self->unk74);
@@ -3477,7 +3477,7 @@ extern "C" int std_vector_imp_cBone_init(V395EB0* v, unsigned int n, const SkelN
 {
     if (n) {
         if (n > 0x34F72) {
-            Libc_Fprintf(D_00489738->stream, D_004BC460);
+            Libc_Fprintf(_impure_ptr->stream, D_004BC460);
             Libc_Abort();
         }
         SkelNode395EB0** pd = &v->data;
@@ -3882,7 +3882,7 @@ namespace mu_func_00396810 { extern "C" int cSkaPlaybackGroupList_dtor(...); } /
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" void opDelete_cSkaSystemRequestP_int_bool_charP_etc(int arg0, int arg1, int arg2, int arg3, char * arg4) {
     {
@@ -4342,7 +4342,7 @@ struct It_397170 {
 };
 
 extern "C" {
-extern unsigned int D_004BC478;
+extern unsigned int std___deque_deleter_common_cSkaSystem_Request_cAllocator_cSkaSystem_Request_bufsize_;
 void* cSkaSystem_Request_dtor(void* p, short flags);
 }
 
@@ -4374,7 +4374,7 @@ extern "C" void std_deque_deleter_cSkaSystem_Request_destroy(void* self, It_3971
             if (n == 0) break;
             if (++mi.node == *pe) mi.node = *pb;
             p = *mi.node;
-            e = p + umin_397170(n, D_004BC478);
+            e = p + umin_397170(n, std___deque_deleter_common_cSkaSystem_Request_cAllocator_cSkaSystem_Request_bufsize_);
         }
     }
 }

@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497DA0[];
-extern char D_00497DA4[];
+extern char GetWorldSecurityLevelCallbackFunctionPtr[];
+extern char BanPlayerCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetWorldSecurityLevelResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DA0;
+    v0 = *(int*)(char*)GetWorldSecurityLevelCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D834;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackBanPlayerResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DA4;
+    v0 = *(int*)(char*)BanPlayerCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D86C;
     v0 = ((int (*)(void))v0)();

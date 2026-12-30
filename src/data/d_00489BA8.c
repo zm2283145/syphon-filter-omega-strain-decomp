@@ -8,11 +8,11 @@ int NpcDarknessDecreaser[2] = { 0x5a, 0 };
 
 float D_00489BC0[2] = { 4.2039e-45f, 0.0f };
 
-float D_00489BC8[2] = { 10.0f, 0.0f };
+float WpnCamDist[2] = { 10.0f, 0.0f };
 
 float D_00489BD0[2] = { 2.5f, 0.0f };
 
-float D_00489BD8[2] = { 10.0f, 0.0f };
+float WpnCamAngz[2] = { 10.0f, 0.0f };
 
 int D_00489BE0[2] = { 0xffffffff, 0 };
 

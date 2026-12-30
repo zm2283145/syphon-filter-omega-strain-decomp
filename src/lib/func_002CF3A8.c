@@ -1,15 +1,15 @@
-extern short D_0048C414;
-extern int D_0048C418;
+extern short MGCLGlobalInitFlag;
+extern int MGCL_DMEInitializationStatus;
 extern char D_004AD288[];
 extern int NetClose(void);
 extern int printf(const char *, ...);
 int MGCLClose(void)
 {
     int r = 0;
-    if (D_0048C414 != 1) return -0xC;
-    if (D_0048C418 == 1) r = NetClose();
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    if (MGCL_DMEInitializationStatus == 1) r = NetClose();
     if (r == 0) {
-        D_0048C414 = 0;
+        MGCLGlobalInitFlag = 0;
         return 0;
     }
     printf(D_004AD288, r);

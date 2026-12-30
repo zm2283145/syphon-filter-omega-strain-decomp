@@ -82,7 +82,7 @@ static inline void merge_flush_func_002374A0(void) {} /* merge_units */
  */
 
 
-extern int D_004F7D20; /* cNINotice script type key */
+extern int cNINotice_SOBJ_classId; /* cNINotice script type key */
 extern int D_004F7D28; /* cNINotice script type id */
 extern int* cMessage_SOBJ_getClassId(void); /* address of the cMessage type key */
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -99,7 +99,7 @@ void cNINotice_SOBJ_init(void) {
 }
 
 int cNINotice_getSOBJClassId(void) {
-    return D_004F7D20;
+    return cNINotice_SOBJ_classId;
 }
 static inline void merge_flush_func_00237500(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -222,8 +222,8 @@ static inline void merge_flush_func_002375B0(void) {} /* merge_units */
 
 
 extern int D_004F7CF8; /* cNIEventLight script type key */
-extern int D_004F7D00; /* cNIEventLight script type id */
-extern char D_00555070[]; /* global script filter */
+extern int cNIEventLight_SOBJClassId; /* cNIEventLight script type id */
+extern char gScriptInterpreter[]; /* global script filter */
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 extern int* cGOBJ_SOBJ_getClassId(void); /* address of the cGObj type key */
 extern int cScriptBase_declareMsgUse(int type, int acceptedType);
@@ -231,8 +231,8 @@ extern int cScriptBase_declareMsgUse(int type, int acceptedType);
 /* cNIEventLight derives from cGObj and accepts cNINotice messages. */
 int cNIEventLight_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F7D00, *parent);
-    return cScriptBase_declareMsgUse(D_004F7D00, D_004F7D20);
+    cScriptBase_declareParent(cNIEventLight_SOBJClassId, *parent);
+    return cScriptBase_declareMsgUse(cNIEventLight_SOBJClassId, cNINotice_SOBJ_classId);
 }
 
 int cNIEventLight_getSOBJClassId(void) {
@@ -240,7 +240,7 @@ int cNIEventLight_getSOBJClassId(void) {
 }
 
 int cNIEventLight_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002375E0(void) {} /* merge_units */
@@ -271,10 +271,10 @@ void* cNICameraMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 extern void cNICameraMsg_Pack();
 extern void cNICameraMsg_Clone();
-void * const D_004DC2D0[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
-extern char D_004F7C38;
-extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
+void * const cNICameraMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNICameraMsg_dtor, (void*)cNICameraMsg_Clone, (void*)cNICameraMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+extern char cNICameraMsg_mName;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 int Script_cNIEventOBJ_DeactivateCamera(void **arg0) { extern int cMessage_ctor_cMessageNameR(char **, char *); /* merge_units */
     struct { char * f20[9]; signed char f44[12]; } sl;
@@ -287,18 +287,18 @@ int Script_cNIEventOBJ_DeactivateCamera(void **arg0) { extern int cMessage_ctor_
         temp_a0 = F_(temp_s0, 0x140, int);
         if (temp_a0 != 0) {
             cGameCamera_RemoveCamera(temp_a0);
-            if (g_IsMultiplayer != 0) {
-                if (g_IsMultiplayer != 0) {
-                    var_v0 = D_005721C0;
+            if (cDME_m_bIsMultiplayer != 0) {
+                if (cDME_m_bIsMultiplayer != 0) {
+                    var_v0 = cDME_m_bIsHost;
                 } else {
                     var_v0 = 1;
                 }
                 if (var_v0 != 0) {
-                    cMessage_ctor_cMessageNameR(sl.f20, &D_004F7C38);
-                    sl.f20[0] = &(*(char*)D_004DC2D0);
+                    cMessage_ctor_cMessageNameR(sl.f20, &cNICameraMsg_mName);
+                    sl.f20[0] = &(*(char*)cNICameraMsg_vtable);
                     sl.f44[0] = 1;
                     cNetObj_SendMessage_int_cMessageR_int_int(F_(temp_s0, 0xC, int), sl.f20, -1, -1);
-                    sl.f20[0] = &(*(char*)D_004DC2D0);
+                    sl.f20[0] = &(*(char*)cNICameraMsg_vtable);
                     cMessage_dtor(sl.f20, 0);
                 }
             }
@@ -314,7 +314,7 @@ static inline void merge_flush_func_00237650(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cNICameraMsg_dtor, D_004DC2D0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNICameraMsg_dtor, cNICameraMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00237720(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00237720 */
@@ -338,9 +338,9 @@ int cNetObj_SendMessage_int_cMessageR_int_int(int, Msg_7780 *, int, int);
 
 int cGameCamera_PushCurrent(int);
 #if 0 /* merge_units */
-extern char D_004DC2D0;
+extern char cNICameraMsg_vtable;
 #endif /* merge_units */
-#define D_004DC2D0 (*(char*)&D_004DC2D0) /* merge_units */
+#define cNICameraMsg_vtable (*(char*)&cNICameraMsg_vtable) /* merge_units */
 
 
 int Script_cNIEventOBJ_ActivateCamera(void **arg0) { extern int cMessage_ctor_cMessageNameR(Msg_7780 *, char *); extern int cNetObj_SendMessage_int_cMessageR_int_int(int, Msg_7780 *, int, int); /* merge_units */
@@ -350,15 +350,15 @@ int Script_cNIEventOBJ_ActivateCamera(void **arg0) { extern int cMessage_ctor_cM
         int c = *(int*)(o + 0x140);
         if (c != 0) {
             cGameCamera_PushCurrent(c);
-            if (g_IsMultiplayer != 0) {
+            if (cDME_m_bIsMultiplayer != 0) {
                 int v;
-                if (g_IsMultiplayer != 0) v = D_005721C0; else v = 1;
+                if (cDME_m_bIsMultiplayer != 0) v = cDME_m_bIsHost; else v = 1;
                 if (v != 0) {
-                    cMessage_ctor_cMessageNameR(&m, &D_004F7C38);
+                    cMessage_ctor_cMessageNameR(&m, &cNICameraMsg_mName);
                     m.f24 = 0;
-                    m.vt = &D_004DC2D0;
+                    m.vt = &cNICameraMsg_vtable;
                     cNetObj_SendMessage_int_cMessageR_int_int(*(int*)(o + 0xC), &m, -1, -1);
-                    m.vt = &D_004DC2D0;
+                    m.vt = &cNICameraMsg_vtable;
                     cMessage_dtor(&m, 0);
                 }
             }
@@ -366,7 +366,7 @@ int Script_cNIEventOBJ_ActivateCamera(void **arg0) { extern int cMessage_ctor_cM
     }
     return 0;
 }
-#undef D_004DC2D0 /* merge_units */
+#undef cNICameraMsg_vtable /* merge_units */
 static inline void merge_flush_func_00237780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00237780 */
@@ -594,13 +594,13 @@ static inline void merge_flush_func_00237960(void) {} /* merge_units */
 /* merge_units: begin func_00237990 */
 #pragma push /* merge_units */
 extern int D_004F7CA0; /* cNIEventOBJ script type key */
-extern int D_004F7CA8; /* cNIEventOBJ script type id */
+extern int cNIEventOBJ_SOBJClassId; /* cNIEventOBJ script type id */
 
 /* cNIEventOBJ derives from cGObj and accepts cNINotice messages. */
 int cNIEventOBJ_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F7CA8, *parent);
-    return cScriptBase_declareMsgUse(D_004F7CA8, D_004F7D20);
+    cScriptBase_declareParent(cNIEventOBJ_SOBJClassId, *parent);
+    return cScriptBase_declareMsgUse(cNIEventOBJ_SOBJClassId, cNINotice_SOBJ_classId);
 }
 
 void* cNIEventOBJ_SOBJ_convert(void* self) {
@@ -616,7 +616,7 @@ int cNIEventOBJ_getSOBJClassId(void) {
 }
 
 int cNIEventOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00237990(void) {} /* merge_units */
@@ -778,10 +778,10 @@ public:
 };
 typedef struct Msg_7B90 { void* vt; char pad[0x20]; int x24; char pad28[0x30 - 0x28]; } Msg_7B90;
 extern "C" {
-extern char g_LightMgr[];
-extern char D_004F7C30[];
+extern char gLightMan[];
+extern char cNINotice_mName[];
 extern char D_004DBEB0[];
-extern char D_004D9200[];
+extern char cPointLight_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_7B90* e, void* type);
 #endif /* merge_units */
@@ -841,7 +841,7 @@ extern "C" void cNIEventLight_ProcessNextFrame(Ev_7B90* self, float dt)
         self->Play(playing ? t : 0.0f);
         if (playing && !self->playing) {
             Msg_7B90 e;
-            cMessage_ctor_cMessageNameR(&e, D_004F7C30);
+            cMessage_ctor_cMessageNameR(&e, cNINotice_mName);
             e.vt = D_004DBEB0;
             e.x24 = 0;
             QueueMessage_cMessageR_cSystemP_int(&e, self, 0);
@@ -856,7 +856,7 @@ extern "C" void cNIEventLight_ProcessNextFrame(Ev_7B90* self, float dt)
     }
     if (Ready(self) && self->active) {
         if (!self->light) {
-            Light_7B90* l = cLightMan_AddLight(g_LightMgr, 4);
+            Light_7B90* l = cLightMan_AddLight(gLightMan, 4);
             if (l) {
                 Owner_7B90* o;
                 float inner, outer;
@@ -865,7 +865,7 @@ extern "C" void cNIEventLight_ProcessNextFrame(Ev_7B90* self, float dt)
                 outer = self->b.value;
                 o = SyncedOwner(self);
                 cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(l, 4, tRGBA_ctor_tRGBR_float(&v, self->pos, 0.0f), o->mtx, 3);
-                *(void**)((char*)l + 4) = D_004D9200;
+                *(void**)((char*)l + 4) = cPointLight_vtable;
                 LightEffect_SetInner(l, inner);
                 LightEffect_SetOuter(l, outer);
             }
@@ -931,7 +931,7 @@ extern int* cMessage_Name(LightEv237EB0* ev);
 #endif /* merge_units */
 int* cMessage_Name(void* ev); /* merge_units */
 
-extern int D_004F7C28;
+extern int cNIShuttle_mName;
 #if 0 /* merge_units */
 extern void cNIEventBase_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev);
 #endif /* merge_units */
@@ -947,7 +947,7 @@ static inline void LightTrack_Rewind(LightTrack237EB0* t) {
 
 void cNIEventLight_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev) { extern int* cMessage_Name(LightEv237EB0* ev); extern void cNIEventBase_HandleMessage(LightObj237EB0* self, LightEv237EB0* ev); /* merge_units */
     int t = *cMessage_Name(ev);
-    if (t == D_004F7C28) {
+    if (t == cNIShuttle_mName) {
         switch (ev->kind) {
         case 0:
             self->a.active = 1;
@@ -1032,8 +1032,8 @@ struct Light_7F80 {
     Track_7F80 t190;
 };
 extern "C" {
-extern char D_004F7C98[];
-extern char D_004DBED0[];
+extern char cNIEventLight_mSubclassId[];
+extern char cNIEventLight_vtable[];
 #if 0 /* merge_units */
 void cNIEventBase_ctor(Light_7F80* self, int kind, void* info);
 #endif /* merge_units */
@@ -1121,19 +1121,19 @@ extern "C" Light_7F80* cNIEventLight_ctor(Light_7F80* self, Reader_7F80* r)
     volatile int id;
     int n;
     int i;
-    cNIEventBase_ctor(self, 0x11, D_004F7C98);
-    *(void**)self = D_004DBED0;
+    cNIEventBase_ctor(self, 0x11, cNIEventLight_mSubclassId);
+    *(void**)self = cNIEventLight_vtable;
     self->t170.Init();
     self->t190.Init();
     self->f60 = 7;
     ReadId_7F80(r, (int*)&id);
     self->idC = id;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         self->id10 = self->idC;
         {
             int t = self->id10;
-            int a = D_005721A8; int rr = 0;
-            if (*(volatile unsigned char*)&g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); rr = D_00494178; } else { asm { .set reorder } }
+            int a = cDME_m_nConnectionIndex; int rr = 0;
+            if (*(volatile unsigned char*)&cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); rr = cDME_m_nClientIndex; } else { asm { .set reorder } }
             cNetObj_AddSystem(t, rr, self);
         }
     }
@@ -1388,7 +1388,7 @@ extern void cGOBJ_Render();
 extern void cGOBJ_Load();
 extern void cGOBJ_Init();
 extern void cGOBJ_ProcessMessage();
-extern void * const D_004DC190[];
+extern void * const cNIEventBase_vtable[];
 
 char **cNIEventBase_dtor(char **arg0, long long arg1) { extern int std_vector_cNIEventBasePtr_dtor(char * , int); extern int operator_delete(char **); /* merge_units */
     int temp_a0;
@@ -1397,7 +1397,7 @@ char **cNIEventBase_dtor(char **arg0, long long arg1) { extern int std_vector_cN
 
     if (arg0 != NULL) {
         temp_a0 = (int)((char *)arg0 + 0xC4);
-        *arg0 = &(*(char*)D_004DC190);
+        *arg0 = &(*(char*)cNIEventBase_vtable);
         if ((temp_a0 != 0) && (temp_a0 != 0) && (temp_a0 != 0)) {
             std_vector_deleter_VisKey_dtor(temp_a0, 0);
         }
@@ -1416,7 +1416,7 @@ char **cNIEventBase_dtor(char **arg0, long long arg1) { extern int std_vector_cN
     }
     return arg0;
 }
-void * const D_004DC190[80] = { (void*)0x0, (void*)0x0, (void*)cNIEventBase_dtor, (void*)cNIEventBase_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cNIEventBase_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cNIEventBase_NextFrame, (void*)cNIEventBase_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cNIEventBase_GetChildList_void_2, (void*)cNIEventBase_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cNIEventBase_ProcessNextFrame, (void*)cNIEventBase_Play, (void*)cNIEventBase_Stop, (void*)cNIEventBase_Reset, (void*)cNIEventBase_ForceMatUpdate, (void*)cNIEventBase_GetVUM, (void*)cNIEventBase_SetEndState, (void*)cNIEventBase_UpdatePos, (void*)cNIEventBase_UpdateVis, (void*)cNIEventBase_UpdateAll, (void*)0x0, (void*)0x0 };
+void * const cNIEventBase_vtable[80] = { (void*)0x0, (void*)0x0, (void*)cNIEventBase_dtor, (void*)cNIEventBase_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cNIEventBase_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cNIEventBase_NextFrame, (void*)cNIEventBase_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cNIEventBase_GetChildList_void_2, (void*)cNIEventBase_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cNIEventBase_ProcessNextFrame, (void*)cNIEventBase_Play, (void*)cNIEventBase_Stop, (void*)cNIEventBase_Reset, (void*)cNIEventBase_ForceMatUpdate, (void*)cNIEventBase_GetVUM, (void*)cNIEventBase_SetEndState, (void*)cNIEventBase_UpdatePos, (void*)cNIEventBase_UpdateVis, (void*)cNIEventBase_UpdateAll, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00238780(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1575,7 +1575,7 @@ namespace mu_func_00238A50 { extern "C" void* cSoundFXKey_ctor(void* p, Pop_0023
 
 
 extern char D_004DC028[];
-extern char D_004DC038[];
+extern char cFXKey_vtable[];
 }
 static inline float ReadF_00238A50(Pop_00238A50* r)
 {
@@ -1615,7 +1615,7 @@ extern "C" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50
             {
             Cue_00238A50* p = (Cue_00238A50*)Alloc_00238A50(0xC, 0x6C3);
             if (p) {
-                p->vt = D_004DC038;
+                p->vt = cFXKey_vtable;
                 p->type = type;
                 p->f4 = ReadF_00238A50(r);
             }
@@ -1626,7 +1626,7 @@ extern "C" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50
             {
             Cue_00238A50* p = (Cue_00238A50*)Alloc_00238A50(0x1C, 0x6C7);
             if (p) {
-                p->vt = D_004DC038;
+                p->vt = cFXKey_vtable;
                 p->type = 1;
                 p->f4 = ReadF_00238A50(r);
                 p->vt = D_004DC028;
@@ -1650,7 +1650,7 @@ extern "C" void cNIEventFXTrack_Init(Trk_00238A50* self, int owner, Pop_00238A50
             {
             Cue_00238A50* p = (Cue_00238A50*)Alloc_00238A50(0xC, 0x6CF);
             if (p) {
-                p->vt = D_004DC038;
+                p->vt = cFXKey_vtable;
                 p->type = type;
                 p->f4 = ReadF_00238A50(r);
             }
@@ -1687,35 +1687,35 @@ static inline void merge_flush_func_00238A50(void) {} /* merge_units */
 extern "C" {
 extern char D_004A6FA8[];
 #if 0 /* merge_units */
-extern void** D_004F7C70;
+extern void** cNIEventFXTrack_mStringTable;
 #endif /* merge_units */
-extern char D_004F7C70 []; /* merge_units */
-#define D_004F7C70 (*(void * **)&D_004F7C70) /* merge_units */
+extern char cNIEventFXTrack_mStringTable []; /* merge_units */
+#define cNIEventFXTrack_mStringTable (*(void * **)&cNIEventFXTrack_mStringTable) /* merge_units */
 
 
 
-extern int D_004F7C78;
+extern int cNIEventFXTrack_mStringCount;
 }
 extern "C" void cNIEventFXTrack_FreeStringTable(void)
 {
     int i;
-    for (i = 0; i < D_004F7C78; i++) {
-        void* p = D_004F7C70[i];
+    for (i = 0; i < cNIEventFXTrack_mStringCount; i++) {
+        void* p = cNIEventFXTrack_mStringTable[i];
         AllocGuard g;
         cMemMan_Deallocate(0, p, D_004A6FA8, 0x69C);
     }
-    void** q = D_004F7C70;
+    void** q = cNIEventFXTrack_mStringTable;
     if (q) {
         {
             AllocGuard g;
             cMemMan_Deallocate(0, q, D_004A6FA8, 0x6A0);
         }
-        D_004F7C70 = 0;
+        cNIEventFXTrack_mStringTable = 0;
     }
-    D_004F7C78 = 0;
+    cNIEventFXTrack_mStringCount = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C70 /* merge_units */
+#undef cNIEventFXTrack_mStringTable /* merge_units */
 static inline void merge_flush_func_00238F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00238F20 */
@@ -1726,17 +1726,17 @@ static inline void merge_flush_func_00238F20(void) {} /* merge_units */
 struct PopReader_2390A0 { int version; int size; unsigned int base; char* cur; };
 extern "C" {
 #if 0 /* merge_units */
-extern char** D_004F7C70;
+extern char** cNIEventFXTrack_mStringTable;
 #endif /* merge_units */
-#define D_004F7C70 (*(char * **)&D_004F7C70) /* merge_units */
+#define cNIEventFXTrack_mStringTable (*(char * **)&cNIEventFXTrack_mStringTable) /* merge_units */
 
 
 
 
 
 
-extern int D_004F7C80;
-extern int D_0048AE28;
+extern int cNIEventFXTrack_LevelOffset;
+extern int cNIEventFXTrack_FirstLevel;
 
 
 
@@ -1745,26 +1745,26 @@ int cPopulation_SeekBlock(PopReader_2390A0* r, int tag);
 extern "C" void cNIEventFXTrack_LoadStringTable(PopReader_2390A0* r)
 {
     int mis;
-    D_004F7C80 = 0;
-    D_0048AE28 = -1;
+    cNIEventFXTrack_LevelOffset = 0;
+    cNIEventFXTrack_FirstLevel = -1;
     mis = (int)((unsigned long long)(unsigned int)r->cur & 3);
     if (mis)
         r->cur += 4 - mis;
     if ((unsigned char)cPopulation_SeekBlock(r, 0x3A53494E)) {
-        D_004F7C78 = *(int*)r->cur;
+        cNIEventFXTrack_mStringCount = *(int*)r->cur;
         r->cur += 4;
-        if (D_004F7C78) {
+        if (cNIEventFXTrack_mStringCount) {
             int i;
             {
                 char** p;
                 {
-                    int sz = D_004F7C78 * 4;
+                    int sz = cNIEventFXTrack_mStringCount * 4;
                     AllocGuard g;
                     p = (char**)cMemMan_Allocate(0, sz, D_004A6FA8, 0x680);
                 }
-                D_004F7C70 = p;
+                cNIEventFXTrack_mStringTable = p;
             }
-            for (i = 0; i < D_004F7C78; i++) {
+            for (i = 0; i < cNIEventFXTrack_mStringCount; i++) {
                 char* p;
                 char* s = r->cur;
                 while (*r->cur++)
@@ -1777,22 +1777,22 @@ extern "C" void cNIEventFXTrack_LoadStringTable(PopReader_2390A0* r)
                     AllocGuard g;
                     p = (char*)cMemMan_Allocate(0, len, D_004A6FA8, 0x686);
                 }
-                D_004F7C70[i] = p;
-                Libc_Strcpy(D_004F7C70[i], s);
+                cNIEventFXTrack_mStringTable[i] = p;
+                Libc_Strcpy(cNIEventFXTrack_mStringTable[i], s);
                 if (r->version >= 0x43) {
                     int v = *(int*)r->cur;
                     r->cur += 4;
-                    if (D_0048AE28 == -1)
-                        D_0048AE28 = v;
-                    if (D_0048AE28 == v)
-                        D_004F7C80++;
+                    if (cNIEventFXTrack_FirstLevel == -1)
+                        cNIEventFXTrack_FirstLevel = v;
+                    if (cNIEventFXTrack_FirstLevel == v)
+                        cNIEventFXTrack_LevelOffset++;
                 }
             }
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C70 /* merge_units */
+#undef cNIEventFXTrack_mStringTable /* merge_units */
 static inline void merge_flush_func_002390A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002390A0 */
@@ -1843,7 +1843,7 @@ extern "C" Obj_239370* cNIEventFXTrack_dtor(Obj_239370* o, short flag)
             Elem_239370* e = *std_vector_cFXKeyPtr_opIndex(&o->vec, i);
             AllocGuard g;
             if (e)
-                e->vt = D_004DC038;
+                e->vt = cFXKey_vtable;
             cMemMan_Deallocate(0, e, D_004A6FA8, 0x667);
         }
         o->count = 0;
@@ -1902,8 +1902,8 @@ typedef struct Event {
     SubObj b;              /* +0x114 */
     char pad1B0[0x1D0 - 0x1B0];
 } Event; /* 0x1D0-byte stack object */
-extern char g_Game[];
-extern char D_004DADF0[]; /* vtable used while tearing down */
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[]; /* vtable used while tearing down */
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Event* e, void* src, void* arg);
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable);
@@ -1917,14 +1917,14 @@ extern void* cFileMan_dtor(void* s, short flags);
 extern void* cMessage_dtor(void* e, short flags);
 
 
-/* Builds a temporary event from self+0x10 and arg, dispatches it as g_Game, then destroys it. */
+/* Builds a temporary event from self+0x10 and arg, dispatches it as gGameSystem, then destroys it. */
 void cStopSndFXKey_Execute(char* self, void* arg)
 { extern void QueueMessage_cMessageR_cSystemP_int(Event* e, const char* name, int enable); /* merge_units */
     Event e;
     cStopSoundMsg_ctor_cSndFxR_cGOBJP(&e, self + 0x10, arg);
     e.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&e, g_Game, 1);
-    e.vtable = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&e, gGameSystem, 1);
+    e.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&e.b, -1);
     cFileMan_dtor(&e.a, -1);
     cMessage_dtor(&e, 0);
@@ -1974,9 +1974,9 @@ namespace mu_func_00239610 { extern "C" void cStopSndFXKey_Execute(); } /* merge
 
 
 #if 0 /* merge_units */
-extern char** D_004F7C70;
+extern char** cNIEventFXTrack_mStringTable;
 #endif /* merge_units */
-#define D_004F7C70 (*(char * **)&D_004F7C70) /* merge_units */
+#define cNIEventFXTrack_mStringTable (*(char * **)&cNIEventFXTrack_mStringTable) /* merge_units */
 
 
 
@@ -2001,7 +2001,7 @@ extern "C" Track_239610* cStopSndFXKey_ctor(Track_239610* self, Reader_239610* r
     P_239610* p;
     int id;
     char* name;
-    self->vtable = D_004DC038;
+    self->vtable = cFXKey_vtable;
     self->kind = 2;
     self->time = RdF(r);
     self->vtable = (void*)D_004DC008;
@@ -2022,9 +2022,9 @@ extern "C" Track_239610* cStopSndFXKey_ctor(Track_239610* self, Reader_239610* r
     p->b186 = 0;
     id = (int)*(float*)r->cur;
     r->cur += 4;
-    if ((o->flags & 0xFF0000) >> 16 != D_0048AE28)
-        id += D_004F7C80;
-    name = id < D_004F7C78 ? D_004F7C70[id] : 0;
+    if ((o->flags & 0xFF0000) >> 16 != cNIEventFXTrack_FirstLevel)
+        id += cNIEventFXTrack_LevelOffset;
+    name = id < cNIEventFXTrack_mStringCount ? cNIEventFXTrack_mStringTable[id] : 0;
     {
         int k = (int)*(float*)r->cur;
         r->cur += 4;
@@ -2036,7 +2036,7 @@ extern "C" Track_239610* cStopSndFXKey_ctor(Track_239610* self, Reader_239610* r
 extern "C" void * const D_004DC008[3] = { (void*)0x0, (void*)0x0, (void*)cStopSndFXKey_Execute };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cStopSndFXKey_Execute /* merge_units */
-#undef D_004F7C70 /* merge_units */
+#undef cNIEventFXTrack_mStringTable /* merge_units */
 #undef cSndFx_SetSndFx /* merge_units */
 static inline void merge_flush_func_00239610(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2069,7 +2069,7 @@ void cSoundFXKey_Execute(char* self, void* a)
     Msg00239780 m;
     cPlaySoundMsg_ctor_cSndFxR(&m, self + 0x10, a);
     m.b20 = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
     m.vtable = D_004DAE30;
     cFileMan_dtor(m.memberB, -1);
     cFileMan_dtor(m.memberA, -1);
@@ -2120,9 +2120,9 @@ namespace mu_func_002397F0 { extern "C" void cSoundFXKey_Execute(); } /* merge_u
 
 
 #if 0 /* merge_units */
-extern char** D_004F7C70;
+extern char** cNIEventFXTrack_mStringTable;
 #endif /* merge_units */
-#define D_004F7C70 (*(char * **)&D_004F7C70) /* merge_units */
+#define cNIEventFXTrack_mStringTable (*(char * **)&cNIEventFXTrack_mStringTable) /* merge_units */
 
 
 
@@ -2145,7 +2145,7 @@ extern "C" Track_2397F0* cSoundFXKey_ctor(Track_2397F0* self, Reader_2397F0* r, 
     P_2397F0* p;
     int id;
     char* name;
-    self->vtable = D_004DC038;
+    self->vtable = cFXKey_vtable;
     self->kind = 2;
     self->time = RdF_002397F0(r);
     self->vtable = (void*)D_004DC018;
@@ -2166,9 +2166,9 @@ extern "C" Track_2397F0* cSoundFXKey_ctor(Track_2397F0* self, Reader_2397F0* r, 
     p->b186 = 0;
     id = (int)*(float*)r->cur;
     r->cur += 4;
-    if ((o->flags & 0xFF0000) >> 16 != D_0048AE28)
-        id += D_004F7C80;
-    name = id < D_004F7C78 ? D_004F7C70[id] : 0;
+    if ((o->flags & 0xFF0000) >> 16 != cNIEventFXTrack_FirstLevel)
+        id += cNIEventFXTrack_LevelOffset;
+    name = id < cNIEventFXTrack_mStringCount ? cNIEventFXTrack_mStringTable[id] : 0;
     {
         int k = (int)*(float*)r->cur;
         r->cur += 4;
@@ -2180,7 +2180,7 @@ extern "C" Track_2397F0* cSoundFXKey_ctor(Track_2397F0* self, Reader_2397F0* r, 
 extern "C" void * const D_004DC018[3] = { (void*)0x0, (void*)0x0, (void*)cSoundFXKey_Execute };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSoundFXKey_Execute /* merge_units */
-#undef D_004F7C70 /* merge_units */
+#undef cNIEventFXTrack_mStringTable /* merge_units */
 #undef cSndFx_SetSndFx /* merge_units */
 static inline void merge_flush_func_002397F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2220,7 +2220,7 @@ extern "C" void cFXKey_Execute(Ev2399A0* ev, Obj2399A0* o) {
     case 0: {
         Msg2399A0 m;
         o->Enable(0);
-        cMessage_ctor_cMessageNameR(&m, D_004F7C30);
+        cMessage_ctor_cMessageNameR(&m, cNINotice_mName);
         m.vtable = D_004DBEB0;
         m.f24 = 1;
         QueueMessage_cMessageR_cSystemP_int(&m, o, 0);
@@ -2230,7 +2230,7 @@ extern "C" void cFXKey_Execute(Ev2399A0* ev, Obj2399A0* o) {
     }
     case 3: {
         Msg2399A0 m;
-        cMessage_ctor_cMessageNameR(&m, D_004F7C30);
+        cMessage_ctor_cMessageNameR(&m, cNINotice_mName);
         m.vtable = D_004DBEB0;
         m.f24 = 0;
         QueueMessage_cMessageR_cSystemP_int(&m, o, 0);
@@ -2646,18 +2646,18 @@ public:
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int D_004F7C60;
+extern int cNIEventOBJ_mSubclassId;
 #endif /* merge_units */
-extern char D_004F7C60 []; /* merge_units */
-#define D_004F7C60 (*(int*)&D_004F7C60) /* merge_units */
+extern char cNIEventOBJ_mSubclassId []; /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(int*)&cNIEventOBJ_mSubclassId) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_004F7C98;
+extern int cNIEventLight_mSubclassId;
 #endif /* merge_units */
-extern char D_004F7C98 []; /* merge_units */
-#define D_004F7C98 (*(int*)&D_004F7C98) /* merge_units */
+extern char cNIEventLight_mSubclassId []; /* merge_units */
+#define cNIEventLight_mSubclassId (*(int*)&cNIEventLight_mSubclassId) /* merge_units */
 
 
 
@@ -2723,14 +2723,14 @@ extern "C" void cNIEventOBJ_ForceMatUpdate(Ev_A2D0* self)
         }
     }
     for (i = 0; i < self->elems.n; i++) {
-        if (Is(D_004F7C60, At(&self->elems, i)))
+        if (Is(cNIEventOBJ_mSubclassId, At(&self->elems, i)))
             self->elems.data[i]->Attach();
-        else if (Is(D_004F7C98, At(&self->elems, i)))
+        else if (Is(cNIEventLight_mSubclassId, At(&self->elems, i)))
             self->elems.data[i]->Attach();
     }
 }
-#undef D_004F7C60 /* merge_units */
-#undef D_004F7C98 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
+#undef cNIEventLight_mSubclassId /* merge_units */
 #undef cNIEventBase_ForceMatUpdate /* merge_units */
 #undef std_vector_cNIEventBasePtr_opIndex /* merge_units */
 static inline void merge_flush_func_0023A2D0(void) {} /* merge_units */
@@ -2861,21 +2861,21 @@ struct Msg {
 struct HitInfo { char pad[0x4C]; float range; };
 
 extern "C" {
-extern char D_00506210[];
-extern char D_004DCF10[];
-extern char D_004DCF30[];
+extern char cBeamMsg_m_Name[];
+extern char cNetMsg_vtable[];
+extern char cBeamMsg_vtable[];
 #if 0 /* merge_units */
-extern void* D_004F7C60;
+extern void* cNIEventOBJ_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C60 (*(void **)&D_004F7C60) /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(void **)&cNIEventOBJ_mSubclassId) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern void* D_004F7C98;
+extern void* cNIEventLight_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C98 (*(void **)&D_004F7C98) /* merge_units */
+#define cNIEventLight_mSubclassId (*(void **)&cNIEventLight_mSubclassId) /* merge_units */
 
 
 
@@ -2921,15 +2921,15 @@ static inline bool NotStreaming(cNIEventOBJ_0023A5A0* o) { return Streaming(o) ^
 static inline bool IsActive(cNIEventOBJ_0023A5A0* o) { bool r = false; if (Enabled(o) && NotStreaming(o)) r = true; return r; }
 
 struct cDoneMsg : Msg {
-    cDoneMsg(void* w) { Msg* m = this; cMessage_ctor_cMessageNameR(m, D_004F7C30); m->vtable = D_004DBEB0; m->who = w; }
+    cDoneMsg(void* w) { Msg* m = this; cMessage_ctor_cMessageNameR(m, cNINotice_mName); m->vtable = D_004DBEB0; m->who = w; }
     void Done() { vtable = D_004DBEB0; cMessage_dtor(this, 0); }
 };
 struct cHitMsg : Msg {
-    cHitMsg(void* w) { Msg* m = this; cMessage_ctor_cMessageNameR(m, D_00506210); m->vtable = D_004DCF10; m->vtable = D_004DCF30; m->who = w; }
-    void Done() { vtable = D_004DCF10; cMessage_dtor(this, 0); }
+    cHitMsg(void* w) { Msg* m = this; cMessage_ctor_cMessageNameR(m, cBeamMsg_m_Name); m->vtable = cNetMsg_vtable; m->vtable = cBeamMsg_vtable; m->who = w; }
+    void Done() { vtable = cNetMsg_vtable; cMessage_dtor(this, 0); }
 };
 static inline void Queue(const Msg& m, void* to) { QueueMessage_cMessageR_cSystemP_int((void*)&m, to, 0); }
-static inline unsigned char HitKind() { unsigned char x; if (g_IsMultiplayer) x = D_005721C0; else x = 1; return x ? 1 : 2; }
+static inline unsigned char HitKind() { unsigned char x; if (cDME_m_bIsMultiplayer) x = cDME_m_bIsHost; else x = 1; return x ? 1 : 2; }
 
 static inline void Apply(V_0023A5A0* o, M* m, V_0023A5A0* v) { __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory"); }
 static inline void SubV(V_0023A5A0* d, const V_0023A5A0* a, const V_0023A5A0* b) { __asm__ volatile("lqc2 $vf1, 0x0(%1); lqc2 $vf2, 0x0(%2); vsub.xyzw $vf1, $vf1, $vf2; sqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory"); }
@@ -3051,14 +3051,14 @@ extern "C" void cNIEventOBJ_ProcessNextFrame(cNIEventOBJ_0023A5A0* self, float t
 
     for (int i = 0; i < self->events.count; i++) {
         void* g; void* h;
-        if ((*std_vector_cNIEventBasePtr_opIndex(&self->events, i))->kind == (h = D_004F7C60))
+        if ((*std_vector_cNIEventBasePtr_opIndex(&self->events, i))->kind == (h = cNIEventOBJ_mSubclassId))
             self->events.data[i]->Step(timeStep);
-        else if ((*std_vector_cNIEventBasePtr_opIndex(&self->events, i))->kind == (g = D_004F7C98))
+        else if ((*std_vector_cNIEventBasePtr_opIndex(&self->events, i))->kind == (g = cNIEventLight_mSubclassId))
             self->events.data[i]->Step(timeStep);
     }
 }
-#undef D_004F7C60 /* merge_units */
-#undef D_004F7C98 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
+#undef cNIEventLight_mSubclassId /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cNIEventOBJ_GetBeamExtents /* merge_units */
 #undef std_vector_cNIEventBasePtr_opIndex /* merge_units */
@@ -3078,7 +3078,7 @@ static inline void merge_flush_func_0023A5A0(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cBeamMsg_dtor, D_004DCF30, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cBeamMsg_dtor, cBeamMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_0023B0B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3086,7 +3086,7 @@ static inline void merge_flush_func_0023B0B0(void) {} /* merge_units */
 
 /* merge_units: begin func_0023B120 */
 #pragma push /* merge_units */
-#define D_004F7C60 (*(int*)&D_004F7C60) /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(int*)&cNIEventOBJ_mSubclassId) /* merge_units */
 #pragma cplusplus on
 struct Child_23B120 { char pad[0x4C]; int kind; };
 class Node_23B120 {
@@ -3100,7 +3100,7 @@ extern "C" {
 int* std_vector_cNIEventBasePtr_opIndex(PtrVec* v, int i);
 void cNIEventOBJ_UpdateChildren(Node_23B120* self);
 }
-/* Calls virtual slot 70, then recurses into every child whose kind (+0x4C) is NIEventOBJ (D_004F7C60). */
+/* Calls virtual slot 70, then recurses into every child whose kind (+0x4C) is NIEventOBJ (cNIEventOBJ_mSubclassId). */
 #pragma push
 #pragma opt_strength_reduction off
 extern "C" void cNIEventOBJ_UpdateChildren(Node_23B120* self)
@@ -3113,7 +3113,7 @@ extern "C" void cNIEventOBJ_UpdateChildren(Node_23B120* self)
         int** pp = &self->children.data;
         do {
             Child_23B120* c = (Child_23B120*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-            if (c->kind == D_004F7C60)
+            if (c->kind == cNIEventOBJ_mSubclassId)
                 cNIEventOBJ_UpdateChildren((Node_23B120*)(*pp)[i]);
             i++;
         } while (i < self->children.count);
@@ -3121,14 +3121,14 @@ extern "C" void cNIEventOBJ_UpdateChildren(Node_23B120* self)
 #else
     for (i = 0; i < self->children.count; i++) {
         Child_23B120* c = (Child_23B120*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-        if (c->kind == D_004F7C60)
+        if (c->kind == cNIEventOBJ_mSubclassId)
             cNIEventOBJ_UpdateChildren((Node_23B120*)self->children.data[i]);
     }
 #endif
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C60 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
 static inline void merge_flush_func_0023B120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023B120 */
@@ -3515,7 +3515,7 @@ static inline __int128 LoadQ_B7D0(const V4_B7D0* s) { __int128 t; __asm__ volati
 struct K64_B7D0 { float t; char pad4[0xC]; V4_B7D0 pos; char pad20[0x20]; };
 struct Key_B7D0 { float t; float v; char pad8[8]; };
 struct Rot_B7D0 { float val; int cap; int n; Key_B7D0* data; int pad10; int state; int t; unsigned char flag; char pad1D[3]; };
-extern "C" { extern char D_004DC2F0[]; }
+extern "C" { extern char cNIShuttle_vtable[]; }
 struct Msg_B7D0;
 extern "C" {
 #if 0 /* merge_units */
@@ -3687,7 +3687,7 @@ extern "C" int cNIEventOBJ_HandleMessage(Self_B7D0* self, Msg_B7D0* ev)
     Self_B7D0* o = self;
     int t;
     t = *cMessage_Name(e);
-    if (t == D_004F7C28) {
+    if (t == cNIShuttle_mName) {
         switch (e->kind) {
         case 0:
             o->rx.flag = 1;
@@ -3697,12 +3697,12 @@ extern "C" int cNIEventOBJ_HandleMessage(Self_B7D0* self, Msg_B7D0* ev)
             for (i = 0; i < o->an; i++) {
                 Msg_B7D0 m;
                 p = &m;
-                cMessage_ctor_cMessageNameR(p, &D_004F7C28);
-                p->vtable = D_004DC2F0;
+                cMessage_ctor_cMessageNameR(p, &cNIShuttle_mName);
+                p->vtable = cNIShuttle_vtable;
                 p->kind = 0;
                 m.b20 = 1;
                 QueueMessage_cMessageR_cSystemP_int(p, o->adata[i], 0);
-                m.vtable = D_004DC2F0;
+                m.vtable = cNIShuttle_vtable;
                 cMessage_dtor(p, 0);
             }
             break;
@@ -3710,12 +3710,12 @@ extern "C" int cNIEventOBJ_HandleMessage(Self_B7D0* self, Msg_B7D0* ev)
             for (i = 0; i < o->an; i++) {
                 Msg_B7D0 m;
                 p = &m;
-                cMessage_ctor_cMessageNameR(p, &D_004F7C28);
-                p->vtable = D_004DC2F0;
+                cMessage_ctor_cMessageNameR(p, &cNIShuttle_mName);
+                p->vtable = cNIShuttle_vtable;
                 p->kind = 1;
                 m.b20 = 1;
                 QueueMessage_cMessageR_cSystemP_int(p, o->adata[i], 0);
-                m.vtable = D_004DC2F0;
+                m.vtable = cNIShuttle_vtable;
                 cMessage_dtor(p, 0);
             }
             break;
@@ -3741,12 +3741,12 @@ extern "C" int cNIEventOBJ_HandleMessage(Self_B7D0* self, Msg_B7D0* ev)
             for (j = 0; j < o->an; j++) {
                 Msg_B7D0 m;
                 q = &m;
-                cMessage_ctor_cMessageNameR(q, &D_004F7C28);
-                q->vtable = D_004DC2F0;
+                cMessage_ctor_cMessageNameR(q, &cNIShuttle_mName);
+                q->vtable = cNIShuttle_vtable;
                 q->kind = 2;
                 m.b20 = 1;
                 QueueMessage_cMessageR_cSystemP_int(q, o->adata[j], 0);
-                m.vtable = D_004DC2F0;
+                m.vtable = cNIShuttle_vtable;
                 cMessage_dtor(q, 0);
             }
             return 1;
@@ -3776,7 +3776,7 @@ static inline void merge_flush_func_0023B7D0(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNIShuttle_dtor, D_004DC2F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNIShuttle_dtor, cNIShuttle_vtable, cMessage_dtor)
 static inline void merge_flush_func_0023BC60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023BC60 */
@@ -3876,21 +3876,21 @@ namespace mu_func_0023BDC0 { extern "C" void cMessage_ctor_cMessageNameR(Msg_23B
 
 void* cMessage_dtor(void* msg, short flags);
 
-extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern char nMSGLIB_cDisableMsg_vtable[];
 void cDisableMsg_SendDisabled(Msg_23BDC0* msg, int id, int x);
 }
 extern "C" void cNIEventOBJ_Disable(Obj_23BDC0* self)
 {
     self->Toggle(-1);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_23BDC0 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
-        msg.vtable = D_004E0860;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         msg.target = -1;
         msg.size = 0x40;
         cDisableMsg_SendDisabled(&msg, self->id, -1);
-        msg.vtable = D_004E0860;
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -3922,21 +3922,21 @@ namespace mu_func_0023BE50 { extern "C" void cMessage_ctor_cMessageNameR(Msg_23B
 
 
 
-extern char g_cEnableMsgClass[];
-extern char D_004E0880[];
+extern char nMSGLIB_cEnableMsg_mName[];
+extern char nMSGLIB_cEnableMsg_vtable[];
 void cEnableMsg_SendEnabled(Msg_23BE50* msg, int id);
 }
 extern "C" void cNIEventOBJ_Enable(Obj_23BE50* self)
 {
     self->Toggle(-1);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_23BE50 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cEnableMsgClass);
-        msg.vtable = D_004E0880;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cEnableMsg_mName);
+        msg.vtable = nMSGLIB_cEnableMsg_vtable;
         msg.target = -1;
         msg.size = 0x40;
         cEnableMsg_SendEnabled(&msg, self->id);
-        msg.vtable = D_004E0880;
+        msg.vtable = nMSGLIB_cEnableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -3964,9 +3964,9 @@ struct Node_23BEE0 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int D_004F7C60;
+extern int cNIEventOBJ_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C60 (*(int*)&D_004F7C60) /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(int*)&cNIEventOBJ_mSubclassId) /* merge_units */
 
 
 
@@ -3991,7 +3991,7 @@ extern "C" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)
         int** pp = &self->children.data;
         do {
             Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-            if (c->kind == D_004F7C60)
+            if (c->kind == cNIEventOBJ_mSubclassId)
                 cNIEventOBJ_DeactivateChildren((Node_23BEE0*)(*pp)[i], arg);
             else
                 ((Target_23BEE0*)(*pp)[i])->slot22(arg);
@@ -4001,7 +4001,7 @@ extern "C" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)
 #else
     for (i = 0; i < self->children.count; i++) {
         Child_23BEE0* c = (Child_23BEE0*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-        if (c->kind == D_004F7C60)
+        if (c->kind == cNIEventOBJ_mSubclassId)
             cNIEventOBJ_DeactivateChildren((Node_23BEE0*)self->children.data[i], arg);
         else
             ((Target_23BEE0*)self->children.data[i])->slot22(arg);
@@ -4011,7 +4011,7 @@ extern "C" void cNIEventOBJ_DeactivateChildren(Node_23BEE0* self, int arg)
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C60 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
 #undef cGOBJ_Deactivate /* merge_units */
 static inline void merge_flush_func_0023BEE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4054,9 +4054,9 @@ struct Node_23C010 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int D_004F7C60;
+extern int cNIEventOBJ_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C60 (*(int*)&D_004F7C60) /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(int*)&cNIEventOBJ_mSubclassId) /* merge_units */
 
 
 
@@ -4081,7 +4081,7 @@ extern "C" void cNIEventOBJ_ActivateChildren(Node_23C010* self, int arg)
         int** pp = &self->children.data;
         do {
             Child_23C010* c = (Child_23C010*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-            if (c->kind == D_004F7C60)
+            if (c->kind == cNIEventOBJ_mSubclassId)
                 cNIEventOBJ_ActivateChildren((Node_23C010*)(*pp)[i], arg);
             else
                 ((Target_23C010*)(*pp)[i])->slot21(arg);
@@ -4091,7 +4091,7 @@ extern "C" void cNIEventOBJ_ActivateChildren(Node_23C010* self, int arg)
 #else
     for (i = 0; i < self->children.count; i++) {
         Child_23C010* c = (Child_23C010*)*std_vector_cNIEventBasePtr_opIndex(&self->children, i);
-        if (c->kind == D_004F7C60)
+        if (c->kind == cNIEventOBJ_mSubclassId)
             cNIEventOBJ_ActivateChildren((Node_23C010*)self->children.data[i], arg);
         else
             ((Target_23C010*)self->children.data[i])->slot21(arg);
@@ -4101,7 +4101,7 @@ extern "C" void cNIEventOBJ_ActivateChildren(Node_23C010* self, int arg)
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C60 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
 #undef cGOBJ_Activate /* merge_units */
 static inline void merge_flush_func_0023C010(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4353,12 +4353,12 @@ extern "C" void cNIEventOBJ_InitVUM(Self_23C3C0* self, int mode, Pop_23C3C0* r, 
         unsigned char found;
         a = 0;
         b = 0;
-        found = cGameSystem_FindVUMGOBJ_charP_charP_cVUMGOBJPP(g_Game, name, buf, &a);
-        cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, buf, &b);
+        found = cGameSystem_FindVUMGOBJ_charP_charP_cVUMGOBJPP(gGameSystem, name, buf, &a);
+        cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, buf, &b);
         self->tgt = NewTgt_23C3C0();
         self->tgt->owner = self;
         if (!found) {
-            cGameSystem_AddVUMGOBJ(g_Game, self->tgt, name, buf);
+            cGameSystem_AddVUMGOBJ(gGameSystem, self->tgt, name, buf);
             a = 0;
         }
         self->tgt->Set40(0);
@@ -4450,15 +4450,15 @@ struct Self_C610 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int D_004F7C60;
+extern int cNIEventOBJ_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C60 (*(int*)&D_004F7C60) /* merge_units */
+#define cNIEventOBJ_mSubclassId (*(int*)&cNIEventOBJ_mSubclassId) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_004F7C98;
+extern int cNIEventLight_mSubclassId;
 #endif /* merge_units */
-#define D_004F7C98 (*(int*)&D_004F7C98) /* merge_units */
+#define cNIEventLight_mSubclassId (*(int*)&cNIEventLight_mSubclassId) /* merge_units */
 
 
 extern char cNIEventOBJ_vtable[];
@@ -4666,7 +4666,7 @@ extern "C" Self_C610* cNIEventOBJ_ctor(Self_C610* self, int mode, Reader_C610* r
     char* name;
     int n;
     int i;
-    cNIEventBase_ctor(self, 0x10, &D_004F7C60);
+    cNIEventBase_ctor(self, 0x10, &cNIEventOBJ_mSubclassId);
     *(void**)self = cNIEventOBJ_vtable;
     { Track_C610* t = &self->t144; cArray_FloatKey_ctor(&t->vec); }
     { Track_C610* t = &self->t164; cArray_FloatKey_ctor(&t->vec); }
@@ -4680,12 +4680,12 @@ extern "C" Self_C610* cNIEventOBJ_ctor(Self_C610* self, int mode, Reader_C610* r
     }
     ReadId_C610(r, (int*)&id);
     self->idC = id;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         self->id10 = self->idC;
         {
             int t = self->id10;
-            int a = D_005721A8; int rr = 0;
-            if (*(volatile unsigned char*)&g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); rr = D_00494178; } else { asm { .set reorder } }
+            int a = cDME_m_nConnectionIndex; int rr = 0;
+            if (*(volatile unsigned char*)&cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); rr = cDME_m_nClientIndex; } else { asm { .set reorder } }
             cNetObj_AddSystem(t, rr, self);
         }
     }
@@ -4775,10 +4775,10 @@ extern "C" Self_C610* cNIEventOBJ_ctor(Self_C610* self, int mode, Reader_C610* r
         int a = RdI_C610(r);
         int b = RdI_C610(r);
         Child_C610* c = (Child_C610*)nGobjManager_LookupGOBJ_int_int(a, b);
-        if (c->kind == D_004F7C60) {
+        if (c->kind == cNIEventOBJ_mSubclassId) {
             self->children.data[j] = c;
             c->parent = self;
-        } else if (c->kind == D_004F7C98) {
+        } else if (c->kind == cNIEventLight_mSubclassId) {
             self->children.data[j] = c;
             c->parent = self;
         }
@@ -4822,8 +4822,8 @@ extern "C" Self_C610* cNIEventOBJ_ctor(Self_C610* self, int mode, Reader_C610* r
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7C60 /* merge_units */
-#undef D_004F7C98 /* merge_units */
+#undef cNIEventOBJ_mSubclassId /* merge_units */
+#undef cNIEventLight_mSubclassId /* merge_units */
 #undef cNIEventBase_ctor /* merge_units */
 #undef cArray_FloatKey_ctor /* merge_units */
 #undef cArray_cFXKeyPtr_ctor /* merge_units */

@@ -7,26 +7,26 @@
 /* merge_units: begin func_00118718 */
 typedef struct SemaParam8718 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8718;
 extern int CreateSema(SemaParam8718 *);
-extern int D_004878A8;
-int D_004878AC = -1;
-int D_004878B0 = -1;
-extern volatile int D_004878A0;
-extern volatile int D_004878B4;
+extern int _sceCd_ncmd_semid;
+int _sceCd_scmd_semid = -1;
+int _sceCd_rcmd_semid = -1;
+extern volatile int cb_semid;
+extern volatile int _sceCd_c_cb_sem;
 
 static inline SemaParam8718 *publish(SemaParam8718 *p,int *where,int value){/* Prepare next semaphore argument before publishing its predecessor. */ __asm__ volatile("" : "+r"(p));*where=value;return p;}
 void cmd_sem_init(void)
 {
     SemaParam8718 p; int value;
-    if (D_004878A8 == -1 || D_004878AC == -1 || D_004878B0 == -1) {
+    if (_sceCd_ncmd_semid == -1 || _sceCd_scmd_semid == -1 || _sceCd_rcmd_semid == -1) {
         p.option = 0;
         p.initCount = 1;
         p.maxCount = 1;
         value = CreateSema(&p);
-        value = CreateSema(publish(&p,&D_004878A8,value));
-        D_004878B0 = CreateSema(publish(&p,&D_004878AC,value));
+        value = CreateSema(publish(&p,&_sceCd_ncmd_semid,value));
+        _sceCd_rcmd_semid = CreateSema(publish(&p,&_sceCd_scmd_semid,value));
         p.initCount = 0;
-        D_004878A0 = CreateSema(&p);
-        D_004878B4 = 0;
+        cb_semid = CreateSema(&p);
+        _sceCd_c_cb_sem = 0;
     }
 }
 /* merge_units: end func_00118718 */
@@ -40,40 +40,40 @@ int SignalSema(int);
 int sceSifRemoveCmdHandler(int);
 int DIntr();
 int EIntr();
-extern int D_00487894;
+extern int cb_thid;
 #if 0 /* merge_units */
-extern int D_004878A0;
+extern int cb_semid;
 #endif /* merge_units */
-#define D_004878A0 (*(int*)&D_004878A0) /* merge_units */
+#define cb_semid (*(int*)&cb_semid) /* merge_units */
 
-extern int D_004878AC;
-extern int D_004878B0;
-extern int D_004878D8;
+extern int _sceCd_scmd_semid;
+extern int _sceCd_rcmd_semid;
+extern int sceCdCbfunc_num;
 
 void cdvd_exit(void) {
     int temp_s0;
 
-    if (D_00487894 != 0) {
-        D_004878D8 = -1;
+    if (cb_thid != 0) {
+        sceCdCbfunc_num = -1;
         /* Publish shutdown before signaling the waiting thread. */
         __asm__ volatile("" ::: "memory");
-        SignalSema(D_004878A0);
+        SignalSema(cb_semid);
     }
-    DeleteSema(D_004878A8);
-    DeleteSema(D_004878AC);
-    DeleteSema(D_004878B0);
-    DeleteSema(D_004878A0);
+    DeleteSema(_sceCd_ncmd_semid);
+    DeleteSema(_sceCd_scmd_semid);
+    DeleteSema(_sceCd_rcmd_semid);
+    DeleteSema(cb_semid);
     temp_s0 = DIntr();
     sceSifRemoveCmdHandler(0x80000012);
     if (temp_s0 != 0) {
         EIntr();
     }
 }
-#undef D_004878A0 /* merge_units */
+#undef cb_semid /* merge_units */
 /* merge_units: end func_001187D0 */
 
 /* merge_units: begin func_00118870 */
-extern int D_004878C0;
+extern int _icmd_bind;
 extern void *D_004E9D08;
 extern int D_004E9D0C;
 extern void *D_004E9D10;
@@ -94,7 +94,7 @@ void *sceCdPOffCallback(void *fn, void *arg)
 {
     int s;
     void *old;
-    if (D_004878C0 < 0) PowerOffCB();
+    if (_icmd_bind < 0) PowerOffCB();
     s = DIntr();
     old = D_004E9D08;
     D_004E9D10 = arg;

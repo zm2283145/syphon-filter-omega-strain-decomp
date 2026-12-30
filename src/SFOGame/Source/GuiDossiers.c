@@ -104,7 +104,7 @@ extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
 extern void * const D_004DEC30[];
-extern char D_004DF0B0[];
+extern char GuiPersonnelScreen_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for GuiDossiers: restores the vtables, runs the widget destructor, optionally frees. */
@@ -113,7 +113,7 @@ extern "C" Vtable2Object* GuiDossiers_dtor(Vtable2Object* self, short deleteFlag
     if (self) {
         self->vtable = ((char*)D_004DEC30);
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -174,7 +174,7 @@ enum OnOff { ON0, ON1 };
 typedef struct Ent { int a; int pad[8]; } Ent;
 typedef struct EntVec { int unk00; int count; Ent* data; } EntVec;
 typedef struct Self { char pad[0x48]; void* f48; } Self;
-extern char g_Game[];
+extern char gGameSystem[];
 extern EntVec D_00532B70;
 void* cGameSystem_GetAgentData(void* list, int idx);
 int cAgentData_GetUserName(void* ag);
@@ -184,7 +184,7 @@ int cAgentData_IsDossierUnlocked(void* self, int i);
 /* Fills the list with the local agent followed by every dossier, marking each as locked or unlocked. */
 void GuiDossiers_PopulateList(Self* self)
 {
-    void* ag = cGameSystem_GetAgentData(g_Game, -1);
+    void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
     EntVec* v = &D_00532B70;
     int i;
     GuiTextListWidget_AddItem(self->f48, cAgentData_GetUserName(ag), 0, 0);
@@ -254,7 +254,7 @@ void GuiDossiers_ItemAction(O_49FD0* o, int idx);
 void GuiDossiers_ItemAction(O_49FD0* o, int idx)
 {
     int id = GuiTextListWidget_GetItemId(o->f48);
-    if (id == -1 || !cAgentData_IsDossierUnlocked(cGameSystem_GetAgentData(g_Game, -1), id)) {
+    if (id == -1 || !cAgentData_IsDossierUnlocked(cGameSystem_GetAgentData(gGameSystem, -1), id)) {
         GuiWidget_SendMessage(o, Gui_Canvas(), 0x10, 4, 0);
         return;
     }
@@ -320,7 +320,7 @@ static inline void merge_flush_func_0034A240(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_0034A300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034A300 */

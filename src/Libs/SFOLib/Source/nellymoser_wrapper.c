@@ -13,12 +13,12 @@
 
 typedef struct Item { int a; int b; } Item;
 
-extern Item* D_00582628;
-extern unsigned char D_00582630;
-extern Item* D_00582638;
-extern unsigned char D_00582640;
-extern Item* D_00582648;
-extern unsigned char D_00582650;
+extern Item* InStreamBuffer1;
+extern unsigned char InStreamBuffer1Count;
+extern Item* InStreamBuffer2;
+extern unsigned char InStreamBuffer2Count;
+extern Item* InStreamBuffer3;
+extern unsigned char InStreamBuffer3Count;
 
 /* 8-byte copy macro, hand-written asm in the original (every branch delay slot of the function
  * stays unfilled, which MW only does when an asm block is present) */
@@ -32,23 +32,23 @@ int cNellyMoser_nmsAddBlockToBuffer(int queue, Item* it)
     queue = 1;
     switch (queue) {
     case 1:
-        if (D_00582630 <= 80) {
-            Copy8(&D_00582628[D_00582630], it);
-            D_00582630++;
+        if (InStreamBuffer1Count <= 80) {
+            Copy8(&InStreamBuffer1[InStreamBuffer1Count], it);
+            InStreamBuffer1Count++;
             return 8;
         }
         return 0;
     case 2:
-        if (D_00582640 <= 80) {
-            Copy8(&D_00582638[D_00582640], it);
-            D_00582640++;
+        if (InStreamBuffer2Count <= 80) {
+            Copy8(&InStreamBuffer2[InStreamBuffer2Count], it);
+            InStreamBuffer2Count++;
             return 8;
         }
         return 0;
     case 3:
-        if (D_00582650 <= 80) {
-            Copy8(&D_00582648[D_00582650], it);
-            D_00582650++;
+        if (InStreamBuffer3Count <= 80) {
+            Copy8(&InStreamBuffer3[InStreamBuffer3Count], it);
+            InStreamBuffer3Count++;
             return 8;
         }
         return 0;
@@ -72,21 +72,21 @@ extern long* D_005825D8;
 extern long* D_005825F8;
 extern long* D_00582618;
 #if 0 /* merge_units */
-extern long* D_00582628;
+extern long* InStreamBuffer1;
 #endif /* merge_units */
-#define D_00582628 (*(long **)&D_00582628) /* merge_units */
+#define InStreamBuffer1 (*(long **)&InStreamBuffer1) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern long* D_00582638;
+extern long* InStreamBuffer2;
 #endif /* merge_units */
-#define D_00582638 (*(long **)&D_00582638) /* merge_units */
+#define InStreamBuffer2 (*(long **)&InStreamBuffer2) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern long* D_00582648;
+extern long* InStreamBuffer3;
 #endif /* merge_units */
-#define D_00582648 (*(long **)&D_00582648) /* merge_units */
+#define InStreamBuffer3 (*(long **)&InStreamBuffer3) /* merge_units */
 
 
 extern short D_005825DE;
@@ -187,12 +187,12 @@ int cNellyMoser_nmsMultiDecode(char* buf)
     int total = 0;
     unsigned char done;
     unsigned short len;
-    if (D_00582630 <= 16 && !D_00582668 && D_00582640 <= 16 && !D_00582670 &&
-        D_00582650 <= 16 && !D_00582678)
+    if (InStreamBuffer1Count <= 16 && !D_00582668 && InStreamBuffer2Count <= 16 && !D_00582670 &&
+        InStreamBuffer3Count <= 16 && !D_00582678)
         return 0;
-    Pop_BB50(&D_00582630, &D_00582668, &D_005825D8, &D_00582628);
-    Pop_BB50(&D_00582640, &D_00582670, &D_005825F8, &D_00582638);
-    Pop_BB50(&D_00582650, &D_00582678, &D_00582618, &D_00582648);
+    Pop_BB50(&InStreamBuffer1Count, &D_00582668, &D_005825D8, &InStreamBuffer1);
+    Pop_BB50(&InStreamBuffer2Count, &D_00582670, &D_005825F8, &InStreamBuffer2);
+    Pop_BB50(&InStreamBuffer3Count, &D_00582678, &D_00582618, &InStreamBuffer3);
     if (!D_00582668 && !D_00582670 && !D_00582678)
         return 0;
     D_005825DE = 0;
@@ -212,9 +212,9 @@ int cNellyMoser_nmsMultiDecode(char* buf)
             return total;
     }
 }
-#undef D_00582628 /* merge_units */
-#undef D_00582638 /* merge_units */
-#undef D_00582648 /* merge_units */
+#undef InStreamBuffer1 /* merge_units */
+#undef InStreamBuffer2 /* merge_units */
+#undef InStreamBuffer3 /* merge_units */
 static inline void merge_flush_func_0042BB50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042BB50 */
@@ -227,36 +227,36 @@ static inline void merge_flush_func_0042BB50(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_00582630;
+extern char InStreamBuffer1Count;
 #endif /* merge_units */
-#define D_00582630 (*(char*)&D_00582630) /* merge_units */
+#define InStreamBuffer1Count (*(char*)&InStreamBuffer1Count) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_00582640;
+extern char InStreamBuffer2Count;
 #endif /* merge_units */
-#define D_00582640 (*(char*)&D_00582640) /* merge_units */
+#define InStreamBuffer2Count (*(char*)&InStreamBuffer2Count) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_00582650;
+extern char InStreamBuffer3Count;
 #endif /* merge_units */
-#define D_00582650 (*(char*)&D_00582650) /* merge_units */
+#define InStreamBuffer3Count (*(char*)&InStreamBuffer3Count) /* merge_units */
 
 
 
 /* Clears three flags and three counters. */
 void nellymoser_ResetState(void) {
-    D_00582630 = 0;
-    D_00582640 = 0;
-    D_00582650 = 0;
+    InStreamBuffer1Count = 0;
+    InStreamBuffer2Count = 0;
+    InStreamBuffer3Count = 0;
     D_00582668 = 0;
     D_00582670 = 0;
     D_00582678 = 0;
 }
-#undef D_00582630 /* merge_units */
-#undef D_00582640 /* merge_units */
-#undef D_00582650 /* merge_units */
+#undef InStreamBuffer1Count /* merge_units */
+#undef InStreamBuffer2Count /* merge_units */
+#undef InStreamBuffer3Count /* merge_units */
 static inline void merge_flush_func_0042BF90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end nellymoser_ResetState */
@@ -403,7 +403,7 @@ typedef struct NellyInfo {
     char pad68[0x38];
 } NellyInfo;
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_004BFA40[]; /* "nellymoser_wrapper.c" */
 void Alloc_Lock(int id);
@@ -459,21 +459,21 @@ extern char D_00582620;
 extern unsigned short D_00582622;
 extern unsigned char D_00582624;
 #if 0 /* merge_units */
-extern char* D_00582628;
+extern char* InStreamBuffer1;
 #endif /* merge_units */
-#define D_00582628 (*(char **)&D_00582628) /* merge_units */
+#define InStreamBuffer1 (*(char **)&InStreamBuffer1) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char* D_00582638;
+extern char* InStreamBuffer2;
 #endif /* merge_units */
-#define D_00582638 (*(char **)&D_00582638) /* merge_units */
+#define InStreamBuffer2 (*(char **)&InStreamBuffer2) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char* D_00582648;
+extern char* InStreamBuffer3;
 #endif /* merge_units */
-#define D_00582648 (*(char **)&D_00582648) /* merge_units */
+#define InStreamBuffer3 (*(char **)&InStreamBuffer3) /* merge_units */
 
 
 
@@ -498,11 +498,11 @@ void nciDisableVoiceFontsSase3200(int h);
 static inline void* nm_alloc(unsigned int size, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled)
+    if (cTimerDisable_m_bEnable)
         Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, size, D_004BFA40, line);
-    if (g_ProfileLockEnabled)
+    if (cTimerDisable_m_bEnable)
         EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
@@ -569,12 +569,12 @@ void cNellyMoser_nmsCreate(void)
     nciInitDecodeSase3200(&D_00582580);
     nciInitDecodeSase3200(&D_00582588);
     nciInitEncodeSase3200(&D_00582570);
-    D_00582628 = nm_alloc(0x280, 0xDF);
-    D_00582638 = nm_alloc(0x280, 0xE0);
-    D_00582648 = nm_alloc(0x280, 0xE1);
-    memset(D_00582628, 0, 0x280);
-    memset(D_00582638, 0, 0x280);
-    memset(D_00582648, 0, 0x280);
+    InStreamBuffer1 = nm_alloc(0x280, 0xDF);
+    InStreamBuffer2 = nm_alloc(0x280, 0xE0);
+    InStreamBuffer3 = nm_alloc(0x280, 0xE1);
+    memset(InStreamBuffer1, 0, 0x280);
+    memset(InStreamBuffer2, 0, 0x280);
+    memset(InStreamBuffer3, 0, 0x280);
     nciEnableVAD(D_00582570);
     {
         int h = D_00582570;
@@ -589,9 +589,9 @@ void cNellyMoser_nmsCreate(void)
 #undef D_005825D8 /* merge_units */
 #undef D_005825F8 /* merge_units */
 #undef D_00582618 /* merge_units */
-#undef D_00582628 /* merge_units */
-#undef D_00582638 /* merge_units */
-#undef D_00582648 /* merge_units */
+#undef InStreamBuffer1 /* merge_units */
+#undef InStreamBuffer2 /* merge_units */
+#undef InStreamBuffer3 /* merge_units */
 static inline void merge_flush_func_0042C1E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042C1E0 */

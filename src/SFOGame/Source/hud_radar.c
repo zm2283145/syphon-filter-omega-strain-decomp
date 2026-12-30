@@ -49,7 +49,7 @@ struct Obj {
     Ctl* ctl;
 };
 extern "C" {
-extern int D_004F82A0;
+extern int cRADAR_GOBJ_mRelative;
 #if 0 /* merge_units */
 extern Mtx D_004F82B0;
 #endif /* merge_units */
@@ -87,7 +87,7 @@ static inline Cam* GetCam() { return cLList_cCAMERA_GOBJPtr_Size_2(g_CameraObjec
 
 extern "C" void HudRadar_ComputeMarkerMatrix(void)
 {
-    Obj* o = nGobjManager_LookupGOBJ_cObjectIdR(&D_004F82A0);
+    Obj* o = nGobjManager_LookupGOBJ_cObjectIdR(&cRADAR_GOBJ_mRelative);
     if (o) {
         bool ok = 0;
         Ctl* c = o->ctl;
@@ -136,7 +136,7 @@ static inline void merge_flush_func_00261130(void) {} /* merge_units */
 
 
 void cRADAR_GOBJ_SetRelative(Word* src) {
-    D_004F82A0 = src->value;
+    cRADAR_GOBJ_mRelative = src->value;
 }
 static inline void merge_flush_func_00261350(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -189,7 +189,7 @@ extern M D_004F82B0;
 
 
 
-extern float D_0048B0C8;
+extern float hud_radar_RadarMaxDist;
 extern int D_0048B0C0;
 extern float D_0048B0D0;
 #if 0 /* merge_units */
@@ -213,8 +213,8 @@ void HudBlip_Place(Blip* b)
             Apply(&p, &D_004F82B0, &p);
             float d = Sqrt(Sq(p.x) + Sq(p.y));
             float s;
-            if (!(d <= D_0048B0C8)) s = (float)D_0048B0C0 / d;
-            else s = (float)D_0048B0C0 * D_0048B0D0 / (D_0048B0C8 + d * (D_0048B0D0 - 1.0f));
+            if (!(d <= hud_radar_RadarMaxDist)) s = (float)D_0048B0C0 / d;
+            else s = (float)D_0048B0C0 * D_0048B0D0 / (hud_radar_RadarMaxDist + d * (D_0048B0D0 - 1.0f));
             b->pos = V_00261360(p.x * s, 0.0f, p.y * s, 1.0f);
             cInterfaceElement_SetLocation(b->elem, &b->pos);
             V_00261360 dir = o->GetMtx().Row1();
@@ -244,9 +244,9 @@ void cAnimator_AnimateTo(void* e, float v); /* merge_units */
 
 
 
-extern int D_0048B0B0;
-extern int D_0048B0B8;
-extern int D_004F8260;
+extern int hud_radar_dangerLastFrame;
+extern int hud_radar_dangerDimFrame;
+extern int hud_radar_dangerFirstFrame;
 
 static inline float fmin_(float a, float b)
 {
@@ -272,14 +272,14 @@ void cHudRadar_SetDanger(S_1540* s, int sel, float scale)
     }
     if (m) {
         if (f > 0.98f) {
-            cAnimator_StartAnimation(m, (float)D_0048B0B0, (float)D_0048B0B8, 1);
+            cAnimator_StartAnimation(m, (float)hud_radar_dangerLastFrame, (float)hud_radar_dangerDimFrame, 1);
             if (!sel) {
-                s->obj->f30 = ((float)D_0048B0B8 - *(volatile float*)&m->cur) / (float)(D_0048B0B8 - D_0048B0B0);
+                s->obj->f30 = ((float)hud_radar_dangerDimFrame - *(volatile float*)&m->cur) / (float)(hud_radar_dangerDimFrame - hud_radar_dangerLastFrame);
             }
         } else {
-            float delta = (float)(D_0048B0B0 - D_004F8260);
+            float delta = (float)(hud_radar_dangerLastFrame - hud_radar_dangerFirstFrame);
             delta *= f;
-            cAnimator_AnimateTo(m, (float)(int)((float)D_004F8260 + delta));
+            cAnimator_AnimateTo(m, (float)(int)((float)hud_radar_dangerFirstFrame + delta));
         }
     }
 }
@@ -339,7 +339,7 @@ struct PObj : Obj_00261690 {};
 struct Cam_00261690 { char pad[0x64]; float yaw; };
 struct Radar { void* owner; char pad4[0xC]; void* face; void* ring; void* arrow; };
 extern "C" {
-extern int D_0048B0D8;
+extern int WaypointLastFrame;
 extern int D_004F8298;
 void** cLList_cCAMERA_GOBJPtr_Front(void*);
 Obj_00261690* cHudTargetManager_GetWaypoint(void* o);
@@ -370,14 +370,14 @@ void cHudRadar_Update(Radar* r, Obj_00261690* pl)
         if (cHudTargetManager_GetWaypoint(r->owner)) {
             V_00261690 d = pl->GetPos().Minus(cHudTargetManager_GetWaypoint(r->owner)->GetPos());
             float len = Len(&d);
-            float rad = D_0048B0C8;
+            float rad = hud_radar_RadarMaxDist;
             if (!(len <= rad)) {
                 { float ny = -d.y; float nx = -d.x; rot.y += Libc_Atan2f(nx, ny); }
                 cInterfaceElement_SetRotation(r->arrow, &rot);
                 len -= rad;
-                int k = D_0048B0D8 - D_004F8298;
+                int k = WaypointLastFrame - D_004F8298;
                 len = MinF(len, rad);
-                float a = (float)D_0048B0D8 - len * (float)k / rad;
+                float a = (float)WaypointLastFrame - len * (float)k / rad;
                 cInterfaceElement_Activate(r->arrow, 1);
                 cAnimator_AnimateTo(r->arrow, a);
             } else {
@@ -412,19 +412,19 @@ extern "C" void* cHudTargetsObserver_dtor(void* self, short deleteFlag);
 extern "C" void cHudTargetsObserver_Update();
 extern "C" void cHudTargetsObserver_TargetAdded();
 extern "C" void cHudTargetsObserver_TargetRemoved();
-extern void * const D_004DC930[];
-extern void * const D_004DC950[];
+extern void * const cHudTargetsObserver_vtable[];
+extern void * const cHudRadar_vtable[];
 }
 extern "C" Vt4Object* cHudRadar_dtor(Vt4Object* self, short deleteFlag) {
     if (self) {
-        self->vtable = ((char*)D_004DC950);
-        if (self) self->vtable = ((char*)D_004DC930);
+        self->vtable = ((char*)cHudRadar_vtable);
+        if (self) self->vtable = ((char*)cHudTargetsObserver_vtable);
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
 }
-void * const D_004DC930[8] = { (void*)0x0, (void*)0x0, (void*)cHudTargetsObserver_Update, (void*)cHudTargetsObserver_TargetAdded, (void*)cHudTargetsObserver_TargetRemoved, (void*)cHudTargetsObserver_dtor, (void*)0x0, (void*)0x0 };
-void * const D_004DC950[8] = { (void*)0x0, (void*)0x0, (void*)cHudRadar_Update, (void*)cHudTargetsObserver_TargetAdded, (void*)cHudTargetsObserver_TargetRemoved, (void*)cHudRadar_dtor, (void*)0x0, (void*)0x0 };
+void * const cHudTargetsObserver_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cHudTargetsObserver_Update, (void*)cHudTargetsObserver_TargetAdded, (void*)cHudTargetsObserver_TargetRemoved, (void*)cHudTargetsObserver_dtor, (void*)0x0, (void*)0x0 };
+void * const cHudRadar_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cHudRadar_Update, (void*)cHudTargetsObserver_TargetAdded, (void*)cHudTargetsObserver_TargetRemoved, (void*)cHudRadar_dtor, (void*)0x0, (void*)0x0 };
 #undef cHudRadar_Update /* merge_units */
 static inline void merge_flush_func_00261950(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -441,15 +441,15 @@ int cInterfaceModel_GetChild(int, char *);
 int cInterfaceModel_Activate(int, int, int);                         
 int cAnimator_SetFrame(float, int);
 #if 0 /* merge_units */
-extern char D_004DC930;
+extern char cHudTargetsObserver_vtable;
 #endif /* merge_units */
-#define D_004DC930 (*(char*)&D_004DC930) /* merge_units */
+#define cHudTargetsObserver_vtable (*(char*)&cHudTargetsObserver_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004DC950;
+extern char cHudRadar_vtable;
 #endif /* merge_units */
-#define D_004DC950 (*(char*)&D_004DC950) /* merge_units */
+#define cHudRadar_vtable (*(char*)&cHudRadar_vtable) /* merge_units */
 
 
 extern int D_004FFD50;
@@ -458,8 +458,8 @@ extern int D_004FFD60;
 
 typedef struct PS0_002619B0 { char p0[4]; int f4; int f8; int fC; int f10; int f14; int f18; } PS0_002619B0;
 char * cHudRadar_ctor(PS0_002619B0 *arg0, int arg1) {
-    arg0->f4 = (int)(&D_004DC930);
-    arg0->f4 = (int)(&D_004DC950);
+    arg0->f4 = (int)(&cHudTargetsObserver_vtable);
+    arg0->f4 = (int)(&cHudRadar_vtable);
     arg0->f8 = nHud_CreateHudElement(arg1, "dangermeter");
     arg0->fC = nHud_CreateHudElement(arg1, "environmentalmeter");
     arg0->f10 = nHud_CreateHudElement(arg1, "playermarker");
@@ -467,14 +467,14 @@ char * cHudRadar_ctor(PS0_002619B0 *arg0, int arg1) {
     cInterfaceModel_Activate(arg1, 1, 0);
     cInterfaceModel_Activate(cInterfaceModel_GetChild(arg1, "radar"), 1, 1);
     arg0->f18 = nHud_CreateHudElement(arg1, "selected_waypoint");
-    cAnimator_SetFrame((float) D_0048B0D8, arg0->f18);
+    cAnimator_SetFrame((float) WaypointLastFrame, arg0->f18);
     D_004FFD58 = cInterfaceModel_GetChild(arg1, "radartriangle");
     D_004FFD50 = cInterfaceModel_GetChild(arg1, "radartriangle");
     D_004FFD60 = cInterfaceModel_GetChild(arg1, "radarsquare");
     return arg0;
 }
-#undef D_004DC930 /* merge_units */
-#undef D_004DC950 /* merge_units */
+#undef cHudTargetsObserver_vtable /* merge_units */
+#undef cHudRadar_vtable /* merge_units */
 static inline void merge_flush_fireObj_2619B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end fireObj_2619B0 */
@@ -486,7 +486,7 @@ static inline void merge_flush_fireObj_2619B0(void) {} /* merge_units */
 extern "C" { }
 extern "C" void* cHudTargetsObserver_dtor(void* self, short deleteFlag) {
     if (self) {
-        ((Vt4Object*)self)->vtable = (char*)D_004DC930;
+        ((Vt4Object*)self)->vtable = (char*)cHudTargetsObserver_vtable;
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
@@ -580,20 +580,20 @@ extern "C" void cGOBJ_Deactivate();
 extern "C" void cGOBJ_NetDeactivate();
 extern "C" void cGOBJ_NetActivate();
 extern "C" void cGOBJ_ProcessMessage();
-extern void * const D_004DC970[];
+extern void * const cFireObj_vtable[];
 void* cGOBJ_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* cFireObj_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DC970);
+        self->vtable = ((char*)cFireObj_vtable);
         cGOBJ_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DC970[68] = { (void*)0x0, (void*)0x0, (void*)cFireObj_dtor, (void*)cFireObj_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cFireObj_NetEnable, (void*)cFireObj_NetDisable, (void*)cSystem_IsDeliverable, (void*)cFireObj_getSOBJClassId, (void*)cFireObj_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cFireObj_Init, (void*)cFireObj_Load, (void*)cFireObj_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cFireObj_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cFireObj_Enable, (void*)cFireObj_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+void * const cFireObj_vtable[68] = { (void*)0x0, (void*)0x0, (void*)cFireObj_dtor, (void*)cFireObj_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cFireObj_NetEnable, (void*)cFireObj_NetDisable, (void*)cSystem_IsDeliverable, (void*)cFireObj_getSOBJClassId, (void*)cFireObj_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cFireObj_Init, (void*)cFireObj_Load, (void*)cFireObj_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cFireObj_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cFireObj_Enable, (void*)cFireObj_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
 static inline void merge_flush_func_00261B70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00261B70 */

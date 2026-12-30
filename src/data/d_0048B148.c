@@ -64,7 +64,7 @@ void *D_0048B210[10] = {
     (void *)0x20206362, (void *)0x30303832,
 };
 
-int D_0048B238[6] __attribute__((aligned(8))) = {
+int isInit[6] __attribute__((aligned(8))) = {
     0, 0, 0x49497350, 0x7062696c,
     0x20326461, 0x30303832,
 };

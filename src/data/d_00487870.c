@@ -5,10 +5,10 @@ int D_00487870[8] = {
     0x49497350, 0x6362696c, 0x20647664, 0x30303832,
 };
 
-int D_00487890[1] = { 0 };
+int SCE_CD_debug[1] = { 0 };
 
-int D_00487894[1] = { 0 };
+int cb_thid[1] = { 0 };
 
-int D_00487898[1] = { 0 };
+int scmd_sema_keep_cmd[1] = { 0 };
 
-int D_0048789C[1] = { 0 };
+int ncmd_sema_keep_cmd[1] = { 0 };

@@ -95,8 +95,8 @@ namespace mu_func_00224180 { extern "C" VUM_4180* IsVUM(GOBJ_4180* g); } /* merg
 
 
 
-extern char g_Game[];
-extern int D_004F56B0;
+extern char gGameSystem[];
+extern int cGenerator_mSubclassId;
 #if 0 /* merge_units */
 unsigned char cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(void* game, const char* name, VUM_4180** out);
 #endif /* merge_units */
@@ -131,9 +131,9 @@ extern "C" void cGOBJActivationMan_Deactivate(Man_4180* self, GOBJ_4180* gobj, u
         loadedVUM = 0;
         eClassID c = gobj->mClassID;
         if (c == CID_GROUP) {
-            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, gobj->mParentName, &loadedVUM);
+            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, gobj->mParentName, &loadedVUM);
         } else {
-            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, file->name, &loadedVUM);
+            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, file->name, &loadedVUM);
         }
         deactivateFlag = 0;
         if (foundFlag) {
@@ -150,7 +150,7 @@ extern "C" void cGOBJActivationMan_Deactivate(Man_4180* self, GOBJ_4180* gobj, u
             deactivateFlag = 1;
         }
     }
-    if (actMode == 1 && gobj->mSubclassId == D_004F56B0) {
+    if (actMode == 1 && gobj->mSubclassId == cGenerator_mSubclassId) {
         cGenerator_DeactivateImmediate(gobj);
     }
     if (gobj->mMagic == 0xBEBAAFDE && deactivateFlag) {
@@ -229,9 +229,9 @@ extern "C" void cGOBJActivationMan_Activate(Man_4330* self, GOBJ_4330* gobj, int
         unsigned char foundFlag;
         eClassID c = gobj->mClassID;
         if (c == CID_GROUP) {
-            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, gobj->mParentName, &loadedVUM);
+            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, gobj->mParentName, &loadedVUM);
         } else {
-            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(g_Game, file->name, &loadedVUM);
+            foundFlag = cGameSystem_FindVUMGOBJ_charP_cVUMGOBJPP(gGameSystem, file->name, &loadedVUM);
         }
         activateFlag = 0;
         if (foundFlag) {
@@ -702,12 +702,12 @@ namespace mu_func_00224AC0 { extern "C" GObj** std_vector_imp_cGOBJPtr_1_end_voi
 extern LIt std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(LPVec* self, GObj** const& src);
 extern LIt std_vector_cGOBJPtr_begin(LPVec* v);
 extern LIt cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(const LIt& s);
-extern int D_004EE780;
+extern int cTerrain_mSubclassId;
 GObj* nActivation_FindBestSectorInActivation(const V_00224AC0* p, Self* self);
 }
 static inline void EndO(LIt* o, LPVec* v) { o->q.p = std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(v, std_vector_imp_cGOBJPtr_1_end_void_2(v)).q.p; }
 static inline LIt FirstI(LPVec* v) { return cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(std_vector_cGOBJPtr_begin(v)); }
-inline bool GObj::Own() { int d = D_004EE780; return x4C == d; }
+inline bool GObj::Own() { int d = cTerrain_mSubclassId; return x4C == d; }
 GObj* nActivation_FindBestSectorInActivation(const V_00224AC0* p, Self* self)
 {
     GObj* found = 0;
@@ -853,7 +853,7 @@ unsigned char nActivation_IsActivationLoaded(Self_224E00* self);
 }
 static inline void EndO_224E00(Iter_224E00* o, PtrVec_224E00* v) { *o = std_vector_cGOBJPtr_pointer2iterator_cGOBJPPR_2(v, std_vector_imp_cGOBJPtr_1_end_void_2(v)); }
 static inline Iter_224E00 FirstI_224E00(PtrVec_224E00* v) { return cArray_cGOBJPtr_ConstIterator_ctor_wrapiteratorR(std_vector_cGOBJPtr_begin(v)); }
-inline bool GObj_224E00::Own() { return x4C == D_004EE780; }
+inline bool GObj_224E00::Own() { return x4C == cTerrain_mSubclassId; }
 unsigned char nActivation_IsActivationLoaded(Self_224E00* self)
 {
     unsigned char r = 1;

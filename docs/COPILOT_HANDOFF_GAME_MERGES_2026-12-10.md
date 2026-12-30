@@ -278,14 +278,14 @@ Declarations made to agree between GuiStartMenu_34, _3 and _10:
 - GuiEquipmentPane_onWake declares GuiEquipmentPane_SelectNext and
   GuiEquipmentPane_SetWeapon with the parameter types of their definitions
   in the same file (it already cast its arguments to them).
-- D_004EE620 is an unsigned char* in every block, as
+- cTeam_team is an unsigned char* in every block, as
   DEFINE_GRID16_FLAG_TEST declares it; the flag-row view is a cast.
 - nGlobalization_GetString_charP is char* f(char*) in
   GuiStartMenu_SetCurrentOption's block (was int f(...)).
 
 ## particle in fewer files after declaration fixes (claude-merge-7)
 
-particle_11 declared the random-vector table D_0053B6A0 as an unnamed
+particle_11 declared the random-vector table randomVector as an unnamed
 struct, which no other declaration of the symbol can agree with; the
 struct now has a name (RandTbl_3A1990), and merge_units reconciles it with
 the other blocks' views as it already does elsewhere in the module.
@@ -309,7 +309,7 @@ DEFINE_VECTOR_RELEASE_DTOR):
 ## DME in fewer files after declaration fixes (claude-merge-7)
 
 Declarations made to agree across the three former parts:
-- g_DmeLobbyActive is an unsigned char and g_DmeConnectRetries /
+- cDME_m_SFOLobbyActive is an unsigned char and g_DmeConnectRetries /
   g_DmeConnectMaxRetries are ints everywhere (were char arrays written
   through casts in some blocks); D_004BF9B8 is a char array everywhere.
 - Net_CreateGame returns the network error code (its caller

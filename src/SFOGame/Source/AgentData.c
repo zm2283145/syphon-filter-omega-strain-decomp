@@ -49,11 +49,11 @@ static inline void merge_flush_func_0032E150(void) {} /* merge_units */
 struct AgentDataLayout;
 extern int cAgentData_AddObjective(struct AgentDataLayout* agent, int bit, int value);
 extern void* cGameSystem_GetAgentData(void* agents, int index);
-extern char g_Game[];       /* agent list */
+extern char gGameSystem[];       /* agent list */
 
 /* Set objective bit `bit` on the selected agent. */
 int Objective_AddGlobal(int bit) {
-    return cAgentData_AddObjective((struct AgentDataLayout*)cGameSystem_GetAgentData(g_Game, -1), bit, 1);
+    return cAgentData_AddObjective((struct AgentDataLayout*)cGameSystem_GetAgentData(gGameSystem, -1), bit, 1);
 }
 static inline void merge_flush_func_0032E180(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -62,7 +62,7 @@ static inline void merge_flush_func_0032E180(void) {} /* merge_units */
 /* merge_units: begin func_0032E1C0 */
 #pragma push /* merge_units */
 typedef struct OmegaReq { char data[0x1C]; } OmegaReq;
-extern char D_00532BB0[];
+extern char cAgentData_sOmegaRequirements[];
 extern int cArray_tRequirementInfo_PushBackActual(Vec28* registry, Elem28* item);
 
 /* Script native: builds an Omega requirement from args[0..4] and registers it; returns 0. */
@@ -79,7 +79,7 @@ int Script_cAgentData__RegisterOmegaReq_2(AgentScriptArg* args)
     p2[0] = args[2].i;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    cArray_tRequirementInfo_PushBackActual((Vec28*)D_00532BB0, (Elem28*)cAgentData_tRequirementInfo_ctor((AgentRequirementInfo*)&r, *(int*)p0, 0, (const char*)*(int*)p4, *(int*)p1, *(int*)p2, *(int*)p3));
+    cArray_tRequirementInfo_PushBackActual((Vec28*)cAgentData_sOmegaRequirements, (Elem28*)cAgentData_tRequirementInfo_ctor((AgentRequirementInfo*)&r, *(int*)p0, 0, (const char*)*(int*)p4, *(int*)p1, *(int*)p2, *(int*)p3));
     return 0;
 }
 static inline void merge_flush_func_0032E1C0(void) {} /* merge_units */
@@ -111,7 +111,7 @@ static inline void merge_flush_func_0032E230(void) {} /* merge_units */
 #pragma cplusplus on
 struct E_32E260 { int id; int pad[4]; int val; };
 extern "C" {
-extern char g_UnlockRows[];
+extern char cAgentData_sBonusWeaponRecords[];
 namespace UnlockRecordIterators { extern "C" E_32E260* std_vector_imp_Record_begin(void* t); }
 namespace UnlockRecordIterators { extern "C" E_32E260* std_vector_imp_Record_end(void* t); }
 namespace UnlockRecordIterators { extern "C" void std_vector_Record_pointer2iterator(E_32E260** out, void* t, E_32E260** raw); }
@@ -128,11 +128,11 @@ static inline int Find_32E260(const char* key)
         E_32E260* t1;
         E_32E260* t2;
         E_32E260* first;
-        t1 = UnlockRecordIterators::std_vector_imp_Record_begin(g_UnlockRows);
-        UnlockRecordIterators::std_vector_Record_pointer2iterator(&b, g_UnlockRows, &t1);
+        t1 = UnlockRecordIterators::std_vector_imp_Record_begin(cAgentData_sBonusWeaponRecords);
+        UnlockRecordIterators::std_vector_Record_pointer2iterator(&b, cAgentData_sBonusWeaponRecords, &t1);
         first = b;
-        t2 = UnlockRecordIterators::std_vector_imp_Record_end(g_UnlockRows);
-        UnlockRecordIterators::std_vector_Record_pointer2iterator(&e, g_UnlockRows, &t2);
+        t2 = UnlockRecordIterators::std_vector_imp_Record_end(cAgentData_sBonusWeaponRecords);
+        UnlockRecordIterators::std_vector_Record_pointer2iterator(&e, cAgentData_sBonusWeaponRecords, &t2);
         for (E_32E260* last = e; Neq_32E260(first, last); first++) {
             if (k == first->id) return first->val;
         }
@@ -195,7 +195,7 @@ typedef struct OmegaRegistrationReq {
     char b[0x20];
 } OmegaRegistrationReq;
 
-extern char D_00532BB0[];
+extern char cAgentData_sOmegaRequirements[];
 extern int cArray_tRequirementInfo_PushBackActual(Vec28*, Elem28*);
 
 /* Script: cAgentData::RegisterOmegaReq(a, b, c, d). */
@@ -209,7 +209,7 @@ int Script_cAgentData__RegisterOmegaReq(ScriptArg* args) {
     c[0] = args[2].i;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    cArray_tRequirementInfo_PushBackActual((Vec28*)D_00532BB0, (Elem28*)cAgentData_tRequirementInfo_ctor((AgentRequirementInfo*)&req, *(int*)a, 0, 0, *(int*)b, *(int*)c, *(int*)d));
+    cArray_tRequirementInfo_PushBackActual((Vec28*)cAgentData_sOmegaRequirements, (Elem28*)cAgentData_tRequirementInfo_ctor((AgentRequirementInfo*)&req, *(int*)a, 0, 0, *(int*)b, *(int*)c, *(int*)d));
     return 0;
 }
 static inline void merge_flush_func_0032E400(void) {} /* merge_units */
@@ -530,12 +530,12 @@ typedef struct Ratio {
 } Ratio;
 
 #if 0 /* merge_units */
-extern int D_00532A70;
+extern int cAgentData_sAchievementRecords;
 #endif /* merge_units */
 struct ObjectiveRow;
 typedef struct TpTable { int unk0; int count; struct ObjectiveRow* data; int unkC; } TpTable;
-extern TpTable D_00532A70[];
-#define D_00532A70 (*(int*)&D_00532A70) /* merge_units */
+extern TpTable cAgentData_sAchievementRecords[];
+#define cAgentData_sAchievementRecords (*(int*)&cAgentData_sAchievementRecords) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cAgentData_Record_ctor_charP_int_charP_int_etc(Ratio*, int, int, int, int, unsigned char);
@@ -564,10 +564,10 @@ int Script_cAgentData__RegisterSpecialRati_3(ScriptArg_0032E770* args) {
     c[0] = args[2].i;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    cArray_Record_PushBackActual(&D_00532A70, cAgentData_Record_ctor_charP_int_charP_int_etc(&ratio, *(int*)a, *(int*)b, *(int*)c, *(int*)d, flag));
+    cArray_Record_PushBackActual(&cAgentData_sAchievementRecords, cAgentData_Record_ctor_charP_int_charP_int_etc(&ratio, *(int*)a, *(int*)b, *(int*)c, *(int*)d, flag));
     return 0;
 }
-#undef D_00532A70 /* merge_units */
+#undef cAgentData_sAchievementRecords /* merge_units */
 #undef cAgentData_Record_ctor_charP_int_charP_int_etc /* merge_units */
 #undef cArray_Record_PushBackActual /* merge_units */
 static inline void merge_flush_func_0032E770(void) {} /* merge_units */
@@ -576,7 +576,7 @@ static inline void merge_flush_func_0032E770(void) {} /* merge_units */
 
 /* merge_units: begin func_0032E7E0 */
 #pragma push /* merge_units */
-#define D_00532A70 (*(int*)&D_00532A70) /* merge_units */
+#define cAgentData_sAchievementRecords (*(int*)&cAgentData_sAchievementRecords) /* merge_units */
 typedef struct Ratio_0032E7E0 {
     char b[0x1C];
 } Ratio_0032E7E0;
@@ -608,10 +608,10 @@ int Script_cAgentData__RegisterSpecialRati_2(ScriptArg* args) {
     c[0] = args[2].i;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    cArray_Record_PushBackActual(&D_00532A70, cAgentData_Record_ctor_charP_int_charP_int_etc_2(&ratio, *(int*)a, *(int*)b, *(int*)c, *(int*)d, *(int*)e));
+    cArray_Record_PushBackActual(&cAgentData_sAchievementRecords, cAgentData_Record_ctor_charP_int_charP_int_etc_2(&ratio, *(int*)a, *(int*)b, *(int*)c, *(int*)d, *(int*)e));
     return 0;
 }
-#undef D_00532A70 /* merge_units */
+#undef cAgentData_sAchievementRecords /* merge_units */
 #undef cAgentData_Record_ctor_charP_int_charP_int_etc_2 /* merge_units */
 #undef cArray_Record_PushBackActual /* merge_units */
 static inline void merge_flush_func_0032E7E0(void) {} /* merge_units */
@@ -622,9 +622,9 @@ static inline void merge_flush_func_0032E7E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Rating0032E850 { char data[0x20]; } Rating0032E850;
 #if 0 /* merge_units */
-extern char D_00532A70[];
+extern char cAgentData_sAchievementRecords[];
 #endif /* merge_units */
-#define D_00532A70 ((char*)&D_00532A70) /* merge_units */
+#define cAgentData_sAchievementRecords ((char*)&cAgentData_sAchievementRecords) /* merge_units */
 
 
 
@@ -654,10 +654,10 @@ int Script_cAgentData__RegisterSpecialRating(int* args)
     c[0] = args[2];
     b[0] = args[1];
     a[0] = args[0];
-    cArray_Record_PushBackActual(D_00532A70, cAgentData_Record_ctor_charP_int_charP_int_etc_2(&rating, *(int*)a, *(int*)b, *(int*)c, *(int*)d, 0));
+    cArray_Record_PushBackActual(cAgentData_sAchievementRecords, cAgentData_Record_ctor_charP_int_charP_int_etc_2(&rating, *(int*)a, *(int*)b, *(int*)c, *(int*)d, 0));
     return 0;
 }
-#undef D_00532A70 /* merge_units */
+#undef cAgentData_sAchievementRecords /* merge_units */
 #undef cAgentData_Record_ctor_charP_int_charP_int_etc_2 /* merge_units */
 #undef cArray_Record_PushBackActual /* merge_units */
 static inline void merge_flush_func_0032E850(void) {} /* merge_units */
@@ -668,7 +668,7 @@ static inline void merge_flush_func_0032E850(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef union Arg0032E8C0 { int i; unsigned char uc; } Arg0032E8C0;
 typedef struct Rating0032E8C0 { char data[0x20]; } Rating0032E8C0;
-extern char D_00532AD0[];
+extern char cAgentData_sRatingRecords[];
 extern void* cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc(Rating0032E8C0* out, int a, int b, unsigned char c, int d, int e, unsigned char f);
 #if 0 /* merge_units */
 extern void cArray_RatingRecord_PushBackActual(void* list, void* rating);
@@ -691,7 +691,7 @@ int Script_cAgentData__RegisterRating_3(Arg0032E8C0* args)
     c = args[2].uc;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    cArray_RatingRecord_PushBackActual(D_00532AD0, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc(&rating, *(int*)a, *(int*)b, c, *(int*)d, *(int*)e, f));
+    cArray_RatingRecord_PushBackActual(cAgentData_sRatingRecords, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc(&rating, *(int*)a, *(int*)b, c, *(int*)d, *(int*)e, f));
     return 0;
 }
 static inline void merge_flush_func_0032E8C0(void) {} /* merge_units */
@@ -741,7 +741,7 @@ int Script_cAgentData__RegisterRating_2(AgentScriptArg* args)
     b2 = args[2].u8;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    cArray_RatingRecord_PushBackActual(D_00532AD0, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, *(int*)p5));
+    cArray_RatingRecord_PushBackActual(cAgentData_sRatingRecords, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, *(int*)p5));
     return 0;
 }
 #undef cArray_RatingRecord_PushBackActual /* merge_units */
@@ -769,7 +769,7 @@ int Script_cAgentData__RegisterRating(AgentScriptArg* args)
     b2 = args[2].u8;
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    cArray_RatingRecord_PushBackActual(D_00532AD0, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, 0));
+    cArray_RatingRecord_PushBackActual(cAgentData_sRatingRecords, cAgentData_RatingRecord_ctor_charP_int_eScoreTypes_int_etc_2(&r, *(int*)p0, *(int*)p1, b2, *(int*)p3, *(int*)p4, 0));
     return 0;
 }
 #undef cArray_RatingRecord_PushBackActual /* merge_units */
@@ -782,7 +782,7 @@ static inline void merge_flush_func_0032E9D0(void) {} /* merge_units */
 typedef struct RankReq { char data[0x28]; } RankReq;
 
 struct RankVec;
-extern struct RankVec g_RankRows;
+extern struct RankVec cAgentData_sRanks;
 extern int cArray_tRankInfo_Size(char* list);
 extern int cArray_tRankInfo_PushBackActual(Vec36* list, Elem36* item);
 
@@ -800,7 +800,7 @@ int Script_cAgentData__RegisterRank_4(AgentScriptArg* args)
     b = *(int*)bArg;
     aArg[0] = args[0].i;
     a = *(int*)aArg;
-    cArray_tRankInfo_PushBackActual((Vec36*)&g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&req, a, b, rank + 10000, cArray_tRankInfo_Size((char*)&g_RankRows), 0));
+    cArray_tRankInfo_PushBackActual((Vec36*)&cAgentData_sRanks, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&req, a, b, rank + 10000, cArray_tRankInfo_Size((char*)&cAgentData_sRanks), 0));
     return 0;
 }
 static inline void merge_flush_AgentData_32EA40(void) {} /* merge_units */
@@ -884,7 +884,7 @@ int cArray_tRankInfo_Size(char* self) {
 
 typedef struct Rank { char data[0x30]; } Rank;
 struct RankVec;
-extern struct RankVec g_RankRows;
+extern struct RankVec cAgentData_sRanks;
 extern int nGlobalization_GetStringIndex(const char* s);           /* string hash */
 extern int cAgentData_GetWpnIndex(int hash);
 extern int cArray_tRankInfo_Size(char* registry);
@@ -912,7 +912,7 @@ int Script_cAgentData__RegisterRank_3(AgentScriptArg* args)
     p0[0] = args[0].i;
     a0 = *(int*)p0;
     req = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex((const char*)a2));
-    cArray_tRankInfo_PushBackActual((Vec36*)&g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&r, a0, a1, req, cArray_tRankInfo_Size((char*)&g_RankRows), (const char*)a3));
+    cArray_tRankInfo_PushBackActual((Vec36*)&cAgentData_sRanks, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&r, a0, a1, req, cArray_tRankInfo_Size((char*)&cAgentData_sRanks), (const char*)a3));
     return 0;
 }
 static inline void merge_flush_func_0032EB90(void) {} /* merge_units */
@@ -944,7 +944,7 @@ int Script_cAgentData__RegisterRank_2(RankArgs* args) {
     w0 = args->a0;
     v0 = w0;
     id = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex((const char*)v2));
-    cArray_tRankInfo_PushBackActual((Vec36*)&g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rec, v0, v1, id, cArray_tRankInfo_Size((char*)&g_RankRows), 0));
+    cArray_tRankInfo_PushBackActual((Vec36*)&cAgentData_sRanks, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rec, v0, v1, id, cArray_tRankInfo_Size((char*)&cAgentData_sRanks), 0));
     return 0;
 }
 static inline void merge_flush_func_0032EC50(void) {} /* merge_units */
@@ -969,7 +969,7 @@ int Script_cAgentData__RegisterRank(AgentScriptArg* args)
     name[0] = args[0].i;
     n = *(volatile int*)name;
     agent = cAgentData_GetWpnIndex(nGlobalization_GetStringIndex(0));
-    cArray_tRankInfo_PushBackActual((Vec36*)&g_RankRows, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rank, n, s, agent, cArray_tRankInfo_Size((char*)&g_RankRows), 0));
+    cArray_tRankInfo_PushBackActual((Vec36*)&cAgentData_sRanks, (Elem36*)cAgentData_tRankInfo_ctor((AgentRankInfo*)&rank, n, s, agent, cArray_tRankInfo_Size((char*)&cAgentData_sRanks), 0));
     return 0;
 }
 static inline void merge_flush_func_0032ECF0(void) {} /* merge_units */
@@ -1012,9 +1012,9 @@ typedef struct LevelKey {
     char b[8];
 } LevelKey;
 
-extern int D_004926E0;
-extern char D_00532AF0[];
-extern int D_00532B90;
+extern int cAgentData_sBonusBitIndex;
+extern char cAgentData_sBonusLevelRecords[];
+extern int cAgentData_sParTimes;
 extern void* cAgentData_Record_ctor_charP_int_int(LevelReq*, int, int, int);
 #if 0 /* merge_units */
 extern void cArray_Record_PushBackActual(void*, void*);
@@ -1051,20 +1051,20 @@ int Script_cAgentData__RegisterLevel_2(AgentScriptArg* args) {
     int bv;
 #endif
     d[0] = args[3].i;
-    index = D_004926E0;
+    index = cAgentData_sBonusBitIndex;
     c[0] = args[2].i;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    D_004926E0 = index + 1;
+    cAgentData_sBonusBitIndex = index + 1;
     cv = *(int*)c;
     bv = *(int*)b;
-    cArray_Record_PushBackActual(D_00532AF0, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, *(int*)d, index));
+    cArray_Record_PushBackActual(cAgentData_sBonusLevelRecords, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, *(int*)d, index));
 #if REGION_KOR
     /* Korean: longer par times (2 and 4 minutes more) unless unset */
     if (bv != -1) bv += 0x78;
     if (cv != -1) cv += 0xF0;
 #endif
-    cArray_tParTimes_PushBackActual(&D_00532B90, cAgentData_tParTimes_ctor(&key, bv, cv));
+    cArray_tParTimes_PushBackActual(&cAgentData_sParTimes, cAgentData_tParTimes_ctor(&key, bv, cv));
     return 0;
 }
 #undef cArray_Record_PushBackActual /* merge_units */
@@ -1148,19 +1148,19 @@ int Script_cAgentData__RegisterLevel(RankRegistrationArg* args) {
     int bv;
 #endif
     c[0] = args[2].i;
-    index = D_004926E0;
+    index = cAgentData_sBonusBitIndex;
     cv = *(int*)c;
     b[0] = args[1].i;
     bv = *(int*)b;
     a[0] = args[0].i;
-    D_004926E0 = index + 1;
-    cArray_Record_PushBackActual(D_00532AF0, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, -1, index));
+    cAgentData_sBonusBitIndex = index + 1;
+    cArray_Record_PushBackActual(cAgentData_sBonusLevelRecords, cAgentData_Record_ctor_charP_int_int(&req, *(int*)a, -1, index));
 #if REGION_KOR
     /* Korean: longer par times (2 and 4 minutes more) unless unset */
     if (bv != -1) bv += 0x78;
     if (cv != -1) cv += 0xF0;
 #endif
-    cArray_tParTimes_PushBackActual(&D_00532B90, cAgentData_tParTimes_ctor(&key, bv, cv));
+    cArray_tParTimes_PushBackActual(&cAgentData_sParTimes, cAgentData_tParTimes_ctor(&key, bv, cv));
     return 0;
 }
 #undef cArray_Record_PushBackActual /* merge_units */
@@ -1200,12 +1200,12 @@ static inline void merge_flush_func_0032EF70(void) {} /* merge_units */
 #include "types.h"
 #include "scriptUtils_types.h"
 typedef struct F1Row32EF { char data[0x18]; } F1Row32EF;
-extern int D_00532BC0;
+extern int cAgentData_sObjectiveBitIndex;
 struct ObjectiveRowVec;
-extern struct ObjectiveRowVec D_005329F0;
-extern char D_00532A10[];
-extern char D_00532A40[];
-extern char g_Game[];
+extern struct ObjectiveRowVec cAgentData_sObjectiveRecords;
+extern char cAgentData_sParObjectivesSingle[];
+extern char cAgentData_sParObjectivesMulti[];
+extern char gGameSystem[];
 extern void* cAgentData_Record_ctor_charP_int_int(LevelReq* r, int a, int b, int id);
 extern void cArray_Record_PushBackActual(void* registry, void* item);
 extern void* cGameSystem_GetAgentData(void* list, int index);
@@ -1228,10 +1228,10 @@ int Objective_RegisterMp(ScriptArg* args)
 
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    id = D_00532BC0++;
-    cArray_Record_PushBackActual((char*)&D_005329F0, cAgentData_Record_ctor_charP_int_int((LevelReq*)&r, *(int*)p0, *(int*)p1, id));
-    if (b) cAgentData_SetBit(cGameSystem_GetAgentData(g_Game, -1), D_00532A10, id);
-    if (c) cAgentData_SetBit(cGameSystem_GetAgentData(g_Game, -1), D_00532A40, id);
+    id = cAgentData_sObjectiveBitIndex++;
+    cArray_Record_PushBackActual((char*)&cAgentData_sObjectiveRecords, cAgentData_Record_ctor_charP_int_int((LevelReq*)&r, *(int*)p0, *(int*)p1, id));
+    if (b) cAgentData_SetBit(cGameSystem_GetAgentData(gGameSystem, -1), cAgentData_sParObjectivesSingle, id);
+    if (c) cAgentData_SetBit(cGameSystem_GetAgentData(gGameSystem, -1), cAgentData_sParObjectivesMulti, id);
     return 0;
 }
 static inline void merge_flush_Objective_32EFB0(void) {} /* merge_units */
@@ -1266,7 +1266,7 @@ int Objective_Register(ScriptArg* args)
     int p1[1];
     p1[0] = args[1].i;
     p0[0] = args[0].i;
-    cArray_Record_PushBackActual((char*)&D_005329F0, cAgentData_Record_ctor_charP_int_int((LevelReq*)&r, *(int*)p0, *(int*)p1, D_00532BC0++));
+    cArray_Record_PushBackActual((char*)&cAgentData_sObjectiveRecords, cAgentData_Record_ctor_charP_int_int((LevelReq*)&r, *(int*)p0, *(int*)p1, cAgentData_sObjectiveBitIndex++));
     return 0;
 }
 #undef cAgentData_Record_ctor_charP_int_int /* merge_units */
@@ -1638,7 +1638,7 @@ static inline void merge_flush_func_0032F510(void) {}
 
 
 extern unsigned char cAgentData_IsObjectiveComplete(AgentDataLayout* agent, int key);
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 extern AgentGObj* cGOBJ_SOBJ_convert(int handle);
 extern unsigned char Global_IsObjectiveComplete(AgentGObj* gobj, int key);
 extern unsigned char cAgentData_HasBonusLevel(AgentDataLayout* agent, int level);
@@ -1669,7 +1669,7 @@ int Script_IsObjectiveComplete(AgentScriptArg* args) {
 
 /* Queries the agent data of an object of the agent class; other objects report false. */
 unsigned char Global_IsObjectiveComplete(AgentGObj* gobj, int key) {
-    if (gobj->classKey == g_HumanActorClassKey) {
+    if (gobj->classKey == cHuman_mSubclassId) {
         return cAgentData_IsObjectiveComplete(cHuman_GetAgentData(gobj), key);
     }
     return 0;
@@ -1710,7 +1710,7 @@ union RatingScriptArg { int i; float f; void* p; };
 struct E2F740 { int id; int a; unsigned char stat; char p9[7]; int need; int p14; };
 struct A2F740 { int p0, p4; int stats[1]; };
 extern "C" {
-extern char D_00532AD0[];
+extern char cAgentData_sRatingRecords[];
 #if 0 /* merge_units */
 int std_vector_imp_RatingRecord_begin(void* t);
 #endif /* merge_units */
@@ -1744,11 +1744,11 @@ static inline unsigned char All2F740(A2F740* self)
     int t1;
     int t2;
     E2F740* first;
-    t1 = std_vector_imp_RatingRecord_begin(D_00532AD0);
-    std_vector_RatingRecord_pointer2iterator(&b, D_00532AD0, &t1);
+    t1 = std_vector_imp_RatingRecord_begin(cAgentData_sRatingRecords);
+    std_vector_RatingRecord_pointer2iterator(&b, cAgentData_sRatingRecords, &t1);
     first = b;
-    t2 = std_vector_imp_RatingRecord_end(D_00532AD0);
-    std_vector_RatingRecord_pointer2iterator(&e, D_00532AD0, &t2);
+    t2 = std_vector_imp_RatingRecord_end(cAgentData_sRatingRecords);
+    std_vector_RatingRecord_pointer2iterator(&e, cAgentData_sRatingRecords, &t2);
     for (E2F740* last = e; Neq2F740(first, last); first++) {
         if (self->stats[first->stat] < first->need)
             return 0;
@@ -1810,13 +1810,13 @@ struct Ent2F860 { unsigned char flag; char pad[19]; };
 struct List2F860 { Ent2F860* p; int x; int y; int z; };
 struct Agent2F860 { char pad[0xAB0]; List2F860 lists[4]; };
 extern "C" {
-extern TpTable D_00532A70[];
+extern TpTable cAgentData_sAchievementRecords[];
 }
 
 static inline unsigned char All2F860(Agent2F860* a, unsigned char kind)
 {
     int i = 0;
-    TpTable* t = &D_00532A70[kind];
+    TpTable* t = &cAgentData_sAchievementRecords[kind];
     int n = t->count;
     if (0 < n) {
         List2F860* l = &a->lists[kind];
@@ -1982,7 +1982,7 @@ typedef struct RankVec {
     RankRow* data;
 } RankVec;
 
-extern RankVec g_RankRows;
+extern RankVec cAgentData_sRanks;
 extern int cAgentData_GetClearancePoints(AgentDataLayout* agent);
 extern int strcmp(const char*, const char*);
 
@@ -1994,13 +1994,13 @@ static inline unsigned char HasRank(AgentDataLayout* agent, char* name) {
     pts = cAgentData_GetClearancePoints(agent);
     best = -1;
     bestPts = 0;
-    for (i = 0; i < g_RankRows.count; i++) {
-        if (pts >= g_RankRows.data[i].points && g_RankRows.data[i].points >= bestPts) {
-            bestPts = g_RankRows.data[i].points;
+    for (i = 0; i < cAgentData_sRanks.count; i++) {
+        if (pts >= cAgentData_sRanks.data[i].points && cAgentData_sRanks.data[i].points >= bestPts) {
+            bestPts = cAgentData_sRanks.data[i].points;
             best = i;
         }
     }
-    if (best > -1 && strcmp(g_RankRows.data[best].name, name) == 0)
+    if (best > -1 && strcmp(cAgentData_sRanks.data[best].name, name) == 0)
         return 1;
     return 0;
 }
@@ -2166,7 +2166,7 @@ static inline void merge_flush_func_0032FD70(void) {} /* merge_units */
 struct E_32FE00 { int id; int pad[4]; int val; };
 struct O_32FE00 { int key; int id; char flag; int a; int b; int val; };
 extern "C" {
-extern char g_UnlockRows[];
+extern char cAgentData_sBonusWeaponRecords[];
 #if 0 /* merge_units */
 E_32FE00* std_vector_imp_Record_begin(void* t);
 #endif /* merge_units */
@@ -2204,11 +2204,11 @@ static inline int Find_32FE00(const char* key)
         E_32FE00* t1;
         E_32FE00* t2;
         E_32FE00* first;
-        t1 = std_vector_imp_Record_begin(g_UnlockRows);
-        std_vector_Record_pointer2iterator(&b, g_UnlockRows, &t1);
+        t1 = std_vector_imp_Record_begin(cAgentData_sBonusWeaponRecords);
+        std_vector_Record_pointer2iterator(&b, cAgentData_sBonusWeaponRecords, &t1);
         first = b;
-        t2 = std_vector_imp_Record_end(g_UnlockRows);
-        std_vector_Record_pointer2iterator(&e, g_UnlockRows, &t2);
+        t2 = std_vector_imp_Record_end(cAgentData_sBonusWeaponRecords);
+        std_vector_Record_pointer2iterator(&e, cAgentData_sBonusWeaponRecords, &t2);
         for (E_32FE00* last = e; Neq_32FE00(first, last); first++) {
             if (k == first->id) return first->val;
         }
@@ -2309,11 +2309,11 @@ static inline int Find_32FFD0(const char* key)
         E_32FFD0* t1;
         E_32FFD0* t2;
         E_32FFD0* first;
-        t1 = std_vector_imp_Record_begin(g_UnlockRows);
-        std_vector_Record_pointer2iterator(&b, g_UnlockRows, &t1);
+        t1 = std_vector_imp_Record_begin(cAgentData_sBonusWeaponRecords);
+        std_vector_Record_pointer2iterator(&b, cAgentData_sBonusWeaponRecords, &t1);
         first = b;
-        t2 = std_vector_imp_Record_end(g_UnlockRows);
-        std_vector_Record_pointer2iterator(&e, g_UnlockRows, &t2);
+        t2 = std_vector_imp_Record_end(cAgentData_sBonusWeaponRecords);
+        std_vector_Record_pointer2iterator(&e, cAgentData_sBonusWeaponRecords, &t2);
         for (E_32FFD0* last = e; Neq_32FFD0(first, last); first++) {
             if (k == first->id) return first->val;
         }
@@ -2455,7 +2455,7 @@ typedef struct ColVec { int a; int count; Col *data; char owns; } ColVec;
 typedef struct Ent { char name[16]; int val; } Ent;
 typedef struct EntVec { int a; int count; Ent *data; } EntVec;
 typedef struct FEnt { int d[0x2A]; } FEnt;
-extern EntVec D_00532B30;
+extern EntVec cAgentData_sPartData;
 extern char D_004B9280[];
 extern void *cFileMan_ctor_void(void *);
 extern void* cFileMan_dtor(void*, short);
@@ -2544,7 +2544,7 @@ void cAgentData_LoadPartData(int arg)
                             strncpy(ent.name, b, n);
                             ent.name[n] = 0;
                             ent.val = v.data[j].hash;
-                            std_vector_imp_PartData_insert(&D_00532B30, D_00532B30.data + D_00532B30.count, 1, &ent);
+                            std_vector_imp_PartData_insert(&cAgentData_sPartData, cAgentData_sPartData.data + cAgentData_sPartData.count, 1, &ent);
                         }
                     }
                 }
@@ -2607,9 +2607,9 @@ typedef struct TpAgent {
     unsigned int objectiveBits[8];
 } TpAgent;
 
-extern ObjectiveRowVec D_005329F0;
-extern TpTable D_00532A70[5];
-extern char D_00532AD0[];
+extern ObjectiveRowVec cAgentData_sObjectiveRecords;
+extern TpTable cAgentData_sAchievementRecords[5];
+extern char cAgentData_sRatingRecords[];
 
 extern void cArray_Record_Begin(ObjectiveRow** out, ObjectiveRowVec* v);
 extern void cArray_Record_End(ObjectiveRow** out, ObjectiveRowVec* v);
@@ -2636,8 +2636,8 @@ static inline int TpCompleted(TpAgent* self) {
     int sum = 0;
     ObjectiveRow* it;
     ObjectiveRow* end;
-    cArray_Record_Begin(&it, &D_005329F0);
-    cArray_Record_End(&end, &D_005329F0);
+    cArray_Record_Begin(&it, &cAgentData_sObjectiveRecords);
+    cArray_Record_End(&end, &cAgentData_sObjectiveRecords);
     while (cArray_Record_Iterator_opNe(&it, &end)) {
         if (cBitArray_224_opIndex(self->objectiveBits, cArray_Record_Iterator_opMul(&it)->index))
             sum += cArray_Record_Iterator_opMul(&it)->points;
@@ -2653,13 +2653,13 @@ int cAgentData_GetClearancePoints(TpAgent* self) {
     int i;
     TpTable* t;
     total += TpCompleted(self);
-    p = *std_vector_deleter_RatingRecord_data((ObjectiveRowVec*)D_00532AD0);
-    e = *std_vector_deleter_RatingRecord_data((ObjectiveRowVec*)D_00532AD0) + ((ObjectiveRowVec*)D_00532AD0)->count;
+    p = *std_vector_deleter_RatingRecord_data((ObjectiveRowVec*)cAgentData_sRatingRecords);
+    e = *std_vector_deleter_RatingRecord_data((ObjectiveRowVec*)cAgentData_sRatingRecords) + ((ObjectiveRowVec*)cAgentData_sRatingRecords)->count;
     for (; TpNeq(p, e); p++) {
         if (self->stats[*(unsigned char*)&p->unk08] >= p->unk10)
             total += p->index;
     }
-    for (i = 0, t = D_00532A70; i < 5; i++, t++) {
+    for (i = 0, t = cAgentData_sAchievementRecords; i < 5; i++, t++) {
         TpList l;
         int j;
         std_vector_tAchievementInfo_ctor_void(&l);
@@ -2768,11 +2768,11 @@ extern "C" int GetWeaponBitIndex__10cAgentDataF1(__int128 key)
     E308E0* last;
     int k;
     int r;
-    t1 = std_vector_imp_Record_begin(g_UnlockRows);
-    std_vector_Record_pointer2iterator(&b, g_UnlockRows, &t1);
+    t1 = std_vector_imp_Record_begin(cAgentData_sBonusWeaponRecords);
+    std_vector_Record_pointer2iterator(&b, cAgentData_sBonusWeaponRecords, &t1);
     first = b;
-    t2 = std_vector_imp_Record_end(g_UnlockRows);
-    std_vector_Record_pointer2iterator(&e, g_UnlockRows, &t2);
+    t2 = std_vector_imp_Record_end(cAgentData_sBonusWeaponRecords);
+    std_vector_Record_pointer2iterator(&e, cAgentData_sBonusWeaponRecords, &t2);
     last = e;
     k = nGlobalization_GetStringIndex((const char*)&key);
     for (; Neq308E0(first, last); first++) {
@@ -2799,7 +2799,7 @@ static inline void merge_flush_func_003308E0(void) {} /* merge_units */
 #pragma cplusplus on
 struct E309C0 { int id; int val; int pad[4]; };
 extern "C" {
-extern char D_00532AF0[];
+extern char cAgentData_sBonusLevelRecords[];
 #if 0 /* merge_units */
 void std_vector_Record_pointer2iterator(E309C0** out, void* t, int* raw);
 #endif /* merge_units */
@@ -2818,11 +2818,11 @@ extern "C" int GetLevelBitIndex__10cAgentDataF1(__int128 key)
     E309C0* last;
     int k;
     int r;
-    t1 = std_vector_imp_Record_begin(D_00532AF0);
-    std_vector_Record_pointer2iterator(&b, D_00532AF0, &t1);
+    t1 = std_vector_imp_Record_begin(cAgentData_sBonusLevelRecords);
+    std_vector_Record_pointer2iterator(&b, cAgentData_sBonusLevelRecords, &t1);
     first = b;
-    t2 = std_vector_imp_Record_end(D_00532AF0);
-    std_vector_Record_pointer2iterator(&e, D_00532AF0, &t2);
+    t2 = std_vector_imp_Record_end(cAgentData_sBonusLevelRecords);
+    std_vector_Record_pointer2iterator(&e, cAgentData_sBonusLevelRecords, &t2);
     last = e;
     k = nGlobalization_GetStringIndex((const char*)&key);
     for (; Neq309C0(first, last); first++) {
@@ -2848,9 +2848,9 @@ static inline void merge_flush_func_003309C0(void) {} /* merge_units */
 typedef struct Row330 { int key; int value; char pad8[0x10]; } Row330;
 typedef struct It330 { Row330* p; } It330;
 #if 0 /* merge_units */
-extern char D_005329F0[];
+extern char cAgentData_sObjectiveRecords[];
 #endif /* merge_units */
-#define D_005329F0 ((char*)&D_005329F0) /* merge_units */
+#define cAgentData_sObjectiveRecords ((char*)&cAgentData_sObjectiveRecords) /* merge_units */
 
 #if 0 /* merge_units */
 extern Row330* std_vector_imp_Record_begin(void* v);
@@ -2881,11 +2881,11 @@ static inline int Find330(__int128* name)
     Row330* p;
     Row330* end;
     int key;
-    b.p = std_vector_imp_Record_begin(D_005329F0);
-    std_vector_Record_pointer2iterator(&itB, D_005329F0, &b);
+    b.p = std_vector_imp_Record_begin(cAgentData_sObjectiveRecords);
+    std_vector_Record_pointer2iterator(&itB, cAgentData_sObjectiveRecords, &b);
     p = itB.p;
-    e.p = std_vector_imp_Record_end(D_005329F0);
-    std_vector_Record_pointer2iterator(&itE, D_005329F0, &e);
+    e.p = std_vector_imp_Record_end(cAgentData_sObjectiveRecords);
+    std_vector_Record_pointer2iterator(&itE, cAgentData_sObjectiveRecords, &e);
     end = itE.p;
     key = nGlobalization_GetStringIndex((const char*)name);
     for (; Ne330(p, end); p++) {
@@ -2900,7 +2900,7 @@ int GetObjectiveBitIndex__10cAgentDataF1(__int128 name)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005329F0 /* merge_units */
+#undef cAgentData_sObjectiveRecords /* merge_units */
 #undef std_vector_imp_Record_begin /* merge_units */
 #undef std_vector_imp_Record_end /* merge_units */
 #undef std_vector_Record_pointer2iterator /* merge_units */
@@ -2999,7 +2999,7 @@ typedef struct DosEntryVec {
     DosEntry* data;
 } DosEntryVec;
 
-extern DosDefVec g_RankRows;
+extern DosDefVec cAgentData_sRanks;
 extern DosEntryVec D_00532B70;
 extern char D_004B99A8[];
 #if 0 /* merge_units */
@@ -3017,9 +3017,9 @@ void cAgentData_RegisterDossier(int agent, const char* name)
     int i;
     DosEntry e;
     char buf[16];
-    for (i = 0; i < g_RankRows.count; i++) {
-        if (strcmp(At(&g_RankRows, i)->name, name) == 0) {
-            found = At(&g_RankRows, i)->points;
+    for (i = 0; i < cAgentData_sRanks.count; i++) {
+        if (strcmp(At(&cAgentData_sRanks, i)->name, name) == 0) {
+            found = At(&cAgentData_sRanks, i)->points;
             break;
         }
     }
@@ -3040,8 +3040,8 @@ static inline void merge_flush_func_00330D10(void) {} /* merge_units */
 
 /* merge_units: begin func_00330E40 */
 #pragma push /* merge_units */
-extern unsigned char* D_005061D0;
-static inline short R16_330E40(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+extern unsigned char* cNetMsg_sBuffPtr;
+static inline short R16_330E40(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_330E40(void) { unsigned short lo = R16_330E40(); return lo + ((unsigned short)R16_330E40() << 16); }
 typedef struct T330E40 { char p0[8]; int f[31]; char p84[0xB70 - 0x84]; unsigned char done; } T330E40;
 void cAgentData_NetUnpackStats(T330E40* t) {
@@ -3056,7 +3056,7 @@ static inline void merge_flush_func_00330E40(void) {} /* merge_units */
 
 /* merge_units: begin func_00330F00 */
 #pragma push /* merge_units */
-static inline void W16_00330F00(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00330F00(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00330F00(int v) { W16_00330F00((unsigned short)v); W16_00330F00(v >> 16); }
 typedef struct S_00330F00 { char pad[8]; int v[31]; } S_00330F00;
 void cAgentData_NetPackStats(S_00330F00* p) {
@@ -3093,7 +3093,7 @@ struct AE50 {
 typedef struct AE50 AE50;
 extern void cAgentData_SetBonusBits(struct AE50* p, int a, int b);
 extern void cAgentData_StartLevel(char* p, int a);
-static inline short R16_003314F0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_003314F0(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_003314F0(void) { unsigned short lo = R16_003314F0(); return lo + ((unsigned short)R16_003314F0() << 16); }
 static inline float RF_003314F0(void) { int i = R32_003314F0(); return *(float*)&i; }
 typedef struct E_003314F0 { int v; char pad[0x1C]; } E_003314F0;
@@ -3128,7 +3128,7 @@ void cAgentData_NetUnpack(S_003314F0* p, int awards) {
     cNetMsg_GetString(p->s0, 0x10);
     p->f = RF_003314F0();
     {
-        char c = *D_005061D0++;
+        char c = *cNetMsg_sBuffPtr++;
         p->flag = c != 0;
     }
     if (awards) cAgentData_SetBonusBits((struct AE50*)p, 0, 0);
@@ -3150,8 +3150,8 @@ static inline void merge_flush_func_003314F0(void) {} /* merge_units */
 int sprintf(void *, const void *, ...);
 int strcmp(const char*, const char*);
 
-extern unsigned char* D_005061D0;
-static inline void W16_00331870(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+extern unsigned char* cNetMsg_sBuffPtr;
+static inline void W16_00331870(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00331870(int v) { W16_00331870((unsigned short)v); W16_00331870(v >> 16); }
 static inline void WF_00331870(float f) { W32_00331870(*(int*)&f); }
 typedef struct E_00331870 { int v; char pad[0x1C]; } E_00331870;
@@ -3176,7 +3176,7 @@ void cAgentData_NetPack(S_00331870* p) {
 #endif
     cNetMsg_PutString(p->sub);
     WF_00331870(p->f);
-    *D_005061D0++ = p->c;
+    *cNetMsg_sBuffPtr++ = p->c;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00331870(void) {} /* merge_units */
@@ -3259,7 +3259,7 @@ typedef struct Agent332610 {
     PartVec parts;
 } Agent332610;
 
-extern PartDefVec D_00532B30;
+extern PartDefVec cAgentData_sPartData;
 extern char D_004B9290[];
 #if 0 /* merge_units */
 extern void std_vector_charPtr_end(PartIt* out, PartVec* v);
@@ -3315,9 +3315,9 @@ void cAgentData_UnlockPart(Agent332610* self, const char* name)
     int i;
     PartIt* rp;
     found = 0;
-    for (i = 0; found == 0 && i < D_00532B30.count; i++) {
-        if (strcmp(name, D_00532B30.data[i].name) == 0) {
-            found = &D_00532B30.data[i];
+    for (i = 0; found == 0 && i < cAgentData_sPartData.count; i++) {
+        if (strcmp(name, cAgentData_sPartData.data[i].name) == 0) {
+            found = &cAgentData_sPartData.data[i];
         }
     }
     if (found == 0) {
@@ -3507,7 +3507,7 @@ struct E332AC0 { int f0; int id; int p8[3]; int value; };
 struct V332AC0 { E332AC0* data; int count; };
 struct A332AC0 { char pad[0xB08]; int bits[1]; };
 extern "C" {
-extern char g_UnlockRows[];
+extern char cAgentData_sBonusWeaponRecords[];
 void** std_vector_deleter_Record_data(char* v);
 void std_vector_int_push_back(void* vec, int* v);
 }
@@ -3515,8 +3515,8 @@ static inline bool Neq332AC0(E332AC0* a, E332AC0* b) { return !(a == b); }
 /* Collects the values of every table entry whose bit is set in the agent's flag array. */
 extern "C" void cAgentData_GetWeaponIndices(A332AC0* a, void* out)
 {
-    E332AC0* it = *(E332AC0**)std_vector_deleter_Record_data(g_UnlockRows);
-    E332AC0* end = *(E332AC0**)std_vector_deleter_Record_data(g_UnlockRows) + ((V332AC0*)g_UnlockRows)->count;
+    E332AC0* it = *(E332AC0**)std_vector_deleter_Record_data(cAgentData_sBonusWeaponRecords);
+    E332AC0* end = *(E332AC0**)std_vector_deleter_Record_data(cAgentData_sBonusWeaponRecords) + ((V332AC0*)cAgentData_sBonusWeaponRecords)->count;
     for (; Neq332AC0(it, end); it++) {
         int id = it->id;
         if ((a->bits[id / 32] >> (id & 31)) & 1) {
@@ -3596,7 +3596,7 @@ static inline void merge_flush_func_00332DA0(void) {} /* merge_units */
 struct E32E60 { int id; int a; unsigned char stat; char p9[7]; int need; int p14; };
 struct A32E60 { int p0, p4; int stats[1]; };
 extern "C" {
-extern char D_00532AD0[];
+extern char cAgentData_sRatingRecords[];
 extern int D_00532AD4;
 namespace AgentRecordPredicates { extern "C" E32E60** std_vector_deleter_RatingRecord_data(void* v); }
 int nGlobalization_GetStringIndex(const char* key);
@@ -3605,8 +3605,8 @@ static inline bool Neq32E60(E32E60* a, E32E60* b) { return !(a == b); }
 namespace AgentRecordPredicates {
 extern "C" bool cAgentData_HasRating(A32E60* self, const char* key)
 {
-    E32E60* first = *std_vector_deleter_RatingRecord_data(D_00532AD0);
-    E32E60* last = *std_vector_deleter_RatingRecord_data(D_00532AD0) + D_00532AD4;
+    E32E60* first = *std_vector_deleter_RatingRecord_data(cAgentData_sRatingRecords);
+    E32E60* last = *std_vector_deleter_RatingRecord_data(cAgentData_sRatingRecords) + D_00532AD4;
     int k = nGlobalization_GetStringIndex(key);
     for (; Neq32E60(first, last); first++) {
         if (k == first->id)
@@ -3730,7 +3730,7 @@ static inline void merge_flush_func_00333130(void) {} /* merge_units */
 /* merge_units: begin func_00333170 */
 #pragma push /* merge_units */
 /*
- * cAgentData_FindRequirement: finds the range definition of table D_00532A70[type] that
+ * cAgentData_FindRequirement: finds the range definition of table cAgentData_sAchievementRecords[type] that
  * contains the localised key and returns the matching byte of the agent's
  * per-type record (used by cAgentData_UnlockRequirement to set a flag byte).
  */
@@ -3739,7 +3739,7 @@ static inline void merge_flush_func_00333130(void) {} /* merge_units */
 #include "AgentData_types.h"
 
 #pragma cplusplus on
-namespace AgentRangeLookup { extern "C" AgentRangeTable D_00532A70[5]; }
+namespace AgentRangeLookup { extern "C" AgentRangeTable cAgentData_sAchievementRecords[5]; }
 extern "C" int nGlobalization_GetStringIndex(const char* key);
 
 #pragma opt_strength_reduction off
@@ -3753,8 +3753,8 @@ extern "C" unsigned char* cAgentData_FindRequirement(AgentRanges* self, unsigned
     AgentRangeDef* defs;
     int* pc;
     i = 0;
-    if (i < AgentRangeLookup::D_00532A70[type].count) {
-        t = &AgentRangeLookup::D_00532A70[type];
+    if (i < AgentRangeLookup::cAgentData_sAchievementRecords[type].count) {
+        t = &AgentRangeLookup::cAgentData_sAchievementRecords[type];
         defs = t->data;
         pc = &t->count;
         do {
@@ -3790,9 +3790,9 @@ struct AwardP { unsigned char done; };
 struct AgentAw { char pad[0xAB0]; struct { Grp* grps; int pad[3]; } type[4]; AwardP* elem; };
 extern "C" {
 #if 0 /* merge_units */
-extern TType D_00532A70[];
+extern TType cAgentData_sAchievementRecords[];
 #endif /* merge_units */
-#define D_00532A70 ((TType*)&D_00532A70) /* merge_units */
+#define cAgentData_sAchievementRecords ((TType*)&cAgentData_sAchievementRecords) /* merge_units */
 
 
 extern Item* D_00532BB8;
@@ -3839,7 +3839,7 @@ extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int i
             void* name;
             int off = idx * sizeof(TEnt);
             char st = GRP_STATES(g)[i];
-            name = nGlobalization_GetStringTag(((TEnt*)((char*)D_00532A70[type].ents + off))->names + i);
+            name = nGlobalization_GetStringTag(((TEnt*)((char*)cAgentData_sAchievementRecords[type].ents + off))->names + i);
             item.text = AgentRequirementAward::nGlobalization_GetString_charP(name);
             item.name = name;
             item.state = st;
@@ -3862,7 +3862,7 @@ extern "C" void cAgentData_GetRequirements(AgentAw* a, unsigned char type, int i
         }
     }
 }
-#undef D_00532A70 /* merge_units */
+#undef cAgentData_sAchievementRecords /* merge_units */
 #undef nGlobalization_GetStringIndex /* merge_units */
 static inline void merge_flush_func_00333260(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3920,9 +3920,9 @@ typedef struct OutVec4C0 {
 } OutVec4C0;
 
 #if 0 /* merge_units */
-extern RangeTable4C0 D_00532A70[5];
+extern RangeTable4C0 cAgentData_sAchievementRecords[5];
 #endif /* merge_units */
-#define D_00532A70 ((RangeTable4C0*)&D_00532A70) /* merge_units */
+#define cAgentData_sAchievementRecords ((RangeTable4C0*)&cAgentData_sAchievementRecords) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -3949,7 +3949,7 @@ extern "C" void cAgentData_GetAchievements(Agent4C0* self, unsigned char type, O
     std_vector_deleter_tAchievementInfo_clear(out);
     for (i = 0; i < recs->count; i++) {
         Out4C0 e;
-        RangeDef4C0* d = &D_00532A70[type].data[i];
+        RangeDef4C0* d = &cAgentData_sAchievementRecords[type].data[i];
         signed char flag;
         int value;
         int key;
@@ -3965,7 +3965,7 @@ extern "C" void cAgentData_GetAchievements(Agent4C0* self, unsigned char type, O
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00532A70 /* merge_units */
+#undef cAgentData_sAchievementRecords /* merge_units */
 }
 #pragma pop
 #undef std_vector_deleter_tAchievementInfo_clear /* merge_units */
@@ -4014,7 +4014,7 @@ typedef struct OutVec600 {
 } OutVec600;
 
 #pragma cplusplus on
-namespace AgentRatingListing { extern "C" RatingVec600 D_00532AD0; }
+namespace AgentRatingListing { extern "C" RatingVec600 cAgentData_sRatingRecords; }
 #if 0 /* merge_units */
 extern void std_vector_deleter_tAchievementInfo_clear(OutVec600* v);
 #endif /* merge_units */
@@ -4039,13 +4039,13 @@ extern "C" void cAgentData_GetRatings(Agent600* self, OutVec600* out)
 {
     int i;
     std_vector_deleter_tAchievementInfo_clear(out);
-    for (i = 0; i < AgentRatingListing::D_00532AD0.count; i++) {
+    for (i = 0; i < AgentRatingListing::cAgentData_sRatingRecords.count; i++) {
         Out600 e;
         int pct;
         signed char flag;
         int value;
         int key;
-        Rating600* r = &AgentRatingListing::D_00532AD0.data[i];
+        Rating600* r = &AgentRatingListing::cAgentData_sRatingRecords.data[i];
         int v = self->stats[r->stat];
         int need = r->need;
         pct = 0;
@@ -4095,7 +4095,7 @@ int strlen(const char *);
 #pragma cplusplus on
 struct E337A0 { int id; int pad[4]; int val; };
 extern "C" {
-extern char g_UnlockRows[];
+extern char cAgentData_sBonusWeaponRecords[];
 extern int D_00532B14;
 #if 0 /* merge_units */
 E337A0** std_vector_deleter_Record_data(void* v);
@@ -4108,8 +4108,8 @@ static inline bool Neq337A0(E337A0* a, E337A0* b) { return !(a == b); }
 extern "C" int cAgentData_GetWpnIndex(int id)
 {
     if (id > -1) {
-        E337A0* first = *std_vector_deleter_Record_data(g_UnlockRows);
-        E337A0* last = *std_vector_deleter_Record_data(g_UnlockRows) + D_00532B14;
+        E337A0* first = *std_vector_deleter_Record_data(cAgentData_sBonusWeaponRecords);
+        E337A0* last = *std_vector_deleter_Record_data(cAgentData_sBonusWeaponRecords) + D_00532B14;
         for (; Neq337A0(first, last); first++) {
             if (id == first->id)
                 return first->val;
@@ -4173,7 +4173,7 @@ static inline void merge_flush_func_00333890(void) {} /* merge_units */
 struct E3339E0 { int name; int idx; int pad[4]; };
 struct A3339E0 { char pad[0x84]; int bits[8]; };
 extern "C" {
-namespace AgentUnlockRecords { extern "C" char D_005329F0[]; }
+namespace AgentUnlockRecords { extern "C" char cAgentData_sObjectiveRecords[]; }
 extern int D_005329F4;
 #if 0 /* merge_units */
 E3339E0** std_vector_deleter_Record_data(void* v);
@@ -4206,8 +4206,8 @@ static inline bool Done3339E0(A3339E0* self, int idx)
 namespace AgentObjectiveListing {
 extern "C" int cAgentData_AreObjectivesComplete(A3339E0* self, const char* pattern)
 {
-    E3339E0* first = *std_vector_deleter_Record_data(AgentUnlockRecords::D_005329F0);
-    E3339E0* last = *std_vector_deleter_Record_data(AgentUnlockRecords::D_005329F0) + D_005329F4;
+    E3339E0* first = *std_vector_deleter_Record_data(AgentUnlockRecords::cAgentData_sObjectiveRecords);
+    E3339E0* last = *std_vector_deleter_Record_data(AgentUnlockRecords::cAgentData_sObjectiveRecords) + D_005329F4;
     for (; Neq3339E0(first, last); first++) {
         if (cAgentData_WildcardCompare(self, pattern, nGlobalization_GetStringTag(first->name), '*')) {
             if (!Done3339E0(self, first->idx)) return 0;
@@ -4251,9 +4251,9 @@ typedef struct Msg_333B90 { void* vt; char pad04[0x18]; int x1C; signed char kin
 typedef struct Pt2_Tag { char pad0[4]; int magic; } Pt2_Tag;
 typedef struct Pt2_Hud { char pad0[0x30]; Pt2_Tag* tgt; } Pt2_Hud;
 typedef struct Pt2_Agent { char pad0[0x84]; unsigned int done[8]; unsigned int seen[8]; } Pt2_Agent;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern Pt2_Hud* g_LocalPlayer;
-extern char D_005329C0[];
+extern char cNetAddObjectiveMsg_m_Name[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
 extern void cNetAddObjectiveMsg_dtor();
@@ -4267,9 +4267,9 @@ extern void cNetMsg_Pack();
 #pragma push
 #pragma cplusplus on
 namespace ObjectiveMessageClone { extern "C" void* cNetAddObjectiveMsg_Clone(void*); }
-extern "C" void * const D_004DE810[8] = { (void*)0x0, (void*)0x0, (void*)cNetAddObjectiveMsg_dtor, (void*)ObjectiveMessageClone::cNetAddObjectiveMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetAddObjectiveMsg_Pack, (void*)cNetAddObjectiveMsg_GetMsgId };
+extern "C" void * const cNetAddObjectiveMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetAddObjectiveMsg_dtor, (void*)ObjectiveMessageClone::cNetAddObjectiveMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetAddObjectiveMsg_Pack, (void*)cNetAddObjectiveMsg_GetMsgId };
 #pragma pop
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern __int128 nGlobalization_MakeTag(const char*);
 #endif /* merge_units */
@@ -4312,16 +4312,16 @@ extern "C" void cAgentData_AddObjective(Pt2_Agent* ag, char* name, int notify) {
     int idx = GetObjectiveBitIndex__10cAgentDataF1(nGlobalization_MakeTag(name));
     Pt2_SetBit(ag->done, idx);
     Pt2_SetBit(ag->seen, idx);
-    if (notify && g_IsMultiplayer && g_LocalPlayer && g_LocalPlayer->tgt->magic == 0xBEBAAFDE) {
+    if (notify && cDME_m_bIsMultiplayer && g_LocalPlayer && g_LocalPlayer->tgt->magic == 0xBEBAAFDE) {
         Msg_333B90 m;
         Msg_333B90* mp = &m;
-        cMessage_ctor_cMessageNameR(mp, D_005329C0);
-        m.vt = ((char*)D_004DE810);
+        cMessage_ctor_cMessageNameR(mp, cNetAddObjectiveMsg_m_Name);
+        m.vt = ((char*)cNetAddObjectiveMsg_vtable);
         mp->key = nGlobalization_GetStringIndex(name);
         mp->kind = 4;
         mp->x1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(mp, g_LocalPlayer->tgt, 0);
-        m.vt = D_004DCF10;
+        m.vt = cNetMsg_vtable;
         cMessage_dtor(mp, 0);
     }
 }
@@ -4343,15 +4343,15 @@ static inline void merge_flush_func_00333B90(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 extern "C" {
-extern void* const D_004DE810[8];
+extern void* const cNetAddObjectiveMsg_vtable[8];
 #if 0 /* merge_units */
-extern void* D_004DCF10[8];
+extern void* cNetMsg_vtable[8];
 #endif /* merge_units */
-#define D_004DCF10 ((void **)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable ((void **)&cNetMsg_vtable) /* merge_units */
 
 }
-DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(cNetAddObjectiveMsg_dtor, (void*)D_004DE810, D_004DCF10, cMessage_dtor)
-#undef D_004DCF10 /* merge_units */
+DEFINE_VTABLE2_BASE_DTOR_DECLARED_VTABLES(cNetAddObjectiveMsg_dtor, (void*)cNetAddObjectiveMsg_vtable, cNetMsg_vtable, cMessage_dtor)
+#undef cNetMsg_vtable /* merge_units */
 static inline void merge_flush_func_00333CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00333CF0 */
@@ -4364,7 +4364,7 @@ typedef struct Msg {
     int id;                 /* 0x24 */
     char pad[8];
 } Msg;
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 #endif /* merge_units */
@@ -4393,12 +4393,12 @@ void cNetAddObjectiveMsg_NetReceive(void)
 {
     Msg msg;
     void* agent;
-    cMessage_ctor_cMessageNameR(&msg, D_005329C0);
-    msg.vtable = (void*)D_004DE810;
+    cMessage_ctor_cMessageNameR(&msg, cNetAddObjectiveMsg_m_Name);
+    msg.vtable = (void*)cNetAddObjectiveMsg_vtable;
     cNetMsg_GetInt(&msg.id);
-    agent = cGameSystem_GetAgentData(g_Game, -1);
+    agent = cGameSystem_GetAgentData(gGameSystem, -1);
     cAgentData_AddObjective(agent, nGlobalization_GetStringTag(msg.id), 0);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -4467,7 +4467,7 @@ typedef struct G333F60 { char p0[4]; unsigned char b4; } G333F60;
 typedef struct A333F60 { char p0[4]; int f4; char p8[0xB70 - 8]; unsigned char bB70; } A333F60;
 #pragma cplusplus on
 namespace AgentCreateSetup { extern "C" {
-extern G333F60 g_MemCard;
+extern G333F60 nDevices_mMemCard;
 void cAgentData_Reset(A333F60* a);
 void cAgentData_SetBonusBits(void* a, int b, int c);
 int AgentData_Save(A333F60* a);
@@ -4476,7 +4476,7 @@ static inline int Set333F60(G333F60* g) { return g->b4 != 0; }
 /* Resets the agent, re-applies awards and, unless told otherwise, starts the first mission. */
 extern "C" int cAgentData_Create(A333F60* a, int x, int skip)
 {
-    G333F60* g = &AgentCreateSetup::g_MemCard;
+    G333F60* g = &AgentCreateSetup::nDevices_mMemCard;
 A333F60* aa = a;
 int xx = x;
 int ss = skip;
@@ -4606,7 +4606,7 @@ extern char *D_0052FDF0;
 extern int D_0052AFD0[];
 extern int g_TimerAccum;
 extern void *D_004FFC04;
-extern Mc4110 g_MemCard;
+extern Mc4110 nDevices_mMemCard;
 extern int D_0052FE80;
 extern Ent4110 D_0052FE90[];
 extern char *D_004926D0;
@@ -4649,7 +4649,7 @@ extern "C" int AgentData_Save(A4110 *self)
     r = 0;
     if (self->name8AC[0] != 0) {
         FrontEnd_FlushMessages(D_004FFC04);
-        mc = &g_MemCard;
+        mc = &nDevices_mMemCard;
         if (Idle4110(mc) && mc->cfg->b59D) {
             D_0052FDF0 = (char *)D_0052AFD0;
             start = D_0052FDF0;
@@ -4757,7 +4757,7 @@ extern char *D_0052FDF0;
 extern int D_0052AFD0[];
 extern int g_TimerAccum;
 extern void *D_004FFC04;
-extern Mc4110 g_MemCard;
+extern Mc4110 nDevices_mMemCard;
 extern int D_0052FE80;
 extern Ent4110 D_0052FE90[];
 extern char *D_004926D0;
@@ -4826,7 +4826,7 @@ extern "C" int cAgentData_Load(A4110 *self, char *name, int digit)
     else fn = D_004B92B0;
     r = 1;
     AgentLoadSetup::cAgentData_Reset(self);
-    mc = &g_MemCard;
+    mc = &nDevices_mMemCard;
     if (Idle4110(mc) && Ready4110(mc)) {
         D_0052FDF0 = (char *)D_0052AFD0;
         ok = cMemCard_LoadFile(mc, fn, D_0052FDF0, 0x4E20) != 0;
@@ -5026,7 +5026,7 @@ void cAgentData_UpdateAchievements(Agent070* self, int x)
     Agent070* p;
     RangeTable070* tb;
     p = self;
-    tb = (RangeTable070*)D_00532A70;
+    tb = (RangeTable070*)cAgentData_sAchievementRecords;
     for (t = 0; t < 5; t++, p = (Agent070*)((char*)p + 16), tb++) {
         rv = &p->recs[0];
         for (j = 0; j < rv->count; j++) {
@@ -5035,7 +5035,7 @@ void cAgentData_UpdateAchievements(Agent070* self, int x)
     }
     cAgentData_UpdateRatings(self, x);
     pts = cAgentData_GetClearancePoints((struct TpAgent*)self);
-    dv = &g_RankRows;
+    dv = &cAgentData_sRanks;
     for (i = 0; i < dv->count; i++) {
         if (pts >= dv->data[i].points) {
             cAgentData_UnlockPrize(self, dv->data[i].id);
@@ -5187,7 +5187,7 @@ extern char D_00532992[];
 extern char D_00532998[];
 extern char D_004B92B8[];
 extern char D_004B92C0[];
-extern V D_005329F0;
+extern V cAgentData_sObjectiveRecords;
 E **std_vector_deleter_Record_data(V *v);
 void *nGlobalization_GetStringTag(void *name);
 int cAgentData_WildcardCompare(void *agent, char *a, void *name, int c);
@@ -5223,8 +5223,8 @@ extern "C" void cAgentData_GetLevelRequirements(void *agent, char *s, IV *out)
     D_00532990[i] = 0;
     sprintf(D_00532998, D_004B92B8, D_00532990);
     pat = D_00532998;
-    it = *std_vector_deleter_Record_data(&D_005329F0);
-    end = *std_vector_deleter_Record_data(&D_005329F0) + D_005329F0.count;
+    it = *std_vector_deleter_Record_data(&cAgentData_sObjectiveRecords);
+    end = *std_vector_deleter_Record_data(&cAgentData_sObjectiveRecords) + cAgentData_sObjectiveRecords.count;
     for (; Neq(it, end); it++) {
         name = nGlobalization_GetStringTag(it->name);
         if (cAgentData_WildcardCompare(agent, pat, name, '*') && !cAgentData_WildcardCompare(agent, D_004B92C0, name, '*')) {
@@ -5279,8 +5279,8 @@ extern "C" void cAgentData_UpdateLevelObjectives(void *agent, char *s, Stats *st
     D_00532990[i] = 0;
     sprintf(D_00532998, D_004B92B8, D_00532990);
     pat = D_00532998;
-    it = *std_vector_deleter_Record_data(&D_005329F0);
-    end = *std_vector_deleter_Record_data(&D_005329F0) + D_005329F0.count;
+    it = *std_vector_deleter_Record_data(&cAgentData_sObjectiveRecords);
+    end = *std_vector_deleter_Record_data(&cAgentData_sObjectiveRecords) + cAgentData_sObjectiveRecords.count;
     for (; Neq(it, end); it++) {
         void *name = nGlobalization_GetStringTag(it->name);
         if (cAgentData_WildcardCompare(agent, pat, name, '*') && !cAgentData_WildcardCompare(agent, D_004B92C0, name, '*')) {
@@ -5331,7 +5331,7 @@ struct A5830 {
     unsigned char bB74;
 };
 namespace AgentRequirementRecordView { extern "C" {
-extern V5830 D_005329F0;
+extern V5830 cAgentData_sObjectiveRecords;
 E5830 **std_vector_deleter_Record_data(V5830 *v);
 const char *nGlobalization_GetStringTag(int name);
 int cAgentData_WildcardCompare(A5830 *agent, const char *a, const char *name, int c);
@@ -5352,11 +5352,11 @@ extern Lvl5830 *D_00532AF8;
 extern char D_00532AF8 []; /* merge_units */
 #define D_00532AF8 (*(Lvl5830 **)&D_00532AF8) /* merge_units */
 
-extern Game5830 g_Game;
+extern Game5830 gGameSystem;
 extern void *g_Hud;
-extern unsigned char g_IsMultiplayer;
-extern int D_00532A40[];
-extern int D_00532A10[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cAgentData_sParObjectivesMulti[];
+extern int cAgentData_sParObjectivesSingle[];
 int strlen(const char *s);
 int sprintf(void *buf, const void *fmt, ...);
 
@@ -5447,20 +5447,20 @@ extern "C" void cAgentData_EndLevel(A5830 *self, unsigned char done)
         rec = &self->recs[i];
 #endif
         name = AgentRequirementRecordView::nGlobalization_GetStringTag(D_00532AF8[i].name);
-        if (String_CompareNoCase(name, g_Game.levelName) == 0 && done) {
+        if (String_CompareNoCase(name, gGameSystem.levelName) == 0 && done) {
             ok = 1;
             self->count3C++;
             Code5830(name);
             sprintf(D_00532998, D_004B92B8, D_00532990);
             pat = D_00532998;
-            it = *AgentRequirementRecordView::std_vector_deleter_Record_data(&AgentRequirementRecordView::D_005329F0);
-            end = *AgentRequirementRecordView::std_vector_deleter_Record_data(&AgentRequirementRecordView::D_005329F0) + AgentRequirementRecordView::D_005329F0.count;
+            it = *AgentRequirementRecordView::std_vector_deleter_Record_data(&AgentRequirementRecordView::cAgentData_sObjectiveRecords);
+            end = *AgentRequirementRecordView::std_vector_deleter_Record_data(&AgentRequirementRecordView::cAgentData_sObjectiveRecords) + AgentRequirementRecordView::cAgentData_sObjectiveRecords.count;
             for (; Neq5830(it, end); it++) {
                 n2 = AgentRequirementRecordView::nGlobalization_GetStringTag(it->name);
                 if (AgentRequirementRecordView::cAgentData_WildcardCompare(self, pat, n2, '*') && !AgentRequirementRecordView::cAgentData_WildcardCompare(self, D_004B92C0, n2, '*')) {
                     if (!Bit5830(self->bits, it->idx)) {
-                        if ((g_IsMultiplayer && Bit5830(D_00532A40, it->idx)) ||
-                            (!g_IsMultiplayer && Bit5830(D_00532A10, it->idx))) {
+                        if ((cDME_m_bIsMultiplayer && Bit5830(cAgentData_sParObjectivesMulti, it->idx)) ||
+                            (!cDME_m_bIsMultiplayer && Bit5830(cAgentData_sParObjectivesSingle, it->idx))) {
                             ok = 0;
                             break;
                         }
@@ -5471,15 +5471,15 @@ extern "C" void cAgentData_EndLevel(A5830 *self, unsigned char done)
                 int *t;
                 self->bB71 = 1;
                 t = &rec->t0;
-                if (g_IsMultiplayer) t = &rec->t4;
+                if (cDME_m_bIsMultiplayer) t = &rec->t4;
                 if (*t < 0 || self->fD4 < (float)*t) *t = (int)self->fD4;
             }
             if (rec->i14 < 0 || self->i70 < rec->i14) rec->i14 = self->i70;
             if (rec->i10 < 0 || self->i6C < rec->i10) rec->i10 = self->i6C;
 #if REGION_KOR
-            Code5830K(g_Game.levelName);
+            Code5830K(gGameSystem.levelName);
 #else
-            Code5830(g_Game.levelName);
+            Code5830(gGameSystem.levelName);
 #endif
             sprintf(buf, D_004B92D0, D_00532990);
             cAgentData_AddObjective(self, buf, 0);
@@ -5596,7 +5596,7 @@ struct PairE50 { int a; int b; };
 
 
 extern "C" {
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 extern char D_004B92E0[];
 #if 0 /* merge_units */
 extern LvlE50 *D_00532AF8;
@@ -5666,9 +5666,9 @@ extern "C" void cAgentData_SetBonusBits(AE50 *self, int x, int reset)
 #endif
     { int j; for (j = 0; j < 9; j++) self->unkB08[j] = 0; }
     self->iB5C = 0;
-    cScriptInterpreter_CallFunction(D_00555070, D_004B92E0, 1, self);
+    cScriptInterpreter_CallFunction(gScriptInterpreter, D_004B92E0, 1, self);
     cAgentData_UpdateAchievements((Agent070*)self, x);
-    cScriptInterpreter_CallFunction(D_00555070, D_004B92E0, 1, self);
+    cScriptInterpreter_CallFunction(gScriptInterpreter, D_004B92E0, 1, self);
     cAgentData_UpdateAchievements((Agent070*)self, x);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -5924,7 +5924,7 @@ void* std_vector_charPtr_dtor_void_2(void*, short);
 void* std_vector_eAchievementState_dtor(void*, short);
 int std_vector_deleter_tMissionStats_dtor(char * , int);
 void operator_delete(void*);
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 void* cArray_tAchievement_dtor(void*, short);
 }
 extern "C" char * cAgentData_dtor(char * arg0, long long arg1) {
@@ -6075,8 +6075,8 @@ namespace mu_func_00336700 { extern "C" void cAgentData_Reset(cAgentData*); } /*
 
 }
 struct cTimerDisable {
-DROP cTimerDisable(){if(g_ProfileLockEnabled)Alloc_Lock(9);g_ProfileLockDepth++;}
- DROP ~cTimerDisable(){if(g_ProfileLockEnabled)EnableIntc(9);g_ProfileLockDepth--;}
+DROP cTimerDisable(){if(cTimerDisable_m_bEnable)Alloc_Lock(9);g_ProfileLockDepth++;}
+ DROP ~cTimerDisable(){if(cTimerDisable_m_bEnable)EnableIntc(9);g_ProfileLockDepth--;}
 };
 /* mem.icc placement form: the allocation is bracketed by the profile-timer lock */
 inline void* operator new(unsigned int size,int binIndex,const char* file,int line){cTimerDisable c;return AgentAllocation::cMemMan_Allocate(binIndex,size,file,line);}
@@ -6281,10 +6281,10 @@ extern "C" {
  extern cAgentData::eRequirementState D_004926C8;
  extern cAgentData::eAchievementState D_004926D8;
 }
-namespace AgentRecordTemplates { extern "C" cArray<cAgentData::Record> D_00532A70[5]; }
-namespace AgentRatingTable { extern "C" cArray<cAgentData::RatingRecord> D_00532AD0; }
-#define sAchievementRecords AgentRecordTemplates::D_00532A70
-#define sRatingRecords AgentRatingTable::D_00532AD0
+namespace AgentRecordTemplates { extern "C" cArray<cAgentData::Record> cAgentData_sAchievementRecords[5]; }
+namespace AgentRatingTable { extern "C" cArray<cAgentData::RatingRecord> cAgentData_sRatingRecords; }
+#define sAchievementRecords AgentRecordTemplates::cAgentData_sAchievementRecords
+#define sRatingRecords AgentRatingTable::cAgentData_sRatingRecords
 typedef char RecordExtent[sizeof(cAgentData::Record)==24?1:-1];
 typedef char RatingRecordExtent[sizeof(cAgentData::RatingRecord)==24?1:-1];
 /* integration device: these members forward to the retail routines by config name (see header) */
@@ -6655,7 +6655,7 @@ static inline void merge_flush_func_00337020(void) {} /* merge_units */
 extern "C" {
 char D_004B9988[] = "AgentData.cc";
 }
-DEFINE_NET_MSG_CLONE_PV(cNetAddObjectiveMsg_Clone, 0x28, D_004B9988, REGION_KSEL(REGION_SEL(0x3C4, 0x3c8), 0x3ea), D_004DE810, NMC_W(0x24))
+DEFINE_NET_MSG_CLONE_PV(cNetAddObjectiveMsg_Clone, 0x28, D_004B9988, REGION_KSEL(REGION_SEL(0x3C4, 0x3c8), 0x3ea), cNetAddObjectiveMsg_vtable, NMC_W(0x24))
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00337030(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -7015,7 +7015,7 @@ extern "C" void std_vector_imp_tRankInfo_insert(std_vector_imp_tRankInfo_insert_
     if (n == 0)
         return;
     if (n > 0x2AAAAA || v->count > 0x2AAAAA - n) {
-        Libc_Fprintf(D_00489738->stream, D_004B9320);
+        Libc_Fprintf(_impure_ptr->stream, D_004B9320);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

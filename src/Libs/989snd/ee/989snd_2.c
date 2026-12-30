@@ -21,28 +21,28 @@ int snd_FlushSoundCommands(void); /* merge_units */
 
 extern void* memcpy(void*, void*, int);
 
-extern char D_0053DBC0[];
-extern int* D_0053DBE8;
-extern int D_0053DBF0;
-extern int D_0053DC40;
+extern char gSLClientData[];
+extern int* gCommBusy;
+extern int gAwaitingInts;
+extern int gSyncBuffer;
 extern int D_0053DC44;
 extern int D_0053DC48;
-extern char D_0053DC80[];
+extern char gSyncSendBuffer[];
 extern char D_0053DC8C[];
-extern int D_00542840;
-extern int D_00542848;
-extern int* D_004934E0[];
-extern int D_004934E8[];
-extern int* D_004934F8[];
+extern int gCommandFillBuffer;
+extern int gCaching;
+extern int* gSndCommandBuffePtr[];
+extern int gCommandBuffeBytesAvail[];
+extern int* gReturnValuesPtr[];
 extern char D_004BCB10[];
 extern char D_004BCB60[];
 
 static inline int snd_GotReturns(void) {
     FlushCache(0);
-    if (!D_0053DBE8) return 1;
-    if (sceSifCheckStatRpc(D_0053DBC0)) return 0;
-    if (D_0053DBE8[0] == -1 && D_0053DBE8[D_0053DBF0 + 1] == -1) {
-        D_0053DBE8 = 0;
+    if (!gCommBusy) return 1;
+    if (sceSifCheckStatRpc(gSLClientData)) return 0;
+    if (gCommBusy[0] == -1 && gCommBusy[gAwaitingInts + 1] == -1) {
+        gCommBusy = 0;
         return 1;
     }
     if (!snd_quiet) printf(D_004BCB60);
@@ -52,60 +52,60 @@ static inline int snd_GotReturns(void) {
 static inline void snd_SendCurrentBatch(void) {
     int* r;
     int n;
-    if ((n = *D_004934E0[D_00542840]) == 0 || D_00542848) return;
-    r = D_004934F8[D_00542840];
-    D_0053DBF0 = n;
-    D_0053DBE8 = r;
+    if ((n = *gSndCommandBuffePtr[gCommandFillBuffer]) == 0 || gCaching) return;
+    r = gReturnValuesPtr[gCommandFillBuffer];
+    gAwaitingInts = n;
+    gCommBusy = r;
     r[n + 1] = 0;
     r[0] = 0;
     SyncDCache(r, (char*)r + 3);
     SyncDCache(&r[n + 1], (char*)&r[n + 1] + 3);
-    while (sceSifCheckStatRpc(D_0053DBC0)) {
+    while (sceSifCheckStatRpc(gSLClientData)) {
         if (!snd_quiet) printf(snd_rpcCollisionMsg);
         FlushCache(0);
     }
-    sceSifCallRpc(D_0053DBC0, 0x4D, 1, D_004934E0[D_00542840], 0x1000 - D_004934E8[D_00542840],
-                  D_004934F8[D_00542840], *D_004934E0[D_00542840] * 4 + 8, 0, 0);
+    sceSifCallRpc(gSLClientData, 0x4D, 1, gSndCommandBuffePtr[gCommandFillBuffer], 0x1000 - gCommandBuffeBytesAvail[gCommandFillBuffer],
+                  gReturnValuesPtr[gCommandFillBuffer], *gSndCommandBuffePtr[gCommandFillBuffer] * 4 + 8, 0, 0);
     {
-        int t = D_00542840 != 1;
-        D_00542840 = t;
-        *D_004934E0[t] = 0;
+        int t = gCommandFillBuffer != 1;
+        gCommandFillBuffer = t;
+        *gSndCommandBuffePtr[t] = 0;
     }
-    D_004934E8[D_00542840] = 0xFFC;
+    gCommandBuffeBytesAvail[gCommandFillBuffer] = 0xFFC;
 }
 
 int snd_SendIOPCommandAndWait(int command, int data_size, char* in_data) { extern void snd_FlushSoundCommands(void); /* merge_units */
     int x;
     int ret;
     if (command != 0x68) {
-        for (x = 0; x < data_size; x++) D_0053DC80[x] = in_data[x];
+        for (x = 0; x < data_size; x++) gSyncSendBuffer[x] = in_data[x];
     } else {
         if (*(unsigned int*)(in_data + 8) + 12 > 0x200) {
             printf(D_004BCB10);
             while (1) {}
         }
-        for (x = 0; x < 12; x++) D_0053DC80[x] = in_data[x];
+        for (x = 0; x < 12; x++) gSyncSendBuffer[x] = in_data[x];
         memcpy(D_0053DC8C, *(void**)(in_data + 12), *(int*)(in_data + 8));
     }
-    while (D_0053DBE8) {
+    while (gCommBusy) {
         snd_FlushSoundCommands();
         FlushCache(0);
     }
     D_0053DC48 = 0;
-    D_0053DBF0 = 1;
-    D_0053DBE8 = &D_0053DC40;
-    D_0053DC40 = 0;
-    SyncDCache(&D_0053DC40, (char*)&D_0053DC40 + 3);
+    gAwaitingInts = 1;
+    gCommBusy = &gSyncBuffer;
+    gSyncBuffer = 0;
+    SyncDCache(&gSyncBuffer, (char*)&gSyncBuffer + 3);
     SyncDCache(&D_0053DC48, (char*)&D_0053DC48 + 3);
-    while (sceSifCheckStatRpc(D_0053DBC0)) {
+    while (sceSifCheckStatRpc(gSLClientData)) {
         if (!snd_quiet) printf(snd_rpcCollisionMsg);
         snd_FlushSoundCommands();
         FlushCache(0);
     }
     if (data_size)
-        sceSifCallRpc(D_0053DBC0, command, 1, D_0053DC80, data_size, &D_0053DC40, 12, 0, 0);
+        sceSifCallRpc(gSLClientData, command, 1, gSyncSendBuffer, data_size, &gSyncBuffer, 12, 0, 0);
     else
-        sceSifCallRpc(D_0053DBC0, command, 1, 0, 0, &D_0053DC40, 12, 0, 0);
+        sceSifCallRpc(gSLClientData, command, 1, 0, 0, &gSyncBuffer, 12, 0, 0);
     while (!snd_GotReturns()) {}
     ret = D_0053DC44;
     snd_SendCurrentBatch();
@@ -416,28 +416,28 @@ extern void InvalidDCache(int*, char*);
 extern int sceCdSync(int);
 extern int snd_FlushSoundCommands(void); /* pushes queued commands to the IOP while waiting */
 extern int sceSifCheckStatRpc(void* sema);
-extern int D_0053DC00;
-extern int D_0053DC18;
-extern int D_00542800;
+extern int gStreamingInited;
+extern int gSSReadDone;
+extern int gStats;
 extern char D_0054283F;
 extern char D_005428C4;
-extern int D_00542900;
+extern int gLoadParams;
 extern int D_00542904;
 /*
- * CD-busy check: without D_0053DC00 set this is sceCdSync(w); otherwise it
- * polls the busy word D_00542800 (invalidating the cached copy first) and
- * records the result in D_0053DC18. Same helpers as snd_CloseVAGStreaming.
+ * CD-busy check: without gStreamingInited set this is sceCdSync(w); otherwise it
+ * polls the busy word gStats (invalidating the cached copy first) and
+ * records the result in gSSReadDone. Same helpers as snd_CloseVAGStreaming.
  */
-static inline unsigned char Done3A8260(void) { return !D_00542800; }
+static inline unsigned char Done3A8260(void) { return !gStats; }
 static inline int Poll3A8260(char* k) {
     int t;
-    InvalidDCache(&D_00542800, k);
+    InvalidDCache(&gStats, k);
     t = Done3A8260();
-    D_0053DC18 = t;
+    gSSReadDone = t;
     return t;
 }
 static inline int Check3A8260(int w) {
-    if (D_0053DC00 == 0) return sceCdSync(w);
+    if (gStreamingInited == 0) return sceCdSync(w);
     if (Poll3A8260(&D_0054283F) == 1) return 0;
     return 1;
 }
@@ -456,14 +456,14 @@ int snd_BankLoadByLoc(int loc, int size)
     }
     snd_rpcResult = -1;
     SyncDCache(&snd_rpcResult, &D_005428C4);
-    D_00542900 = loc;
+    gLoadParams = loc;
     D_00542904 = size;
     while (sceSifCheckStatRpc(snd_bankCd)) {
         if (!snd_quiet) printf(snd_rpcCollisionMsg);
         snd_FlushSoundCommands();
         FlushCache(0);
     }
-    if (sceSifCallRpc(snd_bankCd, SND_BANK_RPC_LOAD_BY_LOC, 1, &D_00542900, 8, &snd_rpcResult, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(snd_bankCd, SND_BANK_RPC_LOAD_BY_LOC, 1, &gLoadParams, 8, &snd_rpcResult, 4, 0, 0) < 0) {
         if (!snd_quiet) printf("989snd.c: RPC call has failed inside snd_BankLoadByLoc\n");
         snd_lastError = SND_ERR_RPC_FAILED;
         return 0;

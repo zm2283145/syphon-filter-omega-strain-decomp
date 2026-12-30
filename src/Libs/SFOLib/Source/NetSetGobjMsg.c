@@ -10,7 +10,7 @@
 #include "net_register_type.h"
 
 typedef struct Proto_00211820 { char a; int b; int c; } Proto_00211820;
-extern int D_00582748;
+extern int cNetSetGobjMsg_m_uiMsgID;
 extern void cNetSetGobjMsg_NetSetGobjMsgCallback(void);
 
 /* Registers the set-gobj net message fields and its receive callback. */
@@ -18,7 +18,7 @@ NETREG_BEGIN(cNetSetGobjMsg_InitNet, Proto_00211820)
 NETREG_FIELD(a, 1, 1)
 NETREG_FIELD(b, 4, 1)
 NETREG_FIELD(c, 4, 1)
-NETREG_END(&D_00582748, cNetSetGobjMsg_NetSetGobjMsgCallback)
+NETREG_END(&cNetSetGobjMsg_m_uiMsgID, cNetSetGobjMsg_NetSetGobjMsgCallback)
 static inline void merge_flush_func_00431B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00431B10 */
@@ -29,7 +29,7 @@ static inline void merge_flush_func_00431B10(void) {} /* merge_units */
 #define PACK_BODY(e, b) MP_U(b, 0x8) = MP_S(e, 0x24); MP_I(b, 0xC) = MP_I(e, 0x28); MP_I(b, 0x10) = MP_I(e, 0x2C);
 
 /* Serializes a set-gobj message into the network buffer. */
-DEFINE_MESSAGE_PACK(cNetSetGobjMsg_Pack, 20, D_00582748, PACK_BODY)
+DEFINE_MESSAGE_PACK(cNetSetGobjMsg_Pack, 20, cNetSetGobjMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_00431BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00431BC0 */
@@ -47,14 +47,14 @@ static inline void merge_flush_func_00431BC0(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-extern "C" char D_004E0F00[];
+extern "C" char cNetTerrainActivation_vtable[];
 
 struct Msg_0021C830 : ClonedMessageBase {
     int a24;
     char b28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004E0F00; p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = cNetTerrainActivation_vtable; p->a24 = s->a24; p->b28 = s->b28;
 
 extern "C" {
 char D_004BFC50[] = "NetTerrainActivation.hh";
@@ -71,7 +71,7 @@ static inline void merge_flush_func_00431C50(void) {}
 #pragma cplusplus on
 typedef struct Pk431D60 { int kind; int id; short f8; short fA; } Pk431D60;
 extern "C" {
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void cNetObjectMgr_TerrainActivation(void*);
 void cNetObjectMgr_RemoveFromTerrainActivation(void*);
@@ -81,7 +81,7 @@ void cNetObjectMgr_RemoveFromTerrainActivation(void*);
 /* Network receive handler: adds or removes the looked-up object from terrain activation. */
 extern "C" int cNetTerrainActivation_NetTerrainActivationCallback(int a0, int a1, int a2, Pk431D60* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Pk431D60* p = arg;
         int id = p->id;
         void* o = nGobjManager_LookupGOBJ_cObjectIdR(&id);

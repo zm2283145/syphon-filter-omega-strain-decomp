@@ -6,13 +6,13 @@
 
 #include "types.h"
 
-extern char D_00497D40[];
+extern char JoinChannelCallbackFunctionPtr[];
 
 int MediusUniqueCallbackJoinChannelResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D40;
+    v0 = *(int*)(char*)JoinChannelCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CCC4;
     v0 = ((int (*)(void))v0)();

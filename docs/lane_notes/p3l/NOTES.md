@@ -14,7 +14,7 @@ batches scored by gd). Dossiers: dossier/ (tools/proto/dossier.py).
 ## 00151D30 cNPC_HandleMessage (3540 B) - MATCH 12:06 -> build/pending/p3/mw38_00151D30.c (hm/final.c)
 Progress (gd lines): 831 -> 555 -> 439 -> 53 -> 38 -> 30 -> 4 -> 0, about 1 h.
 - Real C++ virtuals (padding `virtual void nvN();` up to the slot) for t9 jalr; vtable offsets from retail (+8 vs proto
-  after slot 0x88). Slot names from the D_004D9380 table in npc_51.c: 0x88 GetControllerType, 0xA4 GetMoveMode (returns
+  after slot 0x88). Slot names from the cNPC_vtable table in npc_51.c: 0x88 GetControllerType, 0xA4 GetMoveMode (returns
   enum -> `== 0` gives the andi), 0xD4 SelectTravelMode(int,int) (int param -> lbu of the eMode), 0x148 GetTravelSpeed,
   0x158 ResumeMovement.
 - Message temporaries: n4's MsgB idiom (weak .dtors_drop dtors), derived ctors set vt; cAINodeMsg sets mDestinationType=2
@@ -34,8 +34,8 @@ Progress (gd lines): 831 -> 555 -> 439 -> 53 -> 38 -> 30 -> 4 -> 0, about 1 h.
 Progress (gd lines): 473 -> 260 -> 203 -> 186 -> 146 -> 142 -> 114 -> 31 -> 21 -> 15 -> 7 -> 2, about 1.5 h.
 - Whole function in GCC-asm mode (lq/sq + VU0 vsub/length asm). `#pragma inline_depth(8)` is required (copy ctor ->
   CopyV was emitted out of line at depth 3).
-- Statics: cellPoolIndex D_004EA798, cellPool D_004EA7B0, nodeRequest D_004ED9F0 (one extern struct, fields by offset;
-  check_match resolves sym+addend), destinationNodeList D_004EE010, losRequestMode D_004ED9D0, @29170 D_00489FF8.
+- Statics: cellPoolIndex cPathRequest_cellPoolIndex, cellPool cPathRequest_cellPool, nodeRequest cPathRequest_nodeRequest (one extern struct, fields by offset;
+  check_match resolves sym+addend), destinationNodeList cPathRequest_destinationNodeList, losRequestMode losRequestMode, @29170 D_00489FF8.
 - cSafePtr::Get = `IsValid() ? ptr : 0`, IsValid = `!ptr || ptr->mObjectId == id` with cObjectId::operator== (xor/sltiu).
 - Queue target `g->mController == 0 ? g : g->mController` (bnez order); cNodeRequest_Update `!= 0` for the andi.
 - `self->IsDestGroup(node->groupIndex)` / `IsDestNode(cell->nodeIndex)` / `IsStartNode(...)` members (arg loaded first,
@@ -72,7 +72,7 @@ Progress (gd lines): 332 -> 273 -> 244 -> 202 -> 186 -> 147 -> 121 -> 107 -> 98 
   `tDestParams* p = this`; cPlaySoundMsg size 0x1C0 built with a trivial ctor + direct cPlaySoundMsg_ctor_cSndFxR call;
   `IsZero` (MW asm block from npc_36.c) with `int r`; Normalize/LengthSq asm one level deeper (static helper with a
   pointer local); member `operator-` (-21 lines); `angleTarget` declared before deltaAngle (DWARF order);
-  `prev != inActiveSector` operand order; volatile D_005721A8 + `GetClientIndex(int conn)` param keeps retail's
+  `prev != inActiveSector` operand order; volatile cDME_m_nConnectionIndex + `GetClientIndex(int conn)` param keeps retail's
   dead m_nConnectionIndex load; `InActive(&npcInfo, &id)` wrapper (id evaluated first, s0).
 - Final steps (45 -> 0): `self->mGobj->ObjId()` accessor in the IsInActiveTerrain call (loads inActiveSector before
   the call); GetClientIndex as `if (MP) idx = GetMyIndex(conn); else idx = 0;` (retail's `b`); `mGobj->IsLocal()`

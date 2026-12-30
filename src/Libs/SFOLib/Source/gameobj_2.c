@@ -71,7 +71,7 @@ int operator_delete(void* allocation); /* merge_units */
 
                           
 extern char D_004BC528;
-extern char D_004DA930;
+extern char cSkaAnimEndedMessage_vtable;
 
 char * cSkaSystem_Request_dtor(char * arg0, short arg1) {
     int sp3C;
@@ -100,12 +100,12 @@ char * cSkaSystem_Request_dtor(char * arg0, short arg1) {
         }
         temp_a0 = arg0 + 0x5C;
         if (temp_a0 != NULL) {
-            F_(arg0, 0x5C, int) = (int)(&D_004DA930);
+            F_(arg0, 0x5C, int) = (int)(&cSkaAnimEndedMessage_vtable);
             cMessage_dtor(temp_a0, 0);
         }
         temp_a0_2 = arg0 + 0x24;
         if (temp_a0_2 != NULL) {
-            F_(arg0, 0x24, int) = (int)(&D_004DA930);
+            F_(arg0, 0x24, int) = (int)(&cSkaAnimEndedMessage_vtable);
             cMessage_dtor(temp_a0_2, 0);
         }
         if (arg1 > 0) {

@@ -31,14 +31,14 @@ static inline void merge_flush_func_00179F30(void) {} /* merge_units */
 
 /* Clone a network message. */
 extern "C" { char D_0049CEC8[] = "gameCamera.hh"; }
-DEFINE_NET_MSG_CLONE(cHumanSeenMsg_Clone, 0x28, D_0049CEC8, 0x214, D_004DA310, NMC_W(0x24))
+DEFINE_NET_MSG_CLONE(cHumanSeenMsg_Clone, 0x28, D_0049CEC8, 0x214, cHumanSeenMsg_vtable, NMC_W(0x24))
 static inline void merge_flush_func_00179F40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179F40 */
 
 /* merge_units: begin func_0017A050 */
 #pragma push /* merge_units */
-extern int D_004EE948;
+extern int cHumanSeenMsg_SOBJ_classId;
 extern int cGOBJ_SOBJ_toInt(int);
 
 /* Script binding: args[0] is the message; returns its "who" field (+0x24). */
@@ -49,9 +49,9 @@ int Script_cHumanSeenMsg_Who(char** args) {
 void cHumanSeenMsg_SOBJ_init(void) {
 }
 
-/* Returns the value of global D_004EE948. */
+/* Returns the value of global cHumanSeenMsg_SOBJ_classId. */
 int cHumanSeenMsg_getSOBJClassId(void) {
-    return D_004EE948;
+    return cHumanSeenMsg_SOBJ_classId;
 }
 static inline void merge_flush_func_0017A050(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -60,9 +60,9 @@ static inline void merge_flush_func_0017A050(void) {} /* merge_units */
 /* merge_units: begin func_0017A080 */
 #pragma push /* merge_units */
 typedef struct Ev_A080 { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
-extern char D_004EE930[];
-extern char D_004DA310[];
-extern char D_004DCF10[];
+extern char cHumanSeenMsg_m_Name[];
+extern char cHumanSeenMsg_vtable[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Ev_A080* e, void* type);
 #endif /* merge_units */
@@ -82,13 +82,13 @@ void* cMessage_dtor(void* e, short f);
 void cHumanSeenMsg_NetReceive(void* target)
 { extern void cMessage_ctor_cMessageNameR(Ev_A080* e, void* type); extern void QueueMessage_cMessageR_cSystemP_int(Ev_A080* e, void* target, int a); /* merge_units */
     Ev_A080 e;
-    cMessage_ctor_cMessageNameR(&e, D_004EE930);
-    e.vt = D_004DA310;
+    cMessage_ctor_cMessageNameR(&e, cHumanSeenMsg_m_Name);
+    e.vt = cHumanSeenMsg_vtable;
     cNetMsg_GetGOBJ(e.m24);
     e.flag = 1;
     if (target)
         QueueMessage_cMessageR_cSystemP_int(&e, target, 0);
-    e.vt = D_004DCF10;
+    e.vt = cNetMsg_vtable;
     cMessage_dtor(&e, 0);
 }
 static inline void merge_flush_func_0017A080(void) {} /* merge_units */
@@ -99,41 +99,41 @@ static inline void merge_flush_func_0017A080(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int cGameSystem_PopCamera(char* world);
 extern int cGameSystem_RemoveCamera(char* world, int camera);
-extern int D_004EE908;
-extern char g_Game[]; /* world object */
-extern char D_00555070[];
+extern int cGameCamera_SOBJ_classId;
+extern char gGameSystem[]; /* world object */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(char*, int, int);
 extern int cGameSystem_PushCamera(char* world, int camera); /* push camera */
 extern void cNetMsg_PutGOBJ(int);
 
 /* Script binding: removes camera args[0] from the world camera stack. */
 int Script_cGameCamera_RemoveCamera(int* args) {
-    cGameSystem_RemoveCamera(g_Game, args[0]);
+    cGameSystem_RemoveCamera(gGameSystem, args[0]);
     return 0;
 }
 
 /* Script binding: pops the current camera. */
 int Script_cGameCamera_PopCurrent(void) {
-    cGameSystem_PopCamera(g_Game);
+    cGameSystem_PopCamera(gGameSystem);
     return 0;
 }
 
 /* Script binding: pushes camera args[0] as current. */
 int Script_cGameCamera_PushCurrent(int* args) {
-    cGameSystem_PushCamera(g_Game, args[0]);
+    cGameSystem_PushCamera(gGameSystem, args[0]);
     return 0;
 }
 
 void cGameCamera_SOBJ_init(void) {
 }
 
-/* Returns the value of global D_004EE908. */
+/* Returns the value of global cGameCamera_SOBJ_classId. */
 int cGameCamera_getSOBJClassId(void) {
-    return D_004EE908;
+    return cGameCamera_SOBJ_classId;
 }
 
 int cGameCamera_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 void cHumanSeenMsg_Pack(char* msg) {
@@ -220,15 +220,15 @@ struct Slot { char pad[0x2E4]; float f2E4; int pad2E8; float f2EC; float f2F0; c
 struct Rs { char pad[0xA80]; Mq mtx[1]; };
 extern "C" {
 extern Holder* D_004FFBD4;
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
-extern char g_LosCheckService[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 
 void* cMessage_dtor(void*, short);
 
 Svc* cSystemContainer_GetSystem(void* a, void* b);
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
@@ -255,8 +255,8 @@ struct LosMsg : MsgB {
     LosMsg(LosRes* r, const V& f, const V& d, void* o, int mask)
     {
         LosMsg* m = this;
-        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-        m->vtable = D_004D9180;
+        cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+        m->vtable = cLosRequestMessage_vtable;
         m->x24 = 0;
         m->x28 = 0;
         m->res = r;
@@ -269,13 +269,13 @@ struct LosMsg : MsgB {
         m->from.w = 1.0f;
         m->dir.w = 0.0f;
     }
-    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = D_004D9180; }
+    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = cLosRequestMessage_vtable; }
 };
 
-#define RS ((Rs*)g_Video)
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
+#define RS ((Rs*)gXLib)
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
 
-static inline void SetFog(Cam* c, float b) { Fog* fg = D_004FFBD4->fog; float fx = fg->x64; float fa = c->x60; int i = D_00538C60; char* base = g_Video; Slot* s = (Slot*)(base + i * 0x110); s->f2F0 = fa; s->f2E4 = b; s->f2EC = 12.0f + fx; s->f2F6 = 1; s->f2F4 = 0; }
+static inline void SetFog(Cam* c, float b) { Fog* fg = D_004FFBD4->fog; float fx = fg->x64; float fa = c->x60; int i = D_00538C60; char* base = gXLib; Slot* s = (Slot*)(base + i * 0x110); s->f2F0 = fa; s->f2E4 = b; s->f2EC = 12.0f + fx; s->f2F6 = 1; s->f2F4 = 0; }
 // 64-byte quadword copy (lq/sq pairs)
 static inline void QR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 
@@ -291,7 +291,7 @@ bool cGameCamera_CanSee(Cam* c, Tgt* t)
     SetTop(cXform_GetInverseMatrix(cGOBJ_GetXform_void(c)));
     D_00538C68 = 1;
     V p = t->GetPos();
-    if ((unsigned char)XLib_Inside(g_Video, &p)) {
+    if ((unsigned char)XLib_Inside(gXLib, &p)) {
         LosRes res;
         M m = c->node->Mtx();
         V eye = m.r3;
@@ -300,7 +300,7 @@ bool cGameCamera_CanSee(Cam* c, Tgt* t)
         eye += dir * 2.0f / len;
         {
             LosMsg msg(&res, eye, dir, t, 4);
-            cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Post(&msg);
+            cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName)->Post(&msg);
             if (!res.hit) vis = 1;
         }
     }
@@ -315,11 +315,11 @@ static inline void merge_flush_func_0017A1E0(void) {} /* merge_units */
 /* merge_units: begin func_0017A5D0 */
 #pragma push /* merge_units */
 int cGameCamera_RemoveCamera(int camera) {
-    return cGameSystem_RemoveCamera(g_Game, camera);
+    return cGameSystem_RemoveCamera(gGameSystem, camera);
 }
 
 int cGameCamera_PushCurrent(int camera) {
-    return cGameSystem_PushCamera(g_Game, camera);
+    return cGameSystem_PushCamera(gGameSystem, camera);
 }
 
 void* cGameCamera_GetGlobalOffset(char* self) {
@@ -2443,7 +2443,7 @@ static inline void merge_flush_func_0017DFF0(void) {} /* merge_units */
 
 /* cGameCamera_NextFrame: per-frame camera update: refresh its node, face along the node's forward row,
  * run the base logic and, while armed, ping every visible player that is not in state 4
- * (event D_004EE930 to the listener at +0xCE8, then a 15-frame cooldown). */
+ * (event cHumanSeenMsg_m_Name to the listener at +0xCE8, then a 15-frame cooldown). */
 
 struct V4_0017E1B0 { float x, y, z, w; } __attribute__((aligned(16)));
 struct M4_0017E1B0 { V4_0017E1B0 r0, r1, r2, r3; };
@@ -2488,8 +2488,8 @@ struct Cam_0017E1B0 {
 struct Msg { char* vt; char pad4[0x20]; void* target; unsigned char kind; char pad25[0x24 - 0x21 + 3]; };
 
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 float Libc_Atan2f(float y, float x);
 void cGOBJ_NextFrame(Cam_0017E1B0* c, float dt);
 Player* cNetObj_GetPlayer(int i);
@@ -2528,13 +2528,13 @@ static inline M4_0017E1B0* Xf(XNode_0017E1B0* n) { if (n->dirty) n->Update(); re
 static inline bool Standing(Cam_0017E1B0* o) { bool r = false; if (o->b2D && o->b2C) r = true; return r; }
 static inline bool Alive(Cam_0017E1B0* o) { bool r = false; if (Standing(o) && ((o->b2E != 0) ^ 1)) r = true; return r; }
 /* the bool temporary keeps retail's daddiu for the single-player 1 */
-static inline int DeadOk(void) { int r; if (g_IsMultiplayer) r = D_005721C0; else { bool on = true; r = on; } return r; }
+static inline int DeadOk(void) { int r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else { bool on = true; r = on; } return r; }
 
 struct EvMsg {
     char* vt; char pad4[0x1C]; unsigned char kind; char pad21[3]; void* target; char pad28[8];
-    EvMsg(void* t) { EvMsg* self = (EvMsg*)(int)this; cMessage_ctor_cMessageNameR(self, D_004EE930); self->vt = D_004DCF10; self->vt = D_004DA310; self->target = t; }
+    EvMsg(void* t) { EvMsg* self = (EvMsg*)(int)this; cMessage_ctor_cMessageNameR(self, cHumanSeenMsg_m_Name); self->vt = cNetMsg_vtable; self->vt = cHumanSeenMsg_vtable; self->target = t; }
     /* explicit teardown at the end of the send block (retail inlines it; a C++ dtor also emits a weak out-of-line copy) */
-    void Done() { vt = D_004DCF10; cMessage_dtor(this, 0); }
+    void Done() { vt = cNetMsg_vtable; cMessage_dtor(this, 0); }
 };
 
 void cGameCamera_NextFrame(Cam_0017E1B0* c, float dt)
@@ -2650,8 +2650,8 @@ struct Cam_17E3F0 {
 };
 
 extern "C" {
-extern char D_004DA470[], D_004DA580[], D_004DAD90[], D_004DAD70[], D_004DA440[], D_004DA410[], D_004DA3E0[], D_004DA2F0[];
-extern char g_IdentityMatrix[];
+extern char D_004DA470[], D_004DA580[], D_004DAD90[], D_004DAD70[], D_004DA440[], D_004DA410[], cSplinedMotion_Scalar_vtable[], D_004DA2F0[];
+extern char cMatrix_sUnitMatrix[];
 extern float D_004A3FC8;
 extern char D_0048A158[], D_0048A160[];
 extern signed char D_004E1D80;
@@ -2756,7 +2756,7 @@ extern "C" Cam_17E3F0* Camera_ConstructStream(Cam_17E3F0* self, Reader_17E3F0* r
     self->vtbl = D_004DA470;
     self->f60 = 0;
     self->f64 = 0;
-    cGOBJ_CreateXform(self, g_IdentityMatrix, 0);
+    cGOBJ_CreateXform(self, cMatrix_sUnitMatrix, 0);
     self->f30 = 0;
     self->vtbl = D_004DA580;
     {
@@ -2809,7 +2809,7 @@ extern "C" Cam_17E3F0* Camera_ConstructStream(Cam_17E3F0* self, Reader_17E3F0* r
     {
         char* p = self->mA90;
         cSplinedMotion_float_ctor_floatR_floatR(p, D_0048A158, D_0048A160);
-        *(char**)p = D_004DA3E0;
+        *(char**)p = cSplinedMotion_Scalar_vtable;
     }
     Pair_17E3F0 pl;
     IdentPl_17E3F0();
@@ -2896,9 +2896,9 @@ extern void cSplinedMotion_cVector_FixUpResultOfSplineEvaluation();
 extern void cSplinedMotion_float_dtor();
 extern void cCollisionSystem_cBox_dtor_void();
 extern void cSplinedMotion_float_TeleportByDelta();
-void * const D_004DA380[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_dtor, (void*)cSplinedMotion_float_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_UpdateSplinePoints, (void*)cSplinedMotion_float_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_float_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSplinedMotion_float_vtable[12] = { (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_dtor, (void*)cSplinedMotion_float_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_float_UpdateSplinePoints, (void*)cSplinedMotion_float_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_float_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
 void * const D_004DA3B0[12] = { (void*)0x0, (void*)0x0, (void*)cCollisionSystem_cBox_dtor_void, (void*)cSplinedMotion_cVector_TeleportByDelta, (void*)0x0, (void*)0x0, (void*)cSplinedMotion_cVector_UpdateSplinePoints, (void*)cSplinedMotion_cVector_FixUpResultOfSplineEvaluation, (void*)cSplinedMotion_cVector_UpdateVelocity, (void*)0x0, (void*)0x0, (void*)0x0 };
-extern char D_004DA3E0[];
+extern char cSplinedMotion_Scalar_vtable[];
 extern void cSplinedMotion_Scalar_dtor_void(void* p, int f);
 extern void operator_delete(void* p);
 typedef struct V_EB50 { void* vt; } V_EB50;
@@ -2916,9 +2916,9 @@ V_EB50* cCameraShake_dtor(V_EB50* self, short flag)
         if (m2)
             cSplinedMotion_Scalar_dtor_void(m2, -1);
         if (self) {
-            self->vt = D_004DA3E0;
+            self->vt = cSplinedMotion_Scalar_vtable;
             if (self)
-                self->vt = ((char*)D_004DA380);
+                self->vt = ((char*)cSplinedMotion_float_vtable);
         }
         if (flag > 0)
             operator_delete(self);

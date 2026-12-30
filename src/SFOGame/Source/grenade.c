@@ -179,8 +179,8 @@ struct Hit { int w[4]; };
 struct Actor { char pad[0x346B]; unsigned char b346B; };
 struct Eff { char pad[0x70]; V m70; char pad80[0x10]; V m90[4]; };
 extern "C" {
-extern char g_Game[];
-extern char g_LosCheckService[];
+extern char gGameSystem[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 extern signed char g_HeadNodeCode;
 void* cSystemContainer_GetSystem(void* a, void* b);
 int cSKM_GOBJ_GetSkeleton_void(Actor* a);
@@ -192,7 +192,7 @@ extern "C" bool cAreaEffect_GasCheck(Eff* self, Actor* actor)
     if (!actor->b346B) {
         Hit hit;
         Query q;
-        void* mgr = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+        void* mgr = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
         for (int i = 0; i < 5; i++) {
             V from;
             V pos;
@@ -278,8 +278,8 @@ struct WList;
 WList* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(WList*);
 extern float D_0048AFE8, D_0048AFE0, D_0048B000, D_0048B008, BlindDuration, BlindNVFactor;
 extern struct G78DC { int a; WList list; WList* L() { return details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&list); } } D_004F78DC;
-extern int g_HumanActorClassKey[];
-extern char g_ActorActionMsgClass[], D_004E0840[], g_Game[];
+extern int cHuman_mSubclassId[];
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cCharActionMsg_vtable[], gGameSystem[];
 int cHuman_IsInvulnerable(Actor_00259880*);
 void Actor_Ignite(Actor_00259880*, unsigned char, Actor_00259880*, unsigned char, int, float);
 void cHuman_SetDeaf(Actor_00259880*, int, float);
@@ -339,8 +339,8 @@ struct MsgB {
     __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor(this, 0); }
 };
 struct Msg6 : MsgB {
-    Msg6() : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = 6; sub = 0; }
-    __declspec(weak) __declspec(MSG_DTOR) ~Msg6() { vtable = D_004E0840; }
+    Msg6() : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = 6; sub = 0; }
+    __declspec(weak) __declspec(MSG_DTOR) ~Msg6() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 
 static inline V_00259880 Sub_00259880(const V_00259880& a0, const V_00259880& b0) {
@@ -365,7 +365,7 @@ static inline void Xf0(V_00259880* v, M* m) { Xform(v, m); }
 static inline void Dmg(Actor_00259880* a, Actor_00259880* o, int t, int k, float amt) { a->Damage(o, t, k, 0, 0, 0, amt); }
 static inline float Fabs(float x) { float r = 0.0f; __asm__ volatile("abs.s %0, %1" : "+f"(r) : "f"(x)); return r; }
 static inline unsigned char IsPlayer(Actor_00259880* a) { unsigned char r = 0; if (a->s58 && a->s58->Big()) r = 1; return r; }
-static inline int Cur() { int* p = g_HumanActorClassKey; return *p; }
+static inline int Cur() { int* p = cHuman_mSubclassId; return *p; }
 struct ActorI { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(c2) VPAD1(c3) virtual V_00259880 GetPos(); VPAD2(d) VPAD1(d2) virtual M GetMtx(); VPAD2(e)
     virtual void Damage(Actor_00259880* src, int a, int kind, int b, int c, int d, float amt); VPAD1(f) virtual int Cls(); };
 
@@ -430,7 +430,7 @@ extern "C" void cAreaEffect_NextFrame(Eff_00259880* self, float dt)
             if (a->b33A5) break;
             if (!cAreaEffect_GasCheck(self, a)) break;
             if (owner && IsPlayer(owner) && owner->b14 && !IsPlayer(a))
-                cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 6, 1);
+                cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 6, 1);
             a->Damage(owner, 1, 7, 0, 0, 0, 0.0f);
             break;
         case 5:
@@ -438,7 +438,7 @@ extern "C" void cAreaEffect_NextFrame(Eff_00259880* self, float dt)
             if (IsDown(((ActorI*)a)->Cls())) break;
             if (!cAreaEffect_GasCheck(self, a)) break;
             if (owner && IsPlayer(owner) && owner->b14 && !IsPlayer(a))
-                cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 4, 1);
+                cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 4, 1);
             { float one = 1.0f; Dmg(a, owner, 2, (signed char)self->def->kind, one); }
             break;
         case 6:
@@ -731,13 +731,13 @@ extern "C" {
 
 
 
-extern char D_004D9200[];
-extern char g_IdentityMatrix[];
+extern char cPointLight_vtable[];
+extern char cMatrix_sUnitMatrix[];
 
 
 
 
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern float D_0048B010;
 extern float D_0048B018;
 extern signed char D_004F8050;
@@ -779,8 +779,8 @@ struct PointLight : Light {
     void* operator new(unsigned int, void* p) { return p; }
 };
 
-inline PointLight::PointLight(const RGB& c, AE** s, float in, float out) { cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(this, 4, tRGBA_ctor_tRGBR_float(&RGBA(), &c, 0.0f), &(*s)->loc, 3); vt = D_004D9200; LightEffect_SetInner(this, in); LightEffect_SetOuter(this, out); }
-static inline Light* NewLight(AE** ps) { return new (cLightMan_AddLight(g_LightMgr, 4)) PointLight(RGB(1.0f, 1.0f, 1.0f), ps, D_0048B018, D_0048B010); }
+inline PointLight::PointLight(const RGB& c, AE** s, float in, float out) { cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(this, 4, tRGBA_ctor_tRGBR_float(&RGBA(), &c, 0.0f), &(*s)->loc, 3); vt = cPointLight_vtable; LightEffect_SetInner(this, in); LightEffect_SetOuter(this, out); }
+static inline Light* NewLight(AE** ps) { return new (cLightMan_AddLight(gLightMan, 4)) PointLight(RGB(1.0f, 1.0f, 1.0f), ps, D_0048B018, D_0048B010); }
 static inline Light* NewLight2(AE** ps) { return NewLight(ps); }
 static inline Light* NewLight3(AE** ps) { return NewLight2(ps); }
 static inline Light* NewLight4(AE** ps) { return NewLight3(ps); }
@@ -810,7 +810,7 @@ AE* cAreaEffect_ctor(AE* self, Owner* thrower, V_0025A2D0* loc, Def_0025A2D0* en
         M4P mat;
         UM(&mat);
         mat.r3 = *loc;
-        self->CreateXform(g_IdentityMatrix, 0);
+        self->CreateXform(cMatrix_sUnitMatrix, 0);
         self->xform->SetMatrix(mat);
         self->Activate(1);
         nGobjManager_AddGOBJ(self);
@@ -825,7 +825,7 @@ AE* cAreaEffect_ctor(AE* self, Owner* thrower, V_0025A2D0* loc, Def_0025A2D0* en
         {
             unsigned char k = self->entry->kind;
             if (k == 5 || k == 6 || k == 7) {
-                Los* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                Los* los = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                 if (!D_004F8050) {
                     D_004F8060[0].x = 0.0f; D_004F8060[0].y = 1.0f; D_004F8060[0].z = 0.0f; D_004F8060[0].w = 0.0f;
                     D_004F8060[1].x = 0.0f; D_004F8060[1].y = -1.0f; D_004F8060[1].z = 0.0f; D_004F8060[1].w = 0.0f;
@@ -1015,7 +1015,7 @@ static inline void merge_flush_func_0025AC00(void) {} /* merge_units */
 #include "grenade_types.h"
 
 
-extern char D_005716C0[];   /* default resource */
+extern char emptyBox[];   /* default resource */
 
 /* Vtable slot +0x88: resource for the projectile, or the default one. */
 char* cGrenade_GetBBox(Grenade* self) {
@@ -1024,7 +1024,7 @@ char* cGrenade_GetBBox(Grenade* self) {
     if (res != 0) {
         return res + 992;
     }
-    return D_005716C0;
+    return emptyBox;
 }
 static inline void merge_flush_func_0025AC20(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1333,10 +1333,10 @@ extern float D_0048AF48;
 extern float D_0048AF58;
 extern float D_0048AF20;
 extern float D_0048AFA0;
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
-extern char D_004EE5C0[];
-extern char D_004D92A0[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
+extern char cAISoundSystem_name[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 extern char D_004DAE30[];
 extern char D_004A7C88[];
 extern char D_004A7C98[];
@@ -1427,14 +1427,14 @@ struct AiMsg {
     void* vt; char d[0x4C];
     AiMsg(float a, float b, int* id, V_0025AD80* pos, signed char k) { cAISoundSystemGOBJPositionMessage_ctor(this, a, b, id, pos, k); }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = nMSGGAME_cAISoundSystemMessage_vtable; cMessage_dtor(this, 0); }
 };
 
 struct FireMsg {
     void* vt; char d[0x34];
     FireMsg(int* id, int act, float a, float b) { int* i = id; cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(this, i, act, a, b); }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~FireMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~FireMsg() { vt = nMSGGAME_cAISoundSystemMessage_vtable; cMessage_dtor(this, 0); }
 };
 
 struct LosMsg {
@@ -1452,8 +1452,8 @@ struct LosMsg {
     {
         LosMsg* m = this;
         const V_0025AD80* fp = &f;
-        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-        m->vtable = D_004D9180;
+        cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+        m->vtable = cLosRequestMessage_vtable;
         m->x24 = 0;
         m->x28 = 0;
         m->res = r;
@@ -1474,10 +1474,10 @@ struct AreaEffect {
     static void* operator new(unsigned int sz, int line)
     {
         void* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, sz, D_004A7C88, line);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         return p;
     }
@@ -1569,7 +1569,7 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
         }
         LosRes res;
         LosMsg msg(&res, s->prev, D, s);
-        cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Post(&msg);
+        cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName)->Post(&msg);
         hit = res.hit;
         if (hit) {
             s->stuck = 0;
@@ -1630,14 +1630,14 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
                     s->prev.Set(P0 - D);
                     Integrate(s, ratio, dt2, inv);
                     if (s->age > 0.5f) {
-                        Svc* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+                        Svc* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
                         FireMsg(&s->serial, 5, 1.0f, 15.0f).Send(svc);
                         SoundRequest req;
                         SoundEventP ev;
                         cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, s->rec->snd, 0, 0);
                         cPlaySoundMsg_ctor_cSndFxR(&ev, &req, s);
                         ev.kind = 1;
-                        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+                        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
                         s->age = 0.0f;
                         ev.vtable = D_004DAE30;
                         cFileMan_dtor(&ev.req.b, -1);
@@ -1672,7 +1672,7 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
             struct XNode_0025AD80* xn = s->XNode_0025AD80;
             xn->SetMatrix(MMul(nm, r));
         }
-        msg.vtable = D_004D9180;
+        msg.vtable = cLosRequestMessage_vtable;
         cMessage_dtor(&msg, 0);
     }
     if (!sticky) {
@@ -1703,7 +1703,7 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
             }
         }
         if (HGet(&s->owner)) {
-            Svc* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+            Svc* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
             int* id = &HGet(&s->owner)->serial;
             float one = 1.0f;
             AiMsg(one, s->rec->noise, id, &ident.r3, 4).Send(svc);
@@ -1740,7 +1740,7 @@ extern "C" void cGrenade_NextFrame(Projectile* s, float dt)
         cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, name, 0, 0);
         cPlaySoundMsg_ctor_cSndFxR(&ev, &req, s);
         ev.kind = 1;
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
         nGobjManager_RemoveGOBJ(s);
         cSystem_ActualScheduleDelete(s, D_0048AF28);
         s->retired = 1;
@@ -1811,9 +1811,9 @@ typedef struct G_2A20 {
     int f10; int pad14[4]; int f24; int f28; int pad2C[3]; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G_2A20;
 extern G_2A20 D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 #if 0 /* merge_units */
 extern VList D_004F8000;
 #endif /* merge_units */
@@ -1873,14 +1873,14 @@ void cGrenade_RenderArc(void);
 #define D_0053923C (D_00539210.f3C)
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
-#define RS_2A20 ((Rs_2A20*)g_Video)
+#define RS_2A20 ((Rs_2A20*)gXLib)
 
 static inline unsigned char Prim_2A20(void) { if (g_DrawMode & 1) return 3; return 2; }
 static inline int Mode_2A20(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
 static inline void Emit_2A20(V_0025C650* pos, tRGBA* col)
 {
     Ent_2A20* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_2A20->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], col);
@@ -1897,7 +1897,7 @@ extern "C" void cGrenade_RenderArc(void)
     saved = g_DrawMode;
     cnt = D_004F8000.count;
     g_DrawMode = 0;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     D_00539238 = Prim_2A20();
     D_0053923C = Mode_2A20();
     D_00539228 = 0;
@@ -1909,7 +1909,7 @@ extern "C" void cGrenade_RenderArc(void)
         e->c30 += D_00539224;
         e->c34 += D_00539224;
     }
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
     step = (D_0048AFC8 - D_0048AFD0) / cnt;
     for (i = 0; i < cnt; i++) {
@@ -1920,7 +1920,7 @@ extern "C" void cGrenade_RenderArc(void)
         Emit_2A20(&p, &arcCol);
         arcCol.a -= step;
     }
-    XLib_DrawStrip(g_Video);
+    XLib_DrawStrip(gXLib);
     g_DrawMode = saved;
     std_vector_deleter_cVector_clear(&D_004F8000);
 }
@@ -2421,12 +2421,12 @@ extern void cGOBJ_Load();
 extern void cGOBJ_Init();
 extern void cGOBJ_ProcessMessage();
 extern void cGOBJ_HandleMessage();
-extern void * const D_004DC6C0[];
+extern void * const cGrenade_vtable[];
 extern void* cGOBJ_dtor(void* p, short flag);
 extern void operator_delete(void* p);
 D2_Proj* cGrenade_dtor(D2_Proj* p, short flag) {
     if (p != 0) {
-        p->vt = ((char*)D_004DC6C0);
+        p->vt = ((char*)cGrenade_vtable);
         cGOBJ_dtor(p, 0);
         if (flag > 0) {
             operator_delete(p);
@@ -2434,7 +2434,7 @@ D2_Proj* cGrenade_dtor(D2_Proj* p, short flag) {
     }
     return p;
 }
-void * const D_004DC6C0[68] = { (void*)0x0, (void*)0x0, (void*)cGrenade_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cGrenade_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGrenade_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGrenade_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+void * const cGrenade_vtable[68] = { (void*)0x0, (void*)0x0, (void*)cGrenade_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cGrenade_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGrenade_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGrenade_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
 static inline void merge_flush_func_0025D3D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025D3D0 */
@@ -2619,7 +2619,7 @@ ProjC* cGrenade_ctor(ProjC* self, POwnerC* owner, M4P_0025D4B0* mtx, PTypeC* rec
     tag = 0;
     nGobjManager_GetNextId(&id, 245);
     cGOBJ_ctor(self, &id, 3, &tag);
-    *(char**)self = ((char*)D_004DC6C0);
+    *(char**)self = ((char*)cGrenade_vtable);
     mass = D_0048AF30;
     cVector_ctor_cVectorR(&self->pos, cVector_ctor_float_float_float_float(&V_0025D4B0(), 0.0f, 0.0f, 0.0f, 1.0f));
     cVector_ctor_cVectorR(&self->prev, cVector_ctor_float_float_float_float(&V_0025D4B0(), 0.0f, 0.0f, 0.0f, 1.0f));
@@ -2657,7 +2657,7 @@ ProjC* cGrenade_ctor(ProjC* self, POwnerC* owner, M4P_0025D4B0* mtx, PTypeC* rec
             int none;
             self->ownerId = *(owner ? &owner->serial : (none = -1, &none));
         }
-        self->SetName(g_IdentityMatrix, 0);
+        self->SetName(cMatrix_sUnitMatrix, 0);
         self->node->SetMatrix(m);
         self->Activate(1);
         nGobjManager_AddGOBJ(self);

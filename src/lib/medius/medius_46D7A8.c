@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D98[];
-extern char D_00497D9C[];
+extern char VersionServerCallbackFunctionPtr[];
+extern char GetMyIPCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetMyIPResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D9C;
+    v0 = *(int*)(char*)GetMyIPCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D7C4;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackVersionServerResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D98;
+    v0 = *(int*)(char*)VersionServerCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D7FC;
     v0 = ((int (*)(void))v0)();

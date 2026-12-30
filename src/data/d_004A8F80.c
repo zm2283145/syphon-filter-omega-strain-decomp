@@ -20,9 +20,9 @@ char D_004A9070[16] = "AddHudObjective";
 
 char D_004A9080[24] = "RemoveHudObjective";
 
-float D_004A9098[2] = { 0.0f, 0.0f };
+float BulletSplashSize[2] = { 0.0f, 0.0f };
 
-float D_004A90A0[1] = { 0.0f };
+float cBullet_sUvSets[1] = { 0.0f };
 
 int D_004A90A4[1] = { 0 };
 

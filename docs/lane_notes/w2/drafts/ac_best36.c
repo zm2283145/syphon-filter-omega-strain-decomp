@@ -152,19 +152,19 @@ struct XLib {
 
 extern "C" {
 extern u32* D_005381C8;
-extern char D_00537F80[];
-extern char D_00538080[];
+extern char gDmaMan[];
+extern char gVU1Man[];
 extern int D_00537E50;
 extern W4 D_00537F30;
 extern W4 D_00537E70[];
 extern int D_00554F04;
 extern int D_00554F00;
 extern int* D_00554EFC;
-extern ShadowMan D_00543790;
+extern ShadowMan gShadowMan;
 extern V D_00537D90;
 extern u_long128 D_00493330;
 extern IV D_005381D0;
-extern U64 D_004BC1B0;
+extern U64 XLib_alphaBlendModes;
 u32* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(void*, int, int, int, int);
 U64* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void*, int, int, int, int, int);
 void cDmaMan_EndChain_int_ulongP(void*, int, void*);
@@ -328,7 +328,7 @@ static inline void RestoreFrameEnv(XLib* c)
 }
 static inline void SendGSRegs(tGSReg* regs, int n)
 {
-    U64* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 4, 0, 1);
+    U64* p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 4, 0, 1);
     *p++ = 0x11000000 | ((U64)0x50000003 << 32);
     *p++ = 0x8002 | ((U64)0x10000000 << 32);
     *p++ = 0xE;
@@ -350,7 +350,7 @@ static inline void FlushContext(XLib* self)
     }
     n = 9;
     if (self->activeTID != -1) n += 2;
-    p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, n + 2, 0, 1);
+    p = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, n + 2, 0, 1);
     *p++ = 0x11000000;
     *p++ = 0x300002E | ((U64)0x20001E9 << 32);
     *p++ = 0x1000404 | ((U64)(u32)((n + 1) | 0x50000000) << 32);
@@ -364,7 +364,7 @@ static inline void FlushContext(XLib* self)
     *p++ = 0x47;
     *p++ = self->colClamp;
     *p++ = 0x46;
-    if (self->alphaReg == D_004BC1B0) {
+    if (self->alphaReg == XLib_alphaBlendModes) {
         *p++ = (long long)self->fogR | ((long long)self->fogG << 8) | ((long long)self->fogB << 16);
     } else {
         *p++ = 0;
@@ -385,7 +385,7 @@ static inline void FlushContext(XLib* self)
         *p++ = 0x14;
         self->activeTID = -1;
     }
-    cDmaMan_EndChain_int(D_00537F80, 1);
+    cDmaMan_EndChain_int(gDmaMan, 1);
 }
 
 extern "C" void XLib_ApplyContext(XLib* self, u32 flags)
@@ -412,7 +412,7 @@ extern "C" void XLib_ApplyContext(XLib* self, u32 flags)
     drawParms = 0;
     matUsed = 0;
     lqwc = 0;
-    D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
+    D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 0);
     Add32V(0x11000000);
     Add32(0);
     if (flags & 0x40000) {
@@ -436,12 +436,12 @@ extern "C" void XLib_ApplyContext(XLib* self, u32 flags)
     }
     if (D_00554F04) {
         vu1Addr = 0xF;
-        AddV4_9(vu1Addr, &D_00543790.lightDir);
+        AddV4_9(vu1Addr, &gShadowMan.lightDir);
         vu1Addr++;
         xForm = ((XFHolder*)D_00554EFC[0])->xf;
         count = D_00554F04;
         for (s = 0; s < count; s++) {
-            shadow = &D_00543790.shadows[D_00554EFC[D_00554F00 + s + 1]];
+            shadow = &gShadowMan.shadows[D_00554EFC[D_00554F00 + s + 1]];
             if (xForm) {
                 Mul44(&xFormMat, &shadow->smat, xForm->GetMatrix());
                 matUsed = &xFormMat;
@@ -509,7 +509,7 @@ extern "C" void XLib_ApplyContext(XLib* self, u32 flags)
     drawParmsVec.w = 0;
     AddV4_9(0, &drawParmsVec);
     while ((u32)D_005381C8 & 0xF) Add32(0);
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, D_005381C8);
     self->tme = (flags & 1) != 0;
     self->fge = (flags & 0x80) != 0;
     self->aa1 = (flags & 0x200) != 0;
@@ -551,6 +551,6 @@ extern "C" void XLib_ApplyContext(XLib* self, u32 flags)
         }
     }
     FlushContext(self);
-    cVU1Man_SetView(D_00538080);
+    cVU1Man_SetView(gVU1Man);
     self->lastContext = flags;
 }

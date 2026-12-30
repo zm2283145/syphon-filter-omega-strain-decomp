@@ -348,11 +348,11 @@ int audioDecCreate(T6ED0* t, int a, int b, unsigned char kind)
 
 /* merge_units: begin func_003F6F90 */
 #pragma push /* merge_units */
-extern int D_0055C210;
+extern int isCountVblank;
 
 /* Clears the display flag. */
 void endDisplay(void) {
-    D_0055C210 = 0;
+    isCountVblank = 0;
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_003F6F90 */

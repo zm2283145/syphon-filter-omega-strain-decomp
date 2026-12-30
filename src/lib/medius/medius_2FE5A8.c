@@ -7,8 +7,8 @@
 /* merge_units: begin func_002FE5A8 */
 typedef struct S2FE5A8 { char p[0x3C]; void *h3C; char q[0x38]; void *conn[2]; } S2FE5A8;
 extern unsigned char D_004908EC;
-extern unsigned short D_004908F0;
-extern S2FE5A8 **D_004908F4;
+extern unsigned short gnConnectionArraySize;
+extern S2FE5A8 **gapConnections;
 extern int rt_circ_buf_destroy(void *);
 extern int rt_memory_free(void *);
 extern void *memset(void *, int, unsigned int);
@@ -18,20 +18,20 @@ int rt_msg_client_free_connection_index(unsigned short id)
     unsigned int i;
     char *e;
     if (D_004908EC != 1) return 5;
-    if (id >= D_004908F0) return 2;
-    if (D_004908F4[id] != 0) {
+    if (id >= gnConnectionArraySize) return 2;
+    if (gapConnections[id] != 0) {
         for (i = 0; i < 2; i++) {
-            e = ((struct { char pad[0x70]; char *arr[2]; } *)((char *)D_004908F4[id] + 8))->arr[i];
+            e = ((struct { char pad[0x70]; char *arr[2]; } *)((char *)gapConnections[id] + 8))->arr[i];
             if (e) {
                 rt_circ_buf_destroy(e + 0x50);
-                rt_circ_buf_destroy(((struct { char pad[0x70]; char *arr[2]; } *)((char *)D_004908F4[id] + 8))->arr[i] + 0x68);
-                rt_memory_free(&D_004908F4[id]->conn[i]);
+                rt_circ_buf_destroy(((struct { char pad[0x70]; char *arr[2]; } *)((char *)gapConnections[id] + 8))->arr[i] + 0x68);
+                rt_memory_free(&gapConnections[id]->conn[i]);
             }
         }
-        if (D_004908F4[id]->h3C) rt_memory_free(&D_004908F4[id]->h3C);
-        memset(D_004908F4[id], 0, 0x98);
-        rt_memory_free(&D_004908F4[id]);
-        D_004908F4[id] = 0;
+        if (gapConnections[id]->h3C) rt_memory_free(&gapConnections[id]->h3C);
+        memset(gapConnections[id], 0, 0x98);
+        rt_memory_free(&gapConnections[id]);
+        gapConnections[id] = 0;
     }
     KM_Destroy(id);
     return 0;

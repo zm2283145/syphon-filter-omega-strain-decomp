@@ -47,7 +47,7 @@ statement of the pixenv/fog window), m/cc.sh (micro harness). Lab = build/agents
   earlier 0x37B6B0, 3048 B) vs retail 4356 B.
 - Retail adds code the prototypes lack: two extra owner virtual calls (vtable +0xE4) at the start (center/size), a loop over
   the definition's children (count at def+0x180, 0xE0-byte entries at +0x190) calling GetEffectID__15cParticleSystemCFRC1
-  (D_0053B540) and cLList_cParticleDefinitionPtr_opIndex (D_0053B544), particleCount/6 via 0x2AAAAAAB, Libc_Atan2f x2 and
+  (gParticleSystem) and cLList_cParticleDefinitionPtr_opIndex (D_0053B544), particleCount/6 via 0x2AAAAAAB, Libc_Atan2f x2 and
   Libc_Tanf (FOV clamp to +-pi/2 with min.s/max.s), and 8 indirect calls total (proto 3). The rand/wind/AddChild core
   is still recognisable but reordered (retail 4 rand, wind x2, AddChild, 3 rand; proto 3+1 rand, wind x2, 2 rand, AddChild,
   4 rand). cParticleBox grew: definition at 0x100, owner at 0x104, floats at 0x110/0x120/0x124 (proto 0xF0/0xF4/...).

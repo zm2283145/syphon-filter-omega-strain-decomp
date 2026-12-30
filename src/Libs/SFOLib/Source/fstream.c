@@ -21,7 +21,7 @@ struct PredA6 { CmpA6 cmp; ReqA6** pp; PredA6(const CmpA6& c, ReqA6** p) : cmp(c
 
 extern "C" {
 extern char D_004BE010[];
-extern int g_FrameCounter;
+extern int nDevices_mFrameTicks;
 int cMemMan_Deallocate(int a, void* p, char* file, int line);
 #if 0 /* merge_units */
 void std_list_deleter_voidPtr_begin_void(RawA6*, LdrA6*);
@@ -87,7 +87,7 @@ extern "C" void cFileStreamMan_FlushAllStreamData(LdrA6* ldr, int force)
         bool done;
         r = n->data;
         done = false;
-        if ((ReqSubA6(r) ? ReqSubA6(r)->n4 : 0) && r->state == 5 && (force || (!force && g_FrameCounter - r->frame > 2))) {
+        if ((ReqSubA6(r) ? ReqSubA6(r)->n4 : 0) && r->state == 5 && (force || (!force && nDevices_mFrameTicks - r->frame > 2))) {
             if (!ldr->cur || (ldr->cur && ReqSubA6(ldr->cur) != ReqSubA6(r)))
                 cFSData_FreeStream(r, 1);
             done = true;
@@ -293,7 +293,7 @@ static inline PredAA MakePredAA(ReqAA** p) { CmpAA c; return PredAA(c, p); }
 static inline void MarkAA(ReqAA* r)
 {
     r->state = RS_5;
-    r->frame = g_FrameCounter;
+    r->frame = nDevices_mFrameTicks;
 }
 static inline void SetupAA(ReqAA* r, char* name, void* cb, int user)
 {
@@ -524,10 +524,10 @@ extern "C" int cFileStreamMan_StreamRequest(Loader_EAE60* ldr, char* name, void 
     }
     if (!req) {
         Req_EAE60* n;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         n = (Req_EAE60*)cMemMan_Allocate(0, 0x18, (char*)&D_004BE010, 0x24D);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (n) {
             n->cb = 0;
@@ -799,7 +799,7 @@ extern "C" int cFileStreamMan_Process(LdrB3* ldr)
         st = c->state;
         if (st == RS2) {
             c->state = RS5;
-            c->frame = g_FrameCounter;
+            c->frame = nDevices_mFrameTicks;
         } else if (st == RS4) {
             c->state = RS0;
             SubFreeB3(ReqSubB3(c));

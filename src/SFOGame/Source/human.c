@@ -81,9 +81,9 @@ static inline void merge_flush_func_00184BE0(void) {} /* merge_units */
 /* merge_units: begin func_00184BF0 */
 #pragma push /* merge_units */
 typedef struct T_184BF0 { char pad[0x4C]; unsigned char ok; char pad4D[3]; } T_184BF0;
-extern T_184BF0 SecondaryStateTable[];
+extern T_184BF0 nHumanIk_cHumanIkRoutine_modeList[];
 typedef struct P_184BF0 { char pad[0x310]; unsigned char a; unsigned char b; } P_184BF0;
-typedef struct O_184BF0 { char pad[0x3314]; P_184BF0* p; } O_184BF0;static inline T_184BF0* Get_184BF0(int i) { return &SecondaryStateTable[i]; }
+typedef struct O_184BF0 { char pad[0x3314]; P_184BF0* p; } O_184BF0;static inline T_184BF0* Get_184BF0(int i) { return &nHumanIk_cHumanIkRoutine_modeList[i]; }
 int cHuman_IsAimed(O_184BF0* o) { P_184BF0* p = o->p; if (p) { return Get_184BF0(p->a)->ok != 0 && Get_184BF0(p->b)->ok != 0; } return 0; }
 static inline void merge_flush_func_00184BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -219,12 +219,12 @@ extern void cNetShockMsg_Pack();
 extern void cNetShockMsg_v05();
 extern void cNetMsg_Pack();
 void * const D_004DA9F0[8] = { (void*)0x0, (void*)0x0, (void*)cNetShockMsg_dtor, (void*)cNetShockMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetShockMsg_Pack, (void*)cNetShockMsg_v05 };
-extern char D_004DCF10[];
-extern char D_004F12D0[];
-extern char g_Game[];
-extern char g_ActorActionMsgClass[];
+extern char cNetMsg_vtable[];
+extern char nGameSndFx_SND_G_TASER_BUZZ[];
+extern char gGameSystem[];
+extern char nMSGLIB_cCharActionMsg_mName[];
 extern char D_004E01E0[];
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 extern char D_004DAE30[];
 extern int D_0048A308;
 #if 0 /* merge_units */
@@ -257,14 +257,14 @@ void cHuman_Shock(Pt1StActor* a, char flag, int notify, float time, float arg)
             m.flag = flag;
             m.time = time;
             QueueMessage_cMessageR_cSystemP_int(&m, a, 0);
-            m.vt = D_004DCF10;
+            m.vt = cNetMsg_vtable;
             cMessage_dtor(&m, 0);
         }
         cHuman_SetParticleEffect(a, 2, 1, 1.0f);
-        cPlaySoundMsg_ctor_cSndFxR(&snd, D_004F12D0, a);
+        cPlaySoundMsg_ctor_cSndFxR(&snd, nGameSndFx_SND_G_TASER_BUZZ, a);
         snd.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
-        cMessage_ctor_cMessageNameR(&sm, g_ActorActionMsgClass);
+        QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
+        cMessage_ctor_cMessageNameR(&sm, nMSGLIB_cCharActionMsg_mName);
         sm.state = 7;
         sm.sub = 2;
         sm.vt = D_004E01E0;
@@ -274,7 +274,7 @@ void cHuman_Shock(Pt1StActor* a, char flag, int notify, float time, float arg)
         a->shockTime = 0.0f;
         a->shockMax = time;
         a->shockFlag = flag;
-        sm.vt = D_004E0840;
+        sm.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&sm, 0);
         snd.vt = D_004DAE30;
         cFileMan_dtor(&snd.s114, -1);
@@ -301,7 +301,7 @@ static inline void merge_flush_func_00184CE0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Int_dtor, D_004E01E0, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_Int_dtor, D_004E01E0, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00184EB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00184EB0 */
@@ -311,7 +311,7 @@ static inline void merge_flush_func_00184EB0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cNetShockMsg_dtor, D_004DA9F0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetShockMsg_dtor, D_004DA9F0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00184F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00184F20 */
@@ -365,7 +365,7 @@ void Actor_OnShockMessage(void* target)
     cNetMsg_GetFloat_floatR(&m.a);
     cNetMsg_GetFloat_floatR(&m.b);
     if (target && cGOBJ_CheckSubclassID(target, cHuman_SubclassId())) cHuman_Shock(target, m.on, m.a, m.b, 0);
-    m.vt = D_004DCF10;
+    m.vt = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 #undef cHuman_SubclassId /* merge_units */
@@ -384,14 +384,14 @@ static inline void merge_flush_func_00184F90(void) {} /* merge_units */
 
 
 
-extern char g_HumanActorClassKey[];
+extern char cHuman_mSubclassId[];
 
 int cGOBJ_CheckSubclassID(char* self, int* key) {
     return *(int*)(self + 76) == *key;
 }
 
 void* cHuman_SubclassId(void) {
-    return g_HumanActorClassKey;
+    return cHuman_mSubclassId;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00185060(void) {} /* merge_units */
@@ -400,12 +400,12 @@ static inline void merge_flush_func_00185060(void) {} /* merge_units */
 
 /* merge_units: begin func_00185090 */
 #pragma push /* merge_units */
-extern unsigned char* D_005061D0; /* network read cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network read cursor */
 
 static inline short read16(void)
 {
-    unsigned char lo = *D_005061D0++;
-    unsigned char hi = *D_005061D0++;
+    unsigned char lo = *cNetMsg_sBuffPtr++;
+    unsigned char hi = *cNetMsg_sBuffPtr++;
     return lo + (hi << 8);
 }
 
@@ -440,10 +440,10 @@ int QueueMessage_cMessageR_cSystemP_int(Msg_5140*, void*, int);
 Hum_5140* cGOBJ_SOBJ_convert(int);
 
 #if 0 /* merge_units */
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 #endif /* merge_units */
-extern char g_HumanActorClassKey []; /* merge_units */
-#define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+extern char cHuman_mSubclassId []; /* merge_units */
+#define cHuman_mSubclassId (*(int*)&cHuman_mSubclassId) /* merge_units */
 
 
 
@@ -452,11 +452,11 @@ extern char g_HumanActorClassKey []; /* merge_units */
 
 extern char D_004DA9D0[];
 extern char D_004EEE98[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 static inline void Set_5140(Hum_5140* self, unsigned char value, int silent) { extern int cMessage_ctor_cMessageNameR(Msg_5140*, void*); extern int QueueMessage_cMessageR_cSystemP_int(Msg_5140*, void*, int); /* merge_units */
     Msg_5140 msg;
     self->value = value;
-    if (g_IsMultiplayer && !silent) {
+    if (cDME_m_bIsMultiplayer && !silent) {
         cMessage_ctor_cMessageNameR(&msg, D_004EEE98);
         msg.vtable = D_004DA9D0;
         msg.extra = 1;
@@ -464,7 +464,7 @@ static inline void Set_5140(Hum_5140* self, unsigned char value, int silent) { e
         msg.size = 0x40;
         msg.value = value;
         QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -477,11 +477,11 @@ unsigned char v;
 Hum_5140* g;
     v = args[1] != 0;
     g = cGOBJ_SOBJ_convert(args[0]);
-    if (g && g->classKey == g_HumanActorClassKey) { s = g; Set_5140(s, v, 0); }
+    if (g && g->classKey == cHuman_mSubclassId) { s = g; Set_5140(s, v, 0); }
     return 0;
 }
 #pragma pop
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 static inline void merge_flush_func_00185140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00185140 */

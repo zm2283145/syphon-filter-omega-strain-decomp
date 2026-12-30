@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D7C[];
-extern char D_00497D80[];
+extern char AddToIgnoreListCallbackFunctionPtr[];
+extern char RemoveFromIgnoreListCallbackFunctionPtr[];
 
 int MediusUniqueCallbackAddToIgnoreListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D7C;
+    v0 = *(int*)(char*)AddToIgnoreListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D0B4;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackRemoveFromIgnoreListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D80;
+    v0 = *(int*)(char*)RemoveFromIgnoreListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D0EC;
     v0 = ((int (*)(void))v0)();

@@ -5,13 +5,13 @@
  */
 
 /* merge_units: begin medius_4688D8 */
-unsigned int D_00497CD0[5] = { 0x0, 0x0, 0x0, 0x0, 0x0 };
+unsigned int CurrentSessionKey[5] = { 0x0, 0x0, 0x0, 0x0, 0x0 };
 extern unsigned int strlen(const char *);
 extern char *strncpy(char *, const char *, unsigned int);
 int MediusGetMySessionKey(char *dst)
 {
-    if (((char*)D_00497CD0)[0] == 0) return -0xB;
-    strncpy(dst, ((char*)D_00497CD0), strlen(((char*)D_00497CD0)) + 1);
+    if (((char*)CurrentSessionKey)[0] == 0) return -0xB;
+    strncpy(dst, ((char*)CurrentSessionKey), strlen(((char*)CurrentSessionKey)) + 1);
     return 0;
 }
 /* merge_units: end medius_4688D8 */
@@ -19,13 +19,13 @@ int MediusGetMySessionKey(char *dst)
 /* merge_units: begin func_00468938 */
 extern void *memset(void *, int, unsigned int);
 #if 0 /* merge_units */
-extern char D_00497CD0[];
+extern char CurrentSessionKey[];
 #endif /* merge_units */
-#define D_00497CD0 ((char*)&D_00497CD0) /* merge_units */
+#define CurrentSessionKey ((char*)&CurrentSessionKey) /* merge_units */
 
 
-extern short D_00497CC0;
-extern int D_00497CC4;
+extern short GlobalInitFlag;
+extern int MyConnectionIndex;
 #if 0 /* merge_units */
 extern void MediusDisconnect(void);
 #endif /* merge_units */
@@ -34,14 +34,14 @@ int MediusDisconnect(); /* merge_units */
 extern int NetClose(void);
 int MediusClose(void)
 {
-    memset(D_00497CD0, 0, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 >= 0) MediusDisconnect();
+    memset(CurrentSessionKey, 0, 0x11);
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex >= 0) MediusDisconnect();
     if (NetClose()) return -4;
-    D_00497CC0 = 0;
+    GlobalInitFlag = 0;
     return 0;
 }
-#undef D_00497CD0 /* merge_units */
+#undef CurrentSessionKey /* merge_units */
 /* merge_units: end func_00468938 */
 
 /* merge_units: begin func_004689B0 */
@@ -56,9 +56,9 @@ int memset(int , int, int);
 
 
 #if 0 /* merge_units */
-extern int D_00497CD0;
+extern int CurrentSessionKey;
 #endif /* merge_units */
-#define D_00497CD0 (*(int*)&D_00497CD0) /* merge_units */
+#define CurrentSessionKey (*(int*)&CurrentSessionKey) /* merge_units */
 
 
 
@@ -66,13 +66,13 @@ extern int D_00497CD0;
 int MediusCloseBare(void) {
     int var_v0;
 
-    memset(&D_00497CD0, 0, 0x11);
-    if (!(D_00497CC0 == 1)) return -0xF;
-    D_00497CC0 = 0;
+    memset(&CurrentSessionKey, 0, 0x11);
+    if (!(GlobalInitFlag == 1)) return -0xF;
+    GlobalInitFlag = 0;
     return 0;
 }
 #undef memset /* merge_units */
-#undef D_00497CD0 /* merge_units */
+#undef CurrentSessionKey /* merge_units */
 /* merge_units: end func_004689B0 */
 
 /* merge_units: begin func_004689F8 */
@@ -101,7 +101,7 @@ typedef struct ConnParam {
 } ConnParam;
 typedef struct ConnResult { int pad[2]; int id; int pad2; } ConnResult;
 typedef struct ConnOut { int id; int err; } ConnOut;
-extern int D_00497CF0;
+extern int LastDMENetError;
 void NetSetDefaultConnectParams(ConnParam*);
 int NetConnect(ConnParam*, ConnResult*);
 void MediusSetClientConnectCallback(int);
@@ -114,12 +114,12 @@ int MediusConnect(ConnReq* req, ConnOut* out)
     ConnResult r;
     int ret;
 
-    if (D_00497CC0 != 1) {
+    if (GlobalInitFlag != 1) {
         out->err = -15;
         out->id = -1;
         return -15;
     }
-    if (D_00497CC4 >= 0) {
+    if (MyConnectionIndex >= 0) {
         out->err = -17;
         out->id = -1;
         return -17;
@@ -138,13 +138,13 @@ int MediusConnect(ConnReq* req, ConnOut* out)
     p.b = req->b;
     ret = NetConnect(&p, &r);
     if (ret) {
-        D_00497CF0 = ret;
+        LastDMENetError = ret;
         out->id = r.id;
         out->err = -2;
         MediusClearClientConnectCallback(-2, ret);
         return -2;
     }
-    if (!req->cb) D_00497CC4 = r.id;
+    if (!req->cb) MyConnectionIndex = r.id;
     out->id = r.id;
     out->err = 0;
     return ret;
@@ -156,9 +156,9 @@ extern int NetDisconnect(int);
 int MediusDisconnect(void)
 {
     int r;
-    if (D_00497CC0 != 1) return -0xF;
+    if (GlobalInitFlag != 1) return -0xF;
     {
-        int *pc = &D_00497CC4;
+        int *pc = &MyConnectionIndex;
         if (*pc < 0) return -0x10;
         r = NetDisconnect(*pc);
         *pc = -1;
@@ -168,12 +168,12 @@ int MediusDisconnect(void)
 /* merge_units: end func_00468CD0 */
 
 /* merge_units: begin func_00468D38 */
-extern unsigned int D_00497CC8;
-extern int D_00497CCC;
+extern unsigned int KeepAliveInterval;
+extern int KeepAliveTimestamp;
 #if 0 /* merge_units */
-extern signed char D_00497CD0;
+extern signed char CurrentSessionKey;
 #endif /* merge_units */
-#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
+#define CurrentSessionKey (*(signed char*)&CurrentSessionKey) /* merge_units */
 
 extern int NetGetLocalTime(int *);
 extern int MediusCheckRequestQueue(void);
@@ -183,75 +183,75 @@ int MediusUpdate(void)
     int t = 0;
     int r, e;
     NetGetLocalTime(&t);
-    if (D_00497CC0 != 1) return -15;
+    if (GlobalInitFlag != 1) return -15;
     r = MediusCheckRequestQueue();
     if (r != 0) return r;
-    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
-        D_00497CCC = t;
+    if ((unsigned int)(t - KeepAliveTimestamp) > KeepAliveInterval && CurrentSessionKey != 0 && MyConnectionIndex >= 0)
+        KeepAliveTimestamp = t;
     e = NetUpdate();
     if (e == 0) return 0;
-    D_00497CF0 = e;
+    LastDMENetError = e;
     return -10;
 }
-#undef D_00497CD0 /* merge_units */
+#undef CurrentSessionKey /* merge_units */
 /* merge_units: end func_00468D38 */
 
 /* merge_units: begin func_00468DD8 */
-#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
-int D_00497CE4 = 0;
-int D_00497CE8 = 0;
-int D_00497CEC = 0;
+#define CurrentSessionKey (*(signed char*)&CurrentSessionKey) /* merge_units */
+int uiRequestInfoType = 0;
+int uiCurInfoType = 0;
+int iUniverseRequestMade = 0;
 int MediusUpdateUniverseInformation(void)
 {
     int t = 0;
     int r, e;
     NetGetLocalTime(&t);
-    if (D_00497CC0 != 1) return -15;
+    if (GlobalInitFlag != 1) return -15;
     r = MediusCheckRequestQueue();
     if (r != 0) return r;
-    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
-        D_00497CCC = t;
+    if ((unsigned int)(t - KeepAliveTimestamp) > KeepAliveInterval && CurrentSessionKey != 0 && MyConnectionIndex >= 0)
+        KeepAliveTimestamp = t;
     e = NetUpdate();
-    if (D_00497CEC == 1 && D_00497CE4 == D_00497CE8) {
-        D_00497CEC = 0;
-        D_00497CE4 = 0;
-        D_00497CE8 = 0;
-        r = NetDisconnect(D_00497CC4);
-        D_00497CC4 = -1;
+    if (iUniverseRequestMade == 1 && uiRequestInfoType == uiCurInfoType) {
+        iUniverseRequestMade = 0;
+        uiRequestInfoType = 0;
+        uiCurInfoType = 0;
+        r = NetDisconnect(MyConnectionIndex);
+        MyConnectionIndex = -1;
         return r != 0 ? -3 : 0;
     }
     if (e == 0) return 0;
-    D_00497CF0 = e;
+    LastDMENetError = e;
     return -10;
 }
-#undef D_00497CD0 /* merge_units */
+#undef CurrentSessionKey /* merge_units */
 /* merge_units: end func_00468DD8 */
 
 /* merge_units: begin func_00468EF0 */
-#define D_00497CD0 (*(signed char*)&D_00497CD0) /* merge_units */
+#define CurrentSessionKey (*(signed char*)&CurrentSessionKey) /* merge_units */
 int MediusUpdateBare(void)
 {
     int t = 0;
     int r;
     NetGetLocalTime(&t);
-    if (D_00497CC0 != 1) return -15;
+    if (GlobalInitFlag != 1) return -15;
     r = MediusCheckRequestQueue();
     if (r != 0) return r;
-    if ((unsigned int)(t - D_00497CCC) > D_00497CC8 && D_00497CD0 != 0 && D_00497CC4 >= 0)
-        D_00497CCC = t;
+    if ((unsigned int)(t - KeepAliveTimestamp) > KeepAliveInterval && CurrentSessionKey != 0 && MyConnectionIndex >= 0)
+        KeepAliveTimestamp = t;
     return 0;
 }
-#undef D_00497CD0 /* merge_units */
+#undef CurrentSessionKey /* merge_units */
 /* merge_units: end func_00468EF0 */
 
 /* merge_units: begin func_00468F78 */
 extern int iTerminateString_void_2(char *, int);
-extern int NetSendMessage(int, int, int, int, int, int, void *);extern int D_00598638;
+extern int NetSendMessage(int, int, int, int, int, int, void *);extern int PacketTypeUpdateUserState;
 int MediusUpdateClientState(char *a)
 {
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
     iTerminateString_void_2(a, 0x11);
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_00598638, 0x18, a) ? -5 : 0;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeUpdateUserState, 0x18, a) ? -5 : 0;
 }
 /* merge_units: end func_00468F78 */

@@ -13,14 +13,14 @@ typedef struct Mat_7690 { Str_7690 name; int fc; int f10; Str_7690 s14; Str_7690
 extern Mat_7690* cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(Mat_7690* o, char* a, int b, char* c, char* d, float f, unsigned char g);
 extern unsigned char cMaterialPropertiesTable_AddPropertyInfo(void* reg, int a, int b, Mat_7690* m);
 extern void* String_Dtor(void* s, short f);
-extern char D_0053BB90[];
+extern char gMaterialPropertiesTable[];
 static inline void Dt_7690(Str_7690* p) { if (p) String_Dtor(p, 0); }
 unsigned char Global_AddMaterialProperties(int p0, int p1, char* a, signed char b, char* c, char* d, float f, unsigned char g)
 {
     Mat_7690 m;
     unsigned char r;
     cMaterialProperties_MatPropInfo_ctor_charP_int_charP_charP_etc(&m, a, b, c, d, f, g);
-    r = cMaterialPropertiesTable_AddPropertyInfo(D_0053BB90, p0, p1, &m);
+    r = cMaterialPropertiesTable_AddPropertyInfo(gMaterialPropertiesTable, p0, p1, &m);
     Dt_7690(&m.s20);
     Dt_7690(&m.s14);
     String_Dtor(&m.name, 0);
@@ -155,7 +155,7 @@ struct TimerMsg_7860 { CMSG_HEADER; float secs; int key; };
 extern "C" {
 extern char D_004F8580[];
 extern char D_004DCB90[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern char* g_Hud;
 char* nGlobalization_GetString_charP(char* s);
 int nGlobalization_GetStringIndex(const char* s);
@@ -179,7 +179,7 @@ extern "C" int Global_SetPersonalTimer(Obj_7860* obj, char* text, float time)
             m.kind = 8;
             m.flags = 0x40;
             QueueMessage_cMessageR_cSystemP_int(p, obj, 0);
-            m.vtable = D_004DCF10;
+            m.vtable = cNetMsg_vtable;
             cMessage_dtor(p, 0);
         }
     }
@@ -193,7 +193,7 @@ static inline void merge_flush_func_00267860(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
-DEFINE_VTABLE2_BASE_DTOR(cNetLocalTimerMsg_dtor, D_004DCB90, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetLocalTimerMsg_dtor, D_004DCB90, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00267980(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00267980 */
@@ -223,9 +223,9 @@ extern char D_004DCB90;
 
 
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -244,11 +244,11 @@ void cNetLocalTimerMsg_NetReceive(int arg0) { extern int cMessage_ctor_cMessageN
     cNetMsg_GetFloat_floatR(&sl.f64);
     cNetMsg_GetInt(sl.f68);
     Global_SetPersonalTimer(sl.f64, arg0, nGlobalization_GetString_int(sl.f68[0]));
-    sl.f40[0] = &D_004DCF10;
+    sl.f40[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f40, 0);
 }
 #undef D_004DCB90 /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004F8580 /* merge_units */
 static inline void merge_flush_func_002679F0(void) {} /* merge_units */
 #pragma pop /* merge_units */

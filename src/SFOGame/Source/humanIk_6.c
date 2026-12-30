@@ -244,7 +244,7 @@ public:
     cPose limbPose;
 };
 
-extern cBoneIk UpperBodyNodeTable[];
+extern cBoneIk nHumanIk_cHumanIkRoutine_boneIkList[];
 
 extern "C" void nIk_TwoLimbIK(cQuaternion_001D2C10& a, cQuaternion_001D2C10& b, const cVector_001D2C10& c, const cVector_001D2C10& d, const cQuaternion_001D2C10& e,
     const cJointLimits_001D2C10& f, const cQuaternion_001D2C10& g, const cVector_001D2C10& h, const cQuaternion_001D2C10& i, const cJointLimits_001D2C10& j,
@@ -313,7 +313,7 @@ static inline cQuaternion_001D2C10 Blend(const cQuaternion_001D2C10& from, const
 
 extern "C" void cHumanIkRoutine_PositionArm(void* self, const cVector_001D2C10& desiredWristPos_SkelSpace, float weight, unsigned int wristIndex)
 {
-    cBoneIk* wristIk = &UpperBodyNodeTable[wristIndex];
+    cBoneIk* wristIk = &nHumanIk_cHumanIkRoutine_boneIkList[wristIndex];
     cBoneIk* elbowIk = wristIk->parent;
     cBoneIk* shoulderIk = elbowIk->parent;
     cBoneIk* collarIk = shoulderIk->parent;
@@ -431,7 +431,7 @@ void cMatrix_SetAxes(void*, void*, void*, void*); /* merge_units */
 namespace mu_func_001D2F90 { extern "C" void cMatrix_SetAxes(cMatrix*, const V*, const V*, const V*); } /* merge_units */
 #define cMatrix_SetAxes mu_func_001D2F90::cMatrix_SetAxes /* merge_units */
 
-extern cMatrix g_IdentityMatrix;
+extern cMatrix cMatrix_sUnitMatrix;
 }
 static inline void MtxToQuat(const cMatrix* m, V* out) {
     const cMatrix* mp = m;
@@ -699,11 +699,11 @@ static inline cMatrixC LookAt(const V& aimDir, const V& up)
     if (Math_Fabs(cVector_Dot(&n, &up)) < 0.9999985f) {
         cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &aimDir, &up);
     } else {
-        const V* z = cMatrix_GetZAxis_1D3AC0(&g_IdentityMatrix);
+        const V* z = cMatrix_GetZAxis_1D3AC0(&cMatrix_sUnitMatrix);
         if (Math_Fabs(cVector_Dot(&n, z)) < 0.9999985f) {
             cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, z);
         } else {
-            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&g_IdentityMatrix));
+            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&cMatrix_sUnitMatrix));
             V ax, ay, az;
             cVector_ctor_void(&ax);
             cVector_ctor_void(&ay);

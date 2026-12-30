@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct E_8A80 { char pad[0x14]; unsigned char used; char pad15[3]; } E_8A80;
-extern E_8A80 D_004EA1D0[16];
+extern E_8A80 activeSlotList[16];
 extern int g_MaxActiveNpcCount;
 #if 0 /* merge_units */
 extern int D_004EA358;
@@ -27,7 +27,7 @@ void cNPC_SystemInit(void)
     g_MaxActiveNpcCount = 4;
     WorthShootingThreshold = 0.5f;
     for (i = 0; i < 16; i++)
-        D_004EA1D0[i].used = 0;
+        activeSlotList[i].used = 0;
     D_004EA380 = cDME_GetTime(1);
 }
 #undef D_004EA358 /* merge_units */
@@ -101,10 +101,10 @@ struct Trk_8BC0 {
     static void* operator new(unsigned int sz, int line)
     {
         void* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, sz, D_0049C088, line);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         return p;
     }
@@ -113,10 +113,10 @@ struct Trk_8BC0 {
 static inline void* NpcNew_8BC0(int sz, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, sz, D_0049B670, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -385,10 +385,10 @@ struct It_A { ItP_A q; };
 struct NpcList_A { int count; };
 
 extern "C" {
-extern NpcList_A g_NpcDeadList;
+extern NpcList_A cNPC_deadActiveNpcs;
 extern char g_CameraObject[];
 extern float g_LevelFarDistance;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 void std_list_cNPCPtr_begin(It_A* out, NpcList_A* l);
 #endif /* merge_units */
@@ -448,7 +448,7 @@ extern "C" bool Npc_IsDeadRemovalAllowed(Npc_A* self)
     if (self->actor->GetState() == 3 && self->IsActive() && AVAIL(self)) {
         bool ok = true;
         Actor_A* found = 0;
-        NpcList_A* l = &g_NpcDeadList;
+        NpcList_A* l = &cNPC_deadActiveNpcs;
         if (l->count > 3) {
             It_A it;
             It_A b;
@@ -469,7 +469,7 @@ extern "C" bool Npc_IsDeadRemovalAllowed(Npc_A* self)
                 }
                 it.q.p = it.q.p->next;
             cond:
-                std_list_cNPCPtr_end(&ei, &g_NpcDeadList);
+                std_list_cNPCPtr_end(&ei, &cNPC_deadActiveNpcs);
                 cLListIterator_cNPCPtr_ctor_listR(&e, &ei);
             } while (it.q.p != e.q.p);
         }
@@ -483,7 +483,7 @@ extern "C" bool Npc_IsDeadRemovalAllowed(Npc_A* self)
             float d = pos.LenSq();
             if (d < 400.0f || (self->actor->x38 != 0x80 && d < maxSq)) {
                 ok = false;
-            } else if (g_IsMultiplayer) {
+            } else if (cDME_m_bIsMultiplayer) {
                 for (int i = 0; i < 4; i++) {
                     Actor_A* p = cNetObj_GetPlayer(i);
                     if (p && !p->b14) {
@@ -674,28 +674,28 @@ struct Npc {
 struct MBase { void* vtable; };
 struct Msg : MBase { char pad[0x1C]; unsigned char kind; char pad2[3]; unsigned char b24; char pad3[0xB]; char data[0x40]; };
 extern "C" {
-extern char g_TeleportMsgClass[]; extern char D_004D9360[]; extern char D_004EE550[]; extern void* const D_004D9340[]; extern char D_004EE698[]; extern char D_004D9940[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[]; extern char nMSGLIB_cMoveMsg_Template_1_vtable[]; extern char nMSGGAME_cAIMessage_name[]; extern void* const nMSGGAME_cAIMessage_vtable[]; extern char cHotboxMsg_mName[]; extern char cHotboxMsg_vtable[];
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void* cMessage_dtor(void* m, short flags);
 }
 struct MsgA : MBase {
     char pad[0x20]; unsigned char b24; char pad2[3]; int f28;
-    MsgA(unsigned char m) { MsgA* p = this; cMessage_ctor_cMessageNameR(p, D_004EE550); p->vtable = ((char*)D_004D9340); p->b24 = m; p->f28 = -1; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgA() { vtable = ((char*)D_004D9340); cMessage_dtor(this, 0); }
+    MsgA(unsigned char m) { MsgA* p = this; cMessage_ctor_cMessageNameR(p, nMSGGAME_cAIMessage_name); p->vtable = ((char*)nMSGGAME_cAIMessage_vtable); p->b24 = m; p->f28 = -1; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgA() { vtable = ((char*)nMSGGAME_cAIMessage_vtable); cMessage_dtor(this, 0); }
 };
 struct MsgB : MBase {
     char pad[0x20]; int f24; int f28; int f2C; Obj* f30;
-    MsgB(int a, int b, Obj* c) { MsgB* p = this; cMessage_ctor_cMessageNameR(p, D_004EE698); p->vtable = D_004D9940; p->f24 = a; p->f28 = b; p->f30 = c; p->f2C = 0; }
+    MsgB(int a, int b, Obj* c) { MsgB* p = this; cMessage_ctor_cMessageNameR(p, cHotboxMsg_mName); p->vtable = cHotboxMsg_vtable; p->f24 = a; p->f28 = b; p->f30 = c; p->f2C = 0; }
     MsgB(int a, F1B4* s, Obj* c);
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgB() { vtable = D_004D9940; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MsgB() { vtable = cHotboxMsg_vtable; cMessage_dtor(this, 0); }
 };
 
 extern "C" {
 #if 0 /* merge_units */
-extern Tree g_NpcThinkList;
+extern Tree cNPC_activeList;
 #endif /* merge_units */
-extern char g_NpcThinkList []; /* merge_units */
-#define g_NpcThinkList (*(Tree*)&g_NpcThinkList) /* merge_units */
+extern char cNPC_activeList []; /* merge_units */
+#define cNPC_activeList (*(Tree*)&cNPC_activeList) /* merge_units */
 
 
 extern int g_VideoFrameCounter;
@@ -707,8 +707,8 @@ extern Npc* D_004EA358;
 
 
 
-extern unsigned char D_005721D0;
-extern Tab SecondaryStateTable[];
+extern unsigned char cDME_m_bNetSync;
+extern Tab nHumanIk_cHumanIkRoutine_modeList[];
 void std_list_cActiveListItemPtr_begin_void(Iter* out, Tree* t);
 #if 0 /* merge_units */
 Word* cLListIterator_cActiveListItemPtr_ctor(Word* dst, Word* src);
@@ -821,7 +821,7 @@ static inline bool TabOk(Tab* t) { return t->b4C; }
 static inline bool PairOk(X* x)
 {
     bool r = 0;
-    if (TabOk(&SecondaryStateTable[x->b310]) && TabOk(&SecondaryStateTable[x->b311])) r = 1;
+    if (TabOk(&nHumanIk_cHumanIkRoutine_modeList[x->b310]) && TabOk(&nHumanIk_cHumanIkRoutine_modeList[x->b311])) r = 1;
     return r;
 }
 static inline int SightSelf(Perc* p, int b) { Perc* q = p; return cAITarget_TestPointInViewCone(q, p, 1, b); }
@@ -860,7 +860,7 @@ static inline void TeleInit(Msg* m, M* mtx)
     cMatrix_ctor_cMatrixR_cVectorR(m->data, mtx, v);
 }
 
-inline MsgB::MsgB(int a, F1B4* s, Obj* c) { MsgB* p = this; int b = s->f90; cMessage_ctor_cMessageNameR(p, D_004EE698); p->vtable = D_004D9940; p->f24 = a; p->f28 = b; p->f30 = c; p->f2C = 0; }
+inline MsgB::MsgB(int a, F1B4* s, Obj* c) { MsgB* p = this; int b = s->f90; cMessage_ctor_cMessageNameR(p, cHotboxMsg_mName); p->vtable = cHotboxMsg_vtable; p->f24 = a; p->f28 = b; p->f30 = c; p->f2C = 0; }
 extern "C" void cNPC_NextFrame(Npc* self, float dt)
 {
     LNode* it;
@@ -879,11 +879,11 @@ extern "C" void cNPC_NextFrame(Npc* self, float dt)
     int fr = g_VideoFrameCounter;
     if (D_004EA3A0 == fr) {} else {
         float best = -1.0f;
-        std_list_cActiveListItemPtr_begin_void(&b, &g_NpcThinkList);
+        std_list_cActiveListItemPtr_begin_void(&b, &cNPC_activeList);
         cLListIterator_cActiveListItemPtr_ctor(&w, (Word*)&b);
         { int v = w.value; tmp = v; }
         FCopy((float*)&it, (float*)&tmp);
-        while (std_list_cActiveListItemPtr_end_void(&e, &g_NpcThinkList), cLListIterator_cActiveListItemPtr_ctor(&w2, (Word*)&e), *(volatile int*)&tmp2 = w2.value, *(int*)&it != *(volatile int*)&tmp2) {
+        while (std_list_cActiveListItemPtr_end_void(&e, &cNPC_activeList), cLListIterator_cActiveListItemPtr_ctor(&w2, (Word*)&e), *(volatile int*)&tmp2 = w2.value, *(int*)&it != *(volatile int*)&tmp2) {
             Obj* o = Get(it->h);
             if (o && Active(o)) {
                 Npc* n = o->npc58;
@@ -914,9 +914,9 @@ extern "C" void cNPC_NextFrame(Npc* self, float dt)
         Obj* tgt = GetP(self->perc);
         RecR* rec;
         Obj* a;
-        if (g_IsMultiplayer && (a = self->actor)) {
+        if (cDME_m_bIsMultiplayer && (a = self->actor)) {
             rec = 0;
-            if (D_005721D0) rec = a->f3584;
+            if (cDME_m_bNetSync) rec = a->f3584;
             if (rec) {
                 if (tgt) {
                     rec->f8 = tgt->id;
@@ -955,7 +955,7 @@ extern "C" void cNPC_NextFrame(Npc* self, float dt)
                     }
                 }
             }
-            if (!g_IsMultiplayer || self->actor->b14) {
+            if (!cDME_m_bIsMultiplayer || self->actor->b14) {
                 Y* y;
                 if ((!self->b158 || ((y = self->actor->f3310) ? Ready(y) : 0)) && self->b13C == 1 && !(self->f60 <= 0.0001f) && !self->actor->b33A5 && self->actor->f320C != 0x1A && self->actor->f320C != 0x10) {
                     V* dp = &d;
@@ -986,15 +986,15 @@ extern "C" void cNPC_NextFrame(Npc* self, float dt)
                             mtx.t = cNode_GetLoc(node);
                             {
                                 Msg* m = &msg;
-                                cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-                                m->vtable = D_004D9360;
+                                cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+                                m->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                                 m->b24 = 2;
                                 TeleInit(m, &mtx);
                                 msg.kind = 1;
                                 QueueMessage_cMessageR_cSystemP_int(msg, self->actor, 1);
                                 self->f1C4 = 0.0f;
                                 self->f1C0 = 999999.0f;
-                                msg.vtable = D_004D9360;
+                                msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                                 cMessage_dtor(&msg, 0);
                             }
                         }
@@ -1035,7 +1035,7 @@ extern "C" void cNPC_NextFrame(Npc* self, float dt)
     self->f1BC += dt;
     if (!(self->f154 <= 0.0f)) self->f154 -= dt;
 }
-#undef g_NpcThinkList /* merge_units */
+#undef cNPC_activeList /* merge_units */
 #undef D_004EA358 /* merge_units */
 #undef cLListIterator_cActiveListItemPtr_ctor /* merge_units */
 #undef std_list_cActiveListItemPtr_end_void /* merge_units */
@@ -1055,7 +1055,7 @@ static inline void merge_flush_func_00159590(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cHotboxMsg_dtor, D_004D9940, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cHotboxMsg_dtor, cHotboxMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0015A3A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015A3A0 */
@@ -1230,9 +1230,9 @@ typedef struct Lock_A440 { int v; } Lock_A440;
 typedef struct Raw_A440 { int p; } Raw_A440;
 
 extern "C" {
-extern unsigned char D_005721C0;
-extern int D_00494178;
-extern int D_005721A8;
+extern unsigned char cDME_m_bIsHost;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
 extern char D_004EA1B0[];
 extern char D_00582730[];
 extern char D_004D9300[];
@@ -1413,10 +1413,10 @@ static inline void MkEnd1(Node_A440** en)
 
 static inline int LocalSlot(int a)
 {
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -1427,8 +1427,8 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
     int act;
     unsigned char on;
 
-    if (g_IsMultiplayer)
-        on = D_005721C0;
+    if (cDME_m_bIsMultiplayer)
+        on = cDME_m_bIsHost;
     else
         on = 1;
     if (!on)
@@ -1452,7 +1452,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
                     float r = self->range;
                     r = (r < 0.00001f) ? g_LevelFarDistance * g_LevelFarDistance : r;
                     if (d < r) {
-                        if (g_IsMultiplayer)
+                        if (cDME_m_bIsMultiplayer)
                             act = (((unsigned int)pl->id & 0x7F000000) >> 24) - 1;
                         else
                             self->obj->V5C(1);
@@ -1468,7 +1468,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
             r = self->range;
             r = (r < 0.00001f) ? g_LevelFarDistance * g_LevelFarDistance : r;
             if (!(d <= 625.0f + r)) {
-                if (g_IsMultiplayer)
+                if (cDME_m_bIsMultiplayer)
                     self->VC0();
                 else
                     self->obj->V60(1);
@@ -1478,7 +1478,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
         }
         cNPCInfoObject_dtor(&lk, -1);
     }
-    if (g_IsMultiplayer && self->obj->V7C() == 0) {
+    if (cDME_m_bIsMultiplayer && self->obj->V7C() == 0) {
         Lock_A440 lk2;
         int slot;
         int alt;
@@ -1576,7 +1576,7 @@ extern "C" void cNPC_CriticalNextFrame(Npc_A440* self, float dt)
                             }
                         }
                         if (to >= 0) {
-                            me = LocalSlot(D_005721A8);
+                            me = LocalSlot(cDME_m_nConnectionIndex);
                             if (slot == me) {
                                 int* pid = &self->obj->id;
                                 cNetObjectMgr_AddCopyMsg(pid, self->V90());
@@ -1734,9 +1734,9 @@ struct Q_AD70 { int a; Q_AD70() {} };
 struct E_AD70 { int a; E_AD70() {} };
 extern "C" {
 #if 0 /* merge_units */
-extern char g_NpcThinkList[];
+extern char cNPC_activeList[];
 #endif /* merge_units */
-#define g_NpcThinkList (*(char (*)[])&g_NpcThinkList) /* merge_units */
+#define cNPC_activeList (*(char (*)[])&cNPC_activeList) /* merge_units */
 
 
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
@@ -1778,11 +1778,11 @@ static inline Obj_AD70* Get_AD70(Handle_AD70* h) {
     if ((NonNull_AD70(h->obj) ^ 1) == 0 && h->obj->serial != h->serial) ok = false;
     return ok ? h->obj : 0;
 }
-static inline void Er2(void* a, Raw_AD70* t) { char y[4], x[4]; std_list_cActiveListItemPtr_generic_iterator_opCast(x, a); std_list_deleter_voidPtr_erase_listdeleter(y, g_NpcThinkList, x); std_list_cActiveListItemPtr_generic_iterator_ctor(t, y); }
+static inline void Er2(void* a, Raw_AD70* t) { char y[4], x[4]; std_list_cActiveListItemPtr_generic_iterator_opCast(x, a); std_list_deleter_voidPtr_erase_listdeleter(y, cNPC_activeList, x); std_list_cActiveListItemPtr_generic_iterator_ctor(t, y); }
 static inline void Er1(It_AD70* it, It_AD70* r) { Raw_AD70 t; char a[4]; std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(a, it); Er2(a, &t); r->n = t.n; }
-static inline void Bg2(It_AD70* b) { void* s; std_list_deleter_voidPtr_begin_void(&s, g_NpcThinkList); std_list_cActiveListItemPtr_generic_iterator_ctor(b, &s); }
+static inline void Bg2(It_AD70* b) { void* s; std_list_deleter_voidPtr_begin_void(&s, cNPC_activeList); std_list_cActiveListItemPtr_generic_iterator_ctor(b, &s); }
 static inline void Bg1(It_AD70* b) { Bg2(b); }
-static inline void En2(It_AD70* e) { void* s; std_list_cActiveListItemPtr_end_void(&s, g_NpcThinkList); cLListIterator_cActiveListItemPtr_ctor(e, &s); }
+static inline void En2(It_AD70* e) { void* s; std_list_cActiveListItemPtr_end_void(&s, cNPC_activeList); cLListIterator_cActiveListItemPtr_ctor(e, &s); }
 static inline void En1(It_AD70* e) { En2(e); }
 extern "C" void cNPC_RemoveFromActiveList(Obj_AD70* actor)
 {
@@ -1802,7 +1802,7 @@ extern "C" void cNPC_RemoveFromActiveList(Obj_AD70* actor)
         }
     }
 }
-#undef g_NpcThinkList /* merge_units */
+#undef cNPC_activeList /* merge_units */
 #undef cLListIterator_cActiveListItemPtr_ctor /* merge_units */
 #undef std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR /* merge_units */
 #undef std_list_cActiveListItemPtr_generic_iterator_opCast /* merge_units */
@@ -1826,7 +1826,7 @@ static inline void merge_flush_func_0015AF30(void) {} /* merge_units */
 
 /* merge_units: begin func_0015AF50 */
 #pragma push /* merge_units */
-#define g_NpcThinkList (*(char (*)[])&g_NpcThinkList) /* merge_units */
+#define cNPC_activeList (*(char (*)[])&cNPC_activeList) /* merge_units */
 #pragma cplusplus on
 struct Npc_f4 { char pad[0xC]; int id; };
 struct Think_f4 { Npc_f4* npc; int id; };
@@ -1871,9 +1871,9 @@ extern "C" void cNPC_AddToActiveList(Npc_f4* npc)
         p->id = *src;
     }
     t[0] = p;
-    std_list_cActiveListItemPtr_push_back(g_NpcThinkList, t);
+    std_list_cActiveListItemPtr_push_back(cNPC_activeList, t);
 }
-#undef g_NpcThinkList /* merge_units */
+#undef cNPC_activeList /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef std_list_cActiveListItemPtr_push_back /* merge_units */
 static inline void merge_flush_func_0015AF50(void) {} /* merge_units */
@@ -2156,9 +2156,9 @@ static inline void merge_flush_func_0015B470(void) {} /* merge_units */
 /* merge_units: begin func_0015B570 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-extern "C" char D_004D9320[];
+extern "C" char nMSGLIB_cCharActionMsg_Bool_vtable[];
 extern "C" char D_004DFD80[];
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 MSG_CLONE_BEGIN(cCharActionMsg_Bool_Clone, 0x30, "character.hh", 0x1C5)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -2169,10 +2169,10 @@ MSG_CLONE_BEGIN(cCharActionMsg_Bool_Clone, 0x30, "character.hh", 0x1C5)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
-    p->vt = D_004D9320;
+    p->vt = nMSGLIB_cCharActionMsg_Bool_vtable;
     F(unsigned char, 0x2C) = S(unsigned char, 0x2C);
 MSG_CLONE_END
 static inline void merge_flush_func_0015B570(void) {} /* merge_units */
@@ -2187,9 +2187,9 @@ static inline void merge_flush_func_0015B570(void) {} /* merge_units */
 
 #pragma cplusplus on
 #if 0 /* merge_units */
-extern "C" void* const D_004D9340[];
+extern "C" void* const nMSGGAME_cAIMessage_vtable[];
 #endif /* merge_units */
-#define D_004D9340 (*(void * const (*)[])&D_004D9340) /* merge_units */
+#define nMSGGAME_cAIMessage_vtable (*(void * const (*)[])&nMSGGAME_cAIMessage_vtable) /* merge_units */
 
 
 MSG_CLONE_BEGIN(cAIMessage_Clone, 0x30, "ai.hh", 0x191)
@@ -2202,12 +2202,12 @@ MSG_CLONE_BEGIN(cAIMessage_Clone, 0x30, "ai.hh", 0x191)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = ((char*)D_004D9340);
+    p->vt = ((char*)nMSGGAME_cAIMessage_vtable);
     F(char, 0x24) = S(char, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);
 MSG_CLONE_END
-#undef D_004D9340 /* merge_units */
+#undef nMSGGAME_cAIMessage_vtable /* merge_units */
 static inline void merge_flush_func_0015B690(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015B690 */

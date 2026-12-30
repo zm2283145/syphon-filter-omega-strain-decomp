@@ -80,13 +80,13 @@ typedef struct G_2A20 {
     int f10; int pad14[4]; int f24; int f28; int pad2C[3]; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G_2A20;
 extern G_2A20 D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern V4_2A20 D_00539170;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
 void XLib_NextBatchVert(void* s);
@@ -111,8 +111,8 @@ void XLib_DrawSprites2(void* s);
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
 
-#define RS_2A20 ((Rs_2A20*)g_Video)
-#define SLOT_2A20(i) ((Slot_2A20*)(g_Video + (i) * 0x110))
+#define RS_2A20 ((Rs_2A20*)gXLib)
+#define SLOT_2A20(i) ((Slot_2A20*)(gXLib + (i) * 0x110))
 
 static inline void UM_2A20(void* mm) { void* m = mm; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_2A20(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -175,7 +175,7 @@ static inline int Mode_2A20(void) { if (g_DrawMode & 1) return 0x41; return 0x62
 static inline void Emit_2A20(V4_2A20* pos, V4_2A20* col)
 {
     Ent_2A20* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_2A20->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], col);
@@ -202,7 +202,7 @@ extern "C" void cAirTaser_Render(Held_2A20* self)
         return;
     saved = g_DrawMode;
     g_DrawMode = 0x200;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     D_00539238 = Prim_2A20();
     D_0053923C = Mode_2A20();
     D_00539228 = 0;
@@ -214,14 +214,14 @@ extern "C" void cAirTaser_Render(Held_2A20* self)
         e->c30 += D_00539224;
         e->c34 += D_00539224;
     }
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
     for (i = 0; i < n; i++) {
         Pt_2A20* p = &self->pts[i];
         V4_2A20* col = &p->col;
         Emit_2A20(&p->pos, col);
     }
-    XLib_DrawLines(g_Video);
+    XLib_DrawLines(gXLib);
     g_DrawMode = saved;
     if (self->state == 2) {
         Iter_2A20 it = Begin_2A20(&self->head);
@@ -620,25 +620,25 @@ extern int Libc_Rand(void);
 extern void* cSystemContainer_GetSystem(void* w, void* key);
 extern void cAISoundSystemGOBJPositionMessage_ctor(HNoiseMsg_263080* m, float a, int* id, HPos_263080* pos, signed char kind, float b);
 
-extern unsigned char g_IsMultiplayer;
-extern char D_00504050[];
-extern char D_004DCDA0[];
-extern char D_004DCF10[];
-extern char g_ActorActionMsgClass[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char cNetTaserMsg_m_Name[];
+extern char cNetTaserMsg_vtable[];
+extern char cNetMsg_vtable[];
+extern char nMSGLIB_cCharActionMsg_mName[];
 extern char D_004E01E0[];
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 extern int D_0048B1D8;
-extern char D_004F12D0[];
+extern char nGameSndFx_SND_G_TASER_BUZZ[];
 extern char D_004F1470[];
-extern char g_Game[];
-extern char D_004DADF0[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern char D_004A81E8[];
 extern float D_0048B150;
 extern float D_0048B158;
 extern float D_004F8330;
 extern float D_0048B148;
-extern char D_004EE5C0[];
-extern char D_004D92A0[];
+extern char cAISoundSystem_name[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 }
 
 static inline HTarget_263080* Handle_Get(HeldItem_263080* h) {
@@ -691,16 +691,16 @@ static inline HNode_263080* Erase1263(int* l, HNode_263080* it) { return EraseN2
 extern "C" void cAirTaser_Release(HeldItem_263080* s)
 {
     if (s->state) {
-        if (s->actor->f14 && g_IsMultiplayer) {
+        if (s->actor->f14 && cDME_m_bIsMultiplayer) {
             HTaserMsg_263080 m;
-            cMessage_ctor_cMessageNameR(&m, D_00504050);
+            cMessage_ctor_cMessageNameR(&m, cNetTaserMsg_m_Name);
             m.i28 = 0;
-            m.vt = D_004DCDA0;
+            m.vt = cNetTaserMsg_vtable;
             m.b24 = 2;
             m.b20 = 4;
             m.i1C = 0x40;
             QueueMessage_cMessageR_cSystemP_int(&m, s->actor, 0);
-            m.vt = D_004DCF10;
+            m.vt = cNetMsg_vtable;
             cMessage_dtor(&m, 0);
         }
         if (Handle_Get(s)) {
@@ -709,28 +709,28 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
             HSnd_263080 b;
             cHuman_SetParticleEffect(Handle_Ptr(s), 2, 0, 1.0f);
             cHuman_SetParticleEffect(Handle_Get(s), 1, 0, 1.0f);
-            cMessage_ctor_cMessageNameR(&sm, g_ActorActionMsgClass);
+            cMessage_ctor_cMessageNameR(&sm, nMSGLIB_cCharActionMsg_mName);
             sm.state = 7;
             sm.sub = 2;
             sm.vt = D_004E01E0;
             sm.immediate = 1;
             sm.stamp = D_0048B1D8;
             QueueMessage_cMessageR_cSystemP_int(&sm, Handle_Get(s), 0);
-            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&a, D_004F12D0, Handle_Get(s));
+            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&a, nGameSndFx_SND_G_TASER_BUZZ, Handle_Get(s));
             a.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&a, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&a, gGameSystem, 0);
             cStopSoundMsg_ctor_cSndFxR_cGOBJP(&b, D_004F1470, Handle_Get(s));
             b.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&b, g_Game, 0);
-            b.vt = D_004DADF0;
+            QueueMessage_cMessageR_cSystemP_int(&b, gGameSystem, 0);
+            b.vt = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(&b.s114, -1);
             cFileMan_dtor(&b.s78, -1);
             cMessage_dtor(&b, 0);
-            a.vt = D_004DADF0;
+            a.vt = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(&a.s114, -1);
             cFileMan_dtor(&a.s78, -1);
             cMessage_dtor(&a, 0);
-            sm.vt = D_004E0840;
+            sm.vt = nMSGLIB_cCharActionMsg_vtable;
             cMessage_dtor(&sm, 0);
         }
         {
@@ -753,7 +753,7 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
             s->owned = 0;
         }
         if (s->state == 2) {
-            cGameSystem_PopWeaponCam(g_Game);
+            cGameSystem_PopWeaponCam(gGameSystem);
             if (Handle_Get(s)) {
                 if (s->bBC) {
                     Handle_Ptr(s)->f100(s->actor, 1, REGION_SEL(4, 0), 0, 0, 0, 10000.0f);
@@ -762,7 +762,7 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
                     if (s->actor->f14) {
                         HIface_263080* q = s->actor->p58;
                         bool ok = HasF54b(s->actor);
-                        if (ok) cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 6, 1);
+                        if (ok) cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 6, 1);
                     }
                     t = Handle_Get(s);
                     t->f100(s->actor, 1, 7, 0, 0, 0, 0.0f);
@@ -776,11 +776,11 @@ extern "C" void cAirTaser_Release(HeldItem_263080* s)
         if (Libc_Rand() & 1) s->fC8 = -s->fC8;
         if (Libc_Rand() & 1) s->fCC = -s->fCC;
         if (s->count > 1) {
-            void* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+            void* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
             HNoiseMsg_263080 nm;
             cAISoundSystemGOBJPositionMessage_ctor(&nm, 1.0f, s->actor->pos, &s->pos[s->count - 1], 4, s->def->fFC);
             QueueMessage_cMessageR_cSystemP_int(&nm, svc, 0);
-            nm.vt = D_004D92A0;
+            nm.vt = nMSGGAME_cAISoundSystemMessage_vtable;
             cMessage_dtor(&nm, 0);
         }
     }
@@ -799,7 +799,7 @@ static inline void merge_flush_func_00263080(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
-DEFINE_VTABLE2_BASE_DTOR(cNetTaserMsg_dtor, D_004DCDA0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetTaserMsg_dtor, cNetTaserMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00263820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00263820 */
@@ -1042,11 +1042,11 @@ extern void* cParticle_ctor(void* p, int id, M* m, float f);
 extern int cParticleSystem_GetEffectID(void* a, char* b);
 extern void SfxParticleEffect_eEffectName_cMatrixR(int id, M* m);
 
-extern signed char ActorNodeCodeTable[];
+extern signed char cHuman_boneIdLookupTable[];
 extern char D_004A8200[];
 extern char D_004DAE30[];
 extern char D_004F1610[];
-extern char D_0053B540[];
+extern char gParticleSystem[];
 extern signed char D_004F8360;
 extern M D_004F8370;
 extern float D_0048B118;
@@ -1065,18 +1065,18 @@ static inline bool HValid2(HeldItem* h) { return !h->hp || opEq(cSystem_GetObjec
 static inline HTarget* Handle_Get2(HeldItem* h) { return HValid2(h) ? h->hp : 0; }
 
 
-static inline V_00263890 SkelPos(HTarget* t) { V_00263890 v; cSkeleton_GetBoneToWorldTranslation(&v, cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[0]); return v; }
+static inline V_00263890 SkelPos(HTarget* t) { V_00263890 v; cSkeleton_GetBoneToWorldTranslation(&v, cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[0]); return v; }
 static inline void MulV3(V_00263890* o, const V_00263890* v, const M* m) { __asm__ volatile("lqc2 $vf8, 0x0(%2); lqc2 $vf4, 0x0(%1); lqc2 $vf5, 0x10(%1); lqc2 $vf6, 0x20(%1); lqc2 $vf7, 0x30(%1); vmulax.xyzw $ACC, $vf4, $vf8x; vmadday.xyzw $ACC, $vf5, $vf8y; vmaddaz.xyzw $ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; sqc2 $vf12, 0x0(%0)" : : "r"(o), "r"(m), "r"(v) : "memory"); }
 static inline void XformBy(V_00263890* v, const M& m) { const M* pm = &m; MulV3(v, v, &m); }
-static inline void XformBone(V_00263890* p, HTarget* t, unsigned char b) { XformBy(p, cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[b])); }
-static inline int BoneId(unsigned char b) { return ActorNodeCodeTable[b]; }
-static inline M BoneR(HTarget* t, unsigned char b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[b]); }
+static inline void XformBone(V_00263890* p, HTarget* t, unsigned char b) { XformBy(p, cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[b])); }
+static inline int BoneId(unsigned char b) { return cHuman_boneIdLookupTable[b]; }
+static inline M BoneR(HTarget* t, unsigned char b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[b]); }
 #pragma enumsalwaysint off
 enum BoneE { BONE_0 = 0, BONE_MAX = 0xFF };
 #pragma enumsalwaysint reset
-static inline M BoneRE(HTarget* t, BoneE b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[b]); }
-static inline M BoneR2(HTarget* t, int b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[(unsigned char)b]); }
-static inline void SetSkel(M* fx, HTarget* t) { V_00263890 v; cSkeleton_GetBoneToWorldTranslation(&v, cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[0]); fx->t = v; }
+static inline M BoneRE(HTarget* t, BoneE b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[b]); }
+static inline M BoneR2(HTarget* t, int b) { return cSkeleton_GetBoneToWorldMatrix(cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[(unsigned char)b]); }
+static inline void SetSkel(M* fx, HTarget* t) { V_00263890 v; cSkeleton_GetBoneToWorldTranslation(&v, cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[0]); fx->t = v; }
 struct SegT { void* tr; float t; int pad8; int padC; M m; SegT(void* p, const M& mm) : tr(p), t(0.0f), m(mm) {} };
 static inline void PushBack(int* l, LHead* h, const SegT& v) { It res; It where((LNode*)h, 0); It* pw = &where; std_list_deleter_TaserPulse_insert(&res, l, pw, (Seg_00263890*)&v); }
 static inline void* NewMem(int sz, int line) { AllocGuard g; return cMemMan_Allocate(0, sz, D_004A81E8, line); }
@@ -1163,7 +1163,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
             void* p;
             s->xB8 = 0.0f;
             p = NewMem(0x70, REGION_KSEL(0x23B, 0x23d));
-            if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(D_0053B540, D_004A8200), &mtx, D_0048B1A0);
+            if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(gParticleSystem, D_004A8200), &mtx, D_0048B1A0);
             PushBack2(&s->list, &s->head, SegT(p, mtx));
 
         }
@@ -1174,7 +1174,7 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
                 HSnd a;
                 cPlaySoundMsg_ctor_cSndFxR(&a, preset, Handle_Get_00263890(s));
                 a.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&a, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&a, gGameSystem, 0);
                 s->bBC = 1;
                 a.vt = D_004DAE30;
                 cFileMan_dtor(&a.s114, -1);
@@ -1185,13 +1185,13 @@ extern "C" void cAirTaser_UpdateShock(HeldItem* s, float dt)
                 HSnd b;
                 cPlaySoundMsg_ctor_cSndFxR(&a, preset, Handle_Get_00263890(s));
                 a.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&a, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&a, gGameSystem, 0);
                 cPlaySoundMsg_ctor_cSndFxR(&b, D_004F1470, Handle_Get_00263890(s));
                 b.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&b, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&b, gGameSystem, 0);
                 if (!D_004F8360) D_004F8360 = 1;
                 D_004F8370.Unit();
-                { V_00263890 sk; cSkeleton_GetBoneToWorldTranslation(&sk, cSKM_GOBJ_GetSkeleton_void(Handle_Get_00263890(s)), ActorNodeCodeTable[0]); SetVX(&D_004F8370.t, sk); }
+                { V_00263890 sk; cSkeleton_GetBoneToWorldTranslation(&sk, cSKM_GOBJ_GetSkeleton_void(Handle_Get_00263890(s)), cHuman_boneIdLookupTable[0]); SetVX(&D_004F8370.t, sk); }
 
                 SfxParticleEffect_eEffectName_cMatrixR(10, &D_004F8370);
                 cHuman_SetParticleEffect(Handle_Get_00263890(s), 0, 1, 1.0f);
@@ -1251,8 +1251,8 @@ typedef struct E264370 {
 } E264370;
 typedef struct V264370 { char p[0x14]; int n; E264370* d; } V264370;
 extern float D_0048B110;
-extern float D_0048B128;
-extern float D_0048B138;
+extern float TaserMin;
+extern float TaserWave;
 extern float D_0048B178;
 extern float D_0048B1B8;
 static inline float Abs264370(float x) { float r; asm { abs.s r, x } return r; }
@@ -1271,7 +1271,7 @@ static inline float Calc264370(float k, float* p, float x, int flag)
     float sp = Sign264370(*p);
     float sd = Sign264370(d);
     if (sd != sp) d *= 2.0f;
-    if (flag && Abs264370(d) < D_0048B128) d *= D_0048B138;
+    if (flag && Abs264370(d) < TaserMin) d *= TaserWave;
     return d;
 }
 #pragma opt_strength_reduction off
@@ -1680,13 +1680,13 @@ static inline void merge_flush_func_00264720(void) {} /* merge_units */
 typedef struct HNoiseMsg { void* vt; char pad4[0x4C]; } HNoiseMsg;
 extern "C" void* cMessage_dtor(void* msg, short flags);
 #if 0 /* merge_units */
-extern "C" char D_004D92A0[];
+extern "C" char nMSGGAME_cAISoundSystemMessage_vtable[];
 #endif /* merge_units */
-#define D_004D92A0 (*(char (*)[])&D_004D92A0) /* merge_units */
+#define nMSGGAME_cAISoundSystemMessage_vtable (*(char (*)[])&nMSGGAME_cAISoundSystemMessage_vtable) /* merge_units */
 
 
 #pragma define_section ALLOC_GUARD_DTOR ".dtors_drop" far_absolute RX
-struct AiMsg : HNoiseMsg { __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); } };
+struct AiMsg : HNoiseMsg { __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = nMSGGAME_cAISoundSystemMessage_vtable; cMessage_dtor(this, 0); } };
 struct V_00264980 {
     float x, y, z, w;
     V_00264980() {}
@@ -1761,11 +1761,11 @@ void cAirTaser_BeginShocking_cHumanP_int_cVector(HeldItem_00264980* s, HTarget_0
     cHuman_SetParticleEffect(s->Get(), 2, 1, 1.0f);
     {
         HSnd ev;
-        cPlaySoundMsg_ctor_cSndFxR(&ev, D_004F12D0, s->Get());
+        cPlaySoundMsg_ctor_cSndFxR(&ev, nGameSndFx_SND_G_TASER_BUZZ, s->Get());
         ev.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
         {
-            void* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+            void* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
             /* the message is a temporary built by its (out-of-line) ctor: returned by value via the hidden a0 pointer */
             Queue(cAISoundSystemGOBJPositionMessage_ctor(*s->actor->Id(), VC(*cSkaAnimAnchor_GetPosition(cHuman_GetFloorAnchor_void_2(t))), 4, 1.0f, s->def->fFC), svc, 0);
         }
@@ -1775,7 +1775,7 @@ void cAirTaser_BeginShocking_cHumanP_int_cVector(HeldItem_00264980* s, HTarget_0
         cMessage_dtor(&ev, 0);
     }
 }
-#undef D_004D92A0 /* merge_units */
+#undef nMSGGAME_cAISoundSystemMessage_vtable /* merge_units */
 #undef cHuman_SetParticleEffect /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
 #undef cAISoundSystemGOBJPositionMessage_ctor /* merge_units */
@@ -1920,8 +1920,8 @@ struct TaserMsg {
 };
 static inline void StateMsg_Init(StateMsg* p, int st, char sb)
 {
-    cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-    p->vt = D_004E0840;
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     p->state = st;
     p->sub = sb;
     p->vt = D_004E01E0;
@@ -1929,9 +1929,9 @@ static inline void StateMsg_Init(StateMsg* p, int st, char sb)
 }
 static inline void TaserMsg_Init(TaserMsg* p, Tgt* t, int part, V_00264BB0 v)
 {
-    cMessage_ctor_cMessageNameR(p, D_00504050);
-    p->vt = D_004DCF10;
-    p->vt = D_004DCDA0;
+    cMessage_ctor_cMessageNameR(p, cNetTaserMsg_m_Name);
+    p->vt = cNetMsg_vtable;
+    p->vt = cNetTaserMsg_vtable;
     p->b24 = 1;
     p->tgt = t;
     p->part = part;
@@ -1944,30 +1944,30 @@ void cAirTaser_BeginShocking_cHumanP_int(HeldItem_00264BB0* h, Tgt* t, int part)
     TaserMsg tm;
     StateMsg sm;
     if (part > -1) {
-        cSkeleton_GetBoneToWorldMatrix(&m, cSKM_GOBJ_GetSkeleton_void(t), ActorNodeCodeTable[(unsigned char)part]);
+        cSkeleton_GetBoneToWorldMatrix(&m, cSKM_GOBJ_GetSkeleton_void(t), cHuman_boneIdLookupTable[(unsigned char)part]);
         InvertRigid_00264BB0(&m);
         pos = h->m60.t;
         Apply(&pos, &m, &pos);
     }
-    if (!h->b34) cGameSystem_PushWeaponCam(g_Game, t, h->ctl);
+    if (!h->b34) cGameSystem_PushWeaponCam(gGameSystem, t, h->ctl);
     {
         StateMsg* p = &sm;
-        cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-        p->vt = D_004E0840;
+        cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+        p->vt = nMSGLIB_cCharActionMsg_vtable;
         p->state = 7;
         p->sub = 2;
         p->vt = D_004E01E0;
         p->stamp = D_0048B1D0;
         QueueMessage_cMessageR_cSystemP_int(p, t, 0);
-        sm.vt = D_004E0840;
+        sm.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(p, 0);
     }
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         V_00264BB0 v = pos;
         TaserMsg* p = &tm;
-        cMessage_ctor_cMessageNameR(p, D_00504050);
-        p->vt = D_004DCF10;
-        p->vt = D_004DCDA0;
+        cMessage_ctor_cMessageNameR(p, cNetTaserMsg_m_Name);
+        p->vt = cNetMsg_vtable;
+        p->vt = cNetTaserMsg_vtable;
         p->b24 = 1;
         p->tgt = t;
         p->part = part;
@@ -1975,7 +1975,7 @@ void cAirTaser_BeginShocking_cHumanP_int(HeldItem_00264BB0* h, Tgt* t, int part)
         tm.b20 = 4;
         tm.i1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&tm, h->ctl, 0);
-        tm.vt = D_004DCF10;
+        tm.vt = cNetMsg_vtable;
         cMessage_dtor(p, 0);
     }
     cAirTaser_BeginShocking_cHumanP_int_cVector(h, t, part, pos);
@@ -2095,9 +2095,9 @@ struct HeldItem_00264E10 {
 };
 extern "C" {
 extern float D_0048B0F0;
-extern float D_0048B100;
-extern float D_0048B108;
-extern int g_HumanActorClassKey;
+extern float TaserAimX;
+extern float TaserAimZ;
+extern int cHuman_mSubclassId;
 extern char D_004A8210[];
 #if REGION_PAL || REGION_KOR
 extern char D_pal_004AF3D0[]; /* "FlakJacket" */
@@ -2212,8 +2212,8 @@ extern "C" void cAirTaser_UpdateShot(HeldItem_00264E10* self, float dt) {
     if (!(Abs(dir.x) <= 0.5f) || !(Abs(dir.z) <= 0.5f)) {
         dir = self->x50;
     } else {
-        dir.x = Clamp(dir.x, -D_0048B100, D_0048B100);
-        dir.z = Clamp(dir.z, -D_0048B108, D_0048B108);
+        dir.x = Clamp(dir.x, -TaserAimX, TaserAimX);
+        dir.z = Clamp(dir.z, -TaserAimZ, TaserAimZ);
     }
     self->x50 = dir;
     {
@@ -2275,7 +2275,7 @@ extern "C" void cAirTaser_UpdateShot(HeldItem_00264E10* self, float dt) {
         if (k != 3 && k != 2) dead = false;
         int* pd;
         int id;
-        if (!dead && (pd = &g_HumanActorClassKey, id = *pd, q.tgt->x4C == id)) {
+        if (!dead && (pd = &cHuman_mSubclassId, id = *pd, q.tgt->x4C == id)) {
             Tgt* t = q.tgt;
             bool mine = false;
             bool held = false;
@@ -2445,9 +2445,9 @@ struct HeldItem_00265910 { char pad0[4]; void* ctl; char pad8[0xC]; int idx; Seg
 
 extern "C" {
 extern float D_0048B1C8;
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
-extern char g_LosCheckService[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 void* cMessage_dtor(void*, short);
 #if 0 /* merge_units */
@@ -2477,8 +2477,8 @@ struct LosMsg : MsgB {
     LosMsg(LosRes* r, const V_00265910& f, const V_00265910& d, void* o)
     {
         LosMsg* m = this;
-        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-        m->vtable = D_004D9180;
+        cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+        m->vtable = cLosRequestMessage_vtable;
         m->x24 = 0;
         m->x28 = 0;
         m->res = r;
@@ -2491,7 +2491,7 @@ struct LosMsg : MsgB {
         m->from.w = 1.0f;
         m->dir.w = 0.0f;
     }
-    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = D_004D9180; }
+    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = cLosRequestMessage_vtable; }
 };
 
 int cAirTaser_LosBlocked(HeldItem_00265910* h)
@@ -2506,7 +2506,7 @@ int cAirTaser_LosBlocked(HeldItem_00265910* h)
         d.Set(*last - from);
         LosRes res;
         LosMsg msg(&res, from, d, h->ctl);
-        cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Post(&msg);
+        cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName)->Post(&msg);
         hit = res.hit;
     }
     return hit;
@@ -2586,11 +2586,11 @@ extern "C" {
 extern float D_0048B0F8;
 extern float D_0048B130;
 extern float D_0048B180;
-extern char D_004D9200[];
+extern char cPointLight_vtable[];
 extern char D_004F1130[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern char g_LightMgr[];
+extern char gLightMan[];
 void Alloc_Lock(int id);
 void EnableIntc(int id);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
@@ -2713,7 +2713,7 @@ static inline bool IEq(int a, int b) { return a == b; }
 static inline bool HValid_00265B90(SafePtr* h) { return !h->p || IEq(h->p->serial, h->serial); }
 static inline GOBJ* Get(SafePtr* h) { return HValid_00265B90(h) ? h->p : 0; }
 static inline bool IEq2(int a, int b) { return b == a; }
-static inline GOBJ* IsA(GOBJ* g) { bool ok = false; if (g) { if (IEq2(g_HumanActorClassKey, g->mSubclassId) != false) ok = true; } if (ok) return g; return 0; }
+static inline GOBJ* IsA(GOBJ* g) { bool ok = false; if (g) { if (IEq2(cHuman_mSubclassId, g->mSubclassId) != false) ok = true; } if (ok) return g; return 0; }
 
 static inline void SetColor(Light* l, const RGB& c)
 {
@@ -2738,7 +2738,7 @@ static inline void LBody0(Light* m, RGB& black, Arr_00265B90* pts)
         f = D_0048B180;
         seg = pts->data + pts->count - 1;
         cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(m, 4, tRGBA_ctor_tRGBR_float(0.0f, &col, &black), seg, 3);
-        *(void**)((char*)m + 4) = D_004D9200;
+        *(void**)((char*)m + 4) = cPointLight_vtable;
         LightEffect_SetInner(0.0f, m);
         LightEffect_SetOuter(f, m);
 }
@@ -2766,7 +2766,7 @@ extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(cAirTaser_00265B90* self
     Msg msg;
     cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F1130, &pos);
     msg.send = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
     std_vector_deleter_TaserPoint_clear(&self->mPoints);
     self->mPoints.PushBack(Pt_00265B90(self->mAimMat.r3));
     self->mDistTraveled = 0.0f;
@@ -2781,7 +2781,7 @@ extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(cAirTaser_00265B90* self
         self->mManualAim = manualAim || !Get(&self->mTarget);
     }
     if (self->mLight == 0) {
-        self->mLight = (Light*)new (cLightMan_AddLight(g_LightMgr, 4)) TLight(black, &self->mPoints);
+        self->mLight = (Light*)new (cLightMan_AddLight(gLightMan, 4)) TLight(black, &self->mPoints);
     }
     if (self->mLight != 0) {
         self->mLight->f14 = D_0048B180;
@@ -2793,12 +2793,12 @@ extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(cAirTaser_00265B90* self
     }
     {
         void* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, 0x70, D_004A81E8, REGION_KSEL(0xC6, 0xc8));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
-        if (p != 0) p = cParticle_ctor(D_0048B1A0, p, cParticleSystem_GetEffectID(D_0053B540, D_004A8200), &self->mAimMat);
+        if (p != 0) p = cParticle_ctor(D_0048B1A0, p, cParticleSystem_GetEffectID(gParticleSystem, D_004A8200), &self->mAimMat);
         self->mTipGlowParticle = p;
     }
     *(void**)&msg = D_004DAE30;
@@ -2880,9 +2880,9 @@ struct DartMsg {
     V_00266200 v;
     DartMsg(Tgt_00266200* tgt, bool a, int b, V_00266200 v) {
         DartMsg* m = this;
-        cMessage_ctor_cMessageNameR(m, D_00504050);
-        m->vtable = D_004DCF10;
-        m->vtable = D_004DCDA0;
+        cMessage_ctor_cMessageNameR(m, cNetTaserMsg_m_Name);
+        m->vtable = cNetMsg_vtable;
+        m->vtable = cNetTaserMsg_vtable;
         m->b24 = 0;
         m->tgt = tgt;
         m->b30 = a;
@@ -2917,12 +2917,12 @@ extern "C" bool cAirTaser_Shoot_cGOBJP_bool_int(HeldItem_00266200* self, Tgt_002
         }
         cAirTaser_Shoot_cGOBJP_bool_int_cVector(self, tgt, a, b, v);
         fired = true;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             DartMsg msg(tgt, a, b, v);
             msg.kind = 4;
             msg.flags = 0x40;
             QueueMessage_cMessageR_cSystemP_int(&msg, self->actor, 0);
-            msg.vtable = D_004DCF10;
+            msg.vtable = cNetMsg_vtable;
             cMessage_dtor(&msg, 0);
         }
     }
@@ -2984,10 +2984,10 @@ struct Obj266 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern Vec266 D_004F8350;
+extern Vec266 cAirTaser_sTasers;
 #endif /* merge_units */
-extern char D_004F8350 []; /* merge_units */
-#define D_004F8350 (*(Vec266*)&D_004F8350) /* merge_units */
+extern char cAirTaser_sTasers []; /* merge_units */
+#define cAirTaser_sTasers (*(Vec266*)&cAirTaser_sTasers) /* merge_units */
 #if 0 /* merge_units */
 extern int* D_004F8358;
 #endif /* merge_units */
@@ -3053,7 +3053,7 @@ extern "C" Obj266* cAirTaser_dtor(Obj266* self, short deleteFlag) {
                 }
             }
             fill = 0;
-            std_vector_pod_int_resize(&D_004F8350, last + 1, &fill);
+            std_vector_pod_int_resize(&cAirTaser_sTasers, last + 1, &fill);
         }
         {
             void* a = self->m20;
@@ -3068,7 +3068,7 @@ extern "C" Obj266* cAirTaser_dtor(Obj266* self, short deleteFlag) {
     return self;
 }
 #pragma opt_strength_reduction reset
-#undef D_004F8350 /* merge_units */
+#undef cAirTaser_sTasers /* merge_units */
 #undef D_004F8358 /* merge_units */
 #undef cAirTaser_Release /* merge_units */
 #undef std_vector_deleter_TaserPoint_clear /* merge_units */
@@ -3132,9 +3132,9 @@ typedef struct S {
     int unkC0;          /* 0xC0 */
 } S;
 #if 0 /* merge_units */
-extern char D_004F8350[];
+extern char cAirTaser_sTasers[];
 #endif /* merge_units */
-#define D_004F8350 (*(char (*)[])&D_004F8350) /* merge_units */
+#define cAirTaser_sTasers (*(char (*)[])&cAirTaser_sTasers) /* merge_units */
 
 
 
@@ -3170,10 +3170,10 @@ S* cAirTaser_ctor(S* self, int owner)
     self->unk0 = 0;
     self->unkC = 0;
     self->unkC0 = 0;
-    std_vector_cAirTaserPtr_push_back(D_004F8350, &self);
+    std_vector_cAirTaserPtr_push_back(cAirTaser_sTasers, &self);
     return self;
 }
-#undef D_004F8350 /* merge_units */
+#undef cAirTaser_sTasers /* merge_units */
 static inline void merge_flush_func_00266630(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00266630 */

@@ -6,11 +6,11 @@
 
 /* merge_units: begin func_00358480 */
 typedef struct N8480 { struct N8480 *next; int a; int id; } N8480;
-unsigned int D_00492CD8[1] = { 0x0 };
+unsigned int socket_head[1] = { 0x0 };
 N8480 *socket_info(int id)
 {
     N8480 *n;
-    for (n = (*(N8480 **)D_00492CD8); n; n = n->next)
+    for (n = (*(N8480 **)socket_head); n; n = n->next)
         if (id == n->id) return n;
     return 0;
 }
@@ -100,8 +100,8 @@ int conv_errno(int e)
 /* merge_units: begin func_00358678 */
 typedef struct T8678 { struct T8678 *next; int x4; int id; } T8678;
 typedef struct S8678 { struct S8678 *next; int x4; int id; char pad[0x44]; T8678 *x50; int x54; T8678 *x58; } S8678;
-#define D_00492CD8 D_00492CD8__mu_func_00358678 /* merge_units */
-extern S8678 *D_00492CD8 __asm__("D_00492CD8");
+#define socket_head D_00492CD8__mu_func_00358678 /* merge_units */
+extern S8678 *socket_head __asm__("socket_head");
 
 
 
@@ -111,7 +111,7 @@ int unused_socket_id(void)
     S8678 *s;
     T8678 *t;
     for (;;) {
-        for (s = D_00492CD8; s; s = s->next) {
+        for (s = socket_head; s; s = s->next) {
             if (id == s->id) break;
             for (t = s->x50; t; t = t->next)
                 if (id == t->id) break;
@@ -125,14 +125,14 @@ int unused_socket_id(void)
     }
     return id;
 }
-#undef D_00492CD8 /* merge_units */
+#undef socket_head /* merge_units */
 /* merge_units: end func_00358678 */
 
 /* merge_units: begin func_003586F0 */
 typedef struct N81E0 { struct N81E0 *next; struct N81E0 *prev; int tid; int err; int x10; char x14[0x3C]; char *x50; int x54; unsigned int x58; int x5C; int x60; } N81E0;
-extern int D_00492CCC;
-extern N81E0 *D_00492CD0;
-extern N81E0 *D_00492CD4;
+extern int thread_count;
+extern N81E0 *thread_head;
+extern N81E0 *thread_tail;
 extern void sceLibnetTerminate(void *);
 extern void my_free(void *);
 extern void *my_malloc(int);
@@ -160,22 +160,22 @@ int sceInsockSetSifMBindRpcValue(unsigned int a, int b, int c)
     if (n->x50 == 0) {
         N81E0 *x = n->next;
         if (n->prev) n->prev->next = x;
-        else D_00492CD0 = x;
+        else thread_head = x;
         if (n->next) n->next->prev = n->prev;
-        else D_00492CD4 = n->prev;
+        else thread_tail = n->prev;
         my_free(n);
-        D_00492CCC--;
+        thread_count--;
         return thread_leave(n, 0xC);
     } else {
         n->x54 = (int)(n->x50 + 0x3F) & -0x40;
         if (sceLibnetInitialize(n->x14, (n->x58 + 0x63) & mask, n->x5C, n->x60) < 0) {
             N81E0 *x = n->next;
             if (n->prev) n->prev->next = x;
-            else D_00492CD0 = x;
+            else thread_head = x;
             if (n->next) n->next->prev = n->prev;
-            else D_00492CD4 = n->prev;
+            else thread_tail = n->prev;
             my_free(n);
-            D_00492CCC--;
+            thread_count--;
             return thread_leave(n, 0x16);
         } else {
             return thread_leave(n, 0);
@@ -314,13 +314,13 @@ int sceInsockAbort(int fd,int mode){
 
 /* merge_units: begin func_00358BB0 */
 typedef struct N81E0_00358BB0 { struct N81E0_00358BB0 *next; struct N81E0_00358BB0 *prev; int tid; int err; int x10; char x14[0x3C]; void *x50; } N81E0_00358BB0;
-#define D_00492CD0 D_00492CD0__mu_func_00358BB0 /* merge_units */
-extern N81E0_00358BB0 *D_00492CD0 __asm__("D_00492CD0");
+#define thread_head D_00492CD0__mu_func_00358BB0 /* merge_units */
+extern N81E0_00358BB0 *thread_head __asm__("thread_head");
 
-#define D_00492CD4 D_00492CD4__mu_func_00358BB0 /* merge_units */
-extern N81E0_00358BB0 *D_00492CD4 __asm__("D_00492CD4");
+#define thread_tail D_00492CD4__mu_func_00358BB0 /* merge_units */
+extern N81E0_00358BB0 *thread_tail __asm__("thread_tail");
 
-extern int D_00492CC8;
+extern int sema_id;
 #define unblock unblock__mu_func_00358BB0 /* merge_units */
 extern int unblock(void) __asm__("unblock");
 extern int GetThreadId(void);
@@ -329,26 +329,26 @@ void thread_terminate(N81E0_00358BB0 *n)
 {
     N81E0_00358BB0 *x = n->next;
     if (n->prev) n->prev->next = x;
-    else D_00492CD0 = x;
+    else thread_head = x;
     if (n->next) n->next->prev = n->prev;
-    else D_00492CD4 = n->prev;
+    else thread_tail = n->prev;
     sceLibnetTerminate(n->x14);
     my_free(n->x50);
     my_free(n);
-    D_00492CCC--;
+    thread_count--;
 }
-#undef D_00492CD0 /* merge_units */
-#undef D_00492CD4 /* merge_units */
+#undef thread_head /* merge_units */
+#undef thread_tail /* merge_units */
 #undef unblock /* merge_units */
 /* merge_units: end func_00358BB0 */
 
 /* merge_units: begin func_00358C30 */
 typedef struct N81E0_00358C30 { struct N81E0_00358C30 *next; struct N81E0_00358C30 *prev; int tid; int err; int x10; char x14[0x3C]; void *x50; } N81E0_00358C30;
-#define D_00492CD0 D_00492CD0__mu_func_00358C30 /* merge_units */
-extern N81E0_00358C30 *D_00492CD0 __asm__("D_00492CD0");
+#define thread_head D_00492CD0__mu_func_00358C30 /* merge_units */
+extern N81E0_00358C30 *thread_head __asm__("thread_head");
 
-#define D_00492CD4 D_00492CD4__mu_func_00358C30 /* merge_units */
-extern N81E0_00358C30 *D_00492CD4 __asm__("D_00492CD4");
+#define thread_tail D_00492CD4__mu_func_00358C30 /* merge_units */
+extern N81E0_00358C30 *thread_tail __asm__("thread_tail");
 
 #define thread_terminate thread_terminate__mu_func_00358C30 /* merge_units */
 extern void thread_terminate(N81E0_00358C30 *) __asm__("thread_terminate");
@@ -360,25 +360,25 @@ int sceInsockTerminate(int tid)
     if (tid == 0) tid = GetThreadId();
     if (sceInsock_block() < 0) return -1;
     if (tid == -1) {
-        while ((n = D_00492CD0) != 0) thread_terminate(n);
+        while ((n = thread_head) != 0) thread_terminate(n);
     } else {
-        for (n = D_00492CD0; n; n = n->next) {
+        for (n = thread_head; n; n = n->next) {
             if (tid == n->tid) {
                 thread_terminate(n);
                 break;
             }
         }
     }
-    if (D_00492CCC <= 0) {
-        DeleteSema(D_00492CC8);
-        D_00492CC8 = -1;
+    if (thread_count <= 0) {
+        DeleteSema(sema_id);
+        sema_id = -1;
         return 0;
     }
     unblock();
     return 0;
 }
-#undef D_00492CD0 /* merge_units */
-#undef D_00492CD4 /* merge_units */
+#undef thread_head /* merge_units */
+#undef thread_tail /* merge_units */
 #undef thread_terminate /* merge_units */
 /* merge_units: end func_00358C30 */
 
@@ -394,10 +394,10 @@ extern int unused_socket_id(void);
 #define memset memset__mu_func_00358D18 /* merge_units */
 extern void *memset(void *, int, unsigned int) __asm__("memset");
 
-#define D_00492CD8 D_00492CD8__mu_func_00358D18 /* merge_units */
-extern S8D18 *D_00492CD8 __asm__("D_00492CD8");
+#define socket_head D_00492CD8__mu_func_00358D18 /* merge_units */
+extern S8D18 *socket_head __asm__("socket_head");
 
-S8D18 *D_00492CDC = 0;
+S8D18 *socket_tail = 0;
 
 int sceInsockSocket(int domain, int type)
 {
@@ -425,10 +425,10 @@ int sceInsockSocket(int domain, int type)
     s->x60 = -1;
     s->x64 = -1;
     s->x68 = -1;
-    s->next = D_00492CD8;
-    if (D_00492CD8) D_00492CD8->prev = s;
-    else D_00492CDC = s;
-    D_00492CD8 = s;
+    s->next = socket_head;
+    if (socket_head) socket_head->prev = s;
+    else socket_tail = s;
+    socket_head = s;
     s->prev = 0;
     thread_leave(lk, 0);
     return id;
@@ -436,7 +436,7 @@ int sceInsockSocket(int domain, int type)
 #undef thread_enter /* merge_units */
 #undef thread_leave /* merge_units */
 #undef memset /* merge_units */
-#undef D_00492CD8 /* merge_units */
+#undef socket_head /* merge_units */
 /* merge_units: end func_00358D18 */
 
 /* merge_units: begin func_00358E60 */
@@ -447,8 +447,8 @@ extern N8E60 *socket_info(int) __asm__("socket_info");
 
 extern int conv_port_to_inet(int);
 
-#define D_00492CD8 D_00492CD8__mu_func_00358E60 /* merge_units */
-extern N8E60 *D_00492CD8 __asm__("D_00492CD8");
+#define socket_head D_00492CD8__mu_func_00358E60 /* merge_units */
+extern N8E60 *socket_head __asm__("socket_head");
 
 
 
@@ -463,14 +463,14 @@ int sceInsockBind(int s, Addr8E60 *a, int len)
     if (len != 16) return thread_leave(lk, 0x16);
     if (a->family != 2) return thread_leave(lk, 0x6A);
     port = conv_port_to_inet(a->port);
-    for (p = D_00492CD8; p; p = p->next) {
+    for (p = socket_head; p; p = p->next) {
         if (port == p->port) return thread_leave(lk, 0x70);
     }
     n->port = port;
     return thread_leave(lk, 0);
 }
 #undef socket_info /* merge_units */
-#undef D_00492CD8 /* merge_units */
+#undef socket_head /* merge_units */
 /* merge_units: end func_00358E60 */
 
 /* merge_units: begin func_00358F58 */
@@ -617,11 +617,11 @@ extern void conv_addr_from_inet(void *, void *) __asm__("conv_addr_from_inet");
 extern short conv_port_from_inet(int) __asm__("conv_port_from_inet");
 
 struct Req;
-#define D_00492CD8 D_00492CD8__mu_func_00359430 /* merge_units */
-extern struct Req *D_00492CD8 __asm__("D_00492CD8");
+#define socket_head D_00492CD8__mu_func_00359430 /* merge_units */
+extern struct Req *socket_head __asm__("socket_head");
 
-#define D_00492CDC D_00492CDC__mu_func_00359430 /* merge_units */
-extern struct Req *D_00492CDC __asm__("D_00492CDC");
+#define socket_tail D_00492CDC__mu_func_00359430 /* merge_units */
+extern struct Req *socket_tail __asm__("socket_tail");
 
 
 int sceInsockAccept(int fd, char *addr, unsigned int *len)
@@ -658,12 +658,12 @@ int sceInsockAccept(int fd, char *addr, unsigned int *len)
     else F(sock,0x58,void *) = F(n,0,void *);
     if (F(n,0,void *)) F(F(n,0,void *),4,void *) = F(n,4,void *);
     else F(sock,0x5C,void *) = F(n,4,void *);
-    t = D_00492CD8;
+    t = socket_head;
     F(n,0,void *) = t;
     if (t) F(t,4,void *) = n;
-    else D_00492CDC = n;
+    else socket_tail = n;
     F(n,4,void *) = 0;
-    D_00492CD8 = n;
+    socket_head = n;
     r = add_listen(ctx, sock);
     if (r) goto unlinkB;
     unblock();
@@ -697,9 +697,9 @@ unlinkB:
         F(p,0,void *) = x;
         x = F(n,0,void *);
         p = F(n,4,void *);
-    } else D_00492CD8 = x;
+    } else socket_head = x;
     if (x) F(x,4,void *) = p;
-    else D_00492CDC = p;
+    else socket_tail = p;
     }
     sceInetClose((char *)ctx + 0x14, F(ctx,0x54,int), F(n,0xC,int), 0);
     my_free(n);
@@ -707,8 +707,8 @@ unlinkB:
 }
 #undef conv_addr_from_inet /* merge_units */
 #undef conv_port_from_inet /* merge_units */
-#undef D_00492CD8 /* merge_units */
-#undef D_00492CDC /* merge_units */
+#undef socket_head /* merge_units */
+#undef socket_tail /* merge_units */
 /* merge_units: end func_00359430 */
 
 /* merge_units: begin func_00359728 */
@@ -932,10 +932,10 @@ extern void *thread_enter(int) __asm__("thread_enter");
 
 #define socket_info socket_info__mu_libinsck_359EA8 /* merge_units */
 extern Sock9EA8 *socket_info(int) __asm__("socket_info");
-#define D_00492CD8 D_00492CD8__mu_libinsck_359EA8 /* merge_units */
-extern Sock9EA8 *D_00492CD8 __asm__("D_00492CD8");
-#define D_00492CDC D_00492CDC__mu_libinsck_359EA8 /* merge_units */
-extern Sock9EA8 *D_00492CDC __asm__("D_00492CDC");
+#define socket_head D_00492CD8__mu_libinsck_359EA8 /* merge_units */
+extern Sock9EA8 *socket_head __asm__("socket_head");
+#define socket_tail D_00492CDC__mu_libinsck_359EA8 /* merge_units */
+extern Sock9EA8 *socket_tail __asm__("socket_tail");
 #define thread_leave thread_leave__mu_libinsck_359EA8 /* merge_units */
 extern int thread_leave(void *,int) __asm__("thread_leave");
 
@@ -959,8 +959,8 @@ int sceInsockShutdown(int fd){
   if(sceInsock_block()<0)return finish9EA8(ctx,-1,0);
  }
  prev=sock->prev;
- if(sock->next)sock->next->prev=prev;else D_00492CDC=prev;
- if(sock->prev)sock->prev->next=sock->next;else D_00492CD8=sock->next;
+ if(sock->next)sock->next->prev=prev;else socket_tail=prev;
+ if(sock->prev)sock->prev->next=sock->next;else socket_head=sock->next;
  while((p=sock->head)){
   sock->head=p->next;
   if(p->id){
@@ -976,8 +976,8 @@ int sceInsockShutdown(int fd){
 }
 #undef thread_enter /* merge_units */
 #undef socket_info /* merge_units */
-#undef D_00492CD8 /* merge_units */
-#undef D_00492CDC /* merge_units */
+#undef socket_head /* merge_units */
+#undef socket_tail /* merge_units */
 #undef thread_leave /* merge_units */
 /* merge_units: end libinsck_359EA8 */
 

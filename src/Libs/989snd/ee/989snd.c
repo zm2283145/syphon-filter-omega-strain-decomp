@@ -161,22 +161,22 @@ static inline void merge_flush_DME_GameHasRoom_Thunk(void) {} /* merge_units */
 
 /* merge_units: begin func_003A6D50 */
 #pragma push /* merge_units */
-extern char D_0053DC00[];
-extern char D_0053DC08[];
+extern char gStreamingInited[];
+extern char gCdCallback[];
 extern int sceCdCallback(int);
 
 int snd_StreamSafeCdCallback(int a0) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0053DC00;
+    v0 = *(int*)(char*)gStreamingInited;
     cond = v0 != 0;
     if (cond) goto L003A6D78;
     v0 = sceCdCallback(a0);
     goto L003A6D88;
 L003A6D78:;
-    v0 = *(int*)(char*)D_0053DC08;
-    *(int*)(char*)D_0053DC08 = a0;
+    v0 = *(int*)(char*)gCdCallback;
+    *(int*)(char*)gCdCallback = a0;
 L003A6D88:;
     goto ret;
 ret:
@@ -195,12 +195,12 @@ struct Info3A6DA0 { int a; int b; char name[16]; char ext[8]; W3A6DA0 size; };
 struct Buf3A6DA0 { Info3A6DA0 info; char sync[4]; };
 extern "C" {
 extern Buf3A6DA0 D_00542940;
-static Buf3A6DA0* D_00493500 = &D_00542940;
+static Buf3A6DA0* gSFStructPtr = &D_00542940;
 #if 0 /* merge_units */
-extern int D_0053DC00;
+extern int gStreamingInited;
 #endif /* merge_units */
-extern char D_0053DC00 []; /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+extern char gStreamingInited []; /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 
 
 
@@ -224,21 +224,21 @@ extern "C" int snd_StreamSafeCdSearchFile(Info3A6DA0* out, char* name)
     struct { Buf3A6DA0* buf; char path[0xFC]; } req;
     int r;
     char* k;
-    if (D_0053DC00 == 0) return sceCdSearchFile_2(out, name);
-    req.buf = D_00493500;
+    if (gStreamingInited == 0) return sceCdSearchFile_2(out, name);
+    req.buf = gSFStructPtr;
     strncpy(req.path, name, 0xFC);
     req.path[0xFB] = 0;
-    k = D_00493500->sync;
-    SyncDCache(D_00493500, k);
+    k = gSFStructPtr->sync;
+    SyncDCache(gSFStructPtr, k);
     r = snd_SendIOPCommandAndWait(0x69, 0x100, &req);
     if (r == 1) {
-        InvalidDCache(D_00493500, k);
-        *out = D_00493500->info;
+        InvalidDCache(gSFStructPtr, k);
+        *out = gSFStructPtr->info;
     }
     return r;
 }
 #pragma pop
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 #undef snd_SendIOPCommandAndWait /* merge_units */
 static inline void merge_flush_func_003A6DA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -246,25 +246,25 @@ static inline void merge_flush_func_003A6DA0(void) {} /* merge_units */
 
 /* merge_units: begin func_003A6ED0 */
 #pragma push /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 extern int D_00542810;
 extern int sceCdGetError(void);
 /* Return the cached value when enabled, otherwise query it. */
 int snd_StreamSafeCdGetError(void)
 {
-    if (D_0053DC00) {
+    if (gStreamingInited) {
         return D_00542810;
     }
     return sceCdGetError();
 }
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_func_003A6ED0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6ED0 */
 
 /* merge_units: begin func_003A6F10 */
 #pragma push /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 /* Send IOP command 0x37 when the sound IOP is up, else fall back. */
 
 extern int sceCdBreak(void);
@@ -277,19 +277,19 @@ extern void snd_SendIOPCommandNoWait(int cmd, int size, void* data, int a3, int 
 
 int snd_StreamSafeCdBreak(void)
 { extern void snd_SendIOPCommandNoWait(int cmd, int size, void* data, int a3, int t0); /* merge_units */
-    if (D_0053DC00 == 0)
+    if (gStreamingInited == 0)
         return sceCdBreak();
     snd_SendIOPCommandNoWait(0x37, 0, 0, 0, 0);
     return 1;
 }
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_func_003A6F10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6F10 */
 
 /* merge_units: begin func_003A6F70 */
 #pragma push /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 #if 0 /* merge_units */
 extern void InvalidDCache(int*, char*);
 #endif /* merge_units */
@@ -308,15 +308,15 @@ extern void snd_FlushSoundCommands(void);
 #endif /* merge_units */
 int snd_FlushSoundCommands(void); /* merge_units */
 
-extern int D_0053DC18;
-extern int D_00542800;
+extern int gSSReadDone;
+extern int gStats;
 extern char D_0054283F;
-static inline unsigned char Done3A6F70(void) { return !D_00542800; }
+static inline unsigned char Done3A6F70(void) { return !gStats; }
 static inline int Poll3A6F70(char* k) { extern void InvalidDCache(int*, char*); /* merge_units */
     int t;
-    InvalidDCache(&D_00542800, k);
+    InvalidDCache(&gStats, k);
     t = Done3A6F70();
-    D_0053DC18 = t;
+    gSSReadDone = t;
     return t;
 }
 #pragma push
@@ -324,18 +324,18 @@ static inline int Poll3A6F70(char* k) { extern void InvalidDCache(int*, char*); 
 int snd_StreamSafeCdSync(int wait)
 { extern int sceCdSync(void); extern void snd_FlushSoundCommands(void); /* merge_units */
     char* k;
-    if (D_0053DC00 == 0) return sceCdSync();
+    if (gStreamingInited == 0) return sceCdSync();
     k = &D_0054283F;
     if (Poll3A6F70(k) == 1) return 0;
     if (wait == 1) return 1;
-    while (D_0053DC18 == 0) {
+    while (gSSReadDone == 0) {
         snd_FlushSoundCommands();
         Poll3A6F70(k);
     }
     return 0;
 }
 #pragma pop
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_func_003A6F70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6F70 */
@@ -361,22 +361,22 @@ extern int sceCdRead(int, int, int);
 extern int snd_SendIOPCommandNoWait(int, int, int*, int, int);
 
 #if 0 /* merge_units */
-extern int D_0053DC00;
+extern int gStreamingInited;
 #endif /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 
 
-extern int D_0053DC10;
-static inline unsigned char Done3A7060(void) { return !D_00542800; }
+extern int gSSRead;
+static inline unsigned char Done3A7060(void) { return !gStats; }
 static inline int Poll3A7060(char* k) { extern void InvalidDCache(int*, char*); /* merge_units */
     int t;
-    InvalidDCache(&D_00542800, k);
+    InvalidDCache(&gStats, k);
     t = Done3A7060();
-    D_0053DC18 = t;
+    gSSReadDone = t;
     return t;
 }
 static inline int Check3A7060(int w) { extern int sceCdSync(int); /* merge_units */
-    if (D_0053DC00 == 0) return sceCdSync(w);
+    if (gStreamingInited == 0) return sceCdSync(w);
     if (Poll3A7060(&D_0054283F) == 1) return 0;
     return 1;
 }
@@ -385,21 +385,21 @@ static inline int Check3A7060(int w) { extern int sceCdSync(int); /* merge_units
 int snd_StreamSafeCdRead(int a, int b, int c)
 { extern void SyncDCache(int*, char*); /* merge_units */
     int buf[3];
-    if (D_0053DC00 == 0) return sceCdRead(a, b, c);
+    if (gStreamingInited == 0) return sceCdRead(a, b, c);
     if (Check3A7060(1) == 1) return 0;
-    D_00542800 = 1;
+    gStats = 1;
     D_00542810 = 0;
-    SyncDCache(&D_00542800, &D_0054283F);
-    D_0053DC10 = 1;
+    SyncDCache(&gStats, &D_0054283F);
+    gSSRead = 1;
     buf[0] = a;
     buf[1] = b;
     buf[2] = c;
-    D_0053DC18 = 0;
+    gSSReadDone = 0;
     snd_SendIOPCommandNoWait(0x38, 0xC, buf, 0, 0);
     return 1;
 }
 #pragma pop
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_particle_3A7060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end particle_3A7060 */
@@ -444,24 +444,24 @@ extern int snd_SendIOPCommandAndWait(int, int, void*);
 #endif /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_0053DC00;
+extern int gStreamingInited;
 #endif /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
 
-extern int D_00542878;
-static inline unsigned char Done3A7200(void) { return !D_00542800; }
+extern int gLoadBusy;
+static inline unsigned char Done3A7200(void) { return !gStats; }
 static inline int Poll3A7200(char* k) { extern void InvalidDCache(int*, char*); /* merge_units */
     int t;
-    InvalidDCache(&D_00542800, k);
+    InvalidDCache(&gStats, k);
     t = Done3A7200();
-    D_0053DC18 = t;
+    gSSReadDone = t;
     return t;
 }
 static inline int Sync3A7200(int wait)
 { extern int sceCdSync(int); /* merge_units */
     char* k;
     int t;
-    if (D_0053DC00 == 0) return sceCdSync(wait);
+    if (gStreamingInited == 0) return sceCdSync(wait);
     k = &D_0054283F;
     t = Poll3A7200(k);
     if (t == 1) return 0;
@@ -476,17 +476,17 @@ static inline int Sync3A7200(int wait)
 #pragma bool off
 void snd_CloseVAGStreaming(void)
 { extern int snd_SendIOPCommandAndWait(int, int, void*); /* merge_units */
-    if (D_0053DC00) {
-        if (D_00542878) {
+    if (gStreamingInited) {
+        if (gLoadBusy) {
             while (snd_FlushSoundCommands()) { }
         }
         Sync3A7200(0);
         snd_SendIOPCommandAndWait(0x35, 0, 0);
-        D_0053DC00 = 0;
+        gStreamingInited = 0;
     }
 }
 #pragma pop
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_func_003A7200(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A7200 */
@@ -522,20 +522,20 @@ static inline void merge_flush_func_003A7310(void) {} /* merge_units */
 
 /* merge_units: begin func_003A7370 */
 #pragma push /* merge_units */
-#define D_0053DC00 (*(int*)&D_0053DC00) /* merge_units */
-static inline unsigned char Done3A7370(void) { return !D_00542800; }
+#define gStreamingInited (*(int*)&gStreamingInited) /* merge_units */
+static inline unsigned char Done3A7370(void) { return !gStats; }
 static inline int Poll3A7370(char* k) { extern void InvalidDCache(int*, char*); /* merge_units */
     int t;
-    InvalidDCache(&D_00542800, k);
+    InvalidDCache(&gStats, k);
     t = Done3A7370();
-    D_0053DC18 = t;
+    gSSReadDone = t;
     return t;
 }
 static inline int Sync3A7370(int wait)
 { extern int sceCdSync(int); /* merge_units */
     char* k;
     int t;
-    if (D_0053DC00 == 0) return sceCdSync(wait);
+    if (gStreamingInited == 0) return sceCdSync(wait);
     k = &D_0054283F;
     t = Poll3A7370(k);
     if (t == 1) return 0;
@@ -551,8 +551,8 @@ static inline int Sync3A7370(int wait)
 int snd_InitVAGStreamingEx(int a, int b, int c, int d)
 { extern int snd_SendIOPCommandAndWait(int, int, void*); /* merge_units */
     int buf[4];
-    if (D_0053DC00 == 1) return 0;
-    if (D_00542878) {
+    if (gStreamingInited == 1) return 0;
+    if (gLoadBusy) {
         while (snd_FlushSoundCommands()) { }
     }
     Sync3A7370(0);
@@ -560,11 +560,11 @@ int snd_InitVAGStreamingEx(int a, int b, int c, int d)
     buf[1] = b;
     buf[2] = c;
     buf[3] = d;
-    D_0053DC00 = snd_SendIOPCommandAndWait(0x2A, 0x10, buf);
-    return D_0053DC00;
+    gStreamingInited = snd_SendIOPCommandAndWait(0x2A, 0x10, buf);
+    return gStreamingInited;
 }
 #pragma pop
-#undef D_0053DC00 /* merge_units */
+#undef gStreamingInited /* merge_units */
 static inline void merge_flush_func_003A7370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A7370 */
@@ -598,16 +598,16 @@ extern void snd_FlushSoundCommands(void);
 
 extern void* memcpy(void*, void*, int);
 
-extern char D_0053DBC0[];
-extern int* D_0053DBE8;
-extern int D_0053DBF0;
-extern int D_0053DC40;
+extern char gSLClientData[];
+extern int* gCommBusy;
+extern int gAwaitingInts;
+extern int gSyncBuffer;
 extern int D_0053DC48;
-extern int D_00542840;
-extern int D_00542848;
-extern SndCommandBuffer* D_004934E0[2];
-extern int D_004934E8[2];
-extern SndCommandReturnDef* D_004934F0[2];
+extern int gCommandFillBuffer;
+extern int gCaching;
+extern SndCommandBuffer* gSndCommandBuffePtr[2];
+extern int gCommandBuffeBytesAvail[2];
+extern SndCommandReturnDef* gSndCommandReturnDefPtr[2];
 extern char D_004BCA50[];
 extern char D_004BCA80[];
 extern char D_004BCAE0[];
@@ -624,19 +624,19 @@ void snd_SendIOPCommandNoWait(int command, int data_size, char* data, void (*don
     int msg_size;
     unsigned int* data_hold;
 
-    if (!D_00542848 && !D_0053DBE8 && !data_size && !done) {
+    if (!gCaching && !gCommBusy && !data_size && !done) {
         D_0053DC48 = 0;
-        D_0053DBF0 = 1;
-        D_0053DBE8 = &D_0053DC40;
-        D_0053DC40 = 0;
-        SyncDCache(&D_0053DC40, (char*)&D_0053DC40 + 3);
+        gAwaitingInts = 1;
+        gCommBusy = &gSyncBuffer;
+        gSyncBuffer = 0;
+        SyncDCache(&gSyncBuffer, (char*)&gSyncBuffer + 3);
         SyncDCache(&D_0053DC48, (char*)&D_0053DC48 + 3);
-        while (sceSifCheckStatRpc(D_0053DBC0)) {
+        while (sceSifCheckStatRpc(gSLClientData)) {
             if (!snd_quiet) printf(snd_rpcCollisionMsg);
             snd_FlushSoundCommands();
             FlushCache(0);
         }
-        sceSifCallRpc(D_0053DBC0, command, 1, 0, 0, &D_0053DC40, 12, 0, 0);
+        sceSifCallRpc(gSLClientData, command, 1, 0, 0, &gSyncBuffer, 12, 0, 0);
         return;
     }
 
@@ -647,20 +647,20 @@ void snd_SendIOPCommandNoWait(int command, int data_size, char* data, void (*don
         printf(D_004BCA50);
         while (1) {}
     }
-    while (D_004934E0[D_00542840]->num_commands == 256 || D_004934E8[D_00542840] < msg_size) {
-        if (D_00542848) {
+    while (gSndCommandBuffePtr[gCommandFillBuffer]->num_commands == 256 || gCommandBuffeBytesAvail[gCommandFillBuffer] < msg_size) {
+        if (gCaching) {
             was_caching = 1;
-            D_00542848 = 0;
+            gCaching = 0;
         }
         snd_FlushSoundCommands();
         if (y == 1 && !snd_quiet)
-            printf(D_004BCA80, D_00542840, D_004934E0[D_00542840]->num_commands);
+            printf(D_004BCA80, gCommandFillBuffer, gSndCommandBuffePtr[gCommandFillBuffer]->num_commands);
         y++;
     }
     if (y && !snd_quiet) printf(D_004BCAE0, y);
-    if (was_caching) D_00542848 = 1;
+    if (was_caching) gCaching = 1;
 
-    msg = &D_004934E0[D_00542840]->buffer[0xFFC - D_004934E8[D_00542840]];
+    msg = &gSndCommandBuffePtr[gCommandFillBuffer]->buffer[0xFFC - gCommandBuffeBytesAvail[gCommandFillBuffer]];
     ((short*)msg)[0] = command;
     ((short*)msg)[1] = data_size;
     msg += 4;
@@ -671,10 +671,10 @@ void snd_SendIOPCommandNoWait(int command, int data_size, char* data, void (*don
         data_hold = ((unsigned int**)data)[3];
         memcpy(msg + 12, data_hold, ((int*)data)[2]);
     }
-    D_004934E8[D_00542840] -= msg_size;
-    D_004934F0[D_00542840][D_004934E0[D_00542840]->num_commands].done = done;
-    D_004934F0[D_00542840][D_004934E0[D_00542840]->num_commands].u_data = u_data;
-    D_004934E0[D_00542840]->num_commands++;
+    gCommandBuffeBytesAvail[gCommandFillBuffer] -= msg_size;
+    gSndCommandReturnDefPtr[gCommandFillBuffer][gSndCommandBuffePtr[gCommandFillBuffer]->num_commands].done = done;
+    gSndCommandReturnDefPtr[gCommandFillBuffer][gSndCommandBuffePtr[gCommandFillBuffer]->num_commands].u_data = u_data;
+    gSndCommandBuffePtr[gCommandFillBuffer]->num_commands++;
     snd_FlushSoundCommands();
 }
 } /* merge_units */

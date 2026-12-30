@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern char D_00497CF4[];
+extern char ErrorMessageCallbackFunctionPtr[];
 
 void RemoteObjectDeletionCallback(void) {
 
@@ -16,7 +16,7 @@ int MediusUniqueCallbackErrorMessageHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497CF4;
+    v0 = *(int*)(char*)ErrorMessageCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046C87C;
     v0 = ((int (*)(void))v0)();

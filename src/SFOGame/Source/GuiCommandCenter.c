@@ -12,13 +12,13 @@
 #include "types.h"
 #include "guarded_new_init.h"
 
-extern "C" char D_004DD460[];
+extern "C" char GuiAgentDirectoryWidget_vtable[];
 extern "C" char D_004DD3A0[];
 
 /* Factory: allocate and construct a three-level widget. */
 extern "C" { char D_004A9E10[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentSave_Create, REGION_KSEL(0x80, 0x84), D_004A9E10, GuiWidget_ctor, D_004E1220,
-                           GN_W(0x48, -2); GN_VT(D_004DD460); GN_F(0x78, 10.0f);
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentSave_Create, REGION_KSEL(0x80, 0x84), D_004A9E10, GuiWidget_ctor, GuiSaveAgentWidget_vtable,
+                           GN_W(0x48, -2); GN_VT(GuiAgentDirectoryWidget_vtable); GN_F(0x78, 10.0f);
                            GN_B(0x7C, 1); GN_VT(D_004DD3A0))
 static inline void merge_flush_func_00293FC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -31,8 +31,8 @@ static inline void merge_flush_func_00293FC0(void) {} /* merge_units */
 extern "C" char D_004DD400[];
 
 /* Factory: allocate and construct a three-level widget. */
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentLoad_Create, REGION_KSEL(0x80, 0x84), D_004A9E10, GuiWidget_ctor, D_004E1220,
-                           GN_W(0x48, -2); GN_VT(D_004DD460); GN_F(0x78, 10.0f);
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiAgentLoad_Create, REGION_KSEL(0x80, 0x84), D_004A9E10, GuiWidget_ctor, GuiSaveAgentWidget_vtable,
+                           GN_W(0x48, -2); GN_VT(GuiAgentDirectoryWidget_vtable); GN_F(0x78, 10.0f);
                            GN_B(0x7C, 0); GN_VT(D_004DD400))
 static inline void merge_flush_func_002940B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -76,7 +76,7 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DD4F0[];
+extern void * const GuiCommandCenter_vtable[];
 void __destroy_array(void* p, void* dtor, int size, int n);
 void* String_Dtor_138350(void* self, short deleteFlag);
 void* GuiLobbyScreen_dtor(void* self, short flags);
@@ -86,14 +86,14 @@ struct O294190 { void* vtable; char pad[0x200]; char items[0x11][0xC]; };
 extern "C" O294190* GuiCommandCenter_dtor(O294190* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DD4F0);
+        self->vtable = ((char*)GuiCommandCenter_vtable);
         __destroy_array(self->items, (void*)String_Dtor_138350, 0xC, 0x11);
         GuiLobbyScreen_dtor(self, 0);
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
 }
-void * const D_004DD4F0[28] = { (void*)0x0, (void*)0x0, (void*)GuiCommandCenter_dtor, (void*)GuiCommandCenter_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiCommandCenter_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiCommandCenter_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiCommandCenter_onAdvanceTime, (void*)GuiCommandCenter_onMessage, (void*)GuiWidget_Load, (void*)GuiCommandCenter_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiCommandCenter_GetClassName, (void*)GuiCommandCenter_IsClass, (void*)GuiCommandCenter_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiCommandCenter_Activate, (void*)GuiCommandCenter_Deactivate, (void*)0x0 };
+void * const GuiCommandCenter_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiCommandCenter_dtor, (void*)GuiCommandCenter_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiCommandCenter_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiCommandCenter_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiCommandCenter_onAdvanceTime, (void*)GuiCommandCenter_onMessage, (void*)GuiWidget_Load, (void*)GuiCommandCenter_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiCommandCenter_GetClassName, (void*)GuiCommandCenter_IsClass, (void*)GuiCommandCenter_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiCommandCenter_Activate, (void*)GuiCommandCenter_Deactivate, (void*)0x0 };
 static inline void merge_flush_GuiSaveAgentWidget_294190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_294190 */
@@ -206,7 +206,7 @@ namespace mu_func_00294300 { extern "C" void*Gui_Canvas(); } /* merge_units */
 void GuiCanvas_SetFocus(void*,void*);void GuiWidget_SendMessage(void*,void*,int,int,int);void GuiTextWidget_SetText(void*,const char*,int);
 char* cGameSystem_GetAgentData(void*, int);int cAgentData_IsObjectiveComplete(int,const char*);int cAgentData_HasZeusItem(int,int,int,int);int cAgentData_GetLevelPrefix(int,const char*);
 int String_CompareNoCase(const char*,const char*);void Libc_Strcpy(char*,const char*);int atoi(const char*);char*nGlobalization_GetString_charP(const char*);int sprintf(char*,const char*,...);
-extern char D_004AA200[],D_004AA210[],D_004AA228[],D_004AA238[],D_004AA248[],D_004AA250[],D_004AA260[],D_004AA268[],D_004AA270[],D_004AA280[],g_Game[],g_LevelDirName[];
+extern char D_004AA200[],D_004AA210[],D_004AA228[],D_004AA238[],D_004AA248[],D_004AA250[],D_004AA260[],D_004AA268[],D_004AA270[],D_004AA280[],gGameSystem[],g_LevelDirName[];
 }
 extern "C" void GuiCommandCenter_ActivateGroup(CcBindings*self,unsigned char requested){
  char label[32],text[32];int objective;
@@ -219,7 +219,7 @@ extern "C" void GuiCommandCenter_ActivateGroup(CcBindings*self,unsigned char req
   self->focus[0]=0;self->focus[1]=0;self->focus[2]=0;self->focus[3]=0;self->focus[4]=0;self->focus[5]=0;((GuiWidget*)self)->unk20=(int)self;break;
  case 5:{
   for(int i=0;i<10;i++){if(self->tail[i]){self->tail[i]->flags&=0xfffd;self->tail[i]->flags&=0xfffb;self->tail[i]->unk10=-1;}else return;}
-  char*locked=nGlobalization_GetString_charP(D_004AA200);int agent=(int)cGameSystem_GetAgentData(g_Game,-1);
+  char*locked=nGlobalization_GetString_charP(D_004AA200);int agent=(int)cGameSystem_GetAgentData(gGameSystem,-1);
   if(self->selection==20){
    for(int i=0;i<10;i++){
     self->tail[i]->flags|=2;bool missing=1;
@@ -236,13 +236,13 @@ extern "C" void GuiCommandCenter_ActivateGroup(CcBindings*self,unsigned char req
    sprintf(text,D_004AA260,g_LevelDirName);char*requirement=nGlobalization_GetString_charP(text);
    if(title&&*title&&requirement&&*requirement){
     self->tail[i]->flags|=2;bool missing=1;
-    if(requirement[1]==':'&&requirement[2]){text[0]=requirement[0];text[1]=0;objective=atoi(text);Libc_Strcpy(text,requirement+2);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(g_Game,-1),text)){missing=0;self->objective=objective;self->tail[i]->unk10=3;}}
+    if(requirement[1]==':'&&requirement[2]){text[0]=requirement[0];text[1]=0;objective=atoi(text);Libc_Strcpy(text,requirement+2);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(gGameSystem,-1),text)){missing=0;self->objective=objective;self->tail[i]->unk10=3;}}
     if(missing)GuiTextWidget_SetText(self->tail[i],locked,0);else{GuiTextWidget_SetText(self->tail[i],title,0);self->tail[i]->flags|=4;}i++;
    }
    self->tail[i]->flags|=2;bool enabled=0;
    sprintf(text,D_004AA268,name);char*title2=nGlobalization_GetString_charP(text);
-   int record=cAgentData_GetLevelPrefix((int)cGameSystem_GetAgentData(g_Game,-1),name);
-   if(title2&&record){sprintf(text,D_004AA270,record);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(g_Game,-1),text)){enabled=1;if(!String_CompareNoCase(name,D_004AA280))self->tail[i]->unk10=1;else self->tail[i]->unk10=4;}}
+   int record=cAgentData_GetLevelPrefix((int)cGameSystem_GetAgentData(gGameSystem,-1),name);
+   if(title2&&record){sprintf(text,D_004AA270,record);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(gGameSystem,-1),text)){enabled=1;if(!String_CompareNoCase(name,D_004AA280))self->tail[i]->unk10=1;else self->tail[i]->unk10=4;}}
    if(enabled){GuiTextWidget_SetText(self->tail[i],title2,0);self->tail[i]->flags|=4;}else GuiTextWidget_SetText(self->tail[i],nGlobalization_GetString_charP(D_004AA200),0);
   }
   break;
@@ -599,7 +599,7 @@ typedef struct Self_52C0 {
     char pad190[0x1CC - 0x190];
     int f1CC;
 } Self_52C0;
-extern char g_Game[];
+extern char gGameSystem[];
 char* cGameSystem_GetAgentData(void*, int);
 int HasBonusLevel__10cAgentDataF1(int, __int128);
 __int128 nGlobalization_MakeTag(const char*);
@@ -610,7 +610,7 @@ int GuiCommandCenter_GetDefaultButton(Self_52C0* self) {
     int i;
     idx = -1;
     for (k = 0; k < 0x11; k++) {
-        if (HasBonusLevel__10cAgentDataF1((int)cGameSystem_GetAgentData(g_Game, -1), nGlobalization_MakeTag(D_0048C160[k]))) idx = k;
+        if (HasBonusLevel__10cAgentDataF1((int)cGameSystem_GetAgentData(gGameSystem, -1), nGlobalization_MakeTag(D_0048C160[k]))) idx = k;
     }
     if (idx == 0 || self->f1CC == -1) return 0x16;
     if (idx != -1) return idx;
@@ -700,14 +700,14 @@ struct VC002955B0 { virtual int v0(); virtual int v1(); virtual int v2(); virtua
 extern "C" {
 char* cGameSystem_GetAgentData(void*, int);
 int GuiSaveAgentWidget_HandleEvent(...);                            
-extern char g_Game[];
+extern char gGameSystem[];
 }
 extern "C" void GuiCommandCenter_Exit(char * arg0) {
     int var_v1;
     char * temp_v0;
 
     F_(arg0, 0x2F4, signed char) = 1;
-    temp_v0 = cGameSystem_GetAgentData(g_Game, -1);
+    temp_v0 = cGameSystem_GetAgentData(gGameSystem, -1);
     var_v1 = F_(temp_v0, 0xB73, unsigned char) != 0;
     if (var_v1 == 0) {
         var_v1 = F_(temp_v0, 0xB72, unsigned char) != 0;
@@ -862,7 +862,7 @@ extern Ui_2958B0* D_004FFC04;
 #define D_004FFC04 (*(Ui_2958B0 **)&D_004FFC04) /* merge_units */
 
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
 
 extern char g_LevelDirName[];
@@ -1067,7 +1067,7 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
                     D_004FFC04->b34 = self->f1CC == 0x17;
                     g_PrevGameState = g_GameState;
                     g_GameState = 3;
-                    cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), self->f1CC + 1, 5, 0, 1);
+                    cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), self->f1CC + 1, 5, 0, 1);
                     return 1;
                 }
             } else if (!std_basic_string_char_char_traits_char_compare_charP(&msg->name, D_0048B708)) {
@@ -1189,27 +1189,27 @@ extern "C" int GuiCommandCenter_onMessage(S_2958B0* self, Msg_2958B0* msg, unsig
             switch (v) {
             case 2:
                 sprintf(buf, D_004AA248, g_LevelDirName);
-                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), self->f1CC + 1, 5, 0, 1);
+                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), self->f1CC + 1, 5, 0, 1);
                 break;
             case 3:
                 sprintf(buf, D_004AA488, self->f324);
-                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), self->f1CC + 1, 5, 2, 1);
+                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), self->f1CC + 1, 5, 2, 1);
                 break;
             case 4:
                 sprintf(buf, D_004AA268, g_LevelDirName);
-                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), self->f1CC + 1, 5, 1, 1);
+                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), self->f1CC + 1, 5, 1, 1);
                 break;
             case 0:
                 Libc_Strcpy(buf, D_004AA490);
                 break;
             case 1:
                 Libc_Strcpy(buf, D_004AA498);
-                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), 0x11, 5, 1, 1);
+                cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), 0x11, 5, 1, 1);
                 break;
             default:
                 if (v >= 10000) {
                     sprintf(buf, D_004AA4A0, 0x11, v - 9999);
-                    cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(g_Game, -1), 0x12, 5, v - 10000, 1);
+                    cAgentData_SetZeusItemSeen(cGameSystem_GetAgentData(gGameSystem, -1), 0x12, 5, v - 10000, 1);
                 } else
                     return 1;
                 break;
@@ -1289,7 +1289,7 @@ int i;
     self->f1B0 += 33.333332f * dt;
     self->f1B0 = Libc_Fmodf(self->f1B0, (*(float*)dat_004AA1F8));
     InterpolateColor_tRGBAR_tRGBAR_float(Fabs_00296660(1.0f - 2.0f * self->f1B0 / (*(float*)dat_004AA1F8)), &col, &D_00587B90, &D_00587B80);
-    ag = cGameSystem_GetAgentData(g_Game, -1);
+    ag = cGameSystem_GetAgentData(gGameSystem, -1);
     if (self->state == 4) {
         n = -1;
         if (self->f1CC < 0x11)
@@ -1314,7 +1314,7 @@ int i;
         }
     }
     if (self->state == 3 && self->p2F0) {
-        if (cGameSystem_GetAgentData(g_Game, -1)->bB68)
+        if (cGameSystem_GetAgentData(gGameSystem, -1)->bB68)
             GuiTextWidget_SetTextColor(self->p2F0, &col);
         else
             GuiTextWidget_SetTextColor(self->p2F0, &D_00587B80);
@@ -1405,7 +1405,7 @@ typedef struct Scr_96B70 { char pad[0x190]; W_96B70* panel; void* list; } Scr_96
 struct Rows_96B70;
 struct AwardVec_96B70;
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004AA200[];
 #if 0 /* merge_units */
 extern void std_vector_tAchievementInfo_ctor_void(Rows_96B70*);
@@ -1464,7 +1464,7 @@ extern "C" void GuiCommandCenter_DisplayBonusMissionInfo(Scr_96B70* s, int idx)
         return;
     }
     {
-        void* agent = cGameSystem_GetAgentData(g_Game, -1);
+        void* agent = cGameSystem_GetAgentData(gGameSystem, -1);
         Rows_96B70 rows;
         cAgentData_GetAchievements(agent, 3, &rows);
         if (((Row_96B70*)((char*)rows.data + idx * (int)sizeof(Row_96B70)))->kind == 1) {
@@ -1601,7 +1601,7 @@ static inline void merge_flush_func_00296FC0(void) {} /* merge_units */
 #include "types.h"
 typedef struct Item_7020 { int pad0; int name; char pad8[0xC]; } Item_7020;
 typedef struct List_7020 { int a; int count; Item_7020* items; char flag; } List_7020;
-extern char g_Game[];
+extern char gGameSystem[];
 extern unsigned char D_0048B868;
 extern char* D_0048C160[];
 extern unsigned char D_004ACD30[];
@@ -1633,7 +1633,7 @@ void GuiCommandCenter_ValidateMissions(char* self) {
     unsigned char* pc;
     for (k = 0; k < 0x11; k++) self[0x178 + k] = 0;
     self[0x18F] = 0;
-    sel = (int)cGameSystem_GetAgentData(g_Game, -1);
+    sel = (int)cGameSystem_GetAgentData(gGameSystem, -1);
     std_vector_tAchievementInfo_ctor_void((Rel*)&list);
     list.flag = 1;
     if (D_0048B868) cAgentData_GetAchievements((void*)sel, 3, (struct Rows_96B70*)&list);
@@ -1644,7 +1644,7 @@ void GuiCommandCenter_ValidateMissions(char* self) {
             if (D_004FFBB5) {
                 if (name) {
                     if (i != 0x11) {
-                        int s = (int)cGameSystem_GetAgentData(g_Game, -1);
+                        int s = (int)cGameSystem_GetAgentData(gGameSystem, -1);
                         if (HasBonusLevel__10cAgentDataF1(s, nGlobalization_MakeTag(name))) ok = 1;
                     } else {
                         ok = 1;
@@ -1693,7 +1693,7 @@ void GuiCommandCenter_RefreshSeenLevelZeus(struct S_2958B0* screen) {
     signed char temp_v0;
     char * temp_v1;
 
-    temp_s1 = (int)cGameSystem_GetAgentData(g_Game, -1);
+    temp_s1 = (int)cGameSystem_GetAgentData(gGameSystem, -1);
     var_s0 = 0;
     do {
         temp_v0 = cAgentData_HasUnseenZeusItems((struct Ag_00296660*)temp_s1, var_s0 + 1, -1);
@@ -1769,7 +1769,7 @@ extern CcGameState*D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(CcGameState **)&D_004FFC04) /* merge_units */
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
 extern char*D_0048C1A0;
 extern char*D_0048B658;extern char*D_0048B660;extern char*D_0048B680;extern char*D_0048B688;extern char*D_0048B690;extern char*D_0048B698;extern char*D_0048B6A0;extern char*D_0048B6F8;extern char*D_0048B708;
@@ -1804,14 +1804,14 @@ extern "C" void GuiCommandCenter_Activate(CcActivateBindings*self){
   if(self->childa8){bool enabled=online&&!mode;if(enabled)self->childa8->flags|=4;else self->childa8->flags&=0xfffb;if(!online||mode)GuiWidget_SendMessage(self,self->childa8,6,(int)D_004AA308,0);}
   GuiWidget*w3=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B658);if(w3){bool enabled=online&&!mode;if(enabled)w3->flags|=2;else w3->flags&=0xfffd;}
   GuiWidget*w4=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B660);if(w4){bool enabled=!online||mode;if(enabled)w4->flags|=2;else w4->flags&=0xfffd;}
-  GuiWidget*name=(GuiWidget*)GuiFindAs(self,D_0048B680,D_004A7520);if(name)GuiTextWidget_SetText(name,cAgentData_GetUserName((int)cGameSystem_GetAgentData(g_Game,-1)),0);
-  GuiWidget*rank=(GuiWidget*)GuiFindAs(self,D_0048B688,D_004A7520);if(rank)GuiTextWidget_SetText(rank,AgentData_GetRankText((int)cGameSystem_GetAgentData(g_Game,-1)),0);
-  GuiWidget*points=(GuiWidget*)GuiFindAs(self,D_0048B690,D_004A7520);if(points){sprintf(score,D_004AA4C8,cAgentData_GetClearancePoints((int)cGameSystem_GetAgentData(g_Game,-1)));GuiTextWidget_SetText(points,score,0);}
+  GuiWidget*name=(GuiWidget*)GuiFindAs(self,D_0048B680,D_004A7520);if(name)GuiTextWidget_SetText(name,cAgentData_GetUserName((int)cGameSystem_GetAgentData(gGameSystem,-1)),0);
+  GuiWidget*rank=(GuiWidget*)GuiFindAs(self,D_0048B688,D_004A7520);if(rank)GuiTextWidget_SetText(rank,AgentData_GetRankText((int)cGameSystem_GetAgentData(gGameSystem,-1)),0);
+  GuiWidget*points=(GuiWidget*)GuiFindAs(self,D_0048B690,D_004A7520);if(points){sprintf(score,D_004AA4C8,cAgentData_GetClearancePoints((int)cGameSystem_GetAgentData(gGameSystem,-1)));GuiTextWidget_SetText(points,score,0);}
   if(D_004FFC04->mode||!D_004FFC04->online){GuiWidget*a=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B6A0);if(a)a->flags&=0xfffd;GuiWidget*b=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B698);if(b)b->flags&=0xfffd;}
-  else{GuiWidget*a=(GuiWidget*)GuiFindAs(self,D_0048B698,D_004A7520);if(a){GuiTextWidget_SetText(a,(char*)((int)cGameSystem_GetAgentData(g_Game,-1)+0x95c),0);a->flags|=2;}GuiWidget*b=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B6A0);if(b)b->flags|=2;}
+  else{GuiWidget*a=(GuiWidget*)GuiFindAs(self,D_0048B698,D_004A7520);if(a){GuiTextWidget_SetText(a,(char*)((int)cGameSystem_GetAgentData(gGameSystem,-1)+0x95c),0);a->flags|=2;}GuiWidget*b=(GuiWidget*)GuiWidget_FindChild_charP(self,D_0048B6A0);if(b)b->flags|=2;}
   GuiCommandCenter_ValidateMissions(self);self->unlocked[17]=0;self->unlocked[18]=0;self->unlocked[19]=0;self->unlocked[21]=D_004FFC04->online;self->unlocked[20]=0;
   const char*current=D_0048C1A0;
-  if(current){int record=cAgentData_GetLevelPrefix((int)cGameSystem_GetAgentData(g_Game,-1),current);if(record){sprintf(key,D_004AA270,record);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(g_Game,-1),key))self->unlocked[20]=1;}}
+  if(current){int record=cAgentData_GetLevelPrefix((int)cGameSystem_GetAgentData(gGameSystem,-1),current);if(record){sprintf(key,D_004AA270,record);if(cAgentData_IsObjectiveComplete((int)cGameSystem_GetAgentData(gGameSystem,-1),key))self->unlocked[20]=1;}}
   GuiCommandCenter_RefreshSeenLevelZeus(self);
   {int i;CcActivateBindings*walk;i=0;walk=self;for(;i<24;i++,walk=(CcActivateBindings*)((char*)walk+4)){if(walk->buttons[0]){if(!self->unlocked[i])GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2E8,0);else if((i<17&&self->states[i])||(i==20&&self->states[17]))GuiWidget_SendMessage(self,walk->buttons[0],6,(int)D_004AA2C8,0);}}
   }cGameFrontEnd_PlayMusic(D_004FFC04,0);GuiCommandCenter_RestoreGuiState((GuiCommandCenter*)self);
@@ -1910,7 +1910,7 @@ extern "C" void GuiCommandCenter_onAdd(CcBindings_00297C10*self){
 #pragma explicit_zero_data on /* the zero-initialised globals below are in .data in the original */
 #include "loose02_types.h"
 
-unsigned char D_0048B7A0 = 0;
+unsigned char GuiCommandCenter_mGuiState = 0;
 int D_0048B7A4 = -1;
 unsigned char D_0048B7A8[32] __attribute__((aligned(8))) = { 0 };
 unsigned char D_0048B7C8[32] __attribute__((aligned(8))) = { 0 };
@@ -1958,7 +1958,7 @@ void GuiCommandCenter_ResetGuiState(GuiCommandCenter* self) {
 
 /* Clears the shared text buffers and index. */
 void GuiCommandCenter_ClearStaticGuiState(void) {
-    D_0048B7A0 = 0;
+    GuiCommandCenter_mGuiState = 0;
     D_0048B7A8[0] = 0;
     D_0048B7A4 = -1;
     D_0048B7C8[0] = 0;
@@ -1978,9 +1978,9 @@ static inline void merge_flush_GuiGameOptions_298250(void) {} /* merge_units */
 void* GuiWidget_FindChild_charP(void*, char*);                    
 int GuiWidget_FindChildPartial(int , signed char *);                    
 #if 0 /* merge_units */
-extern signed char D_0048B7A0;
+extern signed char GuiCommandCenter_mGuiState;
 #endif /* merge_units */
-#define D_0048B7A0 (*(signed char*)&D_0048B7A0) /* merge_units */
+#define GuiCommandCenter_mGuiState (*(signed char*)&GuiCommandCenter_mGuiState) /* merge_units */
 
 extern int D_0048B7A4;
 
@@ -1991,9 +1991,9 @@ void GuiCommandCenter_RestoreStaticGuiState(int arg0) {
     int var_s0;
 
     var_s2 = 0;
-    var_s1 = &D_0048B7A0;
+    var_s1 = &GuiCommandCenter_mGuiState;
     var_s0 = arg0;
-    F_(arg0, 0x1D4, signed char) = (signed char) D_0048B7A0;
+    F_(arg0, 0x1D4, signed char) = (signed char) GuiCommandCenter_mGuiState;
     F_(arg0, 0x1CC, int) = (int) D_0048B7A4;
     do {
         if (F_(var_s1, 0x8, signed char) != 0) {
@@ -2009,7 +2009,7 @@ void GuiCommandCenter_RestoreStaticGuiState(int arg0) {
         var_s0 += 4;
     } while (var_s2 < 6);
 }
-#undef D_0048B7A0 /* merge_units */
+#undef GuiCommandCenter_mGuiState /* merge_units */
 static inline void merge_flush_func_00298360(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00298360 */
@@ -2028,8 +2028,8 @@ void GuiCommandCenter_StoreStaticGuiState(char * arg0) {
 
     var_s2 = 0;
     var_s1 = arg0;
-    var_s0 = &D_0048B7A0;
-    D_0048B7A0 = F_(arg0, 0x1D4, signed char);
+    var_s0 = &GuiCommandCenter_mGuiState;
+    GuiCommandCenter_mGuiState = F_(arg0, 0x1D4, signed char);
     D_0048B7A4 = F_(arg0, 0x1CC, int);
     do {
         temp_v1 = F_(var_s1, 0x2D0, int);
@@ -2083,7 +2083,7 @@ typedef struct Scr_2984D0 {
     int f2F0;               /* 0x2F0 */
     unsigned char f2F4;     /* 0x2F4 */
 } Scr_2984D0;
-extern void* const D_004DD4F0[];
+extern void* const GuiCommandCenter_vtable[];
 extern void GuiLobbyScreen_ctor(Scr_2984D0* s);
 extern void __construct_array(void* arr, void (*ctor)(void*), void (*dtor)(void*), int size, int count);
 struct Rel;
@@ -2094,7 +2094,7 @@ Scr_2984D0* GuiCommandCenter_ctor(Scr_2984D0* s)
 {
     int i;
     GuiLobbyScreen_ctor(s);
-    s->vtbl = ((char*)D_004DD4F0);
+    s->vtbl = ((char*)GuiCommandCenter_vtable);
     __construct_array(s->f204, (void(*)(void*))cString_ctor_void, (void(*)(void*))String_Dtor_138350, 0xC, 0x11);
     s->f84 = 1;
     s->f1D4 = 0;

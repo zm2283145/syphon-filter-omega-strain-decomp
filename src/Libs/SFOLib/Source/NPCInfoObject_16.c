@@ -8,41 +8,41 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct NpcInfoRec { int key; unsigned char b4; unsigned char state; unsigned char a6[4]; unsigned char aA[4]; } NpcInfoRec;
-extern NpcInfoRec* D_005827F0;
-extern NpcInfoRec* D_005827F8;
-extern NpcInfoRec* D_00582800;
-extern NpcInfoRec* D_00582808;
-extern NpcInfoRec* D_00582810;
-extern int D_00582A78;
-extern int D_00582A80;
-extern int D_00582A88;
-extern int D_00582A90;
-extern int D_00582A98;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo1;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo2;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo3;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo4;
+extern NpcInfoRec* cNPCInfoObject_m_NpcInfo5;
+extern int cNPCInfoObject_DMEInstanceID1;
+extern int cNPCInfoObject_DMEInstanceID2;
+extern int cNPCInfoObject_DMEInstanceID3;
+extern int cNPCInfoObject_DMEInstanceID4;
+extern int cNPCInfoObject_DMEInstanceID5;
 
 static inline int Eq_61C0(int* a, int* b) { return *a == *b; }
 NpcInfoRec* cNPCInfoObject_Find(int* key, int* out)
 {
     int i;
     for (i = 0; i != 29; i++) {
-        if (D_005827F0 && Eq_61C0(&D_005827F0[i].key, key)) {
-            if (out) *out = D_00582A78;
-            return &D_005827F0[i];
+        if (cNPCInfoObject_m_NpcInfo1 && Eq_61C0(&cNPCInfoObject_m_NpcInfo1[i].key, key)) {
+            if (out) *out = cNPCInfoObject_DMEInstanceID1;
+            return &cNPCInfoObject_m_NpcInfo1[i];
         }
-        if (D_005827F8 && Eq_61C0(&D_005827F8[i].key, key)) {
-            if (out) *out = D_00582A80;
-            return &D_005827F8[i];
+        if (cNPCInfoObject_m_NpcInfo2 && Eq_61C0(&cNPCInfoObject_m_NpcInfo2[i].key, key)) {
+            if (out) *out = cNPCInfoObject_DMEInstanceID2;
+            return &cNPCInfoObject_m_NpcInfo2[i];
         }
-        if (D_00582800 && Eq_61C0(&D_00582800[i].key, key)) {
-            if (out) *out = D_00582A88;
-            return &D_00582800[i];
+        if (cNPCInfoObject_m_NpcInfo3 && Eq_61C0(&cNPCInfoObject_m_NpcInfo3[i].key, key)) {
+            if (out) *out = cNPCInfoObject_DMEInstanceID3;
+            return &cNPCInfoObject_m_NpcInfo3[i];
         }
-        if (D_00582808 && Eq_61C0(&D_00582808[i].key, key)) {
-            if (out) *out = D_00582A90;
-            return &D_00582808[i];
+        if (cNPCInfoObject_m_NpcInfo4 && Eq_61C0(&cNPCInfoObject_m_NpcInfo4[i].key, key)) {
+            if (out) *out = cNPCInfoObject_DMEInstanceID4;
+            return &cNPCInfoObject_m_NpcInfo4[i];
         }
-        if (D_00582810 && Eq_61C0(&D_00582810[i].key, key)) {
-            if (out) *out = D_00582A98;
-            return &D_00582810[i];
+        if (cNPCInfoObject_m_NpcInfo5 && Eq_61C0(&cNPCInfoObject_m_NpcInfo5[i].key, key)) {
+            if (out) *out = cNPCInfoObject_DMEInstanceID5;
+            return &cNPCInfoObject_m_NpcInfo5[i];
         }
     }
     if (out) *out = -1;
@@ -98,35 +98,35 @@ extern char D_00582B30[];
 extern char D_00582B34[];
 extern LNode* D_00582B38;
 extern char D_00582B50[];
-extern unsigned char D_00582778;
-extern unsigned char D_00582780;
+extern unsigned char cNPCInfoObject_m_bCreated;
+extern unsigned char cNPCInfoObject_m_bCreateNetVersion;
 extern unsigned char D_00582788;
 extern unsigned char D_00582790;
 extern unsigned char D_00582798;
 #if 0 /* merge_units */
-extern int D_005827F0;
+extern int cNPCInfoObject_m_NpcInfo1;
 #endif /* merge_units */
-#define D_005827F0 (*(int*)&D_005827F0) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo1 (*(int*)&cNPCInfoObject_m_NpcInfo1) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_005827F8;
+extern int cNPCInfoObject_m_NpcInfo2;
 #endif /* merge_units */
-#define D_005827F8 (*(int*)&D_005827F8) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo2 (*(int*)&cNPCInfoObject_m_NpcInfo2) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00582800;
+extern int cNPCInfoObject_m_NpcInfo3;
 #endif /* merge_units */
-#define D_00582800 (*(int*)&D_00582800) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo3 (*(int*)&cNPCInfoObject_m_NpcInfo3) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00582808;
+extern int cNPCInfoObject_m_NpcInfo4;
 #endif /* merge_units */
-#define D_00582808 (*(int*)&D_00582808) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo4 (*(int*)&cNPCInfoObject_m_NpcInfo4) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00582810;
+extern int cNPCInfoObject_m_NpcInfo5;
 #endif /* merge_units */
-#define D_00582810 (*(int*)&D_00582810) /* merge_units */
+#define cNPCInfoObject_m_NpcInfo5 (*(int*)&cNPCInfoObject_m_NpcInfo5) /* merge_units */
 
 extern int D_00582B60;
 extern int D_00582B68;
@@ -231,17 +231,17 @@ extern "C" void cNPCInfoObject_Clear(void* self)
         }
     }
     Erase(D_00582B10, D_00582B14, D_00582B18);
-    if (D_00582780) {
-        D_005827F0 = 0;
-        D_005827F8 = 0;
-        D_00582800 = 0;
-        D_00582808 = 0;
-        D_00582810 = 0;
+    if (cNPCInfoObject_m_bCreateNetVersion) {
+        cNPCInfoObject_m_NpcInfo1 = 0;
+        cNPCInfoObject_m_NpcInfo2 = 0;
+        cNPCInfoObject_m_NpcInfo3 = 0;
+        cNPCInfoObject_m_NpcInfo4 = 0;
+        cNPCInfoObject_m_NpcInfo5 = 0;
     } else {
         cNPCInfoObject_DestroyNPCInfoStruct(self);
     }
-    D_00582778 = 0;
-    D_00582780 = 0;
+    cNPCInfoObject_m_bCreated = 0;
+    cNPCInfoObject_m_bCreateNetVersion = 0;
     D_00582788 = 0;
     D_00582790 = 0;
     D_00582798 = 0;
@@ -251,11 +251,11 @@ extern "C" void cNPCInfoObject_Clear(void* self)
     D_00582B78 = 0;
     D_00582B80 = 0;
 }
-#undef D_005827F0 /* merge_units */
-#undef D_005827F8 /* merge_units */
-#undef D_00582800 /* merge_units */
-#undef D_00582808 /* merge_units */
-#undef D_00582810 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo1 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo2 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo3 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo4 /* merge_units */
+#undef cNPCInfoObject_m_NpcInfo5 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00436380 */
 
@@ -278,14 +278,14 @@ static inline void merge_flush_func_00436B90(void) {} /* merge_units */
 
 /* merge_units: begin func_00436BA0 */
 #pragma push /* merge_units */
-extern int D_00582A68;
+extern int cNPCInfoObject_m_nRefCount;
 extern void operator_delete(void* allocation);
 
 /* Release a shared NPC node and optionally destroy it. */
 int* cNPCInfoObject_dtor(int* node, short deleteFlag)
 {
     if (node) {
-        D_00582A68--;
+        cNPCInfoObject_m_nRefCount--;
         if (deleteFlag > 0)
             operator_delete(node);
     }
@@ -300,15 +300,15 @@ static inline void merge_flush_func_00436BA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct NPCInfoObject NPCInfoObject;
 
-extern unsigned char D_00582778;
+extern unsigned char cNPCInfoObject_m_bCreated;
 extern void cNPCInfoObject_Setup(NPCInfoObject* self);
 
 /* Ensure shared NPC information is initialized and increment its user count. */
 NPCInfoObject* cNPCInfoObject_ctor(NPCInfoObject* self) {
-    if (D_00582778 == 0) {
+    if (cNPCInfoObject_m_bCreated == 0) {
         cNPCInfoObject_Setup(self);
     }
-    D_00582A68++;
+    cNPCInfoObject_m_nRefCount++;
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */

@@ -6,13 +6,13 @@
 
 #include "types.h"
 
-extern char D_00497E10[];
+extern char UpdateLadderStatsCallbackFunctionPtr[];
 
 int MediusUniqueCallbackUpdateLadderStatsResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497E10;
+    v0 = *(int*)(char*)UpdateLadderStatsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DE64;
     v0 = ((int (*)(void))v0)();
@@ -27,7 +27,7 @@ int MediusUniqueCallbackUpdateLadderStatsWideResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497E10;
+    v0 = *(int*)(char*)UpdateLadderStatsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DE94;
     v0 = ((int (*)(void))v0)();

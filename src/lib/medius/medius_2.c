@@ -328,18 +328,18 @@ void AudioSendPingMessage(char *o, int b)
 extern void *memset(void *, int, unsigned int);
 extern char *DMEmalloc(int);
 extern char *D_0051F0D0;
-unsigned int D_0048C440[2] = { 0x0, 0x0 };
+unsigned int gbMyClientIsJoined[2] = { 0x0, 0x0 };
 void NetInitializeClients(void)
 {
     char **pp = &D_0051F0D0;
     *pp = DMEmalloc(0x400);
-    (*(char*)D_0048C440) = 0;
+    (*(char*)gbMyClientIsJoined) = 0;
     memset(*pp, 0, 0x400);
 }
 /* merge_units: end func_002DB140 */
 
 /* merge_units: begin func_002DB188 */
-extern int D_0048C450;
+extern int JoinConnectionIndex;
 #define D_0051F0D0 D_0051F0D0__mu_func_002DB188 /* merge_units */
 extern int *D_0051F0D0 __asm__("D_0051F0D0");
 
@@ -350,7 +350,7 @@ int NetIGetClient(int *out, unsigned int a, unsigned int i)
     *out = 0;
     if (i >= 0x100) return 0x17;
     if (a >= 4) return 0x17;
-    if (a != D_0048C450) return 0;
+    if (a != JoinConnectionIndex) return 0;
     if (D_0051F0D0 != 0) {
         *out = D_0051F0D0[i];
         return 0;

@@ -65,20 +65,20 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DD0A0[];
+extern void * const GuiTitleScreen_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiTitleScreen_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DD0A0);
+        self->vtable = ((char*)GuiTitleScreen_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DD0A0[24] = { (void*)0x0, (void*)0x0, (void*)GuiTitleScreen_dtor, (void*)GuiTitleScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiTitleScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiTitleScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiTitleScreen_onAdvanceTime, (void*)GuiTitleScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiTitleScreen_GetClassName, (void*)GuiTitleScreen_IsClass, (void*)0x0 };
+void * const GuiTitleScreen_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiTitleScreen_dtor, (void*)GuiTitleScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiTitleScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiTitleScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiTitleScreen_onAdvanceTime, (void*)GuiTitleScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiTitleScreen_GetClassName, (void*)GuiTitleScreen_IsClass, (void*)0x0 };
 #undef GuiTitleScreen_onInput /* merge_units */
 #undef GuiTitleScreen_onWake /* merge_units */
 static inline void merge_flush_tank_287D60(void) {} /* merge_units */
@@ -293,10 +293,10 @@ extern "C" int D_0048B3F0;
 
 
 #if 0 /* merge_units */
-extern "C" Cfg288060* g_MemCard;
+extern "C" Cfg288060* nDevices_mMemCard;
 #endif /* merge_units */
-extern char g_MemCard []; /* merge_units */
-#define g_MemCard (*(Cfg288060 **)&g_MemCard) /* merge_units */
+extern char nDevices_mMemCard []; /* merge_units */
+#define nDevices_mMemCard (*(Cfg288060 **)&nDevices_mMemCard) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" unsigned char D_004FFBB8;
@@ -345,9 +345,9 @@ extern "C" void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt)
 {
     Ent288060* e = GuiWidget_FindChild_charP(self, D_0048B3F0);
 #if REGION_PAL || REGION_KOR
-    Cfg288060** mc = &g_MemCard;
+    Cfg288060** mc = &nDevices_mMemCard;
 #endif
-    unsigned char flag = g_MemCard->x59D != 0;
+    unsigned char flag = nDevices_mMemCard->x59D != 0;
     if (e) {
         unsigned char s = GuiTitleScreen_SavedAgentExists();
         if (!s && Gui_Canvas()->x20 == e) {
@@ -379,7 +379,7 @@ extern "C" void GuiTitleScreen_onAdvanceTime(Self288060* self, float dt)
     GuiWidget_onAdvanceTime(self, dt);
 }
 #undef D_0048B3F0 /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef D_004FFBB8 /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef Gui_Canvas /* merge_units */
@@ -425,10 +425,10 @@ static inline void merge_flush_func_00288260(void) {} /* merge_units */
 
 extern int cGameSystem_GetAgentData(void*, int);
 #if 0 /* merge_units */
-extern void* g_Game;
+extern void* gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(void **)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(void **)&gGameSystem) /* merge_units */
 
 #if 0 /* merge_units */
 extern int D_004FFC04;
@@ -485,10 +485,10 @@ extern char D_pal_004B0700[];
 /* PAL: after the memory-card check, a pending autosave notice is shown once. */
 void GuiTitleScreen_onWake(Unk288A80* self) {
     GuiWidget_onWake(self);
-    cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));
+    cAgentData_Clear(cGameSystem_GetAgentData(&gGameSystem, -1));
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
     GuiTitleScreen_VerifyMemCard(self, 0);
-    if (D_pal_00492170 && !((unsigned char*)&g_Game)[0x64]) {
+    if (D_pal_00492170 && !((unsigned char*)&gGameSystem)[0x64]) {
         SPal287D60 title;
         SPal287D60 msg;
         char* m;
@@ -506,7 +506,7 @@ void GuiTitleScreen_onWake(Unk288A80* self) {
 #else
 void GuiTitleScreen_onWake(Unk288A80* self) {
     GuiWidget_onWake(self);
-    cAgentData_Clear(cGameSystem_GetAgentData(&g_Game, -1));
+    cAgentData_Clear(cGameSystem_GetAgentData(&gGameSystem, -1));
     cGameFrontEnd_PlayMusic(D_004FFC04, 0);
 #if REGION_KOR
     GuiTitleScreen_VerifyMemCard(self, 0);
@@ -527,7 +527,7 @@ void GuiTitleScreen_onWake(Unk288A80* self) {
 #endif
 }
 #endif
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 #undef std_basic_string_char_char_traits_char_c_str /* merge_units */
@@ -567,9 +567,9 @@ typedef struct Self288310 {
 
 extern unsigned char D_00506330;
 #if 0 /* merge_units */
-extern Mgr288310 g_MemCard;
+extern Mgr288310 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Mgr288310*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Mgr288310*)&nDevices_mMemCard) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* D_004FFC04;
@@ -578,9 +578,9 @@ extern void* D_004FFC04;
 
 extern int g_CardSlotId;
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
 extern char D_004A95F0[];
 extern char D_004A9600[];
@@ -642,7 +642,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
     Mgr288310* m;
 
     if (!D_00506330 || force) {
-        m = &g_MemCard;
+        m = &nDevices_mMemCard;
         cMemCard_FullCheck(m);
         if (!GuiTitleScreen_SavedAgentExists()) {
             if (!m->cfg->x59D) {
@@ -659,7 +659,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
                 }
             } else if (m->cfg->x59E) {
                 int have = m->cfg->x5A4;
-                int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));
+                int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(gGameSystem, -1)));
                 if (have < need) {
                     KStr288310 s;
                     char* t;
@@ -686,7 +686,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
     if (D_00506330 && !force)
         return;
     D_00506330 = 1;
-    m = &g_MemCard;
+    m = &nDevices_mMemCard;
     cMemCard_FullCheck(m);
     if (!GuiTitleScreen_SavedAgentExists()) {
         if (!m->cfg->x59D) {
@@ -695,7 +695,7 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
             self->x50 = cGameFrontEnd_PushMessageBox((void*)(ui), REGION_SEL(4, 5), (const char*)(a), (const char*)(nGlobalization_GetString_charP(D_004A9600)), (int)(self), 1 REGION_PAL_ARG(0) REGION_KARG(0));
         } else if (m->cfg->x59E) {
             int have = m->cfg->x5A4;
-            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1)));
+            int need = cMemCard_GetClustersNeeded(m, cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(gGameSystem, -1)));
             if (have < need) {
                 char* text;
                 char* p;
@@ -727,9 +727,9 @@ void GuiTitleScreen_VerifyMemCard(Self288310* self, int force)
 #endif
 }
 #endif
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef GuiTitleScreen_SavedAgentExists /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */

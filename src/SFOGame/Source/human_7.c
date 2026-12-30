@@ -361,7 +361,7 @@ class cHuman { public:
 };
 struct cMessage;
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern signed char D_004EEF18; extern char D_004EEF20[];
 extern signed char D_004EEF50; extern char D_004EEF60[];
 extern char D_0049DD70[]; extern char D_0049DDA0[]; extern char D_0049DAC0[];
@@ -641,7 +641,7 @@ void cHuman::HandleJumpInit(const nMSGLIB::cCharActionMsg& message)
         if (msg->action == 21) {
             if ((unsigned char)msg->paramType == 4) {
                 const nMSGLIB::cCharActionMsg_Vector& msg_Vector = static_cast<const nMSGLIB::cCharActionMsg_Vector&>(*msg);
-                if (g_IsMultiplayer && self->b14 && IsActive_L(self)) {
+                if (cDME_m_bIsMultiplayer && self->b14 && IsActive_L(self)) {
                     nMSGLIB::cCharActionMsg_Vector copy(msg_Vector);
                     copy.f20 = eREMOTE;
                     QueueMessage_cMessageR_cSystemP_int(copy, self, 0);

@@ -1189,10 +1189,10 @@ extern "C" int std_vector_imp_cVector_insert(VecRecordList* list, V_003BDF60* po
 struct VecRecordList { int unk0; int count; V_003BDF60* data; V_003BDF60* End() { V_003BDF60** p = &data; return *p + count; } void Push(V_003BDF60* v) { std_vector_imp_cVector_insert(this, End(), 1, v); } };
 extern "C" {
 #if 0 /* merge_units */
-extern VecRecordList* D_00542D00;
+extern VecRecordList* cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals;
 #endif /* merge_units */
-extern char D_00542D00 []; /* merge_units */
-#define D_00542D00 (*(VecRecordList **)&D_00542D00) /* merge_units */
+extern char cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals []; /* merge_units */
+#define cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals (*(VecRecordList **)&cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals) /* merge_units */
 
 
 
@@ -1426,7 +1426,7 @@ extern "C" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cColl
             float md = -q->v70.Dot(tri->n);
             if (dist - md <= q->f10C) {
                 unsigned char pri0 = 0;
-                if (Allowed(q)) { V_003BDF60* tn = &tri->n; if (CheckPotentiallyStoppedByTaperingSpace(&q->v90, tn, D_00542D00))
+                if (Allowed(q)) { V_003BDF60* tn = &tri->n; if (CheckPotentiallyStoppedByTaperingSpace(&q->v90, tn, cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals))
                     pri0 = 1; }
                 unsigned char pri = pri0;
                 if ((!(nd < q->f104) || pri) && !(md <= 0.0f)) {
@@ -1470,7 +1470,7 @@ extern "C" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cColl
                         if (q->b110 != 4 && q->b110 != 5 && q->b110 != 2 && q->b110 != 3) return 0;
                         if (cCollisionProbe_SphereSweptRay_TestFaceEdgesAndVertices(q, tri, 0)) {
                             unsigned char pri20 = 0;
-                            if (q->b118 && CheckPotentiallyStoppedByTaperingSpace(&q->v90, &q->v10, D_00542D00))
+                            if (q->b118 && CheckPotentiallyStoppedByTaperingSpace(&q->v90, &q->v10, cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals))
                                 pri20 = 1;
                             unsigned char pri2 = pri20;
                             if (!pri2) {
@@ -1504,11 +1504,11 @@ extern "C" unsigned char cCollisionProbe_SphereSweptRay_DetectForCollision_cColl
     }
     if (hit) {
         { V_003BDF60* s = &tri->v60; QQ(&q->v60, s); }
-        D_00542D00->Push(&q->v10);
+        cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals->Push(&q->v10);
     }
     return hit;
 }
-#undef D_00542D00 /* merge_units */
+#undef cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals /* merge_units */
 #undef cCollisionFace_UnitNormal /* merge_units */
 #undef cVector_Y_void /* merge_units */
 #undef cCollisionFace_Vertex /* merge_units */
@@ -1694,9 +1694,9 @@ extern char D_004E1D90 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void* D_00542D00;
+extern void* cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals;
 #endif /* merge_units */
-#define D_00542D00 (*(void **)&D_00542D00) /* merge_units */
+#define cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals (*(void **)&cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals) /* merge_units */
 
 
 
@@ -1819,10 +1819,10 @@ extern "C" void cCollisionProbe_SphereSweptRay_Reset_CommonCode(CQ_003BF540* q, 
         cBox_Include(q->boxB0, &t);
     }
     cBox_Grow(q->boxB0, q->fD4);
-    std_vector_deleter_cVector_clear(D_00542D00);
+    std_vector_deleter_cVector_clear(cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals);
 }
 #undef D_004E1D90 /* merge_units */
-#undef D_00542D00 /* merge_units */
+#undef cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals /* merge_units */
 #undef cVector_opAssign /* merge_units */
 #undef cVector_IsZero /* merge_units */
 #undef cVector_GetNormalized_void /* merge_units */
@@ -2484,7 +2484,7 @@ extern V_003C0280 D_004E1D90;
 #define D_004E1D90 (*(V_003C0280*)&D_004E1D90) /* merge_units */
 
 
-extern M_003C0280 g_IdentityMatrix;
+extern M_003C0280 cMatrix_sUnitMatrix;
 }
 static inline const V_003C0280& Zero_003C0280()
 {
@@ -2552,9 +2552,9 @@ ColResult* cCollisionProbe_SphereSweptRay_ctor(ColResult* r)
     r->b118 = 1;
     r->b119 = 0;
     r->b11A = 0;
-    r->m120 = g_IdentityMatrix;
-    r->m160 = g_IdentityMatrix;
-    r->m1A0 = g_IdentityMatrix;
+    r->m120 = cMatrix_sUnitMatrix;
+    r->m160 = cMatrix_sUnitMatrix;
+    r->m1A0 = cMatrix_sUnitMatrix;
     return r;
 }
 #undef D_004E1D90 /* merge_units */
@@ -2572,12 +2572,12 @@ int cMemMan_Allocate(int, int, int *, int);
 int cArrayCapacity_Int(int *);                           
 int std_vector_cVector_ctor(int );                            
 int std_vector_cVector_reserve(int , int);                       
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
-extern int D_00542D00;
+extern int cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals;
 #endif /* merge_units */
-#define D_00542D00 (*(int*)&D_00542D00) /* merge_units */
+#define cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals (*(int*)&cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals) /* merge_units */
 
 
 
@@ -2585,13 +2585,13 @@ void cCollisionProbe_SphereSweptRay_InitStatics(int arg0) {
     int sp3C;
     int temp_s1;
 
-    if (D_00542D00 == NULL) {
-        if (g_ProfileLockEnabled != 0) {
+    if (cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals == NULL) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s1 = cMemMan_Allocate(0, 0x10, ((int*)"collision.cc"), 0x686);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -2601,11 +2601,11 @@ void cCollisionProbe_SphereSweptRay_InitStatics(int arg0) {
             std_vector_cVector_reserve(temp_s1, cArrayCapacity_Int(&sp3C));
             F_(temp_s1, 0xC, signed char) = 1;
         }
-        D_00542D00 = temp_s1;
+        cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals = temp_s1;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00542D00 /* merge_units */
+#undef cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals /* merge_units */
 static inline void merge_flush_func_003C06B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003C06B0 */

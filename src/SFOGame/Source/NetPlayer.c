@@ -26,7 +26,7 @@ struct Msg2 : Msg { int val; int id; unsigned char m38; char p39[7]; V4 v; float
 struct Info { unsigned char dead; char p1[7]; int val; signed char id; };
 struct Obj { char p0[0x44]; Info* info; char p48[4]; void* target; };
 extern "C" {
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E0200[];
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_TargetInfo_vtable[];
 extern signed char D_004E1D88;
 extern V4 D_004E1D90;
 }
@@ -53,11 +53,11 @@ extern "C" void cNetPlayer_WeaponShoot(Obj* o)
         int val[1]; val[0] = in->dead ? -1 : in->val;
         Msg2 msg;
         m = &msg;
-        cMessage_ctor_cMessageNameR(m, g_ActorActionMsgClass);
-        m->vtable = D_004E0840;
+        cMessage_ctor_cMessageNameR(m, nMSGLIB_cCharActionMsg_mName);
+        m->vtable = nMSGLIB_cCharActionMsg_vtable;
         m->a24 = 0x3B;
         m->a28 = 0xB;
-        m->vtable = D_004E0200;
+        m->vtable = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
         {
             const V4* z = &Zero();
             m->val = val[0];
@@ -67,7 +67,7 @@ extern "C" void cNetPlayer_WeaponShoot(Obj* o)
             m->f50 = 0.0f;
         }
         QueueMessage_cMessageR_cSystemP_int(&msg, o->target, 0);
-        msg.vtable = D_004E0840;
+        msg.vtable = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -129,7 +129,7 @@ struct Flags { char p0[5]; unsigned char b5; };
 struct Act { char p0[0xC]; int serial; char p10[0x1C]; unsigned char b2C; unsigned char b2D; unsigned char b2E; int& Serial() { return serial; } };
 struct Obj_002D7ED0 { char p0[0x44]; Info_002D7ED0* info; Flags* flags; void* target; };
 extern "C" {
-extern char g_ActorActionMsgClass[], D_004E0840[], D_004E01A0[], D_004E0200[], D_004E0140[], D_004D9320[];
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_ObjectId_vtable[], nMSGLIB_cCharActionMsg_TargetInfo_vtable[], nMSGLIB_cCharActionMsg_Vector_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[];
 extern unsigned char D_0048C428[], D_0048C430[];
 #if 0 /* merge_units */
 extern NetPlayerAimVec4 D_004E1D90;
@@ -167,17 +167,17 @@ struct MsgB {
 };
 struct MsgI : MsgB {
     int id; unsigned char sub; char pad29[3];
-    MsgI(int i, unsigned char s) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = i; sub = s; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = D_004E0840; }
+    MsgI(int i, unsigned char s) : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = i; sub = s; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 /* Returns the actor's serial. */
 static inline const int& Serial(Act* a) { return a->serial; }
-struct MsgSerial : MsgI { int serial; MsgSerial(const int& s) : MsgI(62, 5) { vtable = D_004E01A0; serial = s; } __declspec(weak) __declspec(MSG_DTOR) ~MsgSerial() {} };
+struct MsgSerial : MsgI { int serial; MsgSerial(const int& s) : MsgI(62, 5) { vtable = nMSGLIB_cCharActionMsg_ObjectId_vtable; serial = s; } __declspec(weak) __declspec(MSG_DTOR) ~MsgSerial() {} };
 struct MsgTrack : MsgI { int pad2C; int val; int id; unsigned char m38; char p39[7]; NetPlayerAimVec4 v; float f50; char p54[0xC];
-    MsgTrack(const int& s, int i) : MsgI(57, 11) { vtable = D_004E0200; { const NetPlayerAimVec4* z = &Zero_002D7ED0(); val = s; id = i; m38 = 0; V4_Copy_002D7ED0(&v, z); f50 = 0.0f; } } __declspec(weak) __declspec(MSG_DTOR) ~MsgTrack() {} };
-struct MsgPos : MsgI { int pad2C; NetPlayerAimVec4 v; MsgPos(const NetPlayerAimVec4& p) : MsgI(57, 4) { vtable = D_004E0140; V4_Copy_002D7ED0(&v, &p); } __declspec(weak) __declspec(MSG_DTOR) ~MsgPos() {} };
+    MsgTrack(const int& s, int i) : MsgI(57, 11) { vtable = nMSGLIB_cCharActionMsg_TargetInfo_vtable; { const NetPlayerAimVec4* z = &Zero_002D7ED0(); val = s; id = i; m38 = 0; V4_Copy_002D7ED0(&v, z); f50 = 0.0f; } } __declspec(weak) __declspec(MSG_DTOR) ~MsgTrack() {} };
+struct MsgPos : MsgI { int pad2C; NetPlayerAimVec4 v; MsgPos(const NetPlayerAimVec4& p) : MsgI(57, 4) { vtable = nMSGLIB_cCharActionMsg_Vector_vtable; V4_Copy_002D7ED0(&v, &p); } __declspec(weak) __declspec(MSG_DTOR) ~MsgPos() {} };
 /* the message ctors take references: MW binds them lazily, so the loads land after cMessage_ctor_cMessageNameR as in retail */
-struct MsgHide : MsgI { unsigned char b; char p2D[3]; MsgHide(const unsigned char& x) : MsgI(57, 1) { vtable = D_004D9320; b = x; } __declspec(weak) __declspec(MSG_DTOR) ~MsgHide() {} };
+struct MsgHide : MsgI { unsigned char b; char p2D[3]; MsgHide(const unsigned char& x) : MsgI(57, 1) { vtable = nMSGLIB_cCharActionMsg_Bool_vtable; b = x; } __declspec(weak) __declspec(MSG_DTOR) ~MsgHide() {} };
 
 /* Returns whether the actor is alive. */
 static inline unsigned char Alive(Act* a)
@@ -396,21 +396,21 @@ extern "C" void cNetPlayer_NextFrame(HuSelf*);
 
 extern "C" void cGobjController_WantsToBeActive();
 extern "C" void cGobjController_ScriptGetObjectId();
-extern void * const D_004DE530[];
+extern void * const cNetPlayer_vtable[];
 void* cGameGobjController_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for cNetPlayer: runs the controller destructor, optionally frees. */
 extern "C" VtableObject* cNetPlayer_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004DE530));
+        self->vtable = ((char*)((char*)cNetPlayer_vtable));
         cGameGobjController_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DE530[40] = { (void*)0x0, (void*)0x0, (void*)cNetPlayer_dtor, (void*)cNetPlayer_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)cNetPlayer_NextFrame, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cNetPlayer_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)cNetPlayer_GetBulletDir, (void*)cNetPlayer_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cNetPlayer_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cNetPlayer_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
+void * const cNetPlayer_vtable[40] = { (void*)0x0, (void*)0x0, (void*)cNetPlayer_dtor, (void*)cNetPlayer_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)cNetPlayer_NextFrame, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cNetPlayer_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)cNetPlayer_GetBulletDir, (void*)cNetPlayer_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cNetPlayer_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cNetPlayer_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
 #undef cNetPlayer_NoticeDeath /* merge_units */
 #undef cNetPlayer_GetBulletDir /* merge_units */
 #undef cNetPlayer_NextFrame /* merge_units */
@@ -423,9 +423,9 @@ static inline void merge_flush_func_002D8570(void) {} /* merge_units */
 typedef struct Own2D85D0 { char p0[0x3584]; char* sub; } Own2D85D0;
 typedef struct C2D85D0 { void* vt; char p4[0x40]; char* p44; char* p48; Own2D85D0* owner; short h50; } C2D85D0;
 #if 0 /* merge_units */
-extern void* const D_004DE530[];
+extern void* const cNetPlayer_vtable[];
 #endif /* merge_units */
-#define D_004DE530 ((char*)&D_004DE530) /* merge_units */
+#define cNetPlayer_vtable ((char*)&cNetPlayer_vtable) /* merge_units */
 
 
 extern void cGameGobjController_ctor(C2D85D0* c);
@@ -433,7 +433,7 @@ extern void cGameGobjController_ctor(C2D85D0* c);
 C2D85D0* cNetPlayer_ctor(C2D85D0* c, char* a, Own2D85D0* owner)
 {
     cGameGobjController_ctor(c);
-    c->vt = ((char*)D_004DE530);
+    c->vt = ((char*)cNetPlayer_vtable);
     c->p44 = a;
     c->p48 = 0;
     c->owner = owner;
@@ -444,7 +444,7 @@ C2D85D0* cNetPlayer_ctor(C2D85D0* c, char* a, Own2D85D0* owner)
     }
     return c;
 }
-#undef D_004DE530 /* merge_units */
+#undef cNetPlayer_vtable /* merge_units */
 static inline void merge_flush_func_002D85D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D85D0 */

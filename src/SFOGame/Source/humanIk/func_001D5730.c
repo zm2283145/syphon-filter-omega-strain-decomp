@@ -107,7 +107,7 @@ public:
     char pad100[0x100 - 0x100];
 };
 
-extern cBoneIk UpperBodyNodeTable[];
+extern cBoneIk nHumanIk_cHumanIkRoutine_boneIkList[];
 
 extern "C" void cQuaternion_ctor_cQuaternionR(cQuaternion* self, const cQuaternion* src);
 extern "C" cQuaternion cQuaternion_GetRotated(const cQuaternion* self, const cQuaternion* q);
@@ -308,7 +308,7 @@ extern "C" void cHumanIkRoutine_CalculateIntermediatePose(cHumanIkRoutine* self,
     cArray& boneList = self->skel->boneList;
     Iterator currBone = boneList.Begin();
     Iterator endBone = boneList.End();
-    cBoneIk* currBoneIk = UpperBodyNodeTable;
+    cBoneIk* currBoneIk = nHumanIk_cHumanIkRoutine_boneIkList;
     for (; currBone != endBone; ++currBone, currBoneIk++) {
         eAnimSource dominantSource = Max(currBoneIk->lookAt.animSource.curr, currBoneIk->lookAt.animSource.next);
         if (dominantSource != M_SOURCE_None) {

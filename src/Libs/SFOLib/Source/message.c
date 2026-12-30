@@ -9,14 +9,14 @@
 #include "types.h"
 typedef struct I4 { int a, b, c, d; } I4;
 extern float D_005383A8;
-extern char g_Video[];
+extern char gXLib[];
 extern char D_005390F0[];
 extern int D_00542D9C;
 extern int D_00542D2C;
 extern int D_00542D48;
-extern int D_00542D10;
-extern int D_004937C0[];
-extern int D_004937D0[];
+extern int gVU0Man;
+extern int cVU0Man_uCodeStartEEAddrs[];
+extern int cVU0Man_uCodeEndEEAddrs[];
 extern void XLib_UpdateCompMat(void* p);
 /* Uploads the single visibility test setup to VU memory. */
 void cBBoxMan_InitSingleVisibilityTest(void)
@@ -34,7 +34,7 @@ void cBBoxMan_InitSingleVisibilityTest(void)
     vu->b = v.b;
     vu->c = v.c;
     vu->d = v.d;
-    XLib_UpdateCompMat(g_Video);
+    XLib_UpdateCompMat(gXLib);
     {
 void* s = D_005390F0; __int128 t; void* d = vu + 1;
         asm {
@@ -52,8 +52,8 @@ void* s = D_005390F0; __int128 t; void* d = vu + 1;
     D_00542D9C = 0;
     if (D_00542D2C != D_00542D48) {
         int i = D_00542D2C;
-        int e = D_004937D0[i];
-        int st = D_004937C0[i];
+        int e = cVU0Man_uCodeEndEEAddrs[i];
+        int st = cVU0Man_uCodeStartEEAddrs[i];
         *(unsigned int*)0x10008020 = (unsigned int)(e - st) >> 4;
         *(int*)0x10008010 = st;
         *(int*)0x10008000 = 0x101;
@@ -61,7 +61,7 @@ void* s = D_005390F0; __int128 t; void* d = vu + 1;
         D_00542D48 = i;
     }
     {
-        int m = D_00542D10;
+        int m = gVU0Man;
         asm { ctc2.ni m, vi27 }
     }
 }
@@ -89,19 +89,19 @@ static inline void merge_flush_func_003C8BF0(void) {} /* merge_units */
 
 #include "loose03_types.h"
 
-extern int D_00543610;          /* Message script type key */
+extern int cMessage_SOBJ_classId;          /* Message script type key */
 
 void cMessage_SOBJ_init(void) {
 }
 
 /* Returns a pointer to the cMessage script class id. */
 int* cMessage_SOBJ_getClassId(void) {
-    return &D_00543610;
+    return &cMessage_SOBJ_classId;
 }
 
 /* Returns the cMessage script class id. */
 int cMessage_getSOBJClassId(void) {
-    return D_00543610;
+    return cMessage_SOBJ_classId;
 }
 static inline void merge_flush_func_003C8C40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -122,7 +122,7 @@ void cMemMan_Deallocate(int pool, void* allocation, char* file, int line); /* me
 #include "alloc_guard.h"
 extern "C" {
 extern char D_004BD118[];
-extern int D_005435C0;
+extern int gQueueMessageList;
 }
 struct C8Obj { virtual void v0(int); int m4; int m8; };
 typedef struct C8Node { struct C8Node* prev; struct C8Node* next; int key; C8Obj* data; } C8Node;
@@ -144,7 +144,7 @@ extern "C" void ClearMessages(void)
 {
     C8Obj* obj;
     int i;
-    int n = D_005435C0;
+    int n = gQueueMessageList;
     for (i = 0; i < n; i++) {
         int k = i;
         C8Node* p = D_005435C8;
@@ -167,7 +167,7 @@ extern "C" void ClearMessages(void)
         int last;
         last = (int)&D_005435C4;
         first = (int)D_005435C8;
-        std_list_deleter_tQueuedMessage_erase(&r, &D_005435C0, &first, &last);
+        std_list_deleter_tQueuedMessage_erase(&r, &gQueueMessageList, &first, &last);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -210,7 +210,7 @@ int std_list_deleter_tQueuedMessage_insert(ListI8_003CA0E0Node** result, ListI8_
 
 
 
-extern int D_005435E0;
+extern int gDequeueMessageList;
 #if 0 /* merge_units */
 extern QNode D_005435C4;
 #endif /* merge_units */
@@ -228,8 +228,8 @@ extern QNode* D_005435C8;
 
 
 extern QNode* D_005435E8;
-extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 QEntry* std_list_deleter_tQueuedMessage_generic_iterator_opMul(QNode**);
 #endif /* merge_units */
@@ -269,7 +269,7 @@ struct EraseFileList; /* merge_units */
 
 }
 /* Returns the pending queue entry at index i. */
-static inline QEntry* PendAt2(int i) { QNode* it; std_list_deleter_tQueuedMessage_begin(&it, &D_005435C0); std_advance_listdeleterR_int(&it, i); return std_list_deleter_tQueuedMessage_generic_iterator_opMul(&it); }
+static inline QEntry* PendAt2(int i) { QNode* it; std_list_deleter_tQueuedMessage_begin(&it, &gQueueMessageList); std_advance_listdeleterR_int(&it, i); return std_list_deleter_tQueuedMessage_generic_iterator_opMul(&it); }
 /* Returns the pending queue entry at index i. */
 static inline QEntry* PendAt(int i) { return PendAt2(i); }
 /* pos is assigned twice: the first assignment orders the hoisted &D_005435E4
@@ -280,17 +280,17 @@ static inline void PushActive(QEntry* e, TargetV* dst) {
  pos = (int)&D_005435E4;
  { TargetV** pt = &e->target; *pt = dst; }
  pos = (int)&D_005435E4;
- std_list_deleter_tQueuedMessage_insert(&result, &D_005435E0, &pos, e);
+ std_list_deleter_tQueuedMessage_insert(&result, &gDequeueMessageList, &pos, e);
 }
 /* Clears the pending message list. */
-static inline void ClearPend() { int r; int first; int last; last = (int)&D_005435C4; first = (int)D_005435C8; std_list_deleter_tQueuedMessage_erase(&r, &D_005435C0, &first, &last); }
+static inline void ClearPend() { int r; int first; int last; last = (int)&D_005435C4; first = (int)D_005435C8; std_list_deleter_tQueuedMessage_erase(&r, &gQueueMessageList, &first, &last); }
 /* Clears the active message list. */
-static inline void ClearActive() { int r; int first; int last; last = (int)&D_005435E4; first = (int)D_005435E8; std_list_deleter_tQueuedMessage_erase(&r, &D_005435E0, &first, &last); }
+static inline void ClearActive() { int r; int first; int last; last = (int)&D_005435E4; first = (int)D_005435E8; std_list_deleter_tQueuedMessage_erase(&r, &gDequeueMessageList, &first, &last); }
 
 /* Moves pending messages to the active list, then delivers each active message to its target and frees it. */
 extern "C" int DequeueMessages(void) {
  int i;
- int n = D_005435C0;
+ int n = gQueueMessageList;
  for (i = 0; i < n; i++) {
   int k = i; QNode* p = D_005435C8;
   if (k >= 0) { while (k > 0) { p = p->next; k--; } }
@@ -309,7 +309,7 @@ extern "C" int DequeueMessages(void) {
   { AllocGuard g; ((MessageV*)msg)->Destroy(-1); cMemMan_Deallocate(0, msg, D_004BD118, 0x183); }
  }
  ClearPend();
- int m = D_005435E0;
+ int m = gDequeueMessageList;
  for (i = 0; i < m; i++) {
   int k = i; QNode* p = D_005435E8;
   if (k >= 0) { while (k > 0) { p = p->next; k--; } }
@@ -319,9 +319,9 @@ extern "C" int DequeueMessages(void) {
   if (k2 >= 0) { while (k2 > 0) { q = q->next; k2--; } }
   else { while (k2 < 0) { q = q->prev; k2++; } }
   CMsg* msg = q->entry.msg;
-  if (g_IsMultiplayer) {
+  if (cDME_m_bIsMultiplayer) {
    if (msg->magic == 0xBEBAAFDE && dst && dst->magic == 0xBEBAAFDE) {
-    int local = g_IsMultiplayer ? D_005721C0 : 1;
+    int local = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (!local) dst->Handle(msg); else if (!dst->Filter(msg)) dst->Handle(msg);
    }
   } else if (dst->magic == 0xBEBAAFDE && !dst->Filter(msg)) dst->Handle(msg);
@@ -394,9 +394,9 @@ struct MsgQC {
 struct EntryQC { int mode; MsgQC* msg; MsgQC* orig; EntryQC(int md, MsgQC* m, MsgQC* o) { mode = md; msg = m; orig = o; } };
 struct ObjQC { virtual void v00(); virtual void Handle(MsgQC* m); };
 #if 0 /* merge_units */
-extern "C" char D_005435C0[];
+extern "C" char gQueueMessageList[];
 #endif /* merge_units */
-#define D_005435C0 ((char*)&D_005435C0) /* merge_units */
+#define gQueueMessageList ((char*)&gQueueMessageList) /* merge_units */
 
 
 
@@ -437,7 +437,7 @@ extern "C" int QueueMessage_cMessageR_cSystemP_int_int(MsgQC* m, ObjQC* target, 
                 c->magic = 0xBEBAAFDE;
                 EntryQC e(mode, c, (MsgQC*)target);
                 key = D_005435C4;
-                std_list_deleter_tQueuedMessage_insert(&res, D_005435C0, &key, &e);
+                std_list_deleter_tQueuedMessage_insert(&res, gQueueMessageList, &key, &e);
             }
         } else {
             target->Handle(m);
@@ -446,7 +446,7 @@ extern "C" int QueueMessage_cMessageR_cSystemP_int_int(MsgQC* m, ObjQC* target, 
     return 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005435C0 /* merge_units */
+#undef gQueueMessageList /* merge_units */
 #undef D_005435C4 /* merge_units */
 #undef std_list_deleter_tQueuedMessage_insert /* merge_units */
 static inline void merge_flush_func_003C9350(void) {} /* merge_units */
@@ -487,23 +487,23 @@ void printf(char*);
 
 
 void NetGetMyClientIndex(int*,int);
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char D_005721D0;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bNetSync;
 extern char D_004BD150[];
 }
 /* Returns this machine's client index in multiplayer, else 0. */
 static inline int CurrentPlayer(int id) {
- if(g_IsMultiplayer) {if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,id); return D_00494178;}return 0;
+ if(cDME_m_bIsMultiplayer) {if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,id); return cDME_m_nClientIndex;}return 0;
 }
 /* Returns whether this machine is the network host (always true offline). */
-static inline int LocalAuth(){return g_IsMultiplayer?D_005721C0:1;}
+static inline int LocalAuth(){return cDME_m_bIsMultiplayer?cDME_m_bIsHost:1;}
 /* Appends a message and target to the pending queue. */
 static inline void Enqueue(int mode,CMsg* msg,TargetV* obj) {
  int result; QNode* pos; QEntry e;
  e.mode=mode;e.msg=msg;e.target=obj;
  pos=&D_005435C4;
- std_list_deleter_tQueuedMessage_insert(&result,&D_005435C0,&pos,&e);
+ std_list_deleter_tQueuedMessage_insert(&result,&gQueueMessageList,&pos,&e);
 }
 /* Queues a message for a target, sending it over the network as its flags require and keeping a local copy when this machine should handle it. */
 extern "C" int QueueMessage_cMessageR_cSystemP_int(CMsg *arg0, TargetV *arg1, int arg2) {
@@ -528,7 +528,7 @@ extern "C" int QueueMessage_cMessageR_cSystemP_int(CMsg *arg0, TargetV *arg1, in
     if ((arg2 == 1) && (arg0->kind & 1)) {
         arg1->Handle(arg0);
         var_s2 = 1;
-        if (g_IsMultiplayer == 0) {
+        if (cDME_m_bIsMultiplayer == 0) {
             return 1;
         }
     }
@@ -538,16 +538,16 @@ extern "C" int QueueMessage_cMessageR_cSystemP_int(CMsg *arg0, TargetV *arg1, in
         return 0;
     }
     temp_v0->magic = 0xBEBAAFDE;
-    if (g_IsMultiplayer != 0) {
+    if (cDME_m_bIsMultiplayer != 0) {
         if (arg1 != 0) {
-            if ((D_005721D0 != 0) && (arg1->IsNet() != 0)) {
+            if ((cDME_m_bNetSync != 0) && (arg1->IsNet() != 0)) {
                 temp_v1 = arg0->kind;
                 if (temp_v1 & 4) {
                     arg0->stampKind = arg2;
                     cNetObj_SendMessage_int_cMessageR_int_int(arg1->netid, temp_v0, -1, -1);
                 } else if (temp_v1 & 8) {
                     temp_s6 = arg1->netid;
-                    var_s0=CurrentPlayer(D_005721A8);
+                    var_s0=CurrentPlayer(cDME_m_nConnectionIndex);
                     if (var_s0 != cNetObj_GetOwner(temp_s6)) {
                         arg0->stampKind = arg2;
                         temp_s0 = arg1->netid;
@@ -570,7 +570,7 @@ block_24:
 block_30:
                         if (temp_v1_2 & 0x20) {
                             temp_s0_2 = (unsigned int) (arg1->id & 0x7F000000) >> 0x18;
-                            var_v1=CurrentPlayer(D_005721A8);
+                            var_v1=CurrentPlayer(cDME_m_nConnectionIndex);
                             if (var_v1 != (temp_s0_2 - 1)) {
                                 arg0->stampKind = arg2;
                                 cNetObj_SendMessage_int_cMessageR_int_int(arg1->netid, temp_v0, ((unsigned int) (arg1->id & 0x7F000000) >> 0x18) - 1, -1);
@@ -583,7 +583,7 @@ block_30:
                 Enqueue(arg2,temp_v0,arg1);
             } else if (arg0->kind & 8) {
                 temp_s0_3 = arg1->id;
-                var_s2_2=CurrentPlayer(D_005721A8);
+                var_s2_2=CurrentPlayer(cDME_m_nConnectionIndex);
                 if (var_s2_2 == cNetObj_GetOwner(temp_s0_3)) {
                     Enqueue(arg2,temp_v0,arg1);
                 } else {
@@ -603,7 +603,7 @@ block_52:
 block_58:
                     if (temp_v1_3 & 0x20) {
                         temp_s0_4 = (unsigned int) (arg1->id & 0x7F000000) >> 0x18;
-                        var_v1_2=CurrentPlayer(D_005721A8);
+                        var_v1_2=CurrentPlayer(cDME_m_nConnectionIndex);
                         if (var_v1_2 == (temp_s0_4 - 1)) {
                             Enqueue(arg2,temp_v0,arg1);
                         } else {
@@ -640,7 +640,7 @@ static inline void merge_flush_func_003C9420(void) {} /* merge_units */
 #define cMemMan_Deallocate(a0, a1, a2, a3) (cMemMan_Deallocate((int)(a0), (void *)(a1), (char *)(a2), (int)(a3))) /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
 int Alloc_Lock(int);
@@ -702,9 +702,9 @@ extern char D_004BD118;
 
 
 #if 0 /* merge_units */
-extern char D_005435C0;
+extern char gQueueMessageList;
 #endif /* merge_units */
-#define D_005435C0 (*(char*)&D_005435C0) /* merge_units */
+#define gQueueMessageList (*(char*)&gQueueMessageList) /* merge_units */
 
 
 
@@ -725,10 +725,10 @@ typedef struct Pr3C { int first; void **second; } Pr3C;
 
 typedef struct SL3C { int r; char *n; int ret[2]; } SL3C;
 /* Returns the end iterator of the pending queue. */
-static inline int ite0(SL3C *s) { std_list_deleter_QueuedMessage_generic_iterator_ctor(&s->r, std_list_deleter_QueuedMessage_tail(&D_005435C0)); return s->r; }
+static inline int ite0(SL3C *s) { std_list_deleter_QueuedMessage_generic_iterator_ctor(&s->r, std_list_deleter_QueuedMessage_tail(&gQueueMessageList)); return s->r; }
 static inline void er1(char *n);
 /* Erases a node from the pending queue. */
-static inline void er0(SL3C *s, char *n) { s->n = n; List_Erase_3C9FE0(s->ret, &D_005435C0, &s->n); }
+static inline void er0(SL3C *s, char *n) { s->n = n; List_Erase_3C9FE0(s->ret, &gQueueMessageList, &s->n); }
 /* Removes and frees the first pending message with the given name. */
 extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
     char *var_s0;
@@ -745,7 +745,7 @@ extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
             if (temp_a0 != NULL) {
                 F_(temp_a0, 0x8, int) = 0;
                 temp_s1 = pr->second;
-                if (g_ProfileLockEnabled != 0) Alloc_Lock(9); g_ProfileLockDepth += 1; ((VC003C99B0 *)(temp_s1))->v0(-1); cMemMan_Deallocate(0, temp_s1, &D_004BD118, 0xCF); if (g_ProfileLockEnabled != 0) EnableIntc(9); g_ProfileLockDepth -= 1;
+                if (cTimerDisable_m_bEnable != 0) Alloc_Lock(9); g_ProfileLockDepth += 1; ((VC003C99B0 *)(temp_s1))->v0(-1); cMemMan_Deallocate(0, temp_s1, &D_004BD118, 0xCF); if (cTimerDisable_m_bEnable != 0) EnableIntc(9); g_ProfileLockDepth -= 1;
             }
             er0(&sl, var_s0);
             return 1;
@@ -764,7 +764,7 @@ extern "C" int MsgQueue_EraseFirstPending(int *arg0) {
 #undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14 /* merge_units */
 #undef List_Erase_3C9FE0 /* merge_units */
 #undef D_004BD118 /* merge_units */
-#undef D_005435C0 /* merge_units */
+#undef gQueueMessageList /* merge_units */
 #undef D_005435C4 /* merge_units */
 static inline void merge_flush_func_003C99B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -819,9 +819,9 @@ char * details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14();
 
                            
 #if 0 /* merge_units */
-extern char D_005435C0;
+extern char gQueueMessageList;
 #endif /* merge_units */
-#define D_005435C0 (*(char*)&D_005435C0) /* merge_units */
+#define gQueueMessageList (*(char*)&gQueueMessageList) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -840,7 +840,7 @@ int MsgQueue_CountPending(int *arg0) {
 
     var_s1 = 0;
     var_s0 = (char *)(F_(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14(&D_005435C4), 0x4, int));
-    std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&D_005435C0));
+    std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&gQueueMessageList));
     if ((int)(var_s0) != (int)(sp4C)) {
         do {
             temp_v0 = (char *)(F_(var_s0, 0xC, int));
@@ -848,7 +848,7 @@ int MsgQueue_CountPending(int *arg0) {
                 var_s1 += 1;
             }
             var_s0 = (char *)(F_(var_s0, 0x4, int));
-            std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&D_005435C0));
+            std_list_deleter_QueuedMessage_generic_iterator_ctor(&sp4C, std_list_deleter_QueuedMessage_tail(&gQueueMessageList));
         } while ((int)(var_s0) != (int)(sp4C));
     }
     return var_s1;
@@ -856,7 +856,7 @@ int MsgQueue_CountPending(int *arg0) {
 #undef std_list_deleter_QueuedMessage_generic_iterator_ctor /* merge_units */
 #undef std_list_deleter_QueuedMessage_tail /* merge_units */
 #undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_14 /* merge_units */
-#undef D_005435C0 /* merge_units */
+#undef gQueueMessageList /* merge_units */
 #undef D_005435C4 /* merge_units */
 static inline void merge_flush_func_003C9B50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -866,7 +866,7 @@ static inline void merge_flush_func_003C9B50(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Returns the number of pending messages. */
 int MsgQueue_GetPendingSize(void) {
-    return D_005435C0;
+    return gQueueMessageList;
 }
 
 /* Returns the message's name. */
@@ -1002,15 +1002,15 @@ extern char D_004DFD80[];
 
 
 #if 0 /* merge_units */
-extern char g_IsMultiplayer[];
+extern char cDME_m_bIsMultiplayer[];
 #endif /* merge_units */
-#define g_IsMultiplayer ((char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer ((char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_005721D0[];
+extern char cDME_m_bNetSync[];
 #endif /* merge_units */
-#define D_005721D0 ((char*)&D_005721D0) /* merge_units */
+#define cDME_m_bNetSync ((char*)&cDME_m_bNetSync) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1034,11 +1034,11 @@ int cMessage_ctor_cMessageNameR(int a0, int a1) {
     *(int*)((char*)a0 + 24) = 0;
     *(int*)((char*)a0 + 28) = 0;
     *(char*)((char*)a0 + 32) = v0;
-    v0 = *(unsigned char*)(char*)g_IsMultiplayer;
+    v0 = *(unsigned char*)(char*)cDME_m_bIsMultiplayer;
     cond = v0 == 0;
     s0 = a0;
     if (cond) goto L003C9E88;
-    v0 = *(unsigned char*)(char*)D_005721D0;
+    v0 = *(unsigned char*)(char*)cDME_m_bNetSync;
     cond = v0 == 0;
     a0 = 0;
     if (cond) goto L003C9E88;
@@ -1051,8 +1051,8 @@ ret:
     return v0;
 }
 #undef D_004DFD80 /* merge_units */
-#undef g_IsMultiplayer /* merge_units */
-#undef D_005721D0 /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
+#undef cDME_m_bNetSync /* merge_units */
 #undef cDME_GetTime /* merge_units */
 static inline void merge_flush_func_003C9E30(void) {} /* merge_units */
 #pragma pop /* merge_units */

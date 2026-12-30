@@ -46,7 +46,7 @@ static inline void merge_flush_func_003E9DF0(void) {} /* merge_units */
 #include "eventQueue.h"
 extern "C" {
 extern char D_004BDFC8[];
-extern char g_EventQueue[];                   /* queued events */
+extern char nCallback_sCallbackList[];                   /* queued events */
 extern EQEvent* g_EventQueueRunning;                 /* event currently running */
 void cMemMan_Deallocate(int,void*,char*,int);
 void std_list_imp_voidPtr_remove_if(void*,EQPred);
@@ -74,13 +74,13 @@ void EQPos_Copy(EQPos*,const EQPos*);
 
 
 }
-static inline void BeginQ(EQPos*p){EQPos r;std_list_deleter_voidPtr_begin_void(&r,g_EventQueue);EQPos_CopyConst(p,&r);}
-static inline void EndQ(EQPos*p){EQPos r;std_list_cCBDataPtr_end(&r,g_EventQueue);EQPos_Copy(p,&r);}
-static inline void Restart(EQPos*p){EQPos r;std_list_cCBDataPtr_begin(&r,g_EventQueue);EQPos_Copy(p,&r);}
+static inline void BeginQ(EQPos*p){EQPos r;std_list_deleter_voidPtr_begin_void(&r,nCallback_sCallbackList);EQPos_CopyConst(p,&r);}
+static inline void EndQ(EQPos*p){EQPos r;std_list_cCBDataPtr_end(&r,nCallback_sCallbackList);EQPos_Copy(p,&r);}
+static inline void Restart(EQPos*p){EQPos r;std_list_cCBDataPtr_begin(&r,nCallback_sCallbackList);EQPos_Copy(p,&r);}
 static inline int Neq(const EQPos&a,const EQPos&b){return a.p!=b.p;}
 static inline EQPred MakePred(EQEvent**ev){EQCmp c;return EQPred(c,ev);}
 static inline void Destroy(EQEvent* ev){
- if(ev){std_list_imp_voidPtr_remove_if(g_EventQueue,MakePred(&ev));{EQEvent*p=ev;AllocGuard guard;p->~EQEvent();cMemMan_Deallocate(0,p,D_004BDFC8,0x36);}}
+ if(ev){std_list_imp_voidPtr_remove_if(nCallback_sCallbackList,MakePred(&ev));{EQEvent*p=ev;AllocGuard guard;p->~EQEvent();cMemMan_Deallocate(0,p,D_004BDFC8,0x36);}}
 }
 static inline void Run(EQEvent* e){e->run();}
 static inline void BeginQ0(EQPos* p){BeginQ(p);}
@@ -123,7 +123,7 @@ static inline void merge_flush_func_003E9E30(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 void Alloc_Lock(int id);
 void EnableIntc(int id);
@@ -143,12 +143,12 @@ void std_list_imp_voidPtr_remove_if(void* list, EQPred pred);
 
 static inline void EQ_Delete(EQEvent* e)
 {
-    if (g_ProfileLockEnabled)
+    if (cTimerDisable_m_bEnable)
         Alloc_Lock(9);
     g_ProfileLockDepth++;
     e->~EQEvent();
     cMemMan_Deallocate(0, e, D_004BDFC8, 0x36);
-    if (g_ProfileLockEnabled)
+    if (cTimerDisable_m_bEnable)
         EnableIntc(9);
     g_ProfileLockDepth--;
 }
@@ -157,7 +157,7 @@ extern "C" void nCallback_RemoveCallback(EQEvent* ev)
 {
     if (g_EventQueueRunning != ev) {
         EQCmp c __attribute__((aligned(8)));
-        std_list_imp_voidPtr_remove_if(g_EventQueue, EQPred(c, &ev));
+        std_list_imp_voidPtr_remove_if(nCallback_sCallbackList, EQPred(c, &ev));
         EQ_Delete(ev);
     }
 }
@@ -193,7 +193,7 @@ extern "C" void nCallback_SetCallback(EQEvent* e)
         }
         return;
     }
-    std_list_cCBDataPtr_push_back(g_EventQueue, &e);
+    std_list_cCBDataPtr_push_back(nCallback_sCallbackList, &e);
 }
 #undef cMemMan_Deallocate /* merge_units */
 #undef std_list_cCBDataPtr_push_back /* merge_units */

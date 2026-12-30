@@ -221,7 +221,7 @@ int rt_msg_client_store_msg_in_send_buf(C_002FF058 *c, int type, unsigned short 
 
 /* merge_units: begin func_002FF220 */
 typedef struct C_002FF220 { char pad[0x68]; char q[4]; } C_002FF220;
-extern int D_004908F8;
+extern int gpScratchBuffer;
 #define rt_msg_client_is_valid_channel rt_msg_client_is_valid_channel__mu_func_002FF220 /* merge_units */
 extern int rt_msg_client_is_valid_channel(C_002FF220 *) __asm__("rt_msg_client_is_valid_channel");
 
@@ -243,7 +243,7 @@ int rt_msg_client_create_send_buf_space(C_002FF220 *c, unsigned int sz)
     if (x[0] < sz) {
         r = rt_msg_client_send_channel_circ_buf(c);
         if (r) return r;
-        if (rt_circ_buf_normalize_with_buf(q, 1, D_004908F8)) return 0x15;
+        if (rt_circ_buf_normalize_with_buf(q, 1, gpScratchBuffer)) return 0x15;
         if (rt_circ_buf_get_avail_nowrap(q, x)) return 0x15;
         if (x[0] < sz) return 0x14;
     }

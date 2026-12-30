@@ -58,9 +58,9 @@ struct Self_0028B3C0 {
     Npc_0028B3C0* f70; char pad74[0xCC - 0x74]; int fCC; int fD0; char padD4[4]; int fD8;
 };
 extern "C" {
-extern signed char D_00493A60;
-extern Blk_0028B3C0 D_0055D510[];
-extern char g_Game[];
+extern signed char savedPlayerSex;
+extern Blk_0028B3C0 savedPlayerSKLs[];
+extern char gGameSystem[];
 extern char D_004A98E0[];
 extern char D_004A98F0[];
 extern char D_004A9900[];
@@ -141,11 +141,11 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
         void* ag;
         char* n;
         void* pg;
-        if (D_00493A60 == -1)
-            D_00493A60 = 0;
-        QCopy_0028B3C0(&D_0055D510[D_00493A60], App_0028B3C0(self->f70->sub60), 0x44);
-        SKL_RemoveBlanks(&D_0055D510[D_00493A60]);
-        ag = cGameSystem_GetAgentData(g_Game, -1);
+        if (savedPlayerSex == -1)
+            savedPlayerSex = 0;
+        QCopy_0028B3C0(&savedPlayerSKLs[savedPlayerSex], App_0028B3C0(self->f70->sub60), 0x44);
+        SKL_RemoveBlanks(&savedPlayerSKLs[savedPlayerSex]);
+        ag = cGameSystem_GetAgentData(gGameSystem, -1);
         n = cAgentData_GetUserName(ag);
         if (!n || !*n) {
             pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
@@ -177,7 +177,7 @@ extern "C" int GuiAgentCreate_onInput(Self_0028B3C0* self, Ev_0028B3C0* ev)
                 self->f54->flags &= ~2;
             GuiCanvas_SetFocus(Gui_Canvas(), self->GetFocus());
         } else if (self->fCC == 4) {
-            void* ag = cGameSystem_GetAgentData(g_Game, -1);
+            void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
             void* pg = GuiManager_OpenGui(Gui_Manager(), D_004A98E0, D_004A98F0);
             if (pg) {
                 char* t = nGlobalization_GetString_charP(D_004A9900);
@@ -271,8 +271,8 @@ extern int D_004FFC04;
 extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(int*)&D_004FFC04) /* merge_units */
 
-extern Holder g_MemCard;
-extern char g_AgentPartCache[];
+extern Holder nDevices_mMemCard;
+extern char monster[];
 #if 0 /* merge_units */
 void SKL_RemoveBlanks(Look* l);
 #endif /* merge_units */
@@ -326,24 +326,24 @@ namespace mu_func_0028BA90 { extern "C" int nGlobalization_GetString_charP(char*
 
 void cGameFrontEnd_PushMessageBox(int a, int b, int t1, int t2, Screen* s, int c REGION_PAL_ARG(int) REGION_KARG(int));
 }
-/* opt_propagation off + the Holder* local keep the lui/addiu/lw 0 form for g_MemCard. */
+/* opt_propagation off + the Holder* local keep the lui/addiu/lw 0 form for nDevices_mMemCard. */
 #pragma opt_propagation off
 extern "C" void GuiAgentCreate_NextScreen(Screen* self)
 {
     Look look;
     QMoveP(&look, &self->data->prof, 0x44);
     SKL_RemoveBlanks(&look);
-    Monster_RestoreLockedPartsTex(g_AgentPartCache);
+    Monster_RestoreLockedPartsTex(monster);
     {
-        Agent* a = cGameSystem_GetAgentData(g_Game, -1);
+        Agent* a = cGameSystem_GetAgentData(gGameSystem, -1);
         a->b8DC = 0;
         a->b91C = 0;
         a->i99C = -1;
         a->b95C = 0;
         a->i9A0 = -1;
     }
-    cAgentData_SetSkl(cGameSystem_GetAgentData(g_Game, -1), &look);
-    Holder* h = &g_MemCard;
+    cAgentData_SetSkl(cGameSystem_GetAgentData(gGameSystem, -1), &look);
+    Holder* h = &nDevices_mMemCard;
     if (h->cfg->b59D) {
         int n = GuiManager_OpenGui(Gui_Manager(), D_004A9930, D_004A9940);
         GuiCanvas_Transition(Gui_Canvas(), self, n);
@@ -496,7 +496,7 @@ extern "C" int GuiAgentCreate_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, in
             W_0028BBE0* x;
             if (text && *text) {
                 W_0028BBE0* t;
-                AgentData_SetName(cGameSystem_GetAgentData(g_Game, -1), text);
+                AgentData_SetName(cGameSystem_GetAgentData(gGameSystem, -1), text);
                 t = FindAs_0028BBE0(self, "value_agent_name", D_004A7520);
                 if (t)
                     GuiTextWidget_SetText(t, text, 0);
@@ -514,9 +514,9 @@ extern "C" int GuiAgentCreate_onMessage(Self_0028BBE0* self, Src_0028BBE0* w, in
             D_004FFBB8 = 0;
             g_CardSlotId = -1;
 #if REGION_PAL || REGION_KOR
-            D_pal_004F1C30 = *(int*)((char*)g_MemCard.cfg + REGION_KSEL(0x5A8, 0x5AC));
+            D_pal_004F1C30 = *(int*)((char*)nDevices_mMemCard.cfg + REGION_KSEL(0x5A8, 0x5AC));
 #endif
-            cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), 0, 1);
+            cAgentData_Create(cGameSystem_GetAgentData(gGameSystem, -1), 0, 1);
             if (D_004FFC04->b2E)
                 pg = GuiManager_OpenGui(Gui_Manager(), "GuiCommandCenter", "CMDCENTR");
             else
@@ -852,7 +852,7 @@ typedef struct S_C390 {
     signed char cur;        /* +0xEF */
 } S_C390;
 
-extern char g_AgentPartCache[];
+extern char monster[];
 extern char D_004A9A28[];
 extern char D_004A9A30[];
 extern char D_004A9A38[];
@@ -937,26 +937,26 @@ void GuiAgentCreate_UserInterface(S_C390* self, int back, int fwd)
         if (self->mode == 0) {
             int r;
             s = &self->tbl->skel;
-            r = Monster_FindNextPart(g_AgentPartCache, dir, s->e[self->slot].a, self->vE0, self->slot, self->row, self->tone, s->app, s->x1EC0);
+            r = Monster_FindNextPart(monster, dir, s->e[self->slot].a, self->vE0, self->slot, self->row, self->tone, s->app, s->x1EC0);
             if (r != -1) {
                 self->vE0 = r;
-                self->vE4 = FindTextureNumber__7MonsterF1(g_AgentPartCache, self->tbl->skel.e[self->slot].b);
+                self->vE4 = FindTextureNumber__7MonsterF1(monster, self->tbl->skel.e[self->slot].b);
             }
         } else if (self->mode == 7) {
             Skel_C390* s = &self->tbl->skel;
-            int r = Monster_FindNextSamePart(g_AgentPartCache, dir, s->e[self->slot].a, self->vE0, self->slot, self->row, self->tone, s->app, s->x1EC0);
+            int r = Monster_FindNextSamePart(monster, dir, s->e[self->slot].a, self->vE0, self->slot, self->row, self->tone, s->app, s->x1EC0);
             if (r != -1) {
                 self->vE0 = r;
-                self->vE4 = FindTextureNumber__7MonsterF1(g_AgentPartCache, self->tbl->skel.e[self->slot].b);
+                self->vE4 = FindTextureNumber__7MonsterF1(monster, self->tbl->skel.e[self->slot].b);
             }
         } else if (self->mode == 1 || self->mode == 2) {
             int slot = self->slot;
             int r;
             s = &self->tbl->skel;
             if (slot < self->tbl->skel.count)
-                r = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(g_AgentPartCache, dir, s->e[slot].a, s->e[slot].b, self->vE4, slot, self->row, self->tone, s->app, s->x1EC0);
+                r = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(monster, dir, s->e[slot].a, s->e[slot].b, self->vE4, slot, self->row, self->tone, s->app, s->x1EC0);
             else
-                r = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(g_AgentPartCache, dir, *D_0048B460, s->e[slot].b, self->vE4, slot, self->row, self->tone, s->app, s->x1EC0);
+                r = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(monster, dir, *D_0048B460, s->e[slot].b, self->vE4, slot, self->row, self->tone, s->app, s->x1EC0);
             if (r != -1)
                 self->vE4 = r;
         } else if (self->mode == 3) {
@@ -973,8 +973,8 @@ void GuiAgentCreate_UserInterface(S_C390* self, int back, int fwd)
             self->tbl->skel.i23F4 = 0;
             FindIdx_C390(self);
             cMan_SetBoneSet(&self->tbl->skel, -1);
-            self->vE0 = FindPartNumber__7MonsterF1(g_AgentPartCache, self->tbl->skel.e[self->slot].a);
-            self->vE4 = FindTextureNumber__7MonsterF1(g_AgentPartCache, self->tbl->skel.e[self->slot].b);
+            self->vE0 = FindPartNumber__7MonsterF1(monster, self->tbl->skel.e[self->slot].a);
+            self->vE4 = FindTextureNumber__7MonsterF1(monster, self->tbl->skel.e[self->slot].b);
             self->tone = SKL_FindRace(self->tbl->skel.app);
             self->tbl->skel.tone = self->tone;
             self->row = SKL_FindSex(self->tbl->skel.app);
@@ -989,7 +989,7 @@ void GuiAgentCreate_UserInterface(S_C390* self, int back, int fwd)
             self->vE8 = cMan_NextFaceShape(&self->tbl->skel, dir, self->vE8, self->row);
         } else if (self->mode == 8) {
             Skel_C390* s = &self->tbl->skel;
-            int r = AgentPacking_StepTexture(g_AgentPartCache, dir, s->e[self->slot].a, s->e[self->slot].b, self->vE4, self->slot, self->row, self->tone, s->app, s->x1EC0);
+            int r = AgentPacking_StepTexture(monster, dir, s->e[self->slot].a, s->e[self->slot].b, self->vE4, self->slot, self->row, self->tone, s->app, s->x1EC0);
             if (r != -1)
                 self->vE4 = r;
         }
@@ -1232,7 +1232,7 @@ typedef struct S_CDE0 {
 } S_CDE0;
 
 extern "C" {
-extern char g_AgentPartCache[];
+extern char monster[];
 extern __int128* D_0048B460;
 extern Tab_CDE0 D_0048B500[][11];
 extern unsigned int D_00571300;
@@ -1282,30 +1282,30 @@ void GuiAgentCreate_Randomize_2(S_CDE0* self, Skel_CDE0* skel, int dir)
         self->tone = SKL_FindRace(skel->app);
         skel->tone = self->tone;
         if (partTexMode == 0) {
-            partNumber = FindPart__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].a);
+            partNumber = FindPart__7MonsterF1(monster, skel->e[bodyPart].a);
             for (j1 = 0; j1 < count; j1++) {
-                found = Monster_FindNextPart(g_AgentPartCache, dir, skel->e[bodyPart].a, partNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
+                found = Monster_FindNextPart(monster, dir, skel->e[bodyPart].a, partNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
                 if (found != -1) {
                     partNumber = found;
-                    FindTextureNumber__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].b);
+                    FindTextureNumber__7MonsterF1(monster, skel->e[bodyPart].b);
                 }
             }
         } else if (partTexMode == 7) {
-            partNumber = FindPart__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].a);
+            partNumber = FindPart__7MonsterF1(monster, skel->e[bodyPart].a);
             for (j2 = 0; j2 < count; j2++) {
-                found = Monster_FindNextSamePart(g_AgentPartCache, dir, skel->e[bodyPart].a, partNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
+                found = Monster_FindNextSamePart(monster, dir, skel->e[bodyPart].a, partNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
                 if (found != -1) {
                     partNumber = found;
-                    FindTextureNumber__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].b);
+                    FindTextureNumber__7MonsterF1(monster, skel->e[bodyPart].b);
                 }
             }
         } else if (partTexMode == 1 || partTexMode == 1) {
-            texNumber = FindTextureNumber__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].b);
+            texNumber = FindTextureNumber__7MonsterF1(monster, skel->e[bodyPart].b);
             for (j3 = 0; j3 < count; j3++) {
                 if (bodyPart < skel->count)
-                    found = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(g_AgentPartCache, dir, skel->e[bodyPart].a, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
+                    found = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(monster, dir, skel->e[bodyPart].a, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
                 else
-                    found = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(g_AgentPartCache, dir, *D_0048B460, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
+                    found = FindNextTexture__7MonsterFi11UiUiUiUiR3SKLR8ManParts(monster, dir, *D_0048B460, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
                 if (found != -1)
                     texNumber = found;
             }
@@ -1325,9 +1325,9 @@ void GuiAgentCreate_Randomize_2(S_CDE0* self, Skel_CDE0* skel, int dir)
             for (j4 = 0; j4 < count; j4++)
                 self->vE8 = cMan_NextFaceShape(skel, dir, self->vE8, sex);
         } else if (partTexMode == 8) {
-            texNumber = FindTextureNumber__7MonsterF1(g_AgentPartCache, skel->e[bodyPart].b);
+            texNumber = FindTextureNumber__7MonsterF1(monster, skel->e[bodyPart].b);
             for (j5 = 0; j5 < count; j5++) {
-                found = AgentPacking_StepTexture(g_AgentPartCache, dir, skel->e[bodyPart].a, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
+                found = AgentPacking_StepTexture(monster, dir, skel->e[bodyPart].a, skel->e[bodyPart].b, texNumber, bodyPart, sex, skel->tone, skel->app, skel->x1EC0);
                 if (found != -1)
                     texNumber = found;
             }
@@ -1486,7 +1486,7 @@ typedef struct S_28D610 {
 extern char D_0048B560[11][20];
 extern Tab_CDE0 D_0048B500[][11];
 extern unsigned char D_0048B501[][44];
-extern char g_AgentPartCache[];
+extern char monster[];
 extern char D_004A9A30[];
 extern char D_004A9A38[];
 extern char D_004A9A40[];
@@ -1517,8 +1517,8 @@ void GuiAgentCreate_UserInterfaceNextButton(S_28D610* o, char* name)
         if (i < 11) {
             o->slot = D_0048B501[o->row][o->cur * 4];
             o->mode = D_0048B500[o->row][o->cur].mode;
-            o->vE0 = FindPartNumber__7MonsterF1(g_AgentPartCache, o->items->e[o->slot].a);
-            o->vE4 = FindTextureNumber__7MonsterF1(g_AgentPartCache, o->items->e[o->slot].b);
+            o->vE0 = FindPartNumber__7MonsterF1(monster, o->items->e[o->slot].a);
+            o->vE4 = FindTextureNumber__7MonsterF1(monster, o->items->e[o->slot].b);
             GuiAgentCreate_CountSelections(o);
             if (o->w58) o->w58->flags |= 2;
             Slider_28D610(o, o->w58, 10, (int)((100.0f / (float)(o->count - 1)) * (float)o->pos), 0);
@@ -1608,13 +1608,13 @@ struct Self {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern int g_DrawMode;
 extern long long D_005392D8;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern float D_00539170[4];
 void XLib_ClearZBuffer(char* p);
 void XLib_Restore(char* p);
@@ -1635,8 +1635,8 @@ void GuiAgentCreate_ManRender(Self* self); struct CamT;
 void GuiAgentCreate_BlendMenOnOff(CamT* self);
 }
 
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
-#define STK(i) ((M*)(g_Video + 0xA80 + (i) * 0x40))
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
+#define STK(i) ((M*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void UnitM(M* m) { M* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void Apply33(V* out, const V* v, const M* m) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(out), "r"(m), "r"(v) : "memory"); }
@@ -1825,13 +1825,13 @@ extern "C" void GuiAgentCreate_ManRender(Self* self)
     M cm;
     int saved;
     int i;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     GuiAgentCreate_BlendMenOnOff((CamT*)self);
     saved = g_DrawMode;
     *STK(D_00538C64 + 1) = *STK(D_00538C64);
     g_DrawMode = 0x15;
     D_00538C64++;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     {
         Cam* c = &SLOT(D_00538C60)->cam;
         c->fov = self->fov;
@@ -1879,7 +1879,7 @@ extern "C" void GuiAgentCreate_ManRender(Self* self)
         { Mdl* m = self->mdl; m->x38 = 2.0f; }
         self->mdl->Draw();
     }
-    XLib_Restore(g_Video);
+    XLib_Restore(gXLib);
     {
         Slot* s = SLOT(D_00538C60);
         s->cam.f2E0 = 0;
@@ -1906,12 +1906,12 @@ static inline void merge_flush_func_0028D870(void) {} /* merge_units */
 
 /* merge_units: begin func_0028E600 */
 #pragma push /* merge_units */
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern int cLightMan_BuildVisibleLightSubset(void* p);
 extern int GuiWidget_onRender(void* self);
 
 int GuiAgentCreate_onRender(void* self) {
-    cLightMan_BuildVisibleLightSubset(g_LightMgr);
+    cLightMan_BuildVisibleLightSubset(gLightMan);
     return GuiWidget_onRender(self);
 }
 static inline void merge_flush_func_0028E600(void) {} /* merge_units */
@@ -1938,7 +1938,7 @@ struct CamE {
     Fl f0, f1, f2, f3, f4, f5, f6;
 };
 struct CamMgr { char pad[0x11C10]; CamE e[1]; };
-extern "C" char g_AgentPartCache[];
+extern "C" char monster[];
 struct CamOwner { char pad[0x2E10]; signed char sel[8]; };
 struct CamT {
     char pad0[0x70];
@@ -1953,8 +1953,8 @@ struct CamT {
     signed char ed;
 };
 static inline void GetE(CamT* t, CamE& o) {
-    if (t->d0 == 0) o = ((CamMgr*)g_AgentPartCache)->e[t->owner->sel[t->ed]];
-    else o = ((CamMgr*)g_AgentPartCache)->e[0];
+    if (t->d0 == 0) o = ((CamMgr*)monster)->e[t->owner->sel[t->ed]];
+    else o = ((CamMgr*)monster)->e[0];
 }
 
 extern "C" void GuiAgentCreate_BlendMenOnOff(CamT* t)
@@ -2022,7 +2022,7 @@ void GuiAgentCreate_onAdvanceTime(RotateObject_28EA40 *o, float dt)
             }
         }
     }
-    D_004FFBB8 = (*(Game59D **)&g_MemCard)->flag != 0;
+    D_004FFBB8 = (*(Game59D **)&nDevices_mMemCard)->flag != 0;
 }
 #pragma pop
 static inline void merge_flush_func_0028EA40(void) {} /* merge_units */
@@ -2068,9 +2068,9 @@ static inline void merge_flush_func_0028EB40(void) {} /* merge_units */
 #include "GuiAgentCreate_types.h"
 
 #if 0 /* merge_units */
-extern char g_AgentPartCache[];
+extern char monster[];
 #endif /* merge_units */
-#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */
+#define monster ((char*)&monster) /* merge_units */
 
 
 extern void Monster_RestoreLockedPartsTex(void* p);
@@ -2080,7 +2080,7 @@ extern int GuiWidget_onSleep(void* self);
 extern int GuiWidget_onRemove(void* self);
 
 int GuiAgentCreate_onRemove(void* self) {
-    Monster_RestoreLockedPartsTex(g_AgentPartCache);
+    Monster_RestoreLockedPartsTex(monster);
     cMotionManager_FlushUpdateList();
     return GuiWidget_onRemove(self);
 }
@@ -2094,7 +2094,7 @@ GuiManagerState* GuiAgentCreate_onSleep(void* self) {
     gui->flags &= ~12;
     return gui;
 }
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 static inline void merge_flush_func_0028EC00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028EC00 */
@@ -2114,7 +2114,7 @@ struct S_28EC80 { char pad0[0x58]; int f58; };
 struct G_28EC80 { char pad[0x68]; unsigned int f68; };
 extern "C" {
 extern char D_004FFC04[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004A99B0[];
 extern char D_004A7520[];
 void GuiWidget_onWake(void);
@@ -2141,7 +2141,7 @@ extern "C" void GuiAgentCreate_onWake(S_28EC80* self)
     p = (W28EC80*)GuiWidget_FindChild_charP((struct Self_0028BBE0*)self, D_004A99B0);
     p = (p && p->IsA(D_004A7520)) ? p : 0;
     if (p)
-        GuiTextWidget_SetText(p, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
+        GuiTextWidget_SetText(p, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
     Gui_Canvas()->f68 |= 0xC;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -2172,9 +2172,9 @@ extern char D_004A9990[];
 extern char D_004A9C40[];
 extern char D_004A9A40[];
 #if 0 /* merge_units */
-extern char g_AgentPartCache[];
+extern char monster[];
 #endif /* merge_units */
-#define g_AgentPartCache ((char*)&g_AgentPartCache) /* merge_units */
+#define monster ((char*)&monster) /* merge_units */
 
 
 void GuiWidget_onAdd(Self_0028ED60* self);
@@ -2230,13 +2230,13 @@ extern "C" void GuiAgentCreate_onAdd(Self_0028ED60* self)
         GuiTextWidget_SetText(self->f5C, D_004A9A40, 0);
     std_vector_charPtr_ctor_void_2(&a);
     a.bC = 1;
-    cAgentData_GetLockedParts_cArrayP(cGameSystem_GetAgentData(g_Game, -1), &a);
-    Monster_HideLockedPartsTex(g_AgentPartCache, &a);
+    cAgentData_GetLockedParts_cArrayP(cGameSystem_GetAgentData(gGameSystem, -1), &a);
+    Monster_HideLockedPartsTex(monster, &a);
     std_vector_charPtr_dtor_void_2(&a, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0028ED60(void) {}
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
@@ -2340,9 +2340,9 @@ struct Monster;
 
 extern "C" {
 #if 0 /* merge_units */
-extern Monster g_AgentPartCache;
+extern Monster monster;
 #endif /* merge_units */
-#define g_AgentPartCache (*(Monster*)&g_AgentPartCache) /* merge_units */
+#define monster (*(Monster*)&monster) /* merge_units */
 
 extern u_long128 D_0055DE00;
 extern unsigned int D_00571300;
@@ -2392,16 +2392,16 @@ extern "C" void GuiAgentCreate_CountSelections(void* object)
     self->bodyPart = CreateSelectionView::D_0048B500[self->sex][self->menuOption].part;
     command = (unsigned char)CreateSelectionView::D_0048B500[self->sex][self->menuOption].menu;
     if (command == 0) {
-        self->selectionCount = Monster_CountPartsByName(&g_AgentPartCache, self->man->mModel.skl.manAttribsTable[self->bodyPart].partName, &selection, self->sex, 0);
+        self->selectionCount = Monster_CountPartsByName(&monster, self->man->mModel.skl.manAttribsTable[self->bodyPart].partName, &selection, self->sex, 0);
     }
     if (command == 7) {
-        self->selectionCount = Monster_CountPartsByName(&g_AgentPartCache, self->man->mModel.skl.manAttribsTable[self->bodyPart].partName, &selection, self->sex, 1);
+        self->selectionCount = Monster_CountPartsByName(&monster, self->man->mModel.skl.manAttribsTable[self->bodyPart].partName, &selection, self->sex, 1);
     }
     if (command == 1) {
-        self->selectionCount = Monster_CountTexByName(&g_AgentPartCache, GetTexName(&self->man->mModel, self->bodyPart), &selection, self->sex, self->race, 2);
+        self->selectionCount = Monster_CountTexByName(&monster, GetTexName(&self->man->mModel, self->bodyPart), &selection, self->sex, self->race, 2);
     }
     if (command == 2) {
-        self->selectionCount = Monster_CountTexByName(&g_AgentPartCache, self->man->mModel.skl.manAttribsTable[self->bodyPart].texName, &selection, self->sex, self->race, 0);
+        self->selectionCount = Monster_CountTexByName(&monster, self->man->mModel.skl.manAttribsTable[self->bodyPart].texName, &selection, self->sex, self->race, 0);
     }
     if (command == 3) {
         self->selectionCount = 100;
@@ -2416,7 +2416,7 @@ extern "C" void GuiAgentCreate_CountSelections(void* object)
         self->selectionCount = cMan_CountFaceShapes(self->sex);
     }
     if (command == 8) {
-        self->selectionCount = Monster_CountTexByName(&g_AgentPartCache, self->man->mModel.skl.manAttribsTable[self->bodyPart].texName, &selection, self->sex, self->race, 1);
+        self->selectionCount = Monster_CountTexByName(&monster, self->man->mModel.skl.manAttribsTable[self->bodyPart].texName, &selection, self->sex, self->race, 1);
     }
     if (selection != -1) {
         CreateSelectionView::D_0048B500[self->sex][self->menuOption].count = selection;
@@ -2424,7 +2424,7 @@ extern "C" void GuiAgentCreate_CountSelections(void* object)
     self->selectionItem = CreateSelectionView::D_0048B500[self->sex][self->menuOption].count;
 }
 #pragma pop
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 static inline void merge_flush_func_0028F220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0028F220 */
@@ -2455,7 +2455,7 @@ struct V28F520 { virtual void v0(int f); virtual int v1(); virtual int v2(); vir
 struct O28F520 { void* vt; char pad[0x5C]; V28F520* items[4]; char pad70[4]; V28F520* p74; };
 extern "C" {
 extern char D_004DD1B0[];
-extern char g_AgentPartCache[];
+extern char monster[];
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
 void* GuiWidget_dtor(void* p, short f);
@@ -2478,7 +2478,7 @@ extern "C" O28F520* GuiAgentCreate_dtor(O28F520* self, short del)
             self->items[i]->v22(1);
             Del28F520(self->items[i], 0x16D);
         }
-        Monster_RestoreLockedPartsTex(((char*)&g_AgentPartCache));
+        Monster_RestoreLockedPartsTex(((char*)&monster));
         cMotionManager_FlushUpdateList();
         GuiWidget_dtor(self, 0);
         if (del > 0)
@@ -2605,16 +2605,16 @@ struct GDef_F760 { Name_F760 name; int i; float f[7]; };
 extern "C" {
 extern char D_004DA470[];
 extern char D_004FFC04[];
-extern signed char D_00493A60;
+extern signed char savedPlayerSex;
 extern char D_004A9AC0[];
 extern char D_004A9AE0[];
 extern char D_004A9AA0[];
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 extern char D_004A9B00[];
 extern char D_004A9B10[];
 extern char D_004A9A28[];
-extern Blk_0028B3C0 D_0055D510[];
-extern void* D_004F77A0;
+extern Blk_0028B3C0 savedPlayerSKLs[];
+extern void* gAnimationSet;
 extern char D_0048B470[2][11][6];
 namespace CreateSelectionView { extern "C" tSelInfo D_0048B500[][11]; }
 extern GDef_F760 D_0056F9B0;
@@ -2787,7 +2787,7 @@ static inline void Tail_F760(Self_F760* self, int i, V4_F760& v)
                 Spheres_F760(self->models[i]);
             }
             {
-                void* a = D_004F77A0;
+                void* a = gAnimationSet;
                 void** an = (void**)((char*)self->models[i] + 0x2EC0);
                 cSkaParams_HandleNewAnimationSet(an + 4, a);
                 *an = a;
@@ -2832,8 +2832,8 @@ extern "C" Self_F760* GuiAgentCreate_ctor(Self_F760* p0)
     self->fCC = -1;
     self->fD0 = 1;
     FrontEnd_GetCharacterData((int)*(Mgr_28EC80 **)D_004FFC04);
-    D_00493A60 = -1;
-    Monster_LoadMenSKLs(((char*)&g_AgentPartCache), D_004A9AC0, D_004A9AE0);
+    savedPlayerSex = -1;
+    Monster_LoadMenSKLs(((char*)&monster), D_004A9AC0, D_004A9AE0);
     {
         void* p;
         p = Alloc_F760(0x68, 0xFB);
@@ -2842,7 +2842,7 @@ extern "C" Self_F760* GuiAgentCreate_ctor(Self_F760* p0)
             *(char**)p = D_004DA470;
             ((int*)p)[0x60 / 4] = 0;
             ((int*)p)[0x64 / 4] = 0;
-            cGOBJ_CreateXform(p, g_IdentityMatrix, 0);
+            cGOBJ_CreateXform(p, cMatrix_sUnitMatrix, 0);
             ((int*)p)[0x30 / 4] = 0;
         }
         self->f74 = p;
@@ -2892,7 +2892,7 @@ extern "C" Self_F760* GuiAgentCreate_ctor(Self_F760* p0)
                 { M4_F760* pr = &rot; float z = 0.0f; cMatrix_Set_ColumnMajorForm((M*)pr, c, -s, z, s, c, z, z, z, 1.0f); }
                 { M4_F760* pr = &rot; xf->SetMtx(pr); }
             }
-            QCopy_F760(APP_F760(&self->models[i]->man), (Blk_F760*)&D_0055D510[i & 1], 0x44);
+            QCopy_F760(APP_F760(&self->models[i]->man), (Blk_F760*)&savedPlayerSKLs[i & 1], 0x44);
             {
                 Man_F760* m = &self->models[i]->man;
                 m->cnt = SKL_CountAttribs(m->app);
@@ -2966,8 +2966,8 @@ extern "C" Self_F760* GuiAgentCreate_ctor(Self_F760* p0)
     }
     self->fED = CreateSelectionView::D_0048B500[self->fD8][self->fEF].part;
     self->fEE = ((Tab_F760 (*)[11])CreateSelectionView::D_0048B500)[self->fD8][self->fEF].mode;
-    self->fE0 = FindPartNumber__7MonsterF1(((char*)&g_AgentPartCache), MANP_F760(self->f70)->e[(signed char)self->fED].a);
-    self->fE4 = FindTextureNumber__7MonsterF1(((char*)&g_AgentPartCache), MANP_F760(self->f70)->e[(signed char)self->fED].b);
+    self->fE0 = FindPartNumber__7MonsterF1(((char*)&monster), MANP_F760(self->f70)->e[(signed char)self->fED].a);
+    self->fE4 = FindTextureNumber__7MonsterF1(((char*)&monster), MANP_F760(self->f70)->e[(signed char)self->fED].b);
     GuiAgentCreate_CountSelections((GuiAgentCreate*)self);
     self->fC0 = 0;
     self->name = D_0056F9B0.name;
@@ -3700,12 +3700,12 @@ static inline void merge_flush_std_copy_backward_cSkaSliderValue_copy_backward_2
 /* merge_units: begin func_00291D00 */
 #pragma push /* merge_units */
 extern AnimChannel* cSplinedMotion_float_ctor_cSplinedMotionR(AnimChannel* self, AnimChannel* src);
-extern char D_004DA840[];   /* AnimChannel vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[];   /* AnimChannel vtable */
 
 /* AnimChannel copy constructor (inline copy emitted in this unit). */
 AnimChannel* AnimChannel_CopyCtor_291D00(AnimChannel* self, AnimChannel* src) {
     cSplinedMotion_float_ctor_cSplinedMotionR(self, src);
-    self->base.vtable = D_004DA840;
+    self->base.vtable = cSplinedMotion_Scalar0To1_vtable;
     self->wrap = src->wrap;
     return self;
 }
@@ -3719,7 +3719,7 @@ static inline void merge_flush_func_00291D00(void) {} /* merge_units */
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-extern int D_004DA380;
+extern int cSplinedMotion_float_vtable;
 
 int cSplinedMotion_float_ctor_cSplinedMotionR_2(int arg0, int arg1) {
     int temp_a2;
@@ -3727,7 +3727,7 @@ int cSplinedMotion_float_ctor_cSplinedMotionR_2(int arg0, int arg1) {
 
     temp_a2 = arg0 + 0x18;
     var_v1 = temp_a2;
-    F_(arg0, 0x0, int) = (int)(&D_004DA380);
+    F_(arg0, 0x0, int) = (int)(&cSplinedMotion_float_vtable);
     F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
     F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
     F_(arg0, 0xC, float) = F_(arg1, 0xC, float);

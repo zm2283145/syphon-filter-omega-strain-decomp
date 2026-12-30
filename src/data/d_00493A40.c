@@ -33,7 +33,7 @@ void *D_00493A40[8] = {
 #endif
 };
 
-unsigned char D_00493A60[16] = {
+unsigned char savedPlayerSex[16] = {
     0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
@@ -45,7 +45,7 @@ int D_00493A90[4] = { 0, 0, 0, 0x320000 };
 
 int D_00493AA0[4] = { 0, 0, 0, 0x330000 };
 
-int D_00493AB0[4] = { 0x1, 0, 0, 0 };
+int DEPENDANCIES[4] = { 0x1, 0, 0, 0 };
 
 int D_00493AC0[4] = { 0x6c656231, 0x4c425f74, 0x4c425f41, 0x5f4e41 };
 

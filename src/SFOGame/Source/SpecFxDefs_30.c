@@ -94,8 +94,8 @@ struct cVUM_GOBJ { char pad[0x68]; int* x68; bool HasModel() const { return *x68
 
 extern "C" {
 extern char D_004A6E38[], D_004A6E50[];
-extern char g_Game[], g_LosCheckService[], g_LosRequestMsgClass[], D_004D9180[], D_004DAE30[], D_0052ACC0[], D_004DE5F0[];
-extern unsigned char g_IsMultiplayer;
+extern char gGameSystem[], cLosManager_cCollisionModelList_Game_mSystemName[], cLosRequestMessage_mName[], cLosRequestMessage_vtable[], D_004DAE30[], D_0052ACC0[], D_004DE5F0[];
+extern unsigned char cDME_m_bIsMultiplayer;
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 cCollisionModel_Data* cCollisionModelMaster_GetData(void* master);
 V* cCollisionModel_Data_GetVertex(cCollisionModel_Data* d, int i);
@@ -130,8 +130,8 @@ struct cGameParticle { VPAD8(a) VPAD4(b) VPAD2(c) virtual void Init(tPARInit* i)
 
 typedef struct FxDef { int a; int b; } FxDef;
 typedef struct FxFlag { unsigned char flag; char pad[7]; } FxFlag;
-extern "C" { extern FxFlag D_004F7A54[]; extern FxDef SpecFxTable[]; }
-static inline FxDef* GetDef_(int id) { if ((unsigned int)id < 41) return &SpecFxTable[id]; return 0; }
+extern "C" { extern FxFlag D_004F7A54[]; extern FxDef nSfxLoader_effects[]; }
+static inline FxDef* GetDef_(int id) { if ((unsigned int)id < 41) return &nSfxLoader_effects[id]; return 0; }
 static inline FxDef* GetDef(int id) { if (!D_004F7A54[id].flag) return 0; return GetDef_(id); }
 static inline void* GAlloc(int sz, int line) { AllocGuard g; return cMemMan_Allocate(0, sz, D_004A6E38, line); }
 
@@ -172,8 +172,8 @@ struct LosMsg : MsgB {
     LosMsg(LosRes* r, const V& f, V d, void* o, int mask)
     {
         LosMsg* m = this;
-        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-        m->vtable = D_004D9180;
+        cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+        m->vtable = cLosRequestMessage_vtable;
         m->x24 = 0;
         m->x28 = 0;
         m->res = r;
@@ -186,7 +186,7 @@ struct LosMsg : MsgB {
         m->from.w = 1.0f;
         m->dir.w = 0.0f;
     }
-    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = D_004D9180; }
+    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = cLosRequestMessage_vtable; }
 };
 struct cSystem { VPAD1(a) virtual void Post(const LosMsg& m); };
 extern "C" cSystem* cSystemContainer_GetSystem(void*, void*);
@@ -272,7 +272,7 @@ extern "C" void Global_Shatter(cGOBJ* object, const cGOBJ* destroyer, bool bNet)
                 if (losDir * bulletVector < 0.0f) {
                     losDir = -losDir;
                 }
-                cSystem* losManager = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                cSystem* losManager = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                 LosRes result;
                 losManager->Post(LosMsg(&result, losPos, losDir * 40.0f, object, 4));
                 V shatterCollisionNormal;
@@ -303,7 +303,7 @@ extern "C" void Global_Shatter(cGOBJ* object, const cGOBJ* destroyer, bool bNet)
                 cSndFx_ctor_int_charP_cGOBJP_int(sound, 0, D_004A6E50, 0, 0);
                 cPlaySoundMsg_ctor_cSndFxR_cGOBJP(msg, sound, &pos);
                 msg[0x20] = 1;
-                QueueMessage_cMessageR_cSystemP_int(msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(msg, gGameSystem, 0);
                 *(void**)msg = D_004DAE30;
                 cFileMan_dtor(msg + 0x114, -1);
                 cFileMan_dtor(msg + 0x78, -1);
@@ -313,7 +313,7 @@ extern "C" void Global_Shatter(cGOBJ* object, const cGOBJ* destroyer, bool bNet)
             }
         }
     }
-    if (g_IsMultiplayer && !bNet) {
+    if (cDME_m_bIsMultiplayer && !bNet) {
         cNetShatterMsg msg(object->GetId(), destroyer->GetId());
         unsigned int msgID;
         unsigned char buf[128];

@@ -323,7 +323,7 @@ typedef struct Obj5818 {
     int xB8;
     int xBC;
 } Obj5818;
-extern int D_00598428;
+extern int PacketTypeStreamMediaClientInfo;
 #if 0 /* merge_units */
 extern int NetStreamMediaIsValidInfo(Obj5818 *o);
 #endif /* merge_units */
@@ -345,7 +345,7 @@ int NetStreamMediaSendAddressInfo(Obj5818 *o, Ent5818 *e)
     a.e = o->xAC;
     a.f = o->xB4;
     a.g = o->xBC;
-    r = NetSendDmeMessage(0x50, o->id, e->h, D_00598428, 0x1C, &a);
+    r = NetSendDmeMessage(0x50, o->id, e->h, PacketTypeStreamMediaClientInfo, 0x1C, &a);
     if (r == 0) e->b6 = m;
     return r;
 }

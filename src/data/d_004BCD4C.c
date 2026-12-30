@@ -6,7 +6,7 @@ char D_004BCD50[16] = "skeleton.hh";
 
 int D_004BCD60[2] = { 0, 0 };
 
-float D_004BCD68[2] = { 0.0f, 0.0f };
+float cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize[2] = { 0.0f, 0.0f };
 
 char D_004BCD70[8] = "ska.cc";
 

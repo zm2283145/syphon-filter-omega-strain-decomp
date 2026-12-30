@@ -10,7 +10,7 @@
 
 typedef struct GrenadeDefData {
     char pad00[0x13C];
-    char* unk13C;                   /* 0x13C resource block (falls back to D_005716C0) */
+    char* unk13C;                   /* 0x13C resource block (falls back to emptyBox) */
 } GrenadeDefData;
 
 typedef struct Grenade {

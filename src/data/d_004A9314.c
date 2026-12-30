@@ -8,10 +8,10 @@ float D_004A9318[2] = { 0.0f, 0.0f };
 
 float D_004A9320[2] = { 0.0f, 0.0f };
 
-float D_004A9328[2] = { 0.0f, 0.0f };
+float kDefaultPitchAngle[2] = { 0.0f, 0.0f };
 
 float D_004A9330[2] = { 0.0f, 0.0f };
 
 unsigned char D_004A9338[8] = { 0x65, 0x64, 0x67, 0x65, 0x00, 0x00, 0x00, 0x00 };
 
-unsigned char D_004A9340[REGION_PAL || REGION_KOR ? 8 : 16] = { 1 };
+unsigned char playerCamera_PartOfSequence_1_isForward[REGION_PAL || REGION_KOR ? 8 : 16] = { 1 };

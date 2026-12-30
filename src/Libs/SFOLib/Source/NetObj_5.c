@@ -50,7 +50,7 @@ struct PsRef {
 struct PsNode { char pad[0x10]; PsRef ref; };
 struct PsIt { PsNode* p; };
 extern "C" {
-extern char D_0055C770[];
+extern char cNetObj_aPlayers[];
 void std_tree_pair_int_value_compare_cAllocator_pair_find_intR_2(PsIt*, void*, int*);
 #if 0 /* merge_units */
 void std_map_int_cSafePtr_cGOBJ_cAllocator_pair_end(PsIt*, void*);
@@ -75,9 +75,9 @@ extern "C" PsObj* cNetObj_GetPlayer(int key)
     unsigned char valid;
     PsRef* r;
     PsObj* got;
-    std_tree_pair_int_value_compare_cAllocator_pair_find_intR_2(&it, D_0055C770, &key);
+    std_tree_pair_int_value_compare_cAllocator_pair_find_intR_2(&it, cNetObj_aPlayers, &key);
     n = it.p;
-    std_map_int_cSafePtr_cGOBJ_cAllocator_pair_end(&e, D_0055C770);
+    std_map_int_cSafePtr_cGOBJ_cAllocator_pair_end(&e, cNetObj_aPlayers);
     cAssocArray_int_cSafePtr_cGOBJ_Iterator_ctor(&e2, &e);
     if ((n == e2.p) ^ 1) {
         r = &n->ref;
@@ -103,7 +103,7 @@ static inline void merge_flush_func_003FB8D0(void) {}
 typedef struct Obj_B9C0 { char pad[0xC]; unsigned int h; } Obj_B9C0;
 typedef struct Pair_B9C0 { Obj_B9C0* o; int id; } Pair_B9C0;
 typedef struct Ent_B9C0 { int k; Pair_B9C0 p; } Ent_B9C0;
-extern unsigned char D_005724B0;
+extern unsigned char cDME_m_CurrState;
 Ent_B9C0* std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2(void* map, int* key);
 int cNPCInfoObject_ctor(void* ctx);
 void* cNPCInfoObject_dtor(void* ctx, short n);
@@ -116,7 +116,7 @@ void cNetObj_AddPlayer(Obj_B9C0* o)
     Ent_B9C0* r;
     k[0] = ((o->h & 0x7F000000) >> 24) - 1;
     if (k[0] < 0) k[0] = 0;
-    r = std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2(D_0055C770, k);
+    r = std_tree_pair_int_value_compare_cAllocator_pair_find_or_insert_intR_2(cNetObj_aPlayers, k);
     r->p.o = o;
     {
         Pair_B9C0* pr = &r->p;
@@ -124,7 +124,7 @@ void cNetObj_AddPlayer(Obj_B9C0* o)
         if (o) p = (int*)&o->h; else { tmp[0] = -1; p = tmp; }
         pr->id = *p;
     }
-    if (g_IsMultiplayer && D_005724B0 != 7) {
+    if (cDME_m_bIsMultiplayer && cDME_m_CurrState != 7) {
         unsigned int own;
         cNPCInfoObject_ctor(ctx);
         own = (o->h & 0x7F000000) >> 24;
@@ -141,7 +141,7 @@ static inline void merge_flush_func_003FB9C0(void) {}
 /* merge_units: begin func_003FBB10 */
 #pragma push /* merge_units */
 typedef struct E4Node { char pad[0x10]; int val; } E4Node;
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(E4Node** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(E4Node** out, void* in);
@@ -152,9 +152,9 @@ int* cNetObj_GetNetSystem(int key)
     E4Node* end[1]; E4Node* it[1]; int tmp[1]; int k[1];
     E4Node* n;
     k[0] = key;
-    std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+    std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
     n = it[0];
-    std_map_int_netSystemField_end(tmp, D_0055C7A0);
+    std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
     cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
     if (E4Eq(n, end[0]) ^ 1) { int* p = &n->val; if (*p) return p; } return 0;
 }
@@ -165,22 +165,22 @@ static inline void merge_flush_func_003FBB10(void) {}
 
 /* merge_units: begin func_003FBBA0 */
 #pragma push /* merge_units */
-#define LOCALID_(X) { int ld_a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */ if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID_(X) { int ld_a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */ if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
 int NetGetMyClientIndex(int *, int);                        
-extern int D_00494178;
-extern int D_0055C7B0;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern int cNetObj_m_nGlobalObjID;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 int cNetObj_GetNetID(void) {
     int var_a0;
 
-    D_0055C7B0 += 1;
+    cNetObj_m_nGlobalObjID += 1;
     LOCALID_(var_a0)
-    return D_0055C7B0 + (var_a0 * 0x3E8);
+    return cNetObj_m_nGlobalObjID + (var_a0 * 0x3E8);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003FBBA0(void) {}
@@ -239,22 +239,22 @@ extern signed char D_00493A11;
 extern signed char D_00493A12;
 extern signed char D_00493A13;
 extern char D_004BE228;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
-extern char D_0055C770;
+extern char cNetObj_aPlayers;
 #endif /* merge_units */
-#define D_0055C770 (*(char*)&D_0055C770) /* merge_units */
+#define cNetObj_aPlayers (*(char*)&cNetObj_aPlayers) /* merge_units */
 
 
-extern signed char D_0055C780;
+extern signed char cNetObj_m_nRemoteClients;
 extern signed char D_0055C781;
 extern signed char D_0055C782;
 extern signed char D_0055C783;
 #if 0 /* merge_units */
-extern int D_0055C7A0;
+extern int cNetObj_m_MapOfNetObjs;
 #endif /* merge_units */
-#define D_0055C7A0 (*(int*)&D_0055C7A0) /* merge_units */
+#define cNetObj_m_MapOfNetObjs (*(int*)&cNetObj_m_MapOfNetObjs) /* merge_units */
 
 
 extern char D_0055C7C0;
@@ -281,10 +281,10 @@ void cNetObj_Clear(void) {
     int var_a2;
 
     D_0055C990 = 0;
-    if (D_0055C7A0 > 0) {
-        std_tree_pair_int_value_compare_clear_void(&D_0055C7A0);
+    if (cNetObj_m_MapOfNetObjs > 0) {
+        std_tree_pair_int_value_compare_clear_void(&cNetObj_m_MapOfNetObjs);
     }
-    std_tree_pair_int_value_compare_cAllocator_pair_clear_void(&D_0055C770);
+    std_tree_pair_int_value_compare_cAllocator_pair_clear_void(&cNetObj_aPlayers);
     cNPCInfoObject_ctor(&sp2C);
     cNPCInfoObject_Clear(&sp2C);
     cGenInfoObject_ctor(&sp28);
@@ -331,7 +331,7 @@ loop_4:
 #endif
     temp_s0 = D_0055C988;
     if (temp_s0 != NULL) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
 #if REGION_KOR
             Alloc_Lock(9);
 #else
@@ -341,13 +341,13 @@ loop_4:
         g_ProfileLockDepth += 1;
         cNPCInfoObject_dtor(temp_s0, -1);
         cMemMan_Deallocate(0, temp_s0, &D_004BE228, 0x12E);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         D_0055C988 = NULL;
         g_ProfileLockDepth -= 1;
     }
-    D_0055C780 = 0;
+    cNetObj_m_nRemoteClients = 0;
     D_0055C781 = 0;
     D_0055C782 = 0;
     D_0055C783 = 0;
@@ -366,8 +366,8 @@ loop_4:
 static inline void merge_flush_func_003FBCD0(void) {}
 #undef cNPCInfoObject_dtor /* merge_units */
 #undef cNPCInfoObject_ctor /* merge_units */
-#undef D_0055C770 /* merge_units */
-#undef D_0055C7A0 /* merge_units */
+#undef cNetObj_aPlayers /* merge_units */
+#undef cNetObj_m_MapOfNetObjs /* merge_units */
 #undef D_0055C988 /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003FBCD0 */

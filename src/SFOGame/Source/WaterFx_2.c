@@ -91,13 +91,13 @@ extern G D_00539210;
 extern char D_00539210 []; /* merge_units */
 #define D_00539210 (*(G*)&D_00539210) /* merge_units */
 
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 #if 0 /* merge_units */
-extern long long D_004BC1B0[];
+extern long long XLib_alphaBlendModes[];
 #endif /* merge_units */
-extern char D_004BC1B0 []; /* merge_units */
-#define D_004BC1B0 ((long long*)&D_004BC1B0) /* merge_units */
+extern char XLib_alphaBlendModes []; /* merge_units */
+#define XLib_alphaBlendModes ((long long*)&XLib_alphaBlendModes) /* merge_units */
 
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
@@ -169,7 +169,7 @@ namespace mu_func_002B3130 { extern "C" RIter* cLListIterator_tNode_ctor(RIter* 
 #define g_TextureMgr (D_00539210.f48)
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
-#define RS ((Rs*)g_Video)
+#define RS ((Rs*)gXLib)
 
 static inline void GQ(void* d, const void* s) { __int128 q; __asm__ volatile("lq %1, 0(%2); sq %1, 0(%0)" : "+r"(d), "=&r"(q) : "r"(s) : "memory"); }
 static inline void CP(V* d, const V* s) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(q) : "r"(d), "r"(s) : "memory"); }
@@ -226,7 +226,7 @@ static inline void Emit_(const V& pos, const V4c& col, const V4c& uv)
     V tmp;
     Ent* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (V*)&col);
@@ -257,7 +257,7 @@ extern "C" void cWake_Render(Water* w)
         if (a <= 0.0078125f) continue;
         TexFrame(g_TextureMgr, w->tex, r->frame);
         cTexMan_SetActive(g_TextureMgr, w->tex);
-        { int bl = r->blend; D_005392D8 = D_004BC1B0[bl]; }
+        { int bl = r->blend; D_005392D8 = XLib_alphaBlendModes[bl]; }
         k = w->base + w->range * (1.0f - r->age / 1.2f);
         V c0, c1, c2, c3;
         V m0, m1, m2, m3;
@@ -280,19 +280,19 @@ extern "C" void cWake_Render(Water* w)
             e->c30 += D_00539224;
             e->c34 += D_00539224;
         }
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
         Emit(c0, V4c(1.0f, 1.0f, 1.0f, s), V4c(0.0f, 1.0f, 1.0f, 0.0f));
         Emit(c1, V4c(1.0f, 1.0f, 1.0f, a), V4c(0.0f, 0.0f, 1.0f, 0.0f));
         Emit(c2, V4c(1.0f, 1.0f, 1.0f, s), V4c(1.0f, 1.0f, 1.0f, 0.0f));
         Emit(c3, V4c(1.0f, 1.0f, 1.0f, a), V4c(1.0f, 0.0f, 1.0f, 0.0f));
-        XLib_DrawStrip(g_Video);
+        XLib_DrawStrip(gXLib);
     }
-    D_005392D8 = D_004BC1B0[0];
+    D_005392D8 = XLib_alphaBlendModes[0];
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_00539210 /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef cVector_opAssign /* merge_units */
 #undef tIRGBA_opAssign_tRGBAR /* merge_units */
 #undef cVector_ctor_float_float_float_float /* merge_units */
@@ -436,10 +436,10 @@ void cWake_NextFrame_float(RippleEmitter_b6* e, float dt); /* merge_units */
 namespace mu_func_002B3960 { extern "C" void cWake_NextFrame_float(WaterFx_002B3960* w, float dt); } /* merge_units */
 #define cWake_NextFrame_float mu_func_002B3960::cWake_NextFrame_float /* merge_units */
 
-extern V_002B3960 D_004ABF60;
-extern V_002B3960 D_004ABF70;
-extern V_002B3960 D_004ABF80;
-extern V_002B3960 D_004ABF90;
+extern V_002B3960 nWakeTweaks_kNodeVert0;
+extern V_002B3960 nWakeTweaks_kNodeVert1;
+extern V_002B3960 nWakeTweaks_kNodeVert2;
+extern V_002B3960 nWakeTweaks_kNodeVert3;
 extern void* D_004ABFA0[];
 }
 static inline void MulRot(M* m, const V_002B3960& a, float ang) { RotM rm; cMatrix_SetWithAxisAngle(&rm, a.x, a.y, a.z, ang); cMatrix_Rotate(m, &rm); }
@@ -475,10 +475,10 @@ extern "C" void cWake_NextFrame_float_cMatrixR_cVectorR(WaterFx_002B3960* w, WOb
         Ripple r;
         r.pos = o->pos;
         r.pos.z = w->f18;
-        r.d[0] = Normalized(m * D_004ABF60);
-        r.d[1] = Normalized(m * D_004ABF70);
-        r.d[2] = Normalized(m * D_004ABF80);
-        r.d[3] = Normalized(m * D_004ABF90);
+        r.d[0] = Normalized(m * nWakeTweaks_kNodeVert0);
+        r.d[1] = Normalized(m * nWakeTweaks_kNodeVert1);
+        r.d[2] = Normalized(m * nWakeTweaks_kNodeVert2);
+        r.d[3] = Normalized(m * nWakeTweaks_kNodeVert3);
         r.f174 = (speed > -vel->z) ? 0.0f : 1.0f;
         r.p17C = D_004ABFA0[RandRange(0, 2)];
         r.f170 = 1.2f;
@@ -657,9 +657,9 @@ extern G_002B4050 D_00539210;
 #define D_00539210 (*(G_002B4050*)&D_00539210) /* merge_units */
 
 #if 0 /* merge_units */
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(long long*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(long long*)&XLib_alphaBlendModes) /* merge_units */
 
 #if 0 /* merge_units */
 void cVector_opAssign(V4* d, const V4* s);
@@ -681,7 +681,7 @@ namespace mu_func_002B4050 { extern "C" V4* cVector_ctor_float_float_float_float
 
 }
 #undef RS /* merge_units */
-#define RS ((Rs_002B4050*)g_Video)
+#define RS ((Rs_002B4050*)gXLib)
 
 struct V4c_002B4050 {
     float x, y, z, w;
@@ -746,7 +746,7 @@ static inline void Emit_002B4050(const V4& pos, const V4c_002B4050& col, const V
     V4 tmp;
     Ent_002B4050* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (const V4*)&col);
@@ -775,7 +775,7 @@ extern "C" void cSplash_Render(Splash* s)
     { float k = 0.14f; a = k * s->t; }
     if (a <= 0.0078125f) return;
     cTexMan_SetActive(g_TextureMgr, s->tex);
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     { float k = (5.0f - s->t) / 5.0f; r = s->r20 + k * s->r24; }
     V4 c0, c1, c2, c3;
     const V4c_002B4050* a0; V4* p0; const V4* b0; const V4c_002B4050* a1; V4* o0; const V4* s0; V4* p1; const V4* b1; const V4c_002B4050* a2; V4* o1; const V4* s1; V4* p2; const V4* b2; const V4c_002B4050* a3; V4* o2; const V4* s2; const V4* b3; V4* p3; V4* o3; const V4* s3;
@@ -792,16 +792,16 @@ extern "C" void cSplash_Render(Splash* s)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
     Emit_002B4050(c0, V4c_002B4050(1.0f, 1.0f, 1.0f, a), V4c_002B4050(0.0f, 1.0f, 1.0f, 0.0f));
     Emit_002B4050(c1, V4c_002B4050(1.0f, 1.0f, 1.0f, a), V4c_002B4050(0.0f, 0.0f, 1.0f, 0.0f));
     Emit_002B4050(c2, V4c_002B4050(1.0f, 1.0f, 1.0f, a), V4c_002B4050(1.0f, 1.0f, 1.0f, 0.0f));
     Emit_002B4050(c3, V4c_002B4050(1.0f, 1.0f, 1.0f, a), V4c_002B4050(1.0f, 0.0f, 1.0f, 0.0f));
-    XLib_DrawStrip(g_Video);
+    XLib_DrawStrip(gXLib);
 }
 #undef D_00539210 /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef cVector_opAssign /* merge_units */
 #undef tIRGBA_opAssign_tRGBAR /* merge_units */
 #undef cVector_ctor_float_float_float_float /* merge_units */

@@ -5,24 +5,24 @@
  */
 
 /* merge_units: begin medius_2F5160 */
-extern int D_00490890;
-extern int D_00490894;
+extern int nTimeMs_0;
+extern int nLastTimerCount_1;
 extern int GetPS2Timer(void);
 int GetCurrentTimeMs(void)
 {
     int now = GetPS2Timer();
     int d;
-    if (D_00490890 == 1 && D_00490894 == 0) D_00490894 = now;
-    d = now - D_00490894;
+    if (nTimeMs_0 == 1 && nLastTimerCount_1 == 0) nLastTimerCount_1 = now;
+    d = now - nLastTimerCount_1;
     if (d > 0x47FFF) {
         unsigned int q = (unsigned int)d / 0x48000;
-        D_00490890 += q;
-        D_00490894 += q * 0x48000;
+        nTimeMs_0 += q;
+        nLastTimerCount_1 += q * 0x48000;
     } else if (d < 0) {
-        D_00490890 += (unsigned int)d / 0x48000;
-        D_00490894 = now;
+        nTimeMs_0 += (unsigned int)d / 0x48000;
+        nLastTimerCount_1 = now;
     }
-    return D_00490890 ? D_00490890 : 1;
+    return nTimeMs_0 ? nTimeMs_0 : 1;
 }
 /* merge_units: end medius_2F5160 */
 

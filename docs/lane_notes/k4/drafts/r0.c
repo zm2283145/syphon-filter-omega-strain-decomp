@@ -60,11 +60,11 @@ public:
     }
 };
 
-extern cBoneIk UpperBodyNodeTable[];
+extern cBoneIk nHumanIk_cHumanIkRoutine_boneIkList[];
 
 struct SecState { char pad[0x44]; eAnimSource* resultPoseSources; char pad48[8]; };
-extern SecState SecondaryStateTable[];
-static inline SecState& GetSecState(int i) { return SecondaryStateTable[i]; }
+extern SecState nHumanIk_cHumanIkRoutine_modeList[];
+static inline SecState& GetSecState(int i) { return nHumanIk_cHumanIkRoutine_modeList[i]; }
 
 union __wrap_iterator { cBone* volatile p; };
 class Iterator {
@@ -171,7 +171,7 @@ extern "C" void cHumanIkRoutine_CalculateResultPose(cHumanIkRoutine* self)
     eAnimSource* next_AnimSourceForResultPose_Iterator = GetSecState(self->nextMode).resultPoseSources;
     Iterator currBone = boneList.Begin();
     Iterator endBone = boneList.End();
-    cBoneIk* currBoneIk = UpperBodyNodeTable;
+    cBoneIk* currBoneIk = nHumanIk_cHumanIkRoutine_boneIkList;
     for (; currBone != endBone; ++currBone) {
         cQuaternion result;
         eAnimSource curr_AnimSourceForResultPose = *curr_AnimSourceForResultPose_Iterator;

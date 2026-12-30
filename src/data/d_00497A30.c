@@ -44,7 +44,7 @@ int D_00497B10[2] = { 0x1, 0 };
 
 int D_00497B18[2] = { 0xfffffffe, 0 };
 
-int D_00497B20[46] = {
+int GuiEndGameAwards_mLayout[46] = {
     0x1, 0, 0, 0x2,
     0, 0, 0x3, 0,
     0, 0x2, 0x2, 0,

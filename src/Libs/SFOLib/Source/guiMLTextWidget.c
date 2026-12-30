@@ -94,7 +94,7 @@ struct Self {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern char D_00538C68;
 void GuiWidget_onRender(Self* self);
@@ -134,7 +134,7 @@ void cTextArea_SetText(Box* b, char* text);
 void TextObj_Draw(Box* b);
 }
 
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline V4 GetColor(Font* f) { return V4(f->r, f->g, f->b, f->a); }
@@ -644,7 +644,7 @@ struct W_43E330 {
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual int IsA(void* t);
-};extern "C" {extern char D_004C0100[]; /* default colour */
+};extern "C" {extern char kDefaultColor[]; /* default colour */
 extern char D_004AAE00[]; /* scroll bar class type */
 extern int D_004976B8; /* scroll bar child id */
 void GuiWidget_onAdd(MLTextWidget* o); /* GuiWidget vtable slot 3 */
@@ -689,7 +689,7 @@ void GuiMLTextWidget_onAdd(MLTextWidget* o)
     GuiWidget_onAdd(o);
     o->font = GuiManager_GetFont(Gui_Manager(), 0);
     box = (GuiTextBox*)Alloc_43E330(sizeof(GuiTextBox), REGION_KSEL(0x33, 0x34));
-    if (box) box = cTextArea_ctor(box, 0, 0, (int)o->width, (int)o->height, o->font, D_004C0100);
+    if (box) box = cTextArea_ctor(box, 0, 0, (int)o->width, (int)o->height, o->font, kDefaultColor);
     o->textBox = box;
     o->textBox->unk10 = 0;
     o->textBox->unk58 = 1;
@@ -756,7 +756,7 @@ namespace mu_guiMLTextWidget_43E4C0 { extern "C" void GuiMLTextWidget_onAdd(); }
 #define GuiMLTextWidget_onAdd mu_guiMLTextWidget_43E4C0::GuiMLTextWidget_onAdd /* merge_units */
 
 
-extern void * const D_004E1040[];
+extern void * const GuiMLTextWidget_vtable[];
 #if 0 /* merge_units */
 void GuiMLTextWidget_Clear(void* self);
 #endif /* merge_units */
@@ -780,7 +780,7 @@ typedef struct S_E4C0 { void* vt; char pad[0x6C]; char m70[0xC]; int x7C; } S_E4
 extern "C" S_E4C0* GuiMLTextWidget_dtor(S_E4C0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)D_004E1040);
+        self->vt = ((char*)GuiMLTextWidget_vtable);
         self->x7C = 0;
         GuiMLTextWidget_Clear(self);
         {
@@ -794,7 +794,7 @@ extern "C" S_E4C0* GuiMLTextWidget_dtor(S_E4C0* self, short flag)
     }
     return self;
 }
-void * const D_004E1040[24] = { (void*)0x0, (void*)0x0, (void*)GuiMLTextWidget_dtor, (void*)GuiMLTextWidget_onAdd, (void*)GuiMLTextWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMLTextWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiMLTextWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMLTextWidget_GetClassName, (void*)GuiMLTextWidget_IsClass, (void*)0x0 };
+void * const GuiMLTextWidget_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiMLTextWidget_dtor, (void*)GuiMLTextWidget_onAdd, (void*)GuiMLTextWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMLTextWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiMLTextWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMLTextWidget_GetClassName, (void*)GuiMLTextWidget_IsClass, (void*)0x0 };
 #undef GuiMLTextWidget_IsClass /* merge_units */
 #undef GuiMLTextWidget_onRender /* merge_units */
 #undef GuiMLTextWidget_onRemove /* merge_units */
@@ -826,7 +826,7 @@ static inline void merge_flush_guiMLTextWidget_43E550(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Address lies after guiMLTextWidget.cc (ends 0x0043E330); the vtable ((char*)D_004E1040)
+ * Address lies after guiMLTextWidget.cc (ends 0x0043E330); the vtable ((char*)GuiMLTextWidget_vtable)
  * points into that file, so this is probably its widget constructor.
  */
 
@@ -836,7 +836,7 @@ static inline void merge_flush_guiMLTextWidget_43E550(void) {} /* merge_units */
 __declspec(MLTEXT_COLOR) unsigned int D_004C0104[1] = { 0x0 };
 __declspec(MLTEXT_COLOR) unsigned int D_004C0108[1] = { 0x0 };
 __declspec(MLTEXT_COLOR) unsigned int D_004C010C[1] = { 0x0 };
-extern void* const D_004E1040[]; /* vtable */
+extern void* const GuiMLTextWidget_vtable[]; /* vtable */
 extern int std_list_deleter_voidPtr_ctor_void(List* list);
 extern void GuiWidget_ctor(void* self);
 
@@ -848,7 +848,7 @@ GuiWidget43E5D0* GuiMLTextWidget_ctor(GuiWidget43E5D0* self) {
     float a;
 
     GuiWidget_ctor(self);
-    self->base.vtable = ((char*)D_004E1040);
+    self->base.vtable = ((char*)GuiMLTextWidget_vtable);
     std_list_deleter_voidPtr_ctor_void(&self->lines);
     self->unk48 = 0;
     self->unk4C = 0;
@@ -856,7 +856,7 @@ GuiWidget43E5D0* GuiMLTextWidget_ctor(GuiWidget43E5D0* self) {
     self->unk68 = 0;
     self->unk64 = 0;
     self->unk6C = 0;
-    r = *(float*)D_004C0100;
+    r = *(float*)kDefaultColor;
     self->color[0] = r;
     g = (*(float*)D_004C0104);
     self->color[1] = g;
@@ -1032,20 +1032,20 @@ extern "C" void GuiSliderWidget_onInput();
 extern "C" void GuiSliderWidget_onLoseFocus();
 extern "C" void GuiSliderWidget_onGainFocus();
 extern "C" void GuiSliderWidget_onAdd();
-extern void * const D_004E10C0[];
+extern void * const GuiSliderWidget_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiSliderWidget_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E10C0);
+        self->vtable = ((char*)GuiSliderWidget_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004E10C0[24] = { (void*)0x0, (void*)0x0, (void*)GuiSliderWidget_dtor, (void*)GuiSliderWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiSliderWidget_onGainFocus, (void*)GuiSliderWidget_onLoseFocus, (void*)GuiSliderWidget_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiSliderWidget_GetClassName, (void*)GuiSliderWidget_IsClass, (void*)0x0 };
+void * const GuiSliderWidget_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiSliderWidget_dtor, (void*)GuiSliderWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiSliderWidget_onGainFocus, (void*)GuiSliderWidget_onLoseFocus, (void*)GuiSliderWidget_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiSliderWidget_GetClassName, (void*)GuiSliderWidget_IsClass, (void*)0x0 };
 static inline void merge_flush_func_0043EE60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0043EE60 */

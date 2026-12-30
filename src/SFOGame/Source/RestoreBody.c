@@ -10,7 +10,7 @@
 #include "msg_clone.h"
 struct V2CAA0 { union { struct { unsigned int a, b; char* c; } l; struct { unsigned char f : 1; unsigned char n : 7; char buf[11]; } s; } u; };
 extern "C" char D_004DFD80[];
-extern "C" char D_004DC7D0[];
+extern "C" char nMSGGAME_cRestoreBodyMsg_vtable[];
 /* Clones a restore-body message. */
 MSG_CLONE_BEGIN(cRestoreBodyMsg_Clone, 0x30, "RestoreBodyMsg.hh", 0x19)
     p->vt = D_004DFD80;
@@ -22,7 +22,7 @@ MSG_CLONE_BEGIN(cRestoreBodyMsg_Clone, 0x30, "RestoreBodyMsg.hh", 0x19)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DC7D0;
+    p->vt = nMSGGAME_cRestoreBodyMsg_vtable;
     F(V2CAA0, 0x24) = S(V2CAA0, 0x24);
 MSG_CLONE_END
 static inline void merge_flush_func_0025DDE0(void) {} /* merge_units */
@@ -41,17 +41,17 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0025DEF0* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0025DEF0* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0025DEF0** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0025DEF0** out, void* in);
 #if 0 /* merge_units */
-extern char D_004DC7D0[];
+extern char nMSGGAME_cRestoreBodyMsg_vtable[];
 #endif /* merge_units */
-#define D_004DC7D0 ((char*)&D_004DC7D0) /* merge_units */
+#define nMSGGAME_cRestoreBodyMsg_vtable ((char*)&nMSGGAME_cRestoreBodyMsg_vtable) /* merge_units */
 
-extern char D_004F80A8[];
-extern unsigned char D_005721D0;
+extern char nMSGGAME_cRestoreBodyMsg_m_Name[];
+extern unsigned char cDME_m_bNetSync;
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq0025DEF0(Node0025DEF0* a, Node0025DEF0* b) { return a == b; }
@@ -61,7 +61,7 @@ static inline int Eq0025DEF0(Node0025DEF0* a, Node0025DEF0* b) { return a == b; 
 /* Network receive handler: rebuilds a restore-body message and queues it to the registered net system. */
 extern "C" int cRestoreBodyMsg_RestoreBodyCallback(int a0, int a1, int a2, Arg0025DEF0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0025DEF0 e;
         int k[1];
         Node0025DEF0* end[1];
@@ -69,22 +69,22 @@ extern "C" int cRestoreBodyMsg_RestoreBodyCallback(int a0, int a1, int a2, Arg00
         int tmp[1];
         Node0025DEF0* n;
         Arg0025DEF0* a = arg;
-        cMessage_ctor_cMessageNameR(&e, D_004F80A8);
-        e.vt = D_004DC7D0;
+        cMessage_ctor_cMessageNameR(&e, nMSGGAME_cRestoreBodyMsg_m_Name);
+        e.vt = nMSGGAME_cRestoreBodyMsg_vtable;
         e.f2C = a->a8;
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0025DEF0(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DC7D0;
+        e.vt = nMSGGAME_cRestoreBodyMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0xC;
 }
 #pragma pop
-#undef D_004DC7D0 /* merge_units */
+#undef nMSGGAME_cRestoreBodyMsg_vtable /* merge_units */
 static inline void merge_flush_func_0025DEF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025DEF0 */
@@ -95,7 +95,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_004F80A0;
+extern int nMSGGAME_cRestoreBodyMsg_m_uiMsgID;
 #if 0 /* merge_units */
 extern int cRestoreBodyMsg_RestoreBodyCallback();
 #endif /* merge_units */
@@ -107,7 +107,7 @@ unsigned char cRestoreBodyMsg_InitNet(void) {
     int busy;
     unsigned char r = 0;
     busy = NetRegisterMessageStart();
-    if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 && NetRegisterMessage(&D_004F80A0, 2, cRestoreBodyMsg_RestoreBodyCallback) == 0) {
+    if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 && NetRegisterMessage(&nMSGGAME_cRestoreBodyMsg_m_uiMsgID, 2, cRestoreBodyMsg_RestoreBodyCallback) == 0) {
         r = 1;
     }
     return r;
@@ -124,7 +124,7 @@ static inline void merge_flush_func_0025DFF0(void) {} /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x2C);
 
 /* Serializes a restore-body message into the network buffer. */
-DEFINE_MESSAGE_PACK_PRE(cRestoreBodyMsg_Pack, 12, D_004F80A0, PACK_PRE, PACK_BODY)
+DEFINE_MESSAGE_PACK_PRE(cRestoreBodyMsg_Pack, 12, nMSGGAME_cRestoreBodyMsg_m_uiMsgID, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0025E080(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0025E080 */
@@ -144,7 +144,7 @@ extern char D_004DFD80[];
 #endif /* merge_units */
 #define D_004DFD80 ((char*)&D_004DFD80) /* merge_units */
 
-extern char D_004DC7F0[];
+extern char nMSGGAME_cSwitchBodiesMsg_vtable[];
 }
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; };
@@ -166,7 +166,7 @@ extern "C" Msg2530* cSwitchBodiesMsg_Clone(Msg2530* src)
         p->f = src->f;
         p->g = src->g;
         p->h = src->h;
-        p->vtable = D_004DC7F0;
+        p->vtable = nMSGGAME_cSwitchBodiesMsg_vtable;
         p->v = src->v;
     }
     return p;

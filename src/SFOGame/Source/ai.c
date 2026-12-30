@@ -28,20 +28,20 @@ extern "C" void cSystem_IsDeliverable();
 extern "C" void cSystem_IsNetworked();
 extern "C" void cSystem_getSOBJClassId();
 extern "C" void cSystem_ScriptHandleMessage();
-extern void * const D_004D9810[];
+extern void * const cAISoundSystem_vtable[];
 void* cSystem_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* cAISoundSystem_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D9810);
+        self->vtable = ((char*)cAISoundSystem_vtable);
         cSystem_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004D9810[16] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystem_dtor, (void*)cAISoundSystem_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+void * const cAISoundSystem_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cAISoundSystem_dtor, (void*)cAISoundSystem_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00169A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -113,10 +113,10 @@ typedef struct TeamRel { unsigned char enemy : 1; unsigned char rest : 7; } Team
 typedef struct Team { TeamRel rel[16]; } Team;
 
 #if 0 /* merge_units */
-extern Team* D_004EE620;
+extern Team* cTeam_team;
 #endif /* merge_units */
-extern char D_004EE620 []; /* merge_units */
-#define D_004EE620 (*(Team **)&D_004EE620) /* merge_units */
+extern char cTeam_team []; /* merge_units */
+#define cTeam_team (*(Team **)&cTeam_team) /* merge_units */
 
 
 /* Script native: clears the enemy flag of the team toward all four players. */
@@ -126,14 +126,14 @@ int Script_TeamDelEnemyAllPlayers(ScriptArg* args)
     int team;
     teamArg[0] = args[0].i;
     team = *(int*)teamArg;
-    D_004EE620[team].rel[0].enemy = 0;
-    D_004EE620[team].rel[1].enemy = 0;
-    D_004EE620[team].rel[2].enemy = 0;
-    D_004EE620[team].rel[3].enemy = 0;
+    cTeam_team[team].rel[0].enemy = 0;
+    cTeam_team[team].rel[1].enemy = 0;
+    cTeam_team[team].rel[2].enemy = 0;
+    cTeam_team[team].rel[3].enemy = 0;
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_00169C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169C00 */
@@ -143,9 +143,9 @@ static inline void merge_flush_func_00169C00(void) {} /* merge_units */
 typedef union ScriptArg_00169CA0 { int i; float f; void* p; } ScriptArg_00169CA0;
 typedef struct Team_00169CA0 { unsigned char enemy0 : 1; unsigned char r0 : 7; unsigned char enemy1 : 1; unsigned char r1 : 7; unsigned char enemy2 : 1; unsigned char r2 : 7; unsigned char enemy3 : 1; unsigned char r3 : 7; char pad[12]; } Team_00169CA0;
 #if 0 /* merge_units */
-extern Team_00169CA0* D_004EE620;
+extern Team_00169CA0* cTeam_team;
 #endif /* merge_units */
-#define D_004EE620 (*(Team_00169CA0 **)&D_004EE620) /* merge_units */
+#define cTeam_team (*(Team_00169CA0 **)&cTeam_team) /* merge_units */
 
 
 
@@ -154,14 +154,14 @@ int Script_TeamSetEnemyAllPlayers(ScriptArg_00169CA0* args)
 {
     volatile int team = args[0].i;
     int t = team;
-    D_004EE620[t].enemy0 = 1;
-    D_004EE620[t].enemy1 = 1;
-    D_004EE620[t].enemy2 = 1;
-    D_004EE620[t].enemy3 = 1;
+    cTeam_team[t].enemy0 = 1;
+    cTeam_team[t].enemy1 = 1;
+    cTeam_team[t].enemy2 = 1;
+    cTeam_team[t].enemy3 = 1;
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_00169CA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169CA0 */
@@ -171,15 +171,15 @@ static inline void merge_flush_func_00169CA0(void) {} /* merge_units */
 #pragma global_optimizer off
 typedef struct Rel_00169D40 { unsigned char enemy : 1; unsigned char rest : 7; } Rel_00169D40;
 #if 0 /* merge_units */
-extern Rel_00169D40 (*D_004EE620)[16];
+extern Rel_00169D40 (*cTeam_team)[16];
 #endif /* merge_units */
-#define D_004EE620 (*(Rel_00169D40 (**)[16])&D_004EE620) /* merge_units */
+#define cTeam_team (*(Rel_00169D40 (**)[16])&cTeam_team) /* merge_units */
 
 static inline void SetAll_00169D40(int team, unsigned char v)
 {
     int j;
     for (j = 4; j < 16; j++)
-        D_004EE620[team][j].enemy = v;
+        cTeam_team[team][j].enemy = v;
 }
 int Script_TeamDelEnemyAllNpcs(int* args)
 {
@@ -188,7 +188,7 @@ int Script_TeamDelEnemyAllNpcs(int* args)
     SetAll_00169D40(*(int*)t, 0);
     return 0;
 }
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_00169D40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169D40 */
@@ -198,15 +198,15 @@ static inline void merge_flush_func_00169D40(void) {} /* merge_units */
 #pragma global_optimizer off
 typedef struct Rel_00169E50 { unsigned char enemy : 1; unsigned char rest : 7; } Rel_00169E50;
 #if 0 /* merge_units */
-extern Rel_00169E50 (*D_004EE620)[16];
+extern Rel_00169E50 (*cTeam_team)[16];
 #endif /* merge_units */
-#define D_004EE620 (*(Rel_00169E50 (**)[16])&D_004EE620) /* merge_units */
+#define cTeam_team (*(Rel_00169E50 (**)[16])&cTeam_team) /* merge_units */
 
 static inline void SetAll_00169E50(int team, unsigned char v)
 {
     int j;
     for (j = 4; j < 16; j++)
-        D_004EE620[team][j].enemy = v;
+        cTeam_team[team][j].enemy = v;
 }
 int Script_TeamSetEnemyAllNpcs(int* args)
 {
@@ -215,7 +215,7 @@ int Script_TeamSetEnemyAllNpcs(int* args)
     SetAll_00169E50(*(int*)t, 1);
     return 0;
 }
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_00169E50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169E50 */

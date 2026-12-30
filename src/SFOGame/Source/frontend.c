@@ -77,8 +77,8 @@ int cFrontendSystem_LoadSkeletons(...);
                                
 int CCI_Screen_ScreenInit(...);                       
 int cMotionManager_InitStatics(...);                                  
-extern unsigned char g_ProfileLockEnabled;
-extern int D_00543790;
+extern unsigned char cTimerDisable_m_bEnable;
+extern int gShadowMan;
 extern int D_00543794;
 }
 #pragma push
@@ -91,7 +91,7 @@ extern "C" void cFrontendSystem_Init(FrontEndScene* self) {
 
     cFrontendSystem_LoadSkeletons(self, self->archives);
     cMotionManager_InitStatics();
-    D_00543790 = 0;
+    gShadowMan = 0;
     D_00543794 = 0;
     GetMachine();
     {

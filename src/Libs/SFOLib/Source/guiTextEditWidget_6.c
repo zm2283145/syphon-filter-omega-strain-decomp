@@ -8,9 +8,9 @@
 /* merge_units: begin func_0041A8F0 */
 #pragma push /* merge_units */
 typedef struct V4_A8F0 { float x, y, z, w; } V4_A8F0;
-extern V4_A8F0 D_004BF1A0;
-extern V4_A8F0 D_004BF1B0;
-extern float D_004BF1C0;
+extern V4_A8F0 kCursorColorStart;
+extern V4_A8F0 kCursorColorEnd;
+extern float kCursorFlashPeriod;
 extern float D_00572100;
 extern V4_A8F0 D_005720E0;
 extern void GuiWidget_onAdvanceTime(void* self, float dt);
@@ -27,10 +27,10 @@ void GuiTextEditWidget_onAdvanceTime(void* self, float dt)
     float t;
     float m;
     GuiWidget_onAdvanceTime(self, dt);
-    m = Libc_Fmodf(D_00572100 += 33.333332f * dt, D_004BF1C0);
+    m = Libc_Fmodf(D_00572100 += 33.333332f * dt, kCursorFlashPeriod);
     D_00572100 = m;
-    t = Abs_A8F0(1.0f - 2.0f * m / D_004BF1C0);
-    Lerp(&D_005720E0, &D_004BF1A0, &D_004BF1B0, t);
+    t = Abs_A8F0(1.0f - 2.0f * m / kCursorFlashPeriod);
+    Lerp(&D_005720E0, &kCursorColorStart, &kCursorColorEnd, t);
 }
 #pragma pop /* merge_units */
 /* merge_units: end func_0041A8F0 */
@@ -203,7 +203,7 @@ void GuiTextEditWidget_onWake(Widget41A* self)
 
 
 
-extern void* const D_004E0A40[];         /* Unk41ADC0 vtable */
+extern void* const GuiTextEditWidget_vtable[];         /* Unk41ADC0 vtable */
 extern Unk41ADC0* GuiTextWidget_ctor(Unk41ADC0*);
 
 /* Constructor: runs the parent constructor, then sets flag bit 7. */
@@ -211,7 +211,7 @@ Unk41ADC0* GuiTextEditWidget_ctor_2(Unk41ADC0* self) {
     unsigned int flags;
 
     GuiTextWidget_ctor(self);
-    self->vtable = ((char*)D_004E0A40);
+    self->vtable = ((char*)GuiTextEditWidget_vtable);
     flags = self->flags; /* zero-extended load keeps the match */
     self->flags = flags | 128;
     self->unk80 = 0;

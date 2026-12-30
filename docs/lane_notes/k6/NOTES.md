@@ -55,7 +55,7 @@ MW nop quirk: block after b+delay is 8-aligned, so stray nop diffs are consequen
 - Phantom a0 regions: 0x24C-0x2BC (right after the GetMtx struct-return jalr, retptr passed in a0), 0x464-0x4A0
   (chk), and the empty nez s0 (if(!vis)) delay slot at 0x630 (retail does not hoist lui a0 although a0 is dead
   at the target 0x758 / join 0x800).
-- fc_a.c (19): oid* mgr = g_TargetVisMgr; declared before chk and passed as the a0 arg makes chk colour a1 like
+- fc_a.c (19): oid* mgr = gTargetManager; declared before chk and passed as the a0 arg makes chk colour a1 like
   retail (so retail has an a0-coalesced value live across the region), but our lui/addiu then sits at the def.
 - No gain: member-function form (sw153r), const/after-chk/ternary/vis=true forms (sw153s/u), dir forms (sw153t),
   uninitialised mgr assigned in a separate if (chk) (sw153v: goes to an s-reg, 48), ~Mtx() {} (64, size fixed).
@@ -124,7 +124,7 @@ MW nop quirk: block after b+delay is 8-aligned, so stray nop diffs are consequen
   id) and colour first.
 - 22CB10 24 -> 8 (work\best_22CB10.c): (1) site-1 Insert hint as comma expr `Insert(it1, map, (end1 = self->end, &end1), Key(..))`
   puts &end1 (a2) before a0 like retail (18); (2) site 2 `{ void* en = self->end; e->pending = 1; Insert(it2, map, (end2 = en, &end2), ..) }`
-  fixes v0/v1 + sw order (12); (3) `{ void* vt = D_004D91C0; HS2* hs = &mr.res.s; mr.vt = vt; hs->Touch(); }` fixes the
+  fixes v0/v1 + sw order (12); (3) `{ void* vt = cLosResultReadyMessage_vtable; HS2* hs = &mr.res.s; mr.vt = vt; hs->Touch(); }` fixes the
   vt/0x170 colouring (8). Remaining: Event_Construct a0/a1 order at 0x2A8 (site 1 only) and site-1 pending=1 / b5C=2
   constant placement (retail: 1 early in v1, sb pending last; 2 materialised late). No gain from: pending position sweep,
   pending=force, bool/signed pending, __restrict e, direct ma. stores, b5C position, local temps (block-scope decls add +8 size),
@@ -278,7 +278,7 @@ MW nop quirk: block after b+delay is 8-aligned, so stray nop diffs are consequen
   Remaining 12 words:
   (a) 0x28C `(GetPos()-GetPos()).GetNormalized()` copy chain 1C0->520->200: retail colours copy-1 dest a0 (early) and copy-2 dest v1 (late); mine reversed.
       friend `operator-(const V&,const V&)` (v_s2) gets the order right but swaps a0/v1 through the whole sub+copy (15). Tried: GetNormalized forms n1-n7/c4-c7, V copy-ctor forms c1-c3, Sub helper s1/s3, VU0Subtract operand reorder f1/f5, p in friend f2/f3 — none better.
-  (b) 0xF18 sound msg: mine CSEs &msg (sp+0x630) into s0, retail rematerialises `addiu a0,sp,0x630` 3x. (c) 0xF90 retail has an extra nop before g_IsMultiplayer check.
+  (b) 0xF18 sound msg: mine CSEs &msg (sp+0x630) into s0, retail rematerialises `addiu a0,sp,0x630` 3x. (c) 0xF90 retail has an extra nop before cDME_m_bIsMultiplayer check.
   Next idea: friend operator- + swapping the VU0Subtract asm operand roles only for vecOut/vecIn0; for (b)/(c) try putting the sound block in its own `{}`/if scope or making cPlaySoundMsg ctor/QueueMessage take refs via a non-inline wrapper.
 - 00180580 QuaternionLERP UpdateVelocity: 17 (work\sq_a.c), unchanged. 00405660 Monster_ctor: 21 (work\base_405660.c), unchanged.
   003DDFC0 cScriptInterpreter_execute: 52 (work\best_3DDFC0.c, DD_RWIN=8), unchanged.

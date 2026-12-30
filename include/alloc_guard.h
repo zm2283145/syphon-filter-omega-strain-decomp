@@ -22,7 +22,7 @@
 #ifdef __cplusplus
 
 extern "C" {
-extern unsigned char g_ProfileLockEnabled; /* allocator locking enabled */
+extern unsigned char cTimerDisable_m_bEnable; /* allocator locking enabled */
 extern int g_ProfileLockDepth;           /* allocator lock depth */
 void Alloc_Lock(int id);
 void EnableIntc(int id);
@@ -32,12 +32,12 @@ void EnableIntc(int id);
 
 struct AllocGuard {
     AllocGuard() {
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
     }
     /* order matters: weak first, then the section */
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AllocGuard() {
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
     }
 };

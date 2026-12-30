@@ -109,7 +109,7 @@ extern "C" void _cdeque_deleter_int_1_reserve(DqBuf* self, unsigned int n)
     if ((self->cap == 0 ? 0 : self->cap - 1) < n) {
         int* nd;
         if (MaxSize() < n) {
-            Libc_Fprintf(D_00489738->stream, "cdeque::reserve length error");
+            Libc_Fprintf(_impure_ptr->stream, "cdeque::reserve length error");
             Libc_Abort();
         }
         nd = (int*)TStr_Alloc((n + 1) * 4, D_0049AE50, 0x5C);
@@ -138,9 +138,9 @@ extern void Libc_Fprintf(int, const char*);
 
 extern void Libc_Abort(void);
 #if 0 /* merge_units */
-extern char* D_00489738;
+extern char* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(char **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(char **)&_impure_ptr) /* merge_units */
 
 
 
@@ -149,7 +149,7 @@ unsigned int _cdeque_deleter_common_int_suggest_new_cap(Deq* self, unsigned int 
     unsigned int m = MaxSize();
     unsigned int c;
     if (m < n) {
-        Libc_Fprintf(*(int*)(D_00489738 + 0xC), "cdeque max_size error");
+        Libc_Fprintf(*(int*)(_impure_ptr + 0xC), "cdeque max_size error");
         Libc_Abort();
     }
     c = self->cap ? self->cap - 1 : 1;
@@ -160,7 +160,7 @@ unsigned int _cdeque_deleter_common_int_suggest_new_cap(Deq* self, unsigned int 
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef Libc_Fprintf /* merge_units */
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 static inline void merge_flush_func_003BA0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BA0C0 */
@@ -603,7 +603,7 @@ struct SkelSA {
     char pad[0xBC];
     XfSA* xf;
 };
-extern "C" char g_IdentityMatrix[];
+extern "C" char cMatrix_sUnitMatrix[];
 extern "C" void cBone_SetParent(SkelSA* n, void* parent)
 {
     XfSA* xf;
@@ -614,7 +614,7 @@ extern "C" void cBone_SetParent(SkelSA* n, void* parent)
     Vec4SA v(xf->pos.x, xf->pos.y, xf->pos.z);
     v.w = 1.0f;
     n->SetPos(&v);
-    n->SetName(g_IdentityMatrix);
+    n->SetName(cMatrix_sUnitMatrix);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003BA760(void) {} /* merge_units */
@@ -708,7 +708,7 @@ static inline void merge_flush_func_003BA840(void) {} /* merge_units */
 struct Obj3BA9A0 { VPAD16(a) VPAD1(b) virtual void Clear(int f); virtual void s18(); virtual void Remove(void* e, int f);
     char pad[0xA0]; char mA4[0xC]; };
 extern "C" {
-extern char D_004DF640[];
+extern char cXformNode_vtable[];
 #if 0 /* merge_units */
 int cArray_cXformNodePtr_Empty(void* l);
 #endif /* merge_units */
@@ -731,7 +731,7 @@ static inline bool Empty3BA9A0(void* l) { return cArray_cXformNodePtr_Empty(l); 
 static inline void Base3BA9A0(Obj3BA9A0* self)
 {
     if (self) {
-        *(void**)self = D_004DF640;
+        *(void**)self = cXformNode_vtable;
         self->Clear(1);
         while (!Empty3BA9A0(self->mA4)) self->Remove(*cArray_cXformNodePtr_Back(self->mA4), 1);
         cArray_cXformNodePtr_dtor(self->mA4, -1);

@@ -95,7 +95,7 @@ typedef struct GuiWidget {
     struct GuiWidget* self;         /* 0x44 */
 } GuiWidget;
 
-/* Intermediate widget class with table D_004E1220 (0x4C bytes). */
+/* Intermediate widget class with table GuiSaveAgentWidget_vtable (0x4C bytes). */
 typedef struct GuiItem {
     GuiWidget base;                 /* 0x00 */
     int unk48;                      /* 0x48: -2 after construction */
@@ -132,7 +132,7 @@ typedef struct GuiScreen {
     int screenId;                   /* 0x84 */
 } GuiScreen;
 
-/* Menu screen base built by GuiMissionLobbyScreen_ctor (table D_004DE8A0), >= 0x110 bytes. */
+/* Menu screen base built by GuiMissionLobbyScreen_ctor (table GuiMissionLobbyScreen_vtable), >= 0x110 bytes. */
 typedef struct GuiMenuScreen {
     GuiScreen base;                 /* 0x00 */
     int unk88;                      /* 0x88 */
@@ -199,7 +199,7 @@ typedef struct GuiMissionSetup {
     unsigned char unkF8;            /* 0xF8 */
 } GuiMissionSetup;
 
-/* GuiOnlineOptions screen (table D_004DDAF0). */
+/* GuiOnlineOptions screen (table GuiOnlineOptions_vtable). */
 typedef struct GuiOnlineOptions {
     GuiScreen base;                 /* 0x00 */
     int unk88;                      /* 0x88 */
@@ -211,7 +211,7 @@ typedef struct GuiOnlineOptions {
     GuiSlot slot;                   /* 0xA0 */
 } GuiOnlineOptions;
 
-/* GuiNetJoinMission (table D_004DDA50) and GuiNetContacts (table D_004DDC20). */
+/* GuiNetJoinMission (table GuiNetJoinMission_vtable) and GuiNetContacts (table GuiNetContacts_vtable). */
 typedef struct GuiNetListScreen {
     GuiMenuScreen base;             /* 0x000 */
     int unk160;                     /* 0x160 */
@@ -232,7 +232,7 @@ typedef struct GuiNetAgencyCell {
     int unk17C;                     /* 0x17C */
 } GuiNetAgencyCell;
 
-/* GuiSaveAgentWidget (table D_004DD460, base table D_004E1220). */
+/* GuiSaveAgentWidget (table GuiAgentDirectoryWidget_vtable, base table GuiSaveAgentWidget_vtable). */
 typedef struct GuiSaveAgentWidget {
     GuiItem base;                   /* 0x00 */
     char pad4C[0x78 - 0x4C];
@@ -240,13 +240,13 @@ typedef struct GuiSaveAgentWidget {
     unsigned char unk7C;            /* 0x7C: constructor argument */
 } GuiSaveAgentWidget;
 
-/* GuiOnlineOfflineSelect (table D_004DD6B0). */
+/* GuiOnlineOfflineSelect (table GuiOnlineOfflineSelect_vtable). */
 typedef struct GuiOnlineOfflineSelect {
     GuiWidget base;                 /* 0x00 */
     unsigned char unk48;            /* 0x48 */
 } GuiOnlineOfflineSelect;
 
-/* GuiMessageBox (table D_004DD9D0). */
+/* GuiMessageBox (table GuiMessageBox_vtable). */
 typedef struct GuiMessageBox {
     GuiWidget base;                 /* 0x00 */
     int unk48;                      /* 0x48 */
@@ -273,19 +273,19 @@ typedef struct GuiMessageBox {
     int unk90;                      /* 0x90 */
 } GuiMessageBox;
 
-/* GuiQuickChat (table D_004DDE60). */
+/* GuiQuickChat (table GuiQuickChat_vtable). */
 typedef struct GuiQuickChat {
     GuiWidget base;                 /* 0x00 */
     int unk48;                      /* 0x48 */
 } GuiQuickChat;
 
-/* GuiCharacterDisplay (table D_004DE670). */
+/* GuiCharacterDisplay (table GuiCharacterDisplay_vtable). */
 typedef struct GuiCharacterDisplay {
     GuiWidget base;                 /* 0x00 */
     void (*onDestroy)(void);        /* 0x48: called by GuiCharacterDisplay_onRender when set */
 } GuiCharacterDisplay;
 
-/* GuiMissionList (table D_004DDB80); derives from the widget built by GuiArrayWidget_ctor. */
+/* GuiMissionList (table GuiMissionList_vtable); derives from the widget built by GuiArrayWidget_ctor. */
 typedef struct GuiMissionListObj {
     GuiWidget base;                 /* 0x00 */
     char pad48[0x58 - 0x48];

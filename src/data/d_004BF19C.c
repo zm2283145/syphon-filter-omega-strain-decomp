@@ -2,7 +2,7 @@
 
 int D_004BF19C[1] = { 0 };
 
-float D_004BF1A0[1] = { 0.0f };
+float kCursorColorStart[1] = { 0.0f };
 
 float D_004BF1A4[1] = { 0.0f };
 
@@ -10,7 +10,7 @@ float D_004BF1A8[1] = { 0.0f };
 
 float D_004BF1AC[1] = { 0.0f };
 
-float D_004BF1B0[1] = { 0.0f };
+float kCursorColorEnd[1] = { 0.0f };
 
 float D_004BF1B4[1] = { 0.0f };
 
@@ -18,4 +18,4 @@ float D_004BF1B8[1] = { 0.0f };
 
 float D_004BF1BC[1] = { 0.0f };
 
-float D_004BF1C0[4] = { 500.0f, 0.0f, 0.0f, 0.0f };
+float kCursorFlashPeriod[4] = { 500.0f, 0.0f, 0.0f, 0.0f };

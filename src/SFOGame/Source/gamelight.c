@@ -110,16 +110,16 @@ extern "C" void cGOBJ_NetActivate();
 extern "C" void cGOBJ_Render();
 extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
-extern void * const D_004D9F50[];
-extern "C" char D_004DA1D0[];
+extern void * const cGameSceneLight_vtable[];
+extern "C" char cGameLight_vtable[];
 typedef struct S_00178EF0 { void* vt; char pad[0x5C]; VDel* x60; } S_00178EF0;
 /* Deleting destructor for cGameSceneLight: runs the cGOBJ destructor, optionally frees. */
 extern "C" S_00178EF0* cGameSceneLight_dtor(S_00178EF0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)((char*)D_004D9F50));
+        self->vt = ((char*)((char*)cGameSceneLight_vtable));
         if (self) {
-            self->vt = D_004DA1D0;
+            self->vt = cGameLight_vtable;
             if (self->x60) {
                 delete self->x60;
                 self->x60 = 0;
@@ -131,7 +131,7 @@ extern "C" S_00178EF0* cGameSceneLight_dtor(S_00178EF0* self, short flag)
     }
     return self;
 }
-void * const D_004D9F50[72] = { (void*)0x0, (void*)0x0, (void*)cGameSceneLight_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameSceneLight_getSOBJClassId, (void*)cGameSceneLight_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGameLight_Init, (void*)cGameLight_Load, (void*)cGameLight_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGameLight_Activate, (void*)cGameLight_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cGameLight_TurnOn, (void*)cGameLight_TurnOff, (void*)0x0, (void*)0x0 };
+void * const cGameSceneLight_vtable[72] = { (void*)0x0, (void*)0x0, (void*)cGameSceneLight_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameSceneLight_getSOBJClassId, (void*)cGameSceneLight_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGameLight_Init, (void*)cGameLight_Load, (void*)cGameLight_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGameLight_Activate, (void*)cGameLight_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)cGameLight_TurnOn, (void*)cGameLight_TurnOff, (void*)0x0, (void*)0x0 };
 #undef cGameSceneLight_getSOBJClassId /* merge_units */
 static inline void merge_flush_func_00178EF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -214,26 +214,26 @@ static inline void merge_flush_func_00178FD0(void) {}
  */
 
 
-extern int D_004EE8D8;   /* cGameDirectionalLight class type id */
-extern int D_004EE8E0;   /* cGameDirectionalLight script type */
-extern int D_004EE898;   /* cGameLight class type id (parent) */
-extern char D_00555070[];
+extern int cGameDirectionalLight_SOBJ_classId;   /* cGameDirectionalLight class type id */
+extern int cGameDirectionalLight_SOBJClassId;   /* cGameDirectionalLight script type */
+extern int cGameLight_SOBJ_classId;   /* cGameLight class type id (parent) */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern void cScriptBase_declareParent(int type, int parentType);
 
 /* Registers the cGameDirectionalLight script type under its parent type. */
 void cGameDirectionalLight_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004EE8E0, D_004EE898);
+    cScriptBase_declareParent(cGameDirectionalLight_SOBJClassId, cGameLight_SOBJ_classId);
 }
 
 /* Returns the cGameDirectionalLight script class id. */
 int cGameDirectionalLight_getSOBJClassId(void) {
-    return D_004EE8D8;
+    return cGameDirectionalLight_SOBJ_classId;
 }
 
 /* Forwards a script message to the script interpreter as an event. */
 int cGameDirectionalLight_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00179000(void) {}
@@ -316,22 +316,22 @@ static inline void merge_flush_func_00179080(void) {}
  */
 
 
-extern int D_004EE8B8;   /* cGameSceneLight class type id */
-extern int D_004EE8C0;   /* cGameSceneLight script type */
+extern int cGameSceneLight_SOBJ_classId;   /* cGameSceneLight class type id */
+extern int cGameSceneLight_SOBJClassId;   /* cGameSceneLight script type */
 
 /* Registers the cGameSceneLight script type under its parent type. */
 void cGameSceneLight_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004EE8C0, D_004EE898);
+    cScriptBase_declareParent(cGameSceneLight_SOBJClassId, cGameLight_SOBJ_classId);
 }
 
 /* Returns the cGameSceneLight script class id. */
 int cGameSceneLight_getSOBJClassId(void) {
-    return D_004EE8B8;
+    return cGameSceneLight_SOBJ_classId;
 }
 
 /* Forwards a script message to the script interpreter as an event. */
 int cGameSceneLight_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001790B0(void) {}
@@ -414,24 +414,24 @@ static inline void merge_flush_func_00179130(void) {}
  */
 
 
-extern int D_004EE8A0;   /* cGameLight script type */
+extern int cGameLight_SOBJClassId;   /* cGameLight script type */
 extern int* cGOBJ_SOBJ_getClassId(void);
 
 /* Registers the cGameLight script type under its parent type. */
 void cGameLight_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_004EE8A0, *parent);
+    cScriptBase_declareParent(cGameLight_SOBJClassId, *parent);
 }
 
 /* Returns the cGameLight script class id. */
 int cGameLight_getSOBJClassId(void) {
-    return D_004EE898;
+    return cGameLight_SOBJ_classId;
 }
 
 /* Forwards a script message to the script interpreter as an event. */
 int cGameLight_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00179160(void) {}
@@ -555,17 +555,17 @@ struct Id { int v; };
 struct GLight { void* vt; char pad4[8]; Id id; char pad10[0x60 - 0x10]; GLt* light; unsigned char on; };
 extern "C" {
 #if 0 /* merge_units */
-extern char D_004DA1D0[];
+extern char cGameLight_vtable[];
 #endif /* merge_units */
-#define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
+#define cGameLight_vtable ((char*)&cGameLight_vtable) /* merge_units */
 
 
 
 
-extern char D_004DA0B0[];
-extern char D_004DA070[];
-extern char g_LightMgr[];
-extern void* D_004EE890;
+extern char cGameDirectionalLight_vtable[];
+extern char cParallelLight_vtable[];
+extern char gLightMan[];
+extern void* cGameLight_mSubclassId;
 #if 0 /* merge_units */
 void cGOBJ_ctor(GLight* obj, int* id, int kind, void* type);
 #endif /* merge_units */
@@ -606,7 +606,7 @@ static inline GLt* MakeDir(GLt* p0, LRec& rec, V3& col, V4& dir, V4& tmp)
     c = rec.dir.z; b = rec.dir.y; a = rec.dir.x;
     col.z = z; col.y = y; col.x = x; dir.z = c; dir.y = b; dir.x = a; dir.w = 0.0f;
     cLightSrc_ctor_eLightSrcTypes_tRGBAR(p, 2, tRGBA_ctor_tRGBR_float(&tmp, &col, 0.0f));
-    *(void**)((char*)p + 4) = D_004DA070;
+    *(void**)((char*)p + 4) = cParallelLight_vtable;
     cVector_ctor_cVectorR((char*)p + 0x40, &dir);
     return p;
 }
@@ -625,11 +625,11 @@ GLight* cGameDirectionalLight_ctor(GLight* obj, LReader* r)
     int hi, lo;
     unsigned char en;
     gid = -1;
-    cGOBJ_ctor(obj, &gid, 6, &D_004EE890);
-    obj->vt = D_004DA1D0;
+    cGOBJ_ctor(obj, &gid, 6, &cGameLight_mSubclassId);
+    obj->vt = cGameLight_vtable;
     obj->light = 0;
     obj->on = 1;
-    obj->vt = D_004DA0B0;
+    obj->vt = cGameDirectionalLight_vtable;
     hi = Read(r);
     lo = Read(r);
     QCopy(&rec, r->cur, 28);
@@ -639,7 +639,7 @@ GLight* cGameDirectionalLight_ctor(GLight* obj, LReader* r)
     Align(r);
     ReadFloat(r, &k);
     {
-        GLt* l = cLightMan_AddLight(g_LightMgr, 2);
+        GLt* l = cLightMan_AddLight(gLightMan, 2);
         if (l) l = MakeDir(l, rec, col, dir, tmp);
         obj->light = l;
     }
@@ -651,7 +651,7 @@ GLight* cGameDirectionalLight_ctor(GLight* obj, LReader* r)
     return obj;
 }
 #pragma pop
-#undef D_004DA1D0 /* merge_units */
+#undef cGameLight_vtable /* merge_units */
 #undef cGOBJ_ctor /* merge_units */
 #undef cLightMan_AddLight /* merge_units */
 static inline void merge_flush_func_00179240(void) {} /* merge_units */
@@ -740,8 +740,8 @@ struct DirLight {
     V4c dir;
 };
 extern "C" {
-extern char D_004D9240[];
-extern char D_004D9280[];
+extern char cLightSrc_vtable[];
+extern char cSpecFx_vtable[];
 extern signed char D_0048A150;
 }
 /* Constructs a light source with a colour and position and caches the inverse squared colour length. */
@@ -749,10 +749,10 @@ extern "C" DirLight* cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(DirLight
 {
     V4c v;
     float x, y, z, w;
-    l->vt = D_004D9280;
+    l->vt = cSpecFx_vtable;
     l->f0 = D_0048A150;
     l->f1 = 0;
-    l->vt = D_004D9240;
+    l->vt = cLightSrc_vtable;
     l->fC = 0;
     l->f1C = 0;
     l->f1D = b;
@@ -827,9 +827,9 @@ struct LRec_00179620 { int kind; V3 pos; V3 col; float inner; float outer; };
 struct GLight_00179620 { void* vt; char pad4[8]; Id id; char pad10[0x60 - 0x10]; PLt* light; unsigned char on; };
 extern "C" {
 #if 0 /* merge_units */
-extern void* const D_004D9F50[];
+extern void* const cGameSceneLight_vtable[];
 #endif /* merge_units */
-#define D_004D9F50 ((char*)&D_004D9F50) /* merge_units */
+#define cGameSceneLight_vtable ((char*)&cGameSceneLight_vtable) /* merge_units */
 
 
 
@@ -936,11 +936,11 @@ GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r)
     float outer, inner, k;
     unsigned char en, f8, f10;
     gid = -1;
-    cGOBJ_ctor(obj, &gid, 6, &D_004EE890);
-    obj->vt = D_004DA1D0;
+    cGOBJ_ctor(obj, &gid, 6, &cGameLight_mSubclassId);
+    obj->vt = cGameLight_vtable;
     obj->light = 0;
     obj->on = 1;
-    obj->vt = ((char*)D_004D9F50);
+    obj->vt = ((char*)cGameSceneLight_vtable);
     f8 = 0;
     f10 = 0;
     v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 0.0f;
@@ -968,7 +968,7 @@ GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r)
     obj->id.v = id;
     {
         PLt* l;
-        PLt* a = cLightMan_AddLight(g_LightMgr, 0x10);
+        PLt* a = cLightMan_AddLight(gLightMan, 0x10);
         if (a) a = MakePoint(a, rec, col, pos, tmp, id);
         l = a;
         if (l) {
@@ -987,7 +987,7 @@ GLight_00179620* cGameSceneLight_ctor(GLight_00179620* obj, LReader* r)
     return obj;
 }
 #pragma pop
-#undef D_004D9F50 /* merge_units */
+#undef cGameSceneLight_vtable /* merge_units */
 #undef cGOBJ_ctor /* merge_units */
 #undef cLightMan_AddLight /* merge_units */
 #undef cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint /* merge_units */
@@ -1155,9 +1155,9 @@ typedef struct E4Light {
     E4Del* m60;
 } E4Light;
 #if 0 /* merge_units */
-extern char D_004DA1D0[];
+extern char cGameLight_vtable[];
 #endif /* merge_units */
-#define D_004DA1D0 ((char*)&D_004DA1D0) /* merge_units */
+#define cGameLight_vtable ((char*)&cGameLight_vtable) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" void* cGOBJ_dtor(void* p, short flag);
@@ -1168,7 +1168,7 @@ extern "C" void* cGOBJ_dtor(void* p, short flag);
 extern "C" E4Light* cGameLight_dtor(E4Light* p, short flag)
 {
     if (p != 0) {
-        p->vt = D_004DA1D0;
+        p->vt = cGameLight_vtable;
         if (p->m60) {
             delete p->m60;
             p->m60 = 0;
@@ -1182,7 +1182,7 @@ extern "C" E4Light* cGameLight_dtor(E4Light* p, short flag)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00179C20(void) {}
-#undef D_004DA1D0 /* merge_units */
+#undef cGameLight_vtable /* merge_units */
 #undef cGOBJ_dtor /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179C20 */
@@ -1195,19 +1195,19 @@ typedef void (*LightFn_e1)(Light_e1*);
 class LightV_e1 { public: int pad; virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void Disable(); };
 struct Light_e1 { int pad; LightFn_e1* vt; int id; };
 #if 0 /* merge_units */
-extern LightFn_e1 D_004DA070[];
+extern LightFn_e1 cParallelLight_vtable[];
 #endif /* merge_units */
-#define D_004DA070 ((LightFn_e1*)&D_004DA070) /* merge_units */
+#define cParallelLight_vtable ((LightFn_e1*)&cParallelLight_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern LightFn_e1 D_004D9240[];
+extern LightFn_e1 cLightSrc_vtable[];
 #endif /* merge_units */
-#define D_004D9240 ((LightFn_e1*)&D_004D9240) /* merge_units */
+#define cLightSrc_vtable ((LightFn_e1*)&cLightSrc_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern LightFn_e1 D_004D9280[];
+extern LightFn_e1 cSpecFx_vtable[];
 #endif /* merge_units */
-#define D_004D9280 ((LightFn_e1*)&D_004D9280) /* merge_units */
+#define cSpecFx_vtable ((LightFn_e1*)&cSpecFx_vtable) /* merge_units */
 
 #if 0 /* merge_units */
 extern char g_LevelLightsDirty;
@@ -1219,27 +1219,27 @@ extern "C" void cLightMan_RemoveLight(void*, Light_e1*);
 extern "C" Light_e1* cParallelLight_dtor(Light_e1* self, short reg)
 {
     if (self != 0) {
-        self->vt = D_004DA070;
+        self->vt = cParallelLight_vtable;
         if (self != 0) {
-            self->vt = D_004D9240;
+            self->vt = cLightSrc_vtable;
             self->id = -1;
             ((LightV_e1*)self)->Disable();
             g_LevelLightsDirty = 1;
             if (self != 0) {
-                self->vt = D_004D9280;
+                self->vt = cSpecFx_vtable;
             }
         }
         if (reg > 0) {
-            cLightMan_RemoveLight(g_LightMgr, self);
+            cLightMan_RemoveLight(gLightMan, self);
         }
     }
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00179CC0(void) {}
-#undef D_004DA070 /* merge_units */
-#undef D_004D9240 /* merge_units */
-#undef D_004D9280 /* merge_units */
+#undef cParallelLight_vtable /* merge_units */
+#undef cLightSrc_vtable /* merge_units */
+#undef cSpecFx_vtable /* merge_units */
 #undef g_LevelLightsDirty /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179CC0 */
@@ -1249,9 +1249,9 @@ static inline void merge_flush_func_00179CC0(void) {}
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DA0B0[];
+extern "C" char cGameDirectionalLight_vtable[];
 #endif /* merge_units */
-#define D_004DA0B0 ((char*)&D_004DA0B0) /* merge_units */
+#define cGameDirectionalLight_vtable ((char*)&cGameDirectionalLight_vtable) /* merge_units */
 
 
 typedef struct S_00179D70 { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
@@ -1259,9 +1259,9 @@ typedef struct S_00179D70 { void* vt; char pad[0x5C]; VDel* x60; } S_00179D70;
 extern "C" S_00179D70* cGameDirectionalLight_dtor(S_00179D70* self, short flag)
 {
     if (self) {
-        self->vt = D_004DA0B0;
+        self->vt = cGameDirectionalLight_vtable;
         if (self) {
-            self->vt = D_004DA1D0;
+            self->vt = cGameLight_vtable;
             if (self->x60) {
                 delete self->x60;
                 self->x60 = 0;
@@ -1275,6 +1275,6 @@ extern "C" S_00179D70* cGameDirectionalLight_dtor(S_00179D70* self, short flag)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00179D70(void) {}
-#undef D_004DA0B0 /* merge_units */
+#undef cGameDirectionalLight_vtable /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00179D70 */

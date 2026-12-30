@@ -21,7 +21,7 @@ typedef struct Obj6040 { char pad[0x50]; Ent6040 ent[1]; } Obj6040;
 
 typedef union Key5E10 { __int128 q; char s[16]; } Key5E10;
 
-extern __int128 D_005716E0;
+extern __int128 nulls;
 extern char* strchr(const char*, int);
 extern void strCpyPad(char* dst, int n, char* src);
 static inline int k5e10eq(__int128 a, __int128 b) {
@@ -41,7 +41,7 @@ static inline void k5e10clear(__int128* keys, int n, __int128 key) {
         p = keys;
         do {
             if (k5e10eq(key, *p)) {
-                keys[j] = D_005716E0;
+                keys[j] = nulls;
                 return;
             }
             j++;
@@ -252,7 +252,7 @@ typedef struct PartCache {
     char recs[0x300][2][0x10];
     __int128 ckeys[0x300];
 } PartCache;
-extern PartCache g_AgentPartCache;
+extern PartCache monster;
 int SKL_FindSex(void* app);
 static inline signed char ToneOf(KOut* out)
 {
@@ -287,11 +287,11 @@ int SKL_AddBlankParts(KOut* out, int n)
         v = kfrom(50);
     if (mode == 0)
         v = kfrom(49);
-    for (i = 0; i < g_AgentPartCache.mcount; i++) {
-        if (kmeqE(g_AgentPartCache.none, g_AgentPartCache.mkeys[i], g_AgentPartCache.TYPE_MASK) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[i], v)) {
+    for (i = 0; i < monster.mcount; i++) {
+        if (kmeqE(monster.none, monster.mkeys[i], monster.TYPE_MASK) && !kmeq(monster.m30, monster.mkeys[i], v)) {
             found = 0;
             for (j = 0; j < n; j++) {
-                if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.mkeys[i], out[j + 2].a)) {
+                if (kmeq2(monster.NAMEL_MASK, monster.mkeys[i], out[j + 2].a)) {
                     found = 1;
                     break;
                 }
@@ -301,26 +301,26 @@ int SKL_AddBlankParts(KOut* out, int n)
                 out[n + 3].a = out[n + 2].a;
                 out[n + 4].key = out[n + 3].key;
                 out[n + 3].key = out[n + 2].key;
-                out[n + 2].key = g_AgentPartCache.mkeys[i];
-                out[n + 2].a = g_AgentPartCache.mkeys[i];
+                out[n + 2].key = monster.mkeys[i];
+                out[n + 2].a = monster.mkeys[i];
                 n++;
             }
         }
     }
-    for (k = 0; k < g_AgentPartCache.ccount; k++) {
-        if (kmeqE(g_AgentPartCache.none, g_AgentPartCache.ckeys[k], g_AgentPartCache.TYPE_MASK) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.ckeys[k], v)) {
+    for (k = 0; k < monster.ccount; k++) {
+        if (kmeqE(monster.none, monster.ckeys[k], monster.TYPE_MASK) && !kmeq(monster.m30, monster.ckeys[k], v)) {
             found2 = 0;
             idx = 0;
             for (j2 = 0; j2 < n; j2++) {
-                if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.ckeys[k], out[j2 + 2].a)) {
+                if (kmeq2(monster.NAMEL_MASK, monster.ckeys[k], out[j2 + 2].a)) {
                     found2 = 1;
                     break;
                 }
             }
             if (!found2) {
                 found2 = 1;
-                for (m = 0; m < g_AgentPartCache.mcount; m++) {
-                    if (kmeq2(g_AgentPartCache.NAMEL_MASK, g_AgentPartCache.ckeys[k], g_AgentPartCache.mkeys[m]) && !kmeq(g_AgentPartCache.m30, g_AgentPartCache.mkeys[m], v)) {
+                for (m = 0; m < monster.mcount; m++) {
+                    if (kmeq2(monster.NAMEL_MASK, monster.ckeys[k], monster.mkeys[m]) && !kmeq(monster.m30, monster.mkeys[m], v)) {
                         idx = m;
                         found2 = 0;
                         break;
@@ -332,8 +332,8 @@ int SKL_AddBlankParts(KOut* out, int n)
                 out[n + 3].a = out[n + 2].a;
                 out[n + 4].key = out[n + 3].key;
                 out[n + 3].key = out[n + 2].key;
-                out[n + 2].key = g_AgentPartCache.ckeys[k];
-                out[n + 2].a = g_AgentPartCache.mkeys[idx];
+                out[n + 2].key = monster.ckeys[k];
+                out[n + 2].a = monster.mkeys[idx];
                 n++;
             }
         }
@@ -518,7 +518,7 @@ typedef struct SKL {
 } SKL;
 typedef struct SKLKey { char s[32]; } SKLKey;
 typedef struct SKLRegistry { SKLKey* keys; SKL* packs; int count; } SKLRegistry;
-extern SKLRegistry D_0055D4F8;
+extern SKLRegistry masterSKLs;
 #if 0 /* merge_units */
 int SKL_FindSex(SKL* s);
 #endif /* merge_units */
@@ -599,31 +599,31 @@ int SKL_AddAccessorySKL(SKL* self, int identity, int manAttribsCount, char* SKLN
     int found;
     SKL* pack;
 
-    if (D_0055D4F8.count == 0)
+    if (masterSKLs.count == 0)
         return 0;
     SKL_FindSex(self);
     coreLen = strlen(SKLName);
-    for (start = 0; start < D_0055D4F8.count; start++) {
-        if (Libc_Strncmp(SKLName, D_0055D4F8.keys[start].s, coreLen) == 0)
+    for (start = 0; start < masterSKLs.count; start++) {
+        if (Libc_Strncmp(SKLName, masterSKLs.keys[start].s, coreLen) == 0)
             break;
     }
-    if (start == D_0055D4F8.count)
+    if (start == masterSKLs.count)
         return 0;
-    for (end = start + 1; end < D_0055D4F8.count; end++) {
-        if (Libc_Strncmp(SKLName, D_0055D4F8.keys[end].s, coreLen) != 0)
+    for (end = start + 1; end < masterSKLs.count; end++) {
+        if (Libc_Strncmp(SKLName, masterSKLs.keys[end].s, coreLen) != 0)
             break;
     }
     choices = end - start;
     if (choices == 1)
         return 0;
     identity = start + identity % choices;
-    pack = &D_0055D4F8.packs[identity];
+    pack = &masterSKLs.packs[identity];
     theRace = FindRace(pack);
     raceTxtPtr[9] = theRace;
     if (theRace != '_' && theRace != FindRace(self)) {
         for (attrib = self->manAttribsTable; attrib->texName; attrib++) {
-            if (!MaskedNamesEqual(attrib->texName, g_AgentPartCache.none, g_AgentPartCache.RACE_MASK))
-                attrib->texName = kmerge(attrib->texName, raceTxt, g_AgentPartCache.RACE_MASK);
+            if (!MaskedNamesEqual(attrib->texName, monster.none, monster.RACE_MASK))
+                attrib->texName = kmerge(attrib->texName, raceTxt, monster.RACE_MASK);
         }
     }
     self->boneScaleName = pack->boneScaleName;
@@ -631,7 +631,7 @@ int SKL_AddAccessorySKL(SKL* self, int identity, int manAttribsCount, char* SKLN
     for (attrib = pack->manAttribsTable; attrib->partName; attrib++) {
         found = 0;
         for (i = 0; i < manAttribsCount; i++) {
-            if (MaskedNamesEqual(attrib->partName, self->manAttribsTable[i].partName, g_AgentPartCache.NAMEL_MASK)) {
+            if (MaskedNamesEqual(attrib->partName, self->manAttribsTable[i].partName, monster.NAMEL_MASK)) {
                 found = 1;
                 break;
             }
@@ -643,7 +643,7 @@ int SKL_AddAccessorySKL(SKL* self, int identity, int manAttribsCount, char* SKLN
             self->manAttribsTable[manAttribsCount + 1].texName = self->manAttribsTable[manAttribsCount].texName;
             manAttribsCount++;
         }
-        if (!kmeq3(g_AgentPartCache.blank, self->manAttribsTable[i].partName, g_AgentPartCache.TYPE_MASK)) {
+        if (!kmeq3(monster.blank, self->manAttribsTable[i].partName, monster.TYPE_MASK)) {
             self->manAttribsTable[i].texName = attrib->texName;
             self->manAttribsTable[i].partName = attrib->partName;
         }
@@ -692,9 +692,9 @@ static inline __int128 PAnd(__int128 a, __int128 b) {
 }
 /* A name is blank when its masked bytes equal the masked blank name (mask at +0x60). */
 static inline int IsBlank(__int128 v) {
-    __int128 m = g_AgentPartCache.TYPE_MASK;
+    __int128 m = monster.TYPE_MASK;
     __int128 x = PAndI(m, v);
-    __int128 k = PAnd(m, g_AgentPartCache.blank);
+    __int128 k = PAnd(m, monster.blank);
     return PEq(x, k);
 }
 /* Removes every pair with a blank name, shifting the rest down. */
@@ -726,9 +726,9 @@ typedef struct H2E_Presets { unsigned int count; H2E_Name e[24]; } H2E_Presets;
 extern H2E_Presets D_00571300;
 extern __int128 D_005609B0[];
 extern __int128 D_005699B0[];
-extern __int128 D_005716E0;
-extern __int128* D_005712F8[];
-extern int D_005712F0[];
+extern __int128 nulls;
+extern __int128* blendNames[];
+extern int morfFaceCount[];
 extern char D_004BE950[];
 extern char D_004BE960[];
 #if 0 /* merge_units */
@@ -833,7 +833,7 @@ void SKL_UncompressSKL(H2E_Pack* dst, short* p)
         H2E_Copy(&dst->q30, raw, 0x10);
         raw += 0x10;
     } else {
-        dst->q30 = D_005716E0;
+        dst->q30 = nulls;
         if (c == 1) Libc_Strcpy(&dst->q30, D_004BE950);
         else Libc_Strcpy(&dst->q30, D_004BE960);
     }
@@ -856,8 +856,8 @@ void SKL_UncompressSKL(H2E_Pack* dst, short* p)
     H2E_QZero(&dst->pairs[i], 2);
     if (c1 != -1) {
         int k = SKL_FindSex(dst);
-        __int128* tbl = D_005712F8[k];
-        if (c1 >= D_005712F0[k]) c1 = 0;
+        __int128* tbl = blendNames[k];
+        if (c1 >= morfFaceCount[k]) c1 = 0;
         dst->slot1 = tbl[c1];
     }
 }
@@ -888,8 +888,8 @@ static inline int FindBoneScale(char* s)
 }
 static inline int FindFace(int sex, char* s)
 {
-    __int128* tbl = D_005712F8[sex];
-    int n = D_005712F0[sex];
+    __int128* tbl = blendNames[sex];
+    int n = morfFaceCount[sex];
     int i;
     for (i = 0; i < n; tbl++, i++)
         if (strcmp(tbl, s) == 0) return i;
@@ -998,10 +998,10 @@ typedef struct BodyTab {
 extern "C" {
 extern int D_0055DE94;
 #if 0 /* merge_units */
-extern BodyTab g_AgentPartCache;
+extern BodyTab monster;
 #endif /* merge_units */
-extern PartCache g_AgentPartCache; /* merge_units */
-#define g_AgentPartCache (*(BodyTab*)&g_AgentPartCache) /* merge_units */
+extern PartCache monster; /* merge_units */
+#define monster (*(BodyTab*)&monster) /* merge_units */
 
 
 extern char D_004BE7F0[];
@@ -1047,14 +1047,14 @@ void SKLHog_LoadSKLHog(H2Registry* reg, Arc* arc)
     cFileMan_ctor_void(&fo);
     D_0055DE94 = 0;
     reg->count = 0;
-    g_AgentPartCache.a[0] = 0;
-    g_AgentPartCache.b[0] = 0;
-    g_AgentPartCache.a[1] = 0;
-    g_AgentPartCache.b[1] = 0;
-    g_AgentPartCache.a[2] = 0;
-    g_AgentPartCache.b[2] = 0;
-    g_AgentPartCache.a[3] = 0;
-    g_AgentPartCache.b[3] = 0;
+    monster.a[0] = 0;
+    monster.b[0] = 0;
+    monster.a[1] = 0;
+    monster.b[1] = 0;
+    monster.a[2] = 0;
+    monster.b[2] = 0;
+    monster.a[3] = 0;
+    monster.b[3] = 0;
     if (!arc->loaded) {
         cFileMan_dtor(&fo, -1);
         return;
@@ -1071,11 +1071,11 @@ void SKLHog_LoadSKLHog(H2Registry* reg, Arc* arc)
             D_0055DE94++;
             if (SKL_FindSex(&reg->packs[i]) == 0) {
                 if (nA < 4)
-                    g_AgentPartCache.a[nA] = &reg->packs[i];
+                    monster.a[nA] = &reg->packs[i];
                 nA++;
             } else {
                 if (nB < 4)
-                    g_AgentPartCache.b[nB] = &reg->packs[i];
+                    monster.b[nB] = &reg->packs[i];
                 nB++;
             }
         }
@@ -1083,19 +1083,19 @@ void SKLHog_LoadSKLHog(H2Registry* reg, Arc* arc)
     if (nB != 0 && nB < 4) {
         i = nB;
         do {
-            g_AgentPartCache.b[i] = g_AgentPartCache.b[nB - 1];
+            monster.b[i] = monster.b[nB - 1];
         } while (++i < 4);
     }
     if (nA != 0 && nA < 4) {
         i = nA;
         do {
-            g_AgentPartCache.a[i] = g_AgentPartCache.a[nA - 1];
+            monster.a[i] = monster.a[nA - 1];
         } while (++i < 4);
     }
     reg->count = n;
     cFileMan_dtor(&fo, -1);
 }
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 #undef Libc_Strncmp /* merge_units */
 #undef SKL_FindSex /* merge_units */
 static inline void merge_flush_func_00407830(void) {} /* merge_units */
@@ -1120,7 +1120,7 @@ extern char D_004BE7F0 []; /* merge_units */
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int D_0055D4FC;
 extern int D_0055D500;
 }
@@ -1129,7 +1129,7 @@ extern "C" void SKLHog_DeleteIdentities(void) {
     int temp_s0_2;
 
     if (D_0055D500 != 0) {
-        temp_s0 = (int)D_0055D4F8.keys;
+        temp_s0 = (int)masterSKLs.keys;
         {
             AllocGuard g;
         cMemMan_Deallocate(0, temp_s0, &D_004BE7F0, 0xB0);
@@ -1167,14 +1167,14 @@ extern void SKLHog_LoadSKLHog(void*, Msg*);
 extern void cHogFile_CloseHog(Msg*);
 extern void* cHogFile_dtor(void*, short);
 
-/* Formats a message from (a, b) and posts it to the D_0055D4F8 queue. */
+/* Formats a message from (a, b) and posts it to the masterSKLs queue. */
 void SKLHog_LoadIdentities(int a, int b) {
     Text text;
     Msg msg;
     cHogFile_ctor(&msg);
     sprintf(&text, ((int*)"%s\\%s\\SKL.HOG"), a, b);
     cHogFile_OpenHog(&msg, &text, 0, 0);
-    SKLHog_LoadSKLHog(&D_0055D4F8, &msg);
+    SKLHog_LoadSKLHog(&masterSKLs, &msg);
     cHogFile_CloseHog(&msg);
     cHogFile_dtor(&msg, -1);
 }

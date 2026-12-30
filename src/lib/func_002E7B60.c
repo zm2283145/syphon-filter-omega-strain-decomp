@@ -12,9 +12,9 @@ typedef struct Obj2E7B60 {
     int *stamps;
 } Obj2E7B60;
 
-extern S2ED280 D_0058DF98[];
-extern signed char D_0058C178[];
-extern int D_0058806C;
+extern S2ED280 NetStructureList[];
+extern signed char NetObjectStatus[];
+extern int CurrentNetTime;
 extern void *memcpy(void *, const void *, unsigned int);
 extern int NetIGetObject(Obj2E7B60 **out, unsigned int idx);
 extern void RemoteObjectUpdate(int a0, int id, int k, int size);
@@ -34,8 +34,8 @@ int FieldUpdatePacketHandler(int a0, int a1, unsigned int a2, Hdr2E7B60 *h)
     if (h->id >= 0x1000) return -1;
     len = 4;
     p = (unsigned char *)h + 4;
-    if (D_0058C178[h->id] != 2) {
-        s = &D_0058DF98[h->sidx];
+    if (NetObjectStatus[h->id] != 2) {
+        s = &NetStructureList[h->sidx];
         for (; n < h->cnt; n++) {
             k = *p++;
             if (k >= s->cnt) return -1;
@@ -51,7 +51,7 @@ int FieldUpdatePacketHandler(int a0, int a1, unsigned int a2, Hdr2E7B60 *h)
         int r = NetIGetObject(&o, h->id);
         if (o == 0 || r != 0) return -1;
     }
-    s = &D_0058DF98[o->sidx];
+    s = &NetStructureList[o->sidx];
     if (s == 0) return -1;
     for (; n < h->cnt; n++) {
         char *dst;
@@ -67,7 +67,7 @@ int FieldUpdatePacketHandler(int a0, int a1, unsigned int a2, Hdr2E7B60 *h)
             /* last resort: sched1 puts the a3 arg copy before the len/p adds, so sz never gets a3 */
             register int sz asm("$7") = e->a;
             sz *= e->b;
-            o->stamps[k] = D_0058806C;
+            o->stamps[k] = CurrentNetTime;
             len += sz;
             p += sz;
             RemoteObjectUpdate(o->h, h->id, k, sz);

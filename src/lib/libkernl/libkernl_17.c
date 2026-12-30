@@ -67,7 +67,7 @@ extern int D_004E61C0[];
 
 
 extern Name4 D_004E63E8;
-extern int D_00486260;
+extern int _bind_check;
 extern int sceSifBindRpc(RpcCd *cd, unsigned int id, int mode);
 extern char *strncpy(char *, const char *, unsigned int);
 int sceSifUnloadModule(int a0)

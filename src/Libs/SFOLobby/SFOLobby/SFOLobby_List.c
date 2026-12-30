@@ -150,7 +150,7 @@ void SFOLobbyList_DeleteSlot(void *, int);
 #define SFOLobbyList_DeleteSlot(a0, a1) (SFOLobbyList_DeleteSlot((Arr *)(a0), (a1))) /* merge_units */
 
 
-extern int D_00585E58;
+extern int SFOLobbyList_totalAllocatedBytes;
 
 /* Returns a pointer to element i, or null if out of range. */
 static inline int Arr_At_0044F470(Arr *a, int i) {
@@ -193,11 +193,11 @@ void SFOLobbyList_Append(Arr *a, int elem) {
         } else {
             newcap = a->cap + a->grow;
             p = SFOLobby_MemAlloc(newcap * a->size);
-            D_00585E58 += newcap * a->size;
+            SFOLobbyList_totalAllocatedBytes += newcap * a->size;
             if (p == 0) return;
             memcpy(p, a->data, a->cap * a->size);
             SFOLobby_MemFree(a->data);
-            D_00585E58 -= a->cap * a->size;
+            SFOLobbyList_totalAllocatedBytes -= a->cap * a->size;
             a->cap = newcap;
             a->data = p;
         }
@@ -262,11 +262,11 @@ void SFOLobbyList_CompactList(PS0_0044F700 *arg0) {
             var_s1 = 1;
         }
         temp_s0 = SFOLobby_MemAlloc(var_s1 * arg0->f10);
-        D_00585E58 += var_s1 * arg0->f10;
+        SFOLobbyList_totalAllocatedBytes += var_s1 * arg0->f10;
         if (temp_s0 != 0) {
             memcpy(temp_s0, arg0->f14, arg0->f4 * arg0->f10);
             SFOLobby_MemFree(arg0->f14);
-            D_00585E58 -= arg0->f0 * arg0->f10;
+            SFOLobbyList_totalAllocatedBytes -= arg0->f0 * arg0->f10;
             arg0->f0 = var_s1;
             arg0->f14 = temp_s0;
         }
@@ -302,7 +302,7 @@ void SFOLobbyList_FreeList(int arg0) {
     temp_a0 = F_(arg0, 0x14, int);
     if (temp_a0 != 0) {
         SFOLobby_MemFree(temp_a0);
-        D_00585E58 -= F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
+        SFOLobbyList_totalAllocatedBytes -= F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
     }
     F_(arg0, 0x0, int) = 0;
     F_(arg0, 0x4, int) = 0;
@@ -323,7 +323,7 @@ void SFOLobbyList_AllocList(int arg0, int arg1, int arg2, int arg3) {
     temp_a0 = F_(arg0, 0x14, int);
     if (temp_a0 != 0) {
         SFOLobby_MemFree(temp_a0);
-        D_00585E58 -= F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
+        SFOLobbyList_totalAllocatedBytes -= F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
     }
     F_(arg0, 0x0, int) = 0;
     F_(arg0, 0x4, int) = 0;
@@ -339,7 +339,7 @@ void SFOLobbyList_AllocList(int arg0, int arg1, int arg2, int arg3) {
     F_(arg0, 0x8, int) = F_(arg0, 0x0, int);
     F_(arg0, 0x18, signed char) = 1;
     F_(arg0, 0x14, int) = SFOLobby_MemAlloc(F_(arg0, 0x0, int) * F_(arg0, 0x10, int));
-    D_00585E58 += F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
+    SFOLobbyList_totalAllocatedBytes += F_(arg0, 0x0, int) * F_(arg0, 0x10, int);
 }
 static inline void merge_flush_func_0044F880(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -360,7 +360,7 @@ char * SFOLobbyList_dtor(PS0_0044F970 *arg0, long long arg1) {
         temp_a0 = arg0->f14;
         if (temp_a0 != 0) {
             SFOLobby_MemFree(temp_a0);
-            D_00585E58 -= arg0->f0 * arg0->f10;
+            SFOLobbyList_totalAllocatedBytes -= arg0->f0 * arg0->f10;
         }
         arg0->f0 = 0;
         arg0->f4 = 0;

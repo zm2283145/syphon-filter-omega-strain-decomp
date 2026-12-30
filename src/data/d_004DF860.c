@@ -80,7 +80,7 @@ extern void cVUM_GOBJ_dtor();
 extern void cVUM_GOBJ_getSOBJClassId();
 extern void cGOBJ_GetMovementState_140E90();
 
-void *D_004DF860[68] = {
+void *cPARTICLE_GOBJ_vtable[68] = {
     0, 0, &cPARTICLE_GOBJ_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
@@ -100,7 +100,7 @@ void *D_004DF860[68] = {
     &cGOBJ_ReceiveDamage, &cGOBJ_CheckBullet, &cGOBJ_GetHealthState, &cGOBJ_Die,
 };
 
-void *D_004DF970[68] = {
+void *cVUM_GOBJ_vtable[68] = {
     0, 0, &cVUM_GOBJ_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

@@ -12,26 +12,26 @@ extern int NetSetDefaultInitializeParams(void *);
 extern int NetInitialize(void *, void *, int);
 extern void MGCLSetProcessingState(int);
 extern int printf(const char *, ...);
-extern int D_0048C380;
-extern int D_0048C384;
+extern int PacketTypeServerReport;
+extern int PacketTypeServerAuthenticationRequest;
 extern int D_0048C388;
-extern int D_0048C38C;
+extern int PacketTypeServerSessionBeginRequest;
 extern int D_0048C390;
-extern int D_0048C394;
+extern int PacketTypeServerSessionEndRequest;
 extern int D_0048C398;
 extern int D_0048C39C;
-extern int D_0048C3A0;
+extern int PacketTypeServerCreateGameResponse;
 extern int D_0048C3A4;
-extern int D_0048C3A8;
+extern int PacketTypeServerJoinGameResponse;
 extern int D_0048C3AC;
-extern int D_0048C3B0;
+extern int PacketTypeServerEndGameResponse;
 extern int D_0048C3B4;
-extern int D_0048C3BC;
+extern int PacketTypeServerCreateGameOnMeRequest;
 extern int D_0048C3C0;
-extern int D_0048C3C4;
+extern int PacketTypeServerEndGameOnMeRequest;
 extern int D_0048C3C8;
-extern int D_0048C3CC;
-extern int D_0048C3D0;
+extern int PacketTypeWorldReportOnMe;
+extern int PacketTypeServerMoveGameWorldOnMeRequest;
 extern int D_0048C3D4;
 extern void GlobalMediusTypeServerCreateGameCallback(void);
 extern void GlobalMediusTypeServerCreateGameOnMeCallback(void);
@@ -43,8 +43,8 @@ extern void GlobalMediusTypeServerAuthenticationCallback(void);
 extern void GlobalMediusTypeServerSessionBeginCallback(void);
 extern void GlobalMediusTypeServerSessionEndCallback(void);
 extern void GlobalMediusTypeServerMoveGameWorldOnMeCallback(void);
-extern short D_0048C414;
-extern int D_0048C404; extern int D_0048C418; extern int D_0048C3E8; extern int D_0048C3EC; extern int D_0048C3F0; extern int D_0048C3F4;
+extern short MGCLGlobalInitFlag;
+extern int G_MGCL_uiMaxClients; extern int MGCL_DMEInitializationStatus; extern int LocalServerCreateGameCallbackFunctionPtr; extern int LocalServerJoinGameCallbackFunctionPtr; extern int LocalServerEndGameCallbackFunctionPtr; extern int LocalServerWorldStatusCallbackFunctionPtr;
 typedef struct InitParams { int x0, x4, x8, xC, x10, x14, x18, x1C; } InitParams;
 typedef struct DmeCfg { int x0, x4, x8, xC, x10, x14, x18; } DmeCfg;
 typedef struct DmeRes { int r[8]; } DmeRes;
@@ -101,21 +101,21 @@ int MGCLInitialize(InitParams *p, int *err)
     int rc2 = 0;
     register int mode asm("a2");
 
-    if (D_0048C414 == 1) {
+    if (MGCLGlobalInitFlag == 1) {
         *err = -6;
         return -0x12;
     }
     NetSetDefaultInitializeParams(&cfg);
     cfg.x8 = p->x0;
-    D_0048C404 = p->x18;
+    G_MGCL_uiMaxClients = p->x18;
     cfg.x4 = p->x1C;
     mode = p->x4;
     if (mode == 1) {
         __asm__("" : "+r"(mode)); /* empty barrier: hide mode==1 from cse */
-        D_0048C418 = mode;
+        MGCL_DMEInitializationStatus = mode;
         rc2 = NetInitialize(&cfg, &res, mode);
     } else {
-        D_0048C418 = 0;
+        MGCL_DMEInitializationStatus = 0;
     }
     MGCLSetProcessingState(0);
     if (rc2 == 0) {
@@ -126,7 +126,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m00, &m00.f16, 2, 1);
         NetMessageField(&m00, &m00.f18, 2, 1);
         NetMessageField(&m00, &m00.f1C, 4, 1);
-        NetRegisterMessage(&D_0048C380, 3, 0);
+        NetRegisterMessage(&PacketTypeServerReport, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m01, &m01, 1, 21);
         NetMessageField(&m01, &m01.f18, 4, 1);
@@ -136,7 +136,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m01, &m01.f34, 4, 1);
         NetMessageField(&m01, &m01.f38, 16, 16);
         NetMessageField(&m01, &m01.f48, 4, 1);
-        NetRegisterMessage(&D_0048C384, 3, 0);
+        NetRegisterMessage(&PacketTypeServerAuthenticationRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m02, &m02, 1, 21);
         NetMessageField(&m02, &m02.f18, 4, 1);
@@ -159,7 +159,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m03, &m03.f20, 4, 1);
         NetMessageField(&m03, &m03.f24, 1, 16);
         NetMessageField(&m03, &m03.f34, 4, 1);
-        NetRegisterMessage(&D_0048C38C, 3, 0);
+        NetRegisterMessage(&PacketTypeServerSessionBeginRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m04, &m04, 1, 21);
         NetMessageField(&m04, &m04.f18, 4, 1);
@@ -177,7 +177,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetRegisterMessage(&D_0048C390, 3, GlobalMediusTypeServerSessionBeginCallback);
         NetRegisterMessageStart();
         NetMessageField(&m05, &m05, 1, 21);
-        NetRegisterMessage(&D_0048C394, 3, 0);
+        NetRegisterMessage(&PacketTypeServerSessionEndRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m06, &m06, 1, 21);
         NetMessageField(&m06, &m06.f15, 1, 1);
@@ -191,7 +191,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m08, &m08, 1, 21);
         NetMessageField(&m08, &m08.f15, 1, 1);
         NetMessageField(&m08, &m08.f18, 4, 1);
-        NetRegisterMessage(&D_0048C3A0, 3, 0);
+        NetRegisterMessage(&PacketTypeServerCreateGameResponse, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m09, &m09, 1, 21);
         NetMessageField(&m09, &m09.f18, 4, 1);
@@ -211,7 +211,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m10, &m10.f15, 1, 1);
         NetMessageField(&m10, &m10.f16, 1, 17);
         NetMessageField(&m10, &m10.f28, 4, 16);
-        NetRegisterMessage(&D_0048C3A8, 3, 0);
+        NetRegisterMessage(&PacketTypeServerJoinGameResponse, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m11, &m11, 1, 21);
         NetMessageField(&m11, &m11.f18, 4, 1);
@@ -220,7 +220,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetRegisterMessageStart();
         NetMessageField(&m12, &m12, 1, 21);
         NetMessageField(&m12, &m12.f15, 1, 1);
-        NetRegisterMessage(&D_0048C3B0, 3, 0);
+        NetRegisterMessage(&PacketTypeServerEndGameResponse, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m13, &m13, 1, 21);
         NetMessageField(&m13, &m13.f18, 4, 1);
@@ -254,7 +254,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m15, &m15.f1BC, 16, 16);
         NetMessageField(&m15, &m15.f1CC, 4, 1);
         NetMessageField(&m15, &m15.f1D0, 4, 1);
-        NetRegisterMessage(&D_0048C3BC, 3, 0);
+        NetRegisterMessage(&PacketTypeServerCreateGameOnMeRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m16, &m16, 1, 21);
         NetMessageField(&m16, &m16.f15, 1, 1);
@@ -263,7 +263,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetRegisterMessageStart();
         NetMessageField(&m17, &m17, 1, 21);
         NetMessageField(&m17, &m17.f18, 4, 1);
-        NetRegisterMessage(&D_0048C3C4, 3, 0);
+        NetRegisterMessage(&PacketTypeServerEndGameOnMeRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m18, &m18, 1, 21);
         NetMessageField(&m18, &m18.f15, 1, 1);
@@ -285,7 +285,7 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m19, &m19.f19C, 4, 1);
         NetMessageField(&m19, &m19.f1A0, 4, 1);
         NetMessageField(&m19, &m19.f1A4, 4, 1);
-        NetRegisterMessage(&D_0048C3CC, 3, 0);
+        NetRegisterMessage(&PacketTypeWorldReportOnMe, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m20, &m20, 1, 21);
         NetMessageField(&m20, &m20.f18, 4, 1);
@@ -296,20 +296,20 @@ int MGCLInitialize(InitParams *p, int *err)
         NetMessageField(&m20, &m20.f38, 4, 1);
         NetMessageField(&m20, &m20.f3C, 16, 16);
         NetMessageField(&m20, &m20.f4C, 4, 1);
-        NetRegisterMessage(&D_0048C3D0, 3, 0);
+        NetRegisterMessage(&PacketTypeServerMoveGameWorldOnMeRequest, 3, 0);
         NetRegisterMessageStart();
         NetMessageField(&m21, &m21, 1, 21);
         NetMessageField(&m21, &m21.f15, 1, 1);
         NetMessageField(&m21, &m21.f18, 4, 1);
         rc = NetRegisterMessage(&D_0048C3D4, 3, GlobalMediusTypeServerMoveGameWorldOnMeCallback);
     }
-    D_0048C3E8 = p->x8;
-    D_0048C3EC = p->xC;
-    D_0048C3F0 = p->x10;
-    D_0048C3F4 = p->x14;
+    LocalServerCreateGameCallbackFunctionPtr = p->x8;
+    LocalServerJoinGameCallbackFunctionPtr = p->xC;
+    LocalServerEndGameCallbackFunctionPtr = p->x10;
+    LocalServerWorldStatusCallbackFunctionPtr = p->x14;
     if (rc == 0 && rc2 == 0) {
         *err = 0;
-        D_0048C414 = 1;
+        MGCLGlobalInitFlag = 1;
         return 0;
     }
     printf("Error Initializing Medius Communication Library --- DME Error %d.\n", 0);
@@ -319,7 +319,7 @@ int MGCLInitialize(InitParams *p, int *err)
 /* merge_units: end medius_2CF648 */
 
 /* merge_units: begin medius_2D0560 */
-extern int D_0048C3D8;
+extern int MediusReportConnectionIndex;
 extern char D_004AD398[];
 extern void MGCLGetServerSessionKey(char *);
 #if 0 /* merge_units */
@@ -335,9 +335,9 @@ int MGCLSendServerReport(char *a)
     if (*(short *)(a + 0x18) < 0) return -0xC;
     if (*(short *)(a + 0x14) < 0) return -0xC;
     if (*(unsigned int *)(a + 0x1C) >= 4) *(int *)(a + 0x1C) = 0;
-    if (D_0048C414 != 1) return -0xC;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
     MGCLGetServerSessionKey(a);
-    r = NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C380, 0x20, a);
+    r = NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerReport, 0x20, a);
     if (r) {
         printf(D_004AD398, r);
         return -5;

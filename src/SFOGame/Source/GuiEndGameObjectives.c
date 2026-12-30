@@ -48,7 +48,7 @@ static inline void merge_flush_func_00461FC0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-extern char D_004E1220[]; extern char D_004E16D0[];
+extern char GuiSaveAgentWidget_vtable[]; extern char D_004E16D0[];
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 void GuiWidget_ctor(void* self);
 }
@@ -64,7 +64,7 @@ extern "C" G00462070* ConcreteWidgetClassRep_GuiAutoSaver_Create(void)
     }
     if (p) {
         GuiWidget_ctor(p);
-        p->vtable = D_004E1220; GW(0x48) = -2; p->vtable = D_004E16D0;
+        p->vtable = GuiSaveAgentWidget_vtable; GW(0x48) = -2; p->vtable = D_004E16D0;
     }
     return p;
 }
@@ -79,7 +79,7 @@ static inline void merge_flush_func_00462070(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_4, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_4, GuiSaveAgentWidget_vtable, GuiWidget_dtor)
 static inline void merge_flush_GuiSaveAgentWidget_dtor_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_dtor_4 */
@@ -252,7 +252,7 @@ struct Stack_462380 {
     virtual void Pop(void* screen);
 };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_004C2660[];
 extern char D_004C2668[];
 extern char D_004C2680[];
@@ -288,7 +288,7 @@ extern "C" int GuiEndGameObjectives_HandleInput(void* self, Ev_462380* ev)
         char* name;
         void* pg;
         Gui_Canvas()->Pop(self);
-        name = g_IsMultiplayer ? D_004C2660 : D_004C2668;
+        name = cDME_m_bIsMultiplayer ? D_004C2660 : D_004C2668;
         pg = GuiManager_OpenGui(Gui_Manager(), D_004C2680, name);
         Gui_Canvas()->Push(pg, 1);
         return 1;
@@ -329,7 +329,7 @@ typedef struct Self_4624E0 {
     char lines[0xC];        /* 0x90 */
 } Self_4624E0;
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char g_LevelDirName[];
 extern int D_004FFD28;
 extern char D_004C2698[];
@@ -363,7 +363,7 @@ void GuiEndGameObjectives_onWake(Self_4624E0* self)
     char buf[32];
     W_4624E0* w;
     GuiObjectives_onWake(self);
-    agent = cGameSystem_GetAgentData(g_Game, -1);
+    agent = cGameSystem_GetAgentData(gGameSystem, -1);
     n = D_004FFD28;
     if (cAgentData_GetStat(agent, 0x19) > 0)
         sprintf(buf, D_004C2698, n + 1);
@@ -376,7 +376,7 @@ void GuiEndGameObjectives_onWake(Self_4624E0* self)
     if (agent->bB71) {
         int r;
         if (w) w->flags &= ~2;
-        r = cAgentData_GetParTime(g_LevelDirName, g_IsMultiplayer);
+        r = cAgentData_GetParTime(g_LevelDirName, cDME_m_bIsMultiplayer);
         if ((int)agent->fD4 <= r) {
             Line_4624E0 line;
             cQuipList_tQuip_ctor(&line, D_004C26C8, 0x1E);

@@ -198,7 +198,7 @@ extern "C" void std_vector_imp_VectorKey_insert(V_00240DE0* v, E_00240DE0* pos, 
         return;
     maxN = 0x180000;
     if (n > maxN || v->count > maxN - n) {
-        Libc_Fprintf(D_00489738->stream, D_004A6FE0);
+        Libc_Fprintf(_impure_ptr->stream, D_004A6FE0);
         Libc_Abort();
     }
     unsigned int cap = v->cap; unsigned int cnt_ = v->count;

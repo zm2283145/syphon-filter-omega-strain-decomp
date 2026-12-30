@@ -142,9 +142,9 @@ extern char D_004BB868[];
 #define D_004BB868 ((char*)&D_004BB868) /* merge_units */
 
 
-extern char g_Game[];
-extern char g_AgentPartCache[];
-extern C16 D_0055D510;
+extern char gGameSystem[];
+extern char monster[];
+extern C16 savedPlayerSKLs;
 extern __int128 D_0055D520;
 extern C16 D_0055D530;
 extern C16 D_0055D540;
@@ -265,14 +265,14 @@ void GuiAgentInfo_DisplayRemoteAgent(char* self, int* arg1, Msg* arg2) {
         }
         memset(buf, 0, 0x100);
         memcpy(buf, arg2->data, 0xC0);
-        cGameSystem_GetAgentData(g_Game, -1);
+        cGameSystem_GetAgentData(gGameSystem, -1);
         p = (Blk*)(F_(self, 0x120, char*) + 0xA0);
         memset(p, 0, 0x440);
         SKL_UncompressSKL(p, buf);
     } else {
-        Monster_LoadMenSKLs(g_AgentPartCache, "GAMEDATA\\FRONTEND\\MALE.SKL", "GAMEDATA\\FRONTEND\\FEMALE.SKL");
+        Monster_LoadMenSKLs(monster, "GAMEDATA\\FRONTEND\\MALE.SKL", "GAMEDATA\\FRONTEND\\FEMALE.SKL");
         p = (Blk*)(F_(self, 0x120, char*) + 0xA0);
-        p->a = D_0055D510;
+        p->a = savedPlayerSKLs;
         p->b = D_0055D520;
         p->c = D_0055D530;
         p->d = D_0055D540;
@@ -333,9 +333,9 @@ typedef struct Panel_09F0 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
@@ -414,7 +414,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     Pal_09F0* src;
 
     GuiAgentInfo_AgentInfo_Reset(&p->s88);
-    a = cGameSystem_GetAgentData(&g_Game, -1);
+    a = cGameSystem_GetAgentData(&gGameSystem, -1);
     std_basic_string_char_char_traits_char_ctor_charP(&s1, cAgentData_GetUserName(a));
     std_basic_string_char_char_traits_char_assign_basicstringR(p->strB8, &s1);
     String_Dtor(&s1, 0);
@@ -452,7 +452,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     p->sB4 = cAgentData_GetStat(a, 0);
     std_vector_tAchievementInfo_ctor_void(&r1);
     r1.own = 1;
-    cAgentData_GetRatings(cGameSystem_GetAgentData(&g_Game, -1), &r1);
+    cAgentData_GetRatings(cGameSystem_GetAgentData(&gGameSystem, -1), &r1);
     int k = 0; for (int i = 0; i < 6; i++) {
         int j;
         for (j = 0; j < 4; j++) {
@@ -477,7 +477,7 @@ extern "C" void GuiAgentInfo_DisplayLocalAgent(Panel_09F0* p)
     std_vector_deleter_tAchievementInfo_dtor(&r2, 0);
     std_vector_deleter_tAchievementInfo_dtor(&r1, 0);
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 #undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
@@ -580,7 +580,7 @@ struct Self_1000 {
 };
 
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern Fe_1000* D_004FFC04;
 extern const unsigned int D_004BB868[2];
 extern char D_004BB8B0[], D_004BB8C0[], D_004BB8D0[], D_004BB8E0[], D_004BB8F0[], D_004BB8F8[];
@@ -616,7 +616,7 @@ void GuiAgentInfo_SetupWidgets(void* panel);
 extern "C" void GuiAgentInfo_SetupWidgets(void* panel)
 {
     Self_1000* self = (Self_1000*)panel;
-    void* ag = cGameSystem_GetAgentData(g_Game, -1);
+    void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
     char buf[0x10];
     char* t;
     GuiTextWidget_SetText(self->w100, std_basic_string_char_char_traits_char_c_str(self->strB8), 0);
@@ -643,7 +643,7 @@ extern "C" void GuiAgentInfo_SetupWidgets(void* panel)
         int i;
         std_vector_tAchievementInfo_ctor_void(&r);
         r.own = 1;
-        cAgentData_GetRatings(cGameSystem_GetAgentData(g_Game, -1), &r);
+        cAgentData_GetRatings(cGameSystem_GetAgentData(gGameSystem, -1), &r);
         j = 0;
         for (i = 0; i < 6; i++) {
             char line[0x20];
@@ -1114,13 +1114,13 @@ struct Self {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern int g_DrawMode;
 extern long long D_005392D8;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern float D_00539170[4];
 extern const unsigned int D_004BB868[2];
 void XLib_ClearZBuffer(char* p);
@@ -1145,8 +1145,8 @@ void cMotionManager_NextFrame(float t);
 void GuiWidget_onRender(void* self); unsigned char SKL_FindRace(void* a); int SKL_FindSex(void* a); void GuiAgentDisplay_onRender(Self* self);
 }
 
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
-#define STK(i) ((M*)(g_Video + 0xA80 + (i) * 0x40))
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
+#define STK(i) ((M*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void UnitM(M* m) { M* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void Apply33(V* out, const V* v, const M* m) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(out), "r"(m), "r"(v) : "memory"); }
@@ -1314,12 +1314,12 @@ extern "C" void GuiAgentDisplay_onRender(Self* self)
 {
     int saved;
     GuiWidget_onRender(self);
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     saved = g_DrawMode;
     *STK(D_00538C64 + 1) = *STK(D_00538C64);
     g_DrawMode = 0x15;
     D_00538C64++;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     {
         Cam* c = &SLOT(D_00538C60)->cam;
         c->fov = self->fov;
@@ -1372,7 +1372,7 @@ extern "C" void GuiAgentDisplay_onRender(Self* self)
         { Mdl* m = self->mdl; m->x38 = 2.0f; }
         self->mdl->Draw();
     }
-    XLib_Restore(g_Video);
+    XLib_Restore(gXLib);
     {
         Slot* s = SLOT(D_00538C60);
         s->cam.f2E0 = 0;
@@ -1986,7 +1986,7 @@ struct Self_A1 {
 extern "C" {
 extern char D_004BBA00[];
 extern char D_004BBA10[];
-extern void* D_004F77A0;
+extern void* gAnimationSet;
 extern GDef_A1 D_0056F9B0;
 #if 0 /* merge_units */
 void GuiWidget_onAdd(Self_A1* self);
@@ -2097,7 +2097,7 @@ static inline void Tail_A1(Self_A1* self, V4_A1& v)
             }
             {
                 void** an;
-                void* a = D_004F77A0;
+                void* a = gAnimationSet;
                 an = (void**)((char*)self->model + 0x2EC0);
                 cSkaParams_HandleNewAnimationSet(an + 4, a);
                 *an = a;
@@ -2369,12 +2369,12 @@ extern int cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(Curve
 static float D_00492EE8 = 0.0f;
 #pragma explicit_zero_data reset
 static const float dat_00492EF0[24] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2.8026e-45f, 0.0f, 2.8026e-45f, 0.0f, 2.8026e-45f, 0.0f, 2.8026e-45f, 0.0f, 2.8026e-45f, 0.0f, 0.0f, 0.0f };
-extern char D_004DA380[];   /* CurveChannel base vtable */
-extern char D_004DA840[];   /* AnimChannel vtable */
+extern char cSplinedMotion_float_vtable[];   /* CurveChannel base vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[];   /* AnimChannel vtable */
 
 /* AnimChannel constructor (inline copy emitted in this unit). */
 AnimChannel* AnimChannel_Ctor(AnimChannel* self) {
-    self->base.vtable = D_004DA380;
+    self->base.vtable = cSplinedMotion_float_vtable;
     self->base.previous = D_00492EE8;
     self->base.current = D_00492EE8;
     self->base.target = (*(float*)dat_00492EF0);
@@ -2382,7 +2382,7 @@ AnimChannel* AnimChannel_Ctor(AnimChannel* self) {
     self->base.damping = 0.0f;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->base.segment, (int)&D_00492EE8, (int)&(*(float*)dat_00492EF0), 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(self->base.binding, &self->base.segment);
-    self->base.vtable = D_004DA840;
+    self->base.vtable = cSplinedMotion_Scalar0To1_vtable;
     self->wrap = 0;
     return self;
 }
@@ -2997,8 +2997,8 @@ extern char D_004DA470;
 
 
 
-extern unsigned char g_ProfileLockEnabled;
-extern char g_IdentityMatrix;
+extern unsigned char cTimerDisable_m_bEnable;
+extern char cMatrix_sUnitMatrix;
 }
 #pragma push
 #pragma opt_common_subs off
@@ -3019,7 +3019,7 @@ extern "C" void GuiAgentDisplay_onAdd(char * arg0) {
         F_(temp_s1, 0x0, int) = (int)(&D_004DA470);
         F_(temp_s1, 0x60, int) = 0;
         F_(temp_s1, 0x64, int) = 0;
-        cGOBJ_CreateXform(temp_s1, &g_IdentityMatrix, 0);
+        cGOBJ_CreateXform(temp_s1, &cMatrix_sUnitMatrix, 0);
         F_(temp_s1, 0x30, int) = 0;
     }
     F_(arg0, 0x90, int) = (int)(temp_s1);
@@ -4177,12 +4177,12 @@ static inline void merge_flush_std_copy_backward_cSkaSliderValue_copy_backward_3
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 extern int cSplinedMotion_float_ctor_cSplinedMotionR(L3AnimChannel* self, L3AnimChannel* src);
-extern char D_004DA840[];       /* AnimChannel vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[];       /* AnimChannel vtable */
 
 /* AnimChannel copy constructor. */
 L3AnimChannel* AnimChannel_CopyCtor_366F20(L3AnimChannel* self, L3AnimChannel* src) {
     cSplinedMotion_float_ctor_cSplinedMotionR(self, src);
-    self->vtable = D_004DA840;
+    self->vtable = cSplinedMotion_Scalar0To1_vtable;
     self->wrap = src->wrap;
     return self;
 }
@@ -4197,7 +4197,7 @@ static inline void merge_flush_func_00366F20(void) {} /* merge_units */
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-extern char D_004DA380[];
+extern char cSplinedMotion_float_vtable[];
 
 int AnimChannelBase_CopyCtor_366F70(int arg0, int arg1) {
     int temp_a2;
@@ -4205,7 +4205,7 @@ int AnimChannelBase_CopyCtor_366F70(int arg0, int arg1) {
 
     temp_a2 = arg0 + 0x18;
     var_v1 = temp_a2;
-    F_(arg0, 0x0, int) = (int)D_004DA380;
+    F_(arg0, 0x0, int) = (int)cSplinedMotion_float_vtable;
     F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
     F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
     F_(arg0, 0xC, float) = F_(arg1, 0xC, float);

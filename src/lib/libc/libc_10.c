@@ -20,7 +20,7 @@ long Newlib_ReadR(struct reent_00127E38* ptr, int fd, void* buf, unsigned int cn
 
 /* merge_units: begin func_00127E98 */
 #include "types.h"
-extern void* D_00489738;
+extern void* _impure_ptr;
 extern void Newlib_MallocLock(void* r);
 extern void Newlib_MallocUnlock(void* r);
 #if 0 /* merge_units */
@@ -31,9 +31,9 @@ void * _realloc_r(); /* merge_units */
 void* Libc_Realloc(unsigned int n, unsigned int size)
 {
     void* r;
-    Newlib_MallocLock(D_00489738);
-    r = _realloc_r(D_00489738, n, size);
-    Newlib_MallocUnlock(D_00489738);
+    Newlib_MallocLock(_impure_ptr);
+    r = _realloc_r(_impure_ptr, n, size);
+    Newlib_MallocUnlock(_impure_ptr);
     return r;
 }
 /* merge_units: end func_00127E98 */
@@ -48,7 +48,7 @@ struct malloc_chunk {
 };
 typedef struct malloc_chunk *mchunkptr;
 typedef struct malloc_chunk *mbinptr;
-extern mbinptr D_00489748[];
+extern mbinptr __malloc_av_[];
 #if 0 /* merge_units */
 extern void Newlib_MallocLock(void *);
 #endif /* merge_units */
@@ -59,7 +59,7 @@ extern void Newlib_MallocUnlock(void *);
 #endif /* merge_units */
 #define Newlib_MallocUnlock(a0) (Newlib_MallocUnlock((a0))) /* merge_units */
 
-#define av_ D_00489748
+#define av_ __malloc_av_
 #define SIZE_SZ 4
 #define PREV_INUSE 0x1
 #define SIZE_BITS 3
@@ -117,13 +117,13 @@ extern void Newlib_MallocUnlock(void *);
   } \
 }
 struct mallinfo { int arena; int ordblks; };
-extern struct mallinfo D_00489B78;
-extern unsigned long D_00489B58;
-extern char *D_00489B60;
+extern struct mallinfo __malloc_current_mallinfo;
+extern unsigned long __malloc_top_pad;
+extern char *__malloc_sbrk_base;
 extern unsigned long D_00489B68; extern unsigned long D_00489B70;
 extern char *Newlib_SbrkR(void *, int);
 extern void _free_r(void *, void *);
-#define sbrked_mem (D_00489B78.arena)
+#define sbrked_mem (__malloc_current_mallinfo.arena)
 #define initial_top ((mchunkptr)(bin_at(0)))
 #define MINSIZE 16
 #define MALLOC_ALIGNMENT 16

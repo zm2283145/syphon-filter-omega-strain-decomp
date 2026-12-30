@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00598494[];
-extern char D_00598498[];
+extern char ClanLadderListCallbackFunctionPtr[];
+extern char ClanLadderPositionCallbackFunctionPtr[];
 
 int MediusUniqueCallbackClanLadderListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00598494;
+    v0 = *(int*)(char*)ClanLadderListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DC54;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackClanLadderPositionResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00598498;
+    v0 = *(int*)(char*)ClanLadderPositionCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DC8C;
     v0 = ((int (*)(void))v0)();

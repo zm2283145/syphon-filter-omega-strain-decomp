@@ -332,13 +332,13 @@ static inline void merge_flush_func_0043F850(void) {} /* merge_units */
 
 #include "loose05_types.h"
 
-extern char D_004E10C0[]; /* vtable */
+extern char GuiSliderWidget_vtable[]; /* vtable */
 extern GuiWidget* GuiWidget_ctor(void* self);
 
 /* Constructor: base widget, then defaults for this widget type. */
 GuiWidget43F910* GuiSliderWidget_ctor_2(GuiWidget43F910* self) {
     GuiWidget_ctor(self);
-    self->base.vtable = D_004E10C0;
+    self->base.vtable = GuiSliderWidget_vtable;
     self->base.flags |= 0x80;
     self->unk60 = 0;
     self->unk64 = 0;

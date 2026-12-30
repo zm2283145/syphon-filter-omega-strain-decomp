@@ -34,7 +34,7 @@ struct SkelNode {
     V v180, v190, v1A0, v1B0, v1C0;
 };
 extern "C" {
-extern M g_IdentityMatrix;
+extern M cMatrix_sUnitMatrix;
 extern signed char D_004E1D88;
 extern V D_004E1D90;
 void cXformNode_ctor_void(SkelNode* x);
@@ -60,8 +60,8 @@ extern "C" SkelNode* cBone_ctor_void(SkelNode* d)
 {
     cXformNode_ctor_void(d);
     d->fC0 = 0;
-    d->mD0 = g_IdentityMatrix;
-    d->m110 = g_IdentityMatrix;
+    d->mD0 = cMatrix_sUnitMatrix;
+    d->m110 = cMatrix_sUnitMatrix;
     d->b150 = 0;
     d->b151 = 1;
     d->f154 = 0.0f;
@@ -254,11 +254,11 @@ typedef struct Pt2_Dim { char pad[4]; unsigned short w; unsigned short h; } Pt2_
 typedef struct Pt2_Tex { char pad[0x44]; Pt2_Dim* dim; } Pt2_Tex;
 typedef struct Pt2_TexTbl { char pad[8]; Pt2_Tex** tex; } Pt2_TexTbl;
 
-extern char g_Video[];
+extern char gXLib[];
 extern void XLib_ClearActiveBuffer(void*, int, int, int, int, int);
 void cUserFrameEnv_Clear(int* id, int arg1) {
     Pt2_Dim* d = (*(Pt2_Tex**)((int)((Pt2_TexTbl*)g_TextureMgr)->tex + *id * 4))->dim;
-    XLib_ClearActiveBuffer(g_Video, d->w, d->h, arg1, 1, 0);
+    XLib_ClearActiveBuffer(gXLib, d->w, d->h, arg1, 1, 0);
 }
 static inline void merge_flush_func_003BB180(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -397,7 +397,7 @@ struct cTexture {
 };
 
 extern "C" {
-extern char D_00537F80[];
+extern char gDmaMan[];
 u64_t* cDmaMan_BeginChain_eDmaChannel_int(void* dm, int chan, int size);
 void cDmaMan_EndChain_int_ulongP(void* dm, int chan, u64_t* end);
 void cTexture_UploadBoth(cTexture* self, unsigned int texAddr, unsigned int clutAddr);
@@ -469,14 +469,14 @@ void cTexture_UploadBoth(cTexture* self, unsigned int texAddr, unsigned int clut
             dataPtr++;
         }
         bothSize = self->info->imageDmaSize + self->info->mapDmaSize;
-        gif = cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 2, bothSize);
+        gif = cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 2, bothSize);
         R(0x1000D020) = bothSize >> 4;
         R(0x1000D080) = (unsigned int)data;
         R(0x1000D010) = (unsigned int)gif & 0x0FFFFFFF;
         R(0x1000D000) = 0x100;
         asm volatile ("sync"); /* EE sync: no C equivalent */
         gif += bothSize >> 3;
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 2, gif);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 2, gif);
     }
 }
 static inline void merge_flush_func_003BB360(void) {} /* merge_units */
@@ -745,10 +745,10 @@ int operator_delete(char * );
                           
 int sprintf(char *, char *, char * );                        
 #if 0 /* merge_units */
-extern char g_Video;
+extern char gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(char*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(char*)&gXLib) /* merge_units */
 
 
 char * cTexture_dtor(char * arg0, short arg1) {
@@ -765,7 +765,7 @@ char * cTexture_dtor(char * arg0, short arg1) {
                 cFileStreamMan_StreamRequestFlush_cFileManR_eStreamMode(GetFileStreamMan(), sp30, 1);
                 cFileMan_dtor(sp30, -1);
             } else {
-                XLib_RequestDeleteDmaData(&g_Video, F_(arg0, 0x44, int), -1);
+                XLib_RequestDeleteDmaData(&gXLib, F_(arg0, 0x44, int), -1);
             }
         }
         if (arg1 > 0) {
@@ -775,7 +775,7 @@ char * cTexture_dtor(char * arg0, short arg1) {
     return arg0;
 }
 #undef operator_delete /* merge_units */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 static inline void merge_flush_func_003BBBC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003BBBC0 */

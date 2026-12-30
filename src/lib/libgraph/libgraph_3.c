@@ -24,12 +24,12 @@ void memclr(signed char *arg0, int arg1) {
 
 /* merge_units: begin func_00103D40 */
 #include "types.h"
-const unsigned int D_00485EE0[10] = { 0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400, 0x1000C000, 0x1000C400, 0x1000C800, 0x1000D000, 0x1000D400 };
+const unsigned int dch[10] = { 0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400, 0x1000C000, 0x1000C400, 0x1000C800, 0x1000D000, 0x1000D400 };
 
 int sceDmaGetChan(unsigned int arg0)
 {
     if (arg0 < 10) {
-        return ((int*)D_00485EE0)[arg0];
+        return ((int*)dch)[arg0];
     }
     return 0;
 }
@@ -49,8 +49,8 @@ typedef struct DmaChan {
 
 typedef struct sceDmaEnv { unsigned char d[0x14]; } sceDmaEnv;
 
-#define D_00485EE0 D_00485EE0__mu_libgraph_103D68 /* merge_units */
-extern DmaChan *D_00485EE0[10] __asm__("D_00485EE0");
+#define dch D_00485EE0__mu_libgraph_103D68 /* merge_units */
+extern DmaChan *dch[10] __asm__("dch");
 
 static int D_00498320[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
 #define memclr memclr__mu_libgraph_103D68 /* merge_units */
@@ -68,7 +68,7 @@ int sceDmaReset(int mode)
     int i;
     for (i = 0; i < 10; i++) {
         if (D_00498320[i]) {
-            DmaChan *d = D_00485EE0[i];
+            DmaChan *d = dch[i];
             d->sadr = 0;
             d->chcr = 0;
             d->tadr = 0;
@@ -85,7 +85,7 @@ int sceDmaReset(int mode)
         *(volatile unsigned int *)0x1000E000 |= 1;
     return ret;
 }
-#undef D_00485EE0 /* merge_units */
+#undef dch /* merge_units */
 #undef memclr /* merge_units */
 #undef sceDmaPutEnv /* merge_units */
 /* merge_units: end libgraph_103D68 */

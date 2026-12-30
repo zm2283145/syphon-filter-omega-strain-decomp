@@ -105,7 +105,7 @@ extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void cGOBJ_GetMovementState_140E90();
 
-void *D_004DAF10[8] = {
+void *cGOBJTriggerEventMsg_vtable[8] = {
     0, 0, &cGOBJTriggerEventMsg_dtor, &cGOBJTriggerEventMsg_Clone,
     &cGOBJTriggerEventMsg_Pack, &cGOBJTriggerEventMsg_getSOBJClassId, 0, 0,
 };
@@ -151,7 +151,7 @@ void *D_004DB040[72] = {
     &cGameGOBJ_SetParent, 0, 0, 0,
 };
 
-void *D_004DB160[72] = {
+void *cInteractGOBJ_vtable[72] = {
     0, 0, &cInteractGOBJ_dtor, &cInteractGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGameGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGameGOBJ_NetActivate, &cGameGOBJ_NetDeactivate, &cGameGOBJ_NetEnable, &cGameGOBJ_NetDisable,

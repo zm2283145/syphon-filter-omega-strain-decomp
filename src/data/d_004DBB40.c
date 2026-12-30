@@ -114,7 +114,7 @@ extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void cGOBJ_GetMovementState_140E90();
 
-void *D_004DBB40[8] = {
+void *cNetSpawnParticleMsg___vt[8] = {
     0, 0, &cNetSpawnParticleMsg_dtor, &cNetSpawnParticleMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetSpawnParticleMsg_Pack, &cNetSpawnParticleMsg_GetMsgId,
 };
@@ -179,7 +179,7 @@ void *D_004DBD80[68] = {
     &cGOBJ_ReceiveDamage, &cGOBJ_CheckBullet, &cGOBJ_GetHealthState, &cGOBJ_Die,
 };
 
-void *D_004DBE90[8] = {
+void *cParticleFx_vtable[8] = {
     0, 0, &cParticleFx_dtor, &cParticleFx_SfxStart,
     &cParticleFx_SfxStop, &cParticleFx_SfxUpdate, &cParticleFx_SfxRender, 0,
 };
@@ -189,7 +189,7 @@ void *D_004DBEB0[8] = {
     &Event_PackHeader, &cNINotice_getSOBJClassId, 0, 0,
 };
 
-void *D_004DBED0[78] = {
+void *cNIEventLight_vtable[78] = {
     0, 0, &cNIEventLight_dtor, &cNIEventLight_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cNIEventBase_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

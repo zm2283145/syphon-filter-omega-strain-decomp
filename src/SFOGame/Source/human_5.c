@@ -406,7 +406,7 @@ void cWeapon_DrawLastWeaponUsed(int item);
 extern char D_0049D040[];
 extern char D_0049D048[];
 extern char D_004DA950[];
-extern char g_CasEventMsgClass[];
+extern char nMSGLIB_cCharEventMsg_mName[];
 
 static inline int ActBit(int v, int n) { return (v >> n) & 1; }
 static inline bool IsDown(Actor9F* a, int n) { return (a->cur3238 >> n) & 1; }
@@ -436,7 +436,7 @@ extern "C" void Actor_ReactToActionChanges(Actor9F* a)
             }
             {
                 ActMsg m;
-                cMessage_ctor_cMessageNameR(&m, g_CasEventMsgClass);
+                cMessage_ctor_cMessageNameR(&m, nMSGLIB_cCharEventMsg_mName);
                 m.actor = a;
                 m.action = (char)act;
                 m.kind = 1;
@@ -451,7 +451,7 @@ extern "C" void Actor_ReactToActionChanges(Actor9F* a)
     }
     if (ActTriggered(a, 16)) {
         ActMsg m;
-        cMessage_ctor_cMessageNameR(&m, g_CasEventMsgClass);
+        cMessage_ctor_cMessageNameR(&m, nMSGLIB_cCharEventMsg_mName);
         m.actor = 0;
         m.vtable = D_004DA950;
         m.action = 0xC;
@@ -465,7 +465,7 @@ extern "C" void Actor_ReactToActionChanges(Actor9F* a)
         ActMsg m;
         a->flags3248 &= ~0x100;
         a->flags3248 &= ~0x200;
-        cMessage_ctor_cMessageNameR(&m, g_CasEventMsgClass);
+        cMessage_ctor_cMessageNameR(&m, nMSGLIB_cCharEventMsg_mName);
         m.actor = 0;
         m.vtable = D_004DA950;
         m.action = 7;
@@ -972,7 +972,7 @@ inline int Hdl::IsValid() { Act_L* p = obj; unsigned char ok = 1; if (!IsNullNV(
 inline void Hdl::Set(Act_L* l) { int none; serial = *((obj = l) ? &l->serial : (none = -1, &none)); }
 
 extern "C" {
-extern char D_004FF2B0[]; extern char D_004DCD70[]; extern char D_004DCC70[];
+extern char nMSGGAME_cAIBodyMovedMsg_name[]; extern char nMSGGAME_cAIGOBJMsg_vtable[]; extern char nMSGGAME_cAIBodyMovedMsg_vtable[];
 extern char D_004EE960[]; extern char D_004DA890[];
 #if 0 /* merge_units */
 void cSkaSystem_DetachChildrenAnchors_All(void* p);
@@ -1015,12 +1015,12 @@ struct MsgB {
     __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor(this, 0); }
 };
 struct GobjMsg : MsgB {
-    GobjMsg(int w) : MsgB(D_004FF2B0) { vtable = D_004DCD70; who = w; prio = 2; }
-    __declspec(weak) __declspec(MSG_DTOR) ~GobjMsg() { vtable = D_004DCD70; }
+    GobjMsg(int w) : MsgB(nMSGGAME_cAIBodyMovedMsg_name) { vtable = nMSGGAME_cAIGOBJMsg_vtable; who = w; prio = 2; }
+    __declspec(weak) __declspec(MSG_DTOR) ~GobjMsg() { vtable = nMSGGAME_cAIGOBJMsg_vtable; }
 };
 struct BodyMovedMsg : GobjMsg {
-    BodyMovedMsg(int w) : GobjMsg(w) { vtable = D_004DCC70; picked = 0; }
-    __declspec(weak) __declspec(MSG_DTOR) ~BodyMovedMsg() { vtable = D_004DCC70; }
+    BodyMovedMsg(int w) : GobjMsg(w) { vtable = nMSGGAME_cAIBodyMovedMsg_vtable; picked = 0; }
+    __declspec(weak) __declspec(MSG_DTOR) ~BodyMovedMsg() { vtable = nMSGGAME_cAIBodyMovedMsg_vtable; }
 };
 struct PickupMsg : MsgB {
     PickupMsg() : MsgB(D_004EE960) { vtable = D_004DA890; }
@@ -1116,7 +1116,7 @@ static inline void merge_flush_cTurnOnWeaponPickupMsg_dtor(void) {} /* merge_uni
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cAIBodyMovedMsg_dtor, D_004DCC70, D_004DCD70, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cAIBodyMovedMsg_dtor, nMSGGAME_cAIBodyMovedMsg_vtable, nMSGGAME_cAIGOBJMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001A0780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001A0780 */
@@ -1495,9 +1495,9 @@ struct cHuman {
 };
 
 extern "C" {
-extern char D_00542B60[];
-extern void* const D_004DA930[];
-extern char D_004D9DE0[];
+extern char cSkaAnimEndedMessage_mName[];
+extern void* const cSkaAnimEndedMessage_vtable[];
+extern char cCBData_vtable[];
 extern char D_004DA870[];
 extern char D_0049D8D0[];
 extern float g_DefaultMotionTransition;
@@ -1546,12 +1546,12 @@ void nCallback_SetCallback(void* p);
 static inline void MsgInit(cMsg* m0)
 {
     cMsg* m = m0;
-    cMessage_ctor_cMessageNameR(m, D_00542B60);
-    m->vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(m, cSkaAnimEndedMessage_mName);
+    m->vtable = ((char*)cSkaAnimEndedMessage_vtable);
     m->f24 = 0; m->b28 = 0; m->f2C = 0; m->b30 = 0; m->f34 = 0;
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = ((char*)D_004DA930); cMessage_dtor(this, 0); } };
+struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = ((char*)cSkaAnimEndedMessage_vtable); cMessage_dtor(this, 0); } };
 static inline void AddR(void* s, int* b, int mode, cCrossFade* cf, const cMsg& m1, const cMsg& m2, cAnimCheckpoints* x, float f0, float f1) { void* pg = b + 1; cSkaRequestStream_AddRequest(s, b[0], mode, cf, pg, m1, m2, x, f0, f1); }
 static inline float Inv(float t) { return t != 0.0f ? 1.0f / t : 3.4028235e38f; }
 
@@ -1678,7 +1678,7 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
         callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, REGION_KSEL(REGION_SEL(0x2433, 0x2449), 0x245f));
     }
     if (callback) {
-        callback->vt = D_004D9DE0;
+        callback->vt = cCBData_vtable;
         callback->b4 = 1;
         callback->duration = callbackWaitDuration;
         callback->b5 = 0;
@@ -1723,16 +1723,16 @@ void cSkaSystem_PlayAnimation(char* self, int* motion, int a2, int a3, int a4)
 { extern void cMessage_ctor_cMessageNameR(Msg* m, void* type); extern void cSkaRequestStream_AddRequest(void* ctl, int id, int a2, int a3, void* p, Msg* m1, Msg* m2, int a7, float f0, float f1); /* merge_units */
     Msg m1;
     Msg m2;
-    cMessage_ctor_cMessageNameR(&m1, D_00542B60);
-    m1.vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(&m1, cSkaAnimEndedMessage_mName);
+    m1.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     m1.a = 0; m1.b = 0; m1.c = 0; m1.d = 0; m1.e = 0;
-    cMessage_ctor_cMessageNameR(&m2, D_00542B60);
-    m2.vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(&m2, cSkaAnimEndedMessage_mName);
+    m2.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     m2.a = 0; m2.b = 0; m2.c = 0; m2.d = 0; m2.e = 0;
     cSkaRequestStream_AddRequest(self + 0x34, motion[0], a2, a3, motion + 1, &m1, &m2, a4, -1.0f, 0.0f);
-    m2.vtable = ((char*)D_004DA930);
+    m2.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     cMessage_dtor(&m2, 0);
-    m1.vtable = ((char*)D_004DA930);
+    m1.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     cMessage_dtor(&m1, 0);
 }
 static inline void merge_flush_func_001A13F0(void) {} /* merge_units */

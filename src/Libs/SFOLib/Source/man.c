@@ -254,14 +254,14 @@ struct Ctx {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern Ctx g_Video;
+extern Ctx gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(Ctx*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(Ctx*)&gXLib) /* merge_units */
 
 extern int D_00538C64;
 extern char D_00538C68;
-extern U64 D_004BC1B0;
+extern U64 XLib_alphaBlendModes;
 extern U64 D_005392D8;
 extern int D_005382C8;
 extern int D_005382CC;
@@ -272,9 +272,9 @@ extern float D_00538370;
 extern int D_005381C4;
 extern int D_00538164;
 extern int D_00538170;
-extern int D_004932C0[];
-extern int D_004932E0[];
-extern char D_00537F80[];
+extern int cVU1Man_uCodeStartEEAddrs[];
+extern int cVU1Man_uCodeEndEEAddrs[];
+extern char gDmaMan[];
 #if 0 /* merge_units */
 extern cTexMan* g_TextureMgr;
 #endif /* merge_units */
@@ -283,12 +283,12 @@ extern char g_TextureMgr []; /* merge_units */
 
 extern char D_0047DB00[];
 #if 0 /* merge_units */
-extern u32 D_004933F0;
+extern u32 specularMagic;
 #endif /* merge_units */
-extern char D_004933F0 []; /* merge_units */
-#define D_004933F0 (*(u32*)&D_004933F0) /* merge_units */
+extern char specularMagic []; /* merge_units */
+#define specularMagic (*(u32*)&specularMagic) /* merge_units */
 
-extern float D_004933F8;
+extern float specularPower;
 #if 0 /* merge_units */
 extern GunM D_00537E10;
 #endif /* merge_units */
@@ -376,17 +376,17 @@ inline GunM::GunM(float a, float b, float c, float d, float e, float f, float g,
 inline GunM::GunM(const GunM* p) { cMatrix_ctor_cMatrixR(this, p); }
 static inline GunM Transposed(const GunM& m) { GunM a; return GunM(cMatrix_Transpose(cMatrix_ctor_cMatrixR(&a, &m))); }
 static inline void MulTo34(NxM& d, const GunM& a, const GunM& b) { GunM r; const GunM* pa = &a; Mul44(&r, pa, &b); d = r; }
-#define TOP (&g_Video.stk[D_00538C64])
+#define TOP (&gXLib.stk[D_00538C64])
 static inline float FogF(float n, float y) { float b = D_00538370; return b + n / y; }
 static inline void SetFog(int v) { D_005382C8 = 1; D_005382CC = 5; D_005382D0 = v; D_005382D4 = 3; }
 static inline void SetTex(int v) {
     if (v != D_00538170) {
-        cDmaMan_InsertChain(D_00537F80, 1, D_004932C0[v], D_004932E0[v]);
+        cDmaMan_InsertChain(gDmaMan, 1, cVU1Man_uCodeStartEEAddrs[v], cVU1Man_uCodeEndEEAddrs[v]);
         D_00538170 = v;
     }
     D_005381C4++;
 }
-static inline void Push() { g_Video.stk[D_00538C64 + 1] = g_Video.stk[D_00538C64]; D_00538C64++; }
+static inline void Push() { gXLib.stk[D_00538C64 + 1] = gXLib.stk[D_00538C64]; D_00538C64++; }
 static inline void MulBy(GunM* d, const GunM* b) { Mul44(d, d, b); D_00538C68 = 1; }
 static inline void Pop() { D_00538C64--; D_00538C68 = 1; }
 
@@ -402,14 +402,14 @@ extern "C" void gunList_GunRender(gunList* self, u32 dcode, const GunM& gunLocat
     if (self->gunLoading) return;
     Push();
     MulBy(TOP, &gunLocation);
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     if (self->gunTransparency >= 0) {
         SetFog(self->gunTransparency);
         transparency = self->gunTransparency + 1;
     } else {
         SetFog(transparency);
     }
-    renderContext = XLib_SetModelContext(&g_Video, &gunLocation, dcode, 0x480000);
+    renderContext = XLib_SetModelContext(&gXLib, &gunLocation, dcode, 0x480000);
     show = 1;
     if (!hud) {
         if (renderContext & 0x80000000) {
@@ -458,7 +458,7 @@ extern "C" void gunList_GunRender(gunList* self, u32 dcode, const GunM& gunLocat
         }
     }
     int kMaxGunDmaSize = self->gunPartCount * 3 + 245;
-    U64* dmaVif = (U64*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, kMaxGunDmaSize);
+    U64* dmaVif = (U64*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, kMaxGunDmaSize);
     *dmaVif++ = ((U64)(u32)D_0047DB00 << 32) + 0x3000000A;
     *dmaVif++ = 0;
     manStaticData& header = *(manStaticData*)dmaVif;
@@ -466,11 +466,11 @@ extern "C" void gunList_GunRender(gunList* self, u32 dcode, const GunM& gunLocat
     header.dmaCNT = 0x100000A4;
     header.vifUnpack = ((U64)0x6CA30075 << 32) | 0x01000404;
     header.partflagsUnused = 0;
-    header.partflagsMagic = D_004933F0;
-    header.partflagsPower = D_004933F8;
+    header.partflagsMagic = specularMagic;
+    header.partflagsPower = specularPower;
     header.pflags5unused = 0;
-    header.pflags5magic = D_004933F0;
-    header.pflags5power = D_004933F8;
+    header.pflags5magic = specularMagic;
+    header.pflags5power = specularPower;
     header.gflags.x = transparency + 0x47000000;
     header.gflags.y = 0;
     header.gflags.z = show - 1;
@@ -573,13 +573,13 @@ extern "C" void gunList_GunRender(gunList* self, u32 dcode, const GunM& gunLocat
             dmaVif += 6;
         }
     }
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, dmaVif);
-    XLib_Restore(&g_Video);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, dmaVif);
+    XLib_Restore(&gXLib);
     Pop();
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
-#undef D_004933F0 /* merge_units */
+#undef specularMagic /* merge_units */
 #undef D_00537E10 /* merge_units */
 #undef D_00537D80 /* merge_units */
 #undef D_00537DD0 /* merge_units */
@@ -2008,13 +2008,13 @@ struct Skm {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int D_004933F0;
+extern int specularMagic;
 #endif /* merge_units */
-#define D_004933F0 (*(int*)&D_004933F0) /* merge_units */
+#define specularMagic (*(int*)&specularMagic) /* merge_units */
 
 extern int D_00493400;
 extern int D_00493408;
-extern int g_VisionThermal;
+extern int modeIR;
 extern M_00386AD0 D_0055DEC0;
 #if 0 /* merge_units */
 extern M_00386AD0 D_00537E10;
@@ -2033,14 +2033,14 @@ extern "C" void cMan_ManDMAHeader(Skm* s, Pkt* p, void* unused, void* pal, U64 t
     p->tag = 0x100000A4;
     p->gif = 0x6CA3007501000404ULL;
     p->d10 = 0;
-    p->i18 = D_004933F0;
-    p->f1C = D_004933F8;
+    p->i18 = specularMagic;
+    p->f1C = specularPower;
     p->d20 = 0;
-    p->i28 = D_004933F0;
-    p->f2C = D_004933F8;
+    p->i28 = specularMagic;
+    p->f2C = specularPower;
     p->d30 = t0;
-    p->i38 = D_004933F0;
-    p->f3C = D_004933F8;
+    p->i38 = specularMagic;
+    p->f3C = specularPower;
     float f = s->i2C08;
     if (f < 0.0f) f = 0.0f;
     if (s1) f = -1.0f;
@@ -2048,7 +2048,7 @@ extern "C" void cMan_ManDMAHeader(Skm* s, Pkt* p, void* unused, void* pal, U64 t
     p->f74 = f;
     p->i78 = s->c2BDA - 1;
     p->i7C = s->h2BD8 << 4;
-    if (s1 || g_VisionThermal) {
+    if (s1 || modeIR) {
         QZero(&p->m, 4);
         float g = s1;
         p->v.x = g;
@@ -2127,7 +2127,7 @@ extern "C" void cMan_ManDMAHeader(Skm* s, Pkt* p, void* unused, void* pal, U64 t
     p->z[2] = 0;
     p->z[3] = 0;
 }
-#undef D_004933F0 /* merge_units */
+#undef specularMagic /* merge_units */
 #undef D_00537E10 /* merge_units */
 #undef D_00537D80 /* merge_units */
 static inline void merge_flush_func_00386AD0(void) {} /* merge_units */
@@ -2521,9 +2521,9 @@ struct Ctx_003870C0 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern Ctx_003870C0 g_Video;
+extern Ctx_003870C0 gXLib;
 #endif /* merge_units */
-#define g_Video (*(Ctx_003870C0*)&g_Video) /* merge_units */
+#define gXLib (*(Ctx_003870C0*)&gXLib) /* merge_units */
 
 extern int D_00538C60;
 extern int D_004933E8;
@@ -2669,7 +2669,7 @@ namespace mu_func_003870C0 { extern "C" void XLib_Restore(Ctx_003870C0*); } /* m
 typedef char* (*DrawCpu4)(cMan_003870C0*, char*, int, int);
 #define TIMER (*(volatile int*)0x10000000)
 
-static inline Cam* CurCam() { return &g_Video.cams[D_00538C60]; }
+static inline Cam* CurCam() { return &gXLib.cams[D_00538C60]; }
 static inline void MulBy_003870C0(M_003870C0* d, const M_003870C0* b) { Mul44(d, d, b); }
 static inline void Pop_003870C0(cMan_003870C0* s) { s->x2DAC = TIMER; D_00538C68 = 1; D_00538C64--; }
 
@@ -2696,7 +2696,7 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
         if (this->c2BDB && this->c2BDC) return;
     }
     saved = *TOP;
-    g_Video.stk[D_00538C64 + 1] = g_Video.stk[D_00538C64];
+    gXLib.stk[D_00538C64 + 1] = gXLib.stk[D_00538C64];
     D_00538C64++;
     MulBy_003870C0(TOP, TGU((&skeleton)->xf));
     D_00538C68 = 1;
@@ -2737,7 +2737,7 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
         SetFog(0x80);
         level = 0x80;
     }
-    this->flags = XLib_SetModelContext(&g_Video, TGU((&skeleton)->xf), dcode, 0x480000);
+    this->flags = XLib_SetModelContext(&gXLib, TGU((&skeleton)->xf), dcode, 0x480000);
     if (this->flags & 0x180) {
         float f = FogF(D_00538380, pos.y);
         if (f > 255.0f) f = 255.0f;
@@ -2758,7 +2758,7 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
     if (this->c2BDA) {
         D_005381C4 = 0;
         if (a3) SetTex(D_00538168);
-        else if (g_VisionThermal) SetTex(D_0053816C);
+        else if (modeIR) SetTex(D_0053816C);
         else SetTex(D_00538164);
         frame = g_VideoFrameCounter;
         if (!a3 && !t0) {
@@ -2788,7 +2788,7 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
             f = Transposed_003870C0(f);
             To34b(modifier.lights.m, f);
             blur = 0;
-        } else if (g_VisionThermal) {
+        } else if (modeIR) {
             M_003870C0 f;
             f.Set4(V_003870C0(-1.0f, 0.0f, 0.0f, 0.0f), V_003870C0(0.0f, 0.0f, -1.0f, 0.0f), V_003870C0(0.0f, 0.0f, 0.0f, 0.0f), V_003870C0(0.0f, 0.0f, 0.0f, 0.0f));
             M_003870C0 t = *TOP;
@@ -2810,7 +2810,7 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
             int size = this->u23C0 * 4 + 0x1B1 + n * 0x57;
             if (this->i2C08) size += 0xF0;
             if (this->c2C12) size += this->c2C12 * 18 + 12;
-            pk = (char*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, size);
+            pk = (char*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, size);
             *(U64*)pk = ((U64)(u32)D_0047DB00 << 32) + 0x3000000A; pk += 8;
             *(U64*)pk = 0; pk += 8;
         }
@@ -2989,15 +2989,15 @@ void cMan_003870C0::ManRender(cSkeleton& skeleton, unsigned int dcode, int a3, i
             pk = cMan_ManDMAShells(this, pk, level);
         }
         this->x2DA8 = TIMER;
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, pk);
-        XLib_Restore(&g_Video);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, pk);
+        XLib_Restore(&gXLib);
     }
     Pop_003870C0(this);
 }
 #undef cMatrix_ctor_cMatrixR /* merge_units */
 #undef cMatrix_Transpose /* merge_units */
 #undef cMatrix_Set_ColumnMajorForm /* merge_units */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_VideoFrameCounter /* merge_units */
 #undef D_0055DF00 /* merge_units */
 #undef D_00537DD0 /* merge_units */
@@ -3058,7 +3058,7 @@ typedef struct SkMdl {
     unsigned char b2BDC;
 } SkMdl;
 extern "C" {
-extern MCache g_AgentPartCache;
+extern MCache monster;
 #if 0 /* merge_units */
 extern TMgr* g_TextureMgr;
 #endif /* merge_units */
@@ -3073,8 +3073,8 @@ extern "C" signed char cMan_CheckLoading(SkMdl* m)
     unsigned long n = m->count;
     int lod;
     m->missing = 0;
-    int s = FindPart__7MonsterF1(&g_AgentPartCache, m->key);
-    if (s != -1 && !g_AgentPartCache.recs[s][0].p) {
+    int s = FindPart__7MonsterF1(&monster, m->key);
+    if (s != -1 && !monster.recs[s][0].p) {
         m->missing++;
     }
     for (lod = 0; lod < 2; lod++) {
@@ -3084,19 +3084,19 @@ extern "C" signed char cMan_CheckLoading(SkMdl* m)
             if (!e->p) {
                 unsigned short h = e->h;
                 if (h) {
-                    if (g_AgentPartCache.recs[e->h][lod].p) {
-                        m->part[lod][i].p = g_AgentPartCache.recs[h][lod].p;
-                        m->part[lod][i].h = g_AgentPartCache.recs[h][lod].h;
-                        m->part[lod][i].b6 = g_AgentPartCache.recs[h][lod].b6;
-                        m->part[lod][i].b7 = g_AgentPartCache.recs[h][lod].b7;
-                        m->part[lod][i].f8 = g_AgentPartCache.recs[h][lod].f8;
-                        m->part[lod][i].fC = g_AgentPartCache.recs[h][lod].fC;
-                        m->part[lod ^ 1][i].p = g_AgentPartCache.recs[h][lod ^ 1].p;
-                        m->part[lod ^ 1][i].h = g_AgentPartCache.recs[h][lod ^ 1].h;
-                        m->part[lod ^ 1][i].b6 = g_AgentPartCache.recs[h][lod ^ 1].b6;
-                        m->part[lod ^ 1][i].b7 = g_AgentPartCache.recs[h][lod ^ 1].b7;
-                        m->part[lod ^ 1][i].f8 = g_AgentPartCache.recs[h][lod ^ 1].f8;
-                        m->part[lod ^ 1][i].fC = g_AgentPartCache.recs[h][lod ^ 1].fC;
+                    if (monster.recs[e->h][lod].p) {
+                        m->part[lod][i].p = monster.recs[h][lod].p;
+                        m->part[lod][i].h = monster.recs[h][lod].h;
+                        m->part[lod][i].b6 = monster.recs[h][lod].b6;
+                        m->part[lod][i].b7 = monster.recs[h][lod].b7;
+                        m->part[lod][i].f8 = monster.recs[h][lod].f8;
+                        m->part[lod][i].fC = monster.recs[h][lod].fC;
+                        m->part[lod ^ 1][i].p = monster.recs[h][lod ^ 1].p;
+                        m->part[lod ^ 1][i].h = monster.recs[h][lod ^ 1].h;
+                        m->part[lod ^ 1][i].b6 = monster.recs[h][lod ^ 1].b6;
+                        m->part[lod ^ 1][i].b7 = monster.recs[h][lod ^ 1].b7;
+                        m->part[lod ^ 1][i].f8 = monster.recs[h][lod ^ 1].f8;
+                        m->part[lod ^ 1][i].fC = monster.recs[h][lod ^ 1].fC;
                     } else {
                         m->missing++;
                     }
@@ -3655,7 +3655,7 @@ extern TxManager* g_TextureMgr;
 #define g_TextureMgr (*(TxManager **)&g_TextureMgr) /* merge_units */
 
 
-    extern int g_VisionThermal,D_0055DE90;
+    extern int modeIR,D_0055DE90;
     extern short D_0053B360[],D_0053B362,D_0053B364,D_0053B366,D_0053B368;
     
 #if 0 /* merge_units */
@@ -3703,7 +3703,7 @@ extern "C" long long cMan_ManRequestTextures(TxModel* self,int which,int overrid
         }
         return 0x20059a019930acc0LL;
     }
-    if(g_VisionThermal){
+    if(modeIR){
         mgr->count=0;
         mgr->flag=0;
         tx_queue(mgr,D_0053B360[0]);
@@ -3886,20 +3886,20 @@ struct cXVideo {
 
 extern "C" {
 #if 0 /* merge_units */
-extern cXVideo g_Video;
+extern cXVideo gXLib;
 #endif /* merge_units */
-#define g_Video (*(cXVideo*)&g_Video) /* merge_units */
+#define gXLib (*(cXVideo*)&gXLib) /* merge_units */
 
 
 extern float D_00538258[];
 extern float D_00538268[];
 extern int D_00538278;
-extern cMatrix_0038B120 g_IdentityMatrix;
+extern cMatrix_0038B120 cMatrix_sUnitMatrix;
 extern cMatrix_0038B120 D_00539070;
 }
 
-static inline cXViewport& GetViewport() { return g_Video.viewports[D_00538C60]; }
-static inline const cMatrix_0038B120& GetScreenMatrix() { if (GetViewport().isOrtho) return g_IdentityMatrix; return D_00539070; }
+static inline cXViewport& GetViewport() { return gXLib.viewports[D_00538C60]; }
+static inline const cMatrix_0038B120& GetScreenMatrix() { if (GetViewport().isOrtho) return cMatrix_sUnitMatrix; return D_00539070; }
 
 static inline void MatMul(cMatrix_0038B120& d, const cMatrix_0038B120& a, const cMatrix_0038B120& b) { __asm__ volatile("lqc2 vf4, 0x0(%2); lqc2 vf5, 0x10(%2); lqc2 vf6, 0x20(%2); lqc2 vf7, 0x30(%2); lqc2 vf8, 0x0(%1); lqc2 vf9, 0x10(%1); lqc2 vf10, 0x20(%1); lqc2 vf11, 0x30(%1); vmulax.xyzw ACC, vf4, vf8x; vmadday.xyzw ACC, vf5, vf8y; vmaddaz.xyzw ACC, vf6, vf8z; vmaddw.xyzw vf12, vf7, vf8w; vmulax.xyzw ACC, vf4, vf9x; vmadday.xyzw ACC, vf5, vf9y; vmaddaz.xyzw ACC, vf6, vf9z; vmaddw.xyzw vf13, vf7, vf9w; vmulax.xyzw ACC, vf4, vf10x; vmadday.xyzw ACC, vf5, vf10y; vmaddaz.xyzw ACC, vf6, vf10z; vmaddw.xyzw vf14, vf7, vf10w; vmulax.xyzw ACC, vf4, vf11x; vmadday.xyzw ACC, vf5, vf11y; vmaddaz.xyzw ACC, vf6, vf11z; vmaddw.xyzw vf15, vf7, vf11w; sqc2 vf12, 0x0(%0); sqc2 vf13, 0x10(%0); sqc2 vf14, 0x20(%0); sqc2 vf15, 0x30(%0)" : : "r"(&d), "r"(&b), "r"(&a) : "memory"); }
 
@@ -3921,7 +3921,7 @@ extern "C" void cMan_GetLocal2ScreenMatrix(cMatrix_0038B120& local2ScreenMatrix,
     MatMul(camera2ScreenMatrix, scaleNOffsetMatrix, camera2ScreenMatrix);
     MatMul(local2ScreenMatrix, camera2ScreenMatrix, local2CameraMatrix);
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 static inline void merge_flush_func_0038B120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0038B120 */
@@ -3973,10 +3973,10 @@ typedef struct Equip_38B530 {
     u16 limit;
 } Equip_38B530;
 
-extern GripTab_38B530 D_00571510[];
-extern u8 D_0053B340[];
-extern u8 D_0053B348[];
-extern char g_MorphCurveGrip[]; extern char g_MorphCurveActive[]; extern char g_MorphCurvePeriodic[];
+extern GripTab_38B530 indexGunHandMorphs[];
+extern u8 wasShotBlend[];
+extern u8 blinkBlend[];
+extern char triggerPullAnim[]; extern char g_MorphCurveActive[]; extern char g_MorphCurvePeriodic[];
 #if 0 /* merge_units */
 extern float AnimMix(int frame, char* track);
 #endif /* merge_units */
@@ -3999,13 +3999,13 @@ void cMan_UpdateMorphs(Equip_38B530* e)
             i = e->g0->n + 1;
             e->w0b = 0.0f;
             if (i >= 0) {
-                e->k0 = D_00571510[e->type].a[i];
+                e->k0 = indexGunHandMorphs[e->type].a[i];
                 e->w0 = 1.0f;
             } else {
                 e->w0 = 0.0f;
             }
         }
-        f = AnimMix(e->s0, g_MorphCurveGrip);
+        f = AnimMix(e->s0, triggerPullAnim);
         e->w0 = f;
         e->w0b = 1.0f - f;
     }
@@ -4015,13 +4015,13 @@ void cMan_UpdateMorphs(Equip_38B530* e)
             i = e->g1->n + 1;
             e->w1b = 0.0f;
             if (i >= 0) {
-                e->k1 = D_00571510[e->type].b[i];
+                e->k1 = indexGunHandMorphs[e->type].b[i];
                 e->w1 = 1.0f;
             } else {
                 e->w1 = 0.0f;
             }
         }
-        f = AnimMix(e->s1, g_MorphCurveGrip);
+        f = AnimMix(e->s1, triggerPullAnim);
         e->w1 = f;
         e->w1b = 1.0f - f;
     }
@@ -4032,7 +4032,7 @@ void cMan_UpdateMorphs(Equip_38B530* e)
             e->limit = 3000;
         }
         if (e->count < 8) {
-            e->ids[e->count] = D_0053B340[e->type];
+            e->ids[e->count] = wasShotBlend[e->type];
             e->vals[e->count] = AnimMix(e->s2, g_MorphCurveActive);
             if (!e->vals[e->count]) {
             } else {
@@ -4049,7 +4049,7 @@ void cMan_UpdateMorphs(Equip_38B530* e)
             e->limit = (Libc_Rand() & 0x3FF) + 300;
         }
         if (e->count < 8) {
-            e->ids[e->count] = D_0053B348[e->type];
+            e->ids[e->count] = blinkBlend[e->type];
             e->vals[e->count] = AnimMix(e->timer, g_MorphCurvePeriodic);
             if (!e->vals[e->count]) {
             } else {
@@ -4098,10 +4098,10 @@ static inline void merge_flush_func_0038B800(void) {} /* merge_units */
  */
 
 
-extern int WoundEffectTable[256];
+extern int bloodEffect[256];
 
 void cMan_SetBloodEffect(int index, int value) {
-    WoundEffectTable[index & 0xFF] = value;
+    bloodEffect[index & 0xFF] = value;
 }
 static inline void merge_flush_func_0038B8B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4491,8 +4491,8 @@ typedef struct cMan_0038C050 {
 extern "C" {
 extern int D_00542D40;
 extern int D_00542D48;
-extern unsigned int D_004937C0[];
-extern unsigned int D_004937D0[];
+extern unsigned int cVU0Man_uCodeStartEEAddrs[];
+extern unsigned int cVU0Man_uCodeEndEEAddrs[];
 extern char D_004BC310[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #if 0 /* merge_units */
@@ -4578,8 +4578,8 @@ extern "C" unsigned int cMan_BloodHit(cMan_0038C050* self, bloodHitInfo* hitInfo
     {
         int idx = D_00542D40;
         if (idx != D_00542D48) {
-            unsigned int end = D_004937D0[idx];
-            unsigned int start = D_004937C0[idx];
+            unsigned int end = cVU0Man_uCodeEndEEAddrs[idx];
+            unsigned int start = cVU0Man_uCodeStartEEAddrs[idx];
             *(volatile int*)0x10008020 = (end - start) >> 4;
             *(volatile int*)0x10008010 = start;
             *(volatile int*)0x10008000 = 0x101;

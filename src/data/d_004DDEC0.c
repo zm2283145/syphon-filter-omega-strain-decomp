@@ -153,7 +153,7 @@ void *D_004DE0D0[8] = {
     0, 0, 0, 0,
 };
 
-void *D_004DE0F0[8] = {
+void *cNetCalloutMsg_vtable[8] = {
     0, 0, &cNetCalloutMsg_dtor, &cNetCalloutMsg_Clone,
     &cNetCalloutMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

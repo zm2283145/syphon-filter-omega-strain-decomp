@@ -166,7 +166,7 @@ typedef struct Ctx {
     Ent ents[1];
 } Ctx;
 typedef struct CtxCur { char pad[0xA70]; int cur; } CtxCur;
-extern char D_00537F80[];
+extern char gDmaMan[];
 extern u64_t* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a, int b, int c, int d, int e);
 extern void cXViewport_Validate(Ent* e);
 
@@ -175,7 +175,7 @@ typedef struct GsQ_98A0 { u64_t lo, hi; } GsQ_98A0;
    for the current buffer entry; the A+D pairs straddle quadwords. */
 void XLib_UpdateRenderFrameEnv(Ctx* c)
 {
-    GsQ_98A0* q = (GsQ_98A0*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 0x10, 0, 1);
+    GsQ_98A0* q = (GsQ_98A0*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 0x10, 0, 1);
     Ent* e;
 #if REGION_KOR
     q[0].lo = 0x11000000;

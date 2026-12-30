@@ -1173,7 +1173,7 @@ namespace mu_func_00273F00 { extern "C" int operator_delete(...); } /* merge_uni
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 #pragma inline_depth(10)
 static inline void beg0_00273F00(char **o, char *l) { int r; std_list_cHudTargetInfoPtr_begin_void_2(&r, l); cLListIterator_cHudTargetInfoPtr_ctor_listR(o, &r); }
@@ -1394,7 +1394,7 @@ namespace mu_func_00274260 { extern "C" void cHudTargetInfo_SetModel(MRec_002742
 int cTargetManager_IsLosBlocked(char* a, int b, VObj* c, int d, int e);
 VObj* cGobjController_GetTarget(VObj* c);
 void std_list_deleter_cSafePtr_cGOBJ_insert(int* res, char* list, char** pos, Hnd_00274260* h);
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 #if 0 /* merge_units */
 extern float D_004FFDB0[4];
 #endif /* merge_units */
@@ -1441,7 +1441,7 @@ static inline bool Alive(VObj* o) { return o->b2D && o->b2C && !o->b2E; }
 #define SetBoth(r, c) (cInterfaceElement_SetFilterColor(F_((r)->icon1, 0x60, char*), (c)), cInterfaceElement_SetFilterColor(F_((r)->icon0, 0x60, char*), (c)))
 
 #pragma bool off
-static inline int Hidden(int a, VObj* o) { return !(cTargetManager_IsLosBlocked(g_TargetVisMgr, a, o, 0, 0) != 0); }
+static inline int Hidden(int a, VObj* o) { return !(cTargetManager_IsLosBlocked(gTargetManager, a, o, 0, 0) != 0); }
 #pragma bool reset
 extern "C" unsigned char cHudTargetInfo_Update(MRec_00274260* rec, char* list, char* hlist, float* best, float scale)
 {
@@ -1576,7 +1576,7 @@ extern int D_004FFD58;
 extern int D_004FFD60;
 extern int D_004FFD68;
 extern int D_004FFD70;
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 }
 
 #define S4(n) virtual void s##n##a(); virtual void s##n##b(); virtual void s##n##c(); virtual void s##n##d();
@@ -1630,7 +1630,7 @@ extern "C" int cHudTargetInfo_SetModel(Marker274750* m, signed char big)
         *(char**)o = D_004DC810;
     }
     m->icon = (Icon274750*)o;
-    m->icon->SetProp(g_IdentityMatrix, 0);
+    m->icon->SetProp(cMatrix_sUnitMatrix, 0);
 }
 #undef cMemMan_Allocate /* merge_units */
 #undef cIE_GOBJ_ctor /* merge_units */
@@ -1763,8 +1763,8 @@ void* cGOBJ_SOBJ_convert(int); /* merge_units */
 
 
 
-extern unsigned char g_IsMultiplayer;
-extern char D_0052ACF8[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char cNetRemoveHudObjectiveMsg_m_Name[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
 extern void cNetRemoveHudObjectiveMsg_dtor();
@@ -1776,7 +1776,7 @@ void* cNetRemoveHudObjectiveMsg_dtor(void* self, short deleteFlag); /* merge_uni
 
 extern void cNetRemoveHudObjectiveMsg_Clone();
 extern void cNetRemoveHudObjectiveMsg_Pack();
-void * const D_004DE650[8] = { (void*)0x0, (void*)0x0, (void*)cNetRemoveHudObjectiveMsg_dtor, (void*)cNetRemoveHudObjectiveMsg_Clone, (void*)cNetRemoveHudObjectiveMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cNetRemoveHudObjectiveMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetRemoveHudObjectiveMsg_dtor, (void*)cNetRemoveHudObjectiveMsg_Clone, (void*)cNetRemoveHudObjectiveMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(E2HudMsg*, void*);
 #endif /* merge_units */
@@ -1799,15 +1799,15 @@ int Game_RemoveHudObjectiveInt(E2Arg* args) { extern E2GObj* cGOBJ_SOBJ_convert(
     E2GObj* obj;
     int quiet = args[1].i != 0;
     obj = cGOBJ_SOBJ_convert(args[0].i);
-    if (!quiet && g_IsMultiplayer) {
+    if (!quiet && cDME_m_bIsMultiplayer) {
         int marker = obj->marker;
         E2HudMsg msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACF8);
-        msg.vtbl = ((char*)D_004DE650);
+        cMessage_ctor_cMessageNameR(&msg, cNetRemoveHudObjectiveMsg_m_Name);
+        msg.vtbl = ((char*)cNetRemoveHudObjectiveMsg_vtable);
         msg.kind = 4;
         msg.marker = marker;
         cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
-        msg.vtbl = ((char*)D_004DE650);
+        msg.vtbl = ((char*)cNetRemoveHudObjectiveMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     cHudTargetManager_Remove(g_Hud + 0x90, &obj->marker, 1);
@@ -1822,7 +1822,7 @@ static inline void merge_flush_game_274B60(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cNetRemoveHudObjectiveMsg_dtor, D_004DE650, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetRemoveHudObjectiveMsg_dtor, cNetRemoveHudObjectiveMsg_vtable, cMessage_dtor)
 static inline void merge_flush_game_274C20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end game_274C20 */
@@ -1838,7 +1838,7 @@ typedef struct HudObjMsg_e1 {
     char pad2[8];
 } HudObjMsg_e1;
 typedef struct GObjId_e1 { char pad[0xC]; int id; } GObjId_e1;
-extern void* const D_004DE650[];
+extern void* const cNetRemoveHudObjectiveMsg_vtable[];
 #if 0 /* merge_units */
 extern GObjId_e1* cGOBJ_SOBJ_convert(int);
 #endif /* merge_units */
@@ -1871,14 +1871,14 @@ int Game_RemoveHudObjective(int* args)
 { extern GObjId_e1* cGOBJ_SOBJ_convert(int); extern void cMessage_ctor_cMessageNameR(HudObjMsg_e1* msg, void* name); extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, HudObjMsg_e1* msg, int a, int b); /* merge_units */
     HudObjMsg_e1 msg;
     GObjId_e1* obj = cGOBJ_SOBJ_convert(args[0]);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int id = obj->id;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACF8);
-        msg.vtable = ((char*)D_004DE650);
+        cMessage_ctor_cMessageNameR(&msg, cNetRemoveHudObjectiveMsg_m_Name);
+        msg.vtable = ((char*)cNetRemoveHudObjectiveMsg_vtable);
         msg.kind = 4;
         msg.id = id;
         cNetObj_SendMessage_int_cMessageR_int_int(0, &msg, -1, -1);
-        msg.vtable = ((char*)D_004DE650);
+        msg.vtable = ((char*)cNetRemoveHudObjectiveMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     cHudTargetManager_Remove(g_Hud + 0x90, &obj->id, 1);
@@ -1896,8 +1896,8 @@ typedef struct HudObjMsg_274D40 { void* vt; char pad04[0x1C]; signed char kind; 
 typedef struct HudObjGObj_274D40 { char pad[0xC]; int marker; } HudObjGObj_274D40;
 union HudObjArg_274D40 { int i; char* p; };
 extern "C" {
-extern char D_0051F098[];
-extern char D_004DE280[];
+extern char cNetLabelMsg_m_Name[];
+extern char cNetLabelMsg_vtable[];
 extern char D_004A8F80[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(HudObjMsg_274D40* m, void* type);
@@ -1967,19 +1967,19 @@ extern "C" int Game_AddHudObjective3(int* args)
     if (!text || !*text) {
         printf(D_004A8F80);
     } else {
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             HudObjMsg_274D40 m;
             marker = obj->marker;
             p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
-            m.vt = D_004DE280;
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
+            m.vt = cNetLabelMsg_vtable;
             m.w24 = marker;
             m.b28 = 1;
             p->key0 = a ? nGlobalization_GetStringIndex(a) : -1;
             p->key1 = b ? nGlobalization_GetStringIndex(b) : -1;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
         cHudTargetManager_AddObjective_cObjectIdR_charP_charP(g_Hud + 0x90, &obj->marker, text, b);
@@ -2052,19 +2052,19 @@ extern "C" int Game_AddHudObjective2(int* args)
     if (!text || !*text) {
         printf(D_004A8F80);
     } else {
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             HudObjMsg_274EC0 m;
             marker = obj->marker;
             p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
-            m.vt = D_004DE280;
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
+            m.vt = cNetLabelMsg_vtable;
             m.w24 = marker;
             m.b28 = 1;
             p->key0 = a ? nGlobalization_GetStringIndex(a) : -1;
             p->key1 = b ? nGlobalization_GetStringIndex(b) : -1;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
         cHudTargetManager_AddObjective_cObjectIdR_charP_charP(g_Hud + 0x90, &obj->marker, text, b);
@@ -2088,10 +2088,10 @@ void* cMessage_dtor(void*, short);
 
 
 #if 0 /* merge_units */
-extern char D_0052ACF8;
+extern char cNetRemoveHudObjectiveMsg_m_Name;
 #endif /* merge_units */
-extern char D_0052ACF8 []; /* merge_units */
-#define D_0052ACF8 (*(char*)&D_0052ACF8) /* merge_units */
+extern char cNetRemoveHudObjectiveMsg_m_Name []; /* merge_units */
+#define cNetRemoveHudObjectiveMsg_m_Name (*(char*)&cNetRemoveHudObjectiveMsg_m_Name) /* merge_units */
 
 
 
@@ -2102,19 +2102,19 @@ void nHudTargets_RemoveHudObjective(char * arg0, int arg1) {
     struct { char * f30[8]; signed char f50[4]; int f54[3]; } sl;
     int temp_s0;
 
-    if ((arg1 == 0) && (g_IsMultiplayer != 0)) {
+    if ((arg1 == 0) && (cDME_m_bIsMultiplayer != 0)) {
         temp_s0 = F_(arg0, 0xC, int);
-        cMessage_ctor_cMessageNameR(sl.f30, &D_0052ACF8);
-        sl.f30[0] = (char*)D_004DE650;
+        cMessage_ctor_cMessageNameR(sl.f30, &cNetRemoveHudObjectiveMsg_m_Name);
+        sl.f30[0] = (char*)cNetRemoveHudObjectiveMsg_vtable;
         sl.f50[0] = 4;
         sl.f54[0] = temp_s0;
         cNetObj_SendMessage_int_cMessageR_int_int(0, sl.f30, -1, -1);
-        sl.f30[0] = (char*)D_004DE650;
+        sl.f30[0] = (char*)cNetRemoveHudObjectiveMsg_vtable;
         cMessage_dtor(sl.f30, 0);
     }
     cHudTargetManager_Remove(g_Hud + 0x90, (int*)(arg0 + 0xC), 1);
 }
-#undef D_0052ACF8 /* merge_units */
+#undef cNetRemoveHudObjectiveMsg_m_Name /* merge_units */
 static inline void merge_flush_func_00275030(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00275030 */
@@ -2156,19 +2156,19 @@ extern "C" void nHudTargets_AddHudObjective(HudObjGObj_2750E0* obj, char* a, cha
         printf(D_004A8F80);
         return;
     }
-    if (!quiet && g_IsMultiplayer) {
+    if (!quiet && cDME_m_bIsMultiplayer) {
         int marker = obj->marker;
         HudObjMsg_2750E0 m;
         HudObjMsg_2750E0* p = &m;
-        cMessage_ctor_cMessageNameR(p, D_0051F098);
-        p->vt = D_004DE280;
+        cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
+        p->vt = cNetLabelMsg_vtable;
         p->w24 = marker;
         p->b28 = 1;
         p->key0 = a ? nGlobalization_GetStringIndex(a) : -1;
         p->key1 = b ? nGlobalization_GetStringIndex(b) : -1;
         m.kind = 4;
         cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-        m.vt = D_004DE280;
+        m.vt = cNetLabelMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     cHudTargetManager_AddObjective_cObjectIdR_charP_charP(g_Hud + 0x90, &obj->marker, text, b);

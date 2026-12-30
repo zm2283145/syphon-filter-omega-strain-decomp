@@ -139,7 +139,7 @@ void *D_0048AD90[36] = {
 
 float D_0048AE20[2] = { 0.25f, 0.0f };
 
-int D_0048AE28[2] = { 0xffffffff, 0 };
+int cNIEventFXTrack_FirstLevel[2] = { 0xffffffff, 0 };
 
 void *D_0048AE30[6] = {
     0, D_004A6F70, 0, (void *)0x1,

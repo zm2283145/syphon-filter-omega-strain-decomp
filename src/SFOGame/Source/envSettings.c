@@ -87,24 +87,24 @@ static inline void merge_flush_func_00178100(void) {} /* merge_units */
 
 /* merge_units: begin func_00178140 */
 #pragma push /* merge_units */
-extern int D_004EE860;      /* cEnvSettings script type key */
-extern int D_004EE868;      /* cEnvSettings script type id */
-extern char D_00555070[];   /* global script filter */
+extern int cEnvSettings_SOBJ_classId;      /* cEnvSettings script type key */
+extern int cEnvSettings_SOBJClassId;      /* cEnvSettings script type id */
+extern char gScriptInterpreter[];   /* global script filter */
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parentType);
 
 /* cEnvSettings derives from cGObj. */
 void cEnvSettings_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004EE868, *cGOBJ_SOBJ_getClassId());
+    cScriptBase_declareParent(cEnvSettings_SOBJClassId, *cGOBJ_SOBJ_getClassId());
 }
 
 int cEnvSettings_getSOBJClassId(void) {
-    return D_004EE860;
+    return cEnvSettings_SOBJ_classId;
 }
 
 int cEnvSettings_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00178140(void) {} /* merge_units */
@@ -154,7 +154,7 @@ struct V4E { float x, y, z, w; void Set(const EV3& v) { float a, b, c; b = v.y; 
     void Set2(const EV3& v) { float a, b, c; c = v.z; b = v.y; a = v.x; x = a; y = b; z = c; w = 0.0f; } } __attribute__((aligned(16)));
 struct Light_ { char pad[0x18]; float invLen2; char pad1C[4]; V4E dir; };
 extern "C" {
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern float D_00554ED4;
 #if 0 /* merge_units */
 EV3* tRGB_opAssign(EV3* dst, EV3* src);
@@ -207,7 +207,7 @@ void cEnvMan_SetCurrent(EnvCtl* c, Env* e)
         if (o) o->SetOn(1);
     }
     {
-        Light_* l = cLightMan_GetLightSource(g_LightMgr, 1, 1);
+        Light_* l = cLightMan_GetLightSource(gLightMan, 1, 1);
         if (l) {
             V4E d;
             EV3* v = &c->cur->c84;
@@ -370,12 +370,12 @@ extern "C" void cGOBJ_NetActivate();
 extern "C" void cGOBJ_Render();
 extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
-extern void * const D_004D9E00[];
+extern void * const cEnvSettings_vtable[];
 typedef struct S_84F0 { void* vt; char pad[0x9C]; VDel* xA0; } S_84F0;
 extern "C" S_84F0* cEnvSettings_dtor(S_84F0* self, short flag)
 {
     if (self) {
-        self->vt = ((char*)((char*)D_004D9E00));
+        self->vt = ((char*)((char*)cEnvSettings_vtable));
         if (self->xA0)
             delete self->xA0;
         cGOBJ_dtor(self, 0);
@@ -384,7 +384,7 @@ extern "C" S_84F0* cEnvSettings_dtor(S_84F0* self, short flag)
     }
     return self;
 }
-void * const D_004D9E00[68] = { (void*)0x0, (void*)0x0, (void*)cEnvSettings_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cEnvSettings_getSOBJClassId, (void*)cEnvSettings_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cEnvSettings_v0E, (void*)cEnvSettings_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+void * const cEnvSettings_vtable[68] = { (void*)0x0, (void*)0x0, (void*)cEnvSettings_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cEnvSettings_getSOBJClassId, (void*)cEnvSettings_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cEnvSettings_v0E, (void*)cEnvSettings_Load, (void*)cGOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cGOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cEnvSettings_getSOBJClassId /* merge_units */
 #undef cEnvSettings_ScriptHandleMessage /* merge_units */
@@ -410,9 +410,9 @@ extern "C" void Light_GetCoronaFlag();
 extern "C" void PointLightComp_Start();
 extern "C" void cSpecFx_SfxUpdate();
 extern "C" void cSpecFx_SfxRender();
-extern void * const D_004D9F10[];
-extern char D_004D9240[];
-extern char D_004D9280[];
+extern void * const cAmbientLight_vtable[];
+extern char cLightSrc_vtable[];
+extern char cSpecFx_vtable[];
 extern unsigned char g_LevelLightsDirty;
 void cLightMan_RemoveLight(void* pool, void* p);
 }
@@ -429,22 +429,22 @@ extern "C" S_8580* cAmbientLight_dtor(S_8580* self, short flag)
 {
     S_8580* s = self;
     if (s) {
-        VT(s) = ((char*)((char*)D_004D9F10));
+        VT(s) = ((char*)((char*)cAmbientLight_vtable));
         if (s) {
-            VT(s) = D_004D9240;
+            VT(s) = cLightSrc_vtable;
             s->id = -1;
             self->Shutdown();
             g_LevelLightsDirty = 1;
             if (s)
-                VT(s) = D_004D9280;
+                VT(s) = cSpecFx_vtable;
         }
         if (flag > 0)
-            cLightMan_RemoveLight(g_LightMgr, s);
+            cLightMan_RemoveLight(gLightMan, s);
     }
     return s;
 }
 #pragma opt_common_subs reset
-void * const D_004D9F10[16] = { (void*)0x0, (void*)0x0, (void*)cAmbientLight_dtor, (void*)PointLightComp_Start, (void*)cLightSrc_SfxStop, (void*)cSpecFx_SfxUpdate, (void*)cSpecFx_SfxRender, (void*)cLightSrc_Update, (void*)Light_GetCoronaSize, (void*)Light_GetCoronaFlag, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)cLightSrc_GetAttenDist, (void*)0x0, (void*)0x0 };
+void * const cAmbientLight_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cAmbientLight_dtor, (void*)PointLightComp_Start, (void*)cLightSrc_SfxStop, (void*)cSpecFx_SfxUpdate, (void*)cSpecFx_SfxRender, (void*)cLightSrc_Update, (void*)Light_GetCoronaSize, (void*)Light_GetCoronaFlag, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)cLightSrc_GetAttenDist, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00178580(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -512,7 +512,7 @@ extern "C" EnvSettings_178630* cEnvSettings_ctor(EnvSettings_178630* obj, Reader
     out = 0;
     gid = 0;
     cGOBJ_ctor(obj, &gid, 7, &out);
-    obj->vt = ((char*)D_004D9E00);
+    obj->vt = ((char*)cEnvSettings_vtable);
     hi = Read_178630(r);
     lo = Read_178630(r);
     obj->id = lo | (hi << 16);
@@ -526,10 +526,10 @@ extern "C" EnvSettings_178630* cEnvSettings_ctor(EnvSettings_178630* obj, Reader
     ReadFloat_178630(r, &obj->color.x);
     ReadFloat_178630(r, &obj->color.y);
     ReadFloat_178630(r, &obj->color.z);
-    l = cLightMan_AddLight(g_LightMgr, 1, lo);
+    l = cLightMan_AddLight(gLightMan, 1, lo);
     if (l) {
         cLightSrc_ctor_eLightSrcTypes_tRGBAR(l, 1, tRGBA_ctor_tRGBR_float(&tmp, &obj->color, 0.0f));
-        *(void**)((char*)l + 4) = ((char*)D_004D9F10);
+        *(void**)((char*)l + 4) = ((char*)cAmbientLight_vtable);
     }
     obj->light = l;
     if (obj->light) {

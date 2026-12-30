@@ -124,11 +124,11 @@ extern float D_00538360;
 extern float D_00538364;
 extern float D_00538368;
 extern float D_0053836C;
-extern char g_Video[];
-extern char D_005436B0[];
-extern char D_004D9160[];
-extern char D_004F2CC0[];
-extern unsigned char g_IsMultiplayer;
+extern char gXLib[];
+extern char nMSGLIB_cNextFrameMsg_mName[];
+extern char nMSGLIB_cNextFrameMsg_vtable[];
+extern char cGameSound_mSystemName[];
+extern unsigned char cDME_m_bIsMultiplayer;
 extern int D_00489BC0;
 #if REGION_KOR
 void KOR_0012EF40(void* p, float dt);
@@ -251,7 +251,7 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
         float n = FogNear(e);
         D_00538340 = n;
         D_00538344 = f;
-        XLib_UpdateFogParms(g_Video);
+        XLib_UpdateFogParms(gXLib);
     }
     {
         EnvBlend_133420* e = self->env;
@@ -259,7 +259,7 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
         float n = ZNear(e);
         D_00538348 = n;
         g_LevelFarDistance = f;
-        XLib_UpdateFogParms(g_Video);
+        XLib_UpdateFogParms(gXLib);
     }
     {
         void* arr = nGobjManager_GetGOBJList();
@@ -285,10 +285,10 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
     nDynamicSfxList_NextFrame(dt);
     {
         Msg_133420 m;
-        cMessage_ctor_cMessageNameR(&m, D_005436B0);
-        m.vt = D_004D9160;
+        cMessage_ctor_cMessageNameR(&m, nMSGLIB_cNextFrameMsg_mName);
+        m.vt = nMSGLIB_cNextFrameMsg_vtable;
         QueueMessage_cMessageR_cSystemP_int(&m, self->receiver, 1);
-        m.vt = D_004D9160;
+        m.vt = nMSGLIB_cNextFrameMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     cHud_NextFrame(self->hud, dt);
@@ -306,14 +306,14 @@ extern "C" int cGameSystem_NextFrame(World_133420* self)
     cBackpack_Update(dt);
     {
         Msg_133420 m;
-        cMessage_ctor_cMessageNameR(&m, D_005436B0);
-        m.vt = D_004D9160;
-        QueueMessage_cMessageR_cSystemP_int(&m, cSystemContainer_GetSystem(self, D_004F2CC0), 1);
-        m.vt = D_004D9160;
+        cMessage_ctor_cMessageNameR(&m, nMSGLIB_cNextFrameMsg_mName);
+        m.vt = nMSGLIB_cNextFrameMsg_vtable;
+        QueueMessage_cMessageR_cSystemP_int(&m, cSystemContainer_GetSystem(self, cGameSound_mSystemName), 1);
+        m.vt = nMSGLIB_cNextFrameMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     nGobjManager_PurgeRemovals();
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         self->netTimer += dt;
         if (self->netTimer > (float)D_00489BC0) {
             self->netTimer = 0.0f;
@@ -336,7 +336,7 @@ static inline void merge_flush_func_00133420(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(cNextFrameMsg_dtor, D_004D9160, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNextFrameMsg_dtor, nMSGLIB_cNextFrameMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00133900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00133900 */
@@ -456,7 +456,7 @@ extern V D_00535D40;
 extern unsigned char D_00535D60;
 extern unsigned char D_00535D61;
 extern V D_00537D80;
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern int DarknessDecreaser;
 extern int NpcDarknessDecreaser;
 }
@@ -536,7 +536,7 @@ void UpdateDarkness(void)
             }
             Model* m = a->model;
             if (m->dirty) m->Update();
-            cLightMan_Update(g_LightMgr, 23, 3, (char*)m + 0x10);
+            cLightMan_Update(gLightMan, 23, 3, (char*)m + 0x10);
             c = D_00537D80;
             Scale(&s, c, 128.0f);
             int lvl = (int)(100.0f * (1.0f - Len(&s)));
@@ -755,8 +755,8 @@ struct Fader_134110 { float a; float b; };
 extern "C" {
 extern void* D_004FFC04;
 extern Fader_134110* g_Fader;
-extern char D_005721E0[];
-extern char D_005721F0[];
+extern char cDME_m_ErrStr[];
+extern char cDME_m_ErrMsg[];
 #if REGION_PAL
 #define D_0049AA18 D_pal_004A1BA8 /* PAL string differs */
 #endif
@@ -764,11 +764,11 @@ extern char D_0049AA18[];
 extern char D_0049AA28[];
 extern char D_0049AA40[];
 extern char D_0049AA58[];
-extern char D_004D9160[];
-extern char D_004F2CC0[];
-extern char D_005436B0[];
-extern char g_Video[];
-extern char D_0055A300[];
+extern char nMSGLIB_cNextFrameMsg_vtable[];
+extern char cGameSound_mSystemName[];
+extern char nMSGLIB_cNextFrameMsg_mName[];
+extern char gXLib[];
+extern char nDevices_mJoystick[];
 extern float D_004E9FF8;
 extern char D_004EA000;
 extern int g_TimerAccum;
@@ -804,18 +804,18 @@ static inline void Fade_134110(int mode)
     while (g_Fader->b != 0.0f) {
         cScreenFader_NextFrame(g_Fader, 0.05f);
         cScreenFader_Render(g_Fader);
-        XLib_NextFrame(g_Video);
+        XLib_NextFrame(gXLib);
     }
 }
 
 static inline char* Title_134110(void)
 {
-    return D_005721F0[0] ? nGlobalization_GetString_charP(D_005721E0) : 0;
+    return cDME_m_ErrMsg[0] ? nGlobalization_GetString_charP(cDME_m_ErrStr) : 0;
 }
 
 static inline char* Text_134110(void)
 {
-    return D_005721F0[0] ? D_005721F0 : nGlobalization_GetString_charP(D_005721E0);
+    return cDME_m_ErrMsg[0] ? cDME_m_ErrMsg : nGlobalization_GetString_charP(cDME_m_ErrStr);
 }
 
 extern "C" void cGameSystem_ShowEndMissionScreens(void* svc, unsigned char mode)
@@ -847,7 +847,7 @@ extern "C" void cGameSystem_ShowEndMissionScreens(void* svc, unsigned char mode)
     while (Gui_Canvas()->count) {
         unsigned long long now;
         float dt;
-        cJoystick_Poll(D_0055A300);
+        cJoystick_Poll(nDevices_mJoystick);
         now = Now_134110();
         dt = (_f_ulltof(now) - D_004E9FF8) / 100000.0f;
         GuiManager_NextFrame(Gui_Manager(), dt);
@@ -856,13 +856,13 @@ extern "C" void cGameSystem_ShowEndMissionScreens(void* svc, unsigned char mode)
         Gui_Canvas()->Update(dt);
         Gui_Canvas()->Draw();
         cMachine_NetUpdate(GetMachine());
-        XLib_NextFrame(g_Video);
+        XLib_NextFrame(gXLib);
         {
             CMsg m;
-            cMessage_ctor_cMessageNameR(&m, D_005436B0);
-            m.vtable = D_004D9160;
-            QueueMessage_cMessageR_cSystemP_int(&m, cSystemContainer_GetSystem(svc, D_004F2CC0), 1);
-            m.vtable = D_004D9160;
+            cMessage_ctor_cMessageNameR(&m, nMSGLIB_cNextFrameMsg_mName);
+            m.vtable = nMSGLIB_cNextFrameMsg_vtable;
+            QueueMessage_cMessageR_cSystemP_int(&m, cSystemContainer_GetSystem(svc, cGameSound_mSystemName), 1);
+            m.vtable = nMSGLIB_cNextFrameMsg_vtable;
             cMessage_dtor(&m, 0);
         }
         D_004E9FF8 = _f_ulltof(now);
@@ -928,22 +928,22 @@ struct World_134640 {
 extern "C" {
 extern char D_0049A890[];
 extern char D_0049AEA0[];
-extern char g_LosCheckService[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 extern VDel_134640* D_004EA0B8;
-extern char D_004F7578[];
-extern char g_LightMgr[];
+extern char cObjectiveMan_name[];
+extern char gLightMan[];
 extern int g_VisionNight;
-extern int g_VisionThermal;
-extern char D_0053B540[];
-extern char D_0053BB90[];
-extern char D_00543790[];
-extern char D_00555070[];
-extern char g_AgentPartCache[];
+extern int modeIR;
+extern char gParticleSystem[];
+extern char gMaterialPropertiesTable[];
+extern char gShadowMan[];
+extern char gScriptInterpreter[];
+extern char monster[];
 extern unsigned char D_005721B8;
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721D8;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bQuit;
 extern unsigned char D_005723B0;
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 void* GetGOBJActivationMan(void);
 void EventQueue_ClearAll(void);
 void nGobjManager_RemoveAll(void);
@@ -1046,8 +1046,8 @@ static inline void Destroy_134640(void)
 
 static inline bool TakeFlag_134640(void)
 {
-    if (D_005721D8) {
-        D_005721D8 = 0;
+    if (cDME_m_bQuit) {
+        cDME_m_bQuit = 0;
         return true;
     }
     return false;
@@ -1064,7 +1064,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     int mode;
     bool had;
     cBackpack_PurgeCrateSaves();
-    svc = cSystemContainer_GetSystem(w, D_004F2CC0);
+    svc = cSystemContainer_GetSystem(w, cGameSound_mSystemName);
     if (svc) cGameSound_StopAllSounds(svc);
     {
         void* om = ObjMan_GetService();
@@ -1091,10 +1091,10 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     cVisionFxMan_ActivateFx(w->fE0);
     cWaterFx_Purge(w->fE4);
     g_VisionNight = 0;
-    g_VisionThermal = 0;
+    modeIR = 0;
     cBulletManager_Reset();
     cNIEventFXTrack_FreeStringTable();
-    cScriptInterpreter_Reset(D_00555070);
+    cScriptInterpreter_Reset(gScriptInterpreter);
     nScriptUtils_Reset();
     cTeam_Reset();
     nGlobalization_UnloadLevelStrings();
@@ -1103,13 +1103,13 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     Clear_134640(&w->l9C);
     cHotboxMan_ClearLists(w->f80);
     ResetInteractBoxes();
-    cTargetManager_Reset(g_TargetVisMgr);
-    cMaterialPropertiesTable_Reset(D_0053BB90);
+    cTargetManager_Reset(gTargetManager);
+    cMaterialPropertiesTable_Reset(gMaterialPropertiesTable);
     nDynamicSfxList_Clear();
     cGameSystem_ClearNodeList(w);
     cBackpack_Reset();
     mode = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (TakeFlag_134640()) {
             if (D_005723B0 == 1) mode = 1;
             else if (D_005723B0 == 2) mode = 2;
@@ -1161,7 +1161,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     }
     w->f1F4 = 0;
     w->f1F8 = 0;
-    cParticleSystem_Clear(D_0053B540);
+    cParticleSystem_Clear(gParticleSystem);
     cAI_SystemClear();
     {
         void* p = w->fDC;
@@ -1173,7 +1173,7 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     cGameSystem_DestroyAnimationSets(w);
     cGameSystem_DestroySkeletons(w);
     {
-        VDel_134640* p = cSystemContainer_RemoveSystem(w, cSystemContainer_GetSystem(w, g_LosCheckService));
+        VDel_134640* p = cSystemContainer_RemoveSystem(w, cSystemContainer_GetSystem(w, cLosManager_cCollisionModelList_Game_mSystemName));
         AllocGuard g;
         p->Del(-1);
         cMemMan_Deallocate(0, p, D_0049A890, REGION_KSEL(REGION_SEL(0x366, 0x36D), 0x37D));
@@ -1184,15 +1184,15 @@ extern "C" void cGameSystem_Reset(World_134640* w)
     cMotionManager_UnInitStatics();
     Destroy_134640();
     nCollision_UnInitStatics();
-    cLightMan_DeallocateLightSources(g_LightMgr);
+    cLightMan_DeallocateLightSources(gLightMan);
     nSfxLoader_UnloadEffects();
-    cShadowMan_Purge(D_00543790);
-    Monster_dtor(g_AgentPartCache, -1);
+    cShadowMan_Purge(gShadowMan);
+    Monster_dtor(monster, -1);
     SKLHog_DeleteIdentities();
     cFileStreamMan_Purge(GetFileStreamMan());
-    cObjectiveMan_DestroyObjectives(cSystemContainer_GetSystem(w, D_004F7578));
+    cObjectiveMan_DestroyObjectives(cSystemContainer_GetSystem(w, cObjectiveMan_name));
     if (had) cDME_StopUpdateThread();
-    g_IsMultiplayer = 0;
+    cDME_m_bIsMultiplayer = 0;
     D_005721B8 = 0;
     ClearMessages();
     EventQueue_ClearAll();
@@ -1218,7 +1218,7 @@ extern "C" void cCollisionModelList_dtor();
 extern "C" void cCollisionModelList_GetList();
 extern "C" void cCollisionModelList_SetCenterOfActivation();
 extern "C" void cCollisionModelList_Prepare();
-void * const D_004D9140[8] = { (void*)0x0, (void*)0x0, (void*)cCollisionModelList_dtor, (void*)cCollisionModelList_GetList, (void*)cCollisionModelList_SetCenterOfActivation, (void*)cCollisionModelList_Prepare, (void*)0x0, (void*)0x0 };
+void * const cCollisionModelList_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cCollisionModelList_dtor, (void*)cCollisionModelList_GetList, (void*)cCollisionModelList_SetCenterOfActivation, (void*)cCollisionModelList_Prepare, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 void cArray_FixedCapacity_cGOBJPtr_2_dtor(void* m, short f);
 #endif /* merge_units */
@@ -1243,7 +1243,7 @@ extern "C" O_00134E00* cCollisionModelList_Game_dtor(O_00134E00* self, short del
     if (self) {
         self->vt = D_004DA2F0;
         if (self) {
-            self->vt = ((char*)D_004D9140);
+            self->vt = ((char*)cCollisionModelList_vtable);
             cArray_FixedCapacity_cGOBJPtr_2_dtor(self->m14, -1);
             cArray_cGOBJPtr_dtor(self->m4, -1);
         }
@@ -1321,19 +1321,19 @@ int sprintf(void *, const void *, ...);
 
 #pragma cplusplus on
 extern "C" {
-extern void* D_004EA0C0;
+extern void* cCollisionSystem_cBox_mFaceCollectionBin;
 void* std_vector_deleter_cCollisionFace_dtor(void* p, short f);
 }
 extern "C" void cCollisionSystem_cBox_UnInitStatics(void)
 {
-    void* p = D_004EA0C0;
+    void* p = cCollisionSystem_cBox_mFaceCollectionBin;
     if (p) {
         {
             AllocGuard g;
             if (p) { if (p) { if (p) std_vector_deleter_cCollisionFace_dtor(p, 0); } }
             cMemMan_Deallocate(0, p, "collision.hh", 0xAF2);
         }
-        D_004EA0C0 = 0;
+        cCollisionSystem_cBox_mFaceCollectionBin = 0;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1345,7 +1345,7 @@ static inline void merge_flush_func_00135020(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 void Alloc_Lock(int id);
 void EnableIntc(int id);
@@ -1404,7 +1404,7 @@ struct Shd_1350E0 { char pad[0xC]; unsigned char bC; };
 struct Snd_1350E0 { char pad[0x278]; unsigned char b278; };
 extern "C" {
 extern unsigned char D_00489BA8;
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char D_0049A908[];
 extern char D_0049AA60[];
 extern char D_0049AA70[];
@@ -1416,7 +1416,7 @@ extern char D_004D90E0[];
 extern char D_004D9100[];
 extern char D_004DAE30[];
 extern char D_004F53F0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char g_LevelDirName[];
 extern Shd_1350E0* D_0053924C;
 void* cGameSystem_GetAgentData(World_1350E0* w, int i);
@@ -1505,7 +1505,7 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
         if (c->fC4 == -1) MissionSelectData_SelectMissionByName(c, w->f140);
     }
     cGameSystem_InitMEM(w);
-    cScriptInterpreter_SetHog(D_00555070, OpenScriptHog(w->f3C));
+    cScriptInterpreter_SetHog(gScriptInterpreter, OpenScriptHog(w->f3C));
     cGameSystem_InitAgentData(w);
     for (i = 0; i < 4; i++) {
         if (D_00489BA8) {
@@ -1518,13 +1518,13 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     nGobjManager_InitIDs();
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(REGION_SEL(0x1E3, 0x1E9), 0x1F8)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(REGION_SEL(0x1E3, 0x1E9), 0x1F8)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) cBaseObjList_ctor(p, 0x82, nGobjManager_GetGOBJList());
         w->f1F4 = p;
     }
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(REGION_SEL(0x1E4, 0x1EA), 0x1F9)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x24, D_0049A890, REGION_KSEL(REGION_SEL(0x1E4, 0x1EA), 0x1F9)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) cBaseObjList_ctor(p, 0x3E8, nGobjManager_GetGOBJList());
         w->f1F8 = p;
     }
@@ -1532,7 +1532,7 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     GetMachine();
     if (w->f98 == 0) {
         Coll_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(REGION_SEL(0x1EC, 0x1F2), 0x201)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(REGION_SEL(0x1EC, 0x1F2), 0x201)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             std_vector_cArray_int_ctor(p);
             p->bC = 1;
@@ -1541,36 +1541,36 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     }
     if (w->f90 == 0) {
         Coll_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(REGION_SEL(0x1EF, 0x1F5), 0x204)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = (Coll_1350E0*)cMemMan_Allocate(0, 0x10, D_0049A890, REGION_KSEL(REGION_SEL(0x1EF, 0x1F5), 0x204)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             std_vector_cNodePtr_ctor(p);
             p->bC = 1;
         }
         w->f90 = p;
     }
-    nGlobalization_LoadLevelStrings(D_0048B2F8, g_LevelDirName);
-    sprintf(path, D_0049AA70, D_0048B2F8, g_LevelDirName);
+    nGlobalization_LoadLevelStrings(gDataPath, g_LevelDirName);
+    sprintf(path, D_0049AA70, gDataPath, g_LevelDirName);
     cFileMan_ctor_charP_cFileIOP_bool(&pf, path, 0, 0);
     if ((unsigned char)cFileMan_Open(&pf)) {
-        sprintf(path, D_0049AA90, D_0048B2F8);
+        sprintf(path, D_0049AA90, gDataPath);
     }
     cMachine_SetLoadingScreen(GetMachine(), 0, path);
-    cParticleSystem_Init(D_0053B540, 0x1388);
+    cParticleSystem_Init(gParticleSystem, 0x1388);
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x230, D_0049A890, REGION_KSEL(REGION_SEL(0x20C, 0x212), 0x221)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0x230, D_0049A890, REGION_KSEL(REGION_SEL(0x20C, 0x212), 0x221)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) p = cDecalMan_ctor(p, 0x64, 0x14);
         w->fEC = p;
     }
     {
         void* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_KSEL(REGION_SEL(0x20F, 0x215), 0x224)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = cMemMan_Allocate(0, 0xC, D_0049A890, REGION_KSEL(REGION_SEL(0x20F, 0x215), 0x224)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) std_list_deleter_voidPtr_ctor_void(p);
         w->f8C = p;
     }
     cAI_SystemInit();
-    cScriptInterpreter_LoadScript(D_00555070, D_0049AAA8, 0);
-    cScriptInterpreter_CallFunction(D_00555070, D_0049AAB0, 0);
+    cScriptInterpreter_LoadScript(gScriptInterpreter, D_0049AAA8, 0);
+    cScriptInterpreter_CallFunction(gScriptInterpreter, D_0049AAB0, 0);
     nCollision_InitStatics(0x96, 0, 0, 0);
     cLosRequest_cCollisionModelList_Game_InitStatics(0x12C);
     cMotionManager_InitStatics();
@@ -1580,14 +1580,14 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     nRumbleManager_SetEnabled(w->f1DC->b5);
     {
         Los_1350E0* p;
-        { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; p = (Los_1350E0*)cMemMan_Allocate(0, 0x4C, D_0049A890, REGION_KSEL(REGION_SEL(0x22E, 0x234), 0x243)); if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+        { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; p = (Los_1350E0*)cMemMan_Allocate(0, 0x4C, D_0049A890, REGION_KSEL(REGION_SEL(0x22E, 0x234), 0x243)); if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
         if (p) {
             LosReceiver_Construct(p, 0x1E);
             p->vtbl = D_004D9100;
         }
         cSystemContainer_AddSystem(w, p);
     }
-    svc = cSystemContainer_GetSystem(w, D_004F2CC0);
+    svc = cSystemContainer_GetSystem(w, cGameSound_mSystemName);
     if (D_00489BA8) cGameSound_Init(svc);
     cGameSound_Load(svc);
     cSndFx_ctor_int_charP_cGOBJP_int(&req, 5, D_0049A908, 0, 0);
@@ -1595,11 +1595,11 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     cFileMan_dtor(req.partB, -1);
     cFileMan_dtor(req.partA, -1);
     m.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 0);
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 0);
     cLoader_LoadCoreAnimations(w->f88, w->f3C);
     cLoader_LoadPop(w->f88, w->f3C);
-    sprintf(arc, D_0049AAC0, D_0048B2F8);
-    cMaterialPropertiesTable_Init_cHogFileR(D_0053BB90, cHogList_Open(w->f3C, arc, 0, 0));
+    sprintf(arc, D_0049AAC0, gDataPath);
+    cMaterialPropertiesTable_Init_cHogFileR(gMaterialPropertiesTable, cHogList_Open(w->f3C, arc, 0, 0));
     LoadRequestedParticles(w->f3C);
     cGameSystem_CreatePlayerCameraAndScene(w);
     cGameSystem_LoadHud(w);
@@ -1613,10 +1613,10 @@ extern "C" void cGameSystem_Init(World_1350E0* w)
     w->fBC->b176 = w->f1DC->b7;
     w->f80->f20 = w->fBC->f30;
     cLoader_OpenHogWithLevelSpecificAnimations_ForAccessByInitScript(w->f88, w->f3C);
-    cScriptInterpreter_ExecInitScript(D_00555070);
+    cScriptInterpreter_ExecInitScript(gScriptInterpreter);
     cInventory_LoadShapes();
     cLoader_CloseHogWithLevelSpecificAnimations(w->f88, w->f3C);
-    cShadowMan_Init(D_00543790);
+    cShadowMan_Init(gShadowMan);
     D_0053924C->bC = 1;
     {
         Zone_1350E0* z = cSceneManager_GetSceneBelongingTo(GetSceneManager(), w->fBC->f30);

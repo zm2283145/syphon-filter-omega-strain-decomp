@@ -668,7 +668,7 @@ extern char D_pal_004B1F08[]; /* "aolnet" */
 extern char D_pal_004B1F10[]; /* ".userid." */
 extern char D_pal_0050D800[];
 extern PMC_0029D120* D_pal_00565970;
-extern char g_MemCard[];
+extern char nDevices_mMemCard[];
 char* nGlobalization_GetString_charP(char*);
 void std_vector_deleter_cString_clear(void*);
 #if 0 /* merge_units */
@@ -848,7 +848,7 @@ extern "C" void GuiOnlineConnect_ListConfigs(PS_0029D120* self)
         SFOLobby_ConfigScreenExit(g);
         cGameFrontEnd_LobbyDestroy(D_004FFC04, 1);
         self->b94 = 0;
-        cMemCard_FullCheck(g_MemCard);
+        cMemCard_FullCheck(nDevices_mMemCard);
         bool shown = false;
         if (!D_pal_00565970->b59D) {
             self->f88 = 4;
@@ -989,7 +989,7 @@ extern Fe_D390* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 (*(Fe_D390 **)&D_004FFC04) /* merge_units */
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004AABF8[];
 extern char D_004AAC08[];
 int cGameFrontEnd_LobbyCallback(void);
@@ -1140,7 +1140,7 @@ static inline unsigned char Find_D390(int n, List_D390* l, bool any)
 {
     unsigned char ok = 0;
     if (any) {
-        Agent_D390* a = cGameSystem_GetAgentData(g_Game, -1);
+        Agent_D390* a = cGameSystem_GetAgentData(gGameSystem, -1);
         char* pr = Prof_D390(a);
         int key = *(int*)(pr + 0xC4);
         int j;
@@ -1179,7 +1179,7 @@ static inline unsigned char Find_pal_D390(int n, List_D390* l, bool any, Str_D39
 {
     unsigned char ok = 0;
     if (any) {
-        Agent_D390* a = cGameSystem_GetAgentData(g_Game, -1);
+        Agent_D390* a = cGameSystem_GetAgentData(gGameSystem, -1);
         char* pr = Prof_D390(a);
         char* name;
         int key;
@@ -2085,7 +2085,7 @@ extern "C" void GuiOnlineConnect_Advance(S_0029DFC0* self)
         pg = GuiManager_OpenGui(Gui_Manager(), D_004AAC70, D_004AAC80);
         if (pg) {
             unsigned char ok = 1;
-            if (!D_004FFC04->f265 && !IsEmpty_DFC0(cGameSystem_GetAgentData(g_Game, -1) + 0x8CC))
+            if (!D_004FFC04->f265 && !IsEmpty_DFC0(cGameSystem_GetAgentData(gGameSystem, -1) + 0x8CC))
                 ok = 0;
             if (ok && FrontEnd_IsRegisterEnabled(D_004FFC04))
                 GuiAccountLogin_SetMode(pg, 1);
@@ -2370,10 +2370,10 @@ struct S_0029E440 {
     void* fF8; void* fFC; char pad100[4]; void* f104; void* p108; char pad10C[0x11C - 0x10C]; int f11C;
 };
 extern "C" {
-extern char g_Video[];
-extern char D_004F2CC0[];
-extern char g_MemCard[];
-#define g_MemCard (*(int **)&g_MemCard) /* merge_units */
+extern char gXLib[];
+extern char cGameSound_mSystemName[];
+extern char nDevices_mMemCard[];
+#define nDevices_mMemCard (*(int **)&nDevices_mMemCard) /* merge_units */
 
 extern char D_004FFBA4[];
 extern "C" char D_004AABC8[];
@@ -2635,11 +2635,11 @@ int GuiOnlineConnect_HandleEvent(S_pal_E440* self, void* w, int msg, int sub, in
             if (m == 0x1A) {
                 void* svc;
                 int id;
-                Renderer_Teardown(g_Video);
-                svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+                Renderer_Teardown(gXLib);
+                svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
                 if (svc)
                     cGameSound_Unload(svc);
-                id = g_MemCard ? *g_MemCard : -1;
+                id = nDevices_mMemCard ? *nDevices_mMemCard : -1;
                 if (id != -1)
                     sceMc2DeleteSocket(id);
                 sceMc2End();
@@ -2771,11 +2771,11 @@ extern "C" int GuiOnlineConnect_HandleEvent(S_0029E440* self, void* w, int msg, 
             if (m == 0x1A) {
                 void* svc;
                 int id;
-                Renderer_Teardown(g_Video);
-                svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+                Renderer_Teardown(gXLib);
+                svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
                 if (svc)
                     cGameSound_Unload(svc);
-                id = g_MemCard ? *g_MemCard : -1;
+                id = nDevices_mMemCard ? *nDevices_mMemCard : -1;
                 if (id != -1)
                     sceMc2DeleteSocket(id);
                 sceMc2End();
@@ -2823,7 +2823,7 @@ extern "C" int GuiOnlineConnect_HandleEvent(S_0029E440* self, void* w, int msg, 
 #undef cString_Length /* merge_units */
 #undef cDME_GetLobby /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef SFOLobby_GetDNASError /* merge_units */
 #undef GuiOnlineConnect_ShowGroup /* merge_units */
 #undef GuiOnlineConnect_Connect /* merge_units */
@@ -2975,7 +2975,7 @@ static inline void merge_flush_func_0029E8C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0029EC50 */
 #pragma push /* merge_units */
-#define g_MemCard (*(int **)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(int **)&nDevices_mMemCard) /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -2990,24 +2990,24 @@ int sceMc2End();
 int sceMc2DeleteSocket(int);
 int Renderer_Teardown(char *);
 #if 0 /* merge_units */
-extern char D_004F2CC0;
+extern char cGameSound_mSystemName;
 #endif /* merge_units */
-extern char D_004F2CC0 []; /* merge_units */
-#define D_004F2CC0 (*(char*)&D_004F2CC0) /* merge_units */
+extern char cGameSound_mSystemName []; /* merge_units */
+#define cGameSound_mSystemName (*(char*)&cGameSound_mSystemName) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char g_Video;
+extern char gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(char*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(char*)&gXLib) /* merge_units */
 
 
 
@@ -3016,21 +3016,21 @@ void ShutdownForLaunchExec(void) { extern int cSystemContainer_GetSystem(char *,
     int temp_v0;
     int var_a0;
 
-    Renderer_Teardown(&g_Video);
-    temp_v0 = cSystemContainer_GetSystem(&g_Game, &D_004F2CC0);
+    Renderer_Teardown(&gXLib);
+    temp_v0 = cSystemContainer_GetSystem(&gGameSystem, &cGameSound_mSystemName);
     if (temp_v0 != 0) {
         cGameSound_Unload(temp_v0);
     }
-    var_a0 = g_MemCard ? *g_MemCard : -1;
+    var_a0 = nDevices_mMemCard ? *nDevices_mMemCard : -1;
     if (var_a0 != -1) {
         sceMc2DeleteSocket(var_a0);
     }
     sceMc2End();
 }
-#undef g_MemCard /* merge_units */
-#undef D_004F2CC0 /* merge_units */
-#undef g_Game /* merge_units */
-#undef g_Video /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
+#undef cGameSound_mSystemName /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef gXLib /* merge_units */
 static inline void merge_flush_func_0029EC50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0029EC50 */
@@ -3163,7 +3163,7 @@ extern "C" void GuiOnlineConnect_onWake(S_0029ED40* self)
 {
     GuiScreen_Wake();
     D_004FFC04->b2A = 0;
-    cMemCard_WaitUntilNotBusy(g_MemCard);
+    cMemCard_WaitUntilNotBusy(nDevices_mMemCard);
     self->b94 = 0;
     GuiOnlineConnect_ShowGroup(self, 4);
     if (self->f10 == 1)
@@ -3186,8 +3186,8 @@ extern "C" void GuiOnlineConnect_onWake(S_0029ED40* self)
 #endif
         self->f8C = 15.0f;
         GuiOnlineConnect_ShowGroup(self, 4);
-        D_004FFC04->b265 = cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1;
-    } else if (cGameSystem_GetAgentData(g_Game, -1)->f9A0 == -1) {
+        D_004FFC04->b265 = cGameSystem_GetAgentData(gGameSystem, -1)->f9A0 == -1;
+    } else if (cGameSystem_GetAgentData(gGameSystem, -1)->f9A0 == -1) {
         Str_0029ED40 a;
         Str_0029ED40 b;
         std_basic_string_char_char_traits_char_ctor_charP(&a, GuiLobbyScreen_GetLobbyString(self, 3, 0, 0, 0, 0));

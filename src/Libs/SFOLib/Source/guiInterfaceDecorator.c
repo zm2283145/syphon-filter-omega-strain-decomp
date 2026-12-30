@@ -533,7 +533,7 @@ typedef struct GuiWidget_00417870 {
     void* unk24; /* +0x24 */
 } GuiWidget_00417870;
 
-extern char D_00571DC0[];
+extern char gInterfaceManager[];
 extern "C" void cInterfaceElement_Destroy(void* p);
 extern "C" {
 #if 0 /* merge_units */
@@ -550,7 +550,7 @@ extern "C" void GuiInterfaceDecorator_onRemove(GuiWidget_00417870* self)
     if (self->handle != -1) {
     if (self->unk24)
     cInterfaceElement_Destroy(self->unk24);
-    cInterfaceManager_RemoveInterface(D_00571DC0, self->handle);
+    cInterfaceManager_RemoveInterface(gInterfaceManager, self->handle);
     self->handle = -1;
     }
 }
@@ -635,9 +635,9 @@ extern "C" void GuiInterfaceDecorator_onAdd(O_4178E0* o)
 {
     int* rec;
     o->w->Reset();
-    o->id = cInterfaceManager_AddInterface(D_00571DC0, std_basic_string_char_char_traits_char_c_str(&o->file));
+    o->id = cInterfaceManager_AddInterface(gInterfaceManager, std_basic_string_char_char_traits_char_c_str(&o->file));
     if (o->id == -1) return;
-    rec = cInterfaceManager_GetInterface(D_00571DC0, o->id);
+    rec = cInterfaceManager_GetInterface(gInterfaceManager, o->id);
     if (rec && *rec) {
         PStr_4178E0 buf;
         void* n;
@@ -739,12 +739,12 @@ extern void GuiInterfaceDecorator_onAdd();
 
 extern void GuiDecorator_onInput();
 extern void GuiDecorator_onAction();
-extern void * const D_004E09F0[];
+extern void * const GuiInterfaceDecorator_vtable[];
 #if 0 /* merge_units */
-extern char D_00571DC0;
+extern char gInterfaceManager;
 #endif /* merge_units */
-extern char D_00571DC0 []; /* merge_units */
-#define D_00571DC0 (*(char*)&D_00571DC0) /* merge_units */
+extern char gInterfaceManager []; /* merge_units */
+#define gInterfaceManager (*(char*)&gInterfaceManager) /* merge_units */
 
 
 
@@ -755,10 +755,10 @@ char * GuiInterfaceDecorator_dtor(char * arg0, long long arg1) {
     char * temp_a0_3;
 
     if (arg0 != NULL) {
-        F_(arg0, 0x0, int) = (int)(&(*(char*)((char*)D_004E09F0)));
+        F_(arg0, 0x0, int) = (int)(&(*(char*)((char*)GuiInterfaceDecorator_vtable)));
         temp_a1 = F_(arg0, 0x20, int);
         if (temp_a1 != -1) {
-            cInterfaceManager_RemoveInterface(&D_00571DC0, temp_a1);
+            cInterfaceManager_RemoveInterface(&gInterfaceManager, temp_a1);
         }
         temp_a0 = arg0 + 0x70;
         if ((temp_a0 != NULL) && (temp_a0 != NULL) && (temp_a0 != NULL)) {
@@ -779,7 +779,7 @@ char * GuiInterfaceDecorator_dtor(char * arg0, long long arg1) {
     }
     return arg0;
 }
-void * const D_004E09F0[20] = { (void*)0x0, (void*)0x0, (void*)GuiInterfaceDecorator_dtor, (void*)GuiInterfaceDecorator_onAdd, (void*)GuiInterfaceDecorator_onRemove, (void*)GuiInterfaceDecorator_onActivate, (void*)GuiInterfaceDecorator_onDeactivate, (void*)GuiInterfaceDecorator_onWake, (void*)GuiInterfaceDecorator_onSleep, (void*)GuiInterfaceDecorator_onGainFocus, (void*)GuiInterfaceDecorator_onLoseFocus, (void*)GuiDecorator_onInput, (void*)GuiInterfaceDecorator_onRender, (void*)GuiDecorator_onAction, (void*)GuiInterfaceDecorator_onAdvanceTime, (void*)GuiInterfaceDecorator_onMessage, (void*)GuiInterfaceDecorator_Load, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const GuiInterfaceDecorator_vtable[20] = { (void*)0x0, (void*)0x0, (void*)GuiInterfaceDecorator_dtor, (void*)GuiInterfaceDecorator_onAdd, (void*)GuiInterfaceDecorator_onRemove, (void*)GuiInterfaceDecorator_onActivate, (void*)GuiInterfaceDecorator_onDeactivate, (void*)GuiInterfaceDecorator_onWake, (void*)GuiInterfaceDecorator_onSleep, (void*)GuiInterfaceDecorator_onGainFocus, (void*)GuiInterfaceDecorator_onLoseFocus, (void*)GuiDecorator_onInput, (void*)GuiInterfaceDecorator_onRender, (void*)GuiDecorator_onAction, (void*)GuiInterfaceDecorator_onAdvanceTime, (void*)GuiInterfaceDecorator_onMessage, (void*)GuiInterfaceDecorator_Load, (void*)0x0, (void*)0x0, (void*)0x0 };
 #undef String_Dtor /* merge_units */
 #undef cInterfaceManager_RemoveInterface /* merge_units */
 #undef operator_delete /* merge_units */
@@ -787,7 +787,7 @@ void * const D_004E09F0[20] = { (void*)0x0, (void*)0x0, (void*)GuiInterfaceDecor
 #undef GuiInterfaceDecorator_onRender /* merge_units */
 #undef GuiInterfaceDecorator_onRemove /* merge_units */
 #undef GuiInterfaceDecorator_onAdd /* merge_units */
-#undef D_00571DC0 /* merge_units */
+#undef gInterfaceManager /* merge_units */
 static inline void merge_flush_func_00417AE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00417AE0 */
@@ -822,7 +822,7 @@ Widget* GuiInterfaceDecorator_ctor(Widget* w)
     SubState* sub;
     GuiDecorator_ctor(w);
     sub = &w->sub;
-    w->vtable = ((char*)D_004E09F0);
+    w->vtable = ((char*)GuiInterfaceDecorator_vtable);
     w->a = 0;
     w->b = 0;
     w->c = 0;
@@ -898,7 +898,7 @@ extern "C" void std_vector_imp_GuiAnimationTrack_insert(V7C60* v, T* pos, unsign
     if (n == 0)
         return;
     if (n > 0x400000 || v->count > 0x400000 - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BF080);
+        Libc_Fprintf(_impure_ptr->stream, D_004BF080);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

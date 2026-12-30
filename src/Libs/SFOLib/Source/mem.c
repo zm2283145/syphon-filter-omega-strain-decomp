@@ -14,14 +14,14 @@
 
 #include "loose03_types.h"
 
-unsigned int D_00492F68[2] = { 0x1, 0x0 };
+unsigned int allowConsolidate[2] = { 0x1, 0x0 };
 
 void cMemMan_DisallowConsolidation(void) {
-    (*(unsigned char*)D_00492F68) = 0;
+    (*(unsigned char*)allowConsolidate) = 0;
 }
 
 void cMemMan_AllowConsolidation(void) {
-    (*(unsigned char*)D_00492F68) = 1;
+    (*(unsigned char*)allowConsolidate) = 1;
 }
 static inline void merge_flush_func_0036B070(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -787,7 +787,7 @@ unsigned long long cMemBin_Consolidate(Heap* h)
     unsigned int s;
     bin = h->bins;
     total = 0;
-    if (!*(unsigned char*)D_00492F68) return 0;
+    if (!*(unsigned char*)allowConsolidate) return 0;
     for (; bin <= h->last; bin++) {
         n = bin->prev;
         while (n != bin) {
@@ -909,7 +909,7 @@ static inline void merge_flush_func_0036C880(void) {}
 /* Free every pending deferred heap block (heap index in the block header). */
 struct Heap36C960 { char b[0x818]; };
 extern "C" {
-extern int D_00533C90;
+extern int delayCount;
 extern char* D_00533890[];
 #if 0 /* merge_units */
 extern Heap36C960 D_00533CB0[];
@@ -925,10 +925,10 @@ void DELETE_DELAYS(void);
 }
 void DELETE_DELAYS(void)
 {
-    while (D_00533C90) {
+    while (delayCount) {
         char* p;
-        D_00533C90--;
-        p = D_00533890[D_00533C90];
+        delayCount--;
+        p = D_00533890[delayCount];
         {
             AllocGuard guard;
             if (p) {
@@ -964,8 +964,8 @@ extern int D_00533890[256];     /* list storage (ends at the counter) */
 
 /* Append a value to the global list. */
 void DELAY_DELETE_ARRAY(int value) {
-    D_00533890[D_00533C90] = value;
-    D_00533C90 = D_00533C90 + 1;
+    D_00533890[delayCount] = value;
+    delayCount = delayCount + 1;
 }
 
 int cHogFile_GetStream(char* self) {

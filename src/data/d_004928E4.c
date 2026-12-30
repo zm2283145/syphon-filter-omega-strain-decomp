@@ -9,9 +9,9 @@ struct D_00492A02_s {
 
 int D_004928E4[1] = { 0 };
 
-int D_004928E8[1] = { 0 };
+int m_modId[1] = { 0 };
 
-int D_004928EC[REGION_PAL || REGION_KOR ? 1 : 5] __attribute__((aligned(4))) = { 0 };
+int m_rpcRunning[REGION_PAL || REGION_KOR ? 1 : 5] __attribute__((aligned(4))) = { 0 };
 
 char D_00492900[256] = "_HAIR_\000\000_HAIR_\000\000_HAT-_\000\000_GLAS_\000\000_MAKE_\000\000_M"
 "AKE_\000\000_SHIR_\000\000_VEST_\000\000_LEGS_\000\000_BOOT_\000\000_TAT"
@@ -21,7 +21,7 @@ char D_00492900[256] = "_HAIR_\000\000_HAIR_\000\000_HAT-_\000\000_GLAS_\000\000
 "_TATT1\000\000_TATT2\000\000_TATT3\000\000_PATC1\000\000_PATC2\000\000_P"
 "ATC3";
 
-unsigned char D_00492A00[1] = { 0x04 };
+unsigned char modifyMenu[1] = { 0x04 };
 
 unsigned char D_00492A01[1] __attribute__((aligned(1))) = { 0xff };
 

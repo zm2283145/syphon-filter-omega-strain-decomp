@@ -242,7 +242,7 @@ extern G_0025E750 D_00539210;
 extern char D_00539210 []; /* merge_units */
 #define D_00539210 (*(G_0025E750*)&D_00539210) /* merge_units */
 
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -253,7 +253,7 @@ extern V4_0025E750 D_00539170;
 extern char D_00539170 []; /* merge_units */
 #define D_00539170 (*(V4_0025E750*)&D_00539170) /* merge_units */
 
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
 void XLib_NextBatchVert(void* s);
@@ -289,8 +289,8 @@ void XLib_DrawSprites2(void* s);
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
 
-#define RS_0025E750 ((Rs_0025E750*)g_Video)
-#define SLOT_0025E750(i) ((Slot_0025E750*)(g_Video + (i) * 0x110))
+#define RS_0025E750 ((Rs_0025E750*)gXLib)
+#define SLOT_0025E750(i) ((Slot_0025E750*)(gXLib + (i) * 0x110))
 
 static inline void UM_0025E750(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_0025E750(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -302,7 +302,7 @@ struct V4c_0025E750 {
 static inline void Emit_0025E750(const V4c_0025E750& pos, const V4c_0025E750& col)
 {
     Ent_0025E750* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_0025E750->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], (V4_0025E750*)&pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (V4_0025E750*)&col);
@@ -314,7 +314,7 @@ static inline int Mode_0025E750(void) { if (g_DrawMode & 1) return 0x41; return 
 static inline void Setup_0025E750(const V4_0025E750* vp)
 {
     g_DrawMode = 0x200;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     D_00538C60++;
     { Slot_0025E750* s0 = SLOT_0025E750(D_00538C60); s0->f2F6 = 1; }
     {
@@ -359,11 +359,11 @@ extern "C" void cSyncBar_Render(float* y)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
     Emit_0025E750(V4c_0025E750(-hw, *y, 1e-8f, 1.0f), V4c_0025E750(0.0f, 0.0f, 0.0f, 0.14f));
     Emit_0025E750(V4c_0025E750(hw, 4.0f + *y, 1e-8f, 1.0f), V4c_0025E750(0.0f, 0.0f, 0.0f, 0.14f));
-    XLib_DrawSprites2(g_Video);
+    XLib_DrawSprites2(gXLib);
     D_00538C68 = 1;
     D_00538C64--;
     D_00538C60--;
@@ -458,8 +458,8 @@ V4_0025EC20* cVector_ctor_float_float_float_float(V4_0025EC20* o, float x, float
 
 
 }
-#define RS_0025EC20 ((Rs_0025EC20*)g_Video)
-#define SLOT_0025EC20(i) ((Slot_0025EC20*)(g_Video + (i) * 0x110))
+#define RS_0025EC20 ((Rs_0025EC20*)gXLib)
+#define SLOT_0025EC20(i) ((Slot_0025EC20*)(gXLib + (i) * 0x110))
 
 static inline void UM_0025EC20(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_0025EC20(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -473,7 +473,7 @@ static inline void Emit_0025EC20(const V4c_0025EC20& pos, const V4c_0025EC20& co
     V4_0025EC20 tmp;
     Ent_0025EC20* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_0025EC20->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], (V4_0025EC20*)&pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (V4_0025EC20*)&col);
@@ -487,7 +487,7 @@ static inline int Mode_0025EC20(void) { if (g_DrawMode & 1) return 0x41; return 
 static inline void Setup_0025EC20(Arg_0025EC20* a, const V4_0025EC20* vp)
 {
     g_DrawMode = 5;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     cTexMan_SetActive(g_TextureMgr, a->tex);
     D_00538C60++;
     { Slot_0025EC20* s0 = SLOT_0025EC20(D_00538C60); s0->f2F6 = 1; }
@@ -533,7 +533,7 @@ extern "C" void cScreenTile_Render(Arg_0025EC20* a)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
     for (; y > -hh; y -= a->dy) {
         for (x = -hw; x < hw; x += a->dx) {
@@ -541,7 +541,7 @@ extern "C" void cScreenTile_Render(Arg_0025EC20* a)
             Emit_0025EC20(V4c_0025EC20(x + a->dx, y - a->dy, 1e-8f, 1.0f), V4c_0025EC20(1.0f, 1.0f, 1.0f, a->alpha), V4c_0025EC20(1.0f, 1.0f, 1.0f, 0.0f));
         }
     }
-    XLib_DrawSprites2(g_Video);
+    XLib_DrawSprites2(gXLib);
     D_00538C68 = 1;
     D_00538C64--;
     D_00538C60--;
@@ -640,9 +640,9 @@ struct T5F270 { char pad[8]; E5F270 **x8; };
 extern "C" int *nSfxLoader_GetHandle(int);
 extern "C" void XLib_DrawLensFlare(char *, Vec5F270 *, float *, float, int, bool, int);
 #if 0 /* merge_units */
-extern "C" char g_Video[];
+extern "C" char gXLib[];
 #endif /* merge_units */
-#define g_Video ((char*)&g_Video) /* merge_units */
+#define gXLib ((char*)&gXLib) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" T5F270 *g_TextureMgr;
@@ -683,13 +683,13 @@ extern "C" int cVisionFxMan_DrawLightGlows(int *mode, List5F270 *list, int flag)
                     col[1] = 0.6f;
                     col[2] = 0.6f;
                     col[3] = 0.77f;
-                    XLib_DrawLensFlare(g_Video, &pos, col, size, fx, *mode == 1 || *mode == 2, 1);
+                    XLib_DrawLensFlare(gXLib, &pos, col, size, fx, *mode == 1 || *mode == 2, 1);
                 }
             }
         }
     }
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_GuiBatch_25F270(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -718,10 +718,10 @@ typedef struct LightTab_F4C0 { char pad[0x2000]; LightEnt_F4C0 e[1]; } LightTab_
 typedef struct VisionFx_F4C0 { int mode; char pad4[0x194 - 4]; Light_F4C0* skip; char pad198[0x1D4 - 0x198]; int tex[9]; } VisionFx_F4C0;
 
 extern "C" {
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern int D_00535D70;
 extern LightTab_F4C0* D_00535D74;
-extern float D_004A7DE0[9][4];
+extern float cVisionFxMan_coronaCols[9][4];
 
 
 extern int D_004A7E70[];
@@ -759,7 +759,7 @@ extern "C" void cVisionFxMan_DrawLensFlares(VisionFx_F4C0* fx) {
         alpha = 0.7f;
         break;
     }
-    cLightMan_AquireSourcesByProperty(g_LightMgr, a, b, c);
+    cLightMan_AquireSourcesByProperty(gLightMan, a, b, c);
     for (i = 0; i < D_00535D70; i++) {
         l = D_00535D74->e[i].light;
         if (l != fx->skip) {
@@ -769,15 +769,15 @@ extern "C" void cVisionFxMan_DrawLensFlares(VisionFx_F4C0* fx) {
             if ((l->aux & 8) > 0) n = 9;
             else n = 1;
             for (j = 0; j < n; j++) {
-                cols[j][0] = col[0] * D_004A7DE0[j][0];
-                cols[j][1] = col[1] * D_004A7DE0[j][1];
-                cols[j][2] = col[2] * D_004A7DE0[j][2];
-                cols[j][3] = alpha * D_004A7DE0[j][3];
+                cols[j][0] = col[0] * cVisionFxMan_coronaCols[j][0];
+                cols[j][1] = col[1] * cVisionFxMan_coronaCols[j][1];
+                cols[j][2] = col[2] * cVisionFxMan_coronaCols[j][2];
+                cols[j][3] = alpha * cVisionFxMan_coronaCols[j][3];
             }
             flag = (l->aux & 0x10) > 0;
             vflag = l->Flag();
             if (flag) size *= l->SizeFactor();
-            XLib_DrawLensFlares(g_Video, pos, cols, fx->tex, D_004A7E70, D_004A7EA0, n, size, flag, vflag);
+            XLib_DrawLensFlares(gXLib, pos, cols, fx->tex, D_004A7E70, D_004A7EA0, n, size, flag, vflag);
         }
     }
 }
@@ -841,10 +841,10 @@ struct cVisionFxMan {
 struct XLib { char opaque[0x1120]; void ClearScreen(const tIRGBA&,bool,unsigned int); void ScreenBlur(); };
 extern "C" {
 #if 0 /* merge_units */
-extern XLib g_Video;
+extern XLib gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(XLib*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(XLib*)&gXLib) /* merge_units */
 
 
 
@@ -896,7 +896,7 @@ void cVisionFxMan::DeactivateFx()
     }
     if (this->gamma + this->overGamma > 0.0f) {
         igamma.Set(F2I(255.0f * this->Intensity()), F2I(255.0f * this->Intensity()), F2I(255.0f * this->Intensity()), F2I(128.0f * (this->gamma + this->overGamma * (1.0f - this->gamma))));
-        g_Video.ClearScreen(igamma,false,2);
+        gXLib.ClearScreen(igamma,false,2);
     }
     g_DrawMode = this->saveContext;
     D_005382E8 = 0xFF000000;
@@ -905,13 +905,13 @@ void cVisionFxMan::DeactivateFx()
     D_00538314 = 1;
     switch (this->mode) {
     case 0: break;
-    case 1: D_00535D63 = 1; this->screenNoise.Render(); this->syncBar.Render(); g_Video.ScreenBlur(); break;
-    case 2: D_00535D63 = 1; this->screenNoise.Render(); this->syncBar.Render(); g_Video.ScreenBlur(); break;
+    case 1: D_00535D63 = 1; this->screenNoise.Render(); this->syncBar.Render(); gXLib.ScreenBlur(); break;
+    case 2: D_00535D63 = 1; this->screenNoise.Render(); this->syncBar.Render(); gXLib.ScreenBlur(); break;
     case 3: break;
     case 4: break;
     }
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_DrawMode /* merge_units */
 #undef D_00538280 /* merge_units */
 #undef D_00538288 /* merge_units */
@@ -1022,12 +1022,12 @@ extern unsigned long D_00538288;
 
 
 extern int g_VisionNight;
-extern int g_VisionThermal;
+extern int modeIR;
 extern unsigned char g_LevelLightsDirty;
 extern signed char D_0048B020;
-extern char D_004D9280[];
-extern char D_004D9240[];
-extern char D_004D9200[];
+extern char cSpecFx_vtable[];
+extern char cLightSrc_vtable[];
+extern char cPointLight_vtable[];
 extern Game_25FBB0* g_LocalPlayer;
 Light_25FBB0* cLightMan_GetAmbientLight(void* pool);
 Light_25FBB0* cLightMan_AddLight(void* pool, int kind);
@@ -1114,12 +1114,12 @@ static inline void MulVec_25FBB0(V4A_25FBB0* out, V4A_25FBB0* v, Mtx_25FBB0* m) 
 }
 
 static inline Light_25FBB0* NewPoint_25FBB0(void) {
-    Light_25FBB0* l = cLightMan_AddLight(g_LightMgr, 4);
+    Light_25FBB0* l = cLightMan_AddLight(gLightMan, 4);
     if (l) {
-        *(void**)((char*)l + 4) = D_004D9280;
+        *(void**)((char*)l + 4) = cSpecFx_vtable;
         l->kind = D_0048B020;
         l->flag1 = 0;
-        *(void**)((char*)l + 4) = D_004D9240;
+        *(void**)((char*)l + 4) = cLightSrc_vtable;
         l->intensity = 0.0f;
         l->enabled = 0;
         l->aux = 3;
@@ -1134,7 +1134,7 @@ static inline Light_25FBB0* NewPoint_25FBB0(void) {
         l->dir.w = 1.0f;
         g_LevelLightsDirty = 1;
         *(int*)&l->invMag = 0;
-        *(void**)((char*)l + 4) = D_004D9200;
+        *(void**)((char*)l + 4) = cPointLight_vtable;
     }
     return l;
 }
@@ -1151,11 +1151,11 @@ extern "C" void cVisionFxMan_ActivateFx(VisionFx_25FBB0* s)
         s->f24 = 0.0f;
         Fade_Update(s);
         g_VisionNight = 0;
-        g_VisionThermal = 0;
+        modeIR = 0;
         break;
     case 1:
         D_00535D63 = 0;
-        s->ambient = cLightMan_GetAmbientLight(g_LightMgr);
+        s->ambient = cLightMan_GetAmbientLight(gLightMan);
         s->point = NewPoint_25FBB0();
         g_DrawMode = f;
         Fog_SetColor(0xFFFF00FF);
@@ -1164,12 +1164,12 @@ extern "C" void cVisionFxMan_ActivateFx(VisionFx_25FBB0* s)
         break;
     case 2:
         D_00535D63 = 0;
-        s->ambient = cLightMan_GetAmbientLight(g_LightMgr);
+        s->ambient = cLightMan_GetAmbientLight(gLightMan);
         s->point = NewPoint_25FBB0();
         g_DrawMode = f;
         Fog_SetColor(0xFF00FFFF);
         Fade_Update(s);
-        g_VisionThermal = 1;
+        modeIR = 1;
         break;
     case 3:
     case 4:
@@ -1359,7 +1359,7 @@ void cVisionFxMan_NextFrame(O_04C0* o, float dt) {
         }
         {
             float s;
-            float h = *(float*)(g_Video + D_00538C60 * 0x110 + 0x1FC);
+            float h = *(float*)(gXLib + D_00538C60 * 0x110 + 0x1FC);
             h = (0.5f) * (float)h;
             s = dt * h;
             s = o->scroll - s;
@@ -1623,15 +1623,15 @@ extern unsigned char D_004F8258;
 extern char D_004F8258 []; /* merge_units */
 #define D_004F8258 (*(unsigned char*)&D_004F8258) /* merge_units */
 
-extern unsigned char D_004F8230;
-extern F260D90_Key D_004F8190[];
-extern F260D90_Key D_004F80F0[];
-float D_0048B0A0 __attribute__((aligned(8))) = 0.9f;
-float D_0048B0A8 __attribute__((aligned(8))) = 0.9f;
+extern unsigned char nvInited;
+extern F260D90_Key NVLockVals[];
+extern F260D90_Key LockVals[];
+float hud_util_lockAlpha __attribute__((aligned(8))) = 0.9f;
+float hud_util_NVlockAlpha __attribute__((aligned(8))) = 0.9f;
 void nHud_ComputeColor(float* out, float x) {
     int i;
-    unsigned char alt = D_004F8258 && D_004F8230;
-    F260D90_Key* tab = alt ? D_004F8190 : D_004F80F0;
+    unsigned char alt = D_004F8258 && nvInited;
+    F260D90_Key* tab = alt ? NVLockVals : LockVals;
     for (i = 0; i < 9; i++) {
         float t1 = tab[i + 1].t;
         if (x < t1) {
@@ -1640,7 +1640,7 @@ void nHud_ComputeColor(float* out, float x) {
             float r = ((1.0f - f) * k[0].r + f * k[1].r) / 255.0f;
             float g = ((1.0f - f) * k[0].g + f * k[1].g) / 255.0f;
             float b = ((1.0f - f) * k[0].b + f * k[1].b) / 255.0f;
-            float a = alt ? D_0048B0A8 : D_0048B0A0;
+            float a = alt ? hud_util_NVlockAlpha : hud_util_lockAlpha;
             out[0] = r;
             out[1] = g;
             out[2] = b;

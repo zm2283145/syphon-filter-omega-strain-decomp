@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D14[];
-extern char D_00497D18[];
+extern char AccountUpdatePasswordCallbackFunctionPtr[];
+extern char AccountUpdateStatsCallbackFunctionPtr[];
 
 int MediusUniqueCallbackAccountUpdatePasswordResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D14;
+    v0 = *(int*)(char*)AccountUpdatePasswordCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CB24;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackAccountUpdateStatsResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D18;
+    v0 = *(int*)(char*)AccountUpdateStatsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CB5C;
     v0 = ((int (*)(void))v0)();

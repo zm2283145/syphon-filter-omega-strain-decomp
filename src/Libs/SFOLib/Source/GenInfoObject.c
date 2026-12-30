@@ -13,7 +13,7 @@ extern int NetRegisterObjectStart(void);
 extern int NetObjectField(int* db, int offset, int size, int count, int type, Prm_38AE0* prm);
 extern int NetRegisterStructure(int* table, char* name, int size);
 extern int NetRegisterRemoteObjectCallback(int table, void* a, void* b, void* c);
-extern int D_00497570;
+extern int cGenInfoObject_m_DMEID;
 extern void cGenInfoObject_GenInfoCreationCallback();
 extern void cGenInfoObject_GenInfoUpdateCallback(int, int, int);
 #if 0 /* merge_units */
@@ -49,8 +49,8 @@ unsigned char cGenInfoObject_InitNet(void)
         T_438AE0* base = q;
         for (i = 0; i < 55; i++, q++)
             err = NetObjectField(&db, (char*)q - (char*)base, 1, 1, 8, &prm);
-        if (err == 0 && NetRegisterStructure(&D_00497570, "tGenInfoStruct", 0x1B8) == 0) {
-            NetRegisterRemoteObjectCallback(D_00497570, cGenInfoObject_GenInfoCreationCallback, cGenInfoObject_GenInfoUpdateCallback, cGenInfoObject_GenInfoDeleteCallback);
+        if (err == 0 && NetRegisterStructure(&cGenInfoObject_m_DMEID, "tGenInfoStruct", 0x1B8) == 0) {
+            NetRegisterRemoteObjectCallback(cGenInfoObject_m_DMEID, cGenInfoObject_GenInfoCreationCallback, cGenInfoObject_GenInfoUpdateCallback, cGenInfoObject_GenInfoDeleteCallback);
             ok = 1;
         }
     }
@@ -72,8 +72,8 @@ static inline void merge_flush_func_00438AE0(void) {} /* merge_units */
 extern unsigned char D_00583880;
 
 void cGenInfoObject_GenInfoDeleteCallback(void) {
-    extern int D_00583888;
-    D_00583888 = 0;
+    extern int cGenInfoObject_m_pGenInfo;
+    cGenInfoObject_m_pGenInfo = 0;
     D_00583880 = 0;
 }
 static inline void merge_flush_func_00438C20(void) {} /* merge_units */
@@ -113,10 +113,10 @@ namespace mu_func_00438C40 { extern "C" void cLListIterator_tGenInfoPtr_ctor(cha
 #define cLListIterator_tGenInfoPtr_ctor mu_func_00438C40::cLListIterator_tGenInfoPtr_ctor /* merge_units */
 
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int*, char**);
-extern char D_005838D8;
+extern char cGenInfoObject_m_listPendingOwnership;
 }
-#define Begin_8C40(o) std_list_tGenInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&D_005838D8))
-#define End_8C40(o) cLListIterator_tGenInfoPtr_ctor(o, std_list_tGenInfoPtr_end(&D_005838D8))
+#define Begin_8C40(o) std_list_tGenInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&cGenInfoObject_m_listPendingOwnership))
+#define End_8C40(o) cLListIterator_tGenInfoPtr_ctor(o, std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingOwnership))
 extern "C" void cGenInfoObject_DoPendingOwner(Ent_8C40* tbl) {
     char* end;
     {
@@ -143,7 +143,7 @@ extern "C" void cGenInfoObject_DoPendingOwner(Ent_8C40* tbl) {
                 int pos;
                 c = cur;
                 std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&pos, &c);
-                std_list_deleter_voidPtr_erase_listdeleter(&res, &D_005838D8, &pos);
+                std_list_deleter_voidPtr_erase_listdeleter(&res, &cGenInfoObject_m_listPendingOwnership, &pos);
             }
         }
     }
@@ -186,11 +186,11 @@ void cMemMan_Deallocate(int, void*, char*, int);
 void std_list_deleter_voidPtr_erase_listdeleter(int*, char*, int*);
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int*, char**);
 namespace mu_func_00438E20 { extern "C" void cGenInfoObject_ctor(int*); }
-extern char D_005838B8;
+extern char cGenInfoObject_m_listPendingAdds;
 extern char D_004BFD60[];
 }
-#define Begin_8E20(o) mu_func_00438C40::std_list_tGenInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&D_005838B8))
-#define End_8E20(o) mu_func_00438C40::cLListIterator_tGenInfoPtr_ctor(o, mu_func_00438C40::std_list_tGenInfoPtr_end(&D_005838B8))
+#define Begin_8E20(o) mu_func_00438C40::std_list_tGenInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&cGenInfoObject_m_listPendingAdds))
+#define End_8E20(o) mu_func_00438C40::cLListIterator_tGenInfoPtr_ctor(o, mu_func_00438C40::std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingAdds))
 extern "C" void cGenInfoObject_DoPendingAdds(Ent_8E20* tbl) {
     int ctx;
     char* end;
@@ -227,7 +227,7 @@ extern "C" void cGenInfoObject_DoPendingAdds(Ent_8E20* tbl) {
                 int pos;
                 c = cur;
                 std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&pos, &c);
-                std_list_deleter_voidPtr_erase_listdeleter(&res, &D_005838B8, &pos);
+                std_list_deleter_voidPtr_erase_listdeleter(&res, &cGenInfoObject_m_listPendingAdds, &pos);
             }
         }
     }
@@ -254,10 +254,10 @@ extern "C" void cGenInfoObject_DoPendingActDeacts(NetOwnEnt* tbl)
     NetOwnIt end;
     NetOwnIt b;
     NetOwnNode* cur; NetOwnEnt* found; unsigned char flag; NetOwnEnt* k;
-    std_tree_pair_tGenInfoPtr_value_compare_begin(&b, D_00583900);
+    std_tree_pair_tGenInfoPtr_value_compare_begin(&b, cGenInfoObject_m_listPendingActDeact);
     found = 0;
     it = b;
-    while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(D_00583900)), NetOwn_Ne(&it, &end)) {
+    while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(cGenInfoObject_m_listPendingActDeact)), NetOwn_Ne(&it, &end)) {
         int i;
         cur = it.node;
         k = cur->v.first;
@@ -276,10 +276,10 @@ extern "C" void cGenInfoObject_DoPendingActDeacts(NetOwnEnt* tbl)
         }
         {
             NetOwnNode* c = cur;
-            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_erase(D_00583900, &c);
+            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_erase(cGenInfoObject_m_listPendingActDeact, &c);
         }
     }
-    std_tree_pair_tGenInfoPtr_value_compare_clear(D_00583900);
+    std_tree_pair_tGenInfoPtr_value_compare_clear(cGenInfoObject_m_listPendingActDeact);
 }
 static inline void merge_flush_func_00439030(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -362,7 +362,7 @@ extern "C" void cGenInfoObject_GenInfoUpdateCallback(int id, int sess, int kind)
             cGenInfoObject_DoPendingOwner((Ent_8C40*)tbl);
             for (i = 0, f = D_005838A0; i < 4; i++, f++) {
                 if (*f) {
-                    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+                    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
                     if (ok) {
                         NetOwnEnt* e;
                         int bit;
@@ -409,35 +409,35 @@ void EnableIntc(int id); /* merge_units */
 #define EnableIntc(a0) (EnableIntc((a0))) /* merge_units */
 
 unsigned int D_00497578[2] = { 0xFFFFFFFF, 0x0 };
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 
 void cGenInfoObject_GenInfoCreationCallback(int d0, int arg1) {
     char * sp38[2];
     int temp_s1;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject((NetOwnHdl**)sp38, arg1) == 0) {
-        temp_s1 = (int)D_00583888;
+        temp_s1 = (int)cGenInfoObject_m_pGenInfo;
         if (temp_s1 != 0) {
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             cMemMan_Deallocate(0, (void*)temp_s1, D_004BFD60, 0x234);
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
         }
-        D_00583888 = F_(sp38[0], 0x1C, NetOwnEnt*);
+        cGenInfoObject_m_pGenInfo = F_(sp38[0], 0x1C, NetOwnEnt*);
         D_00583880 = 1;
         (*(int*)D_00497578) = arg1;
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
@@ -452,26 +452,26 @@ static inline void merge_flush_func_00439560(void) {} /* merge_units */
 struct T_439670 { int id; unsigned int a : 4; unsigned int b : 4; };
 typedef struct P_439670 { char pad[0x1C]; T_439670* f1C; } P_439670;
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern unsigned char D_005721B8;
-extern unsigned char D_005721D0;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
 extern unsigned char D_00583880;
 #endif /* merge_units */
 #define D_00583880 (*(unsigned char*)&D_00583880) /* merge_units */
 
 #if 0 /* merge_units */
-extern T_439670* D_00583888;
+extern T_439670* cGenInfoObject_m_pGenInfo;
 #endif /* merge_units */
-#define D_00583888 (*(T_439670 **)&D_00583888) /* merge_units */
+#define cGenInfoObject_m_pGenInfo (*(T_439670 **)&cGenInfoObject_m_pGenInfo) /* merge_units */
 
 #if 0 /* merge_units */
 extern char D_004BFD60[];
 #endif /* merge_units */
 #define D_004BFD60 ((char*)&D_004BFD60) /* merge_units */
 
-extern int D_00497570;
+extern int cGenInfoObject_m_DMEID;
 #if 0 /* merge_units */
 extern int D_00497578;
 #endif /* merge_units */
@@ -494,38 +494,38 @@ void cGenInfoObject_Setup(void);
 static inline void Reg_439670(int* key, T_439670** out)
 {
     P_439670* p;
-    if (!NetCreateObject(key, 2, 4, 0, 0, 0, 0, *out, "cGenInfoObject", D_00497570) && !NetGetObject(&p, *key)) *out = p->f1C;
+    if (!NetCreateObject(key, 2, 4, 0, 0, 0, 0, *out, "cGenInfoObject", cGenInfoObject_m_DMEID) && !NetGetObject(&p, *key)) *out = p->f1C;
 }
-static inline int NetOk_439670(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
-static inline void RegAll_439670(void) { if (D_005721D0 && NetOk_439670()) Reg_439670(&D_00497578, &D_00583888); }
+static inline int NetOk_439670(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
+static inline void RegAll_439670(void) { if (cDME_m_bNetSync && NetOk_439670()) Reg_439670(&D_00497578, &cGenInfoObject_m_pGenInfo); }
 
 #pragma push
 #pragma opt_unroll_loops off
 void cGenInfoObject_Setup(void)
 {
-    if (g_IsMultiplayer && !D_005721B8) {
-    if (D_005721D0) {
+    if (cDME_m_bIsMultiplayer && !D_005721B8) {
+    if (cDME_m_bNetSync) {
         T_439670* p;
         if (D_00583880) return;
         if (!NetOk_439670()) return;
-        p = D_00583888;
+        p = cGenInfoObject_m_pGenInfo;
         RegAll_439670();
         if (p) {
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             cMemMan_Deallocate(0, p, D_004BFD60, 0x211);
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
         }
         D_00583880 = 1;
     } else {
         T_439670* p;
-        if (D_00583888) return;
+        if (cGenInfoObject_m_pGenInfo) return;
         {
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             p = (T_439670*)cMemMan_Allocate(0, 0x1B8, D_004BFD60, 0x21B);
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
         }
         if (p) {
@@ -536,13 +536,13 @@ void cGenInfoObject_Setup(void)
                 e->b = 0;
             }
         }
-        D_00583888 = p;
+        cGenInfoObject_m_pGenInfo = p;
     }
     }
 }
 #pragma pop
 #undef D_00583880 /* merge_units */
-#undef D_00583888 /* merge_units */
+#undef cGenInfoObject_m_pGenInfo /* merge_units */
 #undef D_004BFD60 /* merge_units */
 #undef D_00497578 /* merge_units */
 #undef NetGetObject /* merge_units */
@@ -565,7 +565,7 @@ typedef struct LNode_98E0 { struct LNode_98E0* prev; struct LNode_98E0* next; Ne
 struct LIt_98E0 { LNode_98E0* node; LIt_98E0() {} };
 extern "C" {
 
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 namespace mu_func_004398E0 {
 extern "C" LIt_98E0 std_list_deleter_voidPtr_begin_void(void* list);
 extern "C" void std_list_tGenInfoPtr_generic_iterator_ctor(LIt_98E0* r, const LIt_98E0& s);
@@ -595,22 +595,22 @@ static inline int Nib_98E0(int o) { return o >= 0 ? o : 0xF; }
 extern "C" void cGenInfoObject_Add(void* self, int* key, int owner)
 {
     int k = *key;
-    NetOwnEnt* tbl = D_00583888;
+    NetOwnEnt* tbl = cGenInfoObject_m_pGenInfo;
     if (!NetOwn_Find2(tbl, k)) {
         int o; if (owner >= 0) o = owner; else o = 0xF;
-        if (D_005721D0) {
+        if (cDME_m_bNetSync) {
             LIt_98E0 end;
             LIt_98E0 end2;
             NetOwnEnt* p;
             LIt_98E0 it;
 LNode_98E0* n;
-            mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&D_005838B8));
+            mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&cGenInfoObject_m_listPendingAdds));
             n = it.node;
-            while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838B8)), n != end.node) {
+            while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingAdds)), n != end.node) {
                 if (n->data->key == *key) break;
                 n = n->next;
             }
-            mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838B8));
+            mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingAdds));
             if (n == end2.node) {
                 NetOwnEnt* nw;
                 {
@@ -620,7 +620,7 @@ LNode_98E0* n;
                 if (nw) { nw->key = *key; nw->lo = o; nw->hi = 0; }
                 NetOwnHdl* h;
                 p = nw;
-                std_list_tGenInfoPtr_push_back(&D_005838B8, &p);
+                std_list_tGenInfoPtr_push_back(&cGenInfoObject_m_listPendingAdds, &p);
                 NetGetObject(&h, (int)D_00497578[0]);
                 if (h->owner == NetLocalId())
                     cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);
@@ -671,7 +671,7 @@ static inline void merge_flush_func_00439C40(void) {} /* merge_units */
 #include "types.h"
 int cGenInfoObject_GetOwner(int d0, int *arg1) {
     NetOwnEnt *e;
-    NetOwnEnt *t = D_00583888;
+    NetOwnEnt *t = cGenInfoObject_m_pGenInfo;
     int key = *arg1;
     if (t != 0) {
         int i = 0;
@@ -723,9 +723,9 @@ extern "C" void cGenInfoObject_SetOwner(void* self, int* key, int owner)
         LIt_98E0 it;
         int o; if (owner >= 0) o = owner; else o = 0xF;
         LNode_98E0* n;
-        mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&D_005838D8));
+        mu_func_004398E0::std_list_tGenInfoPtr_generic_iterator_ctor(&it, mu_func_004398E0::std_list_deleter_voidPtr_begin_void(&cGenInfoObject_m_listPendingOwnership));
         n = it.node;
-        while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838D8)), n != end.node) {
+        while (mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end, mu_func_004398E0::std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingOwnership)), n != end.node) {
             NetOwnEnt* d = n->data;
             if (d->key == *key) {
                 Bits_9D00* b = &((Ent2_9D00*)d)->b; if (o != b->lo) b->lo = owner;
@@ -733,7 +733,7 @@ extern "C" void cGenInfoObject_SetOwner(void* self, int* key, int owner)
             }
             n = n->next;
         }
-        mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&D_005838D8));
+        mu_func_004398E0::cLListIterator_tGenInfoPtr_ctor(&end2, mu_func_004398E0::std_list_tGenInfoPtr_end(&cGenInfoObject_m_listPendingOwnership));
         if (n == end2.node) {
             NetOwnEnt* ne;
             {
@@ -743,7 +743,7 @@ extern "C" void cGenInfoObject_SetOwner(void* self, int* key, int owner)
             if (ne) { ne->key = *key; ne->lo = o; ne->hi = 0; }
             NetOwnHdl* h;
             p = ne;
-            mu_func_004398E0::std_list_tGenInfoPtr_push_back(&D_005838D8, &p);
+            mu_func_004398E0::std_list_tGenInfoPtr_push_back(&cGenInfoObject_m_listPendingOwnership, &p);
             NetGetObject(&h, (int)D_00497578[0]);
             if (h->owner == NetLocalId())
                 cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);
@@ -767,15 +767,15 @@ extern "C" void cGenInfoObject_Deactivate(void* self, int* key)
     if (e && NET_OWN_HAS(e->hi, 1 << NetLocalId())) {
         NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;
         NetOwnHdl* h;
-        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, D_00583900);
+        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, cGenInfoObject_m_listPendingActDeact);
         it = t;
-        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(D_00583900)),
+        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(cGenInfoObject_m_listPendingActDeact)),
                NetOwn_Ne(&it, &end)) {
             NetOwnVal* v = &it.node->v;
             if (v->first->key == *key) { v->second = (0); break; }
             std_red_black_tree_1_increment(&it);
         }
-        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(D_00583900));
+        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(cGenInfoObject_m_listPendingActDeact));
         if (it.node == end2.node) {
             NetOwnEnt* n; char res[8]; NetOwnVal pv;
             NET_OWN_CLEAR(e->hi, 1 << NetLocalId());
@@ -786,7 +786,7 @@ extern "C" void cGenInfoObject_Deactivate(void* self, int* key)
             if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }
             pv.first = n;
             pv.second = (*(unsigned char*)dat_00497588);
-            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);
+            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, cGenInfoObject_m_listPendingActDeact, &pv);
             NetGetObject(&h, (int)D_00497578[0]);
             if (h->owner == NetLocalId())
                 cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);
@@ -810,15 +810,15 @@ extern "C" void cGenInfoObject_Activate(void* self, int* key)
     if (e && NET_OWN_LACKS(e->hi, 1 << NetLocalId())) {
         NetOwnIt it; NetOwnIt end; NetOwnIt end2; NetOwnIt t;
         NetOwnHdl* h;
-        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, D_00583900);
+        std_tree_pair_tGenInfoPtr_value_compare_begin(&t, cGenInfoObject_m_listPendingActDeact);
         it = t;
-        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(D_00583900)),
+        while (cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end, std_map_tGenInfoPtr_bool_end(cGenInfoObject_m_listPendingActDeact)),
                NetOwn_Ne(&it, &end)) {
             NetOwnVal* v = &it.node->v;
             if (v->first->key == *key) { v->second = (1); break; }
             std_red_black_tree_1_increment(&it);
         }
-        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(D_00583900));
+        cAssocArray_tGenInfoPtr_bool_Iterator_ctor(&end2, std_map_tGenInfoPtr_bool_end(cGenInfoObject_m_listPendingActDeact));
         if (it.node == end2.node) {
             NetOwnEnt* n; char res[8]; NetOwnVal pv;
             NET_OWN_SET(e->hi, 1 << NetLocalId());
@@ -829,7 +829,7 @@ extern "C" void cGenInfoObject_Activate(void* self, int* key)
             if (n) { n->key = *key; n->lo = 0xF; n->hi = 0; }
             pv.first = n;
             pv.second = (*(unsigned char*)dat_00497580);
-            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, D_00583900, &pv);
+            mu_GenInfoObject::std_tree_pair_tGenInfoPtr_value_compare_insert_one(res, cGenInfoObject_m_listPendingActDeact, &pv);
             NetGetObject(&h, (int)D_00497578[0]);
             if (h->owner == NetLocalId())
                 cGenInfoObject_GenInfoUpdateCallback(NetLocalId(), (int)D_00497578[0], -2);
@@ -846,9 +846,9 @@ static inline void merge_flush_func_0043A420(void) {} /* merge_units */
 #include "NetObjectMgr_types.h"
 
 extern unsigned char D_00583890;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
-extern int D_00494178;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cDME_m_nClientIndex;
 extern int NetGetMyClientIndex(int* id, int session);
 extern int NetReleaseObjectPrivateOwnership(void* key);
 
@@ -858,12 +858,12 @@ void cGenInfoObject_ReleasePrivate(void)
     NetSessionEntry* entry;
     NetGetObject((NetOwnHdl**)&entry, (int)D_00497578[0]);
     if (D_00583890) {
-        int session = D_005721A8;
+        int session = cDME_m_nConnectionIndex;
         int peer;
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1)
-                NetGetMyClientIndex(&D_00494178, session);
-            peer = D_00494178;
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1)
+                NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+            peer = cDME_m_nClientIndex;
         } else {
             peer = 0;
         }
@@ -887,11 +887,11 @@ extern int NetRequestObjectPrivateOwnership(void* key);
 
 static inline int current_peer(void)
 {
-    int session = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, session);
-        return D_00494178;
+    int session = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -900,7 +900,7 @@ static inline int current_peer(void)
 void cGenInfoObject_CheckForScheduledRequest(void)
 {
     if (D_00583910 < cDME_GetTime(1)) {
-        if (*(int*)&D_005838B8 || *(int*)&D_005838D8 || *(int*)D_00583900 ||
+        if (*(int*)&cGenInfoObject_m_listPendingAdds || *(int*)&cGenInfoObject_m_listPendingOwnership || *(int*)cGenInfoObject_m_listPendingActDeact ||
             D_005838A0[0] || D_005838A0[1] ||
             D_005838A0[2] || D_005838A0[3]) {
             NetSessionEntry* entry;
@@ -949,17 +949,17 @@ typedef NetOwnEnt E43AA40;
 #endif
 int NetGetMyClientIndex(int *, int);
 static inline int Get43AA40(int a) {
-    if (g_IsMultiplayer != 0) {
-        if (D_00494178 == -1) {
-            NetGetMyClientIndex(&D_00494178, a);
+    if (cDME_m_bIsMultiplayer != 0) {
+        if (cDME_m_nClientIndex == -1) {
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
         }
-        return D_00494178;
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
 int cGenInfoObject_IsOwner(int d0, int *arg1) {
     E43AA40 *e;
-    E43AA40 *t = D_00583888;
+    E43AA40 *t = cGenInfoObject_m_pGenInfo;
     int key = *arg1;
     int v;
     if (t != 0) {
@@ -974,7 +974,7 @@ int cGenInfoObject_IsOwner(int d0, int *arg1) {
     e = 0;
 found:
     if (e != 0) {
-        v = Get43AA40(D_005721A8);
+        v = Get43AA40(cDME_m_nConnectionIndex);
         return e->lo == v;
     }
     return 0;
@@ -991,7 +991,7 @@ static inline void merge_flush_func_0043AA40(void) {} /* merge_units */
 typedef E43AA40 E43AB20;
 int cGenInfoObject_HasOwner(int d0, int *arg1) {
     E43AB20 *e;
-    E43AB20 *t = D_00583888;
+    E43AB20 *t = cGenInfoObject_m_pGenInfo;
     int key = *arg1;
     if (t != 0) {
         int i = 0;
@@ -1020,7 +1020,7 @@ static inline void merge_flush_func_0043AB20(void) {} /* merge_units */
 typedef E43AA40 Ent_ABA0;
 static inline Ent_ABA0* Find_ABA0(int k)
 {
-    Ent_ABA0* t = D_00583888;
+    Ent_ABA0* t = cGenInfoObject_m_pGenInfo;
     if (t) {
         int i;
         for (i = 0; i != 0x37; i++)
@@ -1052,17 +1052,17 @@ int cGenInfoObject_IsActive(void* self, int* key, int idx)
 #pragma push /* merge_units */
 #if 0 /* merge_units */
 #endif /* merge_units */
-#define D_00583888 (*(int*)&D_00583888) /* merge_units */
+#define cGenInfoObject_m_pGenInfo (*(int*)&cGenInfoObject_m_pGenInfo) /* merge_units */
 
 extern unsigned char D_005838A0[];
 /* Mark slot `index` as set while the feature flag is enabled. */
 void cGenInfoObject_SetDirty(int unused, int index)
 {
-    if (D_00583888) {
+    if (cGenInfoObject_m_pGenInfo) {
         D_005838A0[index] = 1;
     }
 }
-#undef D_00583888 /* merge_units */
+#undef cGenInfoObject_m_pGenInfo /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGenInfoObject_SetDirty */
 
@@ -1099,19 +1099,19 @@ extern "C" void std_red_black_tree_1_increment(TIt* it);
 void std_tree_pair_tGenInfoPtr_value_compare_clear(void* tree);
 extern char D_004BFD60[];
 #if 0 /* merge_units */
-extern void* D_00583888;
+extern void* cGenInfoObject_m_pGenInfo;
 #endif /* merge_units */
-#define D_00583888 (*(void **)&D_00583888) /* merge_units */
+#define cGenInfoObject_m_pGenInfo (*(void **)&cGenInfoObject_m_pGenInfo) /* merge_units */
 
 extern unsigned char D_00583890;
 extern int D_00583898;
-#define D_005838B8 ((char*)&D_005838B8) /* merge_units */
+#define cGenInfoObject_m_listPendingAdds ((char*)&cGenInfoObject_m_listPendingAdds) /* merge_units */
 extern char D_005838BC[];
 extern LNode* D_005838C0;
-#define D_005838D8 ((char*)&D_005838D8) /* merge_units */
+#define cGenInfoObject_m_listPendingOwnership ((char*)&cGenInfoObject_m_listPendingOwnership) /* merge_units */
 extern char D_005838DC[];
 extern LNode* D_005838E0;
-#define D_00583900 ((char*)&D_00583900) /* merge_units */
+#define cGenInfoObject_m_listPendingActDeact ((char*)&cGenInfoObject_m_listPendingActDeact) /* merge_units */
 #if 0 /* merge_units */
 extern unsigned char D_005838A0;
 #endif /* merge_units */
@@ -1141,21 +1141,21 @@ extern "C" void cGenInfoObject_Clear(void* self)
     LIt2 b2, end2;
     TIt tend;
 
-    if (D_00583888 && !D_00583880) {
-        void* p = D_00583888;
+    if (cGenInfoObject_m_pGenInfo && !D_00583880) {
+        void* p = cGenInfoObject_m_pGenInfo;
         AllocGuard g;
         cMemMan_Deallocate(0, p, D_004BFD60, 0x2B);
     }
     D_00583880 = 0;
-    D_00583888 = 0;
+    cGenInfoObject_m_pGenInfo = 0;
     D_00497578[0] = 0xFFFFFFFF;
     D_00583890 = 0;
     D_00583898 = 0;
     D_00583910 = 0;
     LIt b1;
-    LB1x(&b1, D_005838B8);
+    LB1x(&b1, cGenInfoObject_m_listPendingAdds);
     it1 = b1;
-    while (LEx(&end1, D_005838B8), it1.p != end1.p) {
+    while (LEx(&end1, cGenInfoObject_m_listPendingAdds), it1.p != end1.p) {
         void* e = (*(LNode* volatile*)&it1.p)->data;
         {
             AllocGuard g;
@@ -1163,11 +1163,11 @@ extern "C" void cGenInfoObject_Clear(void* self)
         }
         it1.p = it1.p->next;
     }
-    Erase(D_005838B8, D_005838BC, D_005838C0);
-    LB2x((LIt*)&b2, D_005838D8);
+    Erase(cGenInfoObject_m_listPendingAdds, D_005838BC, D_005838C0);
+    LB2x((LIt*)&b2, cGenInfoObject_m_listPendingOwnership);
     {
         LIt2 it2 __attribute__((aligned(8))) = b2;
-        while (LEx((LIt*)&end2, D_005838D8), it2.p != end2.p) {
+        while (LEx((LIt*)&end2, cGenInfoObject_m_listPendingOwnership), it2.p != end2.p) {
             void* e = it2.p->data;
             {
                 AllocGuard g;
@@ -1176,11 +1176,11 @@ extern "C" void cGenInfoObject_Clear(void* self)
             it2.p = it2.p->next;
         }
     }
-    Erase(D_005838D8, D_005838DC, D_005838E0);
+    Erase(cGenInfoObject_m_listPendingOwnership, D_005838DC, D_005838E0);
     TIt tb;
-    mu_func_0043ACE0::std_tree_pair_tGenInfoPtr_value_compare_begin(&tb, D_00583900);
+    mu_func_0043ACE0::std_tree_pair_tGenInfoPtr_value_compare_begin(&tb, cGenInfoObject_m_listPendingActDeact);
     it = tb;
-    while (TEx(&tend, D_00583900), Ne(&it, &tend)) {
+    while (TEx(&tend, cGenInfoObject_m_listPendingActDeact), Ne(&it, &tend)) {
         void* e = it.node->data;
         {
             AllocGuard g;
@@ -1188,18 +1188,18 @@ extern "C" void cGenInfoObject_Clear(void* self)
         }
         mu_func_0043ACE0::std_red_black_tree_1_increment(&it);
     }
-    std_tree_pair_tGenInfoPtr_value_compare_clear(D_00583900);
+    std_tree_pair_tGenInfoPtr_value_compare_clear(cGenInfoObject_m_listPendingActDeact);
     D_005838A0 = 0;
     D_005838A1 = 0;
     D_005838A2 = 0;
     D_005838A3 = 0;
 }
-#undef D_00583888 /* merge_units */
+#undef cGenInfoObject_m_pGenInfo /* merge_units */
 #undef D_005838A0 /* merge_units */
 #pragma pop /* merge_units */
-#undef D_005838B8 /* merge_units */
-#undef D_005838D8 /* merge_units */
-#undef D_00583900 /* merge_units */
+#undef cGenInfoObject_m_listPendingAdds /* merge_units */
+#undef cGenInfoObject_m_listPendingOwnership /* merge_units */
+#undef cGenInfoObject_m_listPendingActDeact /* merge_units */
 /* merge_units: end func_0043ACE0 */
 
 /* merge_units: begin func_0043B180 */

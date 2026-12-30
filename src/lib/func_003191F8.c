@@ -3,9 +3,9 @@ typedef struct Tab3191 { int nA; Cx *tabA; Cx *tabB; int nC; Cx *ptsA; Cx *ptsB;
 typedef struct Pts3191 { int n; Cx *tab; } Pts3191;
 typedef struct Out3191 { int a; int b; } Out3191;
 
-extern Tab3191 D_004B41D8; extern Tab3191 D_004B4628; extern Tab3191 D_004B4980; extern Tab3191 D_004B4C58; extern Tab3191 D_004B4EE8;
-extern float D_004B3B68[]; extern float D_004B3B98[];
-extern float *D_00491438[]; extern float *D_00491450[];
+extern Tab3191 ASK0_1_V_mblk; extern Tab3191 ASK0_1_UV_mblk; extern Tab3191 ASK2_3_mblk; extern Tab3191 ASK4_5_mblk; extern Tab3191 ASK6_7_mblk;
+extern float tab_ASK12_V_Means[]; extern float tab_ASK12_UV_Means[];
+extern float *ptab_ASK12_V_Pred[]; extern float *ptab_ASK12_UV_Pred[];
 extern Pts3191 *D_004E1D00[];
 extern float D_004E1BE0;
 
@@ -32,17 +32,17 @@ void NellyMSVQEncPred(float *x, Out3191 *out, int n, float g)
 
     mode = isInVuFftMode() ? 1 : 2;
     if (D_004E1BE0 < g) {
-        w.tbl.t[0] = &D_004B41D8;
-        base = D_004B3B68;
-        pp = D_00491438;
+        w.tbl.t[0] = &ASK0_1_V_mblk;
+        base = tab_ASK12_V_Means;
+        pp = ptab_ASK12_V_Pred;
     } else {
-        w.tbl.t[0] = &D_004B4628;
-        base = D_004B3B98;
-        pp = D_00491450;
+        w.tbl.t[0] = &ASK0_1_UV_mblk;
+        base = tab_ASK12_UV_Means;
+        pp = ptab_ASK12_UV_Pred;
     }
-    w.tbl.t[1] = &D_004B4980;
-    w.tbl.t[2] = &D_004B4C58;
-    w.tbl.t[3] = &D_004B4EE8;
+    w.tbl.t[1] = &ASK2_3_mblk;
+    w.tbl.t[2] = &ASK4_5_mblk;
+    w.tbl.t[3] = &ASK6_7_mblk;
     tbl = (Pts3191 **)D_004E1D00;
     for (i = 0; i < n; i++)
         w.buf[i] = x[i] - base[i];
@@ -82,17 +82,17 @@ void NellyMSVQDecPred(Out3191 *in, float *out, int n, float g)
     int i, k, i4;
 
     if (D_004E1BE0 < g) {
-        w.tbl.t[0] = &D_004B41D8;
-        base = D_004B3B68;
-        mats = D_00491438;
+        w.tbl.t[0] = &ASK0_1_V_mblk;
+        base = tab_ASK12_V_Means;
+        mats = ptab_ASK12_V_Pred;
     } else {
-        w.tbl.t[0] = &D_004B4628;
-        base = D_004B3B98;
-        mats = D_00491450;
+        w.tbl.t[0] = &ASK0_1_UV_mblk;
+        base = tab_ASK12_UV_Means;
+        mats = ptab_ASK12_UV_Pred;
     }
-    w.tbl.t[1] = &D_004B4980;
-    w.tbl.t[2] = &D_004B4C58;
-    w.tbl.t[3] = &D_004B4EE8;
+    w.tbl.t[1] = &ASK2_3_mblk;
+    w.tbl.t[2] = &ASK4_5_mblk;
+    w.tbl.t[3] = &ASK6_7_mblk;
     k = 0;
     pp = mats;
     for (i = 0, i4 = 0, p = w.buf; i < 6; i++, i4 += 4) {

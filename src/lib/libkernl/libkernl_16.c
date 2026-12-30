@@ -26,7 +26,7 @@ int GetTimerUsedUnusedCounters(int arg0, int arg1) {
 /* merge_units: begin func_00117608 */
 typedef struct Alarm { struct Alarm *next; struct Alarm *prev; volatile int id; int flags; unsigned long long x10; unsigned long long x18; unsigned long long x20; int x28; } Alarm;
 typedef struct TimCtl { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm *free; Alarm *head; volatile int cur; } TimCtl;
-extern TimCtl D_00487848;
+extern TimCtl g_Timer;
 extern void UnlinkAlarm(Alarm *);
 extern unsigned long long iGetTimerSystemTime(void);
 extern void InsertAlarm(Alarm *);
@@ -36,7 +36,7 @@ int iStartTimerCounter(int id)
     Alarm *a = (Alarm *)(((unsigned int)id >> 10) << 6);
     unsigned long long t;
     if (id < 0 || (id & 0x3FF) != a->id) return 0x80008002;
-    if (D_00487848.cur == id) return 0x80000010;
+    if (g_Timer.cur == id) return 0x80000010;
     if (a->flags & 1) return 1;
     t = iGetTimerSystemTime();
     a->x10 = t;
@@ -68,8 +68,8 @@ int StartTimerCounter(int a)
 /* merge_units: begin func_00117708 */
 typedef struct Alarm_00117708 { struct Alarm_00117708 *next; struct Alarm_00117708 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_00117708;
 typedef struct TimCtl_00117708 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117708 *free; Alarm_00117708 *head; volatile int cur; } TimCtl_00117708;
-#define D_00487848 D_00487848__mu_func_00117708 /* merge_units */
-extern TimCtl_00117708 D_00487848 __asm__("D_00487848");
+#define g_Timer D_00487848__mu_func_00117708 /* merge_units */
+extern TimCtl_00117708 g_Timer __asm__("g_Timer");
 
 #define UnlinkAlarm UnlinkAlarm__mu_func_00117708 /* merge_units */
 extern void UnlinkAlarm(Alarm_00117708 *) __asm__("UnlinkAlarm");
@@ -89,7 +89,7 @@ int iStopTimerCounter(int id)
     long long t;
     unsigned int f;
     if (id < 0 || (id & 0x3FF) != a->id) return 0x80008002;
-    if (D_00487848.cur == id) return 0x80000010;
+    if (g_Timer.cur == id) return 0x80000010;
     if (!(a->flags & 1)) return 0;
     t = iGetTimerSystemTime();
     f = a->flags;
@@ -101,7 +101,7 @@ int iStopTimerCounter(int id)
     }
     return 1;
 }
-#undef D_00487848 /* merge_units */
+#undef g_Timer /* merge_units */
 #undef UnlinkAlarm /* merge_units */
 #undef iGetTimerSystemTime /* merge_units */
 #undef SetNextComp /* merge_units */
@@ -123,8 +123,8 @@ int StopTimerCounter(int a)
 /* merge_units: begin func_00117820 */
 typedef struct Alarm_00117820 { struct Alarm_00117820 *next; struct Alarm_00117820 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_00117820;
 typedef struct TimCtl_00117820 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117820 *free; Alarm_00117820 *head; volatile int cur; } TimCtl_00117820;
-#define D_00487848 D_00487848__mu_func_00117820 /* merge_units */
-extern TimCtl_00117820 D_00487848 __asm__("D_00487848");
+#define g_Timer D_00487848__mu_func_00117820 /* merge_units */
+extern TimCtl_00117820 g_Timer __asm__("g_Timer");
 
 #define UnlinkAlarm UnlinkAlarm__mu_func_00117820 /* merge_units */
 extern void UnlinkAlarm(Alarm_00117820 *) __asm__("UnlinkAlarm");
@@ -143,7 +143,7 @@ long long SetTimerCount(int id, long long val)
     Alarm_00117820 *a = (Alarm_00117820 *)(((unsigned int)id >> 10) << 6);
     int s = DIntr();
     long long old, t;
-    if (id < 0 || (id & 0x3FF) != a->id || D_00487848.cur == id) {
+    if (id < 0 || (id & 0x3FF) != a->id || g_Timer.cur == id) {
         if (s) EIntr();
         return -1;
     }
@@ -161,7 +161,7 @@ long long SetTimerCount(int id, long long val)
     if (s) EIntr();
     return old;
 }
-#undef D_00487848 /* merge_units */
+#undef g_Timer /* merge_units */
 #undef UnlinkAlarm /* merge_units */
 #undef iGetTimerSystemTime /* merge_units */
 #undef SetNextComp /* merge_units */
@@ -171,8 +171,8 @@ long long SetTimerCount(int id, long long val)
 /* merge_units: begin func_001178F0 */
 typedef struct Alarm_001178F0 { struct Alarm_001178F0 *next; struct Alarm_001178F0 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_001178F0;
 typedef struct TimCtl_001178F0 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_001178F0 *free; Alarm_001178F0 *head; volatile int cur; } TimCtl_001178F0;
-#define D_00487848 D_00487848__mu_func_001178F0 /* merge_units */
-extern TimCtl_001178F0 D_00487848 __asm__("D_00487848");
+#define g_Timer D_00487848__mu_func_001178F0 /* merge_units */
+extern TimCtl_001178F0 g_Timer __asm__("g_Timer");
 
 #define UnlinkAlarm UnlinkAlarm__mu_func_001178F0 /* merge_units */
 extern void UnlinkAlarm(Alarm_001178F0 *) __asm__("UnlinkAlarm");
@@ -193,7 +193,7 @@ long long iGetTimerBaseTime(int id)
     if (a->flags & 1) return a->x10 - a->x18;
     return 0;
 }
-#undef D_00487848 /* merge_units */
+#undef g_Timer /* merge_units */
 #undef UnlinkAlarm /* merge_units */
 #undef iGetTimerSystemTime /* merge_units */
 #undef SetNextComp /* merge_units */
@@ -216,8 +216,8 @@ int GetTimerBaseTime(int a)
 /* merge_units: begin func_00117988 */
 typedef struct Alarm_00117988 { struct Alarm_00117988 *next; struct Alarm_00117988 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; int x28; } Alarm_00117988;
 typedef struct TimCtl_00117988 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117988 *free; Alarm_00117988 *head; volatile int cur; } TimCtl_00117988;
-#define D_00487848 D_00487848__mu_func_00117988 /* merge_units */
-extern TimCtl_00117988 D_00487848 __asm__("D_00487848");
+#define g_Timer D_00487848__mu_func_00117988 /* merge_units */
+extern TimCtl_00117988 g_Timer __asm__("g_Timer");
 #define UnlinkAlarm UnlinkAlarm__mu_func_00117988 /* merge_units */
 extern void UnlinkAlarm(Alarm_00117988 *) __asm__("UnlinkAlarm");
 #define iGetTimerSystemTime iGetTimerSystemTime__mu_func_00117988 /* merge_units */
@@ -236,7 +236,7 @@ long long iGetTimerCount(int id)
     if (a->flags & 1) r += iGetTimerSystemTime() - a->x10;
     return r;
 }
-#undef D_00487848 /* merge_units */
+#undef g_Timer /* merge_units */
 #undef UnlinkAlarm /* merge_units */
 #undef iGetTimerSystemTime /* merge_units */
 #undef SetNextComp /* merge_units */
@@ -259,8 +259,8 @@ int GetTimerCount(int a)
 /* merge_units: begin func_00117A48 */
 typedef struct Alarm_00117A48 { struct Alarm_00117A48 *next; struct Alarm_00117A48 *prev; volatile int id; unsigned int flags; long long x10; long long x18; long long x20; void *h; int gp; void *arg; } Alarm_00117A48;
 typedef struct TimCtl_00117A48 { unsigned long long a; int id; volatile int seq; volatile int cnt; Alarm_00117A48 *free; Alarm_00117A48 *head; volatile int cur; } TimCtl_00117A48;
-#define D_00487848 D_00487848__mu_func_00117A48 /* merge_units */
-extern TimCtl_00117A48 D_00487848 __asm__("D_00487848");
+#define g_Timer D_00487848__mu_func_00117A48 /* merge_units */
+extern TimCtl_00117A48 g_Timer __asm__("g_Timer");
 #define UnlinkAlarm UnlinkAlarm__mu_func_00117A48 /* merge_units */
 extern void UnlinkAlarm(Alarm_00117A48 *) __asm__("UnlinkAlarm");
 #define iGetTimerSystemTime iGetTimerSystemTime__mu_func_00117A48 /* merge_units */
@@ -274,7 +274,7 @@ int iSetTimerHandler(int id, long long t, void *h, void *arg)
 {
     Alarm_00117A48 *a = (Alarm_00117A48 *)(((unsigned int)id >> 10) << 6);
     if (id < 0 || (id & 0x3FF) != a->id) return 0x80008002;
-    if (D_00487848.cur == id) return 0x80000010;
+    if (g_Timer.cur == id) return 0x80000010;
     if (a->flags & 2) UnlinkAlarm(a);
     a->h = h;
     if (h == 0) {
@@ -289,7 +289,7 @@ int iSetTimerHandler(int id, long long t, void *h, void *arg)
     SetNextComp(iGetTimerSystemTime());
     return 0;
 }
-#undef D_00487848 /* merge_units */
+#undef g_Timer /* merge_units */
 #undef UnlinkAlarm /* merge_units */
 #undef iGetTimerSystemTime /* merge_units */
 #undef SetNextComp /* merge_units */

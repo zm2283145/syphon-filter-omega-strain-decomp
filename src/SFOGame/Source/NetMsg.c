@@ -7,14 +7,14 @@
 /* merge_units: begin func_00281C80 */
 #pragma push /* merge_units */
 #include "types.h"
-extern unsigned char* D_005061D0;
+extern unsigned char* cNetMsg_sBuffPtr;
 extern int strlen(const char* s);
-static inline void W16_00281C80(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00281C80(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 void cNetMsg_PutString(char* str) {
     int n = strlen(str) + 1;
     int i;
     W16_00281C80(n);
-    for (i = 0; i < n; i++) *D_005061D0++ = str[i];
+    for (i = 0; i < n; i++) *cNetMsg_sBuffPtr++ = str[i];
 }
 static inline void merge_flush_func_00281C80(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -22,8 +22,8 @@ static inline void merge_flush_func_00281C80(void) {} /* merge_units */
 
 /* merge_units: begin func_00281E90 */
 #pragma push /* merge_units */
-static inline short R16_00281E90(void) { unsigned char lo = *(char*)D_005061D0++; unsigned char hi = *(char*)D_005061D0++; return lo + (hi << 8); }
-static inline char R8_00281E90(void) { return *(char*)D_005061D0++; }
+static inline short R16_00281E90(void) { unsigned char lo = *(char*)cNetMsg_sBuffPtr++; unsigned char hi = *(char*)cNetMsg_sBuffPtr++; return lo + (hi << 8); }
+static inline char R8_00281E90(void) { return *(char*)cNetMsg_sBuffPtr++; }
 void cNetMsg_GetString(char* str) {
     int n = R16_00281E90();
     int i;
@@ -35,7 +35,7 @@ static inline void merge_flush_func_00281E90(void) {} /* merge_units */
 
 /* merge_units: begin func_00282020 */
 #pragma push /* merge_units */
-static inline void W16_00282020(int v) { short s = v; *(char*)D_005061D0++ = s; *(char*)D_005061D0++ = s >> 8; }
+static inline void W16_00282020(int v) { short s = v; *(char*)cNetMsg_sBuffPtr++ = s; *(char*)cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00282020(int v) { W16_00282020((unsigned short)v); W16_00282020(v >> 16); }
 typedef struct O_00282020 { char pad[0xC]; int id; } O_00282020;
 void cNetMsg_PutGOBJ(O_00282020* o) {
@@ -72,8 +72,8 @@ static inline void merge_flush_func_00282160(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Reads a little-endian 16-bit value from the cursor. */
 static inline short ReadShort(void) {
-    unsigned char lo = *D_005061D0++;
-    unsigned char hi = *D_005061D0++;
+    unsigned char lo = *cNetMsg_sBuffPtr++;
+    unsigned char hi = *cNetMsg_sBuffPtr++;
     return lo + (hi << 8);
 }
 
@@ -124,8 +124,8 @@ typedef struct Pk2822F0 { int kind; int id; short len; short idx; unsigned char 
 typedef void (*Fn2822F0)(void*);
 typedef struct Vec2822F0 { int a; int b; Fn2822F0* data; } Vec2822F0;
 extern "C" {
-extern unsigned char D_005721D0;
-extern int D_005061D8;
+extern unsigned char cDME_m_bNetSync;
+extern int cNetMsg_sNumFuncs;
 void** cNetObj_GetNetSystem(int);
 #if 0 /* merge_units */
 Vec2822F0* cNetMsg_GetFuncList(void);
@@ -142,18 +142,18 @@ int* cNetMsg_GetFuncList(void); /* merge_units */
 extern "C" int cNetMsg_Callback(int a0, int a1, int a2, Pk2822F0* arg) {
     NetRecvGuard g;
     Pk2822F0* p = arg;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         void** e = cNetObj_GetNetSystem(p->id);
         void* obj;
         short idx;
         obj = 0; if (e) obj = *e;
         idx = p->idx;
-        if (idx < D_005061D8 && idx >= 0) {
+        if (idx < cNetMsg_sNumFuncs && idx >= 0) {
             Fn2822F0 fn = cNetMsg_GetFuncList()->data[(short)idx];
-            unsigned char* save = D_005061D0;
-            D_005061D0 = p->data;
+            unsigned char* save = cNetMsg_sBuffPtr;
+            cNetMsg_sBuffPtr = p->data;
             fn(obj);
-            D_005061D0 = save;
+            cNetMsg_sBuffPtr = save;
         }
     }
     return p->len + 0xC;
@@ -194,11 +194,11 @@ extern "C" int cNetMsg_Pack(Msg2823E0* e, int a1, int* type, int a3, int a4, uns
         int n;
         Event_PackHeader(e, a1, type, a3, a4, size, buf);
         b->kind = e->Kind();
-        save = D_005061D0;
-        D_005061D0 = b->data;
+        save = cNetMsg_sBuffPtr;
+        cNetMsg_sBuffPtr = b->data;
         e->Write();
-        n = D_005061D0 - b->data;
-        D_005061D0 = save;
+        n = cNetMsg_sBuffPtr - b->data;
+        cNetMsg_sBuffPtr = save;
 b->len = n;
         if (type) {
             r = n + 0xC;
@@ -236,14 +236,14 @@ extern PtrVec* cNetMsg_GetFuncList(void);
 
 
 
-/* Appends a value to the list from cNetMsg_GetFuncList and hands out the next id from D_005061D8. */
+/* Appends a value to the list from cNetMsg_GetFuncList and hands out the next id from cNetMsg_sNumFuncs. */
 int cNetMsg_RegisterMsg(int value, int* outId) {
     int tmp;
 
     tmp = value;
     std_vector_void_cSystem_push_back(cNetMsg_GetFuncList(), &tmp);
-    *outId = D_005061D8;
-    D_005061D8 = D_005061D8 + 1;
+    *outId = cNetMsg_sNumFuncs;
+    cNetMsg_sNumFuncs = cNetMsg_sNumFuncs + 1;
     return *outId;
 }
 

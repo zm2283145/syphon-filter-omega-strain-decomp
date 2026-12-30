@@ -14,8 +14,8 @@ typedef struct HogEnt { int d[0x28]; } HogEnt;
 extern char D_004A6E60[];
 extern char* D_0048ACD0[];
 extern char* D_0048AD40[];
-extern EffSlot SpecFxTable[];
-extern char D_0053B540[];
+extern EffSlot nSfxLoader_effects[];
+extern char gParticleSystem[];
 extern void* g_TextureMgr;
 extern int sprintf(char*, const char*, ...);
 extern void* cFileMan_ctor_void(void*);
@@ -36,19 +36,19 @@ void nSfxLoader_LoadEffects(int a0, int arc)
     sprintf(buf, D_004A6E60, a0);
     cFileMan_ctor_void(&e);
     for (i = 0; i < 26; i++) {
-        cParticleSystem_RequestEffectLoad(D_0053B540, D_0048ACD0[i], &SpecFxTable[i]);
-        SpecFxTable[i].loaded = 1;
+        cParticleSystem_RequestEffectLoad(gParticleSystem, D_0048ACD0[i], &nSfxLoader_effects[i]);
+        nSfxLoader_effects[i].loaded = 1;
     }
     for (j = 0; j < 15; j++) {
         cFileMan_EncodeFilename_charP_cHogFileR_bool(&e, D_0048AD40[j], cHogList_Open(arc, buf, 0, 0), 0);
         {
         int h = cTexMan_AddTextureFromFile_cFileManR(g_TextureMgr, &e);
-        SpecFxTable[j + 26].handle = h;
-        SpecFxTable[j + 26].loaded = h > -1;
+        nSfxLoader_effects[j + 26].handle = h;
+        nSfxLoader_effects[j + 26].loaded = h > -1;
         }
-        if (!SpecFxTable[j + 26].loaded) {
-            SpecFxTable[j + 26].handle = cTexMan_UseMrYuckTexture(g_TextureMgr);
-            SpecFxTable[j + 26].loaded = 1;
+        if (!nSfxLoader_effects[j + 26].loaded) {
+            nSfxLoader_effects[j + 26].handle = cTexMan_UseMrYuckTexture(g_TextureMgr);
+            nSfxLoader_effects[j + 26].loaded = 1;
         }
     }
     cFileMan_dtor(&e, -1);
@@ -93,7 +93,7 @@ static inline void merge_flush_func_00237130(void) {}
 
 /* merge_units: begin func_00237190 */
 #pragma push /* merge_units */
-extern char D_004DBB00[];
+extern char cParticleBundle_vtable[];
 
 int cParticleBundle_dtor(int a0, int a1) {
     int s0, s1, v0;
@@ -104,7 +104,7 @@ int cParticleBundle_dtor(int a0, int a1) {
     s0 = a1;
     if (cond) goto L002371D8;
     a1 = 0;
-    v0 = (int)D_004DBB00;
+    v0 = (int)cParticleBundle_vtable;
     *(int*)((char*)s1 + 20) = v0;
     v0 = cSfxBundle_dtor(a0, a1);
     v0 = (short)s0;
@@ -125,7 +125,7 @@ static inline void merge_flush_func_00237190(void) {}
 
 /* merge_units: begin func_002371F0 */
 #pragma push /* merge_units */
-extern void* const D_004DBB20[];
+extern void* const cLightBundle_vtable[];
 
 int cLightBundle_dtor(int a0, int a1) {
     int s0, s1, v0;
@@ -136,7 +136,7 @@ int cLightBundle_dtor(int a0, int a1) {
     s0 = a1;
     if (cond) goto L00237238;
     a1 = 0;
-    v0 = (int)((char*)D_004DBB20);
+    v0 = (int)((char*)cLightBundle_vtable);
     *(int*)((char*)s1 + 20) = v0;
     v0 = cSfxBundle_dtor(a0, a1);
     v0 = (short)s0;
@@ -178,15 +178,15 @@ static inline void merge_flush_func_00237250(void) {} /* merge_units */
 #include "message_clone.h"
 
 
-extern "C" char D_004DCF10[];
-extern "C" char D_004DBB40[];
+extern "C" char cNetMsg_vtable[];
+extern "C" char cNetSpawnParticleMsg___vt[];
 
 struct Msg_00237260 : ClonedMessageBase {
     int a24;
     char b28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DCF10; p->vtable = D_004DBB40; p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = cNetMsg_vtable; p->vtable = cNetSpawnParticleMsg___vt; p->a24 = s->a24; p->b28 = s->b28;
 
 DEFINE_MESSAGE_CLONE(cNetSpawnParticleMsg_Clone, Msg_00237260, 44, D_004A6E38, REGION_KSEL(1716, 0x6d7), CLONE_BODY)
 static inline void merge_flush_func_00237260(void) {} /* merge_units */

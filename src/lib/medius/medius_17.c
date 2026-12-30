@@ -8,11 +8,11 @@
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
 typedef struct MsgDB8E8 { int type; unsigned int slot; unsigned int id; int x0C; } MsgDB8E8;
 typedef struct RangeDB8E8 { char x0[6]; unsigned short base; unsigned short cnt; unsigned short first; unsigned short num; } RangeDB8E8;
-extern unsigned int D_0048C450;
-extern int D_0048C464;
-extern int D_0048C47C;
-extern signed char D_0058C178[];
-extern void (*D_0058DF8C)(MsgDB8E8 *);
+extern unsigned int JoinConnectionIndex;
+extern int ActiveNetObjectCount;
+extern int gpRemoteClientEventCallbackData;
+extern signed char NetObjectStatus[];
+extern void (*gpfRemoteClientEventCallback)(MsgDB8E8 *);
 extern int NetGetClientInfo(unsigned int, unsigned int, void **);
 extern int NetIGetSessionMasterClientIndex(int *, unsigned int);
 #if 0 /* merge_units */
@@ -41,7 +41,7 @@ void NetClientLeaves(unsigned int slot, unsigned int id)
     q = 0;
     if (slot >= 4) return;
     if (id >= 0x100) return;
-    if (slot != D_0048C450) return;
+    if (slot != JoinConnectionIndex) return;
     if (NetGetClientInfo(slot, id, &q) != 0) return;
     if (q == 0) return;
     F(q, int, 0x14) = 2;
@@ -55,15 +55,15 @@ void NetClientLeaves(unsigned int slot, unsigned int id)
     }
     NetIGetClient(&r, slot, id);
     if (r == 0) return;
-    if (D_0058DF8C) {
+    if (gpfRemoteClientEventCallback) {
         msg.type = 1;
         msg.slot = slot;
         msg.id = id;
-        msg.x0C = D_0048C47C;
-        D_0058DF8C(&msg);
+        msg.x0C = gpRemoteClientEventCallbackData;
+        gpfRemoteClientEventCallback(&msg);
     }
-    for (i = 0; i < D_0048C464; i++) {
-        if (D_0058C178[i] == 2) {
+    for (i = 0; i < ActiveNetObjectCount; i++) {
+        if (NetObjectStatus[i] == 2) {
             NetIGetObject(&e, i);
             if (e != 0) {
                 if (F(e, unsigned int, 8) == id) {
@@ -75,7 +75,7 @@ void NetClientLeaves(unsigned int slot, unsigned int id)
                         }
                     } else {
                         NetFreeRemoteObject(i);
-                        D_0058C178[i] = 0;
+                        NetObjectStatus[i] = 0;
                     }
                 } else if (F(e, unsigned int, 4) == id) {
                     F(e, int, 4) = -1;
@@ -85,7 +85,7 @@ void NetClientLeaves(unsigned int slot, unsigned int id)
         }
     }
     for (i = r->base; i < r->base + r->cnt; i++) {
-        if (D_0058C178[i] == 1) D_0058C178[i] = 0;
+        if (NetObjectStatus[i] == 1) NetObjectStatus[i] = 0;
     }
     if (r->first < 0x800) {
         for (i = 0; i < r->num; i++) {
@@ -116,8 +116,8 @@ typedef struct Msg {
     int ctx;
 } Msg;
 
-extern void (*D_0048C488)(Msg *);
-extern int D_0048C48C;
+extern void (*gpfSMChangeCallback)(Msg *);
+extern int gpSMChangeCallbackData;
 extern int NetIsValidClientIndex(int);
 #if 0 /* merge_units */
 extern int NetGetClientInfo(unsigned int, int, Player **);
@@ -159,11 +159,11 @@ int NetFindNextSessionMaster(unsigned int slot, int self, int *out)
             return 0;
         pl->state = 5;
         NetSetSessionMasterClientIndex(slot, *out);
-        if (D_0048C488) {
+        if (gpfSMChangeCallback) {
             m.slot = slot;
             m.id = *out;
-            m.ctx = D_0048C48C;
-            D_0048C488(&m);
+            m.ctx = gpSMChangeCallbackData;
+            gpfSMChangeCallback(&m);
         }
     }
     return 0;

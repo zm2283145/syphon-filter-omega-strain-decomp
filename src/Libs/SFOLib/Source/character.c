@@ -175,7 +175,7 @@ static inline void merge_flush_func_003E4090(void) {} /* merge_units */
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
 
 extern "C" { char D_004BDDD8[] = "character.hh"; }
-DEFINE_PAYLOAD_MESSAGE_CLONE_LATEVT_P(cCharActionMsg_InteractParams_Clone, 0x60, D_004BDDD8, 0x4D8, D_004E00E0, cInteractParams_ctor_cInteractParamsR, cCharActionMsg_ctor_cCharActionMsgR)
+DEFINE_PAYLOAD_MESSAGE_CLONE_LATEVT_P(cCharActionMsg_InteractParams_Clone, 0x60, D_004BDDD8, 0x4D8, nMSGLIB_cCharActionMsg_InteractParams_vtable, cInteractParams_ctor_cInteractParamsR, cCharActionMsg_ctor_cCharActionMsgR)
 #undef cMemMan_Allocate /* merge_units */
 static inline void merge_flush_func_003E4170(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -202,8 +202,8 @@ typedef struct Msg_4240 {
     char pad04[0x2C];
     char sub30[0x38];
 } Msg_4240;
-extern unsigned char D_005723C8; extern unsigned char D_005721D0;
-extern char D_004E00E0[]; extern char D_004E0840[];
+extern unsigned char cDME_m_bInCallback; extern unsigned char cDME_m_bNetSync;
+extern char nMSGLIB_cCharActionMsg_InteractParams_vtable[]; extern char nMSGLIB_cCharActionMsg_vtable[];
 struct Msg3E43D0; struct Msg3E43D0Src;
 #if 0 /* merge_units */
 struct Msg3E43D0* cCharActionMsg_ctor_netcharactionreqR(struct Msg3E43D0*, struct Msg3E43D0Src*);
@@ -259,8 +259,8 @@ int cCharActionMsg_InteractParams_NetCharActionInteractParamsReq(int a, int b, i
     V4_4240 rot;
     V4_4240 pos;
     Id_4240 idv;
-    if (!D_005723C8) D_005723C8 = 1;
-    if (D_005721D0) {
+    if (!cDME_m_bInCallback) cDME_m_bInCallback = 1;
+    if (cDME_m_bNetSync) {
         Src_4240* p = p0;
         V4_4240* r;
         void** obj;
@@ -270,13 +270,13 @@ int cCharActionMsg_InteractParams_NetCharActionInteractParamsReq(int a, int b, i
         r = cQuaternion_ctor_float_float_float_float(&rot, p->qx, p->qy, p->qz, p->qw);
         pp = cQuatVec_ctor_cQuaternionR_cVectorR(&pl, r, cVector_ctor_float_float_float_float(&pos, p->px, p->py, p->pz, 1.0f));
         cInteractParams_ctor_int_cQuatVecR_cObjectIdR(m->sub30, p->unkC, pp, cObjectId_ctor_uint(&idv, p->unk10));
-        m->vt = D_004E00E0;
+        m->vt = nMSGLIB_cCharActionMsg_InteractParams_vtable;
         obj = cNetObj_GetNetSystem(p->id);
         if (obj) QueueMessage_cMessageR_cSystemP_int_int(m, *obj, 0, 0);
-        msg.vt = D_004E0840;
+        msg.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x30;
 }
 static inline void merge_flush_func_003E4240(void) {} /* merge_units */
@@ -314,7 +314,7 @@ static inline void merge_flush_scriptManager_3E4370(void) {} /* merge_units */
 
 #include "loose04_types.h"
 
-extern char g_ActorActionMsgClass[];         /* Msg3E43D0 type descriptor */
+extern char nMSGLIB_cCharActionMsg_mName[];         /* Msg3E43D0 type descriptor */
 extern void* cMessage_ctor_cMessageNameR_messagebaseR(void* self, void* type, void* arg);
 
 Vec4* cQuaternion_ctor_float_float_float_float(Vec4* v, float x, float y, float z, float w) {
@@ -327,8 +327,8 @@ Vec4* cQuaternion_ctor_float_float_float_float(Vec4* v, float x, float y, float 
 
 /* Builds the message from a source record. */
 Msg3E43D0* cCharActionMsg_ctor_netcharactionreqR(Msg3E43D0* self, Msg3E43D0Src* src) {
-    cMessage_ctor_cMessageNameR_messagebaseR(self, g_ActorActionMsgClass, src);
-    self->vtable = D_004E0840;
+    cMessage_ctor_cMessageNameR_messagebaseR(self, nMSGLIB_cCharActionMsg_mName, src);
+    self->vtable = nMSGLIB_cCharActionMsg_vtable;
     self->unk24 = src->unk08;
     self->unk28 = src->unk09;
     return self;
@@ -508,8 +508,8 @@ extern void* cMessage_dtor(void* m, short f);
 #pragma opt_common_subs off
 int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, int y, int z, Pkt* p0)
 { extern V4* cPlane_ctor_float_float_float_float(V4* v, float x, float y, float z, float w); extern V4* cVector_ctor_float_float_float_float(V4* v, float x, float y, float z, float w); extern void cDestinationParams_ctor_cVectorR_cPlaneR_float_float(Sub* s, V4* a, V4* b, float c, float d, int e); extern void cObjectId_ctor_uint(Handle* h, int id); extern void cDestinationParams_SetSpeedOfMotion(Sub* s, float f); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg* m, void* o, int a, int b); /* merge_units */
-    if (!D_005723C8) D_005723C8 = 1;
-    if (D_005721D0) {
+    if (!cDME_m_bInCallback) cDME_m_bInCallback = 1;
+    if (cDME_m_bNetSync) {
         Pkt* p = p0;
         Msg msg;
         V4 d;
@@ -566,10 +566,10 @@ int cCharActionMsg_DestinationParams_NetCharActionDestinationParamsReq(int x, in
         }
         obj = cNetObj_GetNetSystem(p->id);
         if (obj) QueueMessage_cMessageR_cSystemP_int_int(&msg, *obj, 0, 0);
-        msg.vt = D_004E0840;
+        msg.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x28;
 }
 #undef cDestinationParams_GetDestinationPos /* merge_units */
@@ -790,8 +790,8 @@ Vec4* cPlane_ctor_float_float_float_float(Vec4* v, float x, float y, float z, fl
 
 /* Builds the message from explicit values. */
 Msg3E43D0* cCharActionMsg_ctor_messagebaseR_int_eParamType(Msg3E43D0* self, void* arg, int a, int b) {
-    cMessage_ctor_cMessageNameR_messagebaseR(self, g_ActorActionMsgClass, arg);
-    self->vtable = D_004E0840;
+    cMessage_ctor_cMessageNameR_messagebaseR(self, nMSGLIB_cCharActionMsg_mName, arg);
+    self->vtable = nMSGLIB_cCharActionMsg_vtable;
     self->unk24 = a;
     self->unk28 = b;
     return self;
@@ -837,23 +837,23 @@ static inline void V4_Copy(V4_003E49B0* d, V4_003E49B0* s) { __int128 q; __asm__
 static inline void Sub_Set(Sub_003E49B0* s, V4_003E49B0* v, float a, float b, bool f, V4_003E49B0* d) { V4_Copy(d, v); s->f40 = a; s->f44 = b; s->b48 = f ? 1 : 0; }
 extern "C" int cCharActionMsg_MotionParams_NetCharActionMotionParamsReq(int a, int b, int c, Packet* p0) {
     Msg_003E49B0 msg; V4_003E49B0 v;
-    if (!D_005723C8) D_005723C8 = 1;
-    if (D_005721D0) {
+    if (!cDME_m_bInCallback) cDME_m_bInCallback = 1;
+    if (cDME_m_bNetSync) {
         Packet* p = p0;
         void** obj;
         Msg_003E49B0* m = &msg;
-        cMessage_ctor_cMessageNameR_messagebaseR(m, g_ActorActionMsgClass, p);
-        m->vt = D_004E0840;
+        cMessage_ctor_cMessageNameR_messagebaseR(m, nMSGLIB_cCharActionMsg_mName, p);
+        m->vt = nMSGLIB_cCharActionMsg_vtable;
         m->a24 = p->a8;
         m->a28 = p->a9;
         { bool fl = p->b24 != 0; Sub_003E49B0* ps = &m->sub; Sub_Set(&m->sub, V4_Set(&v, p->x, p->y, p->z, p->w), p->f1C, p->f20, fl, &ps->v); }
         m->vt = D_004E0120;
         obj = cNetObj_GetNetSystem(p->id);
         if (obj) QueueMessage_cMessageR_cSystemP_int_int(&msg, *obj, 0, 0);
-        msg.vt = D_004E0840;
+        msg.vt = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x28;
 }
 #undef cMessage_ctor_cMessageNameR_messagebaseR /* merge_units */
@@ -868,7 +868,7 @@ static inline void merge_flush_func_003E49B0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4AF0{int kind,id;unsigned char action,on;char pad[2];int a,b;float time;unsigned char enabled;}Packet_003E4AF0;
-typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char D_004E0160[];
+typedef struct Msg_003E4AF0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;float time;unsigned char enabled;char p39[3];}Msg_003E4AF0;extern char nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4AF0*,void*,Packet_003E4AF0*);
 #endif /* merge_units */
@@ -892,11 +892,11 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4AF0*,void*,int,int);
 
 int cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq(int a,int b,int c,Packet_003E4AF0*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4AF0*,void*,Packet_003E4AF0*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4AF0*,void*,int,int); /* merge_units */
  Msg_003E4AF0 msg;Packet_003E4AF0*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E0160;msg.a=p->a;msg.b=p->b;msg.time=p->time;msg.enabled=p->enabled;
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;msg.a=p->a;msg.b=p->b;msg.time=p->time;msg.enabled=p->enabled;
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x1C;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x1C;
 }
 static inline void merge_flush_func_003E4AF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -932,11 +932,11 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4BE0*,void*,int,int);
 
 int cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq(int a,int b,int c,Packet_003E4BE0*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4BE0*,void*,Packet_003E4BE0*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4BE0*,void*,int,int); /* merge_units */
  Msg_003E4BE0 msg;Packet_003E4BE0*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E0180;msg.a=p->a;msg.b=p->b;
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=D_004E0180;msg.a=p->a;msg.b=p->b;
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x14;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x14;
 }
 static inline void merge_flush_func_003E4BE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -948,7 +948,7 @@ static inline void merge_flush_func_003E4BE0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4CC0{int kind,id;unsigned char action,on;char pad[2];int a,b;}Packet_003E4CC0;
-typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char D_004E01A0[];
+typedef struct Msg_003E4CC0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];int a,b;char p34[4];}Msg_003E4CC0;extern char nMSGLIB_cCharActionMsg_ObjectId_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4CC0*,void*,Packet_003E4CC0*);
 #endif /* merge_units */
@@ -972,11 +972,11 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4CC0*,void*,int,int);
 
 int cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq(int a,int b,int c,Packet_003E4CC0*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4CC0*,void*,Packet_003E4CC0*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4CC0*,void*,int,int); /* merge_units */
  Msg_003E4CC0 msg;Packet_003E4CC0*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E01A0;msg.a=p->a;
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=nMSGLIB_cCharActionMsg_ObjectId_vtable;msg.a=p->a;
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x10;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x10;
 }
 static inline void merge_flush_func_003E4CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -989,7 +989,7 @@ static inline void merge_flush_func_003E4CC0(void) {} /* merge_units */
 #pragma opt_common_subs off
 typedef struct V4Local{float x,y,z,w;}V4Local;
 typedef struct Packet_003E4DA0{int kind,id;unsigned char action,on;char pad[2];V4Local vec;}Packet_003E4DA0;
-typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char D_004E0140[];
+typedef struct Msg_003E4DA0{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];char p2c[4];V4Local vec;char p40[8];}Msg_003E4DA0;extern char nMSGLIB_cCharActionMsg_Vector_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4DA0*,void*,Packet_003E4DA0*);
 #endif /* merge_units */
@@ -1015,11 +1015,11 @@ static inline float GetX(Packet_003E4DA0*p){return p->vec.x;}
 static inline void CopyV_003E4DA0(V4Local*d,V4Local*s){float y;float z;float w;float x;w=s->w;z=s->z;y=s->y;x=s->x;d->x=x;d->y=y;d->z=z;d->w=w;}
 int cCharActionMsg_Vector_NetCharActionVectorReq(int a,int b,int c,Packet_003E4DA0*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4DA0*,void*,Packet_003E4DA0*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4DA0*,void*,int,int); /* merge_units */
  Msg_003E4DA0 msg;Packet_003E4DA0*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E0140;CopyV_003E4DA0(&msg.vec,&p->vec);
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=nMSGLIB_cCharActionMsg_Vector_vtable;CopyV_003E4DA0(&msg.vec,&p->vec);
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x1C;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x1C;
 }
 static inline void merge_flush_func_003E4DA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1031,7 +1031,7 @@ static inline void merge_flush_func_003E4DA0(void) {} /* merge_units */
 #pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Packet_003E4E90{int kind,id;unsigned char action,on;char pad[2];float a;int b;}Packet_003E4E90;
-typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char D_004E01C0[];
+typedef struct Msg_003E4E90{void*vt;char p4[0x20];int action;unsigned char on;char p29[3];float a;int b;char p34[4];}Msg_003E4E90;extern char nMSGLIB_cCharActionMsg_Scalar_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4E90*,void*,Packet_003E4E90*);
 #endif /* merge_units */
@@ -1055,11 +1055,11 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4E90*,void*,int,int);
 
 int cCharActionMsg_Scalar_NetCharActionScalarReq(int a,int b,int c,Packet_003E4E90*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4E90*,void*,Packet_003E4E90*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4E90*,void*,int,int); /* merge_units */
  Msg_003E4E90 msg;Packet_003E4E90*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E01C0;msg.a=p->a;
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=nMSGLIB_cCharActionMsg_Scalar_vtable;msg.a=p->a;
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x10;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x10;
 }
 static inline void merge_flush_func_003E4E90(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1095,11 +1095,11 @@ void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4F70*,void*,int,int);
 
 int cCharActionMsg_Int_NetCharActionIntReq(int a,int b,int c,Packet_003E4F70*p0){ extern void cMessage_ctor_cMessageNameR_messagebaseR(Msg_003E4F70*,void*,Packet_003E4F70*); extern void QueueMessage_cMessageR_cSystemP_int_int(Msg_003E4F70*,void*,int,int); /* merge_units */
  Msg_003E4F70 msg;Packet_003E4F70*p;
- if(!D_005723C8)D_005723C8=1;
- p=p0;if(D_005721D0){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,g_ActorActionMsgClass,p);msg.vt=D_004E0840;msg.action=p->action;msg.on=p->on;msg.vt=D_004E01E0;msg.a=(int)p->a;
+ if(!cDME_m_bInCallback)cDME_m_bInCallback=1;
+ p=p0;if(cDME_m_bNetSync){void**obj;cMessage_ctor_cMessageNameR_messagebaseR(&msg,nMSGLIB_cCharActionMsg_mName,p);msg.vt=nMSGLIB_cCharActionMsg_vtable;msg.action=p->action;msg.on=p->on;msg.vt=D_004E01E0;msg.a=(int)p->a;
  obj=cNetObj_GetNetSystem(p->id);if(obj)QueueMessage_cMessageR_cSystemP_int_int(&msg,*obj,0,0);
- msg.vt=D_004E0840;cMessage_dtor(&msg,0);}
- D_005723C8=0;return 0x10;
+ msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);}
+ cDME_m_bInCallback=0;return 0x10;
 }
 static inline void merge_flush_func_003E4F70(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1119,7 +1119,7 @@ extern int cMessage_RegisterFields(void* desc);
 extern int cCharActionMsg_RegisterFields(void);
 extern int NetMessageField(void* desc, void* field, int size, int count);
 extern int NetRegisterApplicationMessage(void* t, void* fn);
-extern int D_0055A218;
+extern int nMSGLIB_cCharActionMsg_InteractParams_m_uiMsgID;
 #if 0 /* merge_units */
 extern void cCharActionMsg_InteractParams_NetCharActionInteractParamsReq(void);
 #endif /* merge_units */
@@ -1134,7 +1134,7 @@ unsigned char cCharActionMsg_InteractParams_InitNet(void* reg)
         && NetMessageField(&L.file, &L.f10, 4, 1) == 0
         && NetMessageField(&L.file, L.f14, 16, 1) == 0
         && NetMessageField(&L.file, L.f24, 12, 1) == 0
-        && NetRegisterApplicationMessage(&D_0055A218, cCharActionMsg_InteractParams_NetCharActionInteractParamsReq) == 0)
+        && NetRegisterApplicationMessage(&nMSGLIB_cCharActionMsg_InteractParams_m_uiMsgID, cCharActionMsg_InteractParams_NetCharActionInteractParamsReq) == 0)
         ok = 1;
     return ok;
 }
@@ -1184,7 +1184,7 @@ extern int NetRegisterApplicationMessage(void* type, void* factory);
 
 
 
-extern int D_0055A208;
+extern int nMSGLIB_cCharActionMsg_MotionParams_m_uiMsgID;
 #if 0 /* merge_units */
 extern void cCharActionMsg_MotionParams_NetCharActionMotionParamsReq(void);
 #endif /* merge_units */
@@ -1202,7 +1202,7 @@ unsigned char cCharActionMsg_MotionParams_InitNet(void* reg)
         && NetMessageField(&L.file, &L.b, 4, 1) == 0
         && NetMessageField(&L.file, &L.c, 4, 1) == 0
         && NetMessageField(&L.file, &L.d, 1, 1) == 0
-        && NetRegisterApplicationMessage(&D_0055A208, cCharActionMsg_MotionParams_NetCharActionMotionParamsReq) == 0)
+        && NetRegisterApplicationMessage(&nMSGLIB_cCharActionMsg_MotionParams_m_uiMsgID, cCharActionMsg_MotionParams_NetCharActionMotionParamsReq) == 0)
         ok = 1;
     return ok;
 }
@@ -1213,7 +1213,7 @@ static inline void merge_flush_func_003E51E0(void) {} /* merge_units */
 /* merge_units: begin func_003E52A0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-extern int D_0055A200;
+extern int nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_m_uiMsgID;
 #if 0 /* merge_units */
 extern void cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq(void);
 #endif /* merge_units */
@@ -1231,7 +1231,7 @@ unsigned char cCharActionMsg_ObjectId_Int_Scalar_Bool_InitNet(void* reg)
         && NetMessageField(&L.file, &L.f10, 4, 1) == 0
         && NetMessageField(&L.file, &L.f14, 4, 1) == 0
         && NetMessageField(&L.file, &L.f18, 1, 1) == 0
-        && NetRegisterApplicationMessage(&D_0055A200, cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq) == 0)
+        && NetRegisterApplicationMessage(&nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_m_uiMsgID, cCharActionMsg_ObjectId_Int_Scalar_Bool_NetCharActionNetObjectIdIntScalarBoolReq) == 0)
         ok = 1;
     return ok;
 }
@@ -1242,7 +1242,7 @@ static inline void merge_flush_func_003E52A0(void) {} /* merge_units */
 /* merge_units: begin func_003E5360 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-extern int D_0055A1F8;
+extern int nMSGLIB_cCharActionMsg_ObjectId_Int_m_uiMsgID;
 #if 0 /* merge_units */
 extern void cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq(void);
 #endif /* merge_units */
@@ -1258,7 +1258,7 @@ unsigned char cCharActionMsg_ObjectId_Int_InitNet(void* reg)
     if (NetRegisterMessageStart(reg) == 0 && cCharActionMsg_RegisterFields() != 0
         && NetMessageField(&L.file, &L.fC, 4, 1) == 0
         && NetMessageField(&L.file, &L.f10, 4, 1) == 0
-        && NetRegisterApplicationMessage(&D_0055A1F8, cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq) == 0)
+        && NetRegisterApplicationMessage(&nMSGLIB_cCharActionMsg_ObjectId_Int_m_uiMsgID, cCharActionMsg_ObjectId_Int_NetCharActionNetObjectIdIntReq) == 0)
         ok = 1;
     return ok;
 }
@@ -1281,7 +1281,7 @@ extern int NetMessageField(void* buf, void* end, int size, int count);
 extern int NetRegisterApplicationMessage(void* obj, void* callback);
 
 
-extern char D_0055A1F0[];
+extern char nMSGLIB_cCharActionMsg_ObjectId_m_uiMsgID[];
 #if 0 /* merge_units */
 extern void cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq();
 #endif /* merge_units */
@@ -1295,7 +1295,7 @@ unsigned char cCharActionMsg_ObjectId_InitNet(void) { extern int NetRegisterMess
     char buf[0xC];
     int err;
     if (!NetRegisterMessageStart() && cCharActionMsg_RegisterFields() && !(err = NetMessageField(buf, buf + 0xC, 4, 1)) && !err
-        && !NetRegisterApplicationMessage(D_0055A1F0, cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq)) {
+        && !NetRegisterApplicationMessage(nMSGLIB_cCharActionMsg_ObjectId_m_uiMsgID, cCharActionMsg_ObjectId_NetCharActionNetObjectIDReq)) {
         ok = 1;
     }
     return ok;
@@ -1309,10 +1309,10 @@ static inline void merge_flush_func_003E53F0(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct Hdr { char pad[0xC]; int a; int b; int c; int d; } Hdr;
 #if 0 /* merge_units */
-extern char D_0055A1E8[];
+extern char nMSGLIB_cCharActionMsg_Vector_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_0055A1E8; /* merge_units */
-#define D_0055A1E8 (*(char (*)[])&D_0055A1E8) /* merge_units */
+extern int nMSGLIB_cCharActionMsg_Vector_m_uiMsgID; /* merge_units */
+#define nMSGLIB_cCharActionMsg_Vector_m_uiMsgID (*(char (*)[])&nMSGLIB_cCharActionMsg_Vector_m_uiMsgID) /* merge_units */
 
 #if 0 /* merge_units */
 extern int NetMessageField(Hdr* h, void* dst, int size, int count);
@@ -1341,11 +1341,11 @@ unsigned char cCharActionMsg_Vector_InitNet(void)
         NetMessageField(&h, &h.b, 4, 1) == 0 &&
         NetMessageField(&h, &h.c, 4, 1) == 0 &&
         NetMessageField(&h, &h.d, 4, 1) == 0 &&
-        NetRegisterApplicationMessage(D_0055A1E8, cCharActionMsg_Vector_NetCharActionVectorReq) == 0)
+        NetRegisterApplicationMessage(nMSGLIB_cCharActionMsg_Vector_m_uiMsgID, cCharActionMsg_Vector_NetCharActionVectorReq) == 0)
         ok = 1;
     return ok;
 }
-#undef D_0055A1E8 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_Vector_m_uiMsgID /* merge_units */
 static inline void merge_flush_func_003E5470(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5470 */
@@ -1354,7 +1354,7 @@ static inline void merge_flush_func_003E5470(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct Reader { int words[3]; } Reader;
-extern char D_0055A1E0[];
+extern char nMSGLIB_cCharActionMsg_Scalar_m_uiMsgID[];
 #if 0 /* merge_units */
 extern void cCharActionMsg_Scalar_NetCharActionScalarReq();
 #endif /* merge_units */
@@ -1385,7 +1385,7 @@ unsigned char cCharActionMsg_Scalar_InitNet(void)
     int value;
     unsigned char ok = 0;
     if (NetRegisterMessageStart() == 0 && cCharActionMsg_RegisterFields() && NetMessageField(&r, &value, 4, 1) == 0
-        && NetRegisterApplicationMessage(D_0055A1E0, cCharActionMsg_Scalar_NetCharActionScalarReq) == 0)
+        && NetRegisterApplicationMessage(nMSGLIB_cCharActionMsg_Scalar_m_uiMsgID, cCharActionMsg_Scalar_NetCharActionScalarReq) == 0)
         ok = 1;
     return ok;
 }
@@ -1397,10 +1397,10 @@ static inline void merge_flush_character_3E5530(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #if 0 /* merge_units */
-extern char D_0055A220[];
+extern char nMSGLIB_cCharActionMsg_Int_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_0055A220; /* merge_units */
-#define D_0055A220 (*(char (*)[])&D_0055A220) /* merge_units */
+extern int nMSGLIB_cCharActionMsg_Int_m_uiMsgID; /* merge_units */
+#define nMSGLIB_cCharActionMsg_Int_m_uiMsgID (*(char (*)[])&nMSGLIB_cCharActionMsg_Int_m_uiMsgID) /* merge_units */
 
 #if 0 /* merge_units */
 extern void cCharActionMsg_Int_NetCharActionIntReq();
@@ -1412,12 +1412,12 @@ unsigned char cCharActionMsg_Int_InitNet(void) { extern int NetRegisterMessageSt
     unsigned char ok = 0;
     char buf[0xC];
     if (!NetRegisterMessageStart() && cCharActionMsg_RegisterFields() && !NetMessageField(buf, buf + 0xC, 4, 1)
-        && !NetRegisterApplicationMessage(D_0055A220, cCharActionMsg_Int_NetCharActionIntReq)) {
+        && !NetRegisterApplicationMessage(nMSGLIB_cCharActionMsg_Int_m_uiMsgID, cCharActionMsg_Int_NetCharActionIntReq)) {
         ok = 1;
     }
     return ok;
 }
-#undef D_0055A220 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_Int_m_uiMsgID /* merge_units */
 static inline void merge_flush_func_003E55B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E55B0 */
@@ -1432,7 +1432,7 @@ static inline void merge_flush_func_003E55B0(void) {} /* merge_units */
     MP_F(b, 0x14) = MP_F(e, 0x40); MP_F(b, 0x18) = MP_F(e, 0x44); MP_F(b, 0x1C) = MP_F(e, 0x48); \
     MP_F(b, 0x20) = MP_F(e, 0x4C); MP_F(b, 0x24) = MP_F(e, 0x50); MP_F(b, 0x28) = MP_F(e, 0x54); \
     MP_F(b, 0x2C) = MP_F(e, 0x58);
-DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_InteractParams_Pack, 0x30, D_0055A218, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_InteractParams_Pack, 0x30, nMSGLIB_cCharActionMsg_InteractParams_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_003E5630(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5630 */
@@ -1581,10 +1581,10 @@ namespace nCAS { struct cDestinationParams {
 }
 struct cMessageName { char* m_text; };
 #if 0 /* merge_units */
-extern "C" cMessageName g_ActorActionMsgClass;
+extern "C" cMessageName nMSGLIB_cCharActionMsg_mName;
 #endif /* merge_units */
-extern char g_ActorActionMsgClass []; /* merge_units */
-#define g_ActorActionMsgClass (*(cMessageName*)&g_ActorActionMsgClass) /* merge_units */
+extern char nMSGLIB_cCharActionMsg_mName []; /* merge_units */
+#define nMSGLIB_cCharActionMsg_mName (*(cMessageName*)&nMSGLIB_cCharActionMsg_mName) /* merge_units */
 
 #pragma push
 #pragma enumsalwaysint off
@@ -1621,7 +1621,7 @@ struct cCharActionMsg : cMessage {
     virtual int Pack(int,unsigned int*,int,int,int,unsigned char*);
     int mAction;
     eParamType mParamType;
-    cCharActionMsg(int action,eParamType type) : cMessage(g_ActorActionMsgClass),mAction(action),mParamType(type) {}
+    cCharActionMsg(int action,eParamType type) : cMessage(nMSGLIB_cCharActionMsg_mName),mAction(action),mParamType(type) {}
 };
 struct cCharActionMsg_DestinationParams : cCharActionMsg, nCAS::cDestinationParams {
     virtual ~cCharActionMsg_DestinationParams();
@@ -1791,7 +1791,7 @@ extern "C" int cCharActionMsg_DestinationParams_Pack(Msg_003E57B0* self, int InO
     }
     return nSizeOfData;
 }
-#undef g_ActorActionMsgClass /* merge_units */
+#undef nMSGLIB_cCharActionMsg_mName /* merge_units */
 #undef D_0055A228 /* merge_units */
 #undef D_0055A210 /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
@@ -1985,7 +1985,7 @@ int cCharActionMsg_MotionParams_Pack(Msg_cter_3E5F20* m, int p1, int* type, int 
         out->isOne = m->state == 1;
         if (type) {
             result = 0x28;
-            *type = D_0055A208;
+            *type = nMSGLIB_cCharActionMsg_MotionParams_m_uiMsgID;
         }
     }
     return result;
@@ -1999,7 +1999,7 @@ static inline void merge_flush_character_3E5F20(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_F(b, 0xC) = MP_F(e, 0x30); MP_F(b, 0x10) = MP_F(e, 0x34); MP_F(b, 0x14) = MP_F(e, 0x38); MP_F(b, 0x18) = MP_F(e, 0x3C);
-DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_Vector_Pack, 28, D_0055A1E8, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_Vector_Pack, 28, nMSGLIB_cCharActionMsg_Vector_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_003E5FD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E5FD0 */
@@ -2009,7 +2009,7 @@ static inline void merge_flush_func_003E5FD0(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 0xC) = MP_I(e, 0x2C); MP_I(b, 0x10) = MP_I(e, 0x30); MP_F(b, 0x14) = MP_F(e, 0x34); MP_U(b, 0x18) = MP_U(e, 0x38);
-DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_ObjectId_Int_Scalar_Bool_Pack, 28, D_0055A200, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_ObjectId_Int_Scalar_Bool_Pack, 28, nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_003E6060(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E6060 */
@@ -2021,7 +2021,7 @@ static inline void merge_flush_func_003E6060(void) {} /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 0xC) = MP_I(e, 0x2C); MP_I(b, 0x10) = MP_I(e, 0x30);
 extern int cCharActionMsg_Pack(void* e, int a1, int* type, int a3, int a4, unsigned int sz, void* buf);
 
-DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_ObjectId_Int_Pack, 20, D_0055A1F8, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_ObjectId_Int_Pack, 20, nMSGLIB_cCharActionMsg_ObjectId_Int_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_003E60F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E60F0 */
@@ -2057,7 +2057,7 @@ int cCharActionMsg_ObjectId_Pack(int a0, int a1, int a2, int a3, int t0, int t1,
     *(int*)((char*)s1 + 12) = v0;
     if (cond) goto L003E61D0;
     s0 = 0 + 16;
-    v0 = *(int*)(char*)D_0055A1F0;
+    v0 = *(int*)(char*)nMSGLIB_cCharActionMsg_ObjectId_m_uiMsgID;
     *(int*)(char*)s2 = v0;
 L003E61D0:;
     v0 = s0;
@@ -2101,7 +2101,7 @@ int cCharActionMsg_Scalar_Pack(int a0, int a1, int a2, int a3, int t0, int t1, i
     *(float*)((char*)s1 + 12) = f0;
     if (cond) goto L003E6250;
     s0 = 0 + 16;
-    v0 = *(int*)(char*)D_0055A1E0;
+    v0 = *(int*)(char*)nMSGLIB_cCharActionMsg_Scalar_m_uiMsgID;
     *(int*)(char*)s2 = v0;
 L003E6250:;
     v0 = s0;
@@ -2119,7 +2119,7 @@ static inline void merge_flush_func_003E61F0(void) {} /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) *(float*)(b + 0xC) = (float)MP_I(e, 0x2C);
 
-DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_Int_Pack, 16, D_0055A220, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cCharActionMsg_Int_Pack, 16, nMSGLIB_cCharActionMsg_Int_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_003E6270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E6270 */
@@ -2145,7 +2145,7 @@ static inline void merge_flush_func_003E62F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 typedef struct Obj {char pad[0x30];struct Obj*target;} Obj;
-typedef struct ActionMsg {void*vt;char pad[0x18];int kind;char flag;char p21[3];int action;char on;char p29[3];int count;} ActionMsg;extern int D_0055A840;
+typedef struct ActionMsg {void*vt;char pad[0x18];int kind;char flag;char p21[3];int action;char on;char p29[3];int count;} ActionMsg;extern int cGobjController_mSystemName;
 #if 0 /* merge_units */
 Obj*cSystem_SOBJ_convert(int);
 #endif /* merge_units */
@@ -2168,10 +2168,10 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 
 int Script_StopPerformingAction(int*args){ extern Obj*cSystem_SOBJ_convert(int); extern int*cSystem_GetName(Obj*); extern void cMessage_ctor_cMessageNameR(ActionMsg*,void*); extern void QueueMessage_cMessageR_cSystemP_int(ActionMsg*,Obj*,int); /* merge_units */
  ActionMsg msg;Obj*obj=cSystem_SOBJ_convert(*args);
- int type=*cSystem_GetName(obj);if(type==D_0055A840)obj=obj->target;
- cMessage_ctor_cMessageNameR(&msg,g_ActorActionMsgClass);
+ int type=*cSystem_GetName(obj);if(type==cGobjController_mSystemName)obj=obj->target;
+ cMessage_ctor_cMessageNameR(&msg,nMSGLIB_cCharActionMsg_mName);
  msg.action=0x28;msg.on=2;msg.vt=D_004E01E0;msg.count=1;msg.flag=8;msg.kind=0x40;
- QueueMessage_cMessageR_cSystemP_int(&msg,obj,0);msg.vt=D_004E0840;cMessage_dtor(&msg,0);return 0;
+ QueueMessage_cMessageR_cSystemP_int(&msg,obj,0);msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);return 0;
 }
 static inline void merge_flush_func_003E6300(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2401,10 +2401,10 @@ Obj*cSystem_SOBJ_convert(int);
 
 void nCAS_StopPerformingAction(Obj*obj,unsigned char count){ extern int*cSystem_GetName(Obj*); extern void cMessage_ctor_cMessageNameR(ActionMsg*,void*); extern void QueueMessage_cMessageR_cSystemP_int(ActionMsg*,Obj*,int); /* merge_units */
  ActionMsg msg;
- int type=*cSystem_GetName(obj);if(type==D_0055A840)obj=obj->target;
- cMessage_ctor_cMessageNameR(&msg,g_ActorActionMsgClass);
+ int type=*cSystem_GetName(obj);if(type==cGobjController_mSystemName)obj=obj->target;
+ cMessage_ctor_cMessageNameR(&msg,nMSGLIB_cCharActionMsg_mName);
  msg.count=count;msg.action=0x28;msg.on=2;msg.vt=D_004E01E0;msg.flag=8;msg.kind=0x40;
- QueueMessage_cMessageR_cSystemP_int(&msg,obj,0);msg.vt=D_004E0840;cMessage_dtor(&msg,0);
+ QueueMessage_cMessageR_cSystemP_int(&msg,obj,0);msg.vt=nMSGLIB_cCharActionMsg_vtable;cMessage_dtor(&msg,0);
 }
 static inline void merge_flush_nCAS_StopPerformingAction(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2463,8 +2463,8 @@ static inline void merge_flush_character_3E6770(void) {} /* merge_units */
 typedef struct Msg_3E67C0 { void* vt; char pad04[0x18]; int x1C; char pad20[4]; int cat; signed char kind; char pad29[3]; int id; int x30; float val; unsigned char flag; char pad39[3]; } Msg_3E67C0;
 typedef struct Pt2_Tgt { char pad0[0x30]; void* owner; } Pt2_Tgt;
 typedef struct Pt2_Hd { char pad0[0xC]; int id; } Pt2_Hd;
-const float D_00493938[2] = { -1.0f, 0.0f };
-const float D_00493940[2] = { -2.0f, 0.0f };
+const float nCAS_PerformActionOnceThrough[2] = { -1.0f, 0.0f };
+const float nCAS_PerformActionForever[2] = { -2.0f, 0.0f };
 #if 0 /* merge_units */
 extern int* cSystem_GetName(void);
 #endif /* merge_units */
@@ -2486,22 +2486,22 @@ int nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_float_etc(Pt2_Tgt* t, 
     int tmp[1];
     int* idp;
     Msg_3E67C0 m;
-    { int k = *cSystem_GetName(); if (k == D_0055A840) t = (Pt2_Tgt*)t->owner; }
-    if (val == (*(float*)D_00493938)) val = -1.0f;
-    else if (val == (*(float*)D_00493940)) val = 3.4028235e38f;
+    { int k = *cSystem_GetName(); if (k == cGobjController_mSystemName) t = (Pt2_Tgt*)t->owner; }
+    if (val == (*(float*)nCAS_PerformActionOnceThrough)) val = -1.0f;
+    else if (val == (*(float*)nCAS_PerformActionForever)) val = 3.4028235e38f;
     if (h) idp = &h->id;
     else { tmp[0] = -1; idp = tmp; }
-    cMessage_ctor_cMessageNameR(&m, g_ActorActionMsgClass);
+    cMessage_ctor_cMessageNameR(&m, nMSGLIB_cCharActionMsg_mName);
     m.cat = cat;
     m.kind = 7;
-    m.vt = D_004E0160;
+    m.vt = nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;
     m.id = *idp;
     m.val = val;
     m.x30 = -1;
     m.x1C = 0x40;
     m.flag = flag;
     QueueMessage_cMessageR_cSystemP_int(&m, t, 0);
-    m.vt = D_004E0840;
+    m.vt = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 static inline void merge_flush_func_003E67C0(void) {} /* merge_units */
@@ -2516,9 +2516,9 @@ typedef struct Str_3E6910 { unsigned int w[3]; } Str_3E6910;
 typedef struct It_3E6910 { char* p; } It_3E6910;
 typedef struct { char c[0x30]; } __attribute__((aligned(16))) Key_3E6910;
 typedef struct Msg_3E6910 { void* vt; char pad04[0x18]; int x1C; unsigned char x20; char pad21[3]; int cat; signed char kind; char pad29[3]; int id; Key_3E6910 key; float val; unsigned char flag; } Msg_3E6910;
-extern const float D_00493938[2];
-extern const float D_00493940[2];
-extern char D_004DA910[];
+extern const float nCAS_PerformActionOnceThrough[2];
+extern const float nCAS_PerformActionForever[2];
+extern char nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_3E6910* m, void* type);
 #endif /* merge_units */
@@ -2562,11 +2562,11 @@ static inline void KQ_Copy(void* dd, void* ss, int nn)
 }
 static inline Msg_3E6910* Msg_Init(Msg_3E6910* self, char cat, int* idp, Key_3E6910* key, float val, unsigned char flag)
 { extern void cMessage_ctor_cMessageNameR(Msg_3E6910* m, void* type); /* merge_units */
-    cMessage_ctor_cMessageNameR(self, g_ActorActionMsgClass);
-    self->vt = D_004E0840;
+    cMessage_ctor_cMessageNameR(self, nMSGLIB_cCharActionMsg_mName);
+    self->vt = nMSGLIB_cCharActionMsg_vtable;
     self->cat = cat;
     self->kind = 10;
-    self->vt = D_004DA910;
+    self->vt = nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable;
     self->id = *idp;
     {
         int n = 3; void* s = key; void* d = &self->key; __int128 q;
@@ -2603,9 +2603,9 @@ int nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_charP_etc(Pt2_Tgt* t, 
     Str_3E6910 s;
     It_3E6910 it;
     It_3E6910 end;
-    { int k = *cSystem_GetName(); if (k == D_0055A840) t = (Pt2_Tgt*)t->owner; }
-    if (val == (*(float*)D_00493938)) val = -1.0f;
-    else if (val == (*(float*)D_00493940)) val = 3.4028235e38f;
+    { int k = *cSystem_GetName(); if (k == cGobjController_mSystemName) t = (Pt2_Tgt*)t->owner; }
+    if (val == (*(float*)nCAS_PerformActionOnceThrough)) val = -1.0f;
+    else if (val == (*(float*)nCAS_PerformActionForever)) val = 3.4028235e38f;
     { Str_3E6910* ps = &s; Str_Ctor(ps); }
     if (*name) {
         Str_3E6910 t1;
@@ -2635,7 +2635,7 @@ int nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_charP_etc(Pt2_Tgt* t, 
     m.x20 = 1;
     m.x1C = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&m, t, 0);
-    m.vt = D_004E0840;
+    m.vt = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(&m, 0);
     String_Dtor(&s, 0);
 }
@@ -2652,9 +2652,9 @@ static inline void merge_flush_func_003E6910(void) {} /* merge_units */
 static inline void CpSD(const void* s, void* d) { VCopyF(d, s); }
 extern "C" char D_004DFD80[];
 #if 0 /* merge_units */
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -2674,7 +2674,7 @@ MSG_CLONE_BEGIN(cCharActionMsg_MotionParams_Clone, 0x50, "character.hh", 0x3C8)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
     {
@@ -2687,7 +2687,7 @@ MSG_CLONE_BEGIN(cCharActionMsg_MotionParams_Clone, 0x50, "character.hh", 0x3C8)
     F(char, 0x48) = S(char, 0x48);
     p->vt = D_004E0120;
 MSG_CLONE_END
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 #undef D_004E0120 /* merge_units */
 static inline void merge_flush_character_3E6C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2700,14 +2700,14 @@ static inline void merge_flush_character_3E6C50(void) {} /* merge_units */
 #include "v4_asm_copy.h"
 static inline void CpSD_cter_3E6D90(const void* s, void* d) { V4Copy(d, s); }
 #if 0 /* merge_units */
-extern "C" char D_004E0140[];
+extern "C" char nMSGLIB_cCharActionMsg_Vector_vtable[];
 #endif /* merge_units */
-#define D_004E0140 (*(char (*)[])&D_004E0140) /* merge_units */
+#define nMSGLIB_cCharActionMsg_Vector_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_Vector_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -2721,18 +2721,18 @@ MSG_CLONE_BEGIN(cCharActionMsg_Vector_Clone, 0x40, "character.hh", 0x239)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
-    p->vt = D_004E0140;
+    p->vt = nMSGLIB_cCharActionMsg_Vector_vtable;
     {
         char* d = (char*)p + 0x30;
         char* s = (char*)self + 0x30;
         CpSD_cter_3E6D90(s, d);
     }
 MSG_CLONE_END
-#undef D_004E0140 /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_Vector_vtable /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 static inline void merge_flush_character_3E6D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E6D90 */
@@ -2743,16 +2743,16 @@ static inline void merge_flush_character_3E6D90(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004E0160[];
+extern "C" char nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[];
 #endif /* merge_units */
-#define D_004E0160 (*(char (*)[])&D_004E0160) /* merge_units */
+#define nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -2766,17 +2766,17 @@ MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Int_Scalar_Bool_Clone, 0x3C, "character.
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
-    p->vt = D_004E0160;
+    p->vt = nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;
     F(int, 0x2C) = S(int, 0x2C);
     F(int, 0x30) = S(int, 0x30);
     F(float, 0x34) = S(float, 0x34);
     F(unsigned char, 0x38) = S(unsigned char, 0x38);
 MSG_CLONE_END
-#undef D_004E0160 /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 static inline void merge_flush_character_3E6EC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E6EC0 */
@@ -2792,9 +2792,9 @@ extern "C" char D_004E0180[];
 #define D_004E0180 (*(char (*)[])&D_004E0180) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -2808,7 +2808,7 @@ MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Int_Clone, 0x34, "character.hh", 0x296)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
     p->vt = D_004E0180;
@@ -2816,7 +2816,7 @@ MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Int_Clone, 0x34, "character.hh", 0x296)
     F(int, 0x30) = S(int, 0x30);
 MSG_CLONE_END
 #undef D_004E0180 /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 static inline void merge_flush_character_3E7000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E7000 */
@@ -2826,14 +2826,14 @@ static inline void merge_flush_character_3E7000(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #if 0 /* merge_units */
-extern "C" char D_004E01A0[];
+extern "C" char nMSGLIB_cCharActionMsg_ObjectId_vtable[];
 #endif /* merge_units */
-#define D_004E01A0 (*(char (*)[])&D_004E01A0) /* merge_units */
+#define nMSGLIB_cCharActionMsg_ObjectId_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_ObjectId_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
 
@@ -2847,14 +2847,14 @@ MSG_CLONE_BEGIN(cCharActionMsg_ObjectId_Clone, 0x30, "character.hh", 0x267)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
-    p->vt = D_004E01A0;
+    p->vt = nMSGLIB_cCharActionMsg_ObjectId_vtable;
     F(int, 0x2C) = S(int, 0x2C);
 MSG_CLONE_END
-#undef D_004E01A0 /* merge_units */
-#undef D_004E0840 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_ObjectId_vtable /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
 static inline void merge_flush_character_3E7130(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end character_3E7130 */

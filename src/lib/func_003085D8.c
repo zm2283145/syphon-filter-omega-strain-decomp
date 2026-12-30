@@ -9,7 +9,7 @@ typedef struct RtTr {
     unsigned char pad44; unsigned char b45; char pad46[2]; unsigned int x48;
     void (*cb)(struct RtTr *, int, int, int, int); int ctx;
 } RtTr;
-extern unsigned char D_00491324[];
+extern unsigned char gbResolving[];
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void UPnP_Update(void *);
@@ -34,7 +34,7 @@ int rt_udp_event_check(RtTr *o)
     if (!o) return 2;
     if (o->x8) UPnP_Update(o->x8);
     if (o->x48 < 8) {
-        if (D_00491324[0]) return 0;
+        if (gbResolving[0]) return 0;
     } else if (o->b45)
         return 0;
     r = rt_udp_event_process(o);

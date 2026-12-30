@@ -6,13 +6,13 @@
  * at 0x24 and 0x28 to the network write cursor as little-endian halves.
  * Plain C.
  */
-extern unsigned char* D_005061D0; /* network write cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network write cursor */
 
 static inline void NetW2_write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 static inline void NetW2_write32(int v)

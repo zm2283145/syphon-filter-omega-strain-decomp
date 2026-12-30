@@ -34,7 +34,7 @@ typedef struct Act {
     char pad0[0xC]; char a0C[0x60 - 0xC]; char a60[0x3310 - 0x60];
     VObj* w3310; VObj* w3314;
 } Act;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
 extern char D_0049D8D0;
@@ -42,7 +42,7 @@ extern char D_0049D8D0;
 extern char D_0049D8D0 []; /* merge_units */
 #define D_0049D8D0 (*(char*)&D_0049D8D0) /* merge_units */
 
-extern char g_TargetVisMgr;
+extern char gTargetManager;
 void Alloc_Lock(int);
 void EnableIntc(int);
 void cMan_UnDead(void*);
@@ -65,28 +65,28 @@ extern "C" void cHuman_NetDeactivate(Act* a)
     int loc;
     VObj* o;
     cMan_UnDead(a->a60);
-    cTargetManager_RemoveGobj(&g_TargetVisMgr, a);
+    cTargetManager_RemoveGobj(&gTargetManager, a);
     cSKM_GOBJ_NetDeactivate(a);
     cNPCInfoObject_ctor(&loc);
     cNPCInfoObject_Deactivate(&loc, a->a0C);
     if (a->w3310) cHumanCollisionRoutine_HandleHumanDeactivation(a->w3310);
     o = a->w3310;
     if (o) {
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
         cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x456, 0x45b), 0x462));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
     }
     o = a->w3314;
     if (o) {
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
         cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x45B, 0x460), 0x467));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;
     }
@@ -123,14 +123,14 @@ namespace mu_func_001B4B10 { extern "C" void IkBuffer_dtor_1B4C70(void); } /* me
 
 
 extern char D_004DACF0[];
-extern void* const D_004DA930[];
+extern void* const cSkaAnimEndedMessage_vtable[];
 extern char D_004DA440[];
 extern char D_004DA350[];
 extern "C" void cIkRoutine_dtor_void();
 void * const D_004DA830[4] = { (void*)0x0, (void*)0x0, (void*)cIkRoutine_dtor_void, (void*)0x0 };
 }
 struct M_1B4B10 { void* vt; };
-static inline void Msg_1B4B10(M_1B4B10* m) { if (m) { m->vt = ((char*)D_004DA930); cMessage_dtor(m, 0); } }
+static inline void Msg_1B4B10(M_1B4B10* m) { if (m) { m->vt = ((char*)cSkaAnimEndedMessage_vtable); cMessage_dtor(m, 0); } }
 static inline void B2_1B4B10(M_1B4B10* m) { if (m) m->vt = D_004DA350; }
 static inline void D2_1B4B10(M_1B4B10* m) { if (m) { m->vt = D_004DA440; B2_1B4B10(m); } }
 static inline void Arr_1B4B10(void* p, void* dtor, int size, int n) { if (p) __destroy_array(p, dtor, size, n); }
@@ -240,16 +240,16 @@ extern "C" void cHumanCollision_DeltaPosModificationFunction_Floor_dtor();
 extern "C" void cSkaAnimAnchor_cDeltaPosModificationFunction_dtor();
 extern "C" void cHumanCollision_DeltaPosModificationFunction_Ledge_dtor();
 void * const D_004DA800[4] = { (void*)0x0, (void*)0x0, (void*)cHumanCollision_DeltaPosModificationFunction_Floor_dtor, (void*)cHumanCollision_DeltaPosModificationFunction_Floor_Execute };
-void * const D_004DA810[4] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, (void*)0x0 };
+void * const cSkaAnimAnchor_cDeltaPosModificationFunction_vtable[4] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimAnchor_cDeltaPosModificationFunction_dtor, (void*)0x0 };
 void * const D_004DA820[4] = { (void*)0x0, (void*)0x0, (void*)cHumanCollision_DeltaPosModificationFunction_Ledge_dtor, (void*)cHumanCollision_DeltaPosModificationFunction_Ledge_Execute };
-extern char D_004DA3E0[];
-extern char D_004DA380[];
+extern char cSplinedMotion_Scalar_vtable[];
+extern char cSplinedMotion_float_vtable[];
 extern char D_004DA330[];
 }
 struct M_1B4DE0 { void* vt; };
 static inline void Vt2_1B4DE0(M_1B4DE0* m, char* a, char* b) { if (m) { m->vt = a; if (m) m->vt = b; } }
 struct Inner_1B4DE0 { M_1B4DE0 m; char pad[0x1C]; M_1B4DE0 n; };
-static inline void InnerDtor_1B4DE0(Inner_1B4DE0* p) { if (p) { Vt2_1B4DE0(&p->n, ((char*)D_004DA820), ((char*)D_004DA810)); Vt2_1B4DE0(&p->m, ((char*)D_004DA800), ((char*)D_004DA810)); } }
+static inline void InnerDtor_1B4DE0(Inner_1B4DE0* p) { if (p) { Vt2_1B4DE0(&p->n, ((char*)D_004DA820), ((char*)cSkaAnimAnchor_cDeltaPosModificationFunction_vtable)); Vt2_1B4DE0(&p->m, ((char*)D_004DA800), ((char*)cSkaAnimAnchor_cDeltaPosModificationFunction_vtable)); } }
 struct O_1B4DE0 { M_1B4DE0 vt; char pad4[0x9C]; M_1B4DE0 mA0; char padA4[0x3E0 - 0xA4]; char arr[0x9E0 - 0x3E0]; Inner_1B4DE0 inner; };
 extern "C" void* cHumanCollisionRoutine_dtor(O_1B4DE0* self, short deleteFlag)
 {
@@ -257,7 +257,7 @@ extern "C" void* cHumanCollisionRoutine_dtor(O_1B4DE0* self, short deleteFlag)
         self->vt.vt = D_004DAD00;
         InnerDtor_1B4DE0(&self->inner);
         if (self->arr) __destroy_array(self->arr, (void*)cHumanCollisionRoutine_cFinalLedgeSearchInfo_dtor, 0xA0, 9);
-        Vt2_1B4DE0(&self->mA0, D_004DA3E0, D_004DA380);
+        Vt2_1B4DE0(&self->mA0, cSplinedMotion_Scalar_vtable, cSplinedMotion_float_vtable);
         if (self) self->vt.vt = D_004DA330;
         if (deleteFlag > 0) operator_delete(self);
     }
@@ -321,9 +321,9 @@ extern char D_0049D8D0[];
 #define D_0049D8D0 (*(char (*)[])&D_0049D8D0) /* merge_units */
 
 
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
 void* cMemMan_Allocate(int, int, char*, int);
 void* cNetNPC_ctor(void*, void*, Act_001B4F40*);
 #if 0 /* merge_units */
@@ -383,11 +383,11 @@ static inline bool Ready(Act_001B4F40* a)
 }
 static inline int LocalId()
 {
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -409,10 +409,10 @@ extern "C" void cHuman_NetActivate(Act_001B4F40* a)
             Vis* p = a->p58;
             if (!p || (p && p->Kind() != 2)) {
                 void* m;
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 m = cMemMan_Allocate(0, 0x220, D_0049D8D0, REGION_KSEL(REGION_SEL(0x4BA, 0x4bf), 0x4c6));
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (m) m = cNetNPC_ctor(m, a->p3584 ? a->p3584 : 0, a);
                 cHuman_CreateGobjController(a, 4, 0, m);
@@ -422,7 +422,7 @@ extern "C" void cHuman_NetActivate(Act_001B4F40* a)
     cSKM_GOBJ_NetActivate(a);
     cHuman_SetupSkelBBoxInfo(a);
     cHuman_SetupCenterOfMassInfo(a);
-    cTargetManager_AddGobj(&g_TargetVisMgr, a);
+    cTargetManager_AddGobj(&gTargetManager, a);
     {
         int w;
         idx = cNetObj_GetOwner(a->wC);
@@ -484,10 +484,10 @@ extern "C" void cHuman_Deactivate(Act_001B5190* a, int arg)
     VObj* o;
     int i;
     cMan_UnDead(a->a60);
-    cTargetManager_RemoveGobj(&g_TargetVisMgr, a);
+    cTargetManager_RemoveGobj(&gTargetManager, a);
     for (i = 0; i < 3; i++) cHuman_SetParticleEffect(a, i, 0, 1.0f);
     cSKM_GOBJ_Deactivate(a, arg);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         cNPCInfoObject_ctor(&loc);
         cNPCInfoObject_Deactivate(&loc, a->a0C);
         if (a->p3584) {
@@ -498,21 +498,21 @@ extern "C" void cHuman_Deactivate(Act_001B5190* a, int arg)
     if (a->w3310) cHumanCollisionRoutine_HandleHumanDeactivation(a->w3310);
     o = a->w3310;
     if (o) {
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
         cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x456, 0x45b), 0x462));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3310 = 0;
     }
     o = a->w3314;
     if (o) {
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         o->~VObj();
         cMemMan_Deallocate(0, o, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x45B, 0x460), 0x467));
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         a->w3314 = 0;
     }
@@ -547,16 +547,16 @@ int cNPCInfoObject_SetActive(char *, char * );
 int cNPCInfoObject_ctor(char *);
 #endif /* merge_units */
 
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 
 #pragma opt_common_subs off
 static inline int LocalId_53D0(void)
 {
     int r;
-    int a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    int a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     } else r = 0;
     return r;
 }
@@ -572,9 +572,9 @@ void cHuman_Activate(char * arg0, int arg1) { extern int cHuman_InitializationTo
     cSKM_GOBJ_Activate(arg0, arg1);
     cHuman_SetupSkelBBoxInfo(arg0);
     cHuman_SetupCenterOfMassInfo(arg0);
-    cTargetManager_AddGobj(&g_TargetVisMgr, arg0);
-    if (g_IsMultiplayer != 0) {
-        if ((F_(arg0, 0x3584, int) == 0) && (D_005721D0 != 0)) {
+    cTargetManager_AddGobj(&gTargetManager, arg0);
+    if (cDME_m_bIsMultiplayer != 0) {
+        if ((F_(arg0, 0x3584, int) == 0) && (cDME_m_bNetSync != 0)) {
             cNetHuman_CreateNetHuman(arg0 + 0xC, F_(arg0, 0x10, int));
             temp_s1 = F_(arg0, 0x10, int);
             var_a1 = LocalId_53D0();

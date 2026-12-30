@@ -212,7 +212,7 @@ public:
     char pad3294[0x3310 - 0x3294]; Body* body; char pad3314[0x3570 - 0x3314]; V plane;
 };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern float D_0049CFF8;
 extern float D_0049D000;
 extern float D_0049D008;
@@ -267,7 +267,7 @@ static inline V AsDir(const V& v) { V t; V* r = cVector_SetW(cVector_ctor_cVecto
 
 void cHuman_PreventRemotePlayerFromFallingThroughDeactivatedTerrain(Actor_0019E330* self)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         bool linked = false;
         if (self->link && self->link->Active())
             linked = true;
@@ -616,7 +616,7 @@ void QueueMessage_cMessageR_cSystemP_int(SoundMsg* msg, void* target, int flags)
 void* cFileMan_dtor(void* part, short flags);
 void* cMessage_dtor(void* msg, short flags);
 }
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 extern char D_0049E090[];
 extern char D_0049E0B0[];
@@ -738,7 +738,7 @@ extern "C" void cHuman_HandleBodyImpactWithGroundAndReturnAnimationToPlayAndTran
         SoundMsg msg;
         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &req, self->GetMtx().Pos());
         msg.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
         msg.vtbl = D_004DAE30;
         cFileMan_dtor(msg.partB, -1);
         cFileMan_dtor(msg.partA, -1);

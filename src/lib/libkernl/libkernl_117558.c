@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern char D_00487848[];
+extern char g_Timer[];
 
 int iGetTimerUsedUnusedCounters(int a0, int a1) {
     int v0, v1;
     int cond;
 
-    v1 = (int)D_00487848;
+    v1 = (int)g_Timer;
     v0 = *(int*)((char*)v1 + 8);
     cond = v0 >= 0;
     if (cond) goto L00117578;

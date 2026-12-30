@@ -56,7 +56,7 @@ extern char D_005843F4[];
 extern int D_00584508;
 extern int D_00584514;
 extern int D_00584520;
-extern Mgr6E0* D_00585E60;
+extern Mgr6E0* SFOLobby_g_ThisLobby;
 extern char D_00585E70[];
 extern int D_00585E80;
 extern char D_00585E90[];
@@ -124,7 +124,7 @@ int SFOMGCL_Update(int update)
         }
     }
     if (update && D_00584240) {
-        unsigned char* dirty = &D_00585E60->dirty;
+        unsigned char* dirty = &SFOLobby_g_ThisLobby->dirty;
         if (*dirty || now >= D_005842D8 + 15000) {
             D_005842D8 = now;
             *dirty = 0;
@@ -147,7 +147,7 @@ int SFOMGCL_Update(int update)
     }
     if (ret == 0) {
         if (!update) {
-            SFOLobby_Intel(D_00585E60);
+            SFOLobby_Intel(SFOLobby_g_ThisLobby);
         }
         KOR_00542800 = now + D_00497928;
     } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || KOR_00542800 <= now) {
@@ -160,7 +160,7 @@ int SFOMGCL_Update(int update)
     }
     if (ret == 0) {
         if (!update) {
-            SFOLobby_Intel(D_00585E60);
+            SFOLobby_Intel(SFOLobby_g_ThisLobby);
         }
         *(int*)(D_00584220 + 0x20) = now + D_00497928;
     } else if ((unsigned char)SFOLobby_Headset_PortStatus2_453F30(2) == 0 || *(int*)(D_00584220 + 0x20) <= now) {
@@ -169,7 +169,7 @@ int SFOMGCL_Update(int update)
 #else
     if (ret == 0) {
         if (!update) {
-            SFOLobby_Intel(D_00585E60);
+            SFOLobby_Intel(SFOLobby_g_ThisLobby);
         }
     } else if (SFOLobby_Headset_PortStatus2_453F30(2) == 0) {
         D_005723B8 = 1;
@@ -253,11 +253,11 @@ extern unsigned char D_00584235;
 extern unsigned char D_00584236;
 extern unsigned char D_00584239;
 extern unsigned char D_0058423A;
-extern int D_00584528;
+extern int _mgcl_BusyStartTime;
 #if 0 /* merge_units */
-extern char* D_00585E60;
+extern char* SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(char **)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(char **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 
 
@@ -268,8 +268,8 @@ int SFOMGCL_Connect_MAS(int a, char* b);
 static inline bool Poll(void) {
     int now = 0;
     NetGetLocalTime(&now);
-    if (now - D_00584528 > 30000) return false;
-    SFOLobby_GuiCallback(D_00585E60, 0, 0);
+    if (now - _mgcl_BusyStartTime > 30000) return false;
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 0, 0);
     return true;
 }
 
@@ -291,16 +291,16 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
     memset(&join, 0, sizeof(join));
     MGCLSetDefaultConnectParams(&conn);
     MGCLSetAuthConnectParams(&conn, a, atoi(b), 1, (void*)Callback_MGCLAuthConnect);
-    if (((unsigned char*)D_00585E60)[0x23D6] == 0)
+    if (((unsigned char*)SFOLobby_g_ThisLobby)[0x23D6] == 0)
         KM_GetMediusPublicKey(conn.sub);
     else
         memset(conn.sub, 0, sizeof(conn.sub));
     r = Medius_ConnectServer(&conn, &x);
     if (r) return r;
     if (conn.wait) {
-        D_00584528 = 0;
-        NetGetLocalTime(&D_00584528);
-        SFOLobby_GuiCallback(D_00585E60, 2, 1);
+        _mgcl_BusyStartTime = 0;
+        NetGetLocalTime(&_mgcl_BusyStartTime);
+        SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 2, 1);
         while (D_00584232 == 0) {
             if (!Poll()) return -1000;
             if (SFOMGCL_Update(0)) return -12;
@@ -308,14 +308,14 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
         if (!D_00584233) return -12;
     }
     Libc_Strcpy(req.kind, D_004C0B38);
-    req.id = *(int*)(D_00585E60 + 0x1F38);
+    req.id = *(int*)(SFOLobby_g_ThisLobby + 0x1F38);
     req.ver = KM_GetSoftwareID();
     req.mode = 2;
     r = MGCLSessionBegin(&req, (void*)Callback_MGCLServerSessionBegin);
     if (r) return r;
-    D_00584528 = 0;
-    NetGetLocalTime(&D_00584528);
-    SFOLobby_GuiCallback(D_00585E60, 2, 1);
+    _mgcl_BusyStartTime = 0;
+    NetGetLocalTime(&_mgcl_BusyStartTime);
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 2, 1);
     while (D_00584235 == 0) {
         if (!Poll()) return -1000;
         if (SFOMGCL_Update(0)) return -12;
@@ -325,9 +325,9 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
     join.one = 1;
     r = MGCLAuthenticationSend(&join, (void*)Callback_MGCLServerAuthentication);
     if (r) return r;
-    D_00584528 = 0;
-    NetGetLocalTime(&D_00584528);
-    SFOLobby_GuiCallback(D_00585E60, 2, 1);
+    _mgcl_BusyStartTime = 0;
+    NetGetLocalTime(&_mgcl_BusyStartTime);
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 2, 1);
     while (D_00584239 == 0) {
         if (!Poll()) return -1000;
         if (SFOMGCL_Update(0)) return -12;
@@ -337,7 +337,7 @@ int SFOMGCL_Connect_MAS(int a, char* b) {
 }
 #undef Libc_Strcpy /* merge_units */
 #undef SFOMGCL_Update /* merge_units */
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 static inline void merge_flush_func_004449C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004449C0 */
@@ -394,17 +394,17 @@ static inline void merge_flush_func_00444E10(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int MGCLClose();                                
-extern unsigned char D_00584518;
+extern unsigned char g_MGCL_API_Initialized;
 
 int SFOMGCL_Close_API(void) {
     int temp_v0;
 
-    if (D_00584518 == 0) {
+    if (g_MGCL_API_Initialized == 0) {
         return 0;
     }
     temp_v0 = MGCLClose();
     if (temp_v0 == 0) {
-        D_00584518 = 0;
+        g_MGCL_API_Initialized = 0;
     }
     return temp_v0;
 }
@@ -452,7 +452,7 @@ int SFOMGCL_Initialize_API(void) {
     int temp_v0;
     int keep;
 
-    if (D_00584518 != 0) {
+    if (g_MGCL_API_Initialized != 0) {
         D_00584231 = 1;
         return 0;
     }
@@ -477,7 +477,7 @@ int SFOMGCL_Initialize_API(void) {
     Libc_Strcpy(&D_00584262, "2002");
     Libc_Strcpy(&D_00584282, sl.f20);
     Libc_Strcpy(&D_005842A2, "2002");
-    D_00584518 = (D_005842C4 = 1); 
+    g_MGCL_API_Initialized = (D_005842C4 = 1); 
     return temp_v0;
 }
 #pragma pop

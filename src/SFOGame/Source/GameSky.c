@@ -42,7 +42,7 @@ public:
 };
 
 extern "C" {
-extern char D_004DAB20[];
+extern char cGameSky_vtable[];
 Sky* cSKYBOX_GOBJ_ctor(Sky* self);
 int cPopulation_Rewind(Reader* r, int tag);
 }
@@ -71,7 +71,7 @@ extern "C" Sky* cGameSky_ctor(Sky* self, int p0, int p1, Reader* r, int n)
     unsigned char done;
 
     cSKYBOX_GOBJ_ctor(self);
-    *(void**)self = D_004DAB20;
+    *(void**)self = cGameSky_vtable;
     if (n) {
         self->count = 0;
         done = 0;
@@ -131,7 +131,7 @@ static inline void merge_flush_func_001C5E50(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Destructor for cGameSky: restores the vtable and runs the skybox base destructor. */
-DEFINE_VTABLE_BASE_DTOR(cGameSky_dtor, D_004DAB20, cSKYBOX_GOBJ_dtor)
+DEFINE_VTABLE_BASE_DTOR(cGameSky_dtor, cGameSky_vtable, cSKYBOX_GOBJ_dtor)
 static inline void merge_flush_func_001C6140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6140 */

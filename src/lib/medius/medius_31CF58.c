@@ -42,19 +42,19 @@ void AddBackTrackCand(float *x, int v, int *list, int *n, int *best)
 /* merge_units: end func_0031CF58 */
 
 /* merge_units: begin func_0031D088 */
-extern float D_004B3968[];
+extern float CpfPitchTable[];
 extern float CalcCostFunc(int a, int b, float f, int c, int d, float g);
 
 float RefineLDPitch(int k, int a, int b, int c, int d, float *best, float g)
 {
     float cand[2];
-    float res = D_004B3968[k];
+    float res = CpfPitchTable[k];
     float x, v;
     int n = 0, i;
 
-    if (k > 0) cand[n++] = (res + D_004B3968[k - 1]) * 0.5f;
+    if (k > 0) cand[n++] = (res + CpfPitchTable[k - 1]) * 0.5f;
     k++;
-    if (k < 74) cand[n++] = (res + D_004B3968[k]) * 0.5f;
+    if (k < 74) cand[n++] = (res + CpfPitchTable[k]) * 0.5f;
     for (i = 0; i < n; i++) {
         x = cand[i];
         v = CalcCostFunc(a, b, x, c, d, g);

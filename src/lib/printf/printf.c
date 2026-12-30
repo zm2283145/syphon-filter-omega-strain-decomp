@@ -17,8 +17,8 @@ struct _reent { int _errno; FILE *_stdin, *_stdout, *_stderr; };
 #define __SWR  0x0008
 #define __SSTR 0x0200
 
-extern struct _reent *D_00489738;   /* _impure_ptr */
-#define _REENT D_00489738
+extern struct _reent *_impure_ptr;   /* _impure_ptr */
+#define _REENT _impure_ptr
 extern int _vfprintf_r(struct _reent *, FILE *, const char *, va_list);
 extern int vfprintf(FILE *, const char *, va_list);   /* vfprintf */
 

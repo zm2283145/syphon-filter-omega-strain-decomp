@@ -112,7 +112,7 @@ inline int FxHdl::IsValid() { unsigned char ok = 1; if (!IsNullNV(obj) && !SameN
 inline Hdl::Hdl(H* a) { obj = a; serial = -1; int m; serial = *(a ? &a->serial : (m = -1, &m)); }
 
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
-extern "C" { extern char g_ActorActionMsgClass[]; extern char D_004E0840[], D_004D9320[], D_004E01E0[]; extern int D_0048A230;
+extern "C" { extern char nMSGLIB_cCharActionMsg_mName[]; extern char nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[], D_004E01E0[]; extern int D_0048A230;
 void cMessage_ctor_cMessageNameR(void*, void*); void cMessage_dtor(void*, int); }
 struct MsgB {
     void* vtable; void* type; int pad8[6]; unsigned char kind; char pad21[3];
@@ -121,12 +121,12 @@ struct MsgB {
 };
 struct MsgI : MsgB {
     int id; unsigned char sub; char pad29[3];
-    MsgI(int i, unsigned char s) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = i; sub = s; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = D_004E0840; }
+    MsgI(int i, unsigned char s) : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = i; sub = s; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 struct MsgBool : MsgI {
     unsigned char val;
-    MsgBool(int i, bool v) : MsgI(i, 1) { vtable = D_004D9320; val = v; }
+    MsgBool(int i, bool v) : MsgI(i, 1) { vtable = nMSGLIB_cCharActionMsg_Bool_vtable; val = v; }
     __declspec(weak) __declspec(MSG_DTOR) ~MsgBool() {}
 };
 struct MsgInt : MsgI {
@@ -138,14 +138,14 @@ static inline void Post(const MsgB& m, void* to, int p) { ((MsgB&)m).kind = 1; Q
 struct StopMsg { void* vtable; char pad4[0x1C]; unsigned char kind; char pad21[0x57]; char s78[0x9C]; char s114[0x9C]; char pad1B0[0x20]; } __attribute__((aligned(16)));
 
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern float OnFireDmgPerSecond;
 extern float D_0048A1D8, D_0048A1E8, D_0048A200;
 extern int D_0048A230;
 extern char D_0049E850[], D_0049E880[];
-extern char g_ActorActionMsgClass[], g_Game[];
-extern char D_004E0840[], D_004D9320[], D_004E01E0[], D_004DADF0[];
-extern char D_004F12D0[];
+extern char nMSGLIB_cCharActionMsg_mName[], gGameSystem[];
+extern char nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[], D_004E01E0[], nMSGGAME_cStopSoundMsg_vtable[];
+extern char nGameSndFx_SND_G_TASER_BUZZ[];
 extern signed char D_004E1D88;
 extern V D_004E1D90;
 void cGOBJ_SetHitpoints(H*, int, int);
@@ -226,7 +226,7 @@ inline void Att::Blend(const V& q, const V& p, float dt) { Blend0(q, p, dt); }
 extern "C" void cHuman_NextFrame(H* self, float timeStep)
 {
     if (self->b3269) return;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (self->net) {
             if (!self->remote) {
                 int nhp = (int)self->net->hp; if ((int)self->health != nhp) {
@@ -372,12 +372,12 @@ extern "C" void cHuman_NextFrame(H* self, float timeStep)
             MsgInt msg2(7, D_0048A230);
             Post(msg2, self, 1);
             StopMsg msg;
-            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F12D0, self);
+            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, nGameSndFx_SND_G_TASER_BUZZ, self);
             msg.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
             if (self->b33C8) self->Damage(10000.0f, self, 1, 4, 0, 0, 0);
             else self->Damage(0.0f, self, 1, 7, 0, 0, 0);
-            msg.vtable = D_004DADF0;
+            msg.vtable = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(msg.s114, -1);
             cFileMan_dtor(msg.s78, -1);
             cMessage_dtor(&msg, 0);

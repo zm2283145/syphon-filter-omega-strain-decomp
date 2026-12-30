@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern char D_00497D3C[];
+extern char JoinGameCallbackFunctionPtr[];
 
 int MediusUniqueCallbackJoinGameRequestHandler(void) {
     return 196;
@@ -16,7 +16,7 @@ int MediusUniqueCallbackJoinGameResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D3C;
+    v0 = *(int*)(char*)JoinGameCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CC8C;
     v0 = ((int (*)(void))v0)();

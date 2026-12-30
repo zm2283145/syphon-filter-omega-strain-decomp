@@ -13,13 +13,13 @@ typedef struct O_4D5670 {
     int x164;
 } O_4D5670;
 extern int D_004BCD60;
-extern float D_004BCD68;
-extern char D_005429F0[];
+extern float cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize;
+extern char cSkaAnimAnchorList_kNotFound[];
 extern int D_00542AC0;
 extern char D_005429E0[];
 extern char D_004BCF50[];
 extern char D_004BCF70[];
-extern void* D_00542B60;
+extern void* cSkaAnimEndedMessage_mName;
 extern void* D_00542B68;
 extern void __register_global_object(void* obj, void* dtor, void* link);
 extern char cSkaAnimAnchor_dtor[];
@@ -43,8 +43,8 @@ void StaticInit_ska(void)
     char tmp[16];
     O_4D5670* p;
     D_004BCD60 = -1;
-    D_004BCD68 = Sqrt_4D5670(Sqrt_4D5670(1.17549435e-38f));
-    p = (O_4D5670*)D_005429F0;
+    cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize = Sqrt_4D5670(Sqrt_4D5670(1.17549435e-38f));
+    p = (O_4D5670*)cSkaAnimAnchorList_kNotFound;
     cSkaAnimAnchor_TreeNode_ctor_void(p);
     D_00542AC0 = 0;
     cQuaternion_GetZero(tmp);
@@ -56,7 +56,7 @@ void StaticInit_ska(void)
     p->x160 = 0;
     p->x164 = 0;
     __register_global_object(p, cSkaAnimAnchor_dtor, D_005429E0);
-    D_00542B60 = D_004BCF50;
+    cSkaAnimEndedMessage_mName = D_004BCF50;
     D_00542B68 = D_004BCF70;
 }
 

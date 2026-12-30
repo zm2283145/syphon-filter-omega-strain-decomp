@@ -69,7 +69,7 @@ long _waitIpuIdle64(void *m)
 /* merge_units: end func_001078B0 */
 
 /* merge_units: begin func_00107A38 */
-extern int D_00485F48[];
+extern int _isDirty[];
 
 int _ipuVdec(void *m, int type)
 {
@@ -89,7 +89,7 @@ int _ipuVdec(void *m, int type)
     }
     value = (type << 26) | 0x30000000;
     REG(0x10002000) = value;
-    F(m, 0x830, int) = D_00485F48[value >> 28];
+    F(m, 0x830, int) = _isDirty[value >> 28];
     while ((cmd = *(volatile long *)0x10002000) < 0) {
         if (F(m, 0x10A0, int)) {
             oldintr = DIntr();
@@ -135,7 +135,7 @@ unsigned _peepBit(int *m,int bits){
    if(count++>5000){_dispatchMpegCbNodata(m[0x870/4]);count=0;}
   }
   *(volatile unsigned *)0x10002000=0x40000000;
-  m[0x830/4]=D_00485F48[4];
+  m[0x830/4]=_isDirty[4];
   value=(int)_waitIpuIdle64(m);
   m[0x850/4]=value;m[0x854/4]=32;
  }
@@ -158,7 +158,7 @@ void _flushBuf(int *m,unsigned cmd){
  }
  value=cmd|0x40000000;
  *(volatile unsigned *)0x10002000=value;
- m[0x830/4]=D_00485F48[value>>28];
+ m[0x830/4]=_isDirty[value>>28];
  result=(int)_waitIpuIdle64(m);
  m[0x850/4]=result;m[0x854/4]=32;
 
@@ -180,14 +180,14 @@ unsigned _nextBit(int *m,int bits){
  }
  if(m[0x830/4] || m[0x854/4]<bits){
   *(volatile unsigned *)0x10002000=0x40000000;
-  m[0x830/4]=D_00485F48[4];
+  m[0x830/4]=_isDirty[4];
   m[0x850/4]=(int)_waitIpuIdle64(m);
  }
  m[0x854/4]=32;
  result=(unsigned)m[0x850/4]>>(32-bits);
  value=bits|0x40000000;
  {unsigned index=value>>28; *(volatile unsigned *)0x10002000=value;
- m[0x830/4]=D_00485F48[index];}
+ m[0x830/4]=_isDirty[index];}
  m[0x850/4]=(int)_waitIpuIdle64(m);
  return result;
 }

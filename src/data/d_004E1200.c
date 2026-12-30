@@ -30,7 +30,7 @@ void *D_004E1200[8] = {
     0, 0, 0, 0,
 };
 
-void *D_004E1220[24] = {
+void *GuiSaveAgentWidget_vtable[24] = {
     0, 0, &GuiSaveAgentWidget_dtor, &GuiWidget_onAdd,
     &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiWidget_onWake,
     &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiWidget_onInput,

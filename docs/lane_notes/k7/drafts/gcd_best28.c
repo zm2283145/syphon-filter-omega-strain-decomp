@@ -61,7 +61,7 @@ struct cHuman { char pad[0x3524]; int mWeapon; };
 struct tBulletCollisionInfo { cHuman* attacker; M* bulMat; char pad8[0xC]; float travelDist; int wpnEntry; char pad1C[4]; unsigned char noDamage; char pad21[0xF]; int hitLocation; float hitDist; };
 struct cSystem { VPAD1(a) virtual void Post(void*); };
 extern "C" {
-extern char D_004D9180[], g_Game[], g_LosRequestMsgClass[], g_LosCheckService[];
+extern char cLosRequestMessage_vtable[], gGameSystem[], cLosRequestMessage_mName[], cLosManager_cCollisionModelList_Game_mSystemName[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 void cMessage_dtor(void*, int);
 cSystem* cSystemContainer_GetSystem(void*, void*);
@@ -82,9 +82,9 @@ struct MsgB {
 };
 struct cLosRequestMessage : MsgB {
     int mRequester; int mReturnHandle; cLosResult* mResult; V pos; V dir; cHuman* src; void* tgt; int mask; unsigned char b5C;
-    cLosRequestMessage(cLosResult* i, const V& p, V d, cHuman* s, void* t, int m) : MsgB(g_LosRequestMsgClass) {
-        vtable = D_004D9180; mRequester = 0; mReturnHandle = 0; mResult = i; V* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; mask = m; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
-    __declspec(weak) __declspec(MSG_DTOR) ~cLosRequestMessage() { vtable = D_004D9180; }
+    cLosRequestMessage(cLosResult* i, const V& p, V d, cHuman* s, void* t, int m) : MsgB(cLosRequestMessage_mName) {
+        vtable = cLosRequestMessage_vtable; mRequester = 0; mReturnHandle = 0; mResult = i; V* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; mask = m; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cLosRequestMessage() { vtable = cLosRequestMessage_vtable; }
 } __attribute__((aligned(16)));
 
 float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisionMask)
@@ -92,7 +92,7 @@ float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisio
     {
         cLosResult result;
         cLosRequestMessage msg(&result, inf->bulMat->r[3], inf->bulMat->r[1] * inf->travelDist, attacker, 0, collisionMask);
-        cSystem* losManager = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+        cSystem* losManager = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
         void* where = func_0014D410(func_0014D450(func_0014D460(attacker)));
         if (where) LosProvider_SeedRegion(func_001AE360(losManager), where);
         losManager->Post(&msg);

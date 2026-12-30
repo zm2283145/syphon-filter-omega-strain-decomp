@@ -7,7 +7,7 @@
  * with a reply callback, and the caller then polls (SFOLobby_GuiCallback/SFOLobby_Poll)
  * until the callback has set the matching gotReply* flag.
  *
- * The single instance is reached through the global D_00585E60 (callbacks) or a
+ * The single instance is reached through the global SFOLobby_g_ThisLobby (callbacks) or a
  * self argument (everything else). Field names are descriptive guesses where only
  * the code is evidence; replyXXX / gotReplyXXX keep the offset in the name until
  * the Medius request behind them is identified.

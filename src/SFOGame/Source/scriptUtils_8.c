@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "msg_clone.h"
 extern "C" char D_004DCB90[];
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cNetLocalTimerMsg_v01, 0x2C, "scriptUtils.cc", 0x26B)
     p->vt = D_004DFD80;
@@ -21,7 +21,7 @@ MSG_CLONE_BEGIN(cNetLocalTimerMsg_v01, 0x2C, "scriptUtils.cc", 0x26B)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
+    p->vt = cNetMsg_vtable;
     p->vt = D_004DCB90;
     F(float, 0x24) = S(float, 0x24);
     F(int, 0x28) = S(int, 0x28);

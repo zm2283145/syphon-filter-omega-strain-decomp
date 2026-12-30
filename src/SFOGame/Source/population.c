@@ -111,7 +111,7 @@ extern void cFileMan_EncodeFilename_charP_cFileIOP_bool(H178*, char*, int, int);
 extern int cFileMan_GetSize(H178*);
 extern void* cMemMan_Allocate(int, int, char*, int);
 extern char D_0049CDA0[];
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern void cFileMan_Read_charPP_int(H178*, void**, int);
 extern void cFileMan_Close(H178*);
 extern void* cFileMan_Read_void(H178*);
@@ -125,18 +125,18 @@ extern "C" Population* cPopulation_ctor(Population* p, char* name, void* arg) {
     cFileMan_ctor_charP_cHogFileR_bool(&h, buf, arg, 0);
     if ((unsigned char)cFileMan_Open(&h)) {
         void* m;
-        sprintf(buf, "%s\\%s\\DATA.POP", D_0048B2F8, name, name);
+        sprintf(buf, "%s\\%s\\DATA.POP", gDataPath, name, name);
         cFileMan_EncodeFilename_charP_cFileIOP_bool(&h, buf, 0, 0);
         cFileMan_Open(&h);
         p->size = cFileMan_GetSize(&h);
         p->ownsData = 1;
         {
         int sz = p->size;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         m = cMemMan_Allocate(1, sz, D_0049CDA0, 0x27);
         }
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         p->data = m;
         cFileMan_Read_charPP_int(&h, &p->data, p->size);

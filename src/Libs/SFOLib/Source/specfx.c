@@ -97,7 +97,7 @@ namespace mu_func_003EC050 { extern "C" void cSfxScheduler_NextFrame(); } /* mer
 #define cSfxScheduler_NextFrame mu_func_003EC050::cSfxScheduler_NextFrame /* merge_units */
 
 extern void * const D_004E0760[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" int cSfxBundle_dtor(int arg0, long long arg1) {
     if (arg0 != NULL) {
@@ -132,7 +132,7 @@ static inline void merge_flush_func_003EC050(void) {} /* merge_units */
 struct VC003EC130 { char vpad[4]; virtual int v0(...); };
 extern "C" {
 int std_list_deleter_voidPtr_erase_listdeleter(...);              
-extern int D_0055C090;
+extern int cSfxScheduler_numAllocItems;
 typedef struct PS0_003EC130 { int f0; char p4[4]; int f8; } PS0_003EC130;
 }
 extern "C" int cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
@@ -152,7 +152,7 @@ extern "C" int cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
             }
             F_(temp_s1, 0x0, int) = NULL;
             F_(temp_s1, 0xC, signed char) = 0;
-            D_0055C090 -= 1;
+            cSfxScheduler_numAllocItems -= 1;
             sp38 = (char *)(*pp);
             std_list_deleter_voidPtr_erase_listdeleter(&sp3C, arg1, &sp38);
         } while (arg1->f0 > 0);
@@ -167,7 +167,7 @@ extern "C" int cSfxScheduler_ClearItemList(int d0, PS0_003EC130 *arg1) {
             }
             F_(temp_s1, 0x0, int) = NULL;
             F_(temp_s1, 0xC, signed char) = 0;
-            D_0055C090 -= 1;
+            cSfxScheduler_numAllocItems -= 1;
             sp38 = (char *)(arg1->f8);
             std_list_deleter_voidPtr_erase_listdeleter(&sp3C, arg1, &sp38);
         } while (arg1->f0 > 0);
@@ -198,13 +198,13 @@ extern void cSfxScheduler_Render();
 extern void cSfxScheduler_NextFrame();
 #endif /* merge_units */
 
-void * const D_004E0780[8] = { (void*)0x0, (void*)0x0, (void*)0x0, (void*)cSfxScheduler_NextFrame, (void*)cSfxScheduler_Render, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSfxScheduler_vtable[8] = { (void*)0x0, (void*)0x0, (void*)0x0, (void*)cSfxScheduler_NextFrame, (void*)cSfxScheduler_Render, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern int std_list_deleter_voidPtr_ctor_void(void* list);
 extern void nDynamicSfxList_Add(SpecFx* fx);
 
 /* Builds the effect and adds it to the global effect list. */
 SpecFx* cSfxBundle_ctor(SpecFx* self) {
-    self->vtable = ((char*)D_004E0780);
+    self->vtable = ((char*)cSfxScheduler_vtable);
     std_list_deleter_voidPtr_ctor_void(self->list);
     self->unk0C = 0;
     self->unk10 = 0;
@@ -236,7 +236,7 @@ static inline void merge_flush_func_003EC220(void) {} /* merge_units */
  */
 
 
-extern char D_0055C0A8[];   /* global effect list */
+extern char nDynamicSfxList_sfxList[];   /* global effect list */
 extern SpecFxListPos* std_list_deleter_voidPtr_insert(SpecFxListPos* result, void* list, SpecFxListPos* pos, int* value);
 extern SpecFxListPos* std_list_cSfxSchedulerPtr_push_back(void* list, int* value);
 
@@ -245,7 +245,7 @@ void nDynamicSfxList_Add(SpecFx* fx) {
     int value[1];
 
     value[0] = (int)fx;
-    std_list_cSfxSchedulerPtr_push_back(D_0055C0A8, value);
+    std_list_cSfxSchedulerPtr_push_back(nDynamicSfxList_sfxList, value);
 }
 
 /* push_back on a list whose sentinel node is at +4. */
@@ -300,10 +300,10 @@ namespace mu_func_003EC300 { extern "C" int std_list_cSfxSchedulerPtr_generic_it
 
                       
 #if 0 /* merge_units */
-extern char D_0055C0A8;
+extern char nDynamicSfxList_sfxList;
 #endif /* merge_units */
-extern char D_0055C0A8 []; /* merge_units */
-#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
+extern char nDynamicSfxList_sfxList []; /* merge_units */
+#define nDynamicSfxList_sfxList (*(char*)&nDynamicSfxList_sfxList) /* merge_units */
 
 
 }
@@ -315,17 +315,17 @@ extern "C" void nDynamicSfxList_Render(void) {
     char * temp_a0;
     char * var_s0;
 
-    std_list_deleter_voidPtr_begin_void(&sp24, &D_0055C0A8);
+    std_list_deleter_voidPtr_begin_void(&sp24, &nDynamicSfxList_sfxList);
     std_list_cSfxSchedulerPtr_generic_iterator_ctor(&sp28, &sp24);
     var_s0 = sp28;
-    std_list_cSfxSchedulerPtr_end(&sp20, &D_0055C0A8);
+    std_list_cSfxSchedulerPtr_end(&sp20, &nDynamicSfxList_sfxList);
     cLListIterator_cSfxSchedulerPtr_ctor(&sp2C, &sp20);
     if ((int)(var_s0) != (int)(sp2C)) {
         do {
             temp_a0 = (char *)(F_(var_s0, 0x8, int));
             ((VC003EC300 *)(temp_a0))->v2();
             var_s0 = (char *)(F_(var_s0, 0x4, int));
-            std_list_cSfxSchedulerPtr_end(&sp20, &D_0055C0A8);
+            std_list_cSfxSchedulerPtr_end(&sp20, &nDynamicSfxList_sfxList);
             cLListIterator_cSfxSchedulerPtr_ctor(&sp2C, &sp20);
         } while ((int)(var_s0) != (int)(sp2C));
     }
@@ -333,7 +333,7 @@ extern "C" void nDynamicSfxList_Render(void) {
 #undef cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 #undef std_list_cSfxSchedulerPtr_end /* merge_units */
 #undef std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
-#undef D_0055C0A8 /* merge_units */
+#undef nDynamicSfxList_sfxList /* merge_units */
 static inline void merge_flush_func_003EC300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EC300 */
@@ -365,7 +365,7 @@ static inline void merge_flush_func_003EC3B0(void) {} /* merge_units */
 
 /* merge_units: begin func_003EC3E0 */
 #pragma push /* merge_units */
-#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
+#define nDynamicSfxList_sfxList (*(char*)&nDynamicSfxList_sfxList) /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
 
@@ -413,10 +413,10 @@ extern "C" void nDynamicSfxList_Clear(void) {
     char * temp_v0;
     char * var_s0;
 
-    std_list_deleter_voidPtr_begin_void(&sp28, &D_0055C0A8);
+    std_list_deleter_voidPtr_begin_void(&sp28, &nDynamicSfxList_sfxList);
     std_list_cSfxSchedulerPtr_generic_iterator_ctor(&sp38, &sp28);
     var_s0 = sp38;
-    std_list_cSfxSchedulerPtr_end(&sp24, &D_0055C0A8);
+    std_list_cSfxSchedulerPtr_end(&sp24, &nDynamicSfxList_sfxList);
     cLListIterator_cSfxSchedulerPtr_ctor(&sp3C, &sp24);
     if ((int)(var_s0) != (int)(sp3C)) {
         do {
@@ -428,13 +428,13 @@ extern "C" void nDynamicSfxList_Clear(void) {
             var_s0 = (char *)(F_(var_s0, 0x4, int));
             sp34 = temp_v0;
             std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&sp2C, &sp34);
-            std_list_deleter_voidPtr_erase_listdeleter(&sp30, &D_0055C0A8, &sp2C);
-            std_list_cSfxSchedulerPtr_end(&sp24, &D_0055C0A8);
+            std_list_deleter_voidPtr_erase_listdeleter(&sp30, &nDynamicSfxList_sfxList, &sp2C);
+            std_list_cSfxSchedulerPtr_end(&sp24, &nDynamicSfxList_sfxList);
             cLListIterator_cSfxSchedulerPtr_ctor(&sp3C, &sp24);
         } while ((int)(var_s0) != (int)(sp3C));
     }
 }
-#undef D_0055C0A8 /* merge_units */
+#undef nDynamicSfxList_sfxList /* merge_units */
 #undef cLListIterator_cSfxSchedulerPtr_ctor /* merge_units */
 #undef std_list_cSfxSchedulerPtr_end /* merge_units */
 #undef std_list_cSfxSchedulerPtr_generic_iterator_ctor /* merge_units */
@@ -444,7 +444,7 @@ static inline void merge_flush_func_003EC3E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003EC4C0 */
 #pragma push /* merge_units */
-#define D_0055C0A8 (*(char*)&D_0055C0A8) /* merge_units */
+#define nDynamicSfxList_sfxList (*(char*)&nDynamicSfxList_sfxList) /* merge_units */
 #pragma cplusplus on
 #pragma mpwc_relax on
 
@@ -463,10 +463,10 @@ extern "C" void nDynamicSfxList_NextFrame(float dt) {
     char * temp_v0;
     char * var_s0;
 
-    std_list_deleter_voidPtr_begin_void(&sp48, &D_0055C0A8);
+    std_list_deleter_voidPtr_begin_void(&sp48, &nDynamicSfxList_sfxList);
     std_list_cSfxSchedulerPtr_generic_iterator_ctor((Word*)&sp58, (Word*)&sp48);
     var_s0 = sp58;
-    std_list_cSfxSchedulerPtr_end((Iter*)&sp44, (Tree*)&D_0055C0A8);
+    std_list_cSfxSchedulerPtr_end((Iter*)&sp44, (Tree*)&nDynamicSfxList_sfxList);
     cLListIterator_cSfxSchedulerPtr_ctor((Word*)&sp5C, (Word*)&sp44);
     if ((int)(var_s0) != (int)(sp5C)) {
         do {
@@ -480,16 +480,16 @@ extern "C" void nDynamicSfxList_NextFrame(float dt) {
                 var_s0 = (char *)(F_(var_s0, 0x4, int));
                 sp54 = temp_v0;
                 std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&sp4C, &sp54);
-                std_list_deleter_voidPtr_erase_listdeleter(&sp50, &D_0055C0A8, &sp4C);
+                std_list_deleter_voidPtr_erase_listdeleter(&sp50, &nDynamicSfxList_sfxList, &sp4C);
             } else {
                 var_s0 = (char *)(F_(var_s0, 0x4, int));
             }
-            std_list_cSfxSchedulerPtr_end((Iter*)&sp44, (Tree*)&D_0055C0A8);
+            std_list_cSfxSchedulerPtr_end((Iter*)&sp44, (Tree*)&nDynamicSfxList_sfxList);
             cLListIterator_cSfxSchedulerPtr_ctor((Word*)&sp5C, (Word*)&sp44);
         } while ((int)(var_s0) != (int)(sp5C));
     }
 }
-#undef D_0055C0A8 /* merge_units */
+#undef nDynamicSfxList_sfxList /* merge_units */
 static inline void merge_flush_func_003EC4C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EC4C0 */
@@ -715,7 +715,7 @@ extern "C" void cSfxScheduler_UpdateItemList(HC710* self, void* list, float dt)
             s->p0 = 0;
             s->fC = 0;
             old = cur;
-            D_0055C090--;
+            cSfxScheduler_numAllocItems--;
             std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(&t3, &old);
             std_list_deleter_voidPtr_erase_listdeleter(&t4, list, &t3);
         } else {
@@ -736,7 +736,7 @@ static inline void merge_flush_func_003EC710(void) {} /* merge_units */
 /* merge_units: begin func_003EC8E0 */
 #pragma push /* merge_units */
 typedef struct TC8E0 { char pad[0x14]; void* vt; } TC8E0;
-extern void* const D_004E0780[];
+extern void* const cSfxScheduler_vtable[];
 #if 0 /* merge_units */
 extern void std_list_tItemPtr_dtor(void* self, short del);
 #endif /* merge_units */
@@ -745,7 +745,7 @@ extern void operator_delete(void* p);
 TC8E0* cSfxScheduler_dtor(TC8E0* self, short del)
 { extern void std_list_tItemPtr_dtor(void* self, short del); /* merge_units */
     if (self) {
-        self->vt = ((char*)D_004E0780);
+        self->vt = ((char*)cSfxScheduler_vtable);
         if (self)
             std_list_tItemPtr_dtor(self, 0);
         if (del > 0)

@@ -132,7 +132,7 @@ static inline void merge_flush_func_003E3480(void) {} /* merge_units */
         if (n == 0)                                                             \
             return;                                                             \
         if (n > (maxN) || v->count > (maxN) - n) {                          \
-            Libc_Fprintf(D_00489738->stream, errSym);                          \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                          \
             Libc_Abort();                                                    \
         }                                                                       \
         if (v->count + n <= v->cap) {                                           \

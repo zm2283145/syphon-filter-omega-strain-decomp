@@ -61,7 +61,7 @@ static inline void merge_flush_func_002C53A0(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Base destructor for cNetCopyMsg. */
-DEFINE_VTABLE_BASE_DTOR(cNetCopyMsg_dtor, D_004DE110, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetCopyMsg_dtor, cNetCopyMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_002C5460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C5460 */
@@ -74,7 +74,7 @@ extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void cMessage_ctor_cMessageR(void* self, void* src);
 void* cNetworkTransferNpc_ctor_cNetworkTransferNpcR(void* dst, void* src);
-extern char D_004DE110[];
+extern char cNetCopyMsg_vtable[];
 }
 struct Msg54C0 { void* vtable; char pad[0x20]; int value; char pad2[8]; char payload[0x10]; };
 /* Clones a cNetCopyMsg message. */
@@ -87,7 +87,7 @@ extern "C" Msg54C0* cNetCopyMsg_Clone(Msg54C0* src)
     }
     if (p) {
         cMessage_ctor_cMessageR(p, src);
-        p->vtable = D_004DE110;
+        p->vtable = cNetCopyMsg_vtable;
         p->value = src->value;
         cNetworkTransferNpc_ctor_cNetworkTransferNpcR(p->payload, src->payload);
     }

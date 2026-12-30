@@ -25,8 +25,8 @@ typedef struct FrontEndScene {
 /* "%s\\COMMON\\SKEL.HOG", formatted with the data root */
 #define FrontEndScene_skelHogFmt D_004A62F0
 /* data root directory name, "GAMEDATA" */
-#define g_dataRoot D_0048B2F8
+#define g_dataRoot gDataPath
 /* skeleton manager (cSkeletonDataBank_AddSkeletonData_charP_cHogFileR / cSkeletonDataBank_Clear) */
-#define g_skelManager D_0053BB70
+#define g_skelManager gSkeletonDataBank
 
 #endif /* FRONTEND_H */

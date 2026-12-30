@@ -25,13 +25,13 @@ int MediusGetSystemMessageCallback(void) {
 
 /* merge_units: begin medius_468500 */
 typedef struct P00468500 { int x0, x4, x8, xC, x10; int (*x14)(void); int x18, x1C; } P00468500;
-extern short D_00497CC0;
-unsigned int D_00497D60[1] = { 0x0 };
-extern int D_00497D70;
-extern int D_00497CF4;
-extern int D_00497DC4;
-extern int D_00497CC8;
-extern int D_00497CCC;
+extern short GlobalInitFlag;
+unsigned int ChatFwdMessageCallbackFunctionPtr[1] = { 0x0 };
+extern int AddToBuddyListFwdConfirmationRequestCallbackFunctionPtr;
+extern int ErrorMessageCallbackFunctionPtr;
+extern int MediusReassignGameMediusWorldIDCallbackFunctionPtr;
+extern int KeepAliveInterval;
+extern int KeepAliveTimestamp;
 extern int MediusSetProcessingState(int);
 extern int NetSetDefaultInitializeParams(P00468500 *);
 extern void MediusSetSystemMessageCallback(int);
@@ -43,7 +43,7 @@ int MediusInitialize(int *cfg, int *out)
 {
     P00468500 p;
     char buf[0x20];
-    if (D_00497CC0 == 1) {
+    if (GlobalInitFlag == 1) {
         *out = -1;
         return -0x12;
     }
@@ -61,17 +61,17 @@ int MediusInitialize(int *cfg, int *out)
         *out = -1;
         return -1;
     }
-    (*(int*)D_00497D60) = cfg[1];
-    D_00497D70 = cfg[2];
-    D_00497CF4 = cfg[3];
-    D_00497DC4 = cfg[4];
-    D_00497CC8 = cfg[7];
-    NetGetLocalTime(&D_00497CCC);
+    (*(int*)ChatFwdMessageCallbackFunctionPtr) = cfg[1];
+    AddToBuddyListFwdConfirmationRequestCallbackFunctionPtr = cfg[2];
+    ErrorMessageCallbackFunctionPtr = cfg[3];
+    MediusReassignGameMediusWorldIDCallbackFunctionPtr = cfg[4];
+    KeepAliveInterval = cfg[7];
+    NetGetLocalTime(&KeepAliveTimestamp);
     if (RegisterPackets()) {
         *out = -1;
         return -1;
     }
-    D_00497CC0 = 1;
+    GlobalInitFlag = 1;
     *out = 0;
     return 0;
 }
@@ -79,9 +79,9 @@ int MediusInitialize(int *cfg, int *out)
 
 /* merge_units: begin func_00468630 */
 #if 0 /* merge_units */
-extern int D_00497D60;
+extern int ChatFwdMessageCallbackFunctionPtr;
 #endif /* merge_units */
-#define D_00497D60 (*(int*)&D_00497D60) /* merge_units */
+#define ChatFwdMessageCallbackFunctionPtr (*(int*)&ChatFwdMessageCallbackFunctionPtr) /* merge_units */
 
 #if 0 /* merge_units */
 extern void MediusSetProcessingState(int);
@@ -95,26 +95,26 @@ extern void NetGetLocalTime(int *);
 
 int MediusInitializeBare(int *cfg, int *out)
 {
-    if (D_00497CC0 == 1) {
+    if (GlobalInitFlag == 1) {
         *out = -1;
         return -0x13;
     }
     MediusSetProcessingState(0);
-    D_00497D60 = cfg[0];
-    D_00497D70 = cfg[1];
-    D_00497CF4 = cfg[2];
-    D_00497DC4 = cfg[3];
-    D_00497CC8 = cfg[4];
-    NetGetLocalTime(&D_00497CCC);
+    ChatFwdMessageCallbackFunctionPtr = cfg[0];
+    AddToBuddyListFwdConfirmationRequestCallbackFunctionPtr = cfg[1];
+    ErrorMessageCallbackFunctionPtr = cfg[2];
+    MediusReassignGameMediusWorldIDCallbackFunctionPtr = cfg[3];
+    KeepAliveInterval = cfg[4];
+    NetGetLocalTime(&KeepAliveTimestamp);
     if (RegisterPackets()) {
         *out = -1;
         return -1;
     }
-    D_00497CC0 = 1;
+    GlobalInitFlag = 1;
     *out = 0;
     return 0;
 }
-#undef D_00497D60 /* merge_units */
+#undef ChatFwdMessageCallbackFunctionPtr /* merge_units */
 #undef MediusSetProcessingState /* merge_units */
 #undef NetGetLocalTime /* merge_units */
 /* merge_units: end func_00468630 */

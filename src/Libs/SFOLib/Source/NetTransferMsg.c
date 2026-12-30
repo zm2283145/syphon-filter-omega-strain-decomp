@@ -42,7 +42,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_00582768;
+extern int cNetTransferMsg_m_uiMsgID;
 extern int cNetTransferMsg_TransferMsgCallback();
 /* Registers the transfer net message fields and its receive callback. */
 unsigned char cNetTransferMsg_InitNet(void) {
@@ -53,7 +53,7 @@ unsigned char cNetTransferMsg_InitNet(void) {
     unsigned char r = 0;
     busy = NetRegisterMessageStart();
     if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 &&
-        NetMessageField(buf, b, 2, 1) == 0 && NetRegisterMessage(&D_00582768, 2, cNetTransferMsg_TransferMsgCallback) == 0) {
+        NetMessageField(buf, b, 2, 1) == 0 && NetRegisterMessage(&cNetTransferMsg_m_uiMsgID, 2, cNetTransferMsg_TransferMsgCallback) == 0) {
         r = 1;
     }
     return r;
@@ -65,21 +65,21 @@ static inline void merge_flush_func_00432040(void) {}
 
 /* merge_units: begin func_004320F0 */
 #pragma push /* merge_units */
-extern volatile unsigned char D_005723C8;
-extern unsigned char D_005721D0;
+extern volatile unsigned char cDME_m_bInCallback;
+extern unsigned char cDME_m_bNetSync;
 extern void cNetObjectMgr_TransferRequest(const GobjId* id, int value);
 
 /* Forward a received object update while the network session is active. */
 int cNetTransferMsg_TransferMsgCallback(int unused0, int unused1, int unused2, const NetObjectUpdate* update)
 {
     GobjId staged[2];
-    if (!D_005723C8)
-        D_005723C8 = 1;
-    if (D_005721D0) {
+    if (!cDME_m_bInCallback)
+        cDME_m_bInCallback = 1;
+    if (cDME_m_bNetSync) {
         staged[0].word = update->id.word;
         cNetObjectMgr_TransferRequest(staged, update->value);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 16;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -103,7 +103,7 @@ int cNetTransferMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, unsigned 
         b->b = e->b;
         if (type) {
             r = 0x10;
-            *type = D_00582768;
+            *type = cNetTransferMsg_m_uiMsgID;
         }
     }
     return r;

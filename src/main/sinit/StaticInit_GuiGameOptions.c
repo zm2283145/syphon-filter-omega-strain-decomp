@@ -3,7 +3,7 @@ extern int D_0048B8B0; extern int D_0048B8B8; extern int D_0048B8C0; extern int 
 extern int D_00506420; extern int D_00506424; extern int D_00506428; extern int D_0050642C; extern int D_00506430; extern int D_00506434; extern int D_00506438; extern int D_0050643C;
 extern char* D_00506440;
 extern int D_00506450;
-extern char* D_00506458;
+extern char* GuiGameOptions_mClassRep;
 extern char* D_00506460;
 extern char D_00506448[]; extern char D_004DD600[];
 extern char cNetKickMsg_NetReceive[];
@@ -22,6 +22,6 @@ void StaticInit_GuiGameOptions(void)
     D_00506440 = "cNetKickMsg";
     D_00506450 = cNetMsg_RegisterMsg(cNetKickMsg_NetReceive, D_00506448, "cNetKickMsg");
     D_00506460 = D_004DD600;
-    D_00506458 = "GuiGameOptions";
-    AbstractWidgetClassRep_AddClassRep(&D_00506458);
+    GuiGameOptions_mClassRep = "GuiGameOptions";
+    AbstractWidgetClassRep_AddClassRep(&GuiGameOptions_mClassRep);
 }

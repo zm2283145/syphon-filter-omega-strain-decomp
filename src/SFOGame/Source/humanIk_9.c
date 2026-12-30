@@ -434,7 +434,7 @@ struct Slot {
     Slot*& Parent() { return parent; }
     char padC4[0x3C];
 };
-extern "C" Slot UpperBodyNodeTable[];
+extern "C" Slot nHumanIk_cHumanIkRoutine_boneIkList[];
 
 struct Sec {
     int pad0;
@@ -527,7 +527,7 @@ extern "C" void cHumanIkRoutine_CalculateBaseIkPose(Sec* self, const V_001D6120*
         It first = l->Begin();
         It end = l->End();
         It it = first;
-        Slot* slot = UpperBodyNodeTable;
+        Slot* slot = nHumanIk_cHumanIkRoutine_boneIkList;
         int i = 0;
         for (; it != end; slot++, i++, it.p++) {
             V_001D6120 q;
@@ -911,9 +911,9 @@ void std_vector_cBone_pointer2iterator(Iter* out, void* self, Iter* src); /* mer
 
 
 #if 0 /* merge_units */
-extern char* UpperBodyNodeTable[];
+extern char* nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable ((char **)&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList ((char **)&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 }
 struct O1D7A20 { int pad; char* list; };
@@ -934,7 +934,7 @@ extern "C" void cHumanIkRoutine_InitializeWorkspaceAtStartOfNextFrame(O1D7A20* o
         char* t = std_vector_imp_cBone_end(v);
         std_vector_cBone_pointer2iterator(&end, v, &t);
     }
-    char** out = UpperBodyNodeTable;
+    char** out = nHumanIk_cHumanIkRoutine_boneIkList;
     char* e = end.p;
     for (; It1D7A20_ne(p, e); p += 0x1D0) {
         *out = p;
@@ -944,7 +944,7 @@ extern "C" void cHumanIkRoutine_InitializeWorkspaceAtStartOfNextFrame(O1D7A20* o
 #undef std_vector_imp_cBone_begin /* merge_units */
 #undef std_vector_imp_cBone_end /* merge_units */
 #undef std_vector_cBone_pointer2iterator /* merge_units */
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 static inline void merge_flush_func_001D7A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001D7A20 */
@@ -981,13 +981,13 @@ typedef struct E_7B20 { char pad[0xC0]; unsigned char* pC0; char padC4[0x1D0 - 0
 typedef struct V_7B20 { int pad; unsigned int count; E_7B20* data; } V_7B20;
 typedef struct R_7B20 { char pad[0x10]; char xf[0x60]; unsigned char b70; char pad71[0x47]; unsigned char bB8; char padB9[7]; struct R_7B20* pC0; char padC4[0x3C]; } R_7B20;
 #if 0 /* merge_units */
-extern R_7B20 UpperBodyNodeTable[];
+extern R_7B20 nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable ((R_7B20*)&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList ((R_7B20*)&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 
-extern unsigned char D_004F47B0;
+extern unsigned char nHumanIk_cHumanIkRoutine_isBoneIkListInitialized;
 #if 0 /* merge_units */
 extern V4_7B20 D_004F3030[];
 #endif /* merge_units */
@@ -1042,7 +1042,7 @@ void* cJointInfo_dtor(void* self, short deleteFlag); /* merge_units */
 void cHumanIkRoutine_InitializeStaticDataAndWorkspaceIfNotInitialized(V_7B20* v)
 {
     InitializeStaticDataIfNotInitialized(v);
-    if (!D_004F47B0) {
+    if (!nHumanIk_cHumanIkRoutine_isBoneIkListInitialized) {
         int i;
         R_7B20* r;
         V4_7B20* q;
@@ -1051,10 +1051,10 @@ void cHumanIkRoutine_InitializeStaticDataAndWorkspaceIfNotInitialized(V_7B20* v)
         unsigned char* b;
         unsigned int n;
         unsigned int j;
-        D_004F47B0 = 1;
+        nHumanIk_cHumanIkRoutine_isBoneIkListInitialized = 1;
         for (i = 0, q = D_004F2D90, p = D_004F3030, a = D_0048A6A0, b = D_0048A6C0; i < 21; i++, q++, p++, a++, b++) {
             T_7B20 t;
-            r = &UpperBodyNodeTable[i];
+            r = &nHumanIk_cHumanIkRoutine_boneIkList[i];
             cJointInfo_ctor(&t, p, q);
             cJointInfo_opAssign(r->xf, &t);
             cJointInfo_dtor(&t, -1);
@@ -1065,13 +1065,13 @@ void cHumanIkRoutine_InitializeStaticDataAndWorkspaceIfNotInitialized(V_7B20* v)
         for (j = 0; j < n; j++) {
             unsigned char k = *v->data[j].pC0;
             if (k != 0xFF)
-                UpperBodyNodeTable[j].pC0 = &UpperBodyNodeTable[k];
+                nHumanIk_cHumanIkRoutine_boneIkList[j].pC0 = &nHumanIk_cHumanIkRoutine_boneIkList[k];
             else
-                UpperBodyNodeTable[j].pC0 = 0;
+                nHumanIk_cHumanIkRoutine_boneIkList[j].pC0 = 0;
         }
     }
 }
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 #undef D_004F3030 /* merge_units */
 #undef D_004F2D90 /* merge_units */
 #undef D_0048A6A0 /* merge_units */
@@ -1315,9 +1315,9 @@ extern "C" {
 extern char D_004DA830[];
 extern char D_004DACF0[];
 extern char D_004DA440[];
-extern char D_004DA930[];
-extern char D_00542B60[];
-extern EntR SecondaryStateTable[];
+extern char cSkaAnimEndedMessage_vtable[];
+extern char cSkaAnimEndedMessage_mName[];
+extern EntR nHumanIk_cHumanIkRoutine_modeList[];
 extern signed char D_004E1D88;
 extern V_001D7480 D_004E1D90;
 void* __construct_array(void* a, void* ctor, void* dtor, int size, int n);
@@ -1405,8 +1405,8 @@ static inline void CurveCtor(CurveR* c0)
 }
 static inline void EvCtor(EvR* e)
 {
-    cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vt = D_004DA930;
+    cMessage_ctor_cMessageNameR(e, cSkaAnimEndedMessage_mName);
+    e->vt = cSkaAnimEndedMessage_vtable;
     e->f24 = 0;
     e->b28 = 0;
     e->f2c = 0;
@@ -1440,7 +1440,7 @@ static inline void SlotCtor(SlotArr* a)
     for (i = 0; i < 25; i++) {
         if ((unsigned int)i >= 25)
             break;
-        SetS(&e[i], &SecondaryStateTable[i]);
+        SetS(&e[i], &nHumanIk_cHumanIkRoutine_modeList[i]);
     }
 }
 static inline void SubCtor(SubArr* s)
@@ -1744,9 +1744,9 @@ void* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(void* 
 
 
                             
-extern int D_004F2D80;
-extern int D_004F2D88;
-extern unsigned char g_ProfileLockEnabled;
+extern int nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable;
+extern int nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 void cDrawAndHolsterWeapon_ActionManager_UnInitStatics(void) {
@@ -1754,26 +1754,26 @@ void cDrawAndHolsterWeapon_ActionManager_UnInitStatics(void) {
     int temp_s0;
     int temp_s0_2;
 
-    temp_s0 = D_004F2D80;
+    temp_s0 = nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable;
     if (temp_s0 != 0) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         cMemMan_Deallocate(0, temp_s0, "humanIk.cc", 0x27E);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
-        D_004F2D80 = 0;
+        nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable = 0;
         g_ProfileLockDepth -= 1;
     }
-    temp_s0_2 = D_004F2D88;
+    temp_s0_2 = nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable;
     if (temp_s0_2 != 0) {
         cTimerDisable_ctor(sp28);
         cDrawAndHolsterWeapon_ActionManager_cWeaponSlotTransitionTable_dtor(temp_s0_2, -1);
         cMemMan_Deallocate(0, temp_s0_2, "humanIk.cc", 0x283);
         cTimerDisable_dtor(sp28, -1);
-        D_004F2D88 = 0;
+        nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable = 0;
     }
 }
 #undef Alloc_Lock /* merge_units */
@@ -1837,36 +1837,36 @@ void cDrawAndHolsterWeapon_ActionManager_InitStatics(void) {
     int temp_s0;
     int temp_s0_2;
 
-    if (D_004F2D80 == 0) {
-        if (g_ProfileLockEnabled != 0) {
+    if (nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable == 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0 = cMemMan_Allocate(0, 0x250, &D_004A0170, 0x271);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
         if (temp_s0 != 0) {
             cArray_FixedCapacity_cIkTarget_LeftRight_6_ctor(temp_s0);
         }
-        D_004F2D80 = temp_s0;
+        nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable = temp_s0;
     }
     cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotIkTargetTable();
-    if (D_004F2D88 == 0) {
-        if (g_ProfileLockEnabled != 0) {
+    if (nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable == 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_004A0170, 0x275);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
         if (temp_s0_2 != 0) {
             std_tree_pair_cWeaponSlotPair_value_compare_ctor(temp_s0_2, sl.f24, &sl.f20);
         }
-        D_004F2D88 = temp_s0_2;
+        nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable = temp_s0_2;
     }
     cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotTransitionTable();
 }

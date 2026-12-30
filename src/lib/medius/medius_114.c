@@ -106,89 +106,89 @@ void MediusSetDefaultConnectInParams(ConnSetup *o, const char *s1, const char *s
 /* merge_units: end func_0046BA68 */
 
 /* merge_units: begin func_0046BC30 */
-extern short D_00497CC0;
-extern int D_00497CC4;
-extern int D_0059878C;
-unsigned int D_00497DC8[1] = { 0x0 };
+extern short GlobalInitFlag;
+extern int MyConnectionIndex;
+extern int PacketTypeGetTotalGamesRequest;
+unsigned int MediusGetTotalGamesCallbackFunctionPtr[1] = { 0x0 };
 extern int iTerminateString_void_2(char *, int);
 extern int NetSendMessage(int, int, int, int, int, int, void *);
 int MediusGetTotalGames(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    (*(int*)D_00497DC8) = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_0059878C, 0x2C, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    (*(int*)MediusGetTotalGamesCallbackFunctionPtr) = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeGetTotalGamesRequest, 0x2C, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BC30 */
 
 /* merge_units: begin func_0046BCD0 */
-extern int D_00598794;
-int D_00497DCC = 0;
+extern int PacketTypeGetTotalChannelsRequest;
+int MediusGetTotalChannelsCallbackFunctionPtr = 0;
 int MediusGetTotalChannels(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    D_00497DCC = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_00598794, 0x2C, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    MediusGetTotalChannelsCallbackFunctionPtr = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeGetTotalChannelsRequest, 0x2C, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BCD0 */
 
 /* merge_units: begin func_0046BD70 */
-extern int D_0059879C;
-unsigned int D_00497DD0[1] = { 0x0 };
+extern int PacketTypeGetLobbyPlayerNamesRequest;
+unsigned int MediusGetLobbyPlayerNamesCallbackFunctionPtr[1] = { 0x0 };
 int MediusGetLobbyPlayerNames(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    (*(int*)D_00497DD0) = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_0059879C, 0x2C, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    (*(int*)MediusGetLobbyPlayerNamesCallbackFunctionPtr) = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeGetLobbyPlayerNamesRequest, 0x2C, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BD70 */
 
 /* merge_units: begin func_0046BE10 */
-extern int D_005987A4;
-int D_00497DD4 = 0;
+extern int PacketTypeGetTotalUsersRequest;
+int MediusGetTotalUsersCallbackFunctionPtr = 0;
 int MediusGetTotalUsers(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    D_00497DD4 = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_005987A4, 0x2C, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    MediusGetTotalUsersCallbackFunctionPtr = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeGetTotalUsersRequest, 0x2C, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BE10 */
 
 /* merge_units: begin func_0046BEB0 */
-extern int D_005987AC;
-unsigned int D_00497DD8[1] = { 0x0 };
+extern int PacketTypeSetLocalizationParamsRequest;
+unsigned int MediusSetLocalizationParamsCallbackFunctionPtr[1] = { 0x0 };
 int MediusSetLocalizationParams(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    (*(int*)D_00497DD8) = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_005987AC, 0x30, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    (*(int*)MediusSetLocalizationParamsCallbackFunctionPtr) = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeSetLocalizationParamsRequest, 0x30, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BEB0 */
 
 /* merge_units: begin func_0046BF50 */
-extern int D_005987B4;
-int D_00497DDC = 0;
+extern int PacketTypeSetMessageAsReadRequest;
+int MediusSetMessageAsReadCallbackFunctionPtr = 0;
 int MediusSetMessageAsRead(char *a, int b)
 {
     iTerminateString_void_2(a, 0x15);
     iTerminateString_void_2(a + 0x15, 0x11);
-    if (D_00497CC0 != 1) return -0xF;
-    if (D_00497CC4 < 0) return -0x10;
-    D_00497DDC = b;
-    return NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_005987B4, 0x30, a) ? -5 : 0;
+    if (GlobalInitFlag != 1) return -0xF;
+    if (MyConnectionIndex < 0) return -0x10;
+    MediusSetMessageAsReadCallbackFunctionPtr = b;
+    return NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeSetMessageAsReadRequest, 0x30, a) ? -5 : 0;
 }
 /* merge_units: end func_0046BF50 */

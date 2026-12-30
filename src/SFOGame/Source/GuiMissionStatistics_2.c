@@ -434,7 +434,7 @@ extern "C" void std_vector_imp_StatsRequirement_init(V3521A0* v, const VRElem20*
 {
     unsigned int n = last - first;
     if (v->count > 0x4CCCCC) {
-        Libc_Fprintf(D_00489738->stream, D_004BABF0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BABF0);
         Libc_Abort();
     }
     if (n) {
@@ -575,7 +575,7 @@ extern "C" void std_vector_imp_StatsRequirement_do_assign(V2460* v, const E2460*
         }
     } else {
         if (n > 0x4CCCCC) {
-            Libc_Fprintf(D_00489738->stream, D_004BAC10);
+            Libc_Fprintf(_impure_ptr->stream, D_004BAC10);
             Libc_Abort();
         }
         std_vector_deleter_StatsRequirement_clear(v);
@@ -685,7 +685,7 @@ extern "C" void std_vector_pod_StatType_init(V3527F0* v, char* first, char* last
 {
     v->count = v->cap = last - first;
     if (v->count > 0x6000000) {
-        Libc_Fprintf(D_00489738->stream, D_004BABF0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BABF0);
         Libc_Abort();
     }
     if (v->count) {
@@ -712,7 +712,7 @@ extern "C" void std_vector_pod_StatType_do_assign(V352910* v, char* first, char*
     unsigned int n = last - first;
     if (v->cap < n) {
         if (n > 0x6000000) {
-            Libc_Fprintf(D_00489738->stream, D_004BAC10);
+            Libc_Fprintf(_impure_ptr->stream, D_004BAC10);
             Libc_Abort();
         }
         v->count = 0;

@@ -37,21 +37,21 @@ int sceInsockSetFreeFunction(int a0) {
 typedef struct SemaParam8158 { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam8158;
 extern int CreateSema(SemaParam8158 *);
 extern int WaitSema(int);
-unsigned int D_00492CC8[1] = { 0xFFFFFFFF };
+unsigned int sema_id[1] = { 0xFFFFFFFF };
 
 int sceInsock_block(void)
 {
     SemaParam8158 p;
     int r;
-    if ((*(int*)D_00492CC8) < 0) {
+    if ((*(int*)sema_id) < 0) {
         p.option = 0;
         p.initCount = 1;
         p.maxCount = 1;
         r = CreateSema(&p);
-        (*(int*)D_00492CC8) = r;
+        (*(int*)sema_id) = r;
         if (r < 0) return -1;
     }
-    return WaitSema((*(int*)D_00492CC8)) > -1 ? 0 : -1;
+    return WaitSema((*(int*)sema_id)) > -1 ? 0 : -1;
 }
 /* merge_units: end libinsck_358158 */
 
@@ -59,25 +59,25 @@ int sceInsock_block(void)
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 int SignalSema(int);
 #if 0 /* merge_units */
-extern int D_00492CC8;
+extern int sema_id;
 #endif /* merge_units */
-#define D_00492CC8 (*(int*)&D_00492CC8) /* merge_units */
+#define sema_id (*(int*)&sema_id) /* merge_units */
 
 
 
 void unblock(void) {
-    if (D_00492CC8 > 0) {
-        SignalSema(D_00492CC8);
+    if (sema_id > 0) {
+        SignalSema(sema_id);
     }
 }
-#undef D_00492CC8 /* merge_units */
+#undef sema_id /* merge_units */
 /* merge_units: end libinsck_3581C0 */
 
 /* merge_units: begin libinsck_3581E0 */
 typedef struct N81E0 { struct N81E0 *next; struct N81E0 *prev; int tid; int err; int x10; char x14[0x3C]; char *x50; int x54; unsigned int x58; int x5C; int x60; } N81E0;
-int D_00492CCC = 0;
-N81E0 *D_00492CD0 = 0;
-N81E0 *D_00492CD4 = 0;
+int thread_count = 0;
+N81E0 *thread_head = 0;
+N81E0 *thread_tail = 0;
 extern void sceLibnetTerminate(void *);
 extern void my_free(void *);
 extern void *my_malloc(int);
@@ -95,21 +95,21 @@ N81E0 *thread_enter(int flag)
     int tid = GetThreadId();
     N81E0 *n;
     if (sceInsock_block() < 0) return 0;
-    for (n = D_00492CD0; n; n = n->next) {
+    for (n = thread_head; n; n = n->next) {
         if (tid == n->tid) goto out;
     }
-    if (++D_00492CCC >= 0x100) {
+    if (++thread_count >= 0x100) {
         N81E0 *x;
-        n = D_00492CD4;
+        n = thread_tail;
         x = n->next;
         if (n->prev) n->prev->next = x;
-        else D_00492CD0 = x;
+        else thread_head = x;
         if (n->next) n->next->prev = n->prev;
-        else D_00492CD4 = n->prev;
+        else thread_tail = n->prev;
         sceLibnetTerminate(n->x14);
         my_free(n->x50);
         my_free(n);
-        D_00492CCC--;
+        thread_count--;
     }
     n = my_malloc(0x64);
     if (n) {
@@ -126,14 +126,14 @@ N81E0 *thread_enter(int flag)
             my_free(n->x50);
 fail:
             my_free(n);
-            D_00492CCC--;
+            thread_count--;
             unblock();
             return 0;
         }
-        n->next = D_00492CD0;
-        if (D_00492CD0) D_00492CD0->prev = n;
-        else D_00492CD4 = n;
-        D_00492CD0 = n;
+        n->next = thread_head;
+        if (thread_head) thread_head->prev = n;
+        else thread_tail = n;
+        thread_head = n;
         n->prev = 0;
     }
 out:

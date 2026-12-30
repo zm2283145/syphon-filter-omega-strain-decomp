@@ -1,7 +1,7 @@
 /*
  * guiMLTextWidget.cc: multi-line, word-wrapped text widget with an optional
  * scroll bar child. Constructor: GuiMLTextWidget_ctor (which still uses the
- * equivalent GuiWidget43E5D0 view from loose05_types.h); vtable D_004E1040.
+ * equivalent GuiWidget43E5D0 view from loose05_types.h); vtable GuiMLTextWidget_vtable.
  */
 #ifndef GUIMLTEXTWIDGET_H
 #define GUIMLTEXTWIDGET_H

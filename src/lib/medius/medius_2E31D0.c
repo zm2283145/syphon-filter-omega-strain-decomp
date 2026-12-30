@@ -10,8 +10,8 @@ typedef struct H { unsigned char f0; unsigned char f1; unsigned short id; } H;
 typedef struct E { unsigned char f0; unsigned char f1; char pad[0x22]; int f24; int f28; } E;
 typedef struct M { int h; char data[1]; } M;
 extern M D_0051F8D8;
-extern unsigned int D_0048C450;
-extern unsigned int D_005983F0;
+extern unsigned int JoinConnectionIndex;
+extern unsigned int PacketTypeFieldUpdate;
 extern int NetIGetObject(E **, unsigned int);
 extern void NetGetFilteredObjectTargetClients(R *, unsigned int);
 extern unsigned char CheckFieldsForUpdate(E *, unsigned int, unsigned char, unsigned char *, char *, int *);
@@ -47,8 +47,8 @@ int SendGroupedFieldUpdate(unsigned int id, unsigned char type, unsigned char ki
     fl |= type;
     e->f24 = 0;
     if (h.f1 == 0) return 0;
-    if (e->f1 != 0) NetSendTargetClientBitmask(fl, D_0048C450, 0, D_005983F0, len, m, &r);
-    else NetSendDmeMessage(fl, D_0048C450, -1, D_005983F0, len, m);
+    if (e->f1 != 0) NetSendTargetClientBitmask(fl, JoinConnectionIndex, 0, PacketTypeFieldUpdate, len, m, &r);
+    else NetSendDmeMessage(fl, JoinConnectionIndex, -1, PacketTypeFieldUpdate, len, m);
     return 0;
 }
 /* merge_units: end func_002E31D0 */
@@ -67,10 +67,10 @@ typedef struct H_002E3340 {
     unsigned char f4; unsigned short f6; unsigned short id;
     int fC; int f10; char name[0x10];
 } H_002E3340;
-extern T D_0058DF98[];
+extern T NetStructureList[];
 extern char D_0051FAD8[];
-extern int D_0058806C;
-extern unsigned int D_005983F4;
+extern int CurrentNetTime;
+extern unsigned int PacketTypeObjectUpdate;
 extern int (*D_00590218[])(int, unsigned int);
 #if 0 /* merge_units */
 extern int NetIGetObject(E_002E3340 **, unsigned int);
@@ -103,14 +103,14 @@ int NetISendObjectFullUpdate(int to, unsigned int id)
     if (id >= 0x1000) return 0x17;
     NetIGetObject(&e, id);
     if (e == 0) return 0xA;
-    ret = NetGetConnInfo(D_0048C450, &s);
+    ret = NetGetConnInfo(JoinConnectionIndex, &s);
     if (ret != 0) return ret;
     if (s == 0) return ret;
     if (e->f1 != 0) {
         if (to == -1) NetGetFilteredObjectTargetClients(&r, id);
         else if (D_00590218[e->f1](to, id) == 0) return 0;
     }
-    t = &D_0058DF98[e->f0];
+    t = &NetStructureList[e->f0];
     if (t == 0) return 0xA;
     if (e->f4 != -1 && e->f4 != s->self) return 8;
     off = 0x24;
@@ -132,20 +132,20 @@ int NetISendObjectFullUpdate(int to, unsigned int id)
         if (sz > 0x1FE - off) break;
         memcpy(&D_0051FAD8[off], e->f1C + t->offs[i], sz);
         off += sz;
-        e->f3C[i] = D_0058806C;
+        e->f3C[i] = CurrentNetTime;
     }
-    e->f34 = D_0058806C;
+    e->f34 = CurrentNetTime;
     if (to == -1) {
         memcpy(e->f20, e->f1C, t->size);
         for (j = 0; j < s->n; j++) {
-            NetIGetClient(&ok, D_0048C450, j);
-            if (ok != 0) e->f38[j] = D_0058806C;
+            NetIGetClient(&ok, JoinConnectionIndex, j);
+            if (ok != 0) e->f38[j] = CurrentNetTime;
         }
     } else {
-        e->f38[to] = D_0058806C;
+        e->f38[to] = CurrentNetTime;
     }
-    if (e->f1 != 0 && to == -1) NetSendTargetClientBitmask(0x50, D_0048C450, 0, D_005983F4, off, D_0051FAD8, &r);
-    else NetSendDmeMessage(0x50, D_0048C450, to, D_005983F4, off, D_0051FAD8);
+    if (e->f1 != 0 && to == -1) NetSendTargetClientBitmask(0x50, JoinConnectionIndex, 0, PacketTypeObjectUpdate, off, D_0051FAD8, &r);
+    else NetSendDmeMessage(0x50, JoinConnectionIndex, to, PacketTypeObjectUpdate, off, D_0051FAD8);
     return 0;
 }
 #undef NetIGetObject /* merge_units */
@@ -176,7 +176,7 @@ int NetIAddToDataStream(unsigned int id, void *data, int len)
     r = NetGetStreamChannel(id, &e);
     if (r) return r;
     if (e == 0) return r;
-    r = NetGetConnInfo(D_0048C450, &p);
+    r = NetGetConnInfo(JoinConnectionIndex, &p);
     if (r) return r;
     if (p == 0) return r;
     if (*(int *)(p + 0x400) != *(int *)(e + 0xC)) return 9;
@@ -325,9 +325,9 @@ typedef struct Sub { char pad[0x20]; T_002E3DE0 *t[0x40]; int off[0x40]; } Sub;
 typedef struct E_002E3DE0 { int f0; int f4; Sub s; } E_002E3DE0;
 typedef struct A { unsigned char b0; char pad[0x1B]; int f1C; int f20; } A;
 #if 0 /* merge_units */
-extern E_002E3DE0 D_0058DF98[];
+extern E_002E3DE0 NetStructureList[];
 #endif /* merge_units */
-#define D_0058DF98 ((E_002E3DE0*)&D_0058DF98) /* merge_units */
+#define NetStructureList ((E_002E3DE0*)&NetStructureList) /* merge_units */
 
 #if 0 /* merge_units */
 extern int ElementErrorExceedsThreshold(T_002E3DE0 *, int, int);
@@ -344,7 +344,7 @@ unsigned char GlobalFieldErrorExceedsThreshold(A *a, int k, unsigned char n)
     int p, q, i;
 
     if (a == 0) return 0;
-    e = &D_0058DF98[a->b0];
+    e = &NetStructureList[a->b0];
     s = &e->s;
     if (e == 0) return 0;
     t = s->t[n];
@@ -370,7 +370,7 @@ unsigned char GlobalFieldErrorExceedsThreshold(A *a, int k, unsigned char n)
     }
     return 0;
 }
-#undef D_0058DF98 /* merge_units */
+#undef NetStructureList /* merge_units */
 #undef ElementErrorExceedsThreshold /* merge_units */
 /* merge_units: end func_002E3DE0 */
 
@@ -423,7 +423,7 @@ int NetGetDataStreamPacket(Out *out, unsigned int id, int len)
 
 /* merge_units: begin func_002E4078 */
 extern int D_00590318[];
-extern int D_005983F8;
+extern int PacketTypeDataStreamEnd;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, char **);
 #endif /* merge_units */
@@ -443,17 +443,17 @@ void SendCloseDataStream(int x, unsigned int id)
     int st;
     unsigned char b[1];
     if (id >= 0x1000) return;
-    if (D_0048C450 >= 4) return;
-    if (NetGetConnInfo(D_0048C450, &p)) return;
+    if (JoinConnectionIndex >= 4) return;
+    if (NetGetConnInfo(JoinConnectionIndex, &p)) return;
     if (p == 0) return;
     if (NetIGetDataStream(&e, id)) return;
     if (p == 0) return;
-    if (NetIGetSessionMasterClientIndex(&st, D_0048C450)) return;
+    if (NetIGetSessionMasterClientIndex(&st, JoinConnectionIndex)) return;
     if (st < 0) return;
     if (st >= 0x100) return;
     if (D_00590318[e[3]] && *(int *)(p + 0x400) != st && x == -1) x = st;
     b[0] = id;
-    NetSendDmeMessage(0x50, D_0048C450, x, D_005983F8, 1, b);
+    NetSendDmeMessage(0x50, JoinConnectionIndex, x, PacketTypeDataStreamEnd, 1, b);
 }
 #undef NetGetConnInfo /* merge_units */
 #undef NetSendDmeMessage /* merge_units */

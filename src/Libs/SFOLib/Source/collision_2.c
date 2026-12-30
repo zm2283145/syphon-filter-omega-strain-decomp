@@ -116,7 +116,7 @@ void cVector_Cross(void*, void*, void*); /* merge_units */
 extern float cVector_GetLength(V4* v);
 extern float cVector_Dot(V4* a, V4* b);
 extern char cMaterialPropertiesTable_Lookup_charP(void* tbl, char* name);
-extern char D_0053BB90[];
+extern char gMaterialPropertiesTable[];
 
 /* cCollisionModel_Data_FixUpPointers: fixes up offsets in a loaded collision blob and converts
  * old-format triangles (v<4: 0x40 stride, v==4: 0x20) to the packed form. */
@@ -217,7 +217,7 @@ void cCollisionModel_Data_FixUpPointers(ColHdr* h)
     if (h->version >= 3) {
         for (i = 0; i < h->nSurf; i++) {
             ColSurf* s = &((ColSurf*)h->surf)[i];
-            s->b1 = cMaterialPropertiesTable_Lookup_charP(D_0053BB90, s->name);
+            s->b1 = cMaterialPropertiesTable_Lookup_charP(gMaterialPropertiesTable, s->name);
         }
     }
 
@@ -527,8 +527,8 @@ extern char D_00542CC8 []; /* merge_units */
 extern int D_00542D38;
 extern int D_00542D48;
 extern int D_00542D1C;
-extern int D_004937C0[];
-extern int D_004937D0[];
+extern int cVU0Man_uCodeStartEEAddrs[];
+extern int cVU0Man_uCodeEndEEAddrs[];
 extern void std_vector_deleter_cCollisionFace_clear(int s);
 #if 0 /* merge_units */
 extern void cRayMatrix_ctor_cVectorR_cVectorR_float(float r, Bnd26* b, V4* from, V4* to);
@@ -673,8 +673,8 @@ unsigned char nCollision_DetectForIntersectionBetweenRayAndFaces(V4* out, Tri26*
     cRayMatrix_ctor_cVectorR_cVectorR_float(0.01f, &bnd, from, to);
     if (D_00542D38 != D_00542D48) {
         int i = D_00542D38;
-        int e = D_004937D0[i];
-        int st = D_004937C0[i];
+        int e = cVU0Man_uCodeEndEEAddrs[i];
+        int st = cVU0Man_uCodeStartEEAddrs[i];
         *(unsigned int*)0x10008020 = (unsigned int)(e - st) >> 4;
         *(int*)0x10008010 = st;
         *(int*)0x10008000 = 0x101;
@@ -775,7 +775,7 @@ extern char D_00542CE0 []; /* merge_units */
 
 
 
-extern void* D_00542D00;
+extern void* cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals;
 void* std_vector_deleter_cCollisionFace_dtor(void* p, short f);
 void std_vector_deleter_cVector_dtor(void* p, short f);
 void* std_vector_deleter_cCollisionEdge_dtor(void* p, short f);
@@ -797,7 +797,7 @@ extern "C" void nCollision_UnInitStatics(void)
     if ((p = D_00542CD0) != 0) { { AllocGuard g; A1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x47); } D_00542CD0 = 0; }
     if ((p = D_00542CD8) != 0) { { AllocGuard g; B1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x4D); } D_00542CD8 = 0; }
     { VObj_3C2A80* v; if ((v = D_00542CE0) != 0) { { AllocGuard g; v->dtor(-1); cMemMan_Deallocate(0, v, D_004BD0A0, 0x53); } D_00542CE0 = 0; } }
-    if ((p = D_00542D00) != 0) { { AllocGuard g; C1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x68E); } D_00542D00 = 0; }
+    if ((p = cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals) != 0) { { AllocGuard g; C1_3C2A80(p); cMemMan_Deallocate(0, p, D_004BD0A0, 0x68E); } cCollisionProbe_SphereSweptRay_mPreviouslyEncounteredNormals = 0; }
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_00542CC8 /* merge_units */
@@ -812,7 +812,7 @@ static inline void merge_flush_func_003C2A80(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern char D_004D9140[];
+extern char cCollisionModelList_vtable[];
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 void std_vector_cCollisionFace_ctor(void* p);
 int cArrayCapacity_Int(int* n);
@@ -911,7 +911,7 @@ extern "C" void nCollision_InitStatics(int a0, int a1, int a2, int a3) {
         ScrB* p = (ScrB*)AllocL(0x20, 0x37);
         if (p) {
             int n = a2;
-            p->vt = D_004D9140;
+            p->vt = cCollisionModelList_vtable;
             cArray_cGOBJPtr_ctor(p->w, &n, 1);
             cArray_FixedCapacity_cGOBJPtr_2_ctor(p->x);
         }
@@ -2387,7 +2387,7 @@ struct CtBox { V4_003C55C0 v[6]; };
 struct CtOut;
 
 extern "C" {
-extern int D_00542D10;
+extern int gVU0Man;
 int cCollisionModel_Data_IsTreeLeaf(CtMesh* m, const H& h);
 CtNode* cCollisionModel_Data_GetTreeNode(CtMesh* m, const H& h);
 unsigned char cCollisionModel_Data_TestBox(CtMesh* m, void* box);
@@ -2504,7 +2504,7 @@ void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMe
             unsigned int n;
             int* ip;
             unsigned int k;
-            SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 4));
+            SetMpg(cVU0Man_GetProgAddr(&gVU0Man, 4));
             n = l->count;
             {
                 HO h;
@@ -2520,7 +2520,7 @@ void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cRayMatrixR(CtMe
                 V4_003C55C0* c = cCollisionModel_Data_GetVertex(m, tr->v[2]);
                 if (cCollisionModel_Data_TestFace(m, a, b, c)) cCollisionFaceCollector_AddFace(out, m, tr, t);
             }
-            SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 3));
+            SetMpg(cVU0Man_GetProgAddr(&gVU0Man, 3));
         }
     }
 }

@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D60[];
-extern char D_00497D64[];
+extern char ChatFwdMessageCallbackFunctionPtr[];
+extern char GetBuddyListCallbackFunctionPtr[];
 
 int MediusUniqueCallbackChatFwdMessageHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D60;
+    v0 = *(int*)(char*)ChatFwdMessageCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CF14;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackGetBuddyListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D64;
+    v0 = *(int*)(char*)GetBuddyListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CF4C;
     v0 = ((int (*)(void))v0)();

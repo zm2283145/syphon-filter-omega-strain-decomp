@@ -180,7 +180,7 @@ namespace mu_func_001D8B10 { extern "C" void cAssocArray_cWeaponSlotPair_cIkTarg
 
 
 
-extern cWeaponSlotTransitionTable* D_004F2D88;
+extern cWeaponSlotTransitionTable* nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable;
 }
 
 class cWeaponSlotTransitionTable;
@@ -231,7 +231,7 @@ static inline cWeaponSlotTransitionTable* Fin(cWeaponSlotTransitionTable* t, con
 
 extern "C" void cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotTransitionTable(void)
 {
-    (void)Fin(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(D_004F2D88,
+    (void)Fin(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(AW(nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable,
         K(0, 6), P), K(2, 6), P), K(3, 6), P), K(4, 6), P), K(5, 6), P), K(0, 2), P), K(0, 3), P), K(0, 4), P),
         K(0, 5), P), K(2, 3), P), K(2, 4), P), K(2, 5), P), K(3, 4), P), K(3, 5), P), K(4, 5), cIkTarget_LeftRight_Mem(0));
 }
@@ -747,7 +747,7 @@ void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(SegList* l, const
 namespace mu_func_001DBB20 { extern "C" void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight_001DBB20& target); } /* merge_units */
 #define cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual mu_func_001DBB20::cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual /* merge_units */
 
-extern cWeaponSlotIkTargetTable* D_004F2D80;
+extern cWeaponSlotIkTargetTable* nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable;
 }
 
 #define PI 3.1415927f
@@ -758,7 +758,7 @@ extern cWeaponSlotIkTargetTable* D_004F2D80;
 extern "C" void cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotIkTargetTable(void)
 {
     cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(
-        PB(PB(PB(PB(PB(D_004F2D80,
+        PB(PB(PB(PB(PB(nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable,
             0, cIkTarget_LeftRight_001DBB20(ET(0.0f, -H, 0.0f, -0.5f, 0.0f, 0.0f, 1), ET(0.0f, H, 0.0f, 0.5f, 0.0f, 0.0f, 3))),
             1, cIkTarget_LeftRight_001DBB20(ET(0.0f, -H, 0.0f, -0.5f, 0.0f, 0.0f, 1), ET(0.0f, H, 0.0f, 0.5f, 0.0f, 0.0f, 3))),
             2, cIkTarget_LeftRight_001DBB20(ET(0.0f, -H, -H3, 0.5f, -1.0f, 1.5f, 5), ET(0.0f, H, H3, 0.5f, -1.0f, 1.5f, 5))),
@@ -893,7 +893,7 @@ V_001DD1C0* cVector_ctor_void(V_001DD1C0*);
 void cMatrix_GetAxes(const cMatrix*, V_001DD1C0*, V_001DD1C0*, V_001DD1C0*);
 V_001DD1C0 cQuaternion_opSub_2(const V_001DD1C0*);
 void cMatrix_SetAxes(cMatrix*, const V_001DD1C0*, const V_001DD1C0*, const V_001DD1C0*);
-extern cMatrix g_IdentityMatrix;
+extern cMatrix cMatrix_sUnitMatrix;
 }
 static inline void MtxToQuat(const cMatrix* m, V_001DD1C0* out) {
     const cMatrix* mp = m;
@@ -1043,11 +1043,11 @@ static inline cMatrixC LookAt(const V_001DD1C0& aimDir, const V_001DD1C0& up)
     if (Math_Fabs(cVector_Dot(&n, &up)) < 0.9999985f) {
         cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &aimDir, &up);
     } else {
-        const V_001DD1C0* z = cMatrix_GetZAxis_1D3AC0(&g_IdentityMatrix);
+        const V_001DD1C0* z = cMatrix_GetZAxis_1D3AC0(&cMatrix_sUnitMatrix);
         if (Math_Fabs(cVector_Dot(&n, z)) < 0.9999985f) {
             cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, z);
         } else {
-            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&g_IdentityMatrix));
+            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&cMatrix_sUnitMatrix));
             V_001DD1C0 ax, ay, az;
             cVector_ctor_void(&ax);
             cVector_ctor_void(&ay);
@@ -1950,7 +1950,7 @@ extern "C" TONode* std_tree_pair_cWeaponSlotPair_value_compare_insert_node_at(TO
                         const void* src)
 {
     if (tree->count > 0xFFFFFFFFU - 1) {
-        Libc_Fprintf(D_00489738->stream, D_004A0180);
+        Libc_Fprintf(_impure_ptr->stream, D_004A0180);
         Libc_Abort();
     }
     TONode* node = (TONode*)TStr_Alloc((0x80), D_004A02E8, (0x5C));

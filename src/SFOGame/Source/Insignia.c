@@ -63,7 +63,7 @@ extern "C" void std_vector_imp_TaserPoint_insert(V_00266BA0* v, E_00266BA0* pos,
         return;
     maxN = 0x180000;
     if (n > maxN || v->count > maxN - n) {
-        Libc_Fprintf(D_00489738->stream, D_004A8220);
+        Libc_Fprintf(_impure_ptr->stream, D_004A8220);
         Libc_Abort();
     }
     unsigned int cap = v->cap; unsigned int cnt_ = v->count;

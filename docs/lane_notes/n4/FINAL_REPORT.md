@@ -33,7 +33,7 @@
   global passed directly as an argument is therefore loaded after the calls.
 - Direct call arguments are evaluated left to right. Where retail evaluates a later argument first, the source had an
   explicit local (the cString `m` in NextFrame).
-- XLib fields: D_00538C60 = g_Video+0xA70 (current viewport index) and D_00539170 = g_Video+0xF80 (full-screen rect).
+- XLib fields: D_00538C60 = gXLib+0xA70 (current viewport index) and D_00539170 = gXLib+0xF80 (full-screen rect).
   The viewport reset is an XLib member inline over these fields.
 - GunRender levers are in NOTES.md (DWARF-ordered named locals, per-site copy forms with dead `xx` addius, and
   VAdd parameter order).

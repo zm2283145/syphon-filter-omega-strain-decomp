@@ -171,22 +171,22 @@ void *D_004DE220[8] = {
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE240[8] = {
+void *nMSGGAME_cNetGeneratorCreateMsg_vtable[8] = {
     0, 0, &cNetGeneratorCreateMsg_dtor, &cNetGeneratorCreateMsg_Clone,
     &cNetGeneratorCreateMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE260[8] = {
+void *nMSGGAME_cNetGeneratorDeleteMsg_vtable[8] = {
     0, 0, &cNetGeneratorDeleteMsg_dtor, &cNetGeneratorDeleteMsg_Clone,
     &cNetGeneratorDeleteMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE280[8] = {
+void *cNetLabelMsg_vtable[8] = {
     0, 0, &cNetLabelMsg_dtor, &cNetLabelMsg_Clone,
     &cNetLabelMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE2A0[140] = {
+void *cNetNPC_vtable[140] = {
     0, 0, &cNetNPC_dtor, &cNetNPC_HandleMessage,
     &cGobjController_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cSystem_IsNetworked, &cSystem_SendCreated,
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
@@ -224,17 +224,17 @@ void *D_004DE2A0[140] = {
     &cNPC_GetItemCount, &cNetNPC_TargetDirectionValid, 0, 0,
 };
 
-void *D_004DE4D0[8] = {
+void *cNetNPCMsgs_vtable[8] = {
     0, 0, &cNetNPCMsgs_dtor, &cNetNPCMsgs_Clone,
     &cNetNPCMsgs_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE4F0[8] = {
+void *nMSGGAME_cNetObjectiveMsg_vtable[8] = {
     0, 0, &cNetObjectiveMsg_dtor, &cNetObjectiveMsg_Clone,
     &cNetObjectiveMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DE510[8] = {
+void *nMSGGAME_cNetPathMsg_vtable[8] = {
     0, 0, &cNetPathMsg_dtor, &cNetPathMsg_Clone,
     &cNetPathMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

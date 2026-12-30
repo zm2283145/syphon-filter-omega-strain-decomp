@@ -10,4 +10,4 @@ char D_004BC450[16] = ".TDX";
 
 char D_004BC460[24] = "vector length error\n";
 
-int D_004BC478[2] = { 0x8, 0 };
+int std___deque_deleter_common_cSkaSystem_Request_cAllocator_cSkaSystem_Request_bufsize_[2] = { 0x8, 0 };

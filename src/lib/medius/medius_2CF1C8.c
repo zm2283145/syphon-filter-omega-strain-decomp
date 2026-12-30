@@ -6,10 +6,10 @@
 
 /* merge_units: begin func_002CF1C8 */
 typedef struct Msg_F1C8 { char pad[0x20]; int f20; char name[0x10]; int f34; } Msg_F1C8;
-extern short D_0048C414;
-extern int D_0048C3D8;
-extern int D_0048C3E0;
-extern int D_0048C38C;
+extern short MGCLGlobalInitFlag;
+extern int MediusReportConnectionIndex;
+extern int LocalServerSessionBeginCallbackFunctionPtr;
+extern int PacketTypeServerSessionBeginRequest;
 extern char D_004AD218[];
 extern char D_004AD220[];
 extern int iTerminateString_void(void *, int);
@@ -20,8 +20,8 @@ extern int strcmp(const char *, const char *);
 extern char *strncpy(char *, const char *, unsigned int);
 int MGCLSessionBegin(Msg_F1C8 *a, int b)
 {
-    if (D_0048C414 != 1) return -0xC;
-    D_0048C3E0 = b;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    LocalServerSessionBeginCallbackFunctionPtr = b;
     MGCLSetServerType(a->f20);
     if (a->f20 == 0 || a->f20 == 4) {
         MGCLSetServerPort(a->f34);
@@ -33,7 +33,7 @@ int MGCLSessionBegin(Msg_F1C8 *a, int b)
     }
     iTerminateString_void(a, 0x15);
     iTerminateString_void(a->name, 0x10);
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C38C, 0x38, a) ? -5 : 0;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerSessionBeginRequest, 0x38, a) ? -5 : 0;
 }
 /* merge_units: end func_002CF1C8 */
 
@@ -43,14 +43,14 @@ extern int iTerminateString_void(char *, int);
 #endif /* merge_units */
 #define iTerminateString_void(a0, a1) (iTerminateString_void((void *)(a0), (a1))) /* merge_units */
 
-extern int D_0048C394;
-extern int D_0048C3E4;
+extern int PacketTypeServerSessionEndRequest;
+extern int LocalServerSessionEndCallbackFunctionPtr;
 int MGCLSessionEnd(char *a, int b)
 {
     iTerminateString_void(a, 0x15);
-    if (D_0048C414 != 1) return -0xC;
-    D_0048C3E4 = b;
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C394, 0x15, a) ? -5 : 0;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    LocalServerSessionEndCallbackFunctionPtr = b;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerSessionEndRequest, 0x15, a) ? -5 : 0;
 }
 #undef iTerminateString_void /* merge_units */
 /* merge_units: end func_002CF2C0 */

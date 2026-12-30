@@ -161,7 +161,7 @@ static inline void merge_flush_func_004145A0(void) {} /* merge_units */
 extern "C" {
 int cMemMan_Deallocate(...);                      
 extern char D_0049AE90;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 namespace mu_func_00414620 { extern "C" /* merge_units */
 void opDelete_cStringP_int_bool_charP_etc(char * arg0, int arg1, int arg2, char *arg3, char * arg4) {

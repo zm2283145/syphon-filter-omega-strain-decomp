@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497DD8[];
-extern char D_00497DDC[];
+extern char MediusSetLocalizationParamsCallbackFunctionPtr[];
+extern char MediusSetMessageAsReadCallbackFunctionPtr[];
 
 int MediusUniqueCallbackSetLocalizationParamsResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DD8;
+    v0 = *(int*)(char*)MediusSetLocalizationParamsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DBE4;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackSetMessageAsReadResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DDC;
+    v0 = *(int*)(char*)MediusSetMessageAsReadCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DC1C;
     v0 = ((int (*)(void))v0)();

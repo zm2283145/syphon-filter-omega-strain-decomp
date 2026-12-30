@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_001111E0 */
 #include "types.h"
-extern int D_00486244;
+extern int _fs_semid;
 #if 0 /* merge_units */
 extern void SignalSema(int);
 #endif /* merge_units */
@@ -16,7 +16,7 @@ int SignalSema(int); /* merge_units */
 
 void _sceFsSigSema(void)
 {
-    SignalSema(D_00486244);
+    SignalSema(_fs_semid);
 }
 #undef SignalSema /* merge_units */
 /* merge_units: end func_001111E0 */
@@ -25,7 +25,7 @@ void _sceFsSigSema(void)
 typedef struct P11F0 { int x0; int x4; } P11F0;
 extern P11F0 D_004E5F80;
 extern volatile int D_004E5FC0;
-int D_0048623C = 0;
+int _fs_init = 0;
 extern void _sceFsWaitS(int);
 #if 0 /* merge_units */
 extern void sceFsInit(void);
@@ -41,7 +41,7 @@ int scePowerOffHandler(int a, int b)
     P11F0 *p = &D_004E5F80;
     int s, old;
     _sceFsWaitS(0x1B);
-    if (D_0048623C == 0) sceFsInit();
+    if (_fs_init == 0) sceFsInit();
     s = DIntr();
     old = D_004E5F80.x0;
     p->x4 = b;
@@ -92,7 +92,7 @@ extern void _sceFs_Poff_Intr(void);
 extern int sceSifBindRpc(void*, unsigned int, int);
 extern int sceSifCallRpc(void *,int,int,void *,int,void *,int,void *,void *);
 extern void _sceFsIobSemaMK(void);extern int WaitSema(int); extern int SignalSema(int);
-extern int D_00486248; extern int D_0048623C; extern int D_00486240;
+extern int _fs_iob_semid; extern int _fs_init; extern int _fs_rcv_bufdbl;
 typedef struct CB {int a;void *b;} CB;
 #if 0 /* merge_units */
 extern CB D_004E5F80;
@@ -118,17 +118,17 @@ int sceFsInit(void){
   for(i=0x100000;i!=-1;i--){}
  }
  _sceFsIobSemaMK();
- WaitSema(D_00486248);
+ WaitSema(_fs_iob_semid);
  p=D_004E5D00;end=p+0x200;
  while(p<end){((int *)p)[1]=0;p+=0x10;}
- SignalSema(D_00486248);
+ SignalSema(_fs_iob_semid);
  D_004E47C0[0]=D_004E5480;
  D_004E47C0[1]=D_004E5480+0x440;
  if(sceSifCallRpc(&D_004E5F00,0xFF,0,D_004E47C0,8,D_004E5440,8,0,0)<0)return 0xFFFEFFFF;
  *(SceFsVersion *)D_004E5F28=*(SceFsVersion *)((int)D_004E5440|0x20000000);
  *(SceFsVersion *)&ver=*(SceFsVersion *)((int)(D_004E5440+4)|0x20000000);
- D_00486240=ver==2;
- D_0048623C=1;
+ _fs_rcv_bufdbl=ver==2;
+ _fs_init=1;
  return 0;
 }
 #undef _sceFs_Poff_Intr /* merge_units */

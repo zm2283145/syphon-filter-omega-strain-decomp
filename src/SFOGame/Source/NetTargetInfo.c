@@ -69,7 +69,7 @@ static inline void merge_flush_func_00316A30(void) {} /* merge_units */
 extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004DFD80[];
-extern char D_004DE610[];
+extern char nMSGGAME_cNetWeaponMsg_vtable[];
 }
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 union V2_6250 { struct { float x, y; } f; struct { char c[8]; } s; };
@@ -92,7 +92,7 @@ extern "C" Msg2530* cNetWeaponMsg_Clone(Msg2530* src)
         p->f = src->f;
         p->g = src->g;
         p->h = src->h;
-        p->vtable = D_004DE610;
+        p->vtable = nMSGGAME_cNetWeaponMsg_vtable;
         p->v = src->v;
         p->w = src->w;
     }

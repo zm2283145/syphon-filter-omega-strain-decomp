@@ -31,6 +31,6 @@
   * `asm { nop }` after the colorf.g store gives 45 (xi_nop45_NOTACCEPTABLE.c) but it is a fake barrier (retail's nop is a
     stall), not usable.
 - Prototype facts: tIRGBA::operator=(const tRGBA&) exists (x128 conversion, not used here); tRGBA(const tRGB&, float),
-  tRGBA(ffff); GetGuardBandScaleX/Y; alphaBlendModes__4XLib at proto 0x481050 (index 0 = D_004BC1B0).
+  tRGBA(ffff); GetGuardBandScaleX/Y; alphaBlendModes__4XLib at proto 0x481050 (index 0 = XLib_alphaBlendModes).
 - Next idea: find the source shape of the fog line that makes b's zero argument materialise second (e.g. a tRGB/tRGBA
   built from a member or global, or an inline taking `const tRGB&` that copies into float locals in order r, b, g).

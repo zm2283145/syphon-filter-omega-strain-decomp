@@ -119,7 +119,7 @@ namespace mu_func_001379A0 { extern "C" void cSystem_IsNetworked(); } /* merge_u
 extern "C" void cHotboxMan_HandleMessage();
 extern "C" void cSystem_getSOBJClassId();
 extern "C" void cSystem_ScriptHandleMessage();
-extern void * const D_004D9960[];
+extern void * const cHotboxMan_vtable[];
 #if 0 /* merge_units */
 void std_list_cHotboxPtr_dtor(void* m, short f);
 #endif /* merge_units */
@@ -140,14 +140,14 @@ void operator_delete(void* p);
 extern "C" O_001379A0* cHotboxMan_dtor(O_001379A0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004D9960);
+        self->vt = ((char*)cHotboxMan_vtable);
         if (self->m) std_list_cHotboxPtr_dtor(self->m, 0);
         cSystem_dtor(self, 0);
         if (del > 0) operator_delete(self);
     }
     return self;
 }
-void * const D_004D9960[16] = { (void*)0x0, (void*)0x0, (void*)cHotboxMan_dtor, (void*)cHotboxMan_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+void * const cHotboxMan_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cHotboxMan_dtor, (void*)cHotboxMan_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSystem_IsNetworked /* merge_units */
 #undef std_list_cHotboxPtr_dtor /* merge_units */
@@ -608,13 +608,13 @@ static inline void merge_flush_func_00138580(void) {} /* merge_units */
 #pragma cplusplus on
 
 
-extern "C" char D_004D9160[];
+extern "C" char nMSGLIB_cNextFrameMsg_vtable[];
 
 struct Msg_0020E560 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004D9160;
+#define CLONE_BODY(p, s) p->vtable = nMSGLIB_cNextFrameMsg_vtable;
 
 extern "C" { char D_0049AEC0[] = "lib_msg.hh"; }
 DEFINE_MESSAGE_CLONE(cNextFrameMsg_Clone, Msg_0020E560, 0x24, D_0049AEC0, 0x26, CLONE_BODY)
@@ -648,8 +648,8 @@ cMessage* cMessage_ctor_cMessageR(cMessage* self, cMessage* src); /* merge_units
 namespace mu_func_001386B0 { extern "C" int cMessage_ctor_cMessageR(...); } /* merge_units */
 #define cMessage_ctor_cMessageR mu_func_001386B0::cMessage_ctor_cMessageR /* merge_units */
                     
-extern char D_004D9180;
-extern unsigned char g_ProfileLockEnabled;
+extern char cLosRequestMessage_vtable;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * cLosRequestMessage_Clone(char * arg0) {
     char * temp_s0;
@@ -660,7 +660,7 @@ extern "C" char * cLosRequestMessage_Clone(char * arg0) {
     }
     if (temp_s0 != NULL) {
         cMessage_ctor_cMessageR(temp_s0, arg0);
-        F_(temp_s0, 0x0, int) = (int)(&D_004D9180);
+        F_(temp_s0, 0x0, int) = (int)(&cLosRequestMessage_vtable);
         F_(temp_s0, 0x24, int) = F_(arg0, 0x24, int);
         F_(temp_s0, 0x28, int) = F_(arg0, 0x28, int);
         F_(temp_s0, 0x2C, int) = F_(arg0, 0x2C, int);
@@ -706,8 +706,8 @@ static inline void merge_flush_func_001387C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 struct M_00138820 { char pad[0x24]; signed char b24; char pad2[3]; int x28; unsigned char b2C; unsigned char b2D; };
-extern "C" { extern char* D_005061D0; void cAgentData_NetPackStats(int x); void cAgentData_NetPack(int x); }
-static inline void WriteByte(char v) { *D_005061D0 = v; D_005061D0++; }
+extern "C" { extern char* cNetMsg_sBuffPtr; void cAgentData_NetPackStats(int x); void cAgentData_NetPack(int x); }
+static inline void WriteByte(char v) { *cNetMsg_sBuffPtr = v; cNetMsg_sBuffPtr++; }
 extern "C" void cNetAgentUpdateMsg_Pack(M_00138820* m)
 {
     WriteByte(m->b24);
@@ -755,15 +755,15 @@ extern int* cMessage_Name(void*);
 extern int cSystem_HandleMessage(void*, void*);
 extern int cLosManager_cCollisionModelList_Game_NextFrame(void*);
 extern int cLosManager_cCollisionModelList_Game_HandleRequest(void*, void*);
-extern int g_LosRequestMsgClass;
-extern int D_005436B0;
+extern int cLosRequestMessage_mName;
+extern int nMSGLIB_cNextFrameMsg_mName;
 int cLosManager_cCollisionModelList_Game_HandleMessage(void* self, void* event)
 {
     int type = *cMessage_Name(event);
-    if (type == D_005436B0)
+    if (type == nMSGLIB_cNextFrameMsg_mName)
         return cLosManager_cCollisionModelList_Game_NextFrame(self);
     type = *cMessage_Name(event);
-    if (type == g_LosRequestMsgClass)
+    if (type == cLosRequestMessage_mName)
         return cLosManager_cCollisionModelList_Game_HandleRequest(self, event);
     return cSystem_HandleMessage(self, event);
 }

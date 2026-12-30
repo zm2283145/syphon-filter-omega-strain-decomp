@@ -9,9 +9,9 @@
 #pragma dont_reuse_strings on /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
-extern "C" char D_004E01C0[];
+extern "C" char nMSGLIB_cCharActionMsg_Scalar_vtable[];
 extern "C" char D_004DFD80[];
-extern "C" char D_004E0840[];
+extern "C" char nMSGLIB_cCharActionMsg_vtable[];
 MSG_CLONE_BEGIN(cCharActionMsg_Scalar_Clone, 0x30, "character.hh", 0x20D)
     p->vt = D_004DFD80;
     F(int, 0x4) = S(int, 0x4);
@@ -22,10 +22,10 @@ MSG_CLONE_BEGIN(cCharActionMsg_Scalar_Clone, 0x30, "character.hh", 0x20D)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
-    p->vt = D_004E01C0;
+    p->vt = nMSGLIB_cCharActionMsg_Scalar_vtable;
     F(float, 0x2C) = S(float, 0x2C);
 MSG_CLONE_END
 static inline void merge_flush_character_3E7250(void) {} /* merge_units */
@@ -47,7 +47,7 @@ MSG_CLONE_BEGIN(cCharActionMsg_Int_Clone, 0x30, "character.hh", 0x1DF)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E0840;
+    p->vt = nMSGLIB_cCharActionMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(char, 0x28) = S(char, 0x28);
     p->vt = D_004E01E0;
@@ -71,7 +71,7 @@ static inline void merge_flush_character_3E7370(void) {} /* merge_units */
 extern "C" { char D_004BDE08[] = "character.hh"; }
 /* DEFINE_PAYLOAD_MESSAGE_CLONE written out: the payload copy returns its destination */
 extern "C" {
-extern char D_004E0200[];
+extern char nMSGLIB_cCharActionMsg_TargetInfo_vtable[];
 char* cTargetInfo_ctor_cTargetInfoR(char* dst, char* src);
 }
 extern "C" PayloadMessage* cCharActionMsg_TargetInfo_Clone(PayloadMessage* self)
@@ -83,7 +83,7 @@ extern "C" PayloadMessage* cCharActionMsg_TargetInfo_Clone(PayloadMessage* self)
     }
     if (p) {
         cMessage_ctor_cMessageR(p, self);
-        p->vtable = D_004E0200;
+        p->vtable = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
         cTargetInfo_ctor_cTargetInfoR(p->payload, self->payload);
     }
     return p;
@@ -121,7 +121,7 @@ static inline void merge_flush_character_3E7560(void) {} /* merge_units */
 int Libc_Strcpy(int, char *);
 int String_CompareNoCase(char *, int);
 char * GetTextSystem();
-unsigned int D_00493948[2] = { 0x1, 0x0 };
+unsigned int lDisplayInterface[2] = { 0x1, 0x0 };
 extern char D_004BDE78;
 extern char D_004BDE80;
 extern char D_004BDE90;
@@ -132,11 +132,11 @@ extern char D_004BDEB0;
 int confunc_INTERFACE(int arg0, int *arg1, int arg2) {
     if (arg0 == 1) {
         if (String_CompareNoCase(&D_004BDE78, *arg1) == 0) {
-            (*(signed char*)D_00493948) = 1;
+            (*(signed char*)lDisplayInterface) = 1;
             { int r; char *o = GetTextSystem(); r = 1; F_(o, 0x1C, signed char) = r; return r; }
         }
         if (String_CompareNoCase(&D_004BDE80, *arg1) == 0) {
-            (*(signed char*)D_00493948) = 0;
+            (*(signed char*)lDisplayInterface) = 0;
             F_(GetTextSystem(), 0x1C, signed char) = 0;
             return 1;
         }
@@ -172,18 +172,18 @@ typedef struct Render {
 
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538318;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern long long D_005392D8;
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern int g_DrawMode;
 #if 0 /* merge_units */
-extern unsigned char D_00493948;
+extern unsigned char lDisplayInterface;
 #endif /* merge_units */
-#define D_00493948 (*(unsigned char*)&D_00493948) /* merge_units */
+#define lDisplayInterface (*(unsigned char*)&lDisplayInterface) /* merge_units */
 
 
 extern float D_00493950;
@@ -192,8 +192,8 @@ extern float D_00539170[4];
 void cInterfaceModel_Render(void* n);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void MM(void* d, void* a, void* b)
@@ -205,12 +205,12 @@ static inline void SetM(M4* d, float sx, float sy, float sz) { d->m[0] = sx; d->
 struct IeScreen { void* root; };
 extern "C" int cInterface_Render(IeScreen* self)
 {
-    if (D_00493948) {
+    if (lDisplayInterface) {
         M4 m;
         int save;
         float f0, f8;
         D_00538318 = 0;
-        { long long t = D_004BC1B0; int i = D_00538C64; D_005392D8 = t; GQR(MtxAt(i + 1), MtxAt(i)); }
+        { long long t = XLib_alphaBlendModes; int i = D_00538C64; D_005392D8 = t; GQR(MtxAt(i + 1), MtxAt(i)); }
         D_00538C64++;
         UM(MtxAt(D_00538C64));
         D_00538C68 = 1;
@@ -249,7 +249,7 @@ extern "C" int cInterface_Render(IeScreen* self)
     }
     return 1;
 }
-#undef D_00493948 /* merge_units */
+#undef lDisplayInterface /* merge_units */
 static inline void merge_flush_func_003E7670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E7670 */

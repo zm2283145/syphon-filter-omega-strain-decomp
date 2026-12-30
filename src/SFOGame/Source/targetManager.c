@@ -26,7 +26,7 @@ static inline void merge_flush_func_0022A840(void) {} /* merge_units */
  * pointers in registers and keep the (empty) vertex construction loop.
  * The helper destructors are weak and placed in .dtors_drop (discarded at link, as in
  * the other units that use DROPDTOR) so only GetCollisionDist lands in .text; the
- * cLosRequestMessage vtable is stored explicitly from D_004D9180 because cMessage and
+ * cLosRequestMessage vtable is stored explicitly from cLosRequestMessage_vtable because cMessage and
  * its vtable live in other units. Inline asm only for lq/sq quadword copies and VU0
  * macro-mode arithmetic. No register pins, barriers, volatile locals or flag changes. */
 #pragma cplusplus on
@@ -145,8 +145,8 @@ struct cMessage;
 struct cSystem { virtual ~cSystem(); virtual unsigned char HandleMessage(const cMessage&); };
 
 extern "C" {
-extern char D_004D9180[]; /* cLosRequestMessage vtable */
-extern char g_Game[], g_LosRequestMsgClass[], g_LosCheckService[];
+extern char cLosRequestMessage_vtable[]; /* cLosRequestMessage vtable */
+extern char gGameSystem[], cLosRequestMessage_mName[], cLosManager_cCollisionModelList_Game_mSystemName[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 void* cMessage_dtor(void*, short);
 #if 0 /* merge_units */
@@ -197,15 +197,15 @@ struct cLosRequestMessage : cMessage {
     cVector mLosStartPoint; cVector mLosVector;
     cHuman* mExcludedGobj0; cGOBJ* mExcludedGobj1; int mIgnoreFlags; unsigned char mPriority;
     cLosRequestMessage(cLosResult* result, const cVector& start, cVector vec, cHuman* gobj0, cGOBJ* gobj1, int ignoreFlags)
-        : cMessage(g_LosRequestMsgClass)
+        : cMessage(cLosRequestMessage_mName)
     {
-        vtable = D_004D9180;
+        vtable = cLosRequestMessage_vtable;
         mRequester = 0; mReturnHandle = 0; mResult = result;
         mLosStartPoint = start; mLosVector = vec;
         mExcludedGobj0 = gobj0; mExcludedGobj1 = gobj1; mIgnoreFlags = ignoreFlags; mPriority = 0;
         mLosStartPoint.w = 1.0f; mLosVector.w = 0.0f;
     }
-    __declspec(weak) __declspec(DROPDTOR) ~cLosRequestMessage() { vtable = D_004D9180; }
+    __declspec(weak) __declspec(DROPDTOR) ~cLosRequestMessage() { vtable = cLosRequestMessage_vtable; }
 } __attribute__((aligned(16)));
 
 float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisionMask)
@@ -213,7 +213,7 @@ float GetCollisionDist(cHuman* attacker, tBulletCollisionInfo* inf, int collisio
     {
         cLosResult result;
         cLosRequestMessage msg(&result, inf->bulMat->GetTranslation(), inf->bulMat->GetYAxis() * inf->travelDist, attacker, 0, collisionMask);
-        cSystem* losManager = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+        cSystem* losManager = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
         void* where = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(attacker)));
         if (where) LosProvider_SeedRegion(LosProvider_Get_1AE360(losManager), where);
         losManager->HandleMessage(*(cMessage*)&msg);
@@ -554,7 +554,7 @@ extern char g_Hud []; /* merge_units */
 
 
 extern char g_CameraObject;
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 extern float D_0048AC24;
 extern float D_0048AC28;
 extern float D_0048AC2C;
@@ -563,7 +563,7 @@ extern float D_0048AC38;
 extern float D_0048AC3C;
 extern float D_0048AC40;
 extern float D_0048AC44;
-extern char g_TargetVisMgr;
+extern char gTargetManager;
 #if 0 /* merge_units */
 WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);
 #endif /* merge_units */
@@ -669,7 +669,7 @@ Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent);
 }
 
 static inline float Sq(float x) { return x * x; }
-static inline bool NotVis(Tgt* a, Tgt* b) { return !cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 1); }
+static inline bool NotVis(Tgt* a, Tgt* b) { return !cTargetManager_IsLosBlocked(&gTargetManager, a, b, 0, 1); }
 static inline WIt Next(WIt& i) { return i++; }
 static inline WIt2 WBegin(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)->next); return r; }
 static inline WIt2 WEnd(WList& l) { WIt2 r(details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(&l.list)); return r; }
@@ -750,7 +750,7 @@ Tgt* ChooseTarget(Tgt* self, Tgt* cur, RList* recent)
         if (t->Kind() != 2) continue;
         int cover = t->x44;
         {
-            int* pd = &g_HumanActorClassKey;
+            int* pd = &cHuman_mSubclassId;
             int ty = *pd;
             if (t->x4C == ty && t->x346C) continue;
         }
@@ -1103,7 +1103,7 @@ static inline float LenSq_0022B660(V4_0022B660* v) {
 static inline void QCp(V4_0022B660* d, const V4_0022B660* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(t) : "r"(d), "r"(s) : "memory"); }
 /* sqrt.s: no C equivalent */
 static inline float SqrtZ(float x) { float r = 0.0f; asm { sqrt.s r, x } return r; }
-static inline bool IsTargetObscured(Tgt_0022B660* a, Tgt_0022B660* b) { return cTargetManager_IsLosBlocked(&g_TargetVisMgr, a, b, 0, 0); }
+static inline bool IsTargetObscured(Tgt_0022B660* a, Tgt_0022B660* b) { return cTargetManager_IsLosBlocked(&gTargetManager, a, b, 0, 0); }
 
 /* ChooseAutoTarget: nearest visible enemy within the held weapon's range,
  * weighted by its cover level and by how far off the aim direction it is. */
@@ -1353,7 +1353,7 @@ extern "C" {
 extern char D_004F78DC[];
 extern char D_004A6470[];
 extern char D_004EF3F0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 #if 0 /* merge_units */
 WNode* details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_2(void* l);
@@ -1552,7 +1552,7 @@ extern "C" void CheckBulletCollisions(tBulletCollisionInfo_0022BA30* self)
                 void* pre = D_004EF3F0;
                 cPlaySoundMsg_ctor_cSndFxR(&msg, pre, o);
                 msg.kind = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
                 msg.vtable = D_004DAE30;
                 cFileMan_dtor((char*)&msg + 0x114, -1);
                 cFileMan_dtor((char*)&msg + 0x78, -1);
@@ -1794,26 +1794,26 @@ static inline void merge_flush_func_0022C210(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int cScriptBase_registerField(int, char *, int, int);
-extern int D_00493888;
-extern int D_00493890;
-extern int D_004F78F0;
+extern int int_SOBJ_classId;
+extern int float_SOBJ_classId;
+extern int TargSettings_SOBJClassId;
 
 void TargSettings_SOBJ_init(int arg0) {
-    cScriptBase_registerField(D_004F78F0, "maxDist", arg0, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "distFactor", arg0 + 4, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "freshFactor", arg0 + 8, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "angFactor", arg0 + 0xC, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "pitchFactor", arg0 + 0x10, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "zoneFactor", arg0 + 0x14, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "zone1MaxDist", arg0 + 0x18, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "zone1MinAng", arg0 + 0x1C, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "zone2MinAng", arg0 + 0x20, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "zone3MinAng", arg0 + 0x24, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "extraLosFrames", arg0 + 0x28, D_00493888);
-    cScriptBase_registerField(D_004F78F0, "autoMinAng", arg0 + 0x2C, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "autoMaxDist", arg0 + 0x30, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "autoPrevClamp", arg0 + 0x34, D_00493890);
-    cScriptBase_registerField(D_004F78F0, "debugDisplay", arg0 + 0x38, D_00493888);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "maxDist", arg0, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "distFactor", arg0 + 4, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "freshFactor", arg0 + 8, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "angFactor", arg0 + 0xC, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "pitchFactor", arg0 + 0x10, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "zoneFactor", arg0 + 0x14, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "zone1MaxDist", arg0 + 0x18, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "zone1MinAng", arg0 + 0x1C, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "zone2MinAng", arg0 + 0x20, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "zone3MinAng", arg0 + 0x24, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "extraLosFrames", arg0 + 0x28, int_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "autoMinAng", arg0 + 0x2C, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "autoMaxDist", arg0 + 0x30, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "autoPrevClamp", arg0 + 0x34, float_SOBJ_classId);
+    cScriptBase_registerField(TargSettings_SOBJClassId, "debugDisplay", arg0 + 0x38, int_SOBJ_classId);
 }
 static inline void merge_flush_func_0022C440(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2087,8 +2087,8 @@ struct ResMsg { void* vt; char base[0x20]; char pad24[0xC]; HR2 res; };
 struct Key { Entry* e; int result; int lo; int hi; Key(Entry* a, int b, int c, int d) { e = a; result = b; lo = c; hi = d; } };
 
 extern "C" {
-extern int g_FrameCounter;extern char g_LosCheckService[];
-extern char g_LosRequestMsgClass[]; extern char g_LosResultMsgClass[];extern char D_004D91C0[];
+extern int nDevices_mFrameTicks;extern char cLosManager_cCollisionModelList_Game_mSystemName[];
+extern char cLosRequestMessage_mName[]; extern char cLosResultReadyMessage_mName[];extern char cLosResultReadyMessage_vtable[];
 #if 0 /* merge_units */
 int cTargetManager_FindGobj(Vis* v, Obj_0022CB10* o);
 #endif /* merge_units */
@@ -2144,7 +2144,7 @@ void cMessage_ctor_cMessageNameR(void* m, void* type);
 void* cMessage_dtor(void* m, short flags);
 }
 
-inline RayMsg::RayMsg(void* o, int* r, HitRes* h, const V_0022CB10& s, const V_0022CB10& en, Obj_0022CB10* p, Obj_0022CB10* c, int f, unsigned char bb) { char b2 = bb; RayMsg* m = this; cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass); m->vt = D_004D9180; m->f24 = o; m->f28 = r; m->res = h; m->start = s; m->end = en; m->pl = p; m->cl = c; m->f58 = f; m->b5C = b2; m->start.w = 1.0f; m->end.w = 0.0f; }
+inline RayMsg::RayMsg(void* o, int* r, HitRes* h, const V_0022CB10& s, const V_0022CB10& en, Obj_0022CB10* p, Obj_0022CB10* c, int f, unsigned char bb) { char b2 = bb; RayMsg* m = this; cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName); m->vt = cLosRequestMessage_vtable; m->f24 = o; m->f28 = r; m->res = h; m->start = s; m->end = en; m->pl = p; m->cl = c; m->f58 = f; m->b5C = b2; m->start.w = 1.0f; m->end.w = 0.0f; }
 static inline bool IsActive(Obj_0022CB10* o)
 {
     bool r = 0;
@@ -2176,7 +2176,7 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
     if (IsActive(a) && IsActive(b)) return ret;
     if (hi < lo) { int t = lo; lo = hi; hi = t; }
     e = &self->rows[lo][hi - lo - 1];
-    now = g_FrameCounter;
+    now = nDevices_mFrameTicks;
     if (force || (!e->pending && e->time - 20 < now)) {
         if ((IsActive(b) && b->b14) || (IsActive(a) && !a->b14)) {
             Obj_0022CB10* t = a; a = b; b = t;
@@ -2184,8 +2184,8 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
         V_0022CB10 posB = b->GetPos();
         V_0022CB10 posA = a->GetPos();
         V_0022CB10 dir = posB - posA;
-        svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
-        int* gp = &g_HumanActorClassKey;
+        svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
+        int* gp = &cHuman_mSubclassId;
         int id = *gp;
         if (a->f4C == id) {
             int h = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));
@@ -2198,7 +2198,7 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
             e->pending = 1;
             svc->Send(&ma);
             Insert(it1, self->map, (end1 = self->end, &end1), Key(e, out, lo, hi));
-            ma.vt = D_004D9180;
+            ma.vt = cLosRequestMessage_vtable;
             cMessage_dtor(m, 0);
         } else if (now - delay >= e->interval) {
             HitRes r;
@@ -2207,14 +2207,14 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
                 e->result = hit;
                 e->c = 0;
                 e->pending = 0;
-                e->time = g_FrameCounter + 40;
+                e->time = nDevices_mFrameTicks + 40;
             } else {
                 dir.Normalize();
                 dir.Scale(250.0f);
                 RayMsg mb;
                 RayMsg* m = &mb;
-                cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-                m->vt = D_004D9180;
+                cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+                m->vt = cLosRequestMessage_vtable;
                 m->f24 = 0;
                 m->f28 = 0;
                 m->res = &r;
@@ -2235,14 +2235,14 @@ int cTargetManager_IsLosBlocked(Vis* self, Obj_0022CB10* a, Obj_0022CB10* b, int
                 }
                 ResMsg mr;
                 ResMsg* q = &mr;
-                cMessage_ctor_cMessageNameR(q, g_LosResultMsgClass);
-                q->vt = D_004D91C0;
+                cMessage_ctor_cMessageNameR(q, cLosResultReadyMessage_mName);
+                q->vt = cLosResultReadyMessage_vtable;
                 cLosResult_ctor_cLosResultR(&q->res, &r);
                 { void* en = self->end; e->pending = 1; Insert(it2, self->map, (end2 = en, &end2), Key(e, out, lo, hi)); }
                 self->Send(q);
-                { void* vt = D_004D91C0; HS2* hs = &mr.res.s; mr.vt = vt; hs->Touch(); }
+                { void* vt = cLosResultReadyMessage_vtable; HS2* hs = &mr.res.s; mr.vt = vt; hs->Touch(); }
                 cMessage_dtor(q, 0);
-                mb.vt = D_004D9180;
+                mb.vt = cLosRequestMessage_vtable;
                 cMessage_dtor(&mb, 0);
             }
         }
@@ -2297,10 +2297,10 @@ struct TM_D1F0 { char p0[0x110]; List_D1F0 pending; };
 extern "C" {
 Name_D1F0* cMessage_Name(Msg_D1F0* m);
 #if 0 /* merge_units */
-extern Name_D1F0 g_LosResultMsgClass;
+extern Name_D1F0 cLosResultReadyMessage_mName;
 #endif /* merge_units */
-extern char g_LosResultMsgClass []; /* merge_units */
-#define g_LosResultMsgClass (*(Name_D1F0*)&g_LosResultMsgClass) /* merge_units */
+extern char cLosResultReadyMessage_mName []; /* merge_units */
+#define cLosResultReadyMessage_mName (*(Name_D1F0*)&cLosResultReadyMessage_mName) /* merge_units */
 
 
 
@@ -2342,13 +2342,13 @@ namespace mu_func_0022D1F0 { extern "C" void std_list_imp_LosReqElem_remove_if(L
 
 static inline Node_D1F0* End_D1F0(List_D1F0* l) { It_D1F0 e; std_list_deleter_LosReqElem_generic_iterator_ctor(&e, std_list_deleter_LosReqElem_tail(l)); return e.p; }
 extern "C" unsigned char cTargetManager_HandleMessage(TM_D1F0* self, Msg_D1F0* m) {
-    if (*cMessage_Name(m) == g_LosResultMsgClass) {
+    if (*cMessage_Name(m) == cLosResultReadyMessage_mName) {
         Msg_D1F0* msg = m;
         int id = msg->reqId;
         Node_D1F0* n;
         for (n = details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5(&self->pending.sentPrev)->next; n != End_D1F0(&self->pending); n = n->next) {
             if (id == n->v.id) {
-                int frame = g_FrameCounter;
+                int frame = nDevices_mFrameTicks;
                 n->v.elem->unk0 = frame + 40;
                 n->v.elem->unkC = msg->hit == 0;
                 n->v.elem->unkD = 0;
@@ -2374,7 +2374,7 @@ extern "C" unsigned char cTargetManager_HandleMessage(TM_D1F0* self, Msg_D1F0* m
     }
     return 1;
 }
-#undef g_LosResultMsgClass /* merge_units */
+#undef cLosResultReadyMessage_mName /* merge_units */
 #undef details_compressed_pair_imp_cAllocator_node_node_base_1_second_void_5 /* merge_units */
 #undef std_list_deleter_LosReqElem_tail /* merge_units */
 #undef std_list_deleter_LosReqElem_generic_iterator_ctor /* merge_units */

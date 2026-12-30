@@ -29,7 +29,7 @@ static inline void merge_flush_func_0020E220(void) {} /* merge_units */
 
 /* merge_units: begin func_0020E330 */
 #pragma push /* merge_units */
-extern int D_004F53A8;
+extern int nMSGGAME_cEndLevelMsg_SOBJ_classId;
 
 /* Script object init; nothing to do. */
 void cEndLevelMsg_SOBJ_init(void) {
@@ -37,7 +37,7 @@ void cEndLevelMsg_SOBJ_init(void) {
 
 /* Returns the cEndLevelMsg script class id. */
 int cEndLevelMsg_getSOBJClassId(void) {
-    return D_004F53A8;
+    return nMSGGAME_cEndLevelMsg_SOBJ_classId;
 }
 static inline void merge_flush_func_0020E330(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -49,13 +49,13 @@ static inline void merge_flush_func_0020E330(void) {} /* merge_units */
 #include "net_recv_guard.h"
 typedef struct Pk20E350 { int kind; int id; signed char b8; char p9[3]; int fC; } Pk20E350;
 extern "C" {
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 extern unsigned char g_GameState;
-extern unsigned char D_005721D8;
+extern unsigned char cDME_m_bQuit;
 extern unsigned char D_005723B0;
-extern char D_005721E0[];
-extern char D_005721F0;
-extern char g_Game[];
+extern char cDME_m_ErrStr[];
+extern char cDME_m_ErrMsg;
+extern char gGameSystem[];
 char* strncpy(char*, const char*, unsigned int);
 void cGameSystem_Restart(void*, int);
 #if REGION_PAL || REGION_KOR
@@ -67,7 +67,7 @@ extern char D_pal_0057D460[];
 #if REGION_PAL || REGION_KOR
 static inline void EndLevel_HostLeft(void) {
     if (!D_pal_0057D440) {
-        D_005721D8 = 1;
+        cDME_m_bQuit = 1;
         D_005723B0 = 2;
         strncpy(D_pal_0057D450, "HOST_ABORTGAME", 0x10);
         D_pal_0057D460[0] = 0;
@@ -81,7 +81,7 @@ static inline void EndLevel_HostLeft(void) {
 extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350* arg) {
     NetRecvGuard g;
 #if REGION_PAL || REGION_KOR
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Pk20E350* p = arg;
         int st = g_GameState;
         if (st == 0xF || st == 0x12) {
@@ -90,21 +90,21 @@ extern "C" int cEndLevelMsg_NetEndLevelCallback(int a0, int a1, int a2, Pk20E350
             } else if (st == 0x12) {
                 EndLevel_HostLeft();
             } else {
-                cGameSystem_Restart(g_Game, p->b8);
+                cGameSystem_Restart(gGameSystem, p->b8);
             }
         }
     }
 #else
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Pk20E350* p = arg;
         if (g_GameState == 0xF || g_GameState == 0x12) {
             if (p->fC == 1) {
-                D_005721D8 = 1;
+                cDME_m_bQuit = 1;
                 D_005723B0 = 2;
-                strncpy(D_005721E0, "HOST_LEFTGAME", 0x10);
-                D_005721F0 = 0;
+                strncpy(cDME_m_ErrStr, "HOST_LEFTGAME", 0x10);
+                cDME_m_ErrMsg = 0;
             }
-            cGameSystem_Restart(g_Game, p->b8);
+            cGameSystem_Restart(gGameSystem, p->b8);
         }
     }
 #endif
@@ -156,7 +156,7 @@ static inline void merge_flush_func_0020E4C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0020E540 */
 #pragma push /* merge_units */
-extern int D_004F5388;
+extern int nMSGGAME_cStartLevelMsg_SOBJ_classId;
 
 /* Script object init; nothing to do. */
 void cStartLevelMsg_SOBJ_init(void) {
@@ -164,7 +164,7 @@ void cStartLevelMsg_SOBJ_init(void) {
 
 /* Returns the cStartLevelMsg script class id. */
 int cStartLevelMsg_getSOBJClassId(void) {
-    return D_004F5388;
+    return nMSGGAME_cStartLevelMsg_SOBJ_classId;
 }
 static inline void merge_flush_func_0020E540(void) {} /* merge_units */
 #pragma pop /* merge_units */

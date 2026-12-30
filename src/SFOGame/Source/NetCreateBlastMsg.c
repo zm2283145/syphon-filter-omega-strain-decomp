@@ -29,8 +29,8 @@ typedef struct Pkt {
     int i3;
 } Pkt;
 
-extern unsigned char D_005723C8;
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bInCallback;
+extern unsigned char cDME_m_bNetSync;
 extern char D_0051EE68[];
 extern char D_004DE130[];
 extern void cMessage_ctor_cMessageNameR(Msg2530* m, void* type);
@@ -40,10 +40,10 @@ extern void* cMessage_dtor(void* m, short flags);
 
 #pragma opt_propagation off
 int cNetCreateBlastMsg_NetCreateBlastMsgCallback(int a0, int a1, int a2, Pkt* pkt) {
-    if (!D_005723C8) {
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback) {
+        cDME_m_bInCallback = 1;
     }
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Msg2530 m;
         int id[2];
         int obj;
@@ -65,7 +65,7 @@ int cNetCreateBlastMsg_NetCreateBlastMsgCallback(int a0, int a1, int a2, Pkt* pk
         m.vtable = D_004DE130;
         cMessage_dtor(&m, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x24;
 }
 static inline void merge_flush_func_002C6370(void) {} /* merge_units */

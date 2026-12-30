@@ -13,7 +13,7 @@ void *D_004DAEB0[8] = {
     &cDamageCallback_Call, 0, 0, 0,
 };
 
-void *D_004DAED0[8] = {
+void *cElevatorNotice_vtable[8] = {
     0, 0, &cElevatorNotice_dtor, &cElevatorNotice_Clone,
     &Event_PackHeader, &cElevatorNotice_getSOBJClassId, 0, 0,
 };

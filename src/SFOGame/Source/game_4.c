@@ -34,7 +34,7 @@ extern "C" void std_vector_imp_cCollisionFace_reserve(V00139920* v, unsigned int
 {
     if (v->cap < n) {
         if (n > 0xDB6DB) {
-            Libc_Fprintf(D_00489738->stream, D_0049AB90);
+            Libc_Fprintf(_impure_ptr->stream, D_0049AB90);
             Libc_Abort();
         }
         V00139920 tmp;

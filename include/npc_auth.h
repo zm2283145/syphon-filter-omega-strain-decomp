@@ -1,10 +1,10 @@
 #ifndef NPC_AUTH_H
 #define NPC_AUTH_H
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 static inline int NpcAuth_IsLocal(void)
 {
-    return g_IsMultiplayer ? D_005721C0 : 1;
+    return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
 }
 extern void cNetNPCMsgs_SendMessage(void* ent, int id, int size, int a, int b, int c, int d);
 #endif

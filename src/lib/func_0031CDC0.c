@@ -1,11 +1,11 @@
-extern float D_004B3968[];
+extern float CpfPitchTable[];
 extern float D_004E1C54;
 extern void FindMaxValueFlt(float* a, int n, int* outIdx, float* outVal);
 void EliminateSmallP0(float *x, int *pos, int *cnt, int *flag)
 {
     int n = *cnt;
     int k = pos[n - 1];
-    float t = D_004B3968[k];
+    float t = CpfPitchTable[k];
     int st = *flag;
     int hit;
     float th, lim;
@@ -17,13 +17,13 @@ void EliminateSmallP0(float *x, int *pos, int *cnt, int *flag)
         hit = 0;
         do
             k++;
-        while (D_004B3968[k] < lim);
+        while (CpfPitchTable[k] < lim);
         if (x[k - 1] < th && x[k] < th)
             hit = 1;
         lim = t * 3.0f;
         do
             k++;
-        while (D_004B3968[k] < lim);
+        while (CpfPitchTable[k] < lim);
         if (x[k - 1] < th && x[k] < th)
             hit = 1;
         if (hit == 1) {

@@ -128,20 +128,20 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DD9D0[];
+extern void * const GuiMessageBox_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiMessageBox_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004DD9D0));
+        self->vtable = ((char*)((char*)GuiMessageBox_vtable));
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DD9D0[24] = { (void*)0x0, (void*)0x0, (void*)GuiMessageBox_dtor, (void*)GuiMessageBox_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMessageBox_onWake, (void*)GuiMessageBox_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMessageBox_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiMessageBox_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMessageBox_GetClassName, (void*)GuiMessageBox_IsClass, (void*)0x0 };
+void * const GuiMessageBox_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiMessageBox_dtor, (void*)GuiMessageBox_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMessageBox_onWake, (void*)GuiMessageBox_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMessageBox_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiMessageBox_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMessageBox_GetClassName, (void*)GuiMessageBox_IsClass, (void*)0x0 };
 #undef GuiMessageBox_GetClassName /* merge_units */
 #undef GuiMessageBox_IsClass /* merge_units */
 #undef GuiMessageBox_onInput /* merge_units */
@@ -651,7 +651,7 @@ struct Self_002A8410 { char pad0[REGION_KSEL(0x58, 0x5C)]; Row_002A8410 rows[3];
 extern "C" {
 extern char* D_0048BB58;
 extern char* D_0048BB60;
-extern char* D_0048BB68;
+extern char* kMessageTextName;
 extern char* D_0048BB70;
 extern char* D_0048BB78;
 extern char D_004A7520[];
@@ -678,10 +678,10 @@ extern "C" void GuiMessageBox_onAdd(Self_002A8410* self)
         sprintf(buf, "%s%d", D_0048BB60, i);
         self->rows[i].a = FindAs_002A8410(self, buf, D_004A7520);
         if (i == 2) {
-            sprintf(buf, "%s%d", D_0048BB68, i);
+            sprintf(buf, "%s%d", kMessageTextName, i);
             self->rows[i].b = FindAs_002A8410(self, buf, D_004A9880);
         } else {
-            sprintf(buf, "%s%d", D_0048BB68, i);
+            sprintf(buf, "%s%d", kMessageTextName, i);
             self->rows[i].b = FindAs_002A8410(self, buf, D_004A7520);
         }
         if (i == 1 && self->rows[i].b)
@@ -760,7 +760,7 @@ char* CreateWidgetName(char* prefix, int n, char* buf) {
 /* GuiMessageBox constructor. */
 GuiMessageBox* GuiMessageBox_ctor(GuiMessageBox* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = ((char*)D_004DD9D0);
+    self->base.vtable = ((char*)GuiMessageBox_vtable);
     self->unk58 = 0;
     self->unk5C = 0;
     self->unk60 = 0;

@@ -13,8 +13,8 @@ extern unsigned int D_0055DE60;
 extern unsigned int D_0055DE68;
 extern unsigned int D_0055DE6C;
 extern unsigned int D_0055DE70;
-extern __int128* D_005712F8[];
-extern int D_005712F0[];
+extern __int128* blendNames[];
+extern int morfFaceCount[];
 extern char D_004BE950[];
 extern char D_004BE960[];
 extern int strcmp(const void* a, const void* b);
@@ -72,8 +72,8 @@ static inline int FindBoneScale(char* s)
 }
 static inline int FindFace(int sex, char* s)
 {
-    __int128* tbl = D_005712F8[sex];
-    int n = D_005712F0[sex];
+    __int128* tbl = blendNames[sex];
+    int n = morfFaceCount[sex];
     int i;
     for (i = 0; i < n; tbl++, i++)
         if (strcmp(tbl, s) == 0) return i;

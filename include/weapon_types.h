@@ -19,7 +19,7 @@ typedef union WeaponScriptArg {
 /* Weapon definition, looked up by id in the table at g_WeaponDatabase. */
 typedef struct WeaponDef {
     char pad00[0x30];
-    unsigned char unk30;     /* 0x30: index into the WeaponClassToSlot byte table */
+    unsigned char unk30;     /* 0x30: index into the cWeapon_hardPointToSlot byte table */
     char pad31[0x48 - 0x31];
     signed char equipMode;   /* 0x48: 6 means no weapon selected */
     char pad49[0x70 - 0x49];

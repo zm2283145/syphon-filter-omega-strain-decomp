@@ -56,21 +56,21 @@ extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_onAdd();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DE670[];
+extern void * const GuiCharacterDisplay_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for GuiCharacterDisplay: runs the widget destructor, optionally frees. */
 extern "C" VtableObject* GuiCharacterDisplay_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004DE670));
+        self->vtable = ((char*)((char*)GuiCharacterDisplay_vtable));
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DE670[24] = { (void*)0x0, (void*)0x0, (void*)GuiCharacterDisplay_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiCharacterDisplay_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiCharacterDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiCharacterDisplay_GetClassName, (void*)GuiCharacterDisplay_IsClass, (void*)0x0 };
+void * const GuiCharacterDisplay_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiCharacterDisplay_dtor, (void*)GuiWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiCharacterDisplay_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiCharacterDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiCharacterDisplay_GetClassName, (void*)GuiCharacterDisplay_IsClass, (void*)0x0 };
 #undef GuiCharacterDisplay_GetClassName /* merge_units */
 #undef GuiCharacterDisplay_IsClass /* merge_units */
 #undef GuiCharacterDisplay_onRender /* merge_units */
@@ -132,7 +132,7 @@ int GuiCharacterDisplay_onWake(GuiWidget* self) {
 /* GuiCharacterDisplay constructor. */
 GuiCharacterDisplay* GuiCharacterDisplay_ctor(GuiCharacterDisplay* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = ((char*)D_004DE670);
+    self->base.vtable = ((char*)GuiCharacterDisplay_vtable);
     self->onDestroy = 0;
     return self;
 }
@@ -148,7 +148,7 @@ static inline void merge_flush_func_00326810(void) {} /* merge_units */
 
 extern "C" { char D_004B8648[] = "guiWidget.hh"; }
 /* Widget factory for GuiCharacterDisplay. */
-DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiCharacterDisplay_Create, 0x4C, D_004B8648, GuiWidget_ctor, D_004DE670, 0x48, 0)
+DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiCharacterDisplay_Create, 0x4C, D_004B8648, GuiWidget_ctor, GuiCharacterDisplay_vtable, 0x48, 0)
 static inline void merge_flush_func_003268A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003268A0 */
@@ -164,17 +164,17 @@ extern "C" void cEnableSuperJumpMsg_Clone();
 extern "C" void cEnableSuperJumpMsg_Pack();
 extern "C" void cEnableSuperJumpMsg_GetMsgId();
 extern "C" void cNetMsg_Pack();
-extern void * const D_004DE6F0[];
-extern char D_004DCF10[];
+extern void * const cEnableSuperJumpMsg_vtable[];
+extern char cNetMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for cEnableSuperJumpMsg: restores the vtables, runs the cMessage destructor, optionally frees. */
 extern "C" Vtable2Object* cEnableSuperJumpMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DE6F0);
+        self->vtable = ((char*)cEnableSuperJumpMsg_vtable);
         if (self) {
-            self->vtable = D_004DCF10;
+            self->vtable = cNetMsg_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -182,7 +182,7 @@ extern "C" Vtable2Object* cEnableSuperJumpMsg_dtor(Vtable2Object* self, short de
     }
     return self;
 }
-void * const D_004DE6F0[8] = { (void*)0x0, (void*)0x0, (void*)cEnableSuperJumpMsg_dtor, (void*)cEnableSuperJumpMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cEnableSuperJumpMsg_Pack, (void*)cEnableSuperJumpMsg_GetMsgId };
+void * const cEnableSuperJumpMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cEnableSuperJumpMsg_dtor, (void*)cEnableSuperJumpMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cEnableSuperJumpMsg_Pack, (void*)cEnableSuperJumpMsg_GetMsgId };
 static inline void merge_flush_func_00326960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00326960 */

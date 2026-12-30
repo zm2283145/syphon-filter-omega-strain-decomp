@@ -15,9 +15,9 @@ struct V4c { float x, y, z, w; } __attribute__((aligned(16)));
 struct Obj { VPAD32(a) VPAD16(b) VPAD4(c) VPAD2(d) VPAD1(e) virtual V4c GetPos(); };
 struct Msg;
 extern "C" {
-extern char D_004F7C00[];
-extern void* const D_004DBAC0[];
-extern char D_004DCF10[];
+extern char cNetSpawnLightMsg_m_Name[];
+extern void* const cNetSpawnLightMsg___vt[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* v, void* arg);
 #endif /* merge_units */
@@ -36,8 +36,8 @@ extern void* cMessage_dtor(void* v, short flags);
 extern void SfxLightEffect(M44* m, float a, float b);
 }
 struct Msg { void* vtable; char pad4[0x1C]; unsigned char b20; char pad21[3]; Obj* target; float a; float b;
-    Msg(Obj* o, float a0, float b0) { Msg* s = this; cMessage_ctor_cMessageNameR(s, D_004F7C00); s->vtable = D_004DCF10; s->vtable = ((char*)D_004DBAC0); s->target = o; s->a = a0; s->b = b0; s->b20 = 4; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg() { vtable = D_004DCF10; cMessage_dtor(this, 0); }
+    Msg(Obj* o, float a0, float b0) { Msg* s = this; cMessage_ctor_cMessageNameR(s, cNetSpawnLightMsg_m_Name); s->vtable = cNetMsg_vtable; s->vtable = ((char*)cNetSpawnLightMsg___vt); s->target = o; s->a = a0; s->b = b0; s->b20 = 4; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg() { vtable = cNetMsg_vtable; cMessage_dtor(this, 0); }
     void Send(Obj* o) { QueueMessage_cMessageR_cSystemP_int(this, o, 0); }
 };
 static inline void UnitMtx(void* m0) { void* m = m0; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
@@ -95,8 +95,8 @@ static inline void merge_flush_func_00230770(void) {} /* merge_units */
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V4;
 struct Msg_002307B0;
 extern "C" {
-extern char D_004F7BE8[];
-extern char D_004DBB40[];
+extern char cNetSpawnParticleMsg_m_Name[];
+extern char cNetSpawnParticleMsg___vt[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_002307B0* v, void* arg);
 #endif /* merge_units */
@@ -114,8 +114,8 @@ extern void QueueMessage_cMessageR_cSystemP_int(Msg_002307B0* v, Obj* target, in
 extern void SfxParticleEffect_eEffectName_cMatrixR(int id, M44* m);
 }
 struct Msg_002307B0 { void* vtable; char pad4[0x1C]; unsigned char b20; char pad21[3]; Obj* target; unsigned char id; char pad29[7];
-    Msg_002307B0(Obj* o, int i) { Msg_002307B0* s = this; cMessage_ctor_cMessageNameR(s, D_004F7BE8); s->vtable = D_004DCF10; s->vtable = D_004DBB40; s->target = o; s->id = i; s->b20 = 4; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg_002307B0() { vtable = D_004DCF10; cMessage_dtor(this, 0); }
+    Msg_002307B0(Obj* o, int i) { Msg_002307B0* s = this; cMessage_ctor_cMessageNameR(s, cNetSpawnParticleMsg_m_Name); s->vtable = cNetMsg_vtable; s->vtable = cNetSpawnParticleMsg___vt; s->target = o; s->id = i; s->b20 = 4; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg_002307B0() { vtable = cNetMsg_vtable; cMessage_dtor(this, 0); }
     void Send(Obj* o) { QueueMessage_cMessageR_cSystemP_int(this, o, 0); }
 };
 extern "C" {
@@ -142,7 +142,7 @@ static inline void merge_flush_func_002307B0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
-DEFINE_VTABLE2_BASE_DTOR(cNetSpawnParticleMsg_dtor, D_004DBB40, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetSpawnParticleMsg_dtor, cNetSpawnParticleMsg___vt, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_002308B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002308B0 */
@@ -179,10 +179,10 @@ extern void* cMessage_dtor(void* msg, short flags);
 /* Builds a stack event message and dispatches it to target. */
 void cNetSpawnLightMsg_NetReceive(void* target) {
     EventMsg msg;
-    cMessage_ctor_cMessageNameR(&msg, D_004F7C00);
-    msg.vtbl = ((char*)D_004DBAC0);
+    cMessage_ctor_cMessageNameR(&msg, cNetSpawnLightMsg_m_Name);
+    msg.vtbl = ((char*)cNetSpawnLightMsg___vt);
     cNetSpawnLightMsg_UnpackAndProcess(&msg, target);
-    msg.vtbl = D_004DCF10;
+    msg.vtbl = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -193,11 +193,11 @@ static inline void merge_flush_func_00230920(void) {} /* merge_units */
 
 /* merge_units: begin func_00230980 */
 #pragma push /* merge_units */
-extern unsigned char* D_005061D0;
-static inline short R16_00230980(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+extern unsigned char* cNetMsg_sBuffPtr;
+static inline short R16_00230980(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00230980(void) { unsigned short lo = R16_00230980(); return lo + ((unsigned short)R16_00230980() << 16); }
 static inline float RF_00230980(void) { int i = R32_00230980(); return *(float*)&i; }
-static inline char R8_00230980(void) { return *D_005061D0++; }
+static inline char R8_00230980(void) { return *cNetMsg_sBuffPtr++; }
 typedef struct M_00230980 { char pad[0x24]; void* obj; float a; float b; } M_00230980;
 #if 0 /* merge_units */
 extern void cNetMsg_GetGOBJ(void* out);
@@ -226,7 +226,7 @@ static inline void merge_flush_func_00230980(void) {} /* merge_units */
 
 /* merge_units: begin func_00230B00 */
 #pragma push /* merge_units */
-static inline void W16_00230B00(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00230B00(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00230B00(int v) { W16_00230B00((unsigned short)v); W16_00230B00(v >> 16); }
 static inline void WF_00230B00(float f) { W32_00230B00(*(int*)&f); }
 typedef struct M_00230B00 { char pad[0x24]; void* obj; float a; float b; } M_00230B00;
@@ -265,10 +265,10 @@ int cNetSpawnParticleMsg_UnpackAndProcess(); /* merge_units */
 void cNetSpawnParticleMsg_NetReceive(void* self)
 {
     Visitor v;
-    cMessage_ctor_cMessageNameR(&v, D_004F7BE8);
-    v.vtable = D_004DBB40;
+    cMessage_ctor_cMessageNameR(&v, cNetSpawnParticleMsg_m_Name);
+    v.vtable = cNetSpawnParticleMsg___vt;
     cNetSpawnParticleMsg_UnpackAndProcess(&v, self);
-    v.vtable = D_004DCF10;
+    v.vtable = cNetMsg_vtable;
     cMessage_dtor(&v, 0);
 }
 #undef cMessage_dtor /* merge_units */
@@ -286,9 +286,9 @@ static inline void merge_flush_func_00230C80(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern signed char* D_005061D0;   /* network message byte cursor */
+extern signed char* cNetMsg_sBuffPtr;   /* network message byte cursor */
 #endif /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cGOBJ_SOBJ_convert(void* obj);
@@ -314,9 +314,9 @@ int cNetSpawnParticleMsg_UnpackAndProcess(cNetSpawnParticleMsg* msg) {
     signed char particle;
 
     cNetMsg_GetGOBJ(&msg->target);
-    cursor = D_005061D0;
+    cursor = cNetMsg_sBuffPtr;
     particle = *cursor;
-    D_005061D0 = cursor + 1;
+    cNetMsg_sBuffPtr = cursor + 1;
     msg->particle = particle;
     return Global_SpawnParticle(msg->particle, msg->target, 0);
 }
@@ -324,8 +324,8 @@ int cNetSpawnParticleMsg_UnpackAndProcess(cNetSpawnParticleMsg* msg) {
 /* Writes the message to the network stream. */
 void cNetSpawnParticleMsg_Pack(cNetSpawnParticleMsg* msg) {
     cNetMsg_PutGOBJ(msg->target);
-    *D_005061D0 = msg->particle;
-    D_005061D0++;
+    *cNetMsg_sBuffPtr = msg->particle;
+    cNetMsg_sBuffPtr++;
 }
 
 /* Script native: Shatter(obj0, obj1). */
@@ -335,7 +335,7 @@ int Script_Shatter(ScriptArg* args) {
     Global_Shatter(a, cGOBJ_SOBJ_convert(args[1].p), 0);
     return 0;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 #undef cGOBJ_SOBJ_convert /* merge_units */
 #undef Global_SpawnParticle /* merge_units */
 #undef cNetMsg_PutGOBJ /* merge_units */

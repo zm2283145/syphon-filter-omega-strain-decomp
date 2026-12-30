@@ -48,17 +48,17 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DED50[];
-extern char D_004DF0B0[];
+extern void * const GuiRanks_vtable[];
+extern char GuiPersonnelScreen_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for GuiRanks: restores the vtables, runs the widget destructor, optionally frees. */
 extern "C" Vtable2Object* GuiRanks_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DED50);
+        self->vtable = ((char*)GuiRanks_vtable);
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -66,7 +66,7 @@ extern "C" Vtable2Object* GuiRanks_dtor(Vtable2Object* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DED50[28] = { (void*)0x0, (void*)0x0, (void*)GuiRanks_dtor, (void*)GuiPersonnelScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiRanks_GetClassName, (void*)GuiRanks_IsClass, (void*)GuiRanks_PopulateList, (void*)GuiRanks_ItemGainFocus, (void*)GuiRanks_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
+void * const GuiRanks_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiRanks_dtor, (void*)GuiPersonnelScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiPersonnelScreen_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiPersonnelScreen_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiRanks_GetClassName, (void*)GuiRanks_IsClass, (void*)GuiRanks_PopulateList, (void*)GuiRanks_ItemGainFocus, (void*)GuiRanks_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
 #undef GuiRanks_ItemAction /* merge_units */
 #undef GuiRanks_ItemGainFocus /* merge_units */
 static inline void merge_flush_func_0034E420(void) {} /* merge_units */
@@ -76,7 +76,7 @@ static inline void merge_flush_func_0034E420(void) {} /* merge_units */
 /* merge_units: begin func_0034E490 */
 #pragma push /* merge_units */
 /*
- * GuiRanks class-name getter (vtable D_004DED50 slot 19).
+ * GuiRanks class-name getter (vtable GuiRanks_vtable slot 19).
  */
 
 #include "loose03_types.h"
@@ -111,8 +111,8 @@ typedef struct T34E4D0 { int a0; int count; R34E4D0* data; } T34E4D0;
 typedef struct C34E4D0 { int pad0; int id; } C34E4D0;
 typedef struct A34E4D0 { char pad[0xB50]; C34E4D0* cur; } A34E4D0;
 typedef struct S34E4D0 { char pad[0x48]; int a48; } S34E4D0;
-extern char g_Game[];
-extern T34E4D0 g_RankRows;
+extern char gGameSystem[];
+extern T34E4D0 cAgentData_sRanks;
 #if 0 /* merge_units */
 extern A34E4D0* cGameSystem_GetAgentData(void* list, int idx);
 #endif /* merge_units */
@@ -126,8 +126,8 @@ extern void GuiTextListWidget_AddItem(int list, char* name, int idx, int state);
 void GuiRanks_PopulateList(void* self)
 {
     S34E4D0* o = (S34E4D0*)self;
-    A34E4D0* ag = cGameSystem_GetAgentData(g_Game, -1);
-    T34E4D0* t = &g_RankRows;
+    A34E4D0* ag = cGameSystem_GetAgentData(gGameSystem, -1);
+    T34E4D0* t = &cAgentData_sRanks;
     C34E4D0* cur = ag->cur;
     int i;
     for (i = 0; i < t->count; i++) {
@@ -192,7 +192,7 @@ extern "C" void GuiRanks_ItemAction(O34E5* o, int idx) {
     void* w;
     int x;
     if (sel == -1) return;
-    if (!(cGameSystem_GetAgentData(g_Game, -1)->fb50->f4 < sel)) {
+    if (!(cGameSystem_GetAgentData(gGameSystem, -1)->fb50->f4 < sel)) {
     GuiWidget_SendMessage(o, Gui_Canvas(), 0x10, 1, 0);
     w = GuiManager_OpenGui(Gui_Manager(), "GuiSlideShow", "ZEUSHELL");
     if (!w) return;
@@ -205,7 +205,7 @@ extern "C" void GuiRanks_ItemAction(O34E5* o, int idx) {
     sprintf(buf, "0_%d_%d.tdx", o->f64, sel + 1);
     {
         T34E5* tab;
-        cGameSystem_GetAgentData(g_Game, -1);
+        cGameSystem_GetAgentData(gGameSystem, -1);
         tab = cAgentData_GetRanks();
         GuiSlideShow_AddSlide(w, x, buf, D_004FFC04->f25c, tab->f8[sel].f10);
     }
@@ -223,16 +223,16 @@ static inline void merge_flush_GuiRanks_34E5A0(void) {} /* merge_units */
 /* merge_units: begin func_0034E760 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char g_RankRows[];
+extern char cAgentData_sRanks[];
 #endif /* merge_units */
-#define g_RankRows ((char*)&g_RankRows) /* merge_units */
+#define cAgentData_sRanks ((char*)&cAgentData_sRanks) /* merge_units */
 
 
 /* Returns the rank table. */
 int cAgentData_GetRanks(void) {
-    return (int)g_RankRows;
+    return (int)cAgentData_sRanks;
 }
-#undef g_RankRows /* merge_units */
+#undef cAgentData_sRanks /* merge_units */
 static inline void merge_flush_func_0034E760(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E760 */
@@ -266,7 +266,7 @@ void GuiRanks_ItemGainFocus(Obj48* o)
     int idx = GuiTextListWidget_GetItemId(o->key);
     if (idx != -1) {
         Entry36* e;
-        cGameSystem_GetAgentData(g_Game, -1);
+        cGameSystem_GetAgentData(gGameSystem, -1);
         e = &cAgentData_GetRanks()->entries[idx];
         GuiPersonnelScreen_SetupPreviewWidgets(o, idx, e->value);
     }
@@ -280,7 +280,7 @@ static inline void merge_flush_func_0034E770(void) {} /* merge_units */
 /* merge_units: begin func_0034E7F0 */
 #pragma push /* merge_units */
 /*
- * GuiRanks constructor (vtable ((char*)D_004DED50)); derives from GuiPersonnelScreen.
+ * GuiRanks constructor (vtable ((char*)GuiRanks_vtable)); derives from GuiPersonnelScreen.
  */
 
 
@@ -295,7 +295,7 @@ void GuiPersonnelScreen_ctor(void* self); /* merge_units */
 /* GuiPersonnelScreen subclass constructor (unk64 = 6). */
 GuiPersonnelScreen* GuiRanks_ctor(GuiPersonnelScreen* self) {
     GuiPersonnelScreen_ctor(self);
-    self->base.vtable = ((char*)D_004DED50);
+    self->base.vtable = ((char*)GuiRanks_vtable);
     self->unk64 = 6;
     return self;
 }
@@ -310,7 +310,7 @@ static inline void merge_flush_func_0034E7F0(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34E830, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34E830, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_0034E830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E830 */
@@ -322,7 +322,7 @@ static inline void merge_flush_func_0034E830(void) {} /* merge_units */
 
 extern "C" { char D_004BA970[] = "guiWidget.hh"; }
 /* Widget factory for GuiRanks. */
-DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, D_004DED50, 0x64, 6)
+DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiRanks_Create, 0x6C, D_004BA970, GuiPersonnelScreen_ctor, GuiRanks_vtable, 0x64, 6)
 static inline void merge_flush_func_0034E890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E890 */

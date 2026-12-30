@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_00582680;
+extern char *nMSGLIB_cNetActivateAndControlMsg_m_Name;
 
 void StaticInit_NetActivateAndControlMsg(void) {
-    D_00582680 = "MSGGAME_NET_ACTIVATEANDCONTROL_REQUEST";
+    nMSGLIB_cNetActivateAndControlMsg_m_Name = "MSGGAME_NET_ACTIVATEANDCONTROL_REQUEST";
 }

@@ -28,7 +28,7 @@ unsigned int Libc_Fwrite(const void* buf, unsigned int size, unsigned int count,
 /* merge_units: begin libc_124CE0 */
 #include "types.h"
 
-extern char D_00489738[];
+extern char _impure_ptr[];
 #if 0 /* merge_units */
 extern int Newlib_FindenvR(int, int, int);
 #endif /* merge_units */
@@ -39,16 +39,16 @@ char * Newlib_FindenvR(); /* merge_units */
 int Newlib_Findenv(int a0, int a1) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_FindenvR(tmp0, a0, a1);
 }
 /* merge_units: end libc_124CE0 */
 
 /* merge_units: begin libc_124D08 */
 #if 0 /* merge_units */
-extern int D_00489738;
+extern int _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(int*)&D_00489738) /* merge_units */
+#define _impure_ptr (*(int*)&_impure_ptr) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -60,14 +60,14 @@ char * Newlib_FindenvR(); /* merge_units */
 int Libc_Getenv(int x)
 {
     int st[2];
-    return Newlib_FindenvR(D_00489738, x, st);
+    return Newlib_FindenvR(_impure_ptr, x, st);
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end libc_124D08 */
 
 /* merge_units: begin libc_124D30 */
 extern char **D_0048943C;
-static char ***D_00489440 = &D_0048943C;
+static char ***p_environ = &D_0048943C;
 extern void Newlib_EnvLock(void *);
 extern void Newlib_EnvUnlock(void *);
 extern int Libc_Strncmp(const char*, const char*, int);
@@ -77,7 +77,7 @@ char *Newlib_FindenvR(void *reent_ptr, const char *name, int *offset)
     char **p;
     const char *c;
     Newlib_EnvLock(reent_ptr);
-    if (*D_00489440 == 0)
+    if (*p_environ == 0)
         return 0;
     c = name;
     len = 0;
@@ -85,10 +85,10 @@ char *Newlib_FindenvR(void *reent_ptr, const char *name, int *offset)
         c++;
         len++;
     }
-    for (p = *D_00489440; *p; ++p)
+    for (p = *p_environ; *p; ++p)
         if (!Libc_Strncmp(*p, name, len))
             if (*(c = *p + len) == '=') {
-                *offset = p - *D_00489440;
+                *offset = p - *p_environ;
                 Newlib_EnvUnlock(reent_ptr);
                 return (char *)(++c);
             }

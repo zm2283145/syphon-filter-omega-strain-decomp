@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_0048C3DC[];
-unsigned int D_0048C3F0[1] = { 0x0 };
+extern char LocalServerAuthenticationCallbackFunctionPtr[];
+unsigned int LocalServerEndGameCallbackFunctionPtr[1] = { 0x0 };
 
 int GlobalMediusTypeServerEndGameCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)((char*)D_0048C3F0);
+    v0 = *(int*)(char*)((char*)LocalServerEndGameCallbackFunctionPtr);
     cond = v0 == 0;
     if (cond) goto L002CEF4C;
     v0 = ((int (*)(void))v0)();
@@ -28,7 +28,7 @@ int GlobalMediusTypeServerAuthenticationCallback(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0048C3DC;
+    v0 = *(int*)(char*)LocalServerAuthenticationCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L002CEF7C;
     v0 = ((int (*)(void))v0)();

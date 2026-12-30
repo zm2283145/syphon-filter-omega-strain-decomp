@@ -4,6 +4,6 @@ char D_004AB084[44] __attribute__((aligned(4))) = "issionSetup\000GuiTextWidget\
 
 char D_004AB0B0[16] = "readybutton";
 
-int D_004AB0C0[4] = { 0, 0, 0, 0 };
+int femaleSkas[4] = { 0, 0, 0, 0 };
 
-int D_004AB0D0[4] = { 0, 0, 0, 0 };
+int maleSkas[4] = { 0, 0, 0, 0 };

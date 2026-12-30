@@ -33,7 +33,7 @@ struct cVisionFxMan {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern unsigned int g_DrawMode;
 extern unsigned long long D_00538280;
 extern unsigned long long D_00538288;
@@ -71,7 +71,7 @@ extern "C" void cVisionFxMan_DeactivateFx(cVisionFxMan* self)
         igamma.a = (int)(128.0f * (g + og * (1.0f - g)));
         float v = 255.0f * in;
         igamma.b = (int)v; igamma.g = (int)v; igamma.r = (int)v;
-        XLib_ClearScreen_tIRGBAR_bool_uint(g_Video, &igamma, 0, 2);
+        XLib_ClearScreen_tIRGBAR_bool_uint(gXLib, &igamma, 0, 2);
     }
     g_DrawMode = self->saveContext;
     D_005382E8 = 0xFF000000;
@@ -85,13 +85,13 @@ extern "C" void cVisionFxMan_DeactivateFx(cVisionFxMan* self)
         D_00535D63 = 1;
         cScreenTile_Render(&self->screenNoise);
         cSyncBar_Render(&self->syncBar);
-        XLib_ScreenBlur(g_Video);
+        XLib_ScreenBlur(gXLib);
         break;
     case 2:
         D_00535D63 = 1;
         cScreenTile_Render(&self->screenNoise);
         cSyncBar_Render(&self->syncBar);
-        XLib_ScreenBlur(g_Video);
+        XLib_ScreenBlur(gXLib);
         break;
     case 3:
         break;

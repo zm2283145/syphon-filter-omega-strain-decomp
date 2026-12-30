@@ -12,7 +12,7 @@ char D_004A8D50[16] = "sceSifMCallRpc";
 
 char D_004A8D60[REGION_PAL || REGION_KOR ? 56 : 64] = "%s: receive buffer addr is not 64 byte align. %08x=n";
 
-int D_004A8DA0[1] = { 0 };
+int textColor[1] = { 0 };
 
 int D_004A8DA4[1] = { 0 };
 

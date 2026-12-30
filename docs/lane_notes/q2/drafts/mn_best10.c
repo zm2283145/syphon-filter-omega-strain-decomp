@@ -42,16 +42,16 @@ struct cMachine {
 };
 
 extern "C" {
-extern cJoystick D_0055A300;
+extern cJoystick nDevices_mJoystick;
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern signed char g_LoadoutPending;
 extern Player* g_LocalPlayer;
 extern void* g_Hud;
 extern Fader* g_Fader;
-extern char g_Game[];
-extern XLibT g_Video;
+extern char gGameSystem[];
+extern XLibT gXLib;
 extern Opts* g_OptionsRecord;
 extern long g_TickCounter64;
 extern int g_TimerAccum;
@@ -65,18 +65,18 @@ extern unsigned char D_0048A020;
 extern int D_0048A028;
 extern int D_005383D4;
 extern int D_005383C0;
-extern const float D_004C1FC8[];
+extern const float cGameOptions_kMaxGammaValue[];
 extern unsigned char D_004EE480;
 extern int D_004EE470;
 extern U64 D_004EE478;
 extern unsigned char D_004EE488;
 extern unsigned char D_004EE490;
 extern unsigned char D_005721B8;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern unsigned char D_005723B0;
 extern unsigned char D_005723B8;
 extern int D_005723F0;
-extern unsigned char D_00572400;
+extern unsigned char cDME_m_bPlayGame;
 extern int D_00533CA0;
 extern char D_00533CB0[];
 extern char D_004FFB8C[];
@@ -85,14 +85,14 @@ extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern tRECT D_00539170;
-extern char D_004F2CC0[];
-extern char D_005436B0[];
+extern char cGameSound_mSystemName[];
+extern char nMSGLIB_cNextFrameMsg_mName[];
 extern char D_004F5380[];
-extern char D_00555070[];
-extern U64 D_004BC1B0;
+extern char gScriptInterpreter[];
+extern U64 XLib_alphaBlendModes;
 extern U64 D_005392D8;
-extern char D_004D97F0[];
-extern char D_004D9160[];
+extern char nMSGGAME_cPauseMusicMsg_vtable[];
+extern char nMSGLIB_cNextFrameMsg_vtable[];
 extern char D_004DADD0[];
 extern char D_0049C458[], D_0049C460[], D_0049C468[], D_0049C470[], D_0049C488[], D_0049C490[], D_0049C4A8[];
 extern char D_0049C4B8[], D_0049C4C8[], D_0049C4D8[], D_0049C4E8[];
@@ -228,9 +228,9 @@ static inline int DivTime(void)
 static inline U64 GetTicks(void) { return g_TickCounter64 + (unsigned int)(int)((float)(unsigned int)(*(volatile int*)0x10000800 + g_TimerAccum) / 5.76f); }
 static inline void InitVideo(cMachine* self, int flags, int a, int b, int c)
 {
-    XLib_Init(&g_Video, self->mScrResX, self->mScrResY, 0x20, a, flags, b, c);
+    XLib_Init(&gXLib, self->mScrResX, self->mScrResY, 0x20, a, flags, b, c);
 }
-static inline void SetFontScale(void) { D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * g_OptionsRecord->scale); }
+static inline void SetFontScale(void) { D_005383C0 = (unsigned char)(int)(cGameOptions_kMaxGammaValue[0] * g_OptionsRecord->scale); }
 
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 struct MsgB {
@@ -240,32 +240,32 @@ struct MsgB {
     __declspec(weak) __declspec(MSG_DTOR) ~MsgB() { cMessage_dtor((Msg*)this, 0); }
 };
 struct cGameSoundMsg : MsgB {
-    cGameSoundMsg() : MsgB(D_005436B0) { vt = D_004D9160; }
-    __declspec(weak) __declspec(MSG_DTOR) ~cGameSoundMsg() { vt = D_004D9160; }
+    cGameSoundMsg() : MsgB(nMSGLIB_cNextFrameMsg_mName) { vt = nMSGLIB_cNextFrameMsg_vtable; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cGameSoundMsg() { vt = nMSGLIB_cNextFrameMsg_vtable; }
 };
 struct cPauseMusicMsg : MsgB {
     cPauseMusicMsg() {}
-    __declspec(weak) __declspec(MSG_DTOR) ~cPauseMusicMsg() { vt = D_004D97F0; }
+    __declspec(weak) __declspec(MSG_DTOR) ~cPauseMusicMsg() { vt = nMSGGAME_cPauseMusicMsg_vtable; }
 };
 struct cStartLevelMsg : MsgB {
     cStartLevelMsg() : MsgB(D_004F5380) { vt = D_004DADD0; }
     __declspec(weak) __declspec(MSG_DTOR) ~cStartLevelMsg() { vt = D_004DADD0; }
 };
 
-static inline void ResetViewportA(void) { int i = D_00538C60; const tRECT& r = D_00539170; int j = i; Viewport* v = &g_Video.vp[j]; v->win = r; v->isOnScreen = 1; v->isDirty = 1; }
+static inline void ResetViewportA(void) { int i = D_00538C60; const tRECT& r = D_00539170; int j = i; Viewport* v = &gXLib.vp[j]; v->win = r; v->isOnScreen = 1; v->isDirty = 1; }
 static inline void ResetViewport(void)
 {
-    const tRECT& r = D_00539170; Viewport* v = &g_Video.vp[D_00538C60]; v->win = r;
+    const tRECT& r = D_00539170; Viewport* v = &gXLib.vp[D_00538C60]; v->win = r;
     v->isOnScreen = 1;
     v->isDirty = 1;
 }
 static inline bool TestAndClear(unsigned char& f) { if (f) { f = 0; return true; } return false; }
-static inline unsigned char B3() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline unsigned short B4() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline int B5() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline unsigned char B6() { return g_IsMultiplayer ? D_005721C0 : 1; }
-static inline bool B1() { if (g_IsMultiplayer) return D_005721C0; return true; }
-static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }
+static inline unsigned char B3() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline unsigned short B4() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline int B5() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline unsigned char B6() { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
+static inline bool B1() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return true; }
+static inline bool B2() { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : true; }
 static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }
 static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
 static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
@@ -288,7 +288,7 @@ extern "C" int cMachine_NextFrame(cMachine* self)
     int currentTime;
     int step;
 
-    cJoystick_Poll(&D_0055A300);
+    cJoystick_Poll(&nDevices_mJoystick);
     nGobjManager_PurgeRemovals();
     currentTime = DivTime();
     if (D_0048A018 == -1) D_0048A018 = currentTime;
@@ -301,9 +301,9 @@ extern "C" int cMachine_NextFrame(cMachine* self)
     {
         int streamProcessCnt = cFileStreamMan_Process(GetFileStreamMan());
         if (streamProcessCnt > 40) {
-            QueueMessage_cMessageR_cSystemP_int(cPauseMusicMsg_ctor2(&cPauseMusicMsg(), 1), g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(cPauseMusicMsg_ctor2(&cPauseMusicMsg(), 1), gGameSystem, 1);
         } else if (streamProcessCnt == 0) {
-            QueueMessage_cMessageR_cSystemP_int(cPauseMusicMsg_ctor2(&cPauseMusicMsg(), 0), g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(cPauseMusicMsg_ctor2(&cPauseMusicMsg(), 0), gGameSystem, 1);
         }
     }
     if (STATE == 1) {
@@ -318,21 +318,21 @@ extern "C" int cMachine_NextFrame(cMachine* self)
         } else {
             func_002C7C40(D_0049C458, 3000);
         }
-        cGameSystem_InitFrontEnd(g_Game);
+        cGameSystem_InitFrontEnd(gGameSystem);
         SetGameState(2);
     }
     if (STATE == 2) {
-        cGameSystem_UpdateFrontEnd(g_Game);
-        if (!cGameSystem_FrontEndRunning(g_Game)) {
-            Renderer_Teardown(&g_Video);
+        cGameSystem_UpdateFrontEnd(gGameSystem);
+        if (!cGameSystem_FrontEndRunning(gGameSystem)) {
+            Renderer_Teardown(&gXLib);
             SetGameState(11);
         }
     }
     if (STATE == 3) {
-        cGameSystem_ShutdownFrontEnd(g_Game);
+        cGameSystem_ShutdownFrontEnd(gGameSystem);
         if (D_004FFC04->done) {
             if (D_004FFC04->multi) {
-                g_IsMultiplayer = 1;
+                cDME_m_bIsMultiplayer = 1;
                 if (D_004FFC04->x32 && !D_004FFC04->x33) {
                     D_0048A008 = 1;
                     SetGameState(5);
@@ -342,7 +342,7 @@ extern "C" int cMachine_NextFrame(cMachine* self)
             } else {
                 if (D_004FFC04->x34) SetGameState(14);
                 else SetGameState(11);
-                g_IsMultiplayer = 0;
+                cDME_m_bIsMultiplayer = 0;
                 D_005721B8 = 0;
             }
         }
@@ -372,24 +372,24 @@ extern "C" int cMachine_NextFrame(cMachine* self)
             SetFontScale();
             cMachine_InitFonts(self);
             {
-                cJoystick& js = D_0055A300;
+                cJoystick& js = nDevices_mJoystick;
                 D_004EE480 = (js.buttons & 0x40) == 0;
             }
-            cGameSystem_PlayMovie_void(g_Game);
+            cGameSystem_PlayMovie_void(gGameSystem);
             SetGameState(13);
         }
     }
     if (STATE == 13) {
         if (D_004FFC00) {
-            cJoystick& js = D_0055A300;
+            cJoystick& js = nDevices_mJoystick;
             if (!D_004EE480) {
                 D_004EE480 = (js.buttons & 0x40) == 0;
             } else if (js.buttons & 0x40) {
-                cGameSystem_EndMovie(g_Game);
+                cGameSystem_EndMovie(gGameSystem);
                 cJoystick_Debounce(&js);
             }
         }
-        cGameSystem_UpdateMovie(g_Game);
+        cGameSystem_UpdateMovie(gGameSystem);
         if (!D_004FFC00) {
             switch ((unsigned char)g_PrevGameState - 7) { /* states 7..12 */
             case 0:
@@ -410,16 +410,16 @@ extern "C" int cMachine_NextFrame(cMachine* self)
                 SetGameState(14);
                 break;
             }
-            Renderer_Teardown(&g_Video);
+            Renderer_Teardown(&gXLib);
         }
     }
     if (STATE == 14) {
         App_BindIopRpc(self);
         cHogList_CloseAll(D_004FFB8C);
-        Renderer_Teardown(&g_Video);
+        Renderer_Teardown(&gXLib);
         InitVideo(self, self->mVideoMode, 0x10, 0x157C, -1);
         D_005383D4 = self->mFrameRateCap;
-        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }
+        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(cGameOptions_kMaxGammaValue[0] * o->scale); }
         cMachine_InitFonts(self);
         cMachine_NetInit(GetMachine());
         SetGameState(18);
@@ -437,8 +437,8 @@ extern "C" int cMachine_NextFrame(cMachine* self)
                     D_004EE470 = 0;
                     g_LoadoutPending = 1;
                     D_004EE478 = 0;
-                    cJoystick_Poll(&D_0055A300);
-                    if (g_IsMultiplayer) {
+                    cJoystick_Poll(&nDevices_mJoystick);
+                    if (cDME_m_bIsMultiplayer) {
                         gui = GuiManager_OpenGui(Gui_Manager(), D_0049C470, D_0049C488);
                     } else {
                         gui = GuiManager_OpenGui(Gui_Manager(), D_0049C490, D_0049C4A8);
@@ -448,7 +448,7 @@ extern "C" int cMachine_NextFrame(cMachine* self)
             } else if ((unsigned char)g_LoadoutPending == 1) {
                 U64 time;
                 float fstep;
-                XLib_NextFrame(&g_Video);
+                XLib_NextFrame(&gXLib);
                 ResetViewportA();
                 time = GetTicks();
                 fstep = _f_ulltof(time - D_004EE478) / 100000.0f;
@@ -459,12 +459,12 @@ extern "C" int cMachine_NextFrame(cMachine* self)
                 GuiCanvas_ProcessInput_void(Gui_Canvas());
                 Gui_Canvas()->NextFrame(fstep);
                 {
-                    void* gameSound = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+                    void* gameSound = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
                     QueueMessage_cMessageR_cSystemP_int((Msg*)&cGameSoundMsg(), gameSound, 1);
                 }
-                if (g_IsMultiplayer) {
+                if (cDME_m_bIsMultiplayer) {
                     cHeadSet_NextFrame(0);
-                    if (D_00572400) {
+                    if (cDME_m_bPlayGame) {
                         void* gui;
                         g_LoadoutPending = 0;
                         gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C470);
@@ -501,12 +501,12 @@ extern "C" int cMachine_NextFrame(cMachine* self)
                 cScene* scene = cSceneManager_GetSceneBelongingTo(GetSceneManager(), m);
                 if (nActivation_IsActivationLoaded(scene->activation)) {
                     cHud_LoadScopes(g_Hud);
-                    cJoystick_Debounce(&D_0055A300);
+                    cJoystick_Debounce(&nDevices_mJoystick);
                     SetGameState(15);
-                    QueueMessage_cMessageR_cSystemP_int((Msg*)&cStartLevelMsg(), g_Game, 1);
+                    QueueMessage_cMessageR_cSystemP_int((Msg*)&cStartLevelMsg(), gGameSystem, 1);
                     cScreenFader_StartFade(g_Fader, 2.0f, 1);
-                    cScriptInterpreter_StartLevel(D_00555070);
-                    Game_ClearOtherAgentsB70(g_Game);
+                    cScriptInterpreter_StartLevel(gScriptInterpreter);
+                    Game_ClearOtherAgentsB70(gGameSystem);
                     cBackpack_SaveCratesInfo();
                 }
             }
@@ -546,37 +546,37 @@ extern "C" int cMachine_NextFrame(cMachine* self)
             int n = D_005723F0;
             if (D_0048A028 - 1 == n) {
                 cMachine_DestroyNetworkLobbyScreen(self);
-                Renderer_Teardown(&g_Video);
+                Renderer_Teardown(&gXLib);
                 SetGameState(9);
             }
         }
     }
     {
         if (STATE == 15 || STATE == 19) {
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 cNetObj_NextFrame();
                 if (STATE != 19 && ((int(*)())cDME_Quit)()) QuitBoxB();
                 if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(D_004FFC04, 0);
             }
-            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived(g_Game)) SetGameState(20);
-            XLib_NextFrame(&g_Video);
+            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived(gGameSystem)) SetGameState(20);
+            XLib_NextFrame(&gXLib);
             ResetViewport();
             DequeueMessages();
             nGobjManager_PurgeRemovals();
-            QueueMessage_cMessageR_cSystemP_int((Msg*)&cGameSoundMsg(), g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&cGameSoundMsg(), gGameSystem, 1);
             g_TimerAccum += *(volatile int*)0x10000800;
             *(volatile int*)0x10000800 = 0;
-            cGameSystem_Render(g_Game);
-            D_005392D8 = D_004BC1B0;
+            cGameSystem_Render(gGameSystem);
+            D_005392D8 = XLib_alphaBlendModes;
             {
-                Viewport* v = &g_Video.vp[D_00538C60];
+                Viewport* v = &gXLib.vp[D_00538C60];
                 v->ominz = 0;
                 v->omaxz = 1.0f;
                 v->isDirty = 1;
                 v->isOrtho = 1;
             }
             {
-                void* m = &g_Video.view[D_00538C64];
+                void* m = &gXLib.view[D_00538C64];
                 __int128 t;
                 __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $0; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $0; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory");
                 D_00538C68 = 1;
@@ -589,10 +589,10 @@ extern "C" int cMachine_NextFrame(cMachine* self)
         EOLFlags* eolFlags;
         cConsole_Deactivate(self->mConsole);
         cMachine_UnloadLoadingScreen(self);
-        cGameSystem_Reset(g_Game);
+        cGameSystem_Reset(gGameSystem);
         DELETE_DELAYS();
         cHogList_CloseAll(D_004FFB8C);
-        Renderer_Teardown(&g_Video);
+        Renderer_Teardown(&gXLib);
         cMemMan_ReleaseBin(1);
         D_00533CA0 = 0;
         cMemMan_ReleaseBin(3);

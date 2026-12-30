@@ -60,7 +60,7 @@ void _dispRefImageField(Mpeg93D8 *m, Pic93D8 *top, Pic93D8 *bot)
 
 /* merge_units: begin func_00109590 */
 /* libmpeg: motion-compensation reference fetch (the tag-building tail of _motionComp0 in the SDK 2.2 mpc.c,
-   split into its own function in this SDK). Builds the SPR-to DMA chain in uncached D_004E1E00 and kicks ch.9.
+   split into its own function in this SDK). Builds the SPR-to DMA chain in uncached _sprtagdata_33 and kicks ch.9.
    i is pinned to t3: the source order otherwise gives tag t3 / i t2 (global-alloc priority). */
 typedef struct MCRec {
     int refBuf;
@@ -78,7 +78,7 @@ typedef struct Mpeg9590 {
     int cur;
 } Mpeg9590;
 
-extern char D_004E1E00[];
+extern char _sprtagdata_33[];
 extern int DIntr(void);
 extern void EIntr(void);
 
@@ -94,7 +94,7 @@ void dmaRefImage(Mpeg9590 *mp)
     register int i asm("$11");
     int s;
 
-    tag = (long *)(((unsigned int)D_004E1E00 & 0x0FFFFFFF) | 0x20000000);
+    tag = (long *)(((unsigned int)_sprtagdata_33 & 0x0FFFFFFF) | 0x20000000);
     cnt = mp->rec[mp->cur].count;
     for (i = 0; i < cnt; i++) {
         int id;
@@ -108,7 +108,7 @@ void dmaRefImage(Mpeg9590 *mp)
     s = DIntr();
     asm volatile("sync");
     *D9_SADR = mp->rec[mp->cur].refBuf;
-    *D9_TADR = (unsigned int)D_004E1E00;
+    *D9_TADR = (unsigned int)_sprtagdata_33;
     *D9_QWC = 0;
     *D9_CHCR = 0x105;
     if (s) EIntr();

@@ -37,7 +37,7 @@ extern "C" void std_vector_imp_cBone_insert(SkelVec* v, SkelNode* pos, unsigned 
     if (n == 0)
         return;
     if (n > 0x34F72 || v->count > 0x34F72 - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BCD10);
+        Libc_Fprintf(_impure_ptr->stream, D_004BCD10);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

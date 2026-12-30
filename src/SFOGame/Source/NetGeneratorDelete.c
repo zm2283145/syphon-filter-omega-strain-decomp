@@ -12,7 +12,7 @@
 extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004DFD80[];
-extern char D_004DE260[];
+extern char nMSGGAME_cNetGeneratorDeleteMsg_vtable[];
 }
 union V4_E100 { struct { float x, y, z, w; } f; struct { char c[16]; } s; };
 struct Msg2530 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; V4_E100 v; };
@@ -34,7 +34,7 @@ extern "C" Msg2530* cNetGeneratorDeleteMsg_Clone(Msg2530* src)
         p->f = src->f;
         p->g = src->g;
         p->h = src->h;
-        p->vtable = D_004DE260;
+        p->vtable = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
         p->v = src->v;
     }
     return p;
@@ -49,7 +49,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_0051F070;
+extern int nMSGGAME_cNetGeneratorDeleteMsg_m_uiMsgID;
 extern int cNetGeneratorDeleteMsg_GeneratorDeleteCallback(int a0, int a1, int a2, void* packet);
 /* Registers the generator delete net message fields and its receive callback. */
 unsigned char cNetGeneratorDeleteMsg_InitNet(void)
@@ -62,7 +62,7 @@ unsigned char cNetGeneratorDeleteMsg_InitNet(void)
     if (err == 0 && cMessage_RegisterFields(&L.file) && err == 0 &&
         NetMessageField(&L.file, &L.a, 4, 1) == 0 &&
         NetMessageField(&L.file, &L.b, 4, 1) == 0 &&
-        NetRegisterMessage(&D_0051F070, 2, cNetGeneratorDeleteMsg_GeneratorDeleteCallback) == 0)
+        NetRegisterMessage(&nMSGGAME_cNetGeneratorDeleteMsg_m_uiMsgID, 2, cNetGeneratorDeleteMsg_GeneratorDeleteCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -87,7 +87,7 @@ int cNetGeneratorDeleteMsg_Pack(Ev1790* e, int a1, int* type, int a3, int a4, un
         b->b = e->b;
         if (type) {
             r = 0x10;
-            *type = D_0051F070;
+            *type = nMSGGAME_cNetGeneratorDeleteMsg_m_uiMsgID;
         }
     }
     return r;
@@ -108,13 +108,13 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt2D1810* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D1810* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node2D1810** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node2D1810** out, void* in);
 extern Ent2D1810* std_tree_pair_int_value_compare_find_or_insert(void* map, int* key);
-extern char D_0051F068[];
-extern unsigned char D_005721D0;
+extern char nMSGGAME_cNetGeneratorDeleteMsg_m_Name[];
+extern unsigned char cDME_m_bNetSync;
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq2D1810(Node2D1810* a, Node2D1810* b) { return a == b; }
@@ -125,7 +125,7 @@ static inline int Eq2D1810(Node2D1810* a, Node2D1810* b) { return a == b; }
 extern "C" int cNetGeneratorDeleteMsg_GeneratorDeleteCallback(int a0, int a1, int a2, void* packet) {
     Arg2D1810* arg = (Arg2D1810*)packet;
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt2D1810 e;
         int k[1];
 Node2D1810* end[1];
@@ -134,9 +134,9 @@ Node2D1810* it[1];
 int tmp[1];
         Node2D1810* n;
         Arg2D1810* a = arg;
-        void* m = D_0055C7A0;
-        cMessage_ctor_cMessageNameR(&e, D_0051F068);
-        e.vt = D_004DE260;
+        void* m = cNetObj_m_MapOfNetObjs;
+        cMessage_ctor_cMessageNameR(&e, nMSGGAME_cNetGeneratorDeleteMsg_m_Name);
+        e.vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
         e.f2C = a->f8;
         e.f30 = a->fC;
         k[0] = a->id;
@@ -148,7 +148,7 @@ int tmp[1];
             k2[0] = a->id;
             QueueMessage_cMessageR_cSystemP_int_int(&e, std_tree_pair_int_value_compare_find_or_insert(m, k2)->b, 0, 0);
         }
-        e.vt = D_004DE260;
+        e.vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x10;

@@ -78,9 +78,9 @@ struct cHuman {
 };
 
 extern "C" {
-extern char D_00542B60[];
-extern char D_004DA930[];
-extern char D_004D9DE0[];
+extern char cSkaAnimEndedMessage_mName[];
+extern char cSkaAnimEndedMessage_vtable[];
+extern char cCBData_vtable[];
 extern char D_004DA870[];
 extern char D_0049D8D0[];
 extern float g_DefaultMotionTransition;
@@ -109,12 +109,12 @@ void nCallback_SetCallback(void* p);
 static inline void MsgInit(cMsg* m0)
 {
     cMsg* m = m0;
-    cMessage_ctor_cMessageNameR(m, D_00542B60);
-    m->vtable = D_004DA930;
+    cMessage_ctor_cMessageNameR(m, cSkaAnimEndedMessage_mName);
+    m->vtable = cSkaAnimEndedMessage_vtable;
     m->f24 = 0; m->b28 = 0; m->f2C = 0; m->b30 = 0; m->f34 = 0;
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
-struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = D_004DA930; cMessage_dtor(this, 0); } };
+struct cMsgT : cMsg { cMsgT() { MsgInit(this); } __declspec(weak) __declspec(DROPDTOR) ~cMsgT() { vtable = cSkaAnimEndedMessage_vtable; cMessage_dtor(this, 0); } };
 static inline cMsg* MP(const cMsgT& m) { return (cMsg*)&m; }
 static inline void AddR(void* s, int id, int mode, cCrossFade* cf, void* pg, cMsg* m1, cMsg* m2, cAnimCheckpoints* x, float f0, float f1) { cSkaRequestStream_AddRequest(s, id, mode, cf, pg, m1, m2, x, f0, f1); }
 static inline float Inv(float t) { return t != 0.0f ? 1.0f / t : 3.4028235e38f; }
@@ -226,7 +226,7 @@ extern "C" void cHuman_Land(cHuman* self, unsigned char playLandAnimation)
         callback = (cTimeCb*)cMemMan_Allocate(0, 0x14, D_0049D8D0, 0x2433);
     }
     if (callback) {
-        callback->vt = D_004D9DE0;
+        callback->vt = cCBData_vtable;
         callback->b4 = 1;
         callback->duration = callbackWaitDuration;
         callback->b5 = 0;

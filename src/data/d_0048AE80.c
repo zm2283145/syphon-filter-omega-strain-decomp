@@ -35,7 +35,7 @@ int D_0048AF08[2] = { 0x1, 0 };
 
 int D_0048AF10[2] = { 0xc, 0 };
 
-float D_0048AF18[2] = { 3.0f, 0.0f };
+float backpack_PackFadeTime[2] = { 3.0f, 0.0f };
 
 float D_0048AF20[2] = { 3.0f, 0.0f };
 

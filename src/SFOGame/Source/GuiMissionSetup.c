@@ -15,14 +15,14 @@
 extern "C" { char D_004AAF38[] = "guiWidget.hh"; }
 #if REGION_PAL
 extern "C" char D_pal_004B2308[]; /* "guiWidget.hh" */
-DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_pal_004B2308, GuiWidget_ctor, D_004DD6B0,
+DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_pal_004B2308, GuiWidget_ctor, GuiOnlineOfflineSelect_vtable,
                            (GN_B(0x5C, 0), GN_B(0x5D, 0), GN_W(0x58, 0), GN_W(0x48, 0), GN_W(0x4C, 0), GN_W(0x50, 0), GN_W(0x54, 0)))
 #elif REGION_KOR
-DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_004AAF38, GuiWidget_ctor, D_004DD6B0,
+DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x60, D_004AAF38, GuiWidget_ctor, GuiOnlineOfflineSelect_vtable,
                            GN_B(0x5C, 0); GN_B(0x5D, 0); GN_B(0x5E, 0); GN_B(0x5F, 0); GN_W(0x58, 0);
                            GN_W(0x48, 0); GN_W(0x4C, 0); GN_W(0x50, 0); GN_W(0x54, 0))
 #else
-DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x4C, D_004AAF38, GuiWidget_ctor, D_004DD6B0,
+DEFINE_GUARDED_NEW_VT_INIT(GuiOnlineOfflineSelect_Create, 0x4C, D_004AAF38, GuiWidget_ctor, GuiOnlineOfflineSelect_vtable,
                            GN_B(0x48, 0))
 #endif
 static inline void merge_flush_GuiOnlineOfflineSelect_2A0C30(void) {} /* merge_units */
@@ -139,7 +139,7 @@ static inline void merge_flush_func_002A0D90(void) {} /* merge_units */
 int cGameSystem_GetAgentData(char *, int, int, signed char);               
 int cAgentData_UnlockZeus(int, int, int, int);                    
 const unsigned int g_OnlineMissionTable[12] = { 0x0, 0x1, 0x2, 0x4, 0x5, 0x8, 0xC, 0xD, 0x10, 0x0, 0x0, 0x0 };
-extern char g_Game[];
+extern char gGameSystem[];
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
 struct Ui_002A0F60 { char pad[0x32]; unsigned char b32; char pad33[0x248 - 0x33]; int f248; char pad24C[8]; int f254;
@@ -148,9 +148,9 @@ struct Ui_002A0F60 { char pad[0x32]; unsigned char b32; char pad33[0x248 - 0x33]
 #endif
 };
 extern struct Ui_002A0F60* D_004FFC04;
-extern unsigned char D_005064A8;
-extern int D_005064B0;
-extern char* D_005064B8;
+extern unsigned char GuiMissionSetup_mConnectRecievedCallback;
+extern int GuiMissionSetup_mConnectParam1;
+extern char* GuiMissionSetup_mConnectParam2;
 
 void GuiMissionSetup_SuccessLobbyConnect(void* self) {
     int temp_s0;
@@ -163,11 +163,11 @@ void GuiMissionSetup_SuccessLobbyConnect(void* self) {
     F_(D_004FFC04, 0x33, signed char) = 1;
     temp_s0 = F_(D_004FFC04, 0x248, int);
     if (temp_s0 != -1) {
-        cAgentData_UnlockZeus(cGameSystem_GetAgentData(g_Game, -1, 3, temp_a3), F_(&(*(char*)g_OnlineMissionTable), (temp_s0 * 4), int) + 1, 6, 1);
+        cAgentData_UnlockZeus(cGameSystem_GetAgentData(gGameSystem, -1, 3, temp_a3), F_(&(*(char*)g_OnlineMissionTable), (temp_s0 * 4), int) + 1, 6, 1);
     }
-    D_005064A8 = 0;
-    D_005064B0 = 0;
-    D_005064B8 = 0;
+    GuiMissionSetup_mConnectRecievedCallback = 0;
+    GuiMissionSetup_mConnectParam1 = 0;
+    GuiMissionSetup_mConnectParam2 = 0;
 }
 static inline void merge_flush_func_002A0DC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -183,15 +183,15 @@ extern void* D_004FFC04;
 
 extern char D_004AAFF0[];
 #if 0 /* merge_units */
-extern char* D_005064B8;
+extern char* GuiMissionSetup_mConnectParam2;
 #endif /* merge_units */
-#define D_005064B8 (*(char **)&D_005064B8) /* merge_units */
+#define GuiMissionSetup_mConnectParam2 (*(char **)&GuiMissionSetup_mConnectParam2) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern unsigned char D_005064A8;
+extern unsigned char GuiMissionSetup_mConnectRecievedCallback;
 #endif /* merge_units */
-#define D_005064A8 (*(unsigned char*)&D_005064A8) /* merge_units */
+#define GuiMissionSetup_mConnectRecievedCallback (*(unsigned char*)&GuiMissionSetup_mConnectRecievedCallback) /* merge_units */
 
 
 extern char* GuiLobbyScreen_GetLobbyString(void* self, int id, int a, int b, int c, int d);
@@ -209,16 +209,16 @@ void GuiMissionSetup_FailedLobbyConnect(void* self, int builtin)
         cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, GuiLobbyScreen_GetLobbyString(self, 0x59, 0, 0, 0, 0), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     } else {
         g = D_004FFC04;
-        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(D_005064B8), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
+        cGameFrontEnd_PushMessageBox(g, 2, D_004AAFF0, nGlobalization_GetString_charP(GuiMissionSetup_mConnectParam2), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
     }
-    if (Nz2A0E80(D_005064B0) == 1) Net_CleanupGame();
-    D_005064A8 = 0;
-    D_005064B0 = 0;
-    D_005064B8 = 0;
+    if (Nz2A0E80(GuiMissionSetup_mConnectParam1) == 1) Net_CleanupGame();
+    GuiMissionSetup_mConnectRecievedCallback = 0;
+    GuiMissionSetup_mConnectParam1 = 0;
+    GuiMissionSetup_mConnectParam2 = 0;
 }
 #undef D_004FFC04 /* merge_units */
-#undef D_005064B8 /* merge_units */
-#undef D_005064A8 /* merge_units */
+#undef GuiMissionSetup_mConnectParam2 /* merge_units */
+#undef GuiMissionSetup_mConnectRecievedCallback /* merge_units */
 static inline void merge_flush_func_002A0E80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A0E80 */
@@ -233,10 +233,10 @@ struct S_002A0F60 { char pad[0xF4]; P_002A0F60* pF4; };
 extern "C" {
 extern Ui_002A0F60* D_004FFC04;
 extern char D_004AAFF0[];
-extern char g_Game[];
-extern unsigned char D_005064A8;
-extern int D_005064B0;
-extern char* D_005064B8;
+extern char gGameSystem[];
+extern unsigned char GuiMissionSetup_mConnectRecievedCallback;
+extern int GuiMissionSetup_mConnectParam1;
+extern char* GuiMissionSetup_mConnectParam2;
 void Game_ClearOtherAgentsB70(void* p);
 void* cDME_GetLobby(void);
 char* GuiLobbyScreen_GetLobbyString(void* self, int a, int b, int c, int d, int e);
@@ -259,7 +259,7 @@ unsigned long long cTimer_GetMillisecondTime(void);
 static inline bool Nz_002A0F60(int v) { return v != 0; }
 extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
 {
-    Game_ClearOtherAgentsB70(g_Game);
+    Game_ClearOtherAgentsB70(gGameSystem);
     D_004FFC04->f254 = self->pF4->f40;
     if (!D_004FFC04->b32) {
         void* g = cDME_GetLobby();
@@ -274,9 +274,9 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
 #endif
             GetMachine();
             cMachine_InitDME();
-            D_005064A8 = 0;
-            D_005064B0 = 0;
-            D_005064B8 = 0;
+            GuiMissionSetup_mConnectRecievedCallback = 0;
+            GuiMissionSetup_mConnectParam1 = 0;
+            GuiMissionSetup_mConnectParam2 = 0;
             res = SFOLobby_CreateGame(g, k, self->pF4->f40, self->pF4->b45);
 #if REGION_PAL || REGION_KOR
             D_004FFC04->b2EE = 1;
@@ -290,7 +290,7 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
 #if REGION_PAL || REGION_KOR
             {
                 int deadline = cTimer_GetMillisecondTime() + 30000;
-                while (Nz_002A0F60(D_005064A8) ^ 1) {
+                while (Nz_002A0F60(GuiMissionSetup_mConnectRecievedCallback) ^ 1) {
                     cGameFrontEnd_LobbyCallback(0, 0);
                     SFOLobby_Intel(g);
                     if (deadline < cTimer_GetMillisecondTime()) {
@@ -301,13 +301,13 @@ extern "C" void GuiMissionSetup_CreateMission(S_002A0F60* self)
                 }
             }
 #else
-            while (Nz_002A0F60(D_005064A8) ^ 1) {
+            while (Nz_002A0F60(GuiMissionSetup_mConnectRecievedCallback) ^ 1) {
                 cGameFrontEnd_LobbyCallback(0, 0);
                 SFOLobby_Intel(g);
             }
 #endif
             {
-                bool r = Nz_002A0F60(D_005064B0);
+                bool r = Nz_002A0F60(GuiMissionSetup_mConnectParam1);
                 if (r == 1 && (unsigned char)res == 1) {
                     GuiMissionSetup_SuccessLobbyConnect(self);
                     cGameFrontEnd_PopMessageBox(D_004FFC04, h);
@@ -363,9 +363,9 @@ extern G_2A1140* D_004FFC04;
 #define D_004FFC04 (*(G_2A1140 **)&D_004FFC04) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_005064B8;
+extern int GuiMissionSetup_mConnectParam2;
 #endif /* merge_units */
-#define D_005064B8 (*(int*)&D_005064B8) /* merge_units */
+#define GuiMissionSetup_mConnectParam2 (*(int*)&GuiMissionSetup_mConnectParam2) /* merge_units */
 
 
 int GuiMissionSetup_onMessage(Obj_2A1140* self, Ctl_2A1140* ctl, unsigned int msg, int code, int param)
@@ -394,9 +394,9 @@ int GuiMissionSetup_onMessage(Obj_2A1140* self, Ctl_2A1140* ctl, unsigned int ms
         return 1;
     }
     if (m == 30 && D_004FFC04->unk32 == 0) {
-        D_005064B0 = code;
-        D_005064B8 = param;
-        D_005064A8 = 1;
+        GuiMissionSetup_mConnectParam1 = code;
+        GuiMissionSetup_mConnectParam2 = param;
+        GuiMissionSetup_mConnectRecievedCallback = 1;
         return 1;
     }
     return GuiLobbyScreen_onMessage(self, ctl, msg, code, param);
@@ -406,7 +406,7 @@ int GuiMissionSetup_onMessage(Obj_2A1140* self, Ctl_2A1140* ctl, unsigned int ms
 #undef GuiMissionSetup_CycleNumAgents /* merge_units */
 #undef GuiMissionSetup_CycleJoinFilter /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef D_005064B8 /* merge_units */
+#undef GuiMissionSetup_mConnectParam2 /* merge_units */
 static inline void merge_flush_func_002A1140(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A1140 */
@@ -705,9 +705,9 @@ extern char* D_004FFC04;
 extern struct Ui_002A0F60* D_004FFC04;
 #define D_004FFC04 (*(char **)&D_004FFC04) /* merge_units */
 
-extern unsigned char D_005064A8;
-extern int D_005064B0;
-extern char* D_005064B8;
+extern unsigned char GuiMissionSetup_mConnectRecievedCallback;
+extern int GuiMissionSetup_mConnectParam1;
+extern char* GuiMissionSetup_mConnectParam2;
 void cGameFrontEnd_LobbyCallback(int a, int b);
 Obj_002A1780* GuiWidget_FindChild_charP(Self_002A1780* self, const char* name);
 #if 0 /* merge_units */
@@ -779,9 +779,9 @@ extern "C" void GuiMissionSetup_Activate(Self_002A1780* self)
             }
         }
     }
-    D_005064A8 = 0;
-    D_005064B0 = 0;
-    D_005064B8 = 0;
+    GuiMissionSetup_mConnectRecievedCallback = 0;
+    GuiMissionSetup_mConnectParam1 = 0;
+    GuiMissionSetup_mConnectParam2 = 0;
     self->b80 = 1;
 }
 #undef D_004FFC04 /* merge_units */

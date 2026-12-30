@@ -23,7 +23,7 @@ static inline void merge_flush_func_00189E80(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNotifyCheckpointMsg_dtor, D_004DB8B0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNotifyCheckpointMsg_dtor, cNotifyCheckpointMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00189EE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00189EE0 */
@@ -177,20 +177,20 @@ extern "C" {
 extern "C" void Event_PackHeader();
 extern "C" void cMessage_getSOBJClassId();
 extern "C" void cSkaAnimEndedMessage_Clone();
-extern void * const D_004DA930[];
+extern void * const cSkaAnimEndedMessage_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* cSkaAnimEndedMessage_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004DA930));
+        self->vtable = ((char*)((char*)cSkaAnimEndedMessage_vtable));
         cMessage_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DA930[8] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimEndedMessage_dtor, (void*)cSkaAnimEndedMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cSkaAnimEndedMessage_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSkaAnimEndedMessage_dtor, (void*)cSkaAnimEndedMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_0018A260(void) {} /* merge_units */
@@ -213,7 +213,7 @@ static inline void merge_flush_func_0018A260(void) {} /* merge_units */
 
 
 
-extern char D_00542B60[];   /* AnimEvent message type */
+extern char cSkaAnimEndedMessage_mName[];   /* AnimEvent message type */
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
 
 float GetFloat9C_18A2C0(char* self) {
@@ -233,8 +233,8 @@ signed char cSkaRequestStream_AnimationPacket_GetInstruction(signed char* self) 
 }
 
 AnimEvent* cSkaAnimEndedMessage_ctor_void(AnimEvent* self) {
-    cMessage_ctor_cMessageNameR(&self->base, D_00542B60);
-    self->base.vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(&self->base, cSkaAnimEndedMessage_mName);
+    self->base.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk2C = 0;

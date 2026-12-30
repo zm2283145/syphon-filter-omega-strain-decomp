@@ -250,7 +250,7 @@ void SoftFloat_UnpackDouble(FLO_union_type *src, fp_number_type *dst)
 
 /* merge_units: begin func_0011BF48 */
 typedef long intfrac;
-extern fp_number_type D_00499270;
+extern fp_number_type __thenan_df;
 #define fp_isnan(x) ((x)->class == CLASS_QNAN || (x)->class == CLASS_SNAN)
 static __inline__ int fp_isinf(fp_number_type *x) { return x->class == CLASS_INFINITY; }
 static __inline__ int fp_iszero_0011BF48(fp_number_type *x) { return x->class == CLASS_ZERO; }
@@ -266,7 +266,7 @@ fp_number_type *_fpadd_parts(fp_number_type *a, fp_number_type *b, fp_number_typ
     if (fp_isnan(a)) return a;
     if (fp_isnan(b)) return b;
     if (fp_isinf(a)) {
-        if (fp_isinf(b) && a->sign != b->sign) return &D_00499270;
+        if (fp_isinf(b) && a->sign != b->sign) return &__thenan_df;
         return a;
     }
     if (fp_isinf(b)) return b;

@@ -7,7 +7,7 @@
 /* merge_units: begin libc_12AC70 */
 #include "types.h"
 
-extern char D_00489738[];
+extern char _impure_ptr[];
 #if 0 /* merge_units */
 extern int strtok_r(int, int, int);
 #endif /* merge_units */
@@ -17,7 +17,7 @@ char * strtok_r(); /* merge_units */
 int strtok(int a0, int a1) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return strtok_r(a0, a1, (tmp0 + 92));
 }
 /* merge_units: end libc_12AC70 */

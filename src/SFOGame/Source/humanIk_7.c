@@ -353,7 +353,7 @@ V* cVector_ctor_void(V*);
 void cMatrix_GetAxes(const cMatrix*, V*, V*, V*);
 V cQuaternion_opSub_2(const V*);
 void cMatrix_SetAxes(cMatrix*, const V*, const V*, const V*);
-extern cMatrix g_IdentityMatrix;
+extern cMatrix cMatrix_sUnitMatrix;
 }
 static inline void MtxToQuat(const cMatrix* m, V* out) {
     const cMatrix* mp = m;
@@ -621,11 +621,11 @@ static inline cMatrixC LookAt(const V& aimDir, const V& up)
     if (Math_Fabs(cVector_Dot(&n, &up)) < 0.9999985f) {
         cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &aimDir, &up);
     } else {
-        const V* z = cMatrix_GetZAxis_1D3AC0(&g_IdentityMatrix);
+        const V* z = cMatrix_GetZAxis_1D3AC0(&cMatrix_sUnitMatrix);
         if (Math_Fabs(cVector_Dot(&n, z)) < 0.9999985f) {
             cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, z);
         } else {
-            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&g_IdentityMatrix));
+            cMatrix_MakeLookAtMatrix_cVectorR_cVectorR(&m, &n, cMatrix_GetXAxis(&cMatrix_sUnitMatrix));
             V ax, ay, az;
             cVector_ctor_void(&ax);
             cVector_ctor_void(&ay);
@@ -935,7 +935,7 @@ extern cBoneIk_001D4EB0 D_004F40B0;
 #define D_004F40B0 (*(cBoneIk_001D4EB0*)&D_004F40B0) /* merge_units */
 
 extern cBoneIk_001D4EB0 D_004F41B0;
-extern cBoneIk_001D4EB0 UpperBodyNodeTable[];
+extern cBoneIk_001D4EB0 nHumanIk_cHumanIkRoutine_boneIkList[];
 #if 0 /* merge_units */
 cVector_001D4EB0* cVector_InverseTranslate(cVector_001D4EB0*, const cVector_001D4EB0*);
 #endif /* merge_units */
@@ -1132,7 +1132,7 @@ extern "C" unsigned char cHumanIkRoutine_CalculateRightWristTargetPos_SkelSpace(
             refBone = 0;
         }
         cBoneIk_001D4EB0& rWristIk = D_004F46B0;
-        cBoneIk_001D4EB0& refBoneIk = UpperBodyNodeTable[refBone];
+        cBoneIk_001D4EB0& refBoneIk = nHumanIk_cHumanIkRoutine_boneIkList[refBone];
         const cVector_001D4EB0& rWristPos_BaseIk = rWristIk.ikAnimPos;
         const cVector_001D4EB0& refBonePos_BaseIk = refBoneIk.ikAnimPos;
         const cQuaternion& refBoneRot_BaseIk = refBoneIk.ikAnimRot;

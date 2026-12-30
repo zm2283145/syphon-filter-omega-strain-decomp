@@ -31,7 +31,7 @@ static inline void merge_flush_func_003269D0(void) {} /* merge_units */
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 #define NMC_F(off) (*(float*)((char*)p + (off)) = *(float*)((char*)self + (off)))
 extern "C" { char D_004B86D0[] = "enableSuperJumpMsg.hh"; }
-DEFINE_NET_MSG_CLONE(cEnableSuperJumpMsg_Clone, 0x28, D_004B86D0, 0x23, D_004DE6F0, NMC_UB(0x24))
+DEFINE_NET_MSG_CLONE(cEnableSuperJumpMsg_Clone, 0x28, D_004B86D0, 0x23, cEnableSuperJumpMsg_vtable, NMC_UB(0x24))
 static inline void merge_flush_func_003269E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003269E0 */
@@ -39,9 +39,9 @@ static inline void merge_flush_func_003269E0(void) {} /* merge_units */
 /* merge_units: begin func_00326AF0 */
 #pragma push /* merge_units */
 typedef struct Msg00326AF0 { void* vtable; char pad4[0x18]; int flags; char pad20[4]; unsigned char enable; char pad25[0xB]; } Msg00326AF0;
-extern char D_0052AF10[];
-extern char D_004DE6F0[];
-extern char D_004DCF10[];
+extern char cEnableSuperJumpMsg_m_Name[];
+extern char cEnableSuperJumpMsg_vtable[];
+extern char cNetMsg_vtable[];
 extern void* cGOBJ_SOBJ_convert(int handle);
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg00326AF0* ev, void* desc);
@@ -64,12 +64,12 @@ int Script_EnableSuperJump_2(int* args)
     unsigned char enable;
     enable = args[1] != 0;
     obj = cGOBJ_SOBJ_convert(args[0]);
-    cMessage_ctor_cMessageNameR(&ev, D_0052AF10);
-    ev.vtable = D_004DE6F0;
+    cMessage_ctor_cMessageNameR(&ev, cEnableSuperJumpMsg_m_Name);
+    ev.vtable = cEnableSuperJumpMsg_vtable;
     ev.flags = 0x40;
     ev.enable = enable;
     QueueMessage_cMessageR_cSystemP_int(&ev, obj, 0);
-    ev.vtable = D_004DCF10;
+    ev.vtable = cNetMsg_vtable;
     cMessage_dtor(&ev, 0);
     return 0;
 }
@@ -124,12 +124,12 @@ extern void* cMessage_dtor(void* msg, short flags);
 int Script_EnableSuperJump(ScriptArgs1* args) {
     Msg msg;
     int target = cGOBJ_SOBJ_convert(args->target);
-    cMessage_ctor_cMessageNameR(&msg, D_0052AF10);
-    msg.vtable = D_004DE6F0;
+    cMessage_ctor_cMessageNameR(&msg, cEnableSuperJumpMsg_m_Name);
+    msg.vtable = cEnableSuperJumpMsg_vtable;
     msg.enable = 1;
     msg.size = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 0);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
     return 0;
 }
@@ -154,49 +154,49 @@ void* cMessage_dtor(void*, short);
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1))) /* merge_units */
                            
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004DE6F0;
+extern char cEnableSuperJumpMsg_vtable;
 #endif /* merge_units */
-#define D_004DE6F0 (*(char*)&D_004DE6F0) /* merge_units */
+#define cEnableSuperJumpMsg_vtable (*(char*)&cEnableSuperJumpMsg_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern signed char *D_005061D0;
+extern signed char *cNetMsg_sBuffPtr;
 #endif /* merge_units */
-extern char D_005061D0 []; /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+extern char cNetMsg_sBuffPtr []; /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_0052AF10;
+extern char cEnableSuperJumpMsg_m_Name;
 #endif /* merge_units */
-extern char D_0052AF10 []; /* merge_units */
-#define D_0052AF10 (*(char*)&D_0052AF10) /* merge_units */
+extern char cEnableSuperJumpMsg_m_Name []; /* merge_units */
+#define cEnableSuperJumpMsg_m_Name (*(char*)&cEnableSuperJumpMsg_m_Name) /* merge_units */
 
 
 void cEnableSuperJumpMsg_NetReceive(int arg0) {
     struct { char * f20[8]; signed char f40[4]; signed char f44[12]; } sl;
     signed char temp_v1;
 
-    cMessage_ctor_cMessageNameR(sl.f20, &D_0052AF10);
-    sl.f20[0] = &D_004DE6F0;
-    temp_v1 = *D_005061D0;
-    D_005061D0 += 1;
+    cMessage_ctor_cMessageNameR(sl.f20, &cEnableSuperJumpMsg_m_Name);
+    sl.f20[0] = &cEnableSuperJumpMsg_vtable;
+    temp_v1 = *cNetMsg_sBuffPtr;
+    cNetMsg_sBuffPtr += 1;
     sl.f44[0] = temp_v1 != 0;
     if (arg0 != 0) {
         sl.f40[0] = 1;
         QueueMessage_cMessageR_cSystemP_int(sl.f20, arg0, 1);
     }
-    sl.f20[0] = &D_004DCF10;
+    sl.f20[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f20, 0);
 }
 #undef cMessage_dtor /* merge_units */
-#undef D_004DCF10 /* merge_units */
-#undef D_004DE6F0 /* merge_units */
-#undef D_005061D0 /* merge_units */
-#undef D_0052AF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
+#undef cEnableSuperJumpMsg_vtable /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
+#undef cEnableSuperJumpMsg_m_Name /* merge_units */
 static inline void merge_flush_cEnableSuperJumpMsg_NetReceive(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cEnableSuperJumpMsg_NetReceive */
@@ -213,18 +213,18 @@ static inline void merge_flush_cEnableSuperJumpMsg_NetReceive(void) {} /* merge_
 
 /* Network stream cursor shared by message serializers. */
 #if 0 /* merge_units */
-extern unsigned char* D_005061D0;
+extern unsigned char* cNetMsg_sBuffPtr;
 #endif /* merge_units */
-#define D_005061D0 (*(unsigned char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(unsigned char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 
 /* Serialize: write the payload byte. */
 void cEnableSuperJumpMsg_Pack(EnableSuperJumpMsg* msg) {
-    *D_005061D0 = msg->enable;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg->enable;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_00326C90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00326C90 */
@@ -253,7 +253,7 @@ extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
-extern void * const D_004DE710[];
+extern void * const GuiSlideShow_vtable[];
 extern void* cFileMan_dtor(void* p, short f);
 extern void* String_Dtor(void* p, short f);
 extern void std_vector_deleter_Section_dtor(void* p, int f);
@@ -272,7 +272,7 @@ static inline void A326CC0(void* p) { if (p) B326CC0(p); }
 O326CC0* GuiSlideShow_dtor(O326CC0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004DE710);
+        self->vt = ((char*)GuiSlideShow_vtable);
         M326CC0_dtor(&self->m90);
         if (self->m78)
             String_Dtor(self->m78, 0);
@@ -285,7 +285,7 @@ O326CC0* GuiSlideShow_dtor(O326CC0* self, short del)
     }
     return self;
 }
-void * const D_004DE710[24] = { (void*)0x0, (void*)0x0, (void*)GuiSlideShow_dtor, (void*)GuiSlideShow_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiSlideShow_onWake, (void*)GuiSlideShow_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiSlideShow_onInput, (void*)GuiSlideShow_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiSlideShow_GetClassName, (void*)GuiSlideShow_IsClass, (void*)0x0 };
+void * const GuiSlideShow_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiSlideShow_dtor, (void*)GuiSlideShow_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiSlideShow_onWake, (void*)GuiSlideShow_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiSlideShow_onInput, (void*)GuiSlideShow_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiSlideShow_GetClassName, (void*)GuiSlideShow_IsClass, (void*)0x0 };
 static inline void merge_flush_func_00326CC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00326CC0 */

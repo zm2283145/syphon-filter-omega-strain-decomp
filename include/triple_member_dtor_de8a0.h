@@ -2,13 +2,13 @@
 #define TRIPLE_MEMBER_DTOR_DE8A0_H
 
 /*
- * Deleting destructor of the class with vtable D_004DE8A0 (one clone per
+ * Deleting destructor of the class with vtable GuiMissionLobbyScreen_vtable (one clone per
  * translation unit): member at +0x104 (String_Dtor), three members at
  * +0xE4/+0xC8/+0xAC (SFOLobbyList_dtor), base GuiLobbyScreen_dtor, then delete when
  * deleteFlag > 0. C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
-extern char D_004DE8A0[];
+extern char GuiMissionLobbyScreen_vtable[];
 void* String_Dtor(void* self, short flags);
 void* SFOLobbyList_dtor(void* self, short flags);
 void* GuiLobbyScreen_dtor(void* self, short flags);
@@ -24,7 +24,7 @@ struct TripleMemberObject {
                                         short deleteFlag)                     \
     {                                                                         \
         if (self) {                                                           \
-            self->vtable = D_004DE8A0;                                        \
+            self->vtable = GuiMissionLobbyScreen_vtable;                                        \
             char* m = (char*)self + 0x104;                                    \
             if (m)                                                            \
                 String_Dtor(m, 0);                                          \

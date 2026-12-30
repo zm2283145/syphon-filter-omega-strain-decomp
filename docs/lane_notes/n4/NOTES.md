@@ -68,12 +68,12 @@ t_*.c/py variant templates). Tools: N4/tools/gd.py (aligned diff, `-m` dumps sta
   `{ Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = ...o->scale; }` at the memman site, switch written on the
   offset `switch ((unsigned char)g_PrevGameState - 7)` with cases 0..5 (MW emits addiu instead of addi), MaxConnects test
   `int n = D_005723F0; if (D_0048A028 - 1 == n)`, constants from inlines with two returns (`unsigned short R1()` for the
-  reset id, `unsigned char B3()` for `g_IsMultiplayer ? D_005721C0 : 1`) give retail's daddiu, per-site quit-box inlines
+  reset id, `unsigned char B3()` for `cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1`) give retail's daddiu, per-site quit-box inlines
   (site 2 decl order title,resetID,fe,msg; site 1 title,resetID,msg,fe), first viewport reset with the index read into a local.
 - Remaining (10 words): first ResetViewport rect pointer a1 (retail a3: some vreg holds a1 across the block in retail),
   first quit box fe/msg s4/s5 swapped. Immune so far to decl orders, inits at use, copies, member wrappers, block decls.
-- 03:00-03:45 session: viewport block is really an XLib member inline over g_Video fields (D_00538C60 = g_Video+0xA70 curVp,
-  D_00539170 = g_Video+0xF80 full rect); `void ResetVpB() { const tRECT& r = full; Viewport* v = &vp[curVp]; ... }` gives the
+- 03:00-03:45 session: viewport block is really an XLib member inline over gXLib fields (D_00538C60 = gXLib+0xA70 curVp,
+  D_00539170 = gXLib+0xF80 full rect); `void ResetVpB() { const tRECT& r = full; Viewport* v = &vp[curVp]; ... }` gives the
   prototype colouring (index a1, rect a2) = retail site 2, but retail site 1 is shifted to a2/a3 (an a1 neighbour that no
   visible instruction uses). Drafts mn/v_B.c (13 lines) and mn/n19.c (10 lines) are equivalent otherwise.
 - Quit site 1 colouring has two attractors: (fe s1, resetID s2, title s3) or (resetID s1, title s2, fe s4, msg s5); retail

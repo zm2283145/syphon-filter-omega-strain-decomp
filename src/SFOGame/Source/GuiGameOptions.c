@@ -164,8 +164,8 @@ extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
-extern void * const D_004DD580[];
-extern char D_004E1220[];
+extern void * const GuiGameOptions_vtable[];
+extern char GuiSaveAgentWidget_vtable[];
 extern void* cFileMan_dtor(void* p, short f);
 extern void* GuiWidget_dtor(void* p, short f);
 extern void operator_delete(void* p);
@@ -179,14 +179,14 @@ static inline void M2995D0_dtor(M2995D0* m)
 static inline void Base2995D0(O2995D0* p)
 {
     if (p) {
-        p->vt = D_004E1220;
+        p->vt = GuiSaveAgentWidget_vtable;
         GuiWidget_dtor(p, 0);
     }
 }
 O2995D0* GuiGameOptions_dtor(O2995D0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004DD580);
+        self->vt = ((char*)GuiGameOptions_vtable);
         M2995D0_dtor(&self->m270);
         M2995D0_dtor(&self->mE0);
         Base2995D0(self);
@@ -195,7 +195,7 @@ O2995D0* GuiGameOptions_dtor(O2995D0* self, short del)
     }
     return self;
 }
-void * const D_004DD580[24] = { (void*)0x0, (void*)0x0, (void*)GuiGameOptions_dtor, (void*)GuiGameOptions_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiGameOptions_onWake, (void*)GuiGameOptions_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiGameOptions_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiGameOptions_onAdvanceTime, (void*)GuiGameOptions_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameOptions_GetClassName, (void*)GuiGameOptions_IsClass, (void*)GuiGameOptions_OnSaveDone };
+void * const GuiGameOptions_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiGameOptions_dtor, (void*)GuiGameOptions_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiGameOptions_onWake, (void*)GuiGameOptions_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiGameOptions_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiGameOptions_onAdvanceTime, (void*)GuiGameOptions_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiGameOptions_GetClassName, (void*)GuiGameOptions_IsClass, (void*)GuiGameOptions_OnSaveDone };
 static inline void merge_flush_func_002995D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002995D0 */
@@ -252,7 +252,7 @@ int cGameFrontEnd_Restore(int);
 int cGameFrontEnd_Suspend(int, int);                            
 int cGameFrontEnd_PopMessageBox(int, int);                          
 int cGameOptions_Apply(int , int);                         
-extern float D_004C1FC8;
+extern float cGameOptions_kMaxGammaValue;
 #if 0 /* merge_units */
 extern int D_004FFC04;
 #endif /* merge_units */
@@ -268,7 +268,7 @@ void GuiGameOptions_RevertProscan(int arg0, int arg1) { extern int GuiGameOption
     cGameFrontEnd_Suspend(D_004FFC04, 1);
     cGameOptions_Apply(arg0 + REGION_KSEL(REGION_SEL(0xB8, 0xbc), 0xbc), 0x800);
     cGameFrontEnd_Restore(D_004FFC04);
-    D_005383C0 = (int) (F_(arg0, REGION_KSEL(REGION_SEL(0xD4, 0xd8), 0xd8), float) * D_004C1FC8) & 0xFF;
+    D_005383C0 = (int) (F_(arg0, REGION_KSEL(REGION_SEL(0xD4, 0xd8), 0xd8), float) * cGameOptions_kMaxGammaValue) & 0xFF;
     if (arg1 != 0) {
         cGameFrontEnd_PopMessageBox(D_004FFC04, F_(arg0, 0x48, int));
     }
@@ -554,9 +554,9 @@ typedef struct SoundEventMsg {
     char pad1C0[0x10];
 } SoundEventMsg;
 extern char* D_0048B908;
-extern char g_Game[];
-extern char D_004DADF0[];
-extern char D_004DAE10[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 #if 0 /* merge_units */
 Ui_00299B90* Gui_Canvas(void);
 #endif /* merge_units */
@@ -715,16 +715,16 @@ extern "C" int GuiGameOptions_onInput(S_00299B90* self, Ev_00299B90* ev)
                 cFileMan_dtor(&req.b, -1);
                 cFileMan_dtor(&req.a, -1);
                 evm.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&evm, g_Game, 1);
+                QueueMessage_cMessageR_cSystemP_int(&evm, gGameSystem, 1);
                 cSndFx_SetSndFx(self->action, 4, D_0048B908, 0, 0);
                 SoundMsg_WrapAction(&play, self->action);
                 play.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-                play.vtbl = D_004DAE10;
+                QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+                play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
                 cFileMan_dtor(play.partB, -1);
                 cFileMan_dtor(play.partA, -1);
                 cMessage_dtor(&play, 0);
-                evm.vtbl = D_004DADF0;
+                evm.vtbl = nMSGGAME_cStopSoundMsg_vtable;
                 cFileMan_dtor(evm.partB, -1);
                 cFileMan_dtor(evm.partA, -1);
                 cMessage_dtor(&evm, 0);
@@ -762,7 +762,7 @@ static inline void merge_flush_func_00299B90(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_29A070, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_29A070, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_cPlaySoundMsg_dtor_29A070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_dtor_29A070 */
@@ -772,7 +772,7 @@ static inline void merge_flush_cPlaySoundMsg_dtor_29A070(void) {} /* merge_units
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_2, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_2, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_cStopSoundMsg_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopSoundMsg_dtor_2 */
@@ -843,8 +843,8 @@ struct Hud_A190 {
     Wdg_A190* list;
 };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern int g_HumanActorClassKey;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cHuman_mSubclassId;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -854,7 +854,7 @@ extern void* D_004FFC04;
 extern Net_A190* g_LocalPlayer;
 extern char D_004DAE30[];
 extern char D_004DD5E0[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern char D_00506440[];
 extern char* D_0048B900;
 extern char D_004AA790[];
@@ -958,8 +958,8 @@ struct StrT_A190 : Str_A190 {
 };
 #endif
 static inline unsigned char IsLocal_A190(Plr_A190* p) { unsigned char r = 0; if (p->ctl && p->ctl->IsLocal()) r = 1; return r; }
-static inline int LocalId_A190(Plr_A190* p) { int id; if (g_IsMultiplayer) { if (IsLocal_A190(p)) id = ((p->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
-static inline Plr_A190* AsHuman_A190(Plr_A190* p) { return (p && p->kind == g_HumanActorClassKey) ? p : 0; }
+static inline int LocalId_A190(Plr_A190* p) { int id; if (cDME_m_bIsMultiplayer) { if (IsLocal_A190(p)) id = ((p->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline Plr_A190* AsHuman_A190(Plr_A190* p) { return (p && p->kind == cHuman_mSubclassId) ? p : 0; }
 
 extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned short msg, int sub, int text)
 {
@@ -1087,7 +1087,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
                     m.slot = slot;
                     m.id = id;
                     cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-                    m.vtbl = D_004DCF10;
+                    m.vtbl = cNetMsg_vtable;
                     cMessage_dtor(&m, 0);
                 }
             }
@@ -1102,7 +1102,7 @@ extern "C" int GuiGameOptions_onMessage(Hud_A190* self, Wdg_A190* w, unsigned sh
             cSndFx_SetSndFx(self->snd, 1, D_0048B900, 0, 0);
             EffectMsg_WrapRequest(&ev, self->snd);
             ev.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
             ev.vtbl = D_004DAE30;
             cFileMan_dtor(ev.partB, -1);
             cFileMan_dtor(ev.partA, -1);
@@ -1155,7 +1155,7 @@ static inline void merge_flush_cPlaySoundMsg_dtor_void_3(void) {} /* merge_units
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetKickMsg_dtor, D_004DD5E0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetKickMsg_dtor, D_004DD5E0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0029A9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0029A9E0 */
@@ -1385,7 +1385,7 @@ namespace mu_func_0029AE60 { extern "C" void GuiArrayWidget_SetSelected(Menu_29A
 
 }
 static inline unsigned char IsLocal_29AE60(Plr_29AE60* p) { unsigned char r = 0; if (p->ctl && p->ctl->IsLocal()) r = 1; return r; }
-static inline int LocalId_29AE60(Plr_29AE60* p) { int id; if (g_IsMultiplayer) { if (IsLocal_29AE60(p)) id = ((p->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline int LocalId_29AE60(Plr_29AE60* p) { int id; if (cDME_m_bIsMultiplayer) { if (IsLocal_29AE60(p)) id = ((p->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 static inline void SetFlag_29AE60(Wid_29AE60* w, unsigned short bit, unsigned char on) { if (on) w->flags |= bit; else w->flags &= ~bit; }
 extern "C" void GuiGameOptions_UpdateKickList(Self_29AE60* self)
 {
@@ -1459,22 +1459,22 @@ void GuiGameOptions_onSleep(G_B070* self) { extern void cSndFx_ctor_int_charP_cG
     cFileMan_dtor(&req.b, -1);
     cFileMan_dtor(&req.a, -1);
     evm.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&evm, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&evm, gGameSystem, 1);
     if (!self->b400) {
         cSndFx_ctor_int_charP_cGOBJP_int(&req2, 4, D_004AA780, 0, 0);
         cStopSoundMsg_ctor_cSndFxR_bool(&evm2, &req2, 0);
         cFileMan_dtor(&req2.b, -1);
         cFileMan_dtor(&req2.a, -1);
         evm2.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&evm2, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&evm2, gGameSystem, 1);
         cFileStreamMan_Purge(GetFileStreamMan());
         cMemMan_ReleaseBin(1);
-        evm2.vtbl = D_004DADF0;
+        evm2.vtbl = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(evm2.partB, -1);
         cFileMan_dtor(evm2.partA, -1);
         cMessage_dtor(&evm2, 0);
     }
-    evm.vtbl = D_004DADF0;
+    evm.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(evm.partB, -1);
     cFileMan_dtor(evm.partA, -1);
     cMessage_dtor(&evm, 0);
@@ -1525,7 +1525,7 @@ namespace mu_func_0029B1E0 { extern "C" V29B* Gui_Canvas(void); } /* merge_units
 
 
 extern int String_CompareNoCase(const char*, const char*);
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern int NumClientConnections(void);
 extern void cMemMan_ReleaseBin(int);
 extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
@@ -1533,7 +1533,7 @@ extern void cMemMan_Init_int_uint_uint(int, unsigned int, unsigned int);
 extern W29B* GuiWidget_FindChild_charP(G29B*, const char*);
 #endif
 }
-static inline int ok29B(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int ok29B(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" void GuiGameOptions_onWake(G29B* g) {
     C29B* c;
     GuiWidget_onWake(g);
@@ -1555,7 +1555,7 @@ extern "C" void GuiGameOptions_onWake(G29B* g) {
     g->b400 = String_CompareNoCase(Gui_Canvas()->v19(), "GuiGameCanvas") == 0;
     if (g->b400) {
         if (g->f42c) g->f42c->flags &= ~4;
-        if (!g_IsMultiplayer || !ok29B() || NumClientConnections() < 2) {
+        if (!cDME_m_bIsMultiplayer || !ok29B() || NumClientConnections() < 2) {
             if (g->fa8) g->fa8->flags &= ~4;
         }
     } else {
@@ -1804,9 +1804,9 @@ void* GuiGameOptions_ctor(void* widget) {
     G_BA10* self = (G_BA10*)widget;
     SoundRequest* p;
     GuiWidget_ctor(self);
-    self->vtbl = D_004E1220;
+    self->vtbl = GuiSaveAgentWidget_vtable;
     self->x48 = -2;
-    self->vtbl = ((char*)D_004DD580);
+    self->vtbl = ((char*)GuiGameOptions_vtable);
     cGameOptions_ctor(self->cfg);
     p = &self->r1;
     p->voiceId = -2;
@@ -1837,7 +1837,7 @@ static inline void merge_flush_func_0029BA10(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_2, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor_2, GuiSaveAgentWidget_vtable, GuiWidget_dtor)
 static inline void merge_flush_GuiSaveAgentWidget_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_dtor_2 */
@@ -1901,21 +1901,21 @@ void cNetKickMsg_NetReceive(void) { extern int cMessage_ctor_cMessageNameR(Msg_B
     m.vt = D_004DD5E0;
     cNetMsg_GetInt(&m.id);
     cNetMsg_GetInt(&m.arg);
-    if (cGameSystem_GetPlayer(g_Game) && cPlayer_GetHuman(cGameSystem_GetPlayer(g_Game))
-        && m.arg == cGOBJ_GetGobjClientIndex(cPlayer_GetHuman(cGameSystem_GetPlayer(g_Game)))) {
+    if (cGameSystem_GetPlayer(gGameSystem) && cPlayer_GetHuman(cGameSystem_GetPlayer(gGameSystem))
+        && m.arg == cGOBJ_GetGobjClientIndex(cPlayer_GetHuman(cGameSystem_GetPlayer(gGameSystem)))) {
         fmt = nGlobalization_GetString_charP(D_004AA960);
         if (!fmt) {
-            cGameSystem_Restart(g_Game, 2);
+            cGameSystem_Restart(gGameSystem, 2);
             cDME_DoQuit(1, D_004AA970, 0);
         } else {
             pString_ctor(&nm);
             Hud_FormatPlayerCalloutName(&nm, m.id, 0);
             sprintf(buf, fmt, pString_CStr(&nm));
-            cGameSystem_Restart(g_Game, 2);
+            cGameSystem_Restart(gGameSystem, 2);
             cDME_DoQuit(1, D_004AA970, buf);
         }
     }
-    m.vt = D_004DCF10;
+    m.vt = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1929,9 +1929,9 @@ static inline void merge_flush_func_0029BBA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma mpwc_relax on
 /*fc*/
-extern signed char D_005721D8;
-extern signed char D_005721E0;
-extern signed char D_005721F0;
+extern signed char cDME_m_bQuit;
+extern signed char cDME_m_ErrStr;
+extern signed char cDME_m_ErrMsg;
 extern signed char D_005723B0;
 
 #if REGION_KOR
@@ -1939,12 +1939,12 @@ extern unsigned char KOR_0058F900;
 void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
     if (KOR_0058F900) return;
     D_005723B0 = arg0;
-    D_005721D8 = 1;
-    strncpy(&D_005721E0, arg1, 0x10);
+    cDME_m_bQuit = 1;
+    strncpy(&cDME_m_ErrStr, arg1, 0x10);
     if (arg2 != 0) {
-        strncpy(&D_005721F0, arg2, 0x80);
+        strncpy(&cDME_m_ErrMsg, arg2, 0x80);
     } else {
-        D_005721F0 = 0;
+        cDME_m_ErrMsg = 0;
     }
     KOR_0058F900 = 1;
 }
@@ -1955,12 +1955,12 @@ extern unsigned char D_pal_0057D440;
 void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
     if (D_pal_0057D440 == 0) {
         D_005723B0 = arg0;
-        D_005721D8 = 1;
-        strncpy(&D_005721E0, arg1, 0x10);
+        cDME_m_bQuit = 1;
+        strncpy(&cDME_m_ErrStr, arg1, 0x10);
         if (arg2 != 0) {
-            strncpy(&D_005721F0, arg2, 0x80);
+            strncpy(&cDME_m_ErrMsg, arg2, 0x80);
         } else {
-            D_005721F0 = 0;
+            cDME_m_ErrMsg = 0;
         }
         D_pal_0057D440 = 1;
     }
@@ -1968,13 +1968,13 @@ void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
 #else
 void cDME_DoQuit(signed char arg0, char *arg1, char *arg2) {
     D_005723B0 = arg0;
-    D_005721D8 = 1;
-    strncpy(&D_005721E0, arg1, 0x10);
+    cDME_m_bQuit = 1;
+    strncpy(&cDME_m_ErrStr, arg1, 0x10);
     if (arg2 != 0) {
-        strncpy(&D_005721F0, arg2, 0x80);
+        strncpy(&cDME_m_ErrMsg, arg2, 0x80);
         return;
     }
-    D_005721F0 = 0;
+    cDME_m_ErrMsg = 0;
 }
 #endif
 #endif
@@ -1988,7 +1988,7 @@ static inline void merge_flush_func_0029BD00(void) {} /* merge_units */
 #pragma push
 
 int cPlayer_GetHuman(int arg0) {
-    int v = F_(arg0, 0x30, int); return (v && F_(v, 0x4C, int) == g_HumanActorClassKey) ? v : 0;
+    int v = F_(arg0, 0x30, int); return (v && F_(v, 0x4C, int) == cHuman_mSubclassId) ? v : 0;
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
@@ -2014,7 +2014,7 @@ int NumClientConnections(void) {
     int var_s1;
     int var_s0;
 
-    if (g_IsMultiplayer == 0) {
+    if (cDME_m_bIsMultiplayer == 0) {
         return 1;
     }
     var_s1 = 0;
@@ -2035,13 +2035,13 @@ static inline void merge_flush_func_0029BDB0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct cNetKickMsg { char pad[0x24]; int player; int reason; } cNetKickMsg;
 
-extern unsigned char* D_005061D0; /* network write cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* network write cursor */
 
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 static inline void write32(int v)

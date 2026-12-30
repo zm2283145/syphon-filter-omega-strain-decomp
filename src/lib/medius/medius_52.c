@@ -61,7 +61,7 @@ void KM_DeleteKeys(int a, int b)
 
 /* merge_units: begin func_002F94D0 */
 typedef struct L2F94D0 { struct L2F94D0 *next; struct L2F94D0 *prev; int a, sub; int b, c, d; void *h1C, *h20, *h24, *h28, *h2C; } L2F94D0;
-extern L2F94D0 *D_004908D8;
+extern L2F94D0 *gpKeyMaster;
 #if 0 /* merge_units */
 extern L2F94D0 *GetKeyMaster(int);
 #endif /* merge_units */
@@ -90,10 +90,10 @@ void KM_Destroy(int id)
     if (p->h2C) rt_memory_free(&p->h2C);
     if (p->h24) rt_memory_free(&p->h24);
     if (p->h28) rt_memory_free(&p->h28);
-    if (D_004908D8 == p) D_004908D8 = p->prev;
+    if (gpKeyMaster == p) gpKeyMaster = p->prev;
     p->prev->next = p->next;
     p->next->prev = p->prev;
-    if (D_004908D8 == p) D_004908D8 = 0;
+    if (gpKeyMaster == p) gpKeyMaster = 0;
     rt_memory_free(&p);
 }
 #undef GetKeyMaster /* merge_units */
@@ -103,9 +103,9 @@ void KM_Destroy(int id)
 /* merge_units: begin func_002F95F8 */
 typedef struct N2F95F8 { int x0; struct N2F95F8 *next; int p8, pC; int key; } N2F95F8;
 #if 0 /* merge_units */
-extern N2F95F8 *D_004908D8;
+extern N2F95F8 *gpKeyMaster;
 #endif /* merge_units */
-#define D_004908D8 (*(N2F95F8 **)&D_004908D8) /* merge_units */
+#define gpKeyMaster (*(N2F95F8 **)&gpKeyMaster) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -116,21 +116,21 @@ extern void KM_Destroy(int);
 
 void KM_Cleanup(int key)
 {
-    N2F95F8 *n = D_004908D8;
+    N2F95F8 *n = gpKeyMaster;
     int k;
     if (n == 0) return;
     do {
         k = n->key;
         if ((key == -1 && k == key) || (key == (int)0x80000000 && k == (k & 0x7FFFFFFF) + key) || (key == 0 && k == (k & 0x7FFFFFFF))) {
             KM_Destroy(k);
-            n = D_004908D8;
+            n = gpKeyMaster;
         } else {
             n = n->next;
-            if (n == D_004908D8) n = 0;
+            if (n == gpKeyMaster) n = 0;
         }
     } while (n);
 }
-#undef D_004908D8 /* merge_units */
+#undef gpKeyMaster /* merge_units */
 #undef KM_Destroy /* merge_units */
 /* merge_units: end func_002F95F8 */
 

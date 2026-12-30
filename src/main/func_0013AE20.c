@@ -93,8 +93,8 @@ public:
 };
 
 extern cCollisionModelList_Game* D_004EA0B8;
-extern char g_LosResultMsgClass[];
-extern char D_004D91C0[];
+extern char cLosResultReadyMessage_mName[];
+extern char cLosResultReadyMessage_vtable[];
 
 extern "C" {
 unsigned char nCollision_DetectForIntersectionBetweenRayAndFaces(cVector* pt, cCollisionFace* face, cVector* from, cVector* dir,
@@ -118,13 +118,13 @@ struct cLosResultReadyMessage : cMessage {
     cLosResult mResult;
     cLosResultReadyMessage(cLosResult* r)
     {
-        cMessage_ctor_cMessageNameR(this, g_LosResultMsgClass);
-        vtable = D_004D91C0;
+        cMessage_ctor_cMessageNameR(this, cLosResultReadyMessage_mName);
+        vtable = cLosResultReadyMessage_vtable;
         cLosResult_ctor_cLosResultR(&mResult, r);
     }
     __declspec(weak) __declspec(DROPDTOR) ~cLosResultReadyMessage()
     {
-        vtable = D_004D91C0;
+        vtable = cLosResultReadyMessage_vtable;
         FaceBar(&mResult.mBlockingFace);
     }
 };

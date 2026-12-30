@@ -166,9 +166,9 @@ eBlockType cParticleBox_RequestBlock(cParticleBox* self, int* count, float dista
 cVector cWind_GetTurbulence_cVectorR(cWind* w, const cVector& v);
 cVector cWind_GetTurbulence_float_float_float(cWind* w, float x, float y, float z);
 void* cParticle_AddChild(cParticle* system, cParticleBox* parent, int id, const cMatrix* m, float t);
-extern char D_0053B540[];
+extern char gParticleSystem[];
 extern char D_0053B544[];
-extern cWind D_0053B5C0;
+extern cWind cParticle_wind;
 }
 
 static inline tPiece* At(cParticleBox* s, int i)
@@ -197,7 +197,7 @@ extern "C" void WeatherEmitter_Update(cParticleBox* self, cParticle* system, con
     if (self->definition->numChildren > 0) {
         int i;
         for (i = 0; i < self->definition->numChildren; i++) {
-            cBoxDefinition* d = *cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->definition->child[i]));
+            cBoxDefinition* d = *cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(gParticleSystem, &self->definition->child[i]));
             if (d && d->numParticles == 0) {
                 childDef = d;
                 childCount = self->particleCount / 12;
@@ -265,12 +265,12 @@ extern "C" void WeatherEmitter_Update(cParticleBox* self, cParticle* system, con
                 if (localWind) {
                     pos += *localWind * self->definition->windForce;
                 } else {
-                    cVector wind = D_0053B5C0.wind[0];
+                    cVector wind = cParticle_wind.wind[0];
                     if (self->type == 0) {
                         cVector windTurbulence = MulZ(Unit(pos), 0.4f);
-                        wind += cWind_GetTurbulence_cVectorR(&D_0053B5C0, windTurbulence);
+                        wind += cWind_GetTurbulence_cVectorR(&cParticle_wind, windTurbulence);
                     } else {
-                        wind += cWind_GetTurbulence_float_float_float(&D_0053B5C0, piece->velX, piece->velY, piece->velZ);
+                        wind += cWind_GetTurbulence_float_float_float(&cParticle_wind, piece->velX, piece->velY, piece->velZ);
                     }
                     pos += wind * self->definition->windForce;
                 }

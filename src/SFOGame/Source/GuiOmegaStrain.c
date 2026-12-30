@@ -79,16 +79,16 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DEDE0[];
-extern char D_004DF0B0[];
+extern void * const GuiOmegaStrain_vtable[];
+extern char GuiPersonnelScreen_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* GuiOmegaStrain_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DEDE0);
+        self->vtable = ((char*)GuiOmegaStrain_vtable);
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -96,7 +96,7 @@ extern "C" Vtable2Object* GuiOmegaStrain_dtor(Vtable2Object* self, short deleteF
     }
     return self;
 }
-void * const D_004DEDE0[28] = { (void*)0x0, (void*)0x0, (void*)GuiOmegaStrain_dtor, (void*)GuiPersonnelScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiOmegaStrain_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiOmegaStrain_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOmegaStrain_GetClassName, (void*)GuiOmegaStrain_IsClass, (void*)GuiOmegaStrain_PopulateList, (void*)GuiOmegaStrain_ItemGainFocus, (void*)GuiOmegaStrain_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
+void * const GuiOmegaStrain_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiOmegaStrain_dtor, (void*)GuiPersonnelScreen_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiOmegaStrain_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiPersonnelScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiOmegaStrain_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOmegaStrain_GetClassName, (void*)GuiOmegaStrain_IsClass, (void*)GuiOmegaStrain_PopulateList, (void*)GuiOmegaStrain_ItemGainFocus, (void*)GuiOmegaStrain_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
 #undef GuiOmegaStrain_GetClassName /* merge_units */
 #undef GuiOmegaStrain_IsClass /* merge_units */
 #undef GuiOmegaStrain_ItemGainFocus /* merge_units */
@@ -112,7 +112,7 @@ static inline void merge_flush_func_0034E950(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiOmegaStrain class-name getter (vtable D_004DEDE0 slot 19).
+ * GuiOmegaStrain class-name getter (vtable GuiOmegaStrain_vtable slot 19).
  */
 
 #include "loose03_types.h"
@@ -145,7 +145,7 @@ static inline void merge_flush_func_0034E9D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct E34EA00 { char pad[0x18]; int a18; } E34EA00;
 typedef struct L34EA00 { int a0; int count; E34EA00* data; unsigned char aC; } L34EA00;
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern void std_vector_tRequirementInfo_ctor(L34EA00* l);
 #endif /* merge_units */
@@ -171,7 +171,7 @@ void GuiOmegaStrain_ItemGainFocus(void* o, int idx)
     L34EA00 l;
     std_vector_tRequirementInfo_ctor(&l);
     l.aC = 1;
-    cAgentData_GetRequirements(cGameSystem_GetAgentData(g_Game, -1), 4, 0, &l);
+    cAgentData_GetRequirements(cGameSystem_GetAgentData(gGameSystem, -1), 4, 0, &l);
     if (idx >= 0 && idx < l.count) GuiPersonnelScreen_SetupPreviewWidgets(o, idx, ((E34EA00*)((char*)l.data + idx * 28))->a18);
     std_vector_deleter_tRequirementInfo_dtor(&l, 0);
 }
@@ -306,7 +306,7 @@ extern "C" void GuiOmegaStrain_ItemAction(O4EC00* o, int idx) {
     void* w;
     int x;
     Item_4EC00** pd; int off;
-    cAgentData_GetRequirements(cGameSystem_GetAgentData(g_Game, -1), 4, 0, &v);
+    cAgentData_GetRequirements(cGameSystem_GetAgentData(gGameSystem, -1), 4, 0, &v);
     if (idx >= 0 && idx < v.count) {
         pd = &v.data; off = idx * (int)sizeof(Item_4EC00);
         if (((Item_4EC00*)((char*)*pd + off))->kind == 2) {
@@ -359,9 +359,9 @@ typedef struct OEDF0 { char pad0[0x48]; void* tbl; } OEDF0;
 
 
 #if 0 /* merge_units */
-extern "C" char g_Game[];
+extern "C" char gGameSystem[];
 #endif /* merge_units */
-#define g_Game ((char*)&g_Game) /* merge_units */
+#define gGameSystem ((char*)&gGameSystem) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" void std_vector_tRequirementInfo_ctor(LEDF0* l);
@@ -380,7 +380,7 @@ extern "C" void GuiTextListWidget_AddItem(void* t, int id, int i, int mode);
 
 extern "C" void GuiOmegaStrain_PopulateList(OEDF0* self)
 {
-    void* ag = cGameSystem_GetAgentData(g_Game, -1);
+    void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
     LEDF0 l;
     int text;
     int i;
@@ -402,7 +402,7 @@ extern "C" void GuiOmegaStrain_PopulateList(OEDF0* self)
     }
     std_vector_deleter_tRequirementInfo_dtor(&l, 0);
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef std_vector_tRequirementInfo_ctor /* merge_units */
 #undef cAgentData_GetRequirements /* merge_units */
 static inline void merge_flush_func_0034EDF0(void) {} /* merge_units */
@@ -413,7 +413,7 @@ static inline void merge_flush_func_0034EDF0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiOmegaStrain message handler (vtable ((char*)D_004DEDE0) slot 13).
+ * GuiOmegaStrain message handler (vtable ((char*)GuiOmegaStrain_vtable) slot 13).
  */
 
 
@@ -494,7 +494,7 @@ extern "C" void GuiOmegaStrain_onWake(GuiWidget* self)
     text = GuiWidget_FindChild_charP(self, D_00492BC0);
     text = (text && text->IsA(D_004A7520)) ? text : 0;
     if (text) {
-        cAgentData* data = cGameSystem_GetAgentData(g_Game, -1);
+        cAgentData* data = cGameSystem_GetAgentData(gGameSystem, -1);
         cArray info;
         int numComplete;
         int i;
@@ -519,7 +519,7 @@ static inline void merge_flush_func_0034EF10(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiOmegaStrain constructor (vtable ((char*)D_004DEDE0)); derives from GuiPersonnelScreen.
+ * GuiOmegaStrain constructor (vtable ((char*)GuiOmegaStrain_vtable)); derives from GuiPersonnelScreen.
  */
 
 
@@ -536,7 +536,7 @@ void GuiPersonnelScreen_ctor(void* self); /* merge_units */
 /* GuiPersonnelScreen subclass constructor (unk64 = 8). */
 GuiPersonnelScreen* GuiOmegaStrain_ctor(GuiPersonnelScreen* self) {
     GuiPersonnelScreen_ctor(self);
-    self->base.vtable = ((char*)D_004DEDE0);
+    self->base.vtable = ((char*)GuiOmegaStrain_vtable);
     self->unk64 = 8;
     return self;
 }
@@ -551,7 +551,7 @@ static inline void merge_flush_GuiOmegaStrain_34F070(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34F0B0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34F0B0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_0034F0B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034F0B0 */
@@ -589,7 +589,7 @@ static inline void merge_flush_Vector_Clear_34F200(void) {} /* merge_units */
 #include "guarded_new.h"
 
 extern "C" { char D_004BAA10[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiOmegaStrain_Create, 0x6C, D_004BAA10, GuiPersonnelScreen_ctor, D_004DEDE0, 0x64, 8)
+DEFINE_GUARDED_NEW_VT_INT_PV(ConcreteWidgetClassRep_GuiOmegaStrain_Create, 0x6C, D_004BAA10, GuiPersonnelScreen_ctor, GuiOmegaStrain_vtable, 0x64, 8)
 static inline void merge_flush_func_0034F210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034F210 */

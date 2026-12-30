@@ -42,7 +42,7 @@ f12 elapsedTime->f25; frame 0x400, s0-s7/fp + f20-f26 saved):
   length, mtc1 zero first). Second +0xE4 call (0x2C0): v = pos - self->vF0 (0x1A0 -> 0x3A0 named = owner motion);
   third +0xE4 call (0x2B0): self->vF0 = pos.
 - 0x39A1A0 loop i(s0) < definition(0x100)->numChildren(0x180): child = &def->child[i] (0xE0 each at +0x190);
-  id = GetEffectID__15cParticleSystemCFRC1(D_0053B540, child); pp = cLList_cParticleDefinitionPtr_opIndex(D_0053B544, id);
+  id = GetEffectID__15cParticleSystemCFRC1(gParticleSystem, child); pp = cLList_cParticleDefinitionPtr_opIndex(D_0053B544, id);
   if (*pp && (*pp)->f0C == 0) { fp = *pp; s7 = self->f6C / 6; break; }  (s7/fp start 0; loop in `b cond` form,
   BB-end nops).
 - 0x39A250 block = cParticleBox_RequestBlock(self, distanceFromOwner, &self->f6C); sb to sp+0xDB; if (!(u8)block) return.

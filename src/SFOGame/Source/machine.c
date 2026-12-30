@@ -17,7 +17,7 @@
 #include "types.h"
 #include "loose00_types.h"
 
-extern int g_InterfaceFont; /* current interface font */
+extern int cInterfaceElement_sDefaultFont; /* current interface font */
 extern int Global_SetInterfaceFont(int font);
 extern FontOwner* GetMachine(void);
 
@@ -36,7 +36,7 @@ int Global_SetInterfaceFont(int font) {
 
     owner = GetMachine();
     handle = owner->fonts[font & 255];
-    g_InterfaceFont = handle;
+    cInterfaceElement_sDefaultFont = handle;
     return (int)owner;
 }
 static inline void merge_flush_func_001653C0(void) {} /* merge_units */
@@ -47,14 +47,14 @@ static inline void merge_flush_func_001653C0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Disp_16 { char pad[0x250]; unsigned char mode; char pad2[3]; int width; int height; int pad3; int rate; } Disp_16;
 typedef struct Cfg_16 { char pad[0x1C]; float scale; } Cfg_16;
-extern char g_Video[];
+extern char gXLib[];
 #if 0 /* merge_units */
 extern Cfg_16* g_OptionsRecord;
 #endif /* merge_units */
 extern char g_OptionsRecord []; /* merge_units */
 #define g_OptionsRecord (*(Cfg_16 **)&g_OptionsRecord) /* merge_units */
 
-const float D_004C1FC8[2] = { 191.25f, 0.0f };
+const float cGameOptions_kMaxGammaValue[2] = { 191.25f, 0.0f };
 extern int D_005383D4;
 extern int D_005383C0;
 extern void Renderer_Teardown(void* p);
@@ -80,10 +80,10 @@ void cMachine_SetVideoMode(Disp_16* d, unsigned char mode)
         break;
     }
     d->mode = mode;
-    Renderer_Teardown(g_Video);
-    XLib_Init(g_Video, d->width, d->height, 0x20, 0x10, d->mode, 0xFA0, 0x1F4);
+    Renderer_Teardown(gXLib);
+    XLib_Init(gXLib, d->width, d->height, 0x20, 0x10, d->mode, 0xFA0, 0x1F4);
     D_005383D4 = d->rate;
-    D_005383C0 = (unsigned char)(int)((*(float*)D_004C1FC8) * g_OptionsRecord->scale);
+    D_005383C0 = (unsigned char)(int)((*(float*)cGameOptions_kMaxGammaValue) * g_OptionsRecord->scale);
 }
 #undef g_OptionsRecord /* merge_units */
 static inline void merge_flush_func_00165420(void) {} /* merge_units */
@@ -102,10 +102,10 @@ int cUSBKeybd_GetAsciiKey(Kb_165540* k);
 void cConsole_Activate(Tog_165540* t);
 void cConsole_Deactivate(Tog_165540* t);
 #if 0 /* merge_units */
-extern Kb_165540 D_0055A700;
+extern Kb_165540 nDevices_mKeyboard;
 #endif /* merge_units */
-extern char D_0055A700 []; /* merge_units */
-#define D_0055A700 (*(Kb_165540*)&D_0055A700) /* merge_units */
+extern char nDevices_mKeyboard []; /* merge_units */
+#define nDevices_mKeyboard (*(Kb_165540*)&nDevices_mKeyboard) /* merge_units */
 
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
@@ -114,7 +114,7 @@ static inline bool IsKey(Kb_165540* k, unsigned char c) { return k->active ? (un
 static inline bool IsCode(Kb_165540* k, int c) { return k->active ? k->code == c : false; }
 extern "C" void cMachine_KeyboardHandler(void* machine) {
     Obj_165540* o = (Obj_165540*)machine;
-    Kb_165540* k = &D_0055A700;
+    Kb_165540* k = &nDevices_mKeyboard;
     if (cUSBKeybd_Read(k, 1)) {
         if (IsKey(k, 0x60)) {
             if (!o->tog.on) cConsole_Activate(&o->tog); else cConsole_Deactivate(&o->tog);
@@ -125,17 +125,17 @@ extern "C" void cMachine_KeyboardHandler(void* machine) {
         }
     }
 }
-#undef D_0055A700 /* merge_units */
+#undef nDevices_mKeyboard /* merge_units */
 static inline void merge_flush_func_00165540(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00165540 */
 
 /* merge_units: begin func_00165610 */
 #pragma push /* merge_units */
-extern int g_FrameCounter;  /* counter */
+extern int nDevices_mFrameTicks;  /* counter */
 
 void cMachine_CalcFrameTime(void) {
-    g_FrameCounter = g_FrameCounter + 1;
+    nDevices_mFrameTicks = nDevices_mFrameTicks + 1;
 }
 static inline void merge_flush_func_00165610(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -304,11 +304,11 @@ int cHogList_Open(char*, int, int, int); /* merge_units */
 extern void cFont_Load(int, R165*, int);
 extern int* GetTextSystem(void);
 extern I165 D_0048A060;
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char D_0049C360[];
 extern char D_004FFB8C[];
 extern int D_00533868;
-extern S165 D_0055C5D0;
+extern S165 cMoviePlayer_mFontHog;
 extern int D_0055C650;
 extern M165 D_0055C654;
 extern int D_0055C678;
@@ -335,7 +335,7 @@ void cMachine_InitFonts(void* machine) { extern R165* cHogList_Open(void*, char*
     R165* r;
     int i;
     int x;
-    sprintf(buf, D_0049C360, D_0048B2F8);
+    sprintf(buf, D_0049C360, gDataPath);
     r = cHogList_Open(D_004FFB8C, buf, 0, 0);
     for (i = 0; i < 3; i++) {
         cFont_Load(o->i280[i], r, I165.v[i]);
@@ -344,8 +344,8 @@ void cMachine_InitFonts(void* machine) { extern R165* cHogList_Open(void*, char*
     *GetTextSystem() = x;
     o->i248 = x;
     D_00533868 = x;
-    g_InterfaceFont = o->i280[1];
-    D_0055C5D0 = r->name;
+    cInterfaceElement_sDefaultFont = o->i280[1];
+    cMoviePlayer_mFontHog = r->name;
     D_0055C650 = r->i80;
     D_0055C654 = r->m;
     D_0055C678 = r->iA8;
@@ -506,24 +506,24 @@ static inline void merge_flush_func_00165BC0(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_0055A700[];
+extern char nDevices_mKeyboard[];
 #endif /* merge_units */
-#define D_0055A700 (*(char (*)[])&D_0055A700) /* merge_units */
+#define nDevices_mKeyboard (*(char (*)[])&nDevices_mKeyboard) /* merge_units */
 
 
 extern int cUSBKeybd_Init(void* obj);
 
 int cMachine_InitUSB() {
-    return cUSBKeybd_Init(D_0055A700);
+    return cUSBKeybd_Init(nDevices_mKeyboard);
 }
-#undef D_0055A700 /* merge_units */
+#undef nDevices_mKeyboard /* merge_units */
 static inline void merge_flush_func_00165DC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00165DC0 */
 
 /* merge_units: begin func_00165DD0 */
 #pragma push /* merge_units */
-extern char D_0055A300[];
+extern char nDevices_mJoystick[];
 void cJoystick_Init(void* p);
 void cJoystick_AddPad(void* p, int a, int b, int c);
 #pragma opt_propagation off
@@ -531,11 +531,11 @@ void cMachine_InitJoystick()
 {
     float f;
     int v;
-    cJoystick_Init(D_0055A300);
+    cJoystick_Init(nDevices_mJoystick);
     f = 56.0f;
     v = (int)f;
-    cJoystick_AddPad(D_0055A300, 0, 0, v);
-    cJoystick_AddPad(D_0055A300, 1, 0, v);
+    cJoystick_AddPad(nDevices_mJoystick, 0, 0, v);
+    cJoystick_AddPad(nDevices_mJoystick, 1, 0, v);
 }
 #pragma opt_propagation reset
 static inline void merge_flush_func_00165DD0(void) {} /* merge_units */
@@ -606,10 +606,10 @@ extern char D_00539170 []; /* merge_units */
 #define D_00539170 (*(V4_00165E60*)&D_00539170) /* merge_units */
 
 #if 0 /* merge_units */
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 #endif /* merge_units */
-extern char D_004BC1B0 []; /* merge_units */
-#define D_004BC1B0 (*(long long*)&D_004BC1B0) /* merge_units */
+extern char XLib_alphaBlendModes []; /* merge_units */
+#define XLib_alphaBlendModes (*(long long*)&XLib_alphaBlendModes) /* merge_units */
 
 #if 0 /* merge_units */
 extern long long D_005392D8;
@@ -622,11 +622,11 @@ extern cScreenFader* g_Fader;
 extern char g_LevelDirName[];
 extern char D_0049C378[];
 extern char D_0049C380[];
-extern unsigned char D_004EE4E0;
-extern unsigned char D_004EE4F0;
-extern int D_0048A030;
-extern int D_004EE4C8;
-extern int D_004EE4D0;
+extern unsigned char threadWaitHost;
+extern unsigned char threadLoadingLastMessage;
+extern int loadingThreadID;
+extern int loadingFrameCounter;
+extern int loadingFrameTotal;
 int strcmp(const char* a, const char* b);
 void cHudLoading_SetProgress(void* hud, float f);
 void XLib_NextFrame(void* p);
@@ -645,8 +645,8 @@ void cFont_Display_charP_tRGBAR_int_int_etc(float scale, void* font, const char*
 void cMachine_ShowLoadingScreen(MachineLoadingView* self, const char* strLoading, unsigned char lastMessage);
 }
 
-#define RS_00165E60 ((Rs_00165E60*)g_Video)
-#define SLOT_00165E60(i) ((Slot_00165E60*)(g_Video + (i) * 0x110))
+#define RS_00165E60 ((Rs_00165E60*)gXLib)
+#define SLOT_00165E60(i) ((Slot_00165E60*)(gXLib + (i) * 0x110))
 
 /* identity-matrix store and 64-byte quad copy: VU0/128-bit moves have no C equivalent */
 static inline void UM_00165E60(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
@@ -657,15 +657,15 @@ extern "C" void cMachine_ShowLoadingScreen(MachineLoadingView* self, const char*
     int i;
     {
         int cmp = strcmp(D_0049C380, strLoading ? strLoading : D_0049C378);
-        D_004EE4F0 = lastMessage;
-        D_004EE4E0 = cmp == 0;
+        threadLoadingLastMessage = lastMessage;
+        threadWaitHost = cmp == 0;
     }
-    if (D_0048A030 != -1)
+    if (loadingThreadID != -1)
         return;
     {
         int vpi = (int)&D_00539170;
         if (self->hudLoading)
-            cHudLoading_SetProgress(self->hudLoading, (float)D_004EE4C8 / (float)D_004EE4D0);
+            cHudLoading_SetProgress(self->hudLoading, (float)loadingFrameCounter / (float)loadingFrameTotal);
         {
             Slot_00165E60* s = SLOT_00165E60(D_00538C60);
             V4_00165E60* vp = (V4_00165E60*)vpi;
@@ -688,9 +688,9 @@ extern "C" void cMachine_ShowLoadingScreen(MachineLoadingView* self, const char*
     D_00538C64++;
     UM_00165E60(&RS_00165E60->mtx[D_00538C64]);
     D_00538C68 = 1;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     for (i = 0; i < 3; i++) {
-        XLib_NextFrame(g_Video);
+        XLib_NextFrame(gXLib);
         if (self->hudLoading) {
             cHudLoading_Render(self->hudLoading);
             cTextSystem_Render(GetTextSystem());
@@ -716,7 +716,7 @@ extern "C" void cMachine_ShowLoadingScreen(MachineLoadingView* self, const char*
     cScreenFader_Render(g_Fader);
 }
 #undef D_00539170 /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef D_005392D8 /* merge_units */
 #undef GetTextSystem /* merge_units */
 static inline void merge_flush_func_00165E60(void) {} /* merge_units */
@@ -760,7 +760,7 @@ extern char D_004FFB8C;
 extern char D_004FFB8C []; /* merge_units */
 #define D_004FFB8C (*(char*)&D_004FFB8C) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern int g_TextureMgr;
 
@@ -779,21 +779,21 @@ void cMachine_UnloadLoadingScreen(void* machine) {
             RemoveIntcHandler(2, D_0048A038);
             D_0048A038 = -1;
         }
-        if (D_0048A030 != -1) {
-            TerminateThread(D_0048A030);
-            DeleteThread(D_0048A030);
-            D_0048A030 = -1;
+        if (loadingThreadID != -1) {
+            TerminateThread(loadingThreadID);
+            DeleteThread(loadingThreadID);
+            loadingThreadID = -1;
         }
         D_004EE500 = 0;
         D_004EE508 = 0;
         D_0048A058 = -1;
         h = D_004EE4E8;
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         cMemMan_Deallocate(0, (void*)h, D_0049C390, REGION_KSEL(REGION_SEL(0x7F3, 0x82d), 0x848));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         D_004EE4E8 = 0;
@@ -802,13 +802,13 @@ void cMachine_UnloadLoadingScreen(void* machine) {
         if (arg0->f274 != 0) {
             cHudLoading_Deactivate(arg0->f274);
             h = arg0->f274;
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             cHudLoading_dtor(h, -1);
             cMemMan_Deallocate(0, (void*)h, D_0049C390, REGION_KSEL(REGION_SEL(0x7FD, 0x837), 0x852));
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
@@ -885,12 +885,12 @@ void cMachine_SetLoadingScreen(PS0_00166430 *arg0, int d1, int arg2) { extern si
         if (!(cFileMan_Open(spC0) & 0xFF)) {
             cHogList_Open(&D_004FFB8C, arg2, 0, 1);
             arg0->f270 = cHogList_Get(&D_004FFB8C, arg2);
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             var_s2 = (int)cMemMan_Allocate(0, 0x3C, D_0049C390, REGION_KSEL(REGION_SEL(0x7A9, 0x7e3), 0x7FE));
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
@@ -915,12 +915,12 @@ void cMachine_SetLoadingScreen(PS0_00166430 *arg0, int d1, int arg2) { extern si
     temp_v0 = cSFOini_GetKeyValue(sp40);
     if ((temp_v0 == NULL) || (*temp_v0 == 0)) {
         D_004EE4D8 = 0;
-        D_004EE4D0 = 0x4B0;
+        loadingFrameTotal = 0x4B0;
     } else {
-        D_004EE4D0 = atoi(temp_v0);
+        loadingFrameTotal = atoi(temp_v0);
         D_004EE4D8 = 1;
     }
-    D_004EE4C8 = 0;
+    loadingFrameCounter = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004EE500 /* merge_units */
@@ -984,12 +984,12 @@ void RegisterVBLANKThread(void *fn) {
     int mem;
 
     size = D_0048A040 + 0x10;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     mem = (int)cMemMan_Allocate(0, size, D_0049C390, REGION_KSEL(REGION_SEL(0x770, 0x7aa), 0x7c5));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     D_004EE4E8 = mem;
@@ -1004,8 +1004,8 @@ void RegisterVBLANKThread(void *fn) {
     tp.wakeupCount = 0;
     D_0048A048 = GetThreadId();
     ChangeThreadPriority(D_0048A048, 0xA);
-    D_0048A030 = CreateThread(&tp);
-    StartThread(D_0048A030, 0);
+    loadingThreadID = CreateThread(&tp);
+    StartThread(loadingThreadID, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00166690(void) {} /* merge_units */
@@ -1014,16 +1014,16 @@ static inline void merge_flush_func_00166690(void) {} /* merge_units */
 
 /* merge_units: begin func_001667C0 */
 #pragma push /* merge_units */
-extern int D_004EE4F8;
+extern int threadSkipFrame;
 int iWakeupThread(int);
 
 int VBLANKInterruptHandler(int cause) {
-    D_004EE4C8 += 1;
-    if (D_0048A030 != -1) {
-        if (D_004EE4F8 == 0) {
-            iWakeupThread(D_0048A030);
+    loadingFrameCounter += 1;
+    if (loadingThreadID != -1) {
+        if (threadSkipFrame == 0) {
+            iWakeupThread(loadingThreadID);
         } else {
-            D_004EE4F8 -= 1;
+            threadSkipFrame -= 1;
         }
     }
     /* ExitHandler(): sync + ei cannot be expressed in C */
@@ -1063,10 +1063,10 @@ typedef struct Gs_66840 {
 typedef struct Fx_66840 { char p0[0x24]; int f24; int f28; } Fx_66840;
 
 #if 0 /* merge_units */
-extern Gs_66840 g_Video;
+extern Gs_66840 gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(Gs_66840*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(Gs_66840*)&gXLib) /* merge_units */
 
 #if 0 /* merge_units */
 extern Col_66840 D_00539170;
@@ -1079,9 +1079,9 @@ extern long D_005392D8;
 #define D_005392D8 (*(long*)&D_005392D8) /* merge_units */
 
 #if 0 /* merge_units */
-extern long D_004BC1B0;
+extern long XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(long*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(long*)&XLib_alphaBlendModes) /* merge_units */
 
 extern int D_0048A050;
 #if 0 /* merge_units */
@@ -1144,8 +1144,8 @@ static inline void SetVp_66840(Slot_66840* s, Col_66840* r) {
 static inline void Push_66840(void) {
     Mtx_66840* dst;
     Mtx_66840* src;
-    src = &g_Video.mtx[D_00538C64];
-    dst = &g_Video.mtx[D_00538C64 + 1];
+    src = &gXLib.mtx[D_00538C64];
+    dst = &gXLib.mtx[D_00538C64 + 1];
     { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); lq %0, 0x20(%2); sq %1, 0x10(%3); lq %1, 0x30(%2); sq %0, 0x20(%3); sq %1, 0x30(%3)" : "=&r"(qa), "=&r"(qb) : "r"(src), "r"(dst) : "memory"); }
     D_00538C64++;
 }
@@ -1192,7 +1192,7 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
             Col_66840* fullScreen = &D_00539170;
             float halfWidth = 0.5f * fullScreen->z;
             float halfHeight = 0.5f * fullScreen->w;
-            Slot_66840* s = &g_Video.slot[D_00538C60];
+            Slot_66840* s = &gXLib.slot[D_00538C60];
             s->vp[0] = fullScreen->x;
             s->vp[1] = fullScreen->y;
             s->vp[2] = fullScreen->z;
@@ -1200,27 +1200,27 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
             s->b105 = 1;
             s->b106 = 1;
         }
-        Depth_66840(&g_Video.slot[D_00538C60], 0.0f, 1.0f);
+        Depth_66840(&gXLib.slot[D_00538C60], 0.0f, 1.0f);
         Push_66840();
-        UnitMtx_66840(&g_Video.mtx[D_00538C64]);
+        UnitMtx_66840(&gXLib.mtx[D_00538C64]);
         D_00538C68 = 1;
-        D_005392D8 = D_004BC1B0;
+        D_005392D8 = XLib_alphaBlendModes;
         while (*(volatile int*)0x1000D400 & 0x100)
             ;
         for (i = 0; i < 1; i++) {
             unsigned char show;
             short on;
             int h;
-            D_004EE4F8 = D_0048A050 + 1;
-            XLib_NextFrame(&g_Video);
+            threadSkipFrame = D_0048A050 + 1;
+            XLib_NextFrame(&gXLib);
             g_DrawMode = 0;
             base.x = 1.0f;
             base.y = 1.0f;
             base.z = 1.0f;
             base.w = 1.0f;
             show = 1;
-            if (D_004EE4F0 && D_004EE500) {
-                if (D_004EE4E0) {
+            if (threadLoadingLastMessage && D_004EE500) {
+                if (threadWaitHost) {
                     if (D_004EE500->f28) {
                         cHudLoading_ActivateHost(D_004EE500, 1);
                         show = 0;
@@ -1231,14 +1231,14 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
                 }
             }
             if (show) {
-                h = D_004EE4F0 ? D_004EE518 : D_004EE518;
+                h = threadLoadingLastMessage ? D_004EE518 : D_004EE518;
                 if (h) {
                     float t = (float)(u64x)((int)Now_66840() % 100000) / 100000.0f;
                     col.x = base.x;
                     col.y = base.y;
                     col.z = base.z;
                     col.w = base.w;
-                    if (!D_004EE4F0)
+                    if (!threadLoadingLastMessage)
                         col.w = (t > 0.5f) ? 2.0f * (1.0f - t) : 2.0f * t;
                     cFont_Display_charP_tRGBAR_int_int_etc(0.001f, D_004EE508, h, &col, -0x10E, -0xBE);
                 }
@@ -1247,7 +1247,7 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
                 u64x now = Now_66840();
                 cHudLoading_NextFrame((float)(now - D_004EE520) / 100000.0f, D_004EE500);
                 D_004EE520 = now;
-                cHudLoading_SetProgress(D_004EE500, (float)D_004EE4C8 / (float)D_004EE4D0);
+                cHudLoading_SetProgress(D_004EE500, (float)loadingFrameCounter / (float)loadingFrameTotal);
                 cHudLoading_Render(D_004EE500);
                 cTextSystem_Render(GetTextSystem());
             }
@@ -1255,7 +1255,7 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
         D_00538C68 = 1;
         D_00538C64--;
         {
-            ZOff_66840(&g_Video.slot[D_00538C60]);
+            ZOff_66840(&gXLib.slot[D_00538C60]);
             *(volatile int*)0x1000D420 = 0x400;
             *(volatile int*)0x1000D480 = 0x70000000;
             *(volatile int*)0x1000D410 = (int)&spr[4];
@@ -1268,10 +1268,10 @@ void loadingThread(void) { extern void cHudLoading_Render(Fx_66840*); extern voi
         SleepThread();
     }
 }
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef D_00539170 /* merge_units */
 #undef D_005392D8 /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef D_004EE500 /* merge_units */
 #undef g_TickCounter64 /* merge_units */
 static inline void merge_flush_func_00166840(void) {} /* merge_units */
@@ -1339,9 +1339,9 @@ extern V4_00166FE0 D_00539170;
 #define D_00539170 (*(V4_00166FE0*)&D_00539170) /* merge_units */
 
 #if 0 /* merge_units */
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 #endif /* merge_units */
-#define D_004BC1B0 (*(long long*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(long long*)&XLib_alphaBlendModes) /* merge_units */
 
 #if 0 /* merge_units */
 extern long long D_005392D8;
@@ -1358,7 +1358,7 @@ extern signed char D_004EE4C0;
 extern char D_0049C3E8[];
 extern char D_0049C3F0[];
 extern char D_0049C400[];
-extern float g_TextColourBlock;
+extern float cInterfaceElement_sGlobalTextColor;
 extern float D_0055A284;
 extern float D_0055A288;
 extern float D_0055A28C;
@@ -1385,8 +1385,8 @@ namespace mu_func_00166FE0 { extern "C" int GetTextSystem(void); } /* merge_unit
 
 }
 
-#define RS_00166FE0 ((Rs_00166FE0*)g_Video)
-#define SLOT_00166FE0(i) ((Slot_00166FE0*)(g_Video + (i) * 0x110))
+#define RS_00166FE0 ((Rs_00166FE0*)gXLib)
+#define SLOT_00166FE0(i) ((Slot_00166FE0*)(gXLib + (i) * 0x110))
 
 static inline void UM_00166FE0(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_00166FE0(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -1403,7 +1403,7 @@ struct V4c_00166FE0 {
 
 static inline void SetCol_00166FE0(const V4c_00166FE0& c)
 {
-    g_TextColourBlock = c.x;
+    cInterfaceElement_sGlobalTextColor = c.x;
     D_0055A284 = c.y;
     D_0055A288 = c.z;
     D_0055A28C = c.w;
@@ -1439,8 +1439,8 @@ extern "C" void cMachine_UpdateNetworkLobbyScreen(Screen_00166FE0* self, int fir
     D_00538C64++;
     UM_00166FE0(&RS_00166FE0->mtx[D_00538C64]);
     D_00538C68 = 1;
-    D_005392D8 = D_004BC1B0;
-    XLib_NextFrame(g_Video);
+    D_005392D8 = XLib_alphaBlendModes;
+    XLib_NextFrame(gXLib);
     {
         V4c_00166FE0 c(1.0f, 1.0f, 0.0f, 1.0f);
         SetCol_00166FE0(c);
@@ -1451,7 +1451,7 @@ extern "C" void cMachine_UpdateNetworkLobbyScreen(Screen_00166FE0* self, int fir
         D_004EE4B8 = now;
     }
     cHudNetLobby_Render(self->anim);
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     n = last - first - 1;
     if (n != 0) {
         float t = _f_ulltof((int)Now_00166FE0() % 100000) / 100000.0f;
@@ -1473,7 +1473,7 @@ extern "C" void cMachine_UpdateNetworkLobbyScreen(Screen_00166FE0* self, int fir
     }
 }
 #undef D_00539170 /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef D_005392D8 /* merge_units */
 #undef g_TickCounter64 /* merge_units */
 #undef sprintf /* merge_units */
@@ -1514,10 +1514,10 @@ int sprintf();
 
                            
 #if 0 /* merge_units */
-extern char D_0048B2F8;
+extern char gDataPath;
 #endif /* merge_units */
-extern char D_0048B2F8 []; /* merge_units */
-#define D_0048B2F8 (*(char*)&D_0048B2F8) /* merge_units */
+extern char gDataPath []; /* merge_units */
+#define gDataPath (*(char*)&gDataPath) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1534,16 +1534,16 @@ void cMachine_CreateNetworkLobbyScreen(char * arg0) { extern int cHogList_Open()
     char * var_s2;
 
     if (F_(arg0, 0x27C, int) == NULL) {
-        sprintf(spE0, "%s\\COMMON\\IALOBBYN.HOG", &D_0048B2F8);
+        sprintf(spE0, "%s\\COMMON\\IALOBBYN.HOG", &gDataPath);
         cFileMan_ctor_charP_cFileIOP_bool(sp40, spE0, 0, 0);
         if (!(cFileMan_Open(sp40) & 0xFF)) {
             temp_s0 = cHogList_Open(&D_004FFB8C, spE0, 0, 0);
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             var_s2 = (char *)(cMemMan_Allocate(0, 0x58, D_0049C390, REGION_KSEL(REGION_SEL(0x5B7, 0x5f1), 0x60C)));
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
@@ -1557,7 +1557,7 @@ void cMachine_CreateNetworkLobbyScreen(char * arg0) { extern int cHogList_Open()
         cFileMan_dtor(sp40, -1);
     }
 }
-#undef D_0048B2F8 /* merge_units */
+#undef gDataPath /* merge_units */
 #undef D_004FFB8C /* merge_units */
 static inline void merge_flush_func_001674E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1575,7 +1575,7 @@ namespace mu_func_00167630 { extern "C" int sprintf(char* d, const char* f, ...)
 namespace mu_func_00167630 { extern "C" int GetTextSystem(void); } /* merge_units */
 #pragma pop /* merge_units */
 #define GetTextSystem mu_func_00167630::GetTextSystem /* merge_units */
-#define D_004BC1B0 (*(long long*)&D_004BC1B0) /* merge_units */
+#define XLib_alphaBlendModes (*(long long*)&XLib_alphaBlendModes) /* merge_units */
 #define D_005392D8 (*(long long*)&D_005392D8) /* merge_units */
 #define g_TickCounter64 (*(unsigned long long*)&g_TickCounter64) /* merge_units */
 /* cMachine_ChooseNetworkServer (machine): lobby loading-screen tick. The quad copy and identity-matrix store are GCC-style __asm__ volatile: MW does no CSE across them, so the base address and constant are rematerialised as in retail. */
@@ -1624,7 +1624,7 @@ extern signed char D_004EE4B0;
 
 extern char D_0049C430[];
 extern char D_0049C448[];
-extern unsigned char D_005724B0;
+extern unsigned char cDME_m_CurrState;
 #if 0 /* merge_units */
 void cFileMan_ctor_charP_cFileIOP_bool(void* a, char* p, int b, int c);
 #endif /* merge_units */
@@ -1693,8 +1693,8 @@ struct cMachine;
 void cMachine_NetUpdate(cMachine* p);
 }
 
-#define RS_00167630 ((Rs_00167630*)g_Video)
-#define SLOT_00167630(i) ((Slot_00167630*)(g_Video + (i) * 0x110))
+#define RS_00167630 ((Rs_00167630*)gXLib)
+#define SLOT_00167630(i) ((Slot_00167630*)(gXLib + (i) * 0x110))
 
 static inline void UM_00167630(void* m) { int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void QR_00167630(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -1711,7 +1711,7 @@ struct V4c_00167630 {
 
 static inline void SetCol_00167630(const V4c_00167630& c)
 {
-    g_TextColourBlock = c.x;
+    cInterfaceElement_sGlobalTextColor = c.x;
     D_0055A284 = c.y;
     D_0055A288 = c.z;
     D_0055A28C = c.w;
@@ -1730,15 +1730,15 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
     if (D_004EE498 == 0) {
         char path[0x90];
         char ar[0xA0];
-        sprintf(path, D_0049C430, D_0048B2F8);
+        sprintf(path, D_0049C430, gDataPath);
         cFileMan_ctor_charP_cFileIOP_bool(ar, path, 0, 0);
         if (!(cFileMan_Open(ar) & 0xFF)) {
             int h = cHogList_Open(D_004FFB8C, path, 0, 0);
             void* p;
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             p = cMemMan_Allocate(0, 0x58, D_0049C390, REGION_KSEL(REGION_SEL(0x567, 0x5a1), 0x5bc));
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             g_ProfileLockDepth--;
             if (p) p = cHudNetLobby_ctor(p, h, D_0049C448);
             D_004EE498 = (Obj_00167630*)p;
@@ -1769,20 +1769,20 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
     D_00538C64++;
     UM_00167630(&RS_00167630->mtx[D_00538C64]);
     D_00538C68 = 1;
-    D_005392D8 = D_004BC1B0;
-    XLib_NextFrame(g_Video);
+    D_005392D8 = XLib_alphaBlendModes;
+    XLib_NextFrame(gXLib);
     {
         V4c_00167630 c(1.0f, 1.0f, 0.0f, 1.0f);
         SetCol_00167630(c);
     }
-    cHudNetLobby_HandleInput(D_004EE498, D_0055A300);
+    cHudNetLobby_HandleInput(D_004EE498, nDevices_mJoystick);
     {
         unsigned long long now = Now_00167630();
         cHudNetLobby_NextFrame(D_004EE498, _f_ulltof(now - D_004EE4A8) / 100000.0f);
         D_004EE4A8 = now;
     }
     cHudNetLobby_Render(D_004EE498);
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     cTextSystem_Render(GetTextSystem());
     D_00538C68 = 1;
     D_00538C64--;
@@ -1801,18 +1801,18 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
             ss.name = q->name;
             ss.id = q->f50;
             Net_RetryConnect(&ss);
-            while (D_005724B0 == 5) cMachine_NetUpdate((cMachine*)arg);
+            while (cDME_m_CurrState == 5) cMachine_NetUpdate((cMachine*)arg);
         }
         {
             Obj_00167630* o;
             g_PrevGameState = g_GameState;
             o = D_004EE498;
             g_GameState = 0xE;
-            if (g_ProfileLockEnabled) Alloc_Lock(9);
+            if (cTimerDisable_m_bEnable) Alloc_Lock(9);
             g_ProfileLockDepth++;
             cHudNetLobby_dtor(o, -1);
             cMemMan_Deallocate(0, o, D_0049C390, REGION_KSEL(REGION_SEL(0x5A2, 0x5dc), 0x5f7));
-            if (g_ProfileLockEnabled) EnableIntc(9);
+            if (cTimerDisable_m_bEnable) EnableIntc(9);
             D_004EE498 = 0;
             g_ProfileLockDepth--;
         }
@@ -1821,7 +1821,7 @@ extern "C" void cMachine_ChooseNetworkServer(void* arg)
 }
 #undef sprintf /* merge_units */
 #undef GetTextSystem /* merge_units */
-#undef D_004BC1B0 /* merge_units */
+#undef XLib_alphaBlendModes /* merge_units */
 #undef D_005392D8 /* merge_units */
 #undef g_TickCounter64 /* merge_units */
 #undef D_00539170 /* merge_units */
@@ -1939,16 +1939,16 @@ struct cMachine {
 };
 
 extern "C" {
-#define D_0055A300 (*(cJoystick*)D_0055A300)
+#define nDevices_mJoystick (*(cJoystick*)nDevices_mJoystick)
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern signed char g_LoadoutPending;
 extern Player* g_LocalPlayer;
 extern void* g_Hud;
 #define g_Fader ((Fader*)g_Fader)
-extern GameSystemInterface g_Game;
-#define g_Video (*(XLibT*)g_Video)
+extern GameSystemInterface gGameSystem;
+#define gXLib (*(XLibT*)gXLib)
 #define g_OptionsRecord (*(Opts**)&g_OptionsRecord)
 #define g_TickCounter64 (*(long*)&g_TickCounter64)
 extern int g_TimerAccum;
@@ -1962,18 +1962,18 @@ extern unsigned char D_0048A020;
 extern int D_0048A028;
 extern int D_005383D4;
 extern int D_005383C0;
-extern const float D_004C1FC8[];
+extern const float cGameOptions_kMaxGammaValue[];
 extern unsigned char D_004EE480;
 extern int D_004EE470;
 extern U64 D_004EE478;
 extern unsigned char D_004EE488;
 extern unsigned char D_004EE490;
 extern unsigned char D_005721B8;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern unsigned char D_005723B0;
 extern unsigned char D_005723B8;
 extern int D_005723F0;
-extern unsigned char D_00572400;
+extern unsigned char cDME_m_bPlayGame;
 extern int D_00533CA0;
 extern char D_00533CB0[];
 extern char D_004FFB8C[];
@@ -1982,14 +1982,14 @@ extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 #define D_00539170 (*(tRECT*)&D_00539170)
-extern char D_004F2CC0[];
-extern char D_005436B0[];
+extern char cGameSound_mSystemName[];
+extern char nMSGLIB_cNextFrameMsg_mName[];
 extern char D_004F5380[];
-extern char D_00555070[];
-#define D_004BC1B0 (*(U64*)&D_004BC1B0)
+extern char gScriptInterpreter[];
+#define XLib_alphaBlendModes (*(U64*)&XLib_alphaBlendModes)
 #define D_005392D8 (*(U64*)&D_005392D8)
-extern char D_004D97F0[];
-extern char D_004D9160[];
+extern char nMSGGAME_cPauseMusicMsg_vtable[];
+extern char nMSGLIB_cNextFrameMsg_vtable[];
 extern char D_004DADD0[];
 extern char D_0049C458[], D_0049C460[], D_0049C468[], D_0049C470[], D_0049C488[], D_0049C490[], D_0049C4A8[];
 extern char D_0049C4B8[], D_0049C4C8[], D_0049C4D8[], D_0049C4E8[];
@@ -2108,9 +2108,9 @@ static inline int DivTime(void)
 static inline U64 GetTicks(void) { return (U64)g_TickCounter64 + (unsigned int)(int)((float)((unsigned int)*(volatile int*)0x10000800 + (unsigned int)g_TimerAccum) / 5.76f); }
 static inline void InitVideo(cMachine* self, int flags, int a, int b, int c)
 {
-    XLib_Init(&g_Video, self->mScrResX, self->mScrResY, 0x20, a, flags, b, c);
+    XLib_Init(&gXLib, self->mScrResX, self->mScrResY, 0x20, a, flags, b, c);
 }
-static inline void SetFontScale(void) { D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * g_OptionsRecord->scale); }
+static inline void SetFontScale(void) { D_005383C0 = (unsigned char)(int)(cGameOptions_kMaxGammaValue[0] * g_OptionsRecord->scale); }
 
 #pragma push
 #pragma enumsalwaysint off
@@ -2137,17 +2137,17 @@ typedef char CheckPause28[sizeof(nMSGGAME::cPauseMusicMsg)==0x28?1:-1];
 
 static inline void ResetViewport(void)
 {
-    const tRECT& r = D_00539170; Viewport* v = &g_Video.vp[D_00538C60]; v->win = r;
+    const tRECT& r = D_00539170; Viewport* v = &gXLib.vp[D_00538C60]; v->win = r;
     v->isOnScreen = 1;
     v->isDirty = 1;
 }
 static inline bool TestAndClear(unsigned char& f) { if (f) { f = 0; return true; } return false; }
-static inline unsigned char B3() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline unsigned short B4() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline int B5() { if (g_IsMultiplayer) return D_005721C0; return 1; }
-static inline unsigned char B6() { return g_IsMultiplayer ? D_005721C0 : 1; }
-static inline bool B1() { if (g_IsMultiplayer) return D_005721C0; return true; }
-static inline bool B2() { return g_IsMultiplayer ? D_005721C0 : true; }
+static inline unsigned char B3() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline unsigned short B4() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline int B5() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
+static inline unsigned char B6() { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
+static inline bool B1() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return true; }
+static inline bool B2() { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : true; }
 static inline unsigned short R1() { if (D_005723B0 == 1) return 0x668; return 0x667; }
 static inline unsigned short R2() { return D_005723B0 == 1 ? 0x668 : 0x667; }
 static inline int R3() { if (D_005723B0 == 1) return 0x668; return 0x667; }
@@ -2159,9 +2159,9 @@ extern "C" {
 extern unsigned char D_pal_0057D440; /* quit already requested */
 extern unsigned char D_pal_004F6380; /* quit box shown */
 extern int D_pal_0057D660;
-extern unsigned char D_005721D8;
-extern char D_005721E0[];
-extern char D_005721F0[];
+extern unsigned char cDME_m_bQuit;
+extern char cDME_m_ErrStr[];
+extern char cDME_m_ErrMsg[];
 extern char D_pal_004A3EC8[]; /* "MC_ALERT" */
 extern char D_pal_004A3ED8[]; /* "HOST_LOST_NET" */
 extern char D_pal_004A3EF0[]; /* "GAME_DISCONNECT" */
@@ -2173,10 +2173,10 @@ static inline void DoQuit(unsigned char mode, const char* title, const char* msg
 {
     if (!D_pal_0057D440) {
         D_005723B0 = mode;
-        D_005721D8 = 1;
-        strncpy(D_005721E0, title, 0x10);
-        if (msg) strncpy(D_005721F0, msg, 0x80);
-        else D_005721F0[0] = 0;
+        cDME_m_bQuit = 1;
+        strncpy(cDME_m_ErrStr, title, 0x10);
+        if (msg) strncpy(cDME_m_ErrMsg, msg, 0x80);
+        else cDME_m_ErrMsg[0] = 0;
         D_pal_0057D440 = 1;
     }
 }
@@ -2188,14 +2188,14 @@ static inline void DoQuit(unsigned char mode, const char* title, const char* msg
  * s4, front end s5 at the first site; s2/s3 at the second). No instruction is added. */
 static inline void QuitBox(void)
 {
- char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_KSEL(REGION_SEL(D_0049C4B8, D_pal_004A3EC8), D_pal_004A3EC8)); resetID = R1(); fe = g_Game.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
+ char* title; int resetID; QMF pf; FrontEnd* fe; title = ((char*(*)())cDME_GetQuitTitle)() ? ((char*(*)())cDME_GetQuitTitle)() : nGlobalization_GetString_charP(REGION_KSEL(REGION_SEL(D_0049C4B8, D_pal_004A3EC8), D_pal_004A3EC8)); resetID = R1(); fe = gGameSystem.mFrontEnd; pf = (char*(*)())cDME_GetQuitMessage; cGameFrontEnd_PushMessageBox(fe, 2, title, pf(), Gui_Canvas(), resetID REGION_PAL_ARG(0) REGION_KARG(0));
 }
 unsigned char cMachine::NextFrame()
 {
     int currentTime;
     int step;
 
-    cJoystick_Poll(&D_0055A300);
+    cJoystick_Poll(&nDevices_mJoystick);
     nGobjManager_PurgeRemovals();
     currentTime = DivTime();
     if (D_0048A018 == -1) D_0048A018 = currentTime;
@@ -2208,9 +2208,9 @@ unsigned char cMachine::NextFrame()
     {
         int streamProcessCnt = cFileStreamMan_Process(GetFileStreamMan());
         if (streamProcessCnt > 40) {
-            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(true), (&g_Game), 1);
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(true), (&gGameSystem), 1);
         } else if (streamProcessCnt == 0) {
-            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(false), (&g_Game), 1);
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cPauseMusicMsg(false), (&gGameSystem), 1);
         }
     }
     if (STATE == 1) {
@@ -2220,60 +2220,60 @@ unsigned char cMachine::NextFrame()
         SetFontScale();
         cMachine_InitFonts(this);
         if (D_004FFBB2) {
-            FrontEnd_CreateCanvas(g_Game.mFrontEnd, 0);
-            FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 1, 0, 0);
+            FrontEnd_CreateCanvas(gGameSystem.mFrontEnd, 0);
+            FrontEnd_SetLoadingScreen(gGameSystem.mFrontEnd, 1, 0, 0);
 #if REGION_KOR /* Korean: wait for the loading screen (memory-card check) before the front end starts */
-            while (!FrontEnd_UpdateLoadingScreen_2C7CB0(g_Game.mFrontEnd)) ;
+            while (!FrontEnd_UpdateLoadingScreen_2C7CB0(gGameSystem.mFrontEnd)) ;
 #endif
         } else {
             cGameFrontEnd_DisplayLocalizedImage(D_0049C458, 3000);
         }
-        cGameSystem_InitFrontEnd((&g_Game));
+        cGameSystem_InitFrontEnd((&gGameSystem));
         SetGameState(2);
     }
     if (STATE == 2) {
-        cGameSystem_UpdateFrontEnd((&g_Game));
-        if (!cGameSystem_FrontEndRunning((&g_Game))) {
-            Renderer_Teardown(&g_Video);
+        cGameSystem_UpdateFrontEnd((&gGameSystem));
+        if (!cGameSystem_FrontEndRunning((&gGameSystem))) {
+            Renderer_Teardown(&gXLib);
             SetGameState(11);
         }
     }
     if (STATE == 3) {
-        cGameSystem_ShutdownFrontEnd((&g_Game));
-        if (g_Game.mFrontEnd->done) {
-            if (g_Game.mFrontEnd->multi) {
-                g_IsMultiplayer = 1;
-                if (g_Game.mFrontEnd->x32 && !g_Game.mFrontEnd->x33) {
+        cGameSystem_ShutdownFrontEnd((&gGameSystem));
+        if (gGameSystem.mFrontEnd->done) {
+            if (gGameSystem.mFrontEnd->multi) {
+                cDME_m_bIsMultiplayer = 1;
+                if (gGameSystem.mFrontEnd->x32 && !gGameSystem.mFrontEnd->x33) {
                     D_0048A008 = 1;
                     SetGameState(5);
                 } else {
                     SetGameState(14);
                 }
             } else {
-                if (g_Game.mFrontEnd->x34) SetGameState(14);
+                if (gGameSystem.mFrontEnd->x34) SetGameState(14);
                 else SetGameState(11);
-                g_IsMultiplayer = 0;
+                cDME_m_bIsMultiplayer = 0;
                 D_005721B8 = 0;
             }
         }
     } else {
-        cGameFrontEnd_LobbyUpdate(g_Game.mFrontEnd);
+        cGameFrontEnd_LobbyUpdate(gGameSystem.mFrontEnd);
     }
     if (STATE == 4) {
-        if (!String_CompareNoCase(g_Game.mFrontEnd->name, D_0049C460)) {
+        if (!String_CompareNoCase(gGameSystem.mFrontEnd->name, D_0049C460)) {
             SetGameState(7);
         } else {
-            if (!String_CompareNoCase(g_Game.mFrontEnd->name, D_0049C468)) cGameFrontEnd_BuildFinalMovie(g_Game.mFrontEnd);
+            if (!String_CompareNoCase(gGameSystem.mFrontEnd->name, D_0049C468)) cGameFrontEnd_BuildFinalMovie(gGameSystem.mFrontEnd);
             SetGameState(8);
         }
-        cGameFrontEnd_Suspend(g_Game.mFrontEnd, 0);
+        cGameFrontEnd_Suspend(gGameSystem.mFrontEnd, 0);
     }
     {
         if (STATE == 9 || STATE == 10 || STATE == 11 || STATE == 12 || STATE == 8 || STATE == 7) {
             u32 movieXInitFlags;
             if (STATE == 9) {
-                while (!FrontEnd_UpdateLoadingScreen_2C7CB0(g_Game.mFrontEnd)) ;
-                FrontEnd_SetLoadingScreen(g_Game.mFrontEnd, 0, 0, 0);
+                while (!FrontEnd_UpdateLoadingScreen_2C7CB0(gGameSystem.mFrontEnd)) ;
+                FrontEnd_SetLoadingScreen(gGameSystem.mFrontEnd, 0, 0, 0);
             }
             movieXInitFlags = this->mVideoMode | 8;
             if (!(this->mVideoMode & 4)) movieXInitFlags |= 1;
@@ -2282,24 +2282,24 @@ unsigned char cMachine::NextFrame()
             SetFontScale();
             cMachine_InitFonts(this);
             {
-                cJoystick& js = D_0055A300;
+                cJoystick& js = nDevices_mJoystick;
                 D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;
             }
-            cGameSystem_PlayMovie_void((&g_Game));
+            cGameSystem_PlayMovie_void((&gGameSystem));
             SetGameState(13);
         }
     }
     if (STATE == 13) {
         if (D_004FFC00) {
-            cJoystick& js = D_0055A300;
+            cJoystick& js = nDevices_mJoystick;
             if (!D_004EE480) {
                 D_004EE480 = (js.buttons & REGION_KSEL(0x40, 0x20)) == 0;
             } else if (js.buttons & REGION_KSEL(0x40, 0x20)) {
-                cGameSystem_EndMovie((&g_Game));
+                cGameSystem_EndMovie((&gGameSystem));
                 cJoystick_Debounce(&js);
             }
         }
-        cGameSystem_UpdateMovie((&g_Game));
+        cGameSystem_UpdateMovie((&gGameSystem));
         if (!D_004FFC00) {
 #if REGION_KOR /* Korean: switch on the raw state (addi) */
             switch ((unsigned char)g_PrevGameState) {
@@ -2338,19 +2338,19 @@ unsigned char cMachine::NextFrame()
                 SetGameState(14);
                 break;
             }
-            Renderer_Teardown(&g_Video);
+            Renderer_Teardown(&gXLib);
         }
     }
     if (STATE == 14) {
         App_BindIopRpc(this);
         cHogList_CloseAll(D_004FFB8C);
-        Renderer_Teardown(&g_Video);
+        Renderer_Teardown(&gXLib);
         InitVideo(this, this->mVideoMode, 0x10, REGION_KSEL(0x157C, 0xDAC), -1);
         D_005383D4 = this->mFrameRateCap;
 #if REGION_KOR /* Korean: the fonts are loaded before the level bin is created */
         cMachine_InitFonts(this);
 #endif
-        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * o->scale); }
+        cMemMan_Init_int_uint_uint(3, cMemBin_GetTotalFreeMem(D_00533CB0) - 0x1000, 0x10); { Opts* o = g_OptionsRecord; D_00533CA0 = 3; D_005383C0 = (unsigned char)(int)(cGameOptions_kMaxGammaValue[0] * o->scale); }
 #if !REGION_KOR
         cMachine_InitFonts(this);
 #endif
@@ -2370,8 +2370,8 @@ unsigned char cMachine::NextFrame()
                     D_004EE470 = 0;
                     g_LoadoutPending = 1;
                     D_004EE478 = 0;
-                    cJoystick_Poll(&D_0055A300);
-                    if (g_IsMultiplayer) {
+                    cJoystick_Poll(&nDevices_mJoystick);
+                    if (cDME_m_bIsMultiplayer) {
                         gui = GuiManager_OpenGui(Gui_Manager(), D_0049C470, D_0049C488);
                     } else {
                         gui = GuiManager_OpenGui(Gui_Manager(), D_0049C490, D_0049C4A8);
@@ -2381,7 +2381,7 @@ unsigned char cMachine::NextFrame()
             } else if ((unsigned char)g_LoadoutPending == 1) {
                 U64 time;
                 float fstep;
-                XLib_NextFrame(&g_Video);
+                XLib_NextFrame(&gXLib);
                 ResetViewport();
                 time = GetTicks();
                 fstep = (float)(time - D_004EE478) / 100000.0f;
@@ -2392,7 +2392,7 @@ unsigned char cMachine::NextFrame()
                 GuiCanvas_ProcessInput_void(Gui_Canvas());
                 Gui_Canvas()->NextFrame(fstep);
                 {
-                    void* gameSound = cSystemContainer_GetSystem((&g_Game), D_004F2CC0);
+                    void* gameSound = cSystemContainer_GetSystem((&gGameSystem), cGameSound_mSystemName);
                     QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), gameSound, 1);
                 }
 #if REGION_PAL || REGION_KOR
@@ -2403,9 +2403,9 @@ unsigned char cMachine::NextFrame()
                 asm { move v0, none }
                 int box = none;
 #endif
-                if (g_IsMultiplayer) {
+                if (cDME_m_bIsMultiplayer) {
                     cHeadSet_NextFrame(0);
-                    if (D_00572400) {
+                    if (cDME_m_bPlayGame) {
                         void* gui;
                         g_LoadoutPending = 0;
                         gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C470);
@@ -2415,23 +2415,23 @@ unsigned char cMachine::NextFrame()
                         }
                         gui = GuiManager_FindOpenGui(Gui_Manager(), D_0049C490);
                         if (gui) Gui_Canvas()->RemoveWidget(gui);
-                        while (cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, -1)) ;
+                        while (cGameFrontEnd_PopMessageBox(gGameSystem.mFrontEnd, -1)) ;
                         ((VObj*)g_LocalPlayer->man)->SetState(4);
                     }
 #if REGION_PAL || REGION_KOR
                     if (((unsigned char(*)())cDME::Quit)() && !D_pal_004F6380) {
                         QuitBox();
-                        if (box != -2) cGameFrontEnd_PopMessageBox(g_Game.mFrontEnd, box);
+                        if (box != -2) cGameFrontEnd_PopMessageBox(gGameSystem.mFrontEnd, box);
                         D_pal_004F6380 = 1;
                     }
                     if (TestAndClear(D_005723B8)) {
-                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+                        cGameFrontEnd_LobbyDestroy(gGameSystem.mFrontEnd, 0);
                         DoQuit(0, D_pal_004A3EF0, nGlobalization_GetString_charP(D_pal_004A3ED8));
                     }
 #else
                     if (((unsigned char(*)())cDME::Quit)()) QuitBox();
                     if (TestAndClear(D_005723B8)) {
-                        cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+                        cGameFrontEnd_LobbyDestroy(gGameSystem.mFrontEnd, 0);
                         if (B3()) {
                             cString title;
                             cString message;
@@ -2439,7 +2439,7 @@ unsigned char cMachine::NextFrame()
                             std_basic_string_char_char_traits_char_ctor_charP(&message, nGlobalization_GetString_charP(D_0049C4D8));
                             {
                                 const char* m = std_basic_string_char_char_traits_char_c_str(&message);
-                                cGameFrontEnd_PushMessageBox(g_Game.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
+                                cGameFrontEnd_PushMessageBox(gGameSystem.mFrontEnd, 2, std_basic_string_char_char_traits_char_c_str(&title), m, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                             }
                             String_Dtor(&message, 0);
                             String_Dtor(&title, 0);
@@ -2454,12 +2454,12 @@ unsigned char cMachine::NextFrame()
                 cScene* scene = cSceneManager_GetSceneBelongingTo(GetSceneManager(), m);
                 if (nActivation_IsActivationLoaded(scene->activation)) {
                     cHud_LoadScopes(g_Hud);
-                    cJoystick_Debounce(&D_0055A300);
+                    cJoystick_Debounce(&nDevices_mJoystick);
                     SetGameState(15);
-                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cStartLevelMsg(), (&g_Game), 1);
+                    QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGGAME::cStartLevelMsg(), (&gGameSystem), 1);
                     cScreenFader_StartFade(g_Fader, 2.0f, 1);
-                    cScriptInterpreter_StartLevel(D_00555070);
-                    Game_ClearOtherAgentsB70((&g_Game));
+                    cScriptInterpreter_StartLevel(gScriptInterpreter);
+                    Game_ClearOtherAgentsB70((&gGameSystem));
                     cBackpack_SaveCratesInfo();
                 }
             }
@@ -2499,43 +2499,43 @@ unsigned char cMachine::NextFrame()
             int n = D_005723F0;
             if (D_0048A028 - 1 == n) {
                 cMachine_DestroyNetworkLobbyScreen((O_166F20*)this);
-                Renderer_Teardown(&g_Video);
+                Renderer_Teardown(&gXLib);
                 SetGameState(9);
             }
         }
     }
     {
         if (STATE == 15 || STATE == 19) {
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 cNetObj_NextFrame();
 #if REGION_PAL || REGION_KOR
                 if (B3() && D_pal_0057D660 == 0) DoQuit(0, D_pal_004A3F20, nGlobalization_GetString_charP(D_pal_004A3F10));
 #endif
                 if (STATE != 19 && ((unsigned char(*)())cDME::Quit)()) QuitBox();
-                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(g_Game.mFrontEnd, 0);
+                if (TestAndClear(D_005723B8)) cGameFrontEnd_LobbyDestroy(gGameSystem.mFrontEnd, 0);
             }
-            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&g_Game))) SetGameState(20);
-            XLib_NextFrame(&g_Video);
+            if (STATE == 19 && g_Fader->level == 0.0f && cGameSystem_AllAgentDataReceived((&gGameSystem))) SetGameState(20);
+            XLib_NextFrame(&gXLib);
             ResetViewport();
             DequeueMessages();
             nGobjManager_PurgeRemovals();
-            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), (&g_Game), 1);
+            QueueMessage_cMessageR_cSystemP_int((Msg*)&nMSGLIB::cNextFrameMsg(), (&gGameSystem), 1);
             /* Access through the corresponding unsigned type is permitted for int
      * storage. Keep the actual compound update and avoid a narrowing signed
      * conversion on the stored result; no new object, volatility or barrier. */
     ((u32&)g_TimerAccum) += (u32)*(volatile int*)0x10000800;
             *(volatile int*)0x10000800 = 0;
-            cGameSystem_Render((&g_Game));
-            D_005392D8 = D_004BC1B0;
+            cGameSystem_Render((&gGameSystem));
+            D_005392D8 = XLib_alphaBlendModes;
             {
-                Viewport* v = &g_Video.vp[D_00538C60];
+                Viewport* v = &gXLib.vp[D_00538C60];
                 v->ominz = 0;
                 v->omaxz = 1.0f;
                 v->isDirty = 1;
                 v->isOrtho = 1;
             }
             {
-                void* m = &g_Video.view[D_00538C64];
+                void* m = &gXLib.view[D_00538C64];
                 __int128 t;
                 __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $0; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $0; sq %0, 0x0(%1)" : "=&r"(t) : "r"(m) : "memory");
                 D_00538C68 = 1;
@@ -2548,10 +2548,10 @@ unsigned char cMachine::NextFrame()
         EOLFlags* eolFlags;
         cConsole_Deactivate((Tog_165540*)this->mConsole);
         cMachine_UnloadLoadingScreen(this);
-        cGameSystem_Reset((&g_Game));
+        cGameSystem_Reset((&gGameSystem));
         DELETE_DELAYS();
         cHogList_CloseAll(D_004FFB8C);
-        Renderer_Teardown(&g_Video);
+        Renderer_Teardown(&gXLib);
         cMemMan_ReleaseBin(1);
         D_00533CA0 = 0;
         cMemMan_ReleaseBin(3);
@@ -2573,13 +2573,13 @@ unsigned char cMachine::NextFrame()
 #error native game RTTI policy must remain off through EOF
 #endif
 static inline void merge_flush_func_00167C40(void) {} /* merge_units */
-#undef g_Video
+#undef gXLib
 #undef g_Fader
-#undef D_0055A300
+#undef nDevices_mJoystick
 #undef g_OptionsRecord
 #undef g_TickCounter64
 #undef D_00539170
-#undef D_004BC1B0
+#undef XLib_alphaBlendModes
 #undef D_005392D8
 #pragma pop /* merge_units */
 /* merge_units: end func_00167C40 */
@@ -2606,7 +2606,7 @@ static inline void merge_flush_func_00169210(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: restore vtable, run cMessage base, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor, D_004D97F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cPauseMusicMsg_dtor, nMSGGAME_cPauseMusicMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00169270(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00169270 */
@@ -2627,15 +2627,15 @@ static inline void merge_flush_func_001692D0(void) {} /* merge_units */
 
 /* merge_units: begin func_001692F0 */
 #pragma push /* merge_units */
-extern char D_005721F0[];
-extern char D_005721E0[];
+extern char cDME_m_ErrMsg[];
+extern char cDME_m_ErrStr[];
 
 /* Lazy singleton: returns the instance if set up, else initializes it. */
 char* cDME_GetQuitMessage(void) {
-    if (D_005721F0[0]) {
-        return D_005721F0;
+    if (cDME_m_ErrMsg[0]) {
+        return cDME_m_ErrMsg;
     }
-    return nGlobalization_GetString_charP(D_005721E0);
+    return nGlobalization_GetString_charP(cDME_m_ErrStr);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001692F0(void) {} /* merge_units */
@@ -2645,17 +2645,17 @@ static inline void merge_flush_func_001692F0(void) {} /* merge_units */
 /* merge_units: begin func_00169330 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern signed char D_005721F0;
+extern signed char cDME_m_ErrMsg;
 #endif /* merge_units */
-#define D_005721F0 (*(signed char*)&D_005721F0) /* merge_units */
+#define cDME_m_ErrMsg (*(signed char*)&cDME_m_ErrMsg) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int D_005721E0;
+extern int cDME_m_ErrStr;
 #endif /* merge_units */
-#define D_005721E0 (*(int*)&D_005721E0) /* merge_units */
+#define cDME_m_ErrStr (*(int*)&cDME_m_ErrStr) /* merge_units */
 
 
 
@@ -2669,16 +2669,16 @@ extern int nGlobalization_GetString_charP(void*);
 
 
 
-/* Returns nGlobalization_GetString_charP(&D_005721E0) when the D_005721F0 flag is set, else 0. */
+/* Returns nGlobalization_GetString_charP(&cDME_m_ErrStr) when the cDME_m_ErrMsg flag is set, else 0. */
 char* cDME_GetQuitTitle(void) {
-    int r = D_005721F0;
-    if (r != 0) r = nGlobalization_GetString_charP(&D_005721E0);
+    int r = cDME_m_ErrMsg;
+    if (r != 0) r = nGlobalization_GetString_charP(&cDME_m_ErrStr);
     else r = 0;
     return (char*)r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005721F0 /* merge_units */
-#undef D_005721E0 /* merge_units */
+#undef cDME_m_ErrMsg /* merge_units */
+#undef cDME_m_ErrStr /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
 static inline void merge_flush_func_00169330(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2686,17 +2686,17 @@ static inline void merge_flush_func_00169330(void) {} /* merge_units */
 
 /* merge_units: begin func_00169360 */
 #pragma push /* merge_units */
-extern unsigned char D_005721D8;
+extern unsigned char cDME_m_bQuit;
 
 int cDME_Quit(void) {
     int v0;
     int cond;
 
-    v0 = D_005721D8;
+    v0 = cDME_m_bQuit;
     cond = v0 == 0;
     if (cond) goto L00169380;
     v0 = 0 + 1;
-    D_005721D8 = 0;
+    cDME_m_bQuit = 0;
     goto L00169388;
 L00169380:;
     v0 = 0;
@@ -2719,7 +2719,7 @@ static inline void merge_flush_func_00169360(void) {} /* merge_units */
 
 
 extern void* D_004FFC04;
-extern unsigned char g_IsMultiplayer;    /* nonzero in a multiplayer game */
+extern unsigned char cDME_m_bIsMultiplayer;    /* nonzero in a multiplayer game */
 extern int cNetMsgThrottle_NextFrame(void);
 extern int cDME_GetLobby(void);
 extern int DME_Update(void);
@@ -2727,7 +2727,7 @@ extern int DME_Update(void);
 /* Per-frame service: flush network messages in multiplayer, then update D_004FFC04. */
 void cMachine_NetUpdate(struct cMachine* self) {
     (void)self;
-    if (g_IsMultiplayer != 0) {
+    if (cDME_m_bIsMultiplayer != 0) {
         cNetMsgThrottle_NextFrame();
         DME_Update();
     }
@@ -2743,7 +2743,7 @@ static inline void merge_flush_func_00169390(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* library prototypes shared by the blocks below (C linkage) */
 int sprintf(void *, const void *, ...);
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern void cDME_StartUpdateThread(void);
 extern void cTeam_Init(void);
 extern void cGameSystem_Init(void* w);
@@ -2760,16 +2760,16 @@ extern void DME_Update(void);
 
 static inline int IsHostGR(void)
 {
-    if (g_IsMultiplayer) return D_005721C0;
+    if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost;
     return 1;
 }
 void cMachine_NetInit(struct cMachine* self)
 {
     (void)self;
-    if (g_IsMultiplayer) cDME_StartUpdateThread();
+    if (cDME_m_bIsMultiplayer) cDME_StartUpdateThread();
     cTeam_Init();
-    cGameSystem_Init(&g_Game);
-    if (g_IsMultiplayer) {
+    cGameSystem_Init(&gGameSystem);
+    if (cDME_m_bIsMultiplayer) {
         cDME_JoinGame();
         cDME_SetNetReady();
         if (!IsHostGR()) {
@@ -2779,7 +2779,7 @@ void cMachine_NetInit(struct cMachine* self)
             cTeam_Init();
         }
     }
-    if (g_IsMultiplayer) DME_Update();
+    if (cDME_m_bIsMultiplayer) DME_Update();
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef DME_Update /* merge_units */
@@ -2791,11 +2791,11 @@ static inline void merge_flush_func_001693F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct O169 { char pad[0x278]; unsigned char b278; } O169;
 extern unsigned char D_0048A010;
-extern char D_00555070[];
-extern char D_0048B2F8[];
+extern char gScriptInterpreter[];
+extern char gDataPath[];
 extern char g_LevelDirName[];
 extern char D_004FFB8C[];
-extern char g_AgentPartCache[];
+extern char monster[];
 extern void Iop_LoadMcUsbModules(void);
 extern int cScriptInterpreter_Init(char*, char*, char*);
 extern void cScriptInterpreter_SetHog(char*, int);
@@ -2812,18 +2812,18 @@ void App_BindIopRpc(struct cMachine* self) {
     D_0048A010 = 0;
     Iop_LoadMcUsbModules();
     cMachine_InitUSB(o);
-    if (cScriptInterpreter_Init(D_00555070, D_0048B2F8, g_LevelDirName)) {
+    if (cScriptInterpreter_Init(gScriptInterpreter, gDataPath, g_LevelDirName)) {
         char* arc;
         int h;
-        sprintf(buf, "%s\\COMMON\\SCRIPTS.HOG", D_0048B2F8);
+        sprintf(buf, "%s\\COMMON\\SCRIPTS.HOG", gDataPath);
         arc = D_004FFB8C;
         h = cHogList_Open(arc, (int)buf, 0, 0);
-        cScriptInterpreter_SetHog(D_00555070, h);
-        cScriptInterpreter_ExecClientScripts(D_00555070);
+        cScriptInterpreter_SetHog(gScriptInterpreter, h);
+        cScriptInterpreter_ExecClientScripts(gScriptInterpreter);
         cAgentData_LoadPartData(h);
         cHogList_Close(arc, buf);
     }
-    Monster_MonsterInit(g_AgentPartCache);
+    Monster_MonsterInit(monster);
     cMemMan_Init_int_uint_uint(2, 0xC1C00, 16);
     cNellyMoser_nmsCreate();
     o->b278 = 1;
@@ -2854,13 +2854,13 @@ void StringPool_Load(F1Game1695* g)
     SFOLibInit(1);
     cMachine_InitTimers(g);
     cMachine_InitINI((Game*)g);
-    nGlobalization_LoadCommonStrings(D_0048B2F8);
+    nGlobalization_LoadCommonStrings(gDataPath);
     Iop_LoadPadSoundModules();
     cMachine_InitJoystick(g);
     if ((unsigned char)g_GameState == 9) {
-        XLib_Init((struct XLibT*)g_Video, g->x254, g->x258, 0x20, 0x10, g->b250, 4000, 500);
+        XLib_Init((struct XLibT*)gXLib, g->x254, g->x258, 0x20, 0x10, g->b250, 4000, 500);
         D_005383D4 = g->x260;
-        D_005383C0 = (unsigned char)(int)(D_004C1FC8[0] * (*(struct Opts**)&g_OptionsRecord)->scale);
+        D_005383C0 = (unsigned char)(int)(cGameOptions_kMaxGammaValue[0] * (*(struct Opts**)&g_OptionsRecord)->scale);
         cMachine_InitFonts((struct cMachine*)g);
         FrontEnd_CreateCanvas((struct FrontEnd*)D_004FFC04, 0);
 #if REGION_PAL || REGION_KOR
@@ -2953,8 +2953,8 @@ extern char D_004D97B0;
 #define D_004D97B0 (*(char*)&D_004D97B0) /* merge_units */
 
 
-extern unsigned char g_ProfileLockEnabled;
-extern int g_FrameCounter;
+extern unsigned char cTimerDisable_m_bEnable;
+extern int nDevices_mFrameTicks;
 }
 extern "C" char * cMachine_ctor(char * arg0) {
     int var_s2;
@@ -2963,12 +2963,12 @@ extern "C" char * cMachine_ctor(char * arg0) {
 
     cSystemContainer_ctor_void();
     F_(arg0, 0x0, int) = (int)(&D_004D97B0);
-    cConsole_ctor(arg0 + 0x2C, "1.0", D_0055A700);
+    cConsole_ctor(arg0 + 0x2C, "1.0", nDevices_mKeyboard);
     cDME_ctor(arg0 + 0x279);
     F_(arg0, 0x268, int) = 0;
     F_(arg0, 0x264, int) = 0;
     var_s2 = 0;
-    g_FrameCounter = 0;
+    nDevices_mFrameTicks = 0;
     var_s0 = 0;
     F_(arg0, 0x270, int) = 0;
     F_(arg0, 0x274, int) = 0;
@@ -3055,7 +3055,7 @@ static inline void merge_flush_func_00169920(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
-extern "C" char D_004D97F0[];
+extern "C" char nMSGGAME_cPauseMusicMsg_vtable[];
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cPauseMusicMsg_Clone, 0x28, "gameSound_msg.hh", 0x9C)
     p->vt = D_004DFD80;
@@ -3067,7 +3067,7 @@ MSG_CLONE_BEGIN(cPauseMusicMsg_Clone, 0x28, "gameSound_msg.hh", 0x9C)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004D97F0;
+    p->vt = nMSGGAME_cPauseMusicMsg_vtable;
     F(unsigned char, 0x24) = S(unsigned char, 0x24);
 MSG_CLONE_END
 static inline void merge_flush_func_00169960(void) {} /* merge_units */

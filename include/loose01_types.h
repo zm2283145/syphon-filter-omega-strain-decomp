@@ -164,7 +164,7 @@ typedef struct PtrMsg {
 } PtrMsg;
 
 /*
- * Record view into the table at g_Video: record i starts at g_Video + i * 0x110
+ * Record view into the table at gXLib: record i starts at gXLib + i * 0x110
  * (index from D_00538C60); only the fields used here (0x2E0..0x2F6) are named.
  */
 typedef struct Slot110View {
@@ -249,7 +249,7 @@ typedef struct Unk229E60 {
     int unk2C;             /* 0x2C */
 } Unk229E60;
 
-/* Global object at D_00489738 (only field read here). */
+/* Global object at _impure_ptr (only field read here). */
 typedef struct Unk489738 {
     char pad00[0xC];
     int unk0C;             /* 0x0C */

@@ -16,13 +16,13 @@ extern "C" {
 extern void cMessage_ctor_cMessageNameR(Evt0025E220* e, void* type);
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt0025E220* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0025E220** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0025E220** out, void* in);
-extern char D_004DC7F0[];
-extern char D_004F80B8[];
-extern unsigned char D_005721D0;
+extern char nMSGGAME_cSwitchBodiesMsg_vtable[];
+extern char nMSGGAME_cSwitchBodiesMsg_m_Name[];
+extern unsigned char cDME_m_bNetSync;
 }
 static inline int Eq0025E220(Node0025E220* a, Node0025E220* b) { return a == b; }
 #pragma push
@@ -30,7 +30,7 @@ static inline int Eq0025E220(Node0025E220* a, Node0025E220* b) { return a == b; 
 #pragma opt_propagation off
 extern "C" int cSwitchBodiesMsg_SwitchBodiesCallback(int a0, int a1, int a2, Arg0025E220* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0025E220 e;
         int k[1];
         Node0025E220* end[1];
@@ -38,17 +38,17 @@ extern "C" int cSwitchBodiesMsg_SwitchBodiesCallback(int a0, int a1, int a2, Arg
         int tmp[1];
         Node0025E220* n;
         Arg0025E220* a = arg;
-        cMessage_ctor_cMessageNameR(&e, D_004F80B8);
-        e.vt = D_004DC7F0;
+        cMessage_ctor_cMessageNameR(&e, nMSGGAME_cSwitchBodiesMsg_m_Name);
+        e.vt = nMSGGAME_cSwitchBodiesMsg_vtable;
         e.f2C = a->a8;
         e.f30 = a->aC;
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0025E220(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DC7F0;
+        e.vt = nMSGGAME_cSwitchBodiesMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x10;
@@ -64,7 +64,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_004F80B0;
+extern int nMSGGAME_cSwitchBodiesMsg_m_uiMsgID;
 extern int cSwitchBodiesMsg_SwitchBodiesCallback();
 unsigned char cSwitchBodiesMsg_InitNet(void) {
     int buf[2];
@@ -74,7 +74,7 @@ unsigned char cSwitchBodiesMsg_InitNet(void) {
     unsigned char r = 0;
     busy = NetRegisterMessageStart();
     if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 &&
-        NetMessageField(buf, b, 4, 1) == 0 && NetRegisterMessage(&D_004F80B0, 2, cSwitchBodiesMsg_SwitchBodiesCallback) == 0) {
+        NetMessageField(buf, b, 4, 1) == 0 && NetRegisterMessage(&nMSGGAME_cSwitchBodiesMsg_m_uiMsgID, 2, cSwitchBodiesMsg_SwitchBodiesCallback) == 0) {
         r = 1;
     }
     return r;
@@ -99,7 +99,7 @@ int cSwitchBodiesMsg_Pack(Msg* m, int p1, int* type, int p3, int p4, unsigned in
         out->b = m->b;
         if (type) {
             result = 16;
-            *type = D_004F80B0;
+            *type = nMSGGAME_cSwitchBodiesMsg_m_uiMsgID;
         }
     }
     return result;

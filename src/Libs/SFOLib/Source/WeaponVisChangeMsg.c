@@ -355,20 +355,20 @@ static inline void merge_flush_func_00440070(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int NetObjectMgr_RemoveTransferTimer_42D300(int *);                             
-extern unsigned char D_005721D0;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bInCallback;
 
 int cNetTransferRecvMsg_NetReceive(int d0, int d1, int d2, char * arg3) {
     int sp18[2];
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
-    if (D_005721D0 != 0) {
+    if (cDME_m_bNetSync != 0) {
         sp18[0] = F_(arg3, 0x8, int);
         NetObjectMgr_RemoveTransferTimer_42D300(sp18);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0xC;
 }
 static inline void merge_flush_func_00440100(void) {} /* merge_units */
@@ -453,15 +453,15 @@ static inline void merge_flush_func_004402E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #if 0 /* merge_units */
-extern "C" unsigned char D_005723C8;
+extern "C" unsigned char cDME_m_bInCallback;
 #endif /* merge_units */
-#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(unsigned char*)&cDME_m_bInCallback) /* merge_units */
 
 
 #pragma define_section REENT_DTOR ".dtors_drop" far_absolute RX
 struct ReentGuard {
-    ReentGuard() { if (!D_005723C8) D_005723C8 = 1; }
-    __declspec(weak) __declspec(REENT_DTOR) ~ReentGuard() { D_005723C8 = 0; }
+    ReentGuard() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
+    __declspec(weak) __declspec(REENT_DTOR) ~ReentGuard() { cDME_m_bInCallback = 0; }
 };typedef struct E440 { int a, b, f8; } E440;
 extern "C" {
 extern int D_00494198;
@@ -477,7 +477,7 @@ extern "C" int cNetLevelInfoMsg_NetReceive(int a0, int a1, int a2, E440* ev) {
     }
     return 12;
 }
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 static inline void merge_flush_func_00440370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00440370 */

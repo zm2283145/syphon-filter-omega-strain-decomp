@@ -78,9 +78,9 @@ float D_0049D000[2] = { 0.0f, 0.0f };
 
 float D_0049D008[2] = { 0.0f, 0.0f };
 
-int g_HumanActorClassKey[4] = { 0, 0, 0, 0 };
+int cHuman_mSubclassId[4] = { 0, 0, 0, 0 };
 
-unsigned char ActorNodeCodeTable[3] = { 0x00, 0x02, 0x05 };
+unsigned char cHuman_boneIdLookupTable[3] = { 0x00, 0x02, 0x05 };
 
 unsigned char D_0049D023[1] __attribute__((aligned(1))) = { 0x09 };
 

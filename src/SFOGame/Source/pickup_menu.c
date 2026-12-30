@@ -40,7 +40,7 @@ static inline void merge_flush_func_00250EE0(void) {} /* merge_units */
 
 #include "pickup_menu_types.h"
 
-extern char g_PickupTextColour[]; /* text colour (Vec4f; set by sinit and backpack Global_SetPickupTextColor) */
+extern char lTextColor[]; /* text colour (Vec4f; set by sinit and backpack Global_SetPickupTextColor) */
 #if 0 /* merge_units */
 extern float cTextArea_SetColor(PickupMenu* text, char* color);
 #endif /* merge_units */
@@ -53,7 +53,7 @@ float cTextArea_SetColor(void*, void*); /* merge_units */
 float cPickupMenu_PickupEntry_SetupTextArea(PickupMenu* text) { extern float cTextArea_SetColor(PickupMenu* text, char* color); /* merge_units */
     text->unk10 = 1;
     text->unk11 = 1;
-    return cTextArea_SetColor(text, g_PickupTextColour);
+    return cTextArea_SetColor(text, lTextColor);
 }
 static inline void merge_flush_func_00251040(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -234,7 +234,7 @@ struct Msg_251370 {
 struct Ent_251370 { int a0; int pad4; int v; char pad0C[0x10]; };
 struct Self_251370 { Ent_251370 e[5]; char pad8C[4]; int count; int cur; };
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 extern char D_004A79A8[];
 void cFileMan_ctor_void(void* m);
@@ -284,7 +284,7 @@ extern "C" void cPickupMenu_PrevWeapon(Self_251370* s)
         cSndFx_SetSndFx(p, 3, D_004A79A8, 0, 0);
         EffectMsg_WrapRequest(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
         m.vtbl = D_004DAE30;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
@@ -373,7 +373,7 @@ extern "C" void PickupMenu_OnRight(Self_251500* s)
         cSndFx_SetSndFx(p, 3, D_004A79A8, 0, 0);
         EffectMsg_WrapRequest(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
         m.vtbl = D_004DAE30;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
@@ -460,7 +460,7 @@ extern "C" void cPickupMenu_Prev(Self_251690* s)
         cSndFx_SetSndFx(p, 3, D_004A79A8, 0, 0);
         EffectMsg_WrapRequest(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
         m.vtbl = D_004DAE30;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
@@ -545,7 +545,7 @@ extern "C" void cPickupMenu_Next(Self_2517D0* s)
         cSndFx_SetSndFx(p, 3, D_004A79A8, 0, 0);
         EffectMsg_WrapRequest(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
         m.vtbl = D_004DAE30;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
@@ -827,27 +827,27 @@ struct Self_251920 {
 extern "C" {
 extern int g_WeaponDatabase;
 extern void* g_Hud;
-extern unsigned char g_IsMultiplayer;
-extern char g_ActorActionMsgClass[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char nMSGLIB_cCharActionMsg_mName[];
 extern char D_004A79B8[];
 extern char D_004F17B0[];
 extern char D_004F1AF0[];
 extern char D_004F7EA0[];
 extern char D_004DC480[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern char D_004A79D0[];
 extern char D_004A79C8[];
-extern char D_004E01A0[];
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_ObjectId_vtable[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 extern char D_004FF2B8[];
 extern char D_004DCC50[];
-extern char D_004DCD70[];
+extern char nMSGGAME_cAIGOBJMsg_vtable[];
 extern char D_004F7EE0[];
 extern char D_004DC460[];
-extern int D_005721A8;
-extern int D_00494178;
-extern char D_005061B0[];
-extern char D_004DCEF0[];
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
+extern char cNetBackpackMsg_m_Name[];
+extern char cNetBackpackMsg_vtable[];
 void cMessage_ctor_cMessageNameR(void* msg, void* name);
 #if 0 /* merge_units */
 void EffectMsg_WrapRequest(EMsg_251920* msg, void* action);
@@ -958,8 +958,8 @@ static inline void InvMsgCtor(Msg_251920* m, int id, int n, Human_251920* h)
 }
 static inline void NetMsgCtor(Msg_251920* m, Owner_251920* pk, int idx)
 {
-    cMessage_ctor_cMessageNameR(m, D_005061B0);
-    m->vtbl = D_004DCEF0;
+    cMessage_ctor_cMessageNameR(m, cNetBackpackMsg_m_Name);
+    m->vtbl = cNetBackpackMsg_vtable;
     m->w28 = (int)pk;
     m->flag = 4;
     m->w2C = idx;
@@ -967,19 +967,19 @@ static inline void NetMsgCtor(Msg_251920* m, Owner_251920* pk, int idx)
 }
 static inline int MyIdx(int net)
 {
-    if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, net);
-    return D_00494178;
+    if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, net);
+    return cDME_m_nClientIndex;
 }
 static inline int GetIdx(int net)
 {
-    return g_IsMultiplayer ? MyIdx(net) : 0;
+    return cDME_m_bIsMultiplayer ? MyIdx(net) : 0;
 }
 static inline void PlaySnd(Act_251920* snd)
 {
     EMsg_251920 m;
     EffectMsg_WrapRequest(&m, snd);
     m.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
     m.vtbl = D_004DAE30;
     cFileMan_dtor(m.partB, -1);
     cFileMan_dtor(m.partA, -1);
@@ -1055,7 +1055,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
         if (sameWpn && cBackpack_SlotIsReplaceable(self->owner, entry->id)) {
             packHasWeapon = sameWpn = false;
         }
-        unlocked = isHolsterWpn && !dual && sameWpn && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(g_Game, -1), 1);
+        unlocked = isHolsterWpn && !dual && sameWpn && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(gGameSystem, -1), 1);
         cBackpack_GetAmmoCounts(self->owner, entry->id, &packAmmo, &packClipAmmo, &packTotalAmmo);
         if (sameWpn && !unlocked && packHasWeapon) {
             int taken = cWeapon_PickupAmmo_eWpnSlot_int_bool(inv, slot, packTotalAmmo, 0);
@@ -1064,7 +1064,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
                 EMsg_251920 msg;
                 cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F17B0, &humanPos);
                 msg.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                 if (self->owner->net == 1) {
                     Msg_251920 msg2;
                     cMessage_ctor_cMessageNameR(&msg2, D_004F7EA0);
@@ -1074,7 +1074,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
                     msg2.w28 = -1;
                     msg.flag = 2;
                     QueueMessage_cMessageR_cSystemP_int(&msg2, self->owner, 0);
-                    msg2.vtbl = D_004DCF10;
+                    msg2.vtbl = cNetMsg_vtable;
                     cMessage_dtor(&msg2, 0);
                 }
                 msg.vtbl = D_004DAE30;
@@ -1115,7 +1115,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
                 char strbuff[128];
                 cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F1AF0, &humanPos);
                 msg.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                 dbEntry = cWeaponDB_GetEntry(db, entry->id);
                 if (unlocked) slot = 1;
                 cWeapon_Add(inv, entry->id, 0, 0, 0, 0);
@@ -1156,7 +1156,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
                     msg.flag = 2;
                     msg.w28 = given;
                     QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-                    msg.vtbl = D_004DCF10;
+                    msg.vtbl = cNetMsg_vtable;
                     cMessage_dtor(&msg, 0);
                 }
                 if (given) human->inv->wA4 = -1;
@@ -1177,7 +1177,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
             msg.w28 = -1;
             msg.flag = 2;
             QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-            msg.vtbl = D_004DCF10;
+            msg.vtbl = cNetMsg_vtable;
             cMessage_dtor(&msg, 0);
         }
         cBackpack_TakeFlakJacket(self->owner, &newArmor, &newInitialArmor);
@@ -1189,14 +1189,14 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
         Target_251920* o = Handle_Get(self->owner);
         if (o) {
             Msg_251920 message;
-            cMessage_ctor_cMessageNameR(&message, g_ActorActionMsgClass);
+            cMessage_ctor_cMessageNameR(&message, nMSGLIB_cCharActionMsg_mName);
             message.w24 = 43;
             *(unsigned char*)&message.w28 = 5;
-            message.vtbl = D_004E01A0;
+            message.vtbl = nMSGLIB_cCharActionMsg_ObjectId_vtable;
             message.w2C = o->serial;
             message.flag = 1;
             QueueMessage_cMessageR_cSystemP_int(&message, human, 0);
-            message.vtbl = D_004E0840;
+            message.vtbl = nMSGLIB_cCharActionMsg_vtable;
             cMessage_dtor(&message, 0);
         }
         finished = true;
@@ -1213,7 +1213,7 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
             msg.flag = 2;
             msg.w1C = 64;
             QueueMessage_cMessageR_cSystemP_int(&msg, o, 0);
-            msg.vtbl = D_004DCD70;
+            msg.vtbl = nMSGGAME_cAIGOBJMsg_vtable;
             cMessage_dtor(&msg, 0);
         }
         finished = true;
@@ -1230,18 +1230,18 @@ extern "C" bool cPickupMenu_AcceptChoices(Self_251920* self, Human_251920* human
                 Msg_251920 msg;
                 InvMsgCtor(&msg, entry->id, entry->ammo, human);
                 QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-                msg.vtbl = D_004DCF10;
+                msg.vtbl = cNetMsg_vtable;
                 cMessage_dtor(&msg, 0);
             }
         }
     }
     cBackpack_AutoTakeAmmo(self->owner, inv);
     cWeapon_EqualizeDualWieldAmmo(inv);
-    if (g_IsMultiplayer && self->x) {
+    if (cDME_m_bIsMultiplayer && self->x) {
         Msg_251920 msg;
-        NetMsgCtor(&msg, self->owner, GetIdx(D_005721A8));
+        NetMsgCtor(&msg, self->owner, GetIdx(cDME_m_nConnectionIndex));
         QueueMessage_cMessageR_cSystemP_int(&msg, human, 0);
-        msg.vtbl = D_004DCF10;
+        msg.vtbl = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     cFileMan_dtor(pb, -1);
@@ -1271,7 +1271,7 @@ static inline void merge_flush_func_00251920(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cInventoryMsg_dtor, D_004DC460, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cInventoryMsg_dtor, D_004DC460, cNetMsg_vtable, cMessage_dtor)
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_002525A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1281,7 +1281,7 @@ static inline void merge_flush_func_002525A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cAIDisguiseTakenMsg_dtor, D_004DCC50, D_004DCD70, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cAIDisguiseTakenMsg_dtor, D_004DCC50, nMSGGAME_cAIGOBJMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00252610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00252610 */
@@ -1290,7 +1290,7 @@ static inline void merge_flush_func_00252610(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cCrateInteractMsg_dtor, D_004DC480, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCrateInteractMsg_dtor, D_004DC480, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00252680(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00252680 */
@@ -1557,7 +1557,7 @@ extern "C" int cPickupMenu_Draw(Self_2526F0* self, Ctx_2526F0* ctx) {
             same = wid == it->id;
             unlocked = false;
             cond = isSlot0 && !dual && same;
-            if (cond && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(g_Game, -1), 1))
+            if (cond && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(gGameSystem, -1), 1))
                 unlocked = true;
             cBackpack_GetNextWeapon(self->owner, it->id, 0);
             cBackpack_GetNextWeapon(self->owner, it->id, 1);
@@ -2022,15 +2022,15 @@ extern "C" Self_253070* cPickupMenu_ctor(Self_253070* self, void* root, Owner_25
         Lbl_253070* l;
         cInterfaceElement_SetText(self->wA0, nGlobalization_GetString_charP(D_004A7AD8));
         cInterfaceElement_SetText(self->wA4, nGlobalization_GetString_charP(D_004A7AE0));
-        cInterfaceElement_SetText(self->wA8, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)));
+        cInterfaceElement_SetText(self->wA8, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)));
         l = self->wA8->unk74;
         l->unk10 = 2;
-        cTextArea_SetColor(l, g_PickupTextColour);
+        cTextArea_SetColor(l, lTextColor);
         l->unk5B = 1;
         cInterfaceElement_SetText(self->wAC, nGlobalization_GetString_charP(D_004A7AE8));
         l = self->wAC->unk74;
         l->unk10 = 2;
-        cTextArea_SetColor(l, g_PickupTextColour);
+        cTextArea_SetColor(l, lTextColor);
     }
     cAnimator_SetFrame(self->wA4, self->unk98);
     cAnimator_AnimateTo(self->wA4, self->unk98 + D_0048AEF0);
@@ -2105,10 +2105,10 @@ static inline void merge_flush_func_00253620(void) {} /* merge_units */
 /* merge_units: begin func_00253670 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern float g_PickupTextColour;
+extern float lTextColor;
 #endif /* merge_units */
-extern char g_PickupTextColour []; /* merge_units */
-#define g_PickupTextColour (*(float*)&g_PickupTextColour) /* merge_units */
+extern char lTextColor []; /* merge_units */
+#define lTextColor (*(float*)&lTextColor) /* merge_units */
 
 extern float D_004F7E74;
 extern float D_004F7E78;
@@ -2118,14 +2118,14 @@ extern unsigned char D_004F7E80;
 /* Sets the pickup text colour from 0-255 RGB and a float alpha, and marks it overridden. */
 void Global_SetPickupTextColor(int r, int g, int b, float a)
 {
-    g_PickupTextColour = r / 255.0f;
+    lTextColor = r / 255.0f;
     D_004F7E74 = g / 255.0f;
     D_004F7E78 = b / 255.0f;
     D_004F7E7C = a;
     D_004F7E80 = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_PickupTextColour /* merge_units */
+#undef lTextColor /* merge_units */
 static inline void merge_flush_func_00253670(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00253670 */

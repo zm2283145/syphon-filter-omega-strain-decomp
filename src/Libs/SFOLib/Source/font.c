@@ -83,7 +83,7 @@ struct Font {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 /* render state block at 0x00539210, accessed as one object (keeps retail's reload of 0x0053923C) */
 typedef struct G_A330 {
@@ -107,7 +107,7 @@ void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col,
 #define D_0053923C (D_00539210.f3C)
 #define g_TextureMgr (D_00539210.f48)
 #define g_DrawMode (D_00539210.fD0)
-#define EntAt(i) ((Ent*)(g_Video + 0xFB0 + (i) * 0x38))
+#define EntAt(i) ((Ent*)(gXLib + 0xFB0 + (i) * 0x38))
 static inline Tex* TexQ(TexMan* m, int i) { return m->texs[i]; }
 
 static inline void Emit(const V4& pos, const V4& col, float u, float v)
@@ -115,7 +115,7 @@ static inline void Emit(const V4& pos, const V4& col, float u, float v)
     V4 tmp;
     Ent* e;
     float uu;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = EntAt(D_00539210.f10);
     cVector_opAssign(e->pos + (D_00539224 - 1) * 16, &pos);
     tIRGBA_opAssign_tRGBAR(e->c30 + (D_00539224 - 1) * 16, &col);
@@ -134,7 +134,7 @@ static inline void SelectGlyphTexture(int* active, int* count, int* texture)
 {
     if (*active == *texture) return;
     if (*count) {
-        XLib_DrawSprites2(g_Video);
+        XLib_DrawSprites2(gXLib);
         *count = 0;
     }
     cTexMan_SetActive(g_TextureMgr, *texture);
@@ -151,7 +151,7 @@ static inline void SelectGlyphTexture(int* active, int* count, int* texture)
         e->c2C += D_00539224 * 16;
         e->c30 += D_00539224 * 16;
         e->c34 += D_00539224 * 16;
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
     }
 }
@@ -308,7 +308,7 @@ void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col,
         }
     }
     if (n)
-        XLib_DrawSprites2(g_Video);
+        XLib_DrawSprites2(gXLib);
 }
 #else
 void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col, float x, float y, float z, float lo, float hi, float fade)
@@ -335,7 +335,7 @@ void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col,
         e->c2C += D_00539224 * 16;
         e->c30 += D_00539224 * 16;
         e->c34 += D_00539224 * 16;
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
     }
     {
@@ -428,7 +428,7 @@ void cFont_Display_charP_tRGBAR_float_float_etc(Font* f, const char* s, V4* col,
         }
     }
     if (n)
-        XLib_DrawSprites2(g_Video);
+        XLib_DrawSprites2(gXLib);
 }
 #endif
 #undef g_TextureMgr /* merge_units */

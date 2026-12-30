@@ -23,13 +23,13 @@ int Newlib_LocaleconvR(void) {
 /* merge_units: end libc_124F28 */
 
 /* merge_units: begin libc_124F38 */
-extern char D_00489738[];
+extern char _impure_ptr[];
 extern int Newlib_SetlocaleR(int, int, int);
 
 int Libc_Setlocale(int a0, int a1) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_SetlocaleR(tmp0, a0, a1);
 }
 /* merge_units: end libc_124F38 */

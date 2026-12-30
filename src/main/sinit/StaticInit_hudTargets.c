@@ -1,10 +1,10 @@
 #include "types.h"
 extern float D_0048B310;
-extern char D_00493878[];
-extern char D_00493880[];
-extern char D_00493888[];
-extern char D_00493890[];
-extern char D_00493898[];
+extern char bool_SOBJ_classId[];
+extern char void_SOBJ_classId[];
+extern char int_SOBJ_classId[];
+extern char float_SOBJ_classId[];
+extern char string_SOBJ_classId[];
 extern char D_004A8FC0[];
 extern char D_004A8FD0[];
 extern char D_004A8FE0[];
@@ -77,7 +77,7 @@ extern float D_004A8F5C;
 
 void StaticInit_hudTargets(void)
 {
-    D_004FFD88 = cScriptBase_registerGlobalVar(D_004A8FC0, (int)&D_0048B310, D_00493890);
+    D_004FFD88 = cScriptBase_registerGlobalVar(D_004A8FC0, (int)&D_0048B310, float_SOBJ_classId);
     D_004FFD90 = 0.694f;
     D_004FFD94 = 0.345f;
     D_004FFD98 = 0.103f;
@@ -106,12 +106,12 @@ void StaticInit_hudTargets(void)
     D_004FFDF4 = 0.0f;
     D_004FFDF8 = 0.0f;
     D_004FFDFC = 1.0f;
-    D_004FFE00 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarObjCol, D_00493880, D_004A8FD0, 4, D_00493888, D_00493888, D_00493888, D_00493890);
-    D_004FFE08 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarTeamCol, D_00493880, D_004A8FE0, 4, D_00493888, D_00493888, D_00493888, D_00493890);
-    D_004FFE10 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarFriendCol, D_00493880, D_004A8FF0, 4, D_00493888, D_00493888, D_00493888, D_00493890);
-    D_004FFE18 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarEnemyCol, D_00493880, D_004A9010, 4, D_00493888, D_00493888, D_00493888, D_00493890);
-    D_004FFE20 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarNoLosEnemyCol, D_00493880, D_004A9030, 4, D_00493888, D_00493888, D_00493888, D_00493890);
-    D_004FFE28 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarThreatCol, D_00493880, D_004A9050, 4, D_00493888, D_00493888, D_00493888, D_00493890);
+    D_004FFE00 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarObjCol, void_SOBJ_classId, D_004A8FD0, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
+    D_004FFE08 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarTeamCol, void_SOBJ_classId, D_004A8FE0, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
+    D_004FFE10 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarFriendCol, void_SOBJ_classId, D_004A8FF0, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
+    D_004FFE18 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarEnemyCol, void_SOBJ_classId, D_004A9010, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
+    D_004FFE20 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarNoLosEnemyCol, void_SOBJ_classId, D_004A9030, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
+    D_004FFE28 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_SetRadarThreatCol, void_SOBJ_classId, D_004A9050, 4, int_SOBJ_classId, int_SOBJ_classId, int_SOBJ_classId, float_SOBJ_classId);
     D_004A8F40 = 0.3f;
     D_004A8F44 = 0.3f;
     D_004A8F48 = 1.0f;
@@ -120,8 +120,8 @@ void StaticInit_hudTargets(void)
     D_004A8F54 = 0.3f;
     D_004A8F58 = 0.3f;
     D_004A8F5C = 1.0f;
-    D_004FFE30 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_AddHudObjective2, D_00493880, D_004A9070, 2, cGOBJ_SOBJ_getClassId(), D_00493898);
-    D_004FFE38 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_AddHudObjective3, D_00493880, D_004A9070, 3, cGOBJ_SOBJ_getClassId(), D_00493898, D_00493898);
-    D_004FFE40 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_RemoveHudObjective, D_00493880, D_004A9080, 1, cGOBJ_SOBJ_getClassId());
-    D_004FFE48 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_RemoveHudObjectiveInt, D_00493880, D_004A9080, 2, cGOBJ_SOBJ_getClassId(), D_00493878);
+    D_004FFE30 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_AddHudObjective2, void_SOBJ_classId, D_004A9070, 2, cGOBJ_SOBJ_getClassId(), string_SOBJ_classId);
+    D_004FFE38 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_AddHudObjective3, void_SOBJ_classId, D_004A9070, 3, cGOBJ_SOBJ_getClassId(), string_SOBJ_classId, string_SOBJ_classId);
+    D_004FFE40 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_RemoveHudObjective, void_SOBJ_classId, D_004A9080, 1, cGOBJ_SOBJ_getClassId());
+    D_004FFE48 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Game_RemoveHudObjectiveInt, void_SOBJ_classId, D_004A9080, 2, cGOBJ_SOBJ_getClassId(), bool_SOBJ_classId);
 }

@@ -6,4 +6,4 @@ void *D_00497560[2] = { D_00494230, 0 };
 
 int D_00497568[2] = { 0x1, 0 };
 
-int D_00497570[2] = { 0xffffffff, 0 };
+int cGenInfoObject_m_DMEID[2] = { 0xffffffff, 0 };

@@ -112,13 +112,13 @@ typedef struct S3D1B60 {
     int count; int first; int last; int kind; float inv; int cur; int step;
 } S3D1B60;
 #if 0 /* merge_units */
-extern VT3D1B60 D_004E0080;
+extern VT3D1B60 cAnimTexture_vtable;
 #endif /* merge_units */
-extern char D_004E0080 []; /* merge_units */
-#define D_004E0080 (*(VT3D1B60*)&D_004E0080) /* merge_units */
+extern char cAnimTexture_vtable []; /* merge_units */
+#define cAnimTexture_vtable (*(VT3D1B60*)&cAnimTexture_vtable) /* merge_units */
 
 
-extern VT3D1B60 D_004E0060;
+extern VT3D1B60 cCellAnimTexture_vtable;
 #if 0 /* merge_units */
 extern M3D1B60* g_TextureMgr;
 #endif /* merge_units */
@@ -129,12 +129,12 @@ extern M3D1B60* g_TextureMgr;
 
 class C3D1B60 { public: int id; void* a; int b; int c; virtual void s0(); virtual void s1(); };
 extern "C" S3D1B60* cCellAnimTexture_ctor(S3D1B60* o, A3D1B60* a, int b, int c, int id) {
-    o->vt = &D_004E0080;
+    o->vt = &cAnimTexture_vtable;
     o->id = id;
     o->a = a;
     o->b = b;
     o->c = c;
-    o->vt = &D_004E0060;
+    o->vt = &cCellAnimTexture_vtable;
     o->kind = a->kind;
     o->inv = 1.0f / a->rate;
     o->count = g_TextureMgr->list[id]->info->count;
@@ -158,7 +158,7 @@ extern "C" S3D1B60* cCellAnimTexture_ctor(S3D1B60* o, A3D1B60* a, int b, int c, 
     ((C3D1B60*)o)->s1();
     return o;
 }
-#undef D_004E0080 /* merge_units */
+#undef cAnimTexture_vtable /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D1B60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -256,9 +256,9 @@ struct Obj : ObjBase {
 };
 
 #if 0 /* merge_units */
-extern char D_004E0080[];
+extern char cAnimTexture_vtable[];
 #endif /* merge_units */
-#define D_004E0080 ((char*)&D_004E0080) /* merge_units */
+#define cAnimTexture_vtable ((char*)&cAnimTexture_vtable) /* merge_units */
 
 
 
@@ -286,23 +286,23 @@ extern "C" VC_003D2910* cScrollAnimTexture_dtor(VC_003D2910* self, short deleteF
 namespace mu_func_003D1E90 { extern "C" void cScrollAnimTexture_dtor(); } /* merge_units */
 #define cScrollAnimTexture_dtor mu_func_003D1E90::cScrollAnimTexture_dtor /* merge_units */
 
-void * const D_004E0090[6] = { (void*)0x0, (void*)0x0, (void*)cScrollAnimTexture_Update, (void*)cScrollAnimTexture_Reset, (void*)cScrollAnimTexture_dtor, (void*)0x0 };
+void * const cScrollAnimTexture_vtable[6] = { (void*)0x0, (void*)0x0, (void*)cScrollAnimTexture_Update, (void*)cScrollAnimTexture_Reset, (void*)cScrollAnimTexture_dtor, (void*)0x0 };
 
-/* Constructor: installs the base vtable D_004E0080, stores the leading fields, installs vtable ((char*)D_004E0090), copies pos[0..1] and calls virtual +0xC. */
+/* Constructor: installs the base vtable cAnimTexture_vtable, stores the leading fields, installs vtable ((char*)cScrollAnimTexture_vtable), copies pos[0..1] and calls virtual +0xC. */
 extern "C" Obj* cScrollAnimTexture_ctor(Obj* self, float* pos, int a2, int a3, int a0)
 {
-    *(void**)((char*)self + 0x10) = D_004E0080;
+    *(void**)((char*)self + 0x10) = cAnimTexture_vtable;
     self->unk0 = a0;
     self->pos = pos;
     self->unk8 = a2;
     self->unkC = a3;
-    *(void**)((char*)self + 0x10) = ((char*)D_004E0090);
+    *(void**)((char*)self + 0x10) = ((char*)cScrollAnimTexture_vtable);
     self->x = pos[0];
     self->y = pos[1];
     self->Init();
     return self;
 }
-#undef D_004E0080 /* merge_units */
+#undef cAnimTexture_vtable /* merge_units */
 #undef cScrollAnimTexture_Update /* merge_units */
 #undef cScrollAnimTexture_Reset /* merge_units */
 #undef cScrollAnimTexture_dtor /* merge_units */
@@ -312,19 +312,19 @@ static inline void merge_flush_func_003D1E90(void) {} /* merge_units */
 
 /* merge_units: begin func_003D1F00 */
 #pragma push /* merge_units */
-#define D_004E0080 ((char*)&D_004E0080) /* merge_units */
+#define cAnimTexture_vtable ((char*)&cAnimTexture_vtable) /* merge_units */
 typedef struct T1F00 { char pad[0x10]; void* vt; } T1F00;
 extern void operator_delete(void* p);
 T1F00* cAnimTexture_dtor(T1F00* self, short del)
 {
     if (self) {
-        self->vt = D_004E0080;
+        self->vt = cAnimTexture_vtable;
         if (del > 0)
             operator_delete(self);
     }
     return self;
 }
-#undef D_004E0080 /* merge_units */
+#undef cAnimTexture_vtable /* merge_units */
 static inline void merge_flush_func_003D1F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D1F00 */
@@ -348,10 +348,10 @@ Word* cConstLListIterator_cAnimTexturePtr_ctor(Word* dst, Word* src);
 void cLList_cAnimTexturePtr_Begin(Iter* out, PtrVec* v);
 int strcmp(int, int);                                 
 #if 0 /* merge_units */
-extern char g_Video;
+extern char gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(char*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(char*)&gXLib) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -381,7 +381,7 @@ void cAnimTexMan_SetTextureFrame(int arg0, int arg1, unsigned int arg2) {
     if (opNe_cConstLListIteratorR_cConstLListIteratorR_5((L4Iter*)&sp7C, (L4Iter*)cConstLListIterator_cAnimTexturePtr_ctor((Word*)&sp74, (Word*)&sp70)) != 0) {
 loop_2:
         temp_s3 = (char*)*cConstLListIterator_cAnimTexturePtr_opMul((L4Iter*)&sp7C);
-        temp_s2 = XLib_GetTexMan(&g_Video);
+        temp_s2 = XLib_GetTexMan(&gXLib);
         if (strcmp((int)cTexture_GetName((void*)cTexMan_GetTexture(temp_s2, cAnimTexture_GetTextureId((Word*)temp_s3))), arg1) == 0) {
             var_s0 = temp_s3;
         } else {
@@ -405,7 +405,7 @@ loop_2:
     }
 }
 #pragma pop
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D1F50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -519,9 +519,9 @@ extern void cLList_cAnimTexturePtr_Begin(int*, int);
 
 extern int strcmp(int, int);
 #if 0 /* merge_units */
-extern char g_Video[];
+extern char gXLib[];
 #endif /* merge_units */
-#define g_Video ((char*)&g_Video) /* merge_units */
+#define gXLib ((char*)&gXLib) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -550,7 +550,7 @@ int db;
     cLList_cAnimTexturePtr_End(a, list);
     while (opNe_cConstLListIteratorR_cConstLListIteratorR_5(it, cConstLListIterator_cAnimTexturePtr_ctor(e, a)) != 0) {
         ent = *cConstLListIterator_cAnimTexturePtr_opMul(it);
-        db = XLib_GetTexMan(g_Video);
+        db = XLib_GetTexMan(gXLib);
         if (strcmp(cTexture_GetName(cTexMan_GetTexture(db, cAnimTexture_GetTextureId(ent))), name) == 0) {
             found = ent;
             break;
@@ -572,7 +572,7 @@ int db;
     }
 }
 #pragma pop
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D2190(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -580,7 +580,7 @@ static inline void merge_flush_func_003D2190(void) {} /* merge_units */
 
 /* merge_units: begin func_003D2320 */
 #pragma push /* merge_units */
-#define g_Video ((char*)&g_Video) /* merge_units */
+#define gXLib ((char*)&gXLib) /* merge_units */
 typedef struct Anim3D2320 { char p0[0x22]; unsigned short frames; } Anim3D2320;
 typedef struct Tex3D2320 { char p0[0x44]; Anim3D2320* anim; char p48[4]; int frame; char p50[0x10]; signed char f60; signed char f61; } Tex3D2320;
 typedef struct Ent3D2320 { int idx; char p4[0x10]; unsigned int count; char p18[0x10]; int cur; } Ent3D2320;
@@ -660,7 +660,7 @@ int db;
     cLList_cAnimTexturePtr_End(a, list);
     while (opNe_cConstLListIteratorR_cConstLListIteratorR_5(it, cConstLListIterator_cAnimTexturePtr_ctor(e, a)) != 0) {
         ent = *cConstLListIterator_cAnimTexturePtr_opMul(it);
-        db = XLib_GetTexMan(g_Video);
+        db = XLib_GetTexMan(gXLib);
         if (strcmp(cTexture_GetName(cTexMan_GetTexture(db, cAnimTexture_GetTextureId(ent))), name) == 0) {
             found = ent;
             break;
@@ -682,7 +682,7 @@ int db;
     }
 }
 #pragma pop
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 #undef g_TextureMgr /* merge_units */
 static inline void merge_flush_func_003D2320(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -872,7 +872,7 @@ static inline void merge_flush_func_003D2710(void) {} /* merge_units */
 /* merge_units: begin func_003D27E0 */
 #pragma push /* merge_units */
 typedef struct TC8E0 { char pad[0x10]; void* vt; } TC8E0;
-extern void * const D_004E00A8[];
+extern void * const cAnimTexMan_vtable[];
 #if 0 /* merge_units */
 extern void std_list_cAnimTexturePtr_dtor(void* self, short del);
 #endif /* merge_units */
@@ -881,7 +881,7 @@ void* std_list_cAnimTexturePtr_dtor(void* self, short deleteFlag); /* merge_unit
 TC8E0* cAnimTexMan_dtor(TC8E0* self, short del)
 { extern void std_list_cAnimTexturePtr_dtor(void* self, short del); /* merge_units */
     if (self) {
-        self->vt = ((char*)((char*)D_004E00A8));
+        self->vt = ((char*)((char*)cAnimTexMan_vtable));
         if (self)
             std_list_cAnimTexturePtr_dtor(self, 0);
         if (del > 0)
@@ -889,7 +889,7 @@ TC8E0* cAnimTexMan_dtor(TC8E0* self, short del)
     }
     return self;
 }
-void * const D_004E00A8[3] = { (void*)0x0, (void*)0x0, (void*)cAnimTexMan_dtor };
+void * const cAnimTexMan_vtable[3] = { (void*)0x0, (void*)0x0, (void*)cAnimTexMan_dtor };
 static inline void merge_flush_func_003D27E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D27E0 */
@@ -911,7 +911,7 @@ static inline void merge_flush_func_003D2850(void) {} /* merge_units */
 extern int std_list_deleter_voidPtr_ctor_void(L4ScalarCollection*);
 
 Unk3D28D0* cAnimTexMan_ctor(Unk3D28D0* self) {
-    self->vtable = ((char*)D_004E00A8);
+    self->vtable = ((char*)cAnimTexMan_vtable);
     std_list_deleter_voidPtr_ctor_void(&self->coll);
     self->unk0C = 0;
     return self;
@@ -927,25 +927,25 @@ extern "C" void operator_delete(void* allocation);
 
 
 
-extern "C" void* const D_004E0090[];
+extern "C" void* const cScrollAnimTexture_vtable[];
 #if 0 /* merge_units */
-extern "C" char D_004E0080[];
+extern "C" char cAnimTexture_vtable[];
 #endif /* merge_units */
-#define D_004E0080 ((char*)&D_004E0080) /* merge_units */
+#define cAnimTexture_vtable ((char*)&cAnimTexture_vtable) /* merge_units */
 
 struct VC_003D2910 { char pad[0x10]; void* vtable; };
 extern "C" VC_003D2910* cScrollAnimTexture_dtor(VC_003D2910* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E0090);
+        self->vtable = ((char*)cScrollAnimTexture_vtable);
         if (self)
-            self->vtable = D_004E0080;
+            self->vtable = cAnimTexture_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-#undef D_004E0080 /* merge_units */
+#undef cAnimTexture_vtable /* merge_units */
 static inline void merge_flush_func_003D2910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003D2910 */

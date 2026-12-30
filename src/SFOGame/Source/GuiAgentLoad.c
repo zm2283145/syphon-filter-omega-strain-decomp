@@ -48,8 +48,8 @@ extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_onAdd();
 extern "C" void GuiWidget_Load();
 extern void * const D_004DD3A0[];
-extern char D_004DD460[];
-extern char D_004E1220[];
+extern char GuiAgentDirectoryWidget_vtable[];
+extern char GuiSaveAgentWidget_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable3Object* GuiAgentSave_dtor(Vtable3Object* self, short deleteFlag)
@@ -57,9 +57,9 @@ extern "C" Vtable3Object* GuiAgentSave_dtor(Vtable3Object* self, short deleteFla
     if (self) {
         self->vtable = ((char*)D_004DD3A0);
         if (self) {
-            self->vtable = D_004DD460;
+            self->vtable = GuiAgentDirectoryWidget_vtable;
             if (self) {
-                self->vtable = D_004E1220;
+                self->vtable = GuiSaveAgentWidget_vtable;
                 GuiWidget_dtor(self, 0);
             }
         }
@@ -272,15 +272,15 @@ extern char D_004A9CE8[];
 extern char D_004A9D38[];
 extern char D_004A9D48[];
 extern char D_004A9D58[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern Mgr_00292B90* D_004FFC04;
 #endif /* merge_units */
 #define D_004FFC04 ((Mgr_00292B90*)D_004FFC04)
 
 
-extern char D_00493A60;
-extern Blk_00292B90 D_0055D510;
+extern char savedPlayerSex;
+extern Blk_00292B90 savedPlayerSKLs;
 char* nGlobalization_GetString_charP(char* key);
 char* std_basic_string_char_char_traits_char_c_str(void* s);
 int atoi(const char* s);
@@ -357,12 +357,12 @@ extern "C" int GuiAgentLoad_onMessage(void* self, Obj_00292B90* o, int msg, int 
             DelayThread(750000);
 #endif
             int id = atoi(std_basic_string_char_char_traits_char_c_str(&o->s4));
-            Agent_00292B90* ag = (Agent_00292B90*)cGameSystem_GetAgentData(g_Game, -1);
+            Agent_00292B90* ag = (Agent_00292B90*)cGameSystem_GetAgentData(gGameSystem, -1);
             unsigned char r = cAgentData_Load(ag, std_basic_string_char_char_traits_char_c_str(&o->s48), id);
             if (r == 0) {
                 void* pg;
-                D_00493A60 = 0;
-                QCopy(&D_0055D510, ag->p9A4, 0x44);
+                savedPlayerSex = 0;
+                QCopy(&savedPlayerSKLs, ag->p9A4, 0x44);
                 if (D_004FFC04->b2E) {
                     asm { .set reorder }
                     pg = GuiManager_OpenGui(Gui_Manager(), D_004A9CA0, D_004A9CB8);
@@ -452,7 +452,7 @@ extern "C" {
     void cGameFrontEnd_PopMessageBox(void*,int);
     char*nGlobalization_GetString_charP(char*);
     void tempCallback();
-    extern char g_MemCard[];
+    extern char nDevices_mMemCard[];
     extern void(*g_CardWaitPollFn)();
     extern signed char D_00499C70[];
     struct NameBuf {
@@ -481,7 +481,7 @@ extern "C" void GuiAgentDirectoryWidget_UpdateNameList(void* p) {
     AoVec files,slots;
     char decoded[16],oldname[32],newname[32],label[16];
 #if REGION_KOR
-    { KDirW_294560* k = (KDirW_294560*)self; int id = (*(KCfg_294560**)g_MemCard)->slotId; if (k->slotId == id) return; k->slotId = id; }
+    { KDirW_294560* k = (KDirW_294560*)self; int id = (*(KCfg_294560**)nDevices_mMemCard)->slotId; if (k->slotId == id) return; k->slotId = id; }
 #endif
     GuiWidget* focus=((AoStack*)Gui_Canvas())->focus;
     unsigned char clearFocus=0,haveSlot=0;
@@ -489,7 +489,7 @@ extern "C" void GuiAgentDirectoryWidget_UpdateNameList(void* p) {
     files.owned=1;
     std_vector_charPtr_ctor_void_2(&slots);
     slots.owned=1;
-    cMemCard_GetFilenames(g_MemCard,&files);
+    cMemCard_GetFilenames(nDevices_mMemCard,&files);
     zero=0;
     std_vector_pod_int_resize(&slots,8,&zero);
     for(int i=0;i<slots.vec.b;i++)AO_DATA(slots)[i]=0;
@@ -518,7 +518,7 @@ extern "C" void GuiAgentDirectoryWidget_UpdateNameList(void* p) {
                         strncpy(oldname,AO_DATA(files)[i],ext-AO_DATA(files)[i]);
                         oldname[ext-AO_DATA(files)[i]]=0;
                         if(AgentFile_EncodeName(oldname,newname,j,32)) {
-                            cMemCard_RenameFile(g_MemCard,AO_DATA(files)[i],newname);
+                            cMemCard_RenameFile(nDevices_mMemCard,AO_DATA(files)[i],newname);
                             AO_DATA(slots)[j]=newname;
                         }
                         break;
@@ -651,8 +651,8 @@ static inline void merge_flush_func_00293660(void) {} /* merge_units */
 
 /* merge_units: begin func_002936E0 */
 #pragma push /* merge_units */
-extern char D_004DD460[];   /* GuiSaveAgentWidget vtable */
-extern char D_004E1220[];   /* GuiItem vtable */
+extern char GuiAgentDirectoryWidget_vtable[];   /* GuiSaveAgentWidget vtable */
+extern char GuiSaveAgentWidget_vtable[];   /* GuiItem vtable */
 #if 0 /* merge_units */
 extern int GuiAgentDirectoryWidget_UpdateNameList(GuiSaveAgentWidget* self);
 #endif /* merge_units */
@@ -677,9 +677,9 @@ void GuiAgentDirectoryWidget_onWake(GuiSaveAgentWidget* self) {
 /* GuiSaveAgentWidget constructor (GuiItem constructor inlined). */
 GuiSaveAgentWidget* GuiAgentDirectoryWidget_ctor(GuiSaveAgentWidget* self, unsigned char arg) {
     GuiWidget_ctor(&self->base.base);
-    self->base.base.vtable = D_004E1220;
+    self->base.base.vtable = GuiSaveAgentWidget_vtable;
     self->base.unk48 = -2;
-    self->base.base.vtable = D_004DD460;
+    self->base.base.vtable = GuiAgentDirectoryWidget_vtable;
     self->unk78 = 10.0f;
     self->unk7C = arg;
     return self;
@@ -694,7 +694,7 @@ static inline void merge_flush_func_002936E0(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiSaveAgentWidget_dtor, GuiSaveAgentWidget_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_00293770(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00293770 */
@@ -746,9 +746,9 @@ extern "C" Vtable3Object* GuiAgentLoad_dtor(Vtable3Object* self, short deleteFla
     if (self) {
         self->vtable = ((char*)D_004DD400);
         if (self) {
-            self->vtable = D_004DD460;
+            self->vtable = GuiAgentDirectoryWidget_vtable;
             if (self) {
-                self->vtable = D_004E1220;
+                self->vtable = GuiSaveAgentWidget_vtable;
                 GuiWidget_dtor(self, 0);
             }
         }
@@ -816,7 +816,7 @@ static inline void merge_flush_func_00293890(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(GuiAgentDirectoryWidget_dtor, D_004DD460, D_004E1220, GuiWidget_dtor)
+DEFINE_VTABLE2_BASE_DTOR(GuiAgentDirectoryWidget_dtor, GuiAgentDirectoryWidget_vtable, GuiSaveAgentWidget_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_002938A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002938A0 */

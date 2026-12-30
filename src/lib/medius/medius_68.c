@@ -118,7 +118,7 @@ int rt_p2p_find_backlog_connection(UpnpObj_003055E8 *o, PeerInfo *in, PeerOut *o
 
 /* merge_units: begin func_003057F8 */
 extern unsigned char D_004912E8;
-extern int D_004912EC; extern int D_004912F0; extern int D_004912F4; extern int D_004912F8;
+extern int gpTempBuf; extern int gapfParsers; extern int gaTypeCount; extern int gaExecutionCount;
 extern unsigned int D_00529808; extern unsigned int D_0052980C;
 extern unsigned int D_00529810;
 extern int rt_memory_allocate_init_zero(void *pp, unsigned long n);
@@ -133,25 +133,25 @@ int rt_parse_initialize(unsigned int n, unsigned int a, unsigned int b)
     D_00529808 = a;
     D_0052980C = b;
     D_00529810 = n;
-    if (rt_memory_allocate_init_zero(&D_004912F4, b * 4) != 0) return 6;
+    if (rt_memory_allocate_init_zero(&gaTypeCount, b * 4) != 0) return 6;
     sz = b * a * 4;
-    if (rt_memory_allocate_init_zero(&D_004912F0, sz) != 0) return 6;
-    if (rt_memory_allocate_init_zero(&D_004912EC, n) != 0) return 6;
-    if (rt_memory_allocate_init_zero(&D_004912F8, sz) != 0) return 6;
+    if (rt_memory_allocate_init_zero(&gapfParsers, sz) != 0) return 6;
+    if (rt_memory_allocate_init_zero(&gpTempBuf, n) != 0) return 6;
+    if (rt_memory_allocate_init_zero(&gaExecutionCount, sz) != 0) return 6;
     *init = 1;
     return 0;
 }
 /* merge_units: end func_003057F8 */
 
 /* merge_units: begin func_00305908 */
-extern int D_004912F4; extern int D_004912F0; extern int D_004912EC; extern int D_004912F8;
+extern int gaTypeCount; extern int gapfParsers; extern int gpTempBuf; extern int gaExecutionCount;
 extern int rt_memory_free(int *pp);
 int rt_parse_shutdown(void)
 {
-    if (D_004912F4) rt_memory_free(&D_004912F4);
-    if (D_004912F0) rt_memory_free(&D_004912F0);
-    if (D_004912EC) rt_memory_free(&D_004912EC);
-    if (D_004912F8) rt_memory_free(&D_004912F8);
+    if (gaTypeCount) rt_memory_free(&gaTypeCount);
+    if (gapfParsers) rt_memory_free(&gapfParsers);
+    if (gpTempBuf) rt_memory_free(&gpTempBuf);
+    if (gaExecutionCount) rt_memory_free(&gaExecutionCount);
     D_004912E8 = 0;
     return 0;
 }

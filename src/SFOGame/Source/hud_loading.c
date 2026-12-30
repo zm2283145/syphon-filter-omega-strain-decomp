@@ -32,7 +32,7 @@ static inline void merge_flush_func_00271B10(void) {} /* merge_units */
 
 #include "loose01_types.h"
 
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int cInterface_Render(int*);
 extern int cInterface_NextFrame(int*, float);
@@ -43,7 +43,7 @@ int cHudLoading_NextFrame(HandleHolder* self, float f) {
 
 /* Resets the current slot record (index D_00538C60) and calls cInterface_Render on the handle. */
 int cHudLoading_Render(HandleHolder* self) {
-    Slot110View* slot = (Slot110View*)(g_Video + D_00538C60 * 272);
+    Slot110View* slot = (Slot110View*)(gXLib + D_00538C60 * 272);
 
     slot->unk2E0 = 0;
     slot->unk2E8 = 100.0f;
@@ -314,14 +314,14 @@ typedef struct G272200 { char p[0x280]; int f280; } G272200;
 extern void cInterfaceElement_SetText(O272200* o, void* x);
 extern void cTextArea_SetColor(H272200* h, void* c);
 extern G272200* GetMachine(void);
-extern char D_004A8DA0[];
+extern char textColor[];
 int CreateTextElement(int a, char* b, char* x)
 {
     O272200* o = (O272200*)nHud_CreateHudElement(a, b);
     if (o && x && o->h) {
         cInterfaceElement_SetText(o, x);
         o->b19 = 0;
-        cTextArea_SetColor(o->h, D_004A8DA0);
+        cTextArea_SetColor(o->h, textColor);
         o->h->f20 = GetMachine()->f280;
     }
     return (int)o;

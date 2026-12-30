@@ -149,11 +149,11 @@ struct XLib {
     cXViewport& CurViewport() { return mViewports[mCurViewport]; }
     void PopView() { int t = mTop; mViewDirty = 1; mTop = t - 1; }
 };
-extern XLib g_Video;
+extern XLib gXLib;
 extern int g_DrawMode;
 struct cTexMan;
 extern cTexMan* g_TextureMgr;
-extern cMatrix D_0055C0C0;
+extern cMatrix cInterfaceModel_mPerspectiveMatrix;
 extern unsigned char D_0055C100;
 
 extern "C" {
@@ -204,7 +204,7 @@ struct cInterfaceModel {
 static inline void AppendRot(cInterfaceModel* self) {
         if (!cEulerAngle_T_1_2_IsZero(&self->mRotation)) {
             cMatrix m;
-            XLib_AppendView(&g_Video, cMatrix_ctor_cEulerAngleTR_2(&m, &self->mRotation));
+            XLib_AppendView(&gXLib, cMatrix_ctor_cEulerAngleTR_2(&m, &self->mRotation));
         }
 }
 extern "C" unsigned char cInterfaceModel_RenderInstance(cInterfaceModel* self, cInterfaceElement* instance, unsigned char applyModelView)
@@ -219,12 +219,12 @@ extern "C" unsigned char cInterfaceModel_RenderInstance(cInterfaceModel* self, c
     }
     g_DrawMode = mode;
     if (applyModelView) {
-        XLib_PushView(&g_Video);
+        XLib_PushView(&gXLib);
         if (self->mPerspective) {
-            XLib_SetView(&g_Video, &D_0055C0C0);
-            cXViewport_SetPersp(XLib_EditViewport(&g_Video));
+            XLib_SetView(&gXLib, &cInterfaceModel_mPerspectiveMatrix);
+            cXViewport_SetPersp(XLib_EditViewport(&gXLib));
         }
-        if (!self->mPerspective || !D_0055C100) XLib_AppendView(&g_Video, &self->mView);
+        if (!self->mPerspective || !D_0055C100) XLib_AppendView(&gXLib, &self->mView);
         AppendRot(self);
     }
     cInterfaceElement_SetupView(instance);
@@ -234,8 +234,8 @@ extern "C" unsigned char cInterfaceModel_RenderInstance(cInterfaceModel* self, c
     if (self->mTextArea) cInterfaceElement_DrawText(instance);
     cInterfaceElement_UnsetupView(instance);
     if (applyModelView) {
-        if (self->mPerspective) g_Video.CurViewport().SetOrtho();
-        g_Video.PopView();
+        if (self->mPerspective) gXLib.CurViewport().SetOrtho();
+        gXLib.PopView();
     }
     return 1;
 }

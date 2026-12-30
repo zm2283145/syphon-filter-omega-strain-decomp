@@ -54,19 +54,19 @@ static inline void merge_flush_func_0012ECD0(void) {} /* merge_units */
 unsigned char* cGameSystem_GetAgentData(int, int);
 int NetGetMyClientIndex(int*, int);
 int cNetObj_GetPlayer(int);
-unsigned int D_00494178[2] = { 0xFFFFFFFF, 0x0 };
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
+unsigned int cDME_m_nClientIndex[2] = { 0xFFFFFFFF, 0x0 };
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
 int cGameSystem_AllAgentDataReceived(int arg0)
 {
     int i;
     i = 0;
     do {
         int v;
-        int a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */
-        if (g_IsMultiplayer) {
-            if ((*(int*)D_00494178) == -1) NetGetMyClientIndex(&(*(int*)D_00494178), a);
-            v = (*(int*)D_00494178);
+        int a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */
+        if (cDME_m_bIsMultiplayer) {
+            if ((*(int*)cDME_m_nClientIndex) == -1) NetGetMyClientIndex(&(*(int*)cDME_m_nClientIndex), a);
+            v = (*(int*)cDME_m_nClientIndex);
         } else v = 0;
         if (i != v && cNetObj_GetPlayer(i)) {
             unsigned char* p = cGameSystem_GetAgentData(arg0, i);
@@ -88,9 +88,9 @@ char* cGameSystem_GetAgentData(int, int);
 
 
 #if 0 /* merge_units */
-extern int D_00494178;
+extern int cDME_m_nClientIndex;
 #endif /* merge_units */
-#define D_00494178 (*(int*)&D_00494178) /* merge_units */
+#define cDME_m_nClientIndex (*(int*)&cDME_m_nClientIndex) /* merge_units */
 
 
 
@@ -100,10 +100,10 @@ void Game_ClearOtherAgentsB70(int arg0)
     i = 0;
     do {
         int v;
-        int a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-            v = D_00494178;
+        int a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+            v = cDME_m_nClientIndex;
         } else v = 0;
         if (i != v) {
             char* p = cGameSystem_GetAgentData(arg0, i);
@@ -113,14 +113,14 @@ void Game_ClearOtherAgentsB70(int arg0)
     } while (i < 4);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00494178 /* merge_units */
+#undef cDME_m_nClientIndex /* merge_units */
 static inline void merge_flush_func_0012EE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0012EE30 */
 
 /* merge_units: begin func_0012EEE0 */
 #pragma push /* merge_units */
-#define D_00494178 (*(int*)&D_00494178) /* merge_units */
+#define cDME_m_nClientIndex (*(int*)&cDME_m_nClientIndex) /* merge_units */
 typedef struct Msg_12EEE0 {
     void* vt;
     char pad04[0x18];
@@ -135,7 +135,7 @@ typedef struct Msg_12EEE0 {
 } Msg_12EEE0;
 extern char D_004EA098[];
 extern char D_004D91A0[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_12EEE0* m, void* type);
 #endif /* merge_units */
@@ -149,12 +149,12 @@ void cGameSystem_SendAgentData(int arg0, unsigned char arg1, unsigned char arg2)
 { extern char* cGameSystem_GetAgentData(int, int); extern void cMessage_ctor_cMessageNameR(Msg_12EEE0* m, void* type); /* merge_units */
     Msg_12EEE0 m;
     Msg_12EEE0* p;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int id;
-        int a = D_005721A8;
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-            id = D_00494178;
+        int a = cDME_m_nConnectionIndex;
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+            id = cDME_m_nClientIndex;
         } else id = 0;
         {
             char* agent = cGameSystem_GetAgentData(arg0, -1);
@@ -171,13 +171,13 @@ void cGameSystem_SendAgentData(int arg0, unsigned char arg1, unsigned char arg2)
             }
             p->b2D = arg2;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DCF10;
+            m.vt = cNetMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00494178 /* merge_units */
+#undef cDME_m_nClientIndex /* merge_units */
 static inline void merge_flush_func_0012EEE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0012EEE0 */
@@ -196,7 +196,7 @@ static inline void merge_flush_func_0012EEE0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetAgentUpdateMsg_dtor, D_004D91A0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetAgentUpdateMsg_dtor, D_004D91A0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0012F000(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0012F000 */
@@ -205,7 +205,7 @@ static inline void merge_flush_func_0012F000(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNetMsg_dtor, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetMsg_dtor, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0012F070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0012F070 */
@@ -225,7 +225,7 @@ typedef struct Msg_12F0D0 {
     unsigned char flag;
     unsigned char b2D;
 } Msg_12F0D0;
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_12F0D0* m, void* type);
 #endif /* merge_units */
@@ -308,7 +308,7 @@ void cNetAgentUpdateMsg_NetReceive(void)
     Stream_ReadByte(&m.id);
     cNetMsg_GetChar(&m.flag);
     cNetMsg_GetChar(&m.b2D);
-    m.agent = cGameSystem_GetAgentData(g_Game, m.id);
+    m.agent = cGameSystem_GetAgentData(gGameSystem, m.id);
     if (m.flag) {
         cAgentData_NetUnpackStats(m.agent);
     } else {
@@ -318,16 +318,16 @@ void cNetAgentUpdateMsg_NetReceive(void)
             if (p && m.id == cGOBJ_GetGobjClientIndex(p)) {
                 pString_ctor(buf);
                 Hud_AppendCalloutName(buf, p, m.id, 1);
-                cHud_SetCallout(cGameSystem_GetHud(g_Game), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
+                cHud_SetCallout(cGameSystem_GetHud(gGameSystem), cSystem_GetObjectID_void(p), pString_CStr(buf), 0, 0, 0, -1.0f, 0.0f);
                 break;
             }
         }
         if (!m.id) {
-            char* g = cGameSystem_GetAgentData(g_Game, -1);
+            char* g = cGameSystem_GetAgentData(gGameSystem, -1);
             AgentData_SetFloat212(g, AgentData_GetFloat212(m.agent));
         }
     }
-    m.vt = D_004DCF10;
+    m.vt = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 #undef cSystem_GetObjectID_void /* merge_units */
@@ -405,7 +405,7 @@ extern "C" { }
 extern "C" int cGOBJ_GetGobjClientIndex(O_0012F2E0* o)
 {
     int r;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         bool ok = false;
         if (o->x58 && o->x58->f()) ok = true;
         r = ok ? (int)((o->xC & 0x7F000000) >> 24) - 1 : -1;
@@ -420,7 +420,7 @@ static inline void merge_flush_func_0012F2E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0012F370 */
 #pragma push /* merge_units */
-extern signed char* D_005061D0; /* read cursor into a byte stream */
+extern signed char* cNetMsg_sBuffPtr; /* read cursor into a byte stream */
 
 int cGobjController_IsPlayer(void) {
     return 0;
@@ -431,9 +431,9 @@ void cNetMsg_GetChar(char* out) {
     signed char* p;
     signed char b;
 
-    p = D_005061D0;
+    p = cNetMsg_sBuffPtr;
     b = *p;
-    D_005061D0 = p + 1;
+    cNetMsg_sBuffPtr = p + 1;
     *out = b != 0;
 }
 
@@ -442,9 +442,9 @@ void Stream_ReadByte(char* out) {
     signed char* p;
     signed char b;
 
-    p = D_005061D0;
+    p = cNetMsg_sBuffPtr;
     b = *p;
-    D_005061D0 = p + 1;
+    cNetMsg_sBuffPtr = p + 1;
     *out = b;
 }
 static inline void merge_flush_func_0012F370(void) {} /* merge_units */
@@ -466,7 +466,7 @@ int cMemMan_Allocate(int, int, char *, int);
 int cMemMan_Deallocate(int, int, char *, int);                         
 int Libc_Strcpy(int, int);                            
 int strlen(int);                                    
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" void cGameSystem_SetPlayerFilename(char * arg0, int arg1) {
     int temp_s2;
@@ -503,7 +503,7 @@ void operator_delete(void* p);
 void* cTimerDisable_dtor(void* self, short flags)
 {
     if (self) {
-        if (g_ProfileLockEnabled)
+        if (cTimerDisable_m_bEnable)
             EnableIntc(9);
         g_ProfileLockDepth--;
         if (flags > 0)
@@ -583,11 +583,11 @@ static inline void merge_flush_func_0012F630(void) {} /* merge_units */
 
 
 extern void cAgentData_ResetStats(unsigned char* agent);
-extern char g_Game[];                      /* world object */
+extern char gGameSystem[];                      /* world object */
 extern char* g_LocalPlayer;                       /* world +0xBC service */
 extern GameTimerService* g_Hud;           /* world +0xDC service */
 extern int g_DecalMgr;                         /* world +0xEC service */
-extern unsigned char g_IsMultiplayer;               /* multiplayer flag */
+extern unsigned char cDME_m_bIsMultiplayer;               /* multiplayer flag */
 extern int Game_IsMultiplayer(void);
 extern int Global_ResetLevel(void);
 extern void Global_ResetStats(void);
@@ -612,7 +612,7 @@ int Global_ResetLevel(void) {
     cPlayerControls_KillPickup((int)(g_LocalPlayer + 0x50));
     cBackpack_RemoveAll();
     AreaEffect_FinishAll();
-    agent = cGameSystem_GetAgentData((int)g_Game, -1);
+    agent = cGameSystem_GetAgentData((int)gGameSystem, -1);
     cAgentData_ResetStats(agent);
     svc = g_Hud;
     svc->unk6DC = 0;
@@ -633,7 +633,7 @@ void Global_ResetStats(void) {
     GameTimerService* svc;
     unsigned char* agent;
 
-    agent = cGameSystem_GetAgentData((int)g_Game, -1);
+    agent = cGameSystem_GetAgentData((int)gGameSystem, -1);
     cAgentData_ResetStats(agent);
     svc = g_Hud;
     svc->unk6DC = 0;
@@ -645,7 +645,7 @@ int Script_IsMultiplayer(void) {
 }
 
 int Game_IsMultiplayer(void) {
-    return g_IsMultiplayer;
+    return cDME_m_bIsMultiplayer;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0012F6E0(void) {}
@@ -778,7 +778,7 @@ static inline void merge_flush_func_0012F910(void) {} /* merge_units */
  */
 
 
-extern char g_Game[]; /* world object */
+extern char gGameSystem[]; /* world object */
 extern int Global_RequestLevelEnd(void);
 extern int cGameSystem_Restart(char* world, int);
 
@@ -788,7 +788,7 @@ int Script_RequestLevelEnd(void) {
 }
 
 int Global_RequestLevelEnd(void) {
-    return cGameSystem_Restart(g_Game, 0);
+    return cGameSystem_Restart(gGameSystem, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0012F9A0(void) {}

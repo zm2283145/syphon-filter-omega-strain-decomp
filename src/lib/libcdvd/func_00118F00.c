@@ -1,6 +1,6 @@
-extern volatile int D_00487890;
-extern volatile int D_004878B4;
-extern char D_00488A50[];
+extern volatile int SCE_CD_debug;
+extern volatile int _sceCd_c_cb_sem;
+extern char _sceCd_cd_ncmd[];
 extern int scePrintf(const char *, ...);
 extern int sceSifCheckStatRpc(void *);
 extern void DelayThread(int);
@@ -8,11 +8,11 @@ extern void DelayThread(int);
 int sceCdSync(int mode)
 {
     if (mode == 0) {
-        if (D_00487890 > 0) scePrintf("N cmd wait
+        if (SCE_CD_debug > 0) scePrintf("N cmd wait
 ");
-        while (D_004878B4 || sceSifCheckStatRpc(D_00488A50)) DelayThread(0xFA0);
+        while (_sceCd_c_cb_sem || sceSifCheckStatRpc(_sceCd_cd_ncmd)) DelayThread(0xFA0);
         return 0;
     }
-    if (D_004878B4 || sceSifCheckStatRpc(D_00488A50)) return 1;
+    if (_sceCd_c_cb_sem || sceSifCheckStatRpc(_sceCd_cd_ncmd)) return 1;
     return 0;
 }

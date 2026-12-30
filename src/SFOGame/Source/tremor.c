@@ -74,7 +74,7 @@ struct cLList { int a, b, c; };
 
 extern "C" {
 extern cGOBJ* D_004FFC10;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_004A8EF0[];
 extern float D_0048B2D0;
@@ -100,10 +100,10 @@ void nRumbleManager_Start(int a, int b, int c, float d, int e);
 
 static inline void Free(void* p)
 {
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     cMemMan_Deallocate(0, p, D_004A8EF0, 0x6C);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
 }
 
@@ -254,12 +254,12 @@ extern "C" void cTremorManager_AddTremor(void* list, V4* col, float a, float b, 
     Flash* f;
     Flash* q;
     Obj* const o = 0;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     f = (Flash*)cMemMan_Allocate(0, 0x40, D_004A8EF0, 0x59);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;

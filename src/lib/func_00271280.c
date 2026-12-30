@@ -1,5 +1,5 @@
 typedef struct P271280 { int f0; void* f4; int f8; int fc; int f10; } P271280;
-unsigned int D_0048B2C8[2] = { 0x0, 0x0 };
+unsigned int _sceSifMInitCheck[2] = { 0x0, 0x0 };
 extern P271280 D_004FFB00;
 extern char D_004FF300[];
 extern void DIntr();
@@ -13,8 +13,8 @@ extern int sceSifAddRebootNotifyHandler(unsigned int id, void (*cb)(int), int a)
 void sceSifMInitRpc(void)
 {
     int* q;
-    if ((*(int*)D_0048B2C8) != 0) return;
-    (*(int*)D_0048B2C8) = 1;
+    if ((*(int*)_sceSifMInitCheck) != 0) return;
+    (*(int*)_sceSifMInitCheck) = 1;
     DIntr();
     D_004FFB00.f8 = 0x20;
     D_004FFB00.f4 = (void*)((int)D_004FF300 | 0x20000000);

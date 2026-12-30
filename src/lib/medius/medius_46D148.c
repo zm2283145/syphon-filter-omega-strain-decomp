@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern char D_00497D88[];
+extern char GetAnnouncementsCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetAllAnnouncementsRequestHandler(void) {
     return 44;
@@ -16,7 +16,7 @@ int MediusUniqueCallbackGetAnnouncementsResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D88;
+    v0 = *(int*)(char*)GetAnnouncementsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D16C;
     v0 = ((int (*)(void))v0)();

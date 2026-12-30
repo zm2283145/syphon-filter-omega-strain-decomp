@@ -18,14 +18,14 @@ char *strncpy(void *, const void *, int);
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char * D_00585E60;
+extern char * SFOLobby_g_ThisLobby;
 
 /* Lobby callback: records the result of revoking a clan invitation. */
 void SFOLobby_Callback_CellRevokeClanInvitation(int d0, int d1, int d2, char * arg3) {
     int temp_a0;
 
     if (SFOLobby_IgnoreCallbacks() == 0) {
-        F_(D_00585E60, 0x224, int) = 1;
+        F_(SFOLobby_g_ThisLobby, 0x224, int) = 1;
         temp_a0 = F_(arg3, 0x18, int);
         switch (temp_a0) {                          
         case 0:
@@ -35,7 +35,7 @@ void SFOLobby_Callback_CellRevokeClanInvitation(int d0, int d1, int d2, char * a
         case -0x3DD:
         case -0x3DE:
         case -0x3DC:
-            SFOLobby_SetError(D_00585E60, 1, "SFOLobby_Cell.cc", REGION_KSEL(REGION_SEL(0x9F1, 0x9f5), 0x9f5));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, "SFOLobby_Cell.cc", REGION_KSEL(REGION_SEL(0x9F1, 0x9f5), 0x9f5));
             break;
         }
     }
@@ -59,7 +59,7 @@ void SFOLobby_Callback_DisbandClan(int d0, int d1, int d2, signed char *arg3) {
     int var_a0;
 
     if (SFOLobby_IgnoreCallbacks() == 0) {
-        F_(D_00585E60, 0x1F0, int) = 1;
+        F_(SFOLobby_g_ThisLobby, 0x1F0, int) = 1;
         temp_a0 = F_(arg3, 0x18, int);
         switch (temp_a0) {                          
         case 0:
@@ -68,12 +68,12 @@ void SFOLobby_Callback_DisbandClan(int d0, int d1, int d2, signed char *arg3) {
         case -991:
         case -989:
         case -988:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x9CC, 0x9d0), 0x9d0));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x9CC, 0x9d0), 0x9d0));
             break;
         }
         var_a0 = 0x15;
         var_a2 = arg3;
-        temp_a3 = D_00585E60 + 0x1CEC;
+        temp_a3 = SFOLobby_g_ThisLobby + 0x1CEC;
         var_a1 = temp_a3;
         do {
             var_a0 -= 1;
@@ -98,7 +98,7 @@ typedef struct R47 { S21 name; int a; int b; int c; S32 d; S256 e; int f; } R47;
 void SFOLobby_Callback_GetClanByName(int d0, int d1, int d2, R47 *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R47 *d;
-        *(int *)(D_00585E60 + 0x1EC) = 1;
+        *(int *)(SFOLobby_g_ThisLobby + 0x1EC) = 1;
         switch (src->a) {
         case 0:
         case -971:
@@ -107,10 +107,10 @@ void SFOLobby_Callback_GetClanByName(int d0, int d1, int d2, R47 *src) {
         case -989:
         case -988:
         default:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x99F, 0x9a3), 0x9a3));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x99F, 0x9a3), 0x9a3));
             break;
         }
-        d = (R47 *)(D_00585E60 + 0x1394);
+        d = (R47 *)(SFOLobby_g_ThisLobby + 0x1394);
         d->name = src->name;
         d->a = src->a;
         d->b = src->b;
@@ -130,7 +130,7 @@ typedef struct R48A { S21 name; int a; int b; S32 c; int d; S32 e; S256 f; int g
 void SFOLobby_Callback_GetClanByID(int d0, int d1, int d2, R48A *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R48A *d;
-        *(int *)(D_00585E60 + 0x1EC) = 1;
+        *(int *)(SFOLobby_g_ThisLobby + 0x1EC) = 1;
         switch (src->a) {
         case 0:
             break;
@@ -141,10 +141,10 @@ void SFOLobby_Callback_GetClanByID(int d0, int d1, int d2, R48A *src) {
         case -989:
         case -988:
         default:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x970, 0x974), 0x974));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x970, 0x974), 0x974));
             break;
         }
-        d = (R48A *)(D_00585E60 + 0x122C);
+        d = (R48A *)(SFOLobby_g_ThisLobby + 0x122C);
         d->name = src->name;
         d->a = src->a;
         d->b = src->b;
@@ -168,7 +168,7 @@ void SFOLobby_Callback_CellRespondToInvitation(int d0, int d1, int d2, char * ar
     int temp_a0;
 
     if (SFOLobby_IgnoreCallbacks() == 0) {
-        F_(D_00585E60, 0x1DC, int) = 1;
+        F_(SFOLobby_g_ThisLobby, 0x1DC, int) = 1;
         temp_a0 = F_(arg3, 0x18, int);
         switch (temp_a0) {                          
         case 0:
@@ -177,7 +177,7 @@ void SFOLobby_Callback_CellRespondToInvitation(int d0, int d1, int d2, char * ar
         case -991:
         case -989:
         case -988:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x941, 0x945), 0x945));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x941, 0x945), 0x945));
             break;
         }
     }
@@ -191,9 +191,9 @@ void SFOLobby_Callback_CellRespondToInvitation(int d0, int d1, int d2, char * ar
 #include "SFOLobby_Callback_types.h"
 
 #if 0 /* merge_units */
-extern SFOLobby* D_00585E60;
+extern SFOLobby* SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(SFOLobby **)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(SFOLobby **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 extern int SFOLobbyList_Append(LobbyRecord1C* pool, const LobbyPoolResult* result);
 
@@ -201,16 +201,16 @@ extern int SFOLobbyList_Append(LobbyRecord1C* pool, const LobbyPoolResult* resul
 void SFOLobby_Callback_CellGetSentInvitations(int unused0, int unused1, int unused2, const LobbyPoolResult* result)
 {
     if (!SFOLobby_IgnoreCallbacks()) {
-        LobbyRecord1C* pool = &D_00585E60->pool70;
+        LobbyRecord1C* pool = &SFOLobby_g_ThisLobby->pool70;
         if (pool->elemSize > 0) {
             if (result->status == 0)
                 SFOLobbyList_Append(pool, result);
             if (result->complete == 1)
-                D_00585E60->gotReply1F4 = 1;
+                SFOLobby_g_ThisLobby->gotReply1F4 = 1;
         }
     }
 }
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00448270 */
 
@@ -235,15 +235,15 @@ void SFOLobby_Callback_GetCellInvites(int d0, int d1, int d2, R482 *src) {
         case -989:
         case -990:
         default:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x8CE, 0x8d2), 0x8d2));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x8CE, 0x8d2), 0x8d2));
             return;
         }
-        n = *(int *)(D_00585E60 + 0x20);
+        n = *(int *)(SFOLobby_g_ThisLobby + 0x20);
         for (i = 0; i < n; i++) {
-            E48 *e = (E48 *)SFOLobbyList_GetSlot(D_00585E60 + 0x1C, i);
+            E48 *e = (E48 *)SFOLobbyList_GetSlot(SFOLobby_g_ThisLobby + 0x1C, i);
             if (e != 0 && e->st == 0 && e->id == src->id) return;
         }
-        if (src->id >= 0 && src->id != *(int *)(D_00585E60 + 0xEAC)) {
+        if (src->id >= 0 && src->id != *(int *)(SFOLobby_g_ThisLobby + 0xEAC)) {
             L48 l;
             memset(&l, 0, 0xAC);
             if (src->id >= 0) {
@@ -251,7 +251,7 @@ void SFOLobby_Callback_GetCellInvites(int d0, int d1, int d2, R482 *src) {
                 l.f48 = src->b;
                 strncpy(l.s4C, src->sF4, 0x20);
                 strncpy(l.s6C, src->s28, 0x20);
-                SFOLobbyList_Append(D_00585E60 + 0x1C, &l);
+                SFOLobbyList_Append(SFOLobby_g_ThisLobby + 0x1C, &l);
             }
         }
     }
@@ -262,18 +262,18 @@ void SFOLobby_Callback_GetCellInvites(int d0, int d1, int d2, R482 *src) {
 /* merge_units: begin func_00448470 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern SFOLobby* D_00585E60;
+extern SFOLobby* SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(SFOLobby **)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(SFOLobby **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 
 /* Mark the pending cell event when the lobby gate returns zero. */
 void SFOLobby_Callback_CellDeleteMessage(void)
 {
     if (!SFOLobby_IgnoreCallbacks())
-        D_00585E60->gotReply21C = 1;
+        SFOLobby_g_ThisLobby->gotReply21C = 1;
 }
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00448470 */
 
@@ -302,7 +302,7 @@ void SFOLobby_Callback_CellGetAllMessage(int d0, int d1, int d2, R48 *src) {
         case -988:
             break;
         }
-        d = (R48 *)(D_00585E60 + 0x16DC);
+        d = (R48 *)(SFOLobby_g_ThisLobby + 0x16DC);
         d->name = src->name;
         d->a = src->a;
         d->b = src->b;
@@ -331,12 +331,12 @@ void SFOLobby_Callback_CellGetMessage(int d0, int d1, int d2, R45 *src) {
         case -991:
         case -989:
         default:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x854, 0x857), 0x857));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x854, 0x857), 0x857));
             Libc_Strcpy(&src->data, &(*(char*)D_004C0D30));
             break;
         }
-        strncpy(D_00585E60 + 0x2594, &src->data, 0xC8);
-        d = (R45 *)(D_00585E60 + 0x15F0);
+        strncpy(SFOLobby_g_ThisLobby + 0x2594, &src->data, 0xC8);
+        d = (R45 *)(SFOLobby_g_ThisLobby + 0x15F0);
         d->name = src->name;
         d->a = src->a;
         d->b = src->b;
@@ -366,10 +366,10 @@ void SFOLobby_Callback_CellSetMessage(int d0, int d1, int d2, char * arg3) {
         case -989:
         case -988:
         case -990:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x82A, 0x82d), 0x82d));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x82A, 0x82d), 0x82d));
             break;
         }
-        F_(D_00585E60, 0x220, int) = 1;
+        F_(SFOLobby_g_ThisLobby, 0x220, int) = 1;
     }
 }
 #pragma pop /* merge_units */
@@ -482,7 +482,7 @@ extern "C" void SFOLobby_Callback_CellGetMemberList(int a0, int a1, int a2, Cell
             e.f24 = 1;
             if (sub->host == info->id) e.f24 = 0;
             e.key = sub->key;
-            p = SFOLobby_FindGameData(D_00585E60, e.key);
+            p = SFOLobby_FindGameData(SFOLobby_g_ThisLobby, e.key);
             if (p) {
                 e.f30 = p->f24;
                 e.f34 = p->f4;
@@ -493,11 +493,11 @@ extern "C" void SFOLobby_Callback_CellGetMemberList(int a0, int a1, int a2, Cell
             }
             break;
         }
-        if (!SFOLobby_FindAgent(D_00585E60 + 0xC4, e.id, 0))
-            SFOLobbyList_Append(D_00585E60 + 0xC4, &e);
+        if (!SFOLobby_FindAgent(SFOLobby_g_ThisLobby + 0xC4, e.id, 0))
+            SFOLobbyList_Append(SFOLobby_g_ThisLobby + 0xC4, &e);
         {
             /* Preserve the host, entry id, and subrecord IP read order. */
-            char* host = *(char* volatile*)&D_00585E60;
+            char* host = *(char* volatile*)&SFOLobby_g_ThisLobby;
             char* nm = e.name;
             int eid = *(volatile int*)&e.id;
             unsigned int ip = *(volatile unsigned int*)&sub->ip;
@@ -511,17 +511,17 @@ extern "C" void SFOLobby_Callback_CellGetMemberList(int a0, int a1, int a2, Cell
     case -0x3DC:
     case -0x3DD:
     default:
-        SFOLobby_SetError(D_00585E60, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x7E9, 0x7ec), 0x7ec));
+        SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, D_004C0D10, REGION_KSEL(REGION_SEL(0x7E9, 0x7ec), 0x7ec));
         break;
     }
     if (info->flag) {
-        SFOLobbyList_SetBusy(D_00585E60 + 0xC4, 0);
-        SFOLobbyList_SetUpdateFlag(D_00585E60 + 0xC4, 1);
-        if (*(int*)(D_00585E60 + 0x23E4))
-            SFOLobbyList_CopyListFrom(*(void**)(D_00585E60 + 0x23E4), D_00585E60 + 0xC4);
-        SFOLobbyList_CopyListFrom(D_00585E60 + 0x134, D_00585E60 + 0xC4);
+        SFOLobbyList_SetBusy(SFOLobby_g_ThisLobby + 0xC4, 0);
+        SFOLobbyList_SetUpdateFlag(SFOLobby_g_ThisLobby + 0xC4, 1);
+        if (*(int*)(SFOLobby_g_ThisLobby + 0x23E4))
+            SFOLobbyList_CopyListFrom(*(void**)(SFOLobby_g_ThisLobby + 0x23E4), SFOLobby_g_ThisLobby + 0xC4);
+        SFOLobbyList_CopyListFrom(SFOLobby_g_ThisLobby + 0x134, SFOLobby_g_ThisLobby + 0xC4);
     }
-    *(CellInfo*)(D_00585E60 + 0x1050) = *info;
+    *(CellInfo*)(SFOLobby_g_ThisLobby + 0x1050) = *info;
 }
 #undef SFOLobbyList_Append /* merge_units */
 #undef D_004C0D10 /* merge_units */
@@ -538,7 +538,7 @@ void SFOLobby_Callback_CellMemberGetMyCell(int d0, int d1, int d2, R4B *src) {
         case 0:
             break;
         case 1:
-            *(int *)(D_00585E60 + 0x1E0) = 1;
+            *(int *)(SFOLobby_g_ThisLobby + 0x1E0) = 1;
             return;
         case -989:
         case -991:
@@ -546,7 +546,7 @@ void SFOLobby_Callback_CellMemberGetMyCell(int d0, int d1, int d2, R4B *src) {
             break;
         }
         if (src->e >= 0) {
-            R4B *d = (R4B *)(D_00585E60 + 0xCF8);
+            R4B *d = (R4B *)(SFOLobby_g_ThisLobby + 0xCF8);
             d->name = src->name;
             d->a = src->a;
             d->b = src->b;
@@ -557,9 +557,9 @@ void SFOLobby_Callback_CellMemberGetMyCell(int d0, int d1, int d2, R4B *src) {
             d->g = src->g;
             d->h = src->h;
             d->flag = src->flag;
-            *(int *)(D_00585E60 + 0x1E0) = 1;
+            *(int *)(SFOLobby_g_ThisLobby + 0x1E0) = 1;
         } else if (src->flag == 1) {
-            *(int *)(D_00585E60 + 0x1E0) = 1;
+            *(int *)(SFOLobby_g_ThisLobby + 0x1E0) = 1;
         }
     }
 }
@@ -573,16 +573,16 @@ typedef struct R4D { S21 name; int a; } R4D;
 void SFOLobby_Callback_CellMemberInvite(int d0, int d1, int d2, R4D *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R4D *d;
-        *(int *)(D_00585E60 + 0x1D8) = 1;
-        if (src->a != 0) SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x718, 0x71b), 0x71b));
-        d = (R4D *)(D_00585E60 + 0xBF0);
+        *(int *)(SFOLobby_g_ThisLobby + 0x1D8) = 1;
+        if (src->a != 0) SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x718, 0x71b), 0x71b));
+        d = (R4D *)(SFOLobby_g_ThisLobby + 0xBF0);
         d->name = src->name;
         d->a = src->a;
         switch (src->a) {
         case 0:
             break;
         case -956:
-            SFOLobby_SetError(D_00585E60, 0x2A, &D_004C0D10, REGION_KSEL(REGION_SEL(0x725, 0x728), 0x728));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 0x2A, &D_004C0D10, REGION_KSEL(REGION_SEL(0x725, 0x728), 0x728));
             break;
         case -991:
         case -988:
@@ -613,8 +613,8 @@ void SFOLobby_Callback_CellMemberRemove(int d0, int d1, int d2, signed char *arg
     if (SFOLobby_IgnoreCallbacks() == 0) {
         var_a0 = 0x15;
         var_a2 = arg3;
-        F_(D_00585E60, 0x1D4, int) = 1;
-        temp_a3 = D_00585E60 + 0xC0C;
+        F_(SFOLobby_g_ThisLobby, 0x1D4, int) = 1;
+        temp_a3 = SFOLobby_g_ThisLobby + 0xC0C;
         var_a1 = temp_a3;
         *(SCc21 *)(temp_a3) = *(SCc21 *)(arg3);
         F_(temp_a3, 0x18, int) = F_(arg3, 0x18, int);
@@ -630,24 +630,24 @@ typedef struct R4E { S21 name; int a; int b; } R4E;
 void SFOLobby_Callback_CellCreate(int d0, int d1, int d2, R4E *src) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         R4E *d;
-        *(int *)(D_00585E60 + 0x1CC) = 1;
+        *(int *)(SFOLobby_g_ThisLobby + 0x1CC) = 1;
         switch (src->a) {
         case 0:
             break;
         case -992:
-            SFOLobby_SetError(D_00585E60, 0x1C, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6C1, 0x6c4), 0x6c4));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 0x1C, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6C1, 0x6c4), 0x6c4));
             break;
         case -970:
-            SFOLobby_SetError(D_00585E60, 0x1A, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6C6, 0x6c9), 0x6c9));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 0x1A, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6C6, 0x6c9), 0x6c9));
             break;
         case -989:
         case -988:
         case -991:
         default:
-            SFOLobby_SetError(D_00585E60, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6CE, 0x6d1), 0x6d1));
+            SFOLobby_SetError(SFOLobby_g_ThisLobby, 1, &D_004C0D10, REGION_KSEL(REGION_SEL(0x6CE, 0x6d1), 0x6d1));
             break;
         }
-        d = (R4E *)(D_00585E60 + 0xBD0);
+        d = (R4E *)(SFOLobby_g_ThisLobby + 0xBD0);
         d->name = src->name;
         d->a = src->a;
         d->b = src->b;

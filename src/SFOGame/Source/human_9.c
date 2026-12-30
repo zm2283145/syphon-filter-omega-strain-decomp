@@ -90,12 +90,12 @@ struct Act {
 };
 extern "C" {
 extern char D_004F1FD0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern void* g_VisionFxMan;
 extern void* g_Hud;
-extern unsigned char D_0053B540;
+extern unsigned char gParticleSystem;
 void cPlaySoundMsg_ctor_cSndFxR(Snd* e, void* r, void* owner);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2* e, void* r, void* owner);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
@@ -125,7 +125,7 @@ extern "C" void cHuman_SetVisionEffect(Act* a)
                 }
                 cVisionFxMan_SetMode(g_VisionFxMan, m, 0);
                 cHud_UseNightVisionColors(g_Hud, s == 1);
-                D_0053B540 = s == 1;
+                gParticleSystem = s == 1;
             }
         }
     }
@@ -134,7 +134,7 @@ extern "C" void cHuman_SetVisionEffect(Act* a)
             Snd ev;
             cPlaySoundMsg_ctor_cSndFxR(&ev, D_004F1FD0, a);
             ev.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
             a->b33B9 = 1;
             ev.vt = D_004DAE30;
             cFileMan_dtor(&ev.s114, -1);
@@ -145,9 +145,9 @@ extern "C" void cHuman_SetVisionEffect(Act* a)
         Snd2 ev;
         cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev, D_004F1FD0, a);
         ev.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
         a->b33B9 = 0;
-        ev.vt = D_004DADF0;
+        ev.vt = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(&ev.s114, -1);
         cFileMan_dtor(&ev.s78, -1);
         cMessage_dtor(&ev, 0);
@@ -161,11 +161,11 @@ static inline void merge_flush_func_001B31B0(void) {}
 /* merge_units: begin func_001B33D0 */
 #pragma push /* merge_units */
 typedef struct O_1B33D0 { char pad[0x352C]; float t; } O_1B33D0;
-const float D_0048A208[2] = { 5.0f, 0.0f };
+const float MaxRecoil[2] = { 5.0f, 0.0f };
 static const float dat_0048A210[2] = { 0.2f, 0.0f };
 float cHuman_GetRecoilAimAdjust(O_1B33D0* o)
 {
-    return 1.0f + ((*(float*)dat_0048A210) - 1.0f) * (o->t / (*(float*)D_0048A208));
+    return 1.0f + ((*(float*)dat_0048A210) - 1.0f) * (o->t / (*(float*)MaxRecoil));
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001B33D0(void) {}
@@ -176,17 +176,17 @@ static inline void merge_flush_func_001B33D0(void) {}
 #pragma push /* merge_units */
 typedef struct A1_S { char pad[0x3314]; void* p3314; char pad2[0x352C - 0x3318]; float f352C; } A1_S;
 #if 0 /* merge_units */
-extern float D_0048A208;
+extern float MaxRecoil;
 #endif /* merge_units */
-#define D_0048A208 (*(float*)&D_0048A208) /* merge_units */
+#define MaxRecoil (*(float*)&MaxRecoil) /* merge_units */
 
 extern void cHumanIkRoutine_ApplyGunRecoil_float_float(void*);
 void cHuman_DoWeaponRecoil(A1_S* s, float dt) {
     s->f352C += dt;
-    if (s->f352C > D_0048A208) s->f352C = D_0048A208;
+    if (s->f352C > MaxRecoil) s->f352C = MaxRecoil;
     if (s->p3314) cHumanIkRoutine_ApplyGunRecoil_float_float(s->p3314);
 }
-#undef D_0048A208 /* merge_units */
+#undef MaxRecoil /* merge_units */
 static inline void merge_flush_func_001B3400(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001B3400 */
@@ -520,8 +520,8 @@ static inline void merge_flush_func_001B3950(void) {} /* merge_units */
 struct P_1B3960 { char pad[0xC]; int h; };
 class O_1B3960 { public: VPAD16(a) VPAD4(b) VPAD2(c) virtual void Kill(int f); char pad4[0x54]; void* npc; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
 P_1B3960* cNetObj_GetPlayer(int i);
 #endif /* merge_units */
@@ -536,7 +536,7 @@ void cNPC_Deactivate_cGOBJP(void*, void*); /* merge_units */
 #define cNPC_Deactivate_cGOBJP(a0, a1) (cNPC_Deactivate_cGOBJP((a0), (void *)(a1))) /* merge_units */
 
 }
-static inline int Net_1B3960(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Net_1B3960(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline void Deact_1B3960(void* npc, P_1B3960* f) { if (f && Net_1B3960()) cNPC_Deactivate_cGOBJP(npc, f); }
 extern "C" void cHuman_NetDisable(O_1B3960* self, int id)
 {
@@ -584,7 +584,7 @@ void cNPC_Activate_cGOBJP(void*, void*); /* merge_units */
 #define cNPC_Activate_cGOBJP(a0, a1) (cNPC_Activate_cGOBJP((void *)(a0), (void *)(a1))) /* merge_units */
 
 }
-static inline int Net_1B3A60(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Net_1B3A60(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline void Act_1B3A60(N_1B3A60* npc, P_1B3A60* f) { if (f && Net_1B3A60()) cNPC_Activate_cGOBJP(npc, f); }
 extern "C" void cHuman_NetEnable(O_1B3A60* self, int id)
 {
@@ -829,14 +829,14 @@ struct Npc_001B3B60 {
 struct Player { char pad[0xC]; void* p; };
 
 extern int* cMessage_Name(Ev*);
-extern int D_0052ACB0, g_CasEventMsgClass, D_004EE550, D_00588038, D_004EE698, D_00582680, D_00582730;
-extern int g_ActorActionMsgClass, D_004F82F0, D_00542B60, D_00542B68, D_0055D4D8, g_TeleportMsgClass;
-extern int g_cEnableMsgClass, g_cDisableMsgClass, D_004F7930, D_004F7940, D_004F80B8, D_004F80A8;
-extern int D_0051F0C0, D_0052ACC8, D_004F53F8, D_0052AF10, D_004A0318, D_004EE960;
-extern int D_004E0840, D_0049D8D0;
-extern unsigned char g_ProfileLockEnabled;
+extern int cNetScoreMsg_m_Name, nMSGLIB_cCharEventMsg_mName, nMSGGAME_cAIMessage_name, D_00588038, cHotboxMsg_mName, nMSGLIB_cNetActivateAndControlMsg_m_Name, D_00582730;
+extern int nMSGLIB_cCharActionMsg_mName, D_004F82F0, cSkaAnimEndedMessage_mName, D_00542B68, nMSGLIB_cMoveMsg_Template_mName, nMSGLIB_cMoveMsg_Template_1_mName;
+extern int nMSGLIB_cEnableMsg_mName, nMSGLIB_cDisableMsg_mName, D_004F7930, cRespawnMsg_mName, nMSGGAME_cSwitchBodiesMsg_m_Name, nMSGGAME_cRestoreBodyMsg_m_Name;
+extern int nMSGGAME_cNetPathMsg_mName, nMSGGAME_cNetWeaponMsg_m_Name, cMaxActiveNpcCountMsg_m_Name, cEnableSuperJumpMsg_m_Name, D_004A0318, D_004EE960;
+extern int nMSGLIB_cCharActionMsg_vtable, D_0049D8D0;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern unsigned char g_IsMultiplayer, D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer, cDME_m_bIsHost;
 
 extern void cHuman_CreateGobjController(Npc_001B3B60*, int, void*, void*);
 extern void Alloc_Lock(int);
@@ -908,8 +908,8 @@ struct IA { int* p; int q; IA(int* a, int b) { p = a; q = b; } };
 static inline char* Lookup(int id) { return nGobjManager_LookupGOBJ_cObjectIdR(&id); }
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
 struct ActMsg { void* vt; char pad[0x20]; int x24; unsigned char x28; char pad29[7];
-    ActMsg(int k) { cMessage_ctor_cMessageNameR(this, &g_ActorActionMsgClass); vt = &D_004E0840; x24 = k; x28 = 0; }
-    __declspec(weak) __declspec(MSG_DTOR) ~ActMsg() { vt = &D_004E0840; cMessage_dtor(this, 0); } };
+    ActMsg(int k) { cMessage_ctor_cMessageNameR(this, &nMSGLIB_cCharActionMsg_mName); vt = &nMSGLIB_cCharActionMsg_vtable; x24 = k; x28 = 0; }
+    __declspec(weak) __declspec(MSG_DTOR) ~ActMsg() { vt = &nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); } };
 static inline void SendTo(const ActMsg& m, void* to) { QueueMessage_cMessageR_cSystemP_int((void*)&m, to, 1); }
 static inline bool IsPl(Npc_001B3B60* a) { bool r = 0; if (a->ctl && a->ctl->IsPlayer()) r = 1; return r; }
 static inline bool Active(Npc_001B3B60* a) { return a->b2D && a->b2C && !a->b2E; }
@@ -917,7 +917,7 @@ static inline bool Active(Npc_001B3B60* a) { return a->b2D && a->b2C && !a->b2E;
 static inline Player* FindPlayer(Ev* e) {
     Player* found = 0;
     int i;
-    if (g_IsMultiplayer ? D_005721C0 : 1) {
+    if (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) {
         for (i = 0; i < 4; i++) {
             Player* p = cNetObj_GetPlayer(i);
             if (p && e->x24 == cNetObj_GetOwner(p->p)) {
@@ -931,13 +931,13 @@ static inline Player* FindPlayer(Ev* e) {
 
 extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
     int t;
-    if ((t = *cMessage_Name(e), t == D_0052ACB0)) {
+    if ((t = *cMessage_Name(e), t == cNetScoreMsg_m_Name)) {
         Ctl* c = self->ctl;
         if (c && c->State() == 4) return c->Handle(e);
-    } else if ((t = *cMessage_Name(e), t == g_CasEventMsgClass) || (t = *cMessage_Name(e), t == D_004EE550) || (t = *cMessage_Name(e), t == D_00588038)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cCharEventMsg_mName) || (t = *cMessage_Name(e), t == nMSGGAME_cAIMessage_name) || (t = *cMessage_Name(e), t == D_00588038)) {
         Ctl* c = self->ctl;
         if (c && c->State() != 2 && c->State() != 4) return c->Handle(e);
-    } else if ((t = *cMessage_Name(e), t == D_004EE698)) {
+    } else if ((t = *cMessage_Name(e), t == cHotboxMsg_mName)) {
 #if REGION_KOR
         switch (e->x28) {
         case 8: case 9: case 12: case 13: case 14: case 15: case 16: case 18:
@@ -952,7 +952,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         default:
             return 0;
         }
-    } else if ((t = *cMessage_Name(e), t == D_00582680)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cNetActivateAndControlMsg_m_Name)) {
         if (self->ctl->State() == 2) cHuman_CreateGobjController(self, 2, 0, 0);
         self->Activate(0);
     } else if ((t = *cMessage_Name(e), t == D_00582730)) {
@@ -961,10 +961,10 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             Ctl* c = self->ctl;
             void* p;
             if (!c || (c && c->State() != 2)) {
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 p = cMemMan_Allocate(0, 0x220, &D_0049D8D0, REGION_KSEL(REGION_SEL(0x543, 0x548), 0x54F));
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (p) p = cNetNPC_ctor(p, 0, self);
                 cHuman_CreateGobjController(self, 4, 0, p);
@@ -989,7 +989,7 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             break;
         }
         }
-    } else if ((t = *cMessage_Name(e), t == g_ActorActionMsgClass)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cCharActionMsg_mName)) {
         return cHuman_HandleActionRequest(self, e);
     } else if ((t = *cMessage_Name(e), t == D_004F82F0)) {
         if (self->b14) {
@@ -1007,33 +1007,33 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             }
             return 1;
         }
-    } else if ((t = *cMessage_Name(e), t == D_00542B60)) {
+    } else if ((t = *cMessage_Name(e), t == cSkaAnimEndedMessage_mName)) {
         return Actor_HandleEmbeddedEvent(self, e);
     } else if ((t = *cMessage_Name(e), t == D_00542B68)) {
         return AnimToken_Handle(self, e);
-    } else if ((t = *cMessage_Name(e), t == D_0055D4D8)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cMoveMsg_Template_mName)) {
         return cHuman_HandleMoveMessage_cMoveMsgTemplateR(self, e);
-    } else if ((t = *cMessage_Name(e), t == g_TeleportMsgClass)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cMoveMsg_Template_1_mName)) {
         return cHuman_HandleMoveMessage_cMoveMsgTemplateR_2(self, e);
-    } else if ((t = *cMessage_Name(e), t == g_cEnableMsgClass)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cEnableMsg_mName)) {
         Ctl* c = self->ctl;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (e->x24 >= 0) {
                 Player* p = FindPlayer(e);
                 self->ctl->x30->f64(-1);
-                if (p && (g_IsMultiplayer ? D_005721C0 : 1) && c->f44())
+                if (p && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) && c->f44())
                     cNPC_Activate_cGOBJP(c, p);
             }
         } else if (!Active(self) && c->f44()) {
             self->Activate(1);
         }
         return 1;
-    } else if ((t = *cMessage_Name(e), t == g_cDisableMsgClass)) {
-        if (g_IsMultiplayer) {
+    } else if ((t = *cMessage_Name(e), t == nMSGLIB_cDisableMsg_mName)) {
+        if (cDME_m_bIsMultiplayer) {
             if (e->x24 >= 0) {
                 Player* p = FindPlayer(e);
                 Ctl* c = self->ctl;
-                if (p && (g_IsMultiplayer ? D_005721C0 : 1)) cNPC_Deactivate_cGOBJP(c, p);
+                if (p && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) cNPC_Deactivate_cGOBJP(c, p);
             }
         } else if (Active(self) && !self->ctl->b141h) {
             self->Deactivate(1);
@@ -1068,13 +1068,13 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         self->x3458 = self->x33A0;
         cCheckpoint_SetString(self->x33F0, REGION_KSEL(REGION_SEL(e->x28, 0), 0));
         return 1;
-    } else if ((t = *cMessage_Name(e), t == D_004F7940)) {
+    } else if ((t = *cMessage_Name(e), t == cRespawnMsg_mName)) {
         self->x3594 = e->xC;
         if (!IsPl(self) || !self->b14 || (self->x3210 >> 31) & 1)
             Actor_Revive(self);
         else
             Actor_EnterDeadState(self);
-    } else if ((t = *cMessage_Name(e), t == D_004F80B8)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGGAME_cSwitchBodiesMsg_m_Name)) {
         int id0, id1, id2;
         char* o;
         { int* z = &id0; if (!z) return 0; }
@@ -1083,11 +1083,11 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
         id2 = e->x2C;
         nGobjManager_LookupGOBJ_cObjectIdR(&id2);
         cMan_AddCostume(self->x60, o + 0xA0);
-    } else if ((t = *cMessage_Name(e), t == D_004F80A8)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGGAME_cRestoreBodyMsg_m_Name)) {
         cMan_RemoveCostume(self->x60);
-    } else if ((t = *cMessage_Name(e), t == D_0051F0C0)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGGAME_cNetPathMsg_mName)) {
         self->ctl->Handle(e);
-    } else if ((t = *cMessage_Name(e), t == D_0052ACC8)) {
+    } else if ((t = *cMessage_Name(e), t == nMSGGAME_cNetWeaponMsg_m_Name)) {
         unsigned char k = e->x2C;
         switch (k) {
         case 0:
@@ -1108,12 +1108,12 @@ extern "C" int cHuman_HandleMessage(Npc_001B3B60* self, Ev* e) {
             cWeapon_EqualizeDualWieldAmmo(self->inv);
             break;
         }
-    } else if ((t = *cMessage_Name(e), t == D_004F53F8)) {
+    } else if ((t = *cMessage_Name(e), t == cMaxActiveNpcCountMsg_m_Name)) {
         Ctl* c = self->ctl;
         int r = 0;
         if (c) r = c->Handle(e);
         return r;
-    } else if ((t = *cMessage_Name(e), t == D_0052AF10)) {
+    } else if ((t = *cMessage_Name(e), t == cEnableSuperJumpMsg_m_Name)) {
         self->b31B1 = *(unsigned char*)&e->x24;
     } else if ((t = *cMessage_Name(e), t == D_004A0318)) {
         QueueMessage_cMessageR_cSystemP_int(e, self->ctl, 1);

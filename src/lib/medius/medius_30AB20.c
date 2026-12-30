@@ -167,10 +167,10 @@ extern int rt_memory_allocate_init_zero(void *out, unsigned long n);
 extern int rt_comm_create(int *sock, int a, unsigned short port, ScfSockOpt *opt);
 extern int rt_comm_startup(void);
 extern int rt_comm_get_local_port(int sock, unsigned short *port);
-extern int D_00491310;
-extern unsigned short D_00491314;
-extern void *D_00491318;
-extern void *D_0049131C;
+extern int gCommChannel;
+extern unsigned short gCommPort;
+extern void *gpSendBuf;
+extern void *gpRecvBuf;
 extern ScfSock_0030AF68 *D_00529860[8];
 
 int rt_udp_create_shared_channel_data(ScfSock_0030AF68 *s)
@@ -179,30 +179,30 @@ int rt_udp_create_shared_channel_data(ScfSock_0030AF68 *s)
     int r;
     if (s->idx < 8) {
         if (s->mtu >= 0x59F) return 1;
-        if (D_00491310 == 0) {
-            D_00491314 = s->port;
-            if (rt_memory_allocate_init_zero(&D_00491318, 0x5AA) != 0) return 9;
-            if (rt_memory_allocate_init_zero(&D_0049131C, 0x5AA) != 0) return 9;
+        if (gCommChannel == 0) {
+            gCommPort = s->port;
+            if (rt_memory_allocate_init_zero(&gpSendBuf, 0x5AA) != 0) return 9;
+            if (rt_memory_allocate_init_zero(&gpRecvBuf, 0x5AA) != 0) return 9;
             memset(D_00529860, 0, 0x20);
             memset(&opt, 0, 12);
             opt.size = 0x5AA;
             opt.a = 1;
-            r = rt_comm_create(&D_00491310, 0, D_00491314, &opt);
+            r = rt_comm_create(&gCommChannel, 0, gCommPort, &opt);
             if (r == 5) {
                 if (rt_comm_startup() != 0) return 16;
-                if (rt_comm_create(&D_00491310, 0, D_00491314, &opt) != 0) return 16;
+                if (rt_comm_create(&gCommChannel, 0, gCommPort, &opt) != 0) return 16;
             } else if (r != 0) {
                 return 16;
             }
-            if (rt_comm_get_local_port(D_00491310, &D_00491314) != 0) return 16;
-            s->port = D_00491314;
+            if (rt_comm_get_local_port(gCommChannel, &gCommPort) != 0) return 16;
+            s->port = gCommPort;
         }
         if (D_00529860[s->idx] == 0) {
-            if (s->port != D_00491314) return 16;
+            if (s->port != gCommPort) return 16;
             D_00529860[s->idx] = s;
-            s->sock = D_00491310;
-            s->buf1 = D_00491318;
-            s->buf2 = D_0049131C;
+            s->sock = gCommChannel;
+            s->buf1 = gpSendBuf;
+            s->buf2 = gpRecvBuf;
         } else return 17;
     } else {
         if (s->mtu >= 0x59F) return 1;
@@ -238,8 +238,8 @@ typedef struct ScfSock_0030B220 {
 extern void rt_comm_destroy(int sock);
 extern void rt_memory_free(void *pp);
 extern void rt_upnp_destroy(void *p);
-extern void *D_00491320;
-extern unsigned char D_00491324;
+extern void *gigd;
+extern unsigned char gbResolving;
 #if 0 /* merge_units */
 extern ScfSock_0030B220 *D_00529860[8];
 #endif /* merge_units */
@@ -258,17 +258,17 @@ int rt_udp_destroy_shared_channel_data(ScfSock_0030B220 *s)
             if (D_00529860[i] != 0) last = 0;
         }
         if (last) {
-            rt_comm_destroy(D_00491310);
-            D_00491310 = 0;
-            D_00491314 = 0;
-            rt_memory_free(&D_00491318);
-            D_00491318 = 0;
-            rt_memory_free(&D_0049131C);
-            D_0049131C = 0;
-            if (D_00491320 != 0) {
-                rt_upnp_destroy(D_00491320);
-                D_00491320 = 0;
-                D_00491324 = 0;
+            rt_comm_destroy(gCommChannel);
+            gCommChannel = 0;
+            gCommPort = 0;
+            rt_memory_free(&gpSendBuf);
+            gpSendBuf = 0;
+            rt_memory_free(&gpRecvBuf);
+            gpRecvBuf = 0;
+            if (gigd != 0) {
+                rt_upnp_destroy(gigd);
+                gigd = 0;
+                gbResolving = 0;
             }
         }
     } else {
@@ -309,7 +309,7 @@ void rt_udp_uber_resolve_cb(int a0, int abort, int a2, int a3, int t0, ScfSock_0
 
     if (s == 0) return;
     if (s->idx < 8) {
-        D_00491324 = 0;
+        gbResolving = 0;
         for (i = 0; i < 8; i++) {
             if (D_00529860[i] != 0 && D_00529860[i]->pending != 0) {
                 D_00529860[i]->pending = 0;

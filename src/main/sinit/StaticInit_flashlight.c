@@ -1,6 +1,6 @@
 #include "types.h"
 int cScriptBase_registerGlobalVar();
-extern char D_00493890;
+extern char float_SOBJ_classId;
 extern char FlashDist;
 extern char FlashShortDist;
 extern char FlashHitRad;
@@ -30,18 +30,18 @@ extern int D_00586128;
 extern int D_00586130;
 extern int D_00586138;
 void StaticInit_flashlight(void) {
-    D_005860D0 = cScriptBase_registerGlobalVar("FlashDist", (int)&FlashDist, &D_00493890);
-    D_005860D8 = cScriptBase_registerGlobalVar("FlashShortDist", (int)&FlashShortDist, &D_00493890);
-    D_005860E0 = cScriptBase_registerGlobalVar("FlashHitRad", (int)&FlashHitRad, &D_00493890);
-    D_005860E8 = cScriptBase_registerGlobalVar("FlashAdjusty", (int)&FlashAdjusty, &D_00493890);
-    D_005860F0 = cScriptBase_registerGlobalVar("FlashMinOuter", (int)&FlashMinOuter, &D_00493890);
-    D_005860F8 = cScriptBase_registerGlobalVar("FlashMinInner", (int)&FlashMinInner, &D_00493890);
-    D_00586100 = cScriptBase_registerGlobalVar("FlashMaxOuter", (int)&FlashMaxOuter, &D_00493890);
-    D_00586108 = cScriptBase_registerGlobalVar("FlashMaxInner", (int)&FlashMaxInner, &D_00493890);
-    D_00586110 = cScriptBase_registerGlobalVar("FlashMinRG", (int)&FlashMinRG, &D_00493890);
-    D_00586118 = cScriptBase_registerGlobalVar("FlashMinB", (int)&FlashMinB, &D_00493890);
-    D_00586120 = cScriptBase_registerGlobalVar("FlashVel", (int)&FlashVel, &D_00493890);
-    D_00586128 = cScriptBase_registerGlobalVar("FlashAcc", (int)&FlashAcc, &D_00493890);
-    D_00586130 = cScriptBase_registerGlobalVar("FlashDazzleSize", (int)&FlashDazzleSize, &D_00493890);
-    D_00586138 = cScriptBase_registerGlobalVar("FlashSqueeze", (int)&FlashSqueeze, &D_00493890);
+    D_005860D0 = cScriptBase_registerGlobalVar("FlashDist", (int)&FlashDist, &float_SOBJ_classId);
+    D_005860D8 = cScriptBase_registerGlobalVar("FlashShortDist", (int)&FlashShortDist, &float_SOBJ_classId);
+    D_005860E0 = cScriptBase_registerGlobalVar("FlashHitRad", (int)&FlashHitRad, &float_SOBJ_classId);
+    D_005860E8 = cScriptBase_registerGlobalVar("FlashAdjusty", (int)&FlashAdjusty, &float_SOBJ_classId);
+    D_005860F0 = cScriptBase_registerGlobalVar("FlashMinOuter", (int)&FlashMinOuter, &float_SOBJ_classId);
+    D_005860F8 = cScriptBase_registerGlobalVar("FlashMinInner", (int)&FlashMinInner, &float_SOBJ_classId);
+    D_00586100 = cScriptBase_registerGlobalVar("FlashMaxOuter", (int)&FlashMaxOuter, &float_SOBJ_classId);
+    D_00586108 = cScriptBase_registerGlobalVar("FlashMaxInner", (int)&FlashMaxInner, &float_SOBJ_classId);
+    D_00586110 = cScriptBase_registerGlobalVar("FlashMinRG", (int)&FlashMinRG, &float_SOBJ_classId);
+    D_00586118 = cScriptBase_registerGlobalVar("FlashMinB", (int)&FlashMinB, &float_SOBJ_classId);
+    D_00586120 = cScriptBase_registerGlobalVar("FlashVel", (int)&FlashVel, &float_SOBJ_classId);
+    D_00586128 = cScriptBase_registerGlobalVar("FlashAcc", (int)&FlashAcc, &float_SOBJ_classId);
+    D_00586130 = cScriptBase_registerGlobalVar("FlashDazzleSize", (int)&FlashDazzleSize, &float_SOBJ_classId);
+    D_00586138 = cScriptBase_registerGlobalVar("FlashSqueeze", (int)&FlashSqueeze, &float_SOBJ_classId);
 }

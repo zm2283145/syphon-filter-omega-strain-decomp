@@ -345,7 +345,7 @@ static inline void merge_flush_func_003FD0A0(void) {} /* merge_units */
 
 extern "C" {
 extern char D_004BE3B0[];
-extern char D_004E0800[];
+extern char cAnimator_vtable[];
 extern char D_004E0820[];
 void cMemMan_Deallocate(int pool, void* allocation, char* file, int line);
 #if 0 /* merge_units */
@@ -393,7 +393,7 @@ extern "C" Holder* cKfAnimationContainer_dtor(Holder* self, short deleteFlag)
         if (&self->items)
             std_vector_cAnimatorPtr_dtor(&self->items, -1);
         if (self)
-            self->vtable = D_004E0800;
+            self->vtable = cAnimator_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }

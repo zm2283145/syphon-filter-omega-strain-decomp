@@ -59,12 +59,12 @@ struct Ai {
    function MW keeps retail's lb + andi 0xff instead of narrowing to lbu */
 struct Msg { char pad[0x24]; signed char kind; };
 extern "C" {
-extern int D_004EE550;
-extern int D_004ED9B8;
-extern int g_NpcRegionTable[];
+extern int nMSGGAME_cAIMessage_name;
+extern int nMSGGAME_cPathMessage_name;
+extern int cPathSystem_playerNodeGroup[];
 extern signed char g_HeadNodeCode;
-extern char g_ActorActionMsgClass[];
-extern char D_004E0840[], D_004E01A0[];
+extern char nMSGLIB_cCharActionMsg_mName[];
+extern char nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_ObjectId_vtable[];
 int* cMessage_Name(void* ev);
 unsigned char cPathNavigator_Request_int(void* path, int node);
 #if 0 /* merge_units */
@@ -109,12 +109,12 @@ struct MsgB {
 };
 struct MsgI : MsgB {
     int id; unsigned char sub; char pad29[3];
-    MsgI(int i, unsigned char s) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = i; sub = s; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = D_004E0840; }
+    MsgI(int i, unsigned char s) : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = i; sub = s; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 struct MsgVal : MsgI {
     int val;
-    MsgVal(int i, const volatile int& v) : MsgI(i, 5) { vtable = D_004E01A0; val = v; }
+    MsgVal(int i, const volatile int& v) : MsgI(i, 5) { vtable = nMSGLIB_cCharActionMsg_ObjectId_vtable; val = v; }
     __declspec(weak) __declspec(MSG_DTOR) ~MsgVal() {}
 };
 
@@ -124,7 +124,7 @@ unsigned char cNPC_CarryBody(Ai* self0, Msg* msg0)
     handled = 0;
     release = false;
     type = *cMessage_Name(msg);
-    if (type == D_004EE550) {
+    if (type == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)msg->kind == 3) {
             if (self->carryState == 1) {
                 self->carryState = 2;
@@ -143,7 +143,7 @@ unsigned char cNPC_CarryBody(Ai* self0, Msg* msg0)
                         if (body->ctrl && body->ctrl->Seen())
                             seen = true;
                         if (seen) {
-                            region = g_NpcRegionTable[cGOBJ_Team(body)];
+                            region = cPathSystem_playerNodeGroup[cGOBJ_Team(body)];
                         } else if (body->ctrl->IsA() || body->ctrl->IsB()) {
                             Ctl* c = body->ctrl;
                             region = c->route->node;
@@ -179,7 +179,7 @@ unsigned char cNPC_CarryBody(Ai* self0, Msg* msg0)
         }
     } else {
       type = *cMessage_Name(msg);
-      if (type == D_004ED9B8) {
+      if (type == nMSGGAME_cPathMessage_name) {
         if ((unsigned char)msg->kind == 6) {
             if (self->carryState == 0) {
                 self->carryState = 1;
@@ -263,8 +263,8 @@ public:
     char p142[0x1B0 - 0x142]; int region;
 };
 extern "C" {
-extern char g_Game[];
-extern char g_NpcRouteMgr[];
+extern char gGameSystem[];
+extern char cPathSystem_name[];
 #if 0 /* merge_units */
 Thing* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 #endif /* merge_units */
@@ -311,7 +311,7 @@ extern "C" unsigned char cNPC_AvoidGrenade(Npc_35E0* self, Msg_35E0* msg)
 {
     unsigned char handled = 0;
     int type = *cMessage_Name(msg);
-    if (type == D_004EE550) {
+    if (type == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)msg->kind == 3) {
             int id = self->threat;
             Thing* o = nGobjManager_LookupGOBJ_cObjectIdR(&id);
@@ -328,7 +328,7 @@ extern "C" unsigned char cNPC_AvoidGrenade(Npc_35E0* self, Msg_35E0* msg)
                 V4 gp = o->GetPos();
                 V4 pos;
                 V4 tgt;
-                void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+                void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
                 if (!cPathSystem_IsRequestBeingProcessed(svc, self->obj)) {
                     GObj* ob;
                     cNodePickerParameters_ctor_float_float_bool(0.0f, -10000.0f, e0, 0);
@@ -576,10 +576,10 @@ struct Ctl_00153870 {
     Route_00153870* route;
 };
 #if 0 /* merge_units */
-extern "C" int g_HumanActorClassKey[];
+extern "C" int cHuman_mSubclassId[];
 #endif /* merge_units */
-extern char g_HumanActorClassKey []; /* merge_units */
-#define g_HumanActorClassKey (*(int (*)[])&g_HumanActorClassKey) /* merge_units */
+extern char cHuman_mSubclassId []; /* merge_units */
+#define cHuman_mSubclassId (*(int (*)[])&cHuman_mSubclassId) /* merge_units */
 
 
 struct Speed { char pad[0x3C]; float f3C; };
@@ -605,7 +605,7 @@ struct Act {
     float GetSpeed() { return f3584 ? f3584->f3C : f30E0; }
     bool Engaged() { bool r = false; if (b2D && b2C) r = true; return r; }
     bool Clear() { return !b2E; }
-    bool IsMan() { int* p = g_HumanActorClassKey; int t = p[0]; return type == t; }
+    bool IsMan() { int* p = cHuman_mSubclassId; int t = p[0]; return type == t; }
 };
 struct Bits141 { unsigned char lo : 6; unsigned char b6 : 1; unsigned char b7 : 1; };
 struct Self {
@@ -640,7 +640,7 @@ struct Self {
 struct Ev { char pad[0x24]; char kind; };
 extern "C" {
 extern char D_0049C080[];
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 #if 0 /* merge_units */
 int* cMessage_Name(Ev* ev);
 #endif /* merge_units */
@@ -707,10 +707,10 @@ PathBuf* cPath_ctor(void* p, int n);
 inline void* PathBuf::operator new(unsigned int sz, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, sz, D_0049C080, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -728,7 +728,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
         if (c && c->IsPlayer())
             player = true;
         if (player) {
-            region = g_NpcRegionTable[cGOBJ_Team(a)];
+            region = cPathSystem_playerNodeGroup[cGOBJ_Team(a)];
         } else if (a->ctl && a->ctl->IsAi()) {
             Route_00153870* r = a->ctl->route;
             int n = r->f4C;
@@ -747,7 +747,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
             region = cAIPathData_GetGroupIndex(a->GetArea().Pos(), z);
         }
         int t = *cMessage_Name(ev);
-        if (t == D_004EE550) {
+        if (t == nMSGGAME_cAIMessage_name) {
                 #define K ((unsigned char)ev->kind)
             if (K == 2) {
                 unsigned char stop = 0;
@@ -772,7 +772,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
                     if (a->Engaged() && a->Clear())
                         chk = true;
                     if (chk)
-                        vis = !cTargetManager_IsLosBlocked(g_TargetVisMgr, self->obj, a, 0, 0);
+                        vis = !cTargetManager_IsLosBlocked(gTargetManager, self->obj, a, 0, 0);
                     else
                         vis = true;
                 }
@@ -785,7 +785,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
                 } else if (distance > 6.0f + self->f100.Length() && self->fEC != 3) {
                     if (!vis) {
                         self->fEC = 3;
-                        void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+                        void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
                         self->fF0 = cAIPathData_GetGroupIndex(self->obj->GetArea().Pos(), self->fF0);
                         Route_00153870* r = self->route;
                         Act* o;
@@ -847,7 +847,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
             } else if (K == 0) {
                 self->fEC = 0;
                 self->fE8 = -1;
-                cPathSystem_ClearRequests(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), self->obj);
+                cPathSystem_ClearRequests(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), self->obj);
                 handled = 1;
                 self->fF0 = self->route->f5C;
             } else if (K == 1) {
@@ -858,7 +858,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
             }
         } else {
             int t2 = *cMessage_Name(ev);
-            if (t2 == D_004ED9B8) {
+            if (t2 == nMSGGAME_cPathMessage_name) {
 
                 if (K == 5 || K == 6) {
                     if (self->fEC == 3)
@@ -873,7 +873,7 @@ extern "C" unsigned char cNPC_Follow_cMessageR(Self* self, Ev* ev)
     }
     return handled;
 }
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 #undef cMessage_Name /* merge_units */
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
 #undef cGOBJ_Team /* merge_units */
@@ -1003,10 +1003,10 @@ extern "C" unsigned char cNPC_ScriptControl(Self_00154660* self, Ev_00154660* ev
 {
     unsigned char handled = 0;
     int t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         if (ev->b24 == 0) {
             float f;
-            cPathSystem_ClearRequests(cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr), self->f30);
+            cPathSystem_ClearRequests(cSystemContainer_GetSystem(gGameSystem, cPathSystem_name), self->f30);
             if (self->f138 >= 0) {
                 cPathNavigator_Request_int(self->p1B0, self->f138);
             } else if (self->fF4 != -1) {
@@ -1021,7 +1021,7 @@ extern "C" unsigned char cNPC_ScriptControl(Self_00154660* self, Ev_00154660* ev
                     if (c && c->IsPlayer())
                         r = 1;
                     if (r) {
-                        z = g_NpcRegionTable[cGOBJ_Team(a)];
+                        z = cPathSystem_playerNodeGroup[cGOBJ_Team(a)];
                     } else if (a->ctl && a->ctl->IsAi()) {
                         z = a->ctl->p1B0->f5C;
                     } else {
@@ -1046,7 +1046,7 @@ extern "C" unsigned char cNPC_ScriptControl(Self_00154660* self, Ev_00154660* ev
         }
     } else {
         int t2 = *cMessage_Name(ev);
-        if (t2 == D_004ED9B8) {
+        if (t2 == nMSGGAME_cPathMessage_name) {
         if (ev->b24 == 2)
             self->Reset();
         }
@@ -1161,10 +1161,10 @@ unsigned char cNPC_Flee(Self_548F0* self, Ev_548F0* ev)
 {
     unsigned char handled = 0;
     int t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)ev->kind == 3) {
             if (!(unsigned char)self->Busy() && Reached(self->target)) {
-                void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+                void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
                 if (!cPathSystem_IsRequestBeingProcessed(svc, self->obj))
                     Search(self, svc);
             }
@@ -1175,7 +1175,7 @@ unsigned char cNPC_Flee(Self_548F0* self, Ev_548F0* ev)
             self->SetMovement(0, 20);
             self->fE0 = -1;
             self->fE4 = -1;
-            svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+            svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
             if (!cPathSystem_IsRequestBeingProcessed(svc, self->obj))
                 Search(self, svc);
             handled = 1;
@@ -1184,7 +1184,7 @@ unsigned char cNPC_Flee(Self_548F0* self, Ev_548F0* ev)
         }
     } else {
       int t2 = *cMessage_Name(ev);
-      if (t2 == D_004ED9B8) {
+      if (t2 == nMSGGAME_cPathMessage_name) {
         if ((unsigned char)ev->kind == 7) {
             if (ev->f28 == 10 && Get(self->target) && self->CanSee(Get(self->target)) && !Reached(self->target))
                 self->Attack(Get(self->target), 0, 1.0f);
@@ -1237,7 +1237,7 @@ struct Self_S {
 };
 struct Ev_S { char pad[0x24]; unsigned char kind; char pad25[3]; int f28; };
 extern "C" {
-extern int D_004EA770;
+extern int cNode_mSubclassId;
 #if 0 /* merge_units */
 int* cMessage_Name(Ev_S* ev);
 #endif /* merge_units */
@@ -1300,7 +1300,7 @@ extern "C" unsigned char cNPC_SearchLook(Self_S* self, Ev_S* ev)
 {
     unsigned char handled = 0;
     int t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         unsigned char k = ev->kind;
         if (k == 3) {
             if (self->fEC == 2) {
@@ -1313,7 +1313,7 @@ extern "C" unsigned char cNPC_SearchLook(Self_S* self, Ev_S* ev)
                             Obj_S* o;
                             self->facing = 0;
                             o = cNPC_GetMostDenseLookAtGobj(self);
-                            if (o && o->f4C == D_004EA770)
+                            if (o && o->f4C == cNode_mSubclassId)
                                 self->facing = o;
                             cStateMachine_ChangeState(self->brain, 0, 0);
                         } else {
@@ -1349,7 +1349,7 @@ extern "C" unsigned char cNPC_SearchLook(Self_S* self, Ev_S* ev)
                     node = t->f18;
                     if (Visited(self, node)) {
                         if (self->b158) {
-                            void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+                            void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
                             if (node >= 0 && !cPathSystem_IsRequestBeingProcessed(svc, self->f30))
                                 cPathNavigator_Request_cVectorR_int(self->route, t, node);
                         }
@@ -1374,7 +1374,7 @@ extern "C" unsigned char cNPC_SearchLook(Self_S* self, Ev_S* ev)
         }
     } else {
       int t2 = *cMessage_Name(ev);
-      if (t2 == D_004ED9B8) {
+      if (t2 == nMSGGAME_cPathMessage_name) {
         unsigned char k = ev->kind;
         if (k == 6) {
             self->fE8 = 1;
@@ -1419,9 +1419,9 @@ typedef struct Hdl_552B0 { Tgt_552B0* target; int serial; } Hdl_552B0;
 typedef struct Ai_552B0 { char pad[0x40]; Hdl_552B0 h; } Ai_552B0;
 typedef struct Npc_552B0 { char pad[0x158]; unsigned char f158; char pad159[0x53]; Ai_552B0* ai; } Npc_552B0;
 #if 0 /* merge_units */
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 #endif /* merge_units */
-#define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+#define cHuman_mSubclassId (*(int*)&cHuman_mSubclassId) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1449,13 +1449,13 @@ unsigned char cNPC_SearchAvailable(Npc_552B0* self)
             ok = 0;
     if (ok ? t : 0) {
         Tgt_552B0* p = cSafePtr_cGOBJ_opCast_cGOBJPtr(&ai->h);
-        if (p->type != g_HumanActorClassKey)
+        if (p->type != cHuman_mSubclassId)
             r = 0;
     }
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 static inline void merge_flush_func_001552B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001552B0 */
@@ -1522,7 +1522,7 @@ struct Npc {
 };
 struct Ev_00155350 { char pad[0x24]; signed char kind; char pad25[3]; int f28; };
 extern "C" {
-extern char g_ActorActionMsgClass[], D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cCharActionMsg_vtable[];
 #if 0 /* merge_units */
 int* cMessage_Name(Ev_00155350* ev);
 #endif /* merge_units */
@@ -1629,7 +1629,7 @@ unsigned char cNPC_Attack(Npc* self0, Ev_00155350* ev0)
     ev = ev0;
     handled = 0;
     t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)ev->kind == 2) {
             if (self->target->b3 && Engaged(self->target)) {
                 float len;
@@ -1672,7 +1672,7 @@ unsigned char cNPC_Attack(Npc* self0, Ev_00155350* ev0)
                     Ai_00155350* tg = self->target;
                     int node = tg->node;
                     if (self->b158) {
-                        void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+                        void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
                         if (node >= 0 && !cPathSystem_IsRequestBeingProcessed(svc, self->obj))
                             cPathNavigator_Request_cVectorR_int(self->route, tg, node);
                     }
@@ -1712,7 +1712,7 @@ unsigned char cNPC_Attack(Npc* self0, Ev_00155350* ev0)
         }
     } else {
         int t2 = *cMessage_Name(ev);
-        if (t2 == D_004ED9B8) {
+        if (t2 == nMSGGAME_cPathMessage_name) {
             if ((unsigned char)ev->kind == 5) {
                 float l2;
                 Offset(self, &d5);
@@ -1816,9 +1816,9 @@ struct Npc_00155BA0 {
 struct Ev_00155BA0 { char pad[0x24]; signed char kind; char pad25[3]; int f28; int f2C; };
 extern "C" {
 #if 0 /* merge_units */
-extern int g_HumanActorClassKey[4];
+extern int cHuman_mSubclassId[4];
 #endif /* merge_units */
-#define g_HumanActorClassKey (*(int (*)[4])&g_HumanActorClassKey) /* merge_units */
+#define cHuman_mSubclassId (*(int (*)[4])&cHuman_mSubclassId) /* merge_units */
 
 
 
@@ -1889,7 +1889,7 @@ unsigned char cNPC_AttackFromCover(Npc_00155BA0* self, Ev_00155BA0* ev);
 
 static inline unsigned char Engaged_00155BA0(Ai_00155BA0* ai) { unsigned char f = 0; if (ai->b0) { unsigned char b = ai->b2; if (b) f = 1; } return f; }
 static inline void Offset_00155BA0(Npc_00155BA0* self, V_00155350* p) { { M_00155350 m = self->obj->GetMatrix(); M_00155350* pm = &m; QD(p, &pm->r[3]); } Sub(p, p, &self->target->pos); }
-static inline int* HumanKey() { return g_HumanActorClassKey; }
+static inline int* HumanKey() { return cHuman_mSubclassId; }
 static inline bool IsKind(Ai_00155BA0* t, int* cls) { Obj_00155BA0* o = cSafePtr_cGOBJ_opCast_cGOBJPtr(&t->obj); int k = *cls; return o->classKey == k; }
 static inline unsigned char Exposed(Npc_00155BA0* self)
 {
@@ -1919,7 +1919,7 @@ unsigned char cNPC_AttackFromCover(Npc_00155BA0* self0, Ev_00155BA0* ev0)
     handled = 0;
     inv = self->obj->inv;
     t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)ev->kind == 3) {
             int rating = 0;
             if (self->target->Get() && IsKind(self->target, HumanKey()))
@@ -1981,7 +1981,7 @@ unsigned char cNPC_AttackFromCover(Npc_00155BA0* self0, Ev_00155BA0* ev0)
         }
     } else {
         int t2 = *cMessage_Name(ev);
-        if (t2 == D_004ED9B8) {
+        if (t2 == nMSGGAME_cPathMessage_name) {
         if ((unsigned char)ev->kind == 6) {
             self->fE8 = 30;
         } else if ((unsigned char)ev->kind == 2) {
@@ -2000,7 +2000,7 @@ unsigned char cNPC_AttackFromCover(Npc_00155BA0* self0, Ev_00155BA0* ev0)
 }
 #undef cStateMachine_ChangeState /* merge_units */
 #undef cWeapon_GetClipAmmo /* merge_units */
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 #undef cMessage_Name /* merge_units */
 #undef cSafePtr_cGOBJ_opCast_cGOBJPtr /* merge_units */
 #undef cWeapon_GetDamage /* merge_units */
@@ -2168,7 +2168,7 @@ unsigned char cNPC_TakeCover(Npc_001564C0* self0, Ev_00155350* ev0)
     obj = self->obj;
     inv = obj->inv;
     t = *cMessage_Name(ev);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         if ((unsigned char)ev->kind == 2) {
             if ((unsigned char)self->Busy() == 1) {
                 Route_001564C0* r = self->route;
@@ -2244,7 +2244,7 @@ unsigned char cNPC_TakeCover(Npc_001564C0* self0, Ev_00155350* ev0)
         }
     } else {
         int t2 = *cMessage_Name(ev);
-        if (t2 == D_004ED9B8) {
+        if (t2 == nMSGGAME_cPathMessage_name) {
             if ((unsigned char)ev->kind == 5) {
                 cNPC_CheckLOSDestinationFromTarget(self);
             } else if ((unsigned char)ev->kind == 6) {
@@ -2362,7 +2362,7 @@ unsigned char cNPC_EnemySeen(Pt1MaSelf* self, Pt1MaMsg* msg)
 { extern unsigned char cNPC_MoveToCoverNode(Pt1MaSelf* self); extern unsigned char cNPC_MoveToAttackFromCoverNode(Pt1MaSelf* self); extern int cNPC_SearchAvailable(Pt1MaSelf* self); extern void cStateMachine_ChangeState(void* brain, int event, int arg); /* merge_units */
     unsigned char handled = 0;
     int type = *cMessage_Name(msg);
-    if (type == D_004EE550) {
+    if (type == nMSGGAME_cAIMessage_name) {
         unsigned char k = msg->kind;
         if (k == 0 || k == 3) {
             if (self->route->node >= 0) {
@@ -2386,7 +2386,7 @@ unsigned char cNPC_EnemySeen(Pt1MaSelf* self, Pt1MaMsg* msg)
         }
     } else {
       type = *cMessage_Name(msg);
-      if (type == D_004ED9B8) {
+      if (type == nMSGGAME_cPathMessage_name) {
         unsigned char k = msg->kind;
         if (k == 2) {
             if (self->mode.s.state == 1)
@@ -2437,9 +2437,9 @@ namespace mu_func_00156F90 { extern "C" int* cMessage_Name(F6Ev*); } /* merge_un
 #define cMessage_Name mu_func_00156F90::cMessage_Name /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" int D_004EE550;
+extern "C" int nMSGGAME_cAIMessage_name;
 #endif /* merge_units */
-#define D_004EE550 (*(int*)&D_004EE550) /* merge_units */
+#define nMSGGAME_cAIMessage_name (*(int*)&nMSGGAME_cAIMessage_name) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" void cStateMachine_ChangeState(void*, int, int);
@@ -2453,7 +2453,7 @@ extern "C" unsigned char cNPC_Patrol(F6Obj* self, F6Ev* e)
 {
     unsigned char handled = 0;
     int t = *cMessage_Name(e);
-    if (t == D_004EE550) {
+    if (t == nMSGGAME_cAIMessage_name) {
         unsigned char k = e->kind;
         if (k == 4) {
             if (e->on) {
@@ -2474,7 +2474,7 @@ extern "C" unsigned char cNPC_Patrol(F6Obj* self, F6Ev* e)
     return handled;
 }
 #undef cMessage_Name /* merge_units */
-#undef D_004EE550 /* merge_units */
+#undef nMSGGAME_cAIMessage_name /* merge_units */
 #undef cStateMachine_ChangeState /* merge_units */
 static inline void merge_flush_func_00156F90(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2630,7 +2630,7 @@ public:
 };
 typedef struct G2Gen157 { char pad[0xC]; unsigned int id; char pad10[0x48]; G2Sub157* sub; } G2Gen157;
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 void cNPCInfoObject_ctor(int* t);
 int cNPCInfoObject_GetOwner_cObjectIdR(int* t, unsigned int* id);
 void* cNPCInfoObject_dtor(void* t, short f);
@@ -2640,7 +2640,7 @@ static inline unsigned char G2IsB(G2Gen157* g) { unsigned char r = 0; if (g->sub
 extern "C" void cNPC_Deactivate_cGOBJP(G2Npc157* n, G2Gen157* g)
 {
     if (n->dead) return;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int v = -1;
         if (g) {
             if (G2IsA(g) || G2IsB(g)) {
@@ -2668,13 +2668,13 @@ static inline void merge_flush_func_001573D0(void) {} /* merge_units */
 typedef struct Msg1_7510 { void* vt; char pad04[0x2C]; } Msg1_7510;
 typedef struct Msg2_7510 { void* vt; char pad04[0x20]; int f24; signed char b28; char pad29[7]; } Msg2_7510;
 extern "C" {
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char D_0055C780[];
-extern char D_00572198[];
-extern char D_00582760[];
-extern char D_004E0E80[];
-extern char D_004E0F00[];
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cNetObj_m_nRemoteClients[];
+extern char cDeactivateMsg_mName[];
+extern char cNetTerrainActivation_mName[];
+extern char cDeactivateMsg_vtable[];
+extern char cNetTerrainActivation_vtable[];
 void cNPC_SetEnabled(void* self, int a, int b);
 #if 0 /* merge_units */
 void NetGetMyClientIndex(int* p, int v);
@@ -2708,11 +2708,11 @@ public:
 typedef struct Npc_7510 { char pad[0x30]; Body_7510* body; } Npc_7510;
 static inline int LocalId_7510(void)
 {
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -2728,22 +2728,22 @@ extern "C" void cNPC_DeactivateGlobal(Npc_7510* self)
         b->SetActive(1);
     cNetObjectMgr_RemoveFromTerrainActivation(self->body);
     if (!self->body->IsLocal()) {
-        for (i = 0, p = D_0055C780; i < 4; i++, p++) {
+        for (i = 0, p = cNetObj_m_nRemoteClients; i < 4; i++, p++) {
             if (*p == 2) {
                 if (i != LocalId_7510()) {
                     Msg1_7510 m1;
                     Msg2_7510 m2;
-                    cMessage_ctor_cMessageNameR(&m1, D_00572198);
-                    m1.vt = D_004E0E80;
+                    cMessage_ctor_cMessageNameR(&m1, cDeactivateMsg_mName);
+                    m1.vt = cDeactivateMsg_vtable;
                     cDeactivateMsg_SendDeactivated(&m1, self->body->cC, i);
-                    m1.vt = D_004E0E80;
+                    m1.vt = cDeactivateMsg_vtable;
                     cMessage_dtor(&m1, 0);
-                    cMessage_ctor_cMessageNameR(&m2, D_00582760);
-                    m2.vt = D_004E0F00;
+                    cMessage_ctor_cMessageNameR(&m2, cNetTerrainActivation_mName);
+                    m2.vt = cNetTerrainActivation_vtable;
                     m2.f24 = -1;
                     m2.b28 = 1;
                     cNetObj_SendMessage_int_cMessageR_int_int(self->body->cC, &m2, -1, i);
-                    m2.vt = D_004E0F00;
+                    m2.vt = cNetTerrainActivation_vtable;
                     cMessage_dtor(&m2, 0);
                 }
             }
@@ -2765,7 +2765,7 @@ static inline void merge_flush_func_00157510(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNetTerrainActivation_dtor, D_004E0F00, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetTerrainActivation_dtor, cNetTerrainActivation_vtable, cMessage_dtor)
 static inline void merge_flush_func_001576F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001576F0 */
@@ -2774,7 +2774,7 @@ static inline void merge_flush_func_001576F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cDeactivateMsg_dtor, D_004E0E80, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cDeactivateMsg_dtor, cDeactivateMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00157750(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00157750 */
@@ -2861,7 +2861,7 @@ static inline unsigned char G3IsA(G3Gen157* g) { unsigned char r = 0; if (g->sub
 static inline unsigned char G3IsB(G3Gen157* g) { unsigned char r = 0; if (g->sub && g->sub->IsB()) r = 1; return r; }
 extern "C" void cNPC_Activate_cGOBJP(G3Npc157* n, G3Gen157* g)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (n->IsAlive()) {
             int v = -1;
             if (g) {
@@ -2911,11 +2911,11 @@ public:
 };
 static inline int DefaultBody()
 {
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -3024,13 +3024,13 @@ struct Pred_7AD0 {
 
 extern "C" {
 extern char D_004A4A68[];
-extern char D_004DB600[];
-extern char D_004DB660[];
+extern char nMSGGAME_cGeneratorMessage_vtable[];
+extern char nMSGGAME_cGeneratorMessageBase_vtable[];
 #if 0 /* merge_units */
-extern PtrVec g_NpcDeadList;
+extern PtrVec cNPC_deadActiveNpcs;
 #endif /* merge_units */
-extern char g_NpcDeadList []; /* merge_units */
-#define g_NpcDeadList (*(PtrVec*)&g_NpcDeadList) /* merge_units */
+extern char cNPC_deadActiveNpcs []; /* merge_units */
+#define cNPC_deadActiveNpcs (*(PtrVec*)&cNPC_deadActiveNpcs) /* merge_units */
 
 #if 0 /* merge_units */
 extern int cSystemContainer_GetSystem(void* a, void* b);
@@ -3102,12 +3102,12 @@ extern "C" void cNPC_Deactivate_void(cNPC_7AD0* self)
         return;
     }
     {
-        int mgr = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+        int mgr = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
         cPathSystem_ClearRequests(mgr, self->actor);
     }
     cPathNavigator_Deactivate(self->route);
     cAI_Deactivate(self);
-    std_list_imp_voidPtr_remove_if(&g_NpcDeadList, Pred_7AD0(e, &self));
+    std_list_imp_voidPtr_remove_if(&cNPC_deadActiveNpcs, Pred_7AD0(e, &self));
     cNPC_RemoveFromActiveList(self->actor);
     if (Look_7AD0* l = self->look) {
         begin = &l->begin;
@@ -3121,11 +3121,11 @@ extern "C" void cNPC_Deactivate_void(cNPC_7AD0* self)
             Actor_7AD0* a = self->actor;
             Msg_7AD0 msg;
             cMessage_ctor_cMessageNameR(&msg, D_004A4A68);
-            msg.vtable = D_004DB600;
+            msg.vtable = nMSGGAME_cGeneratorMessage_vtable;
             msg.flag = 1;
             msg.actor = a;
             QueueMessage_cMessageR_cSystemP_int(&msg, o, 0);
-            msg.vtable = D_004DB660;
+            msg.vtable = nMSGGAME_cGeneratorMessageBase_vtable;
             cMessage_dtor(&msg, 0);
         }
     }
@@ -3138,7 +3138,7 @@ extern "C" void cNPC_Deactivate_void(cNPC_7AD0* self)
     }
     self->dead = 1;
 }
-#undef g_NpcDeadList /* merge_units */
+#undef cNPC_deadActiveNpcs /* merge_units */
 #undef cSystemContainer_GetSystem /* merge_units */
 #undef cPathSystem_ClearRequests /* merge_units */
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
@@ -3161,7 +3161,7 @@ static inline void merge_flush_func_00157AD0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cGeneratorMessage_dtor_2, D_004DB600, D_004DB660, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cGeneratorMessage_dtor_2, nMSGGAME_cGeneratorMessage_vtable, nMSGGAME_cGeneratorMessageBase_vtable, cMessage_dtor)
 static inline void merge_flush_cGeneratorMessage_dtor_2(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cGeneratorMessage_dtor_2 */
@@ -3170,7 +3170,7 @@ static inline void merge_flush_cGeneratorMessage_dtor_2(void) {} /* merge_units 
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cGeneratorMessageBase_dtor, D_004DB660, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cGeneratorMessageBase_dtor, nMSGGAME_cGeneratorMessageBase_vtable, cMessage_dtor)
 static inline void merge_flush_func_00157D90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00157D90 */
@@ -3387,18 +3387,18 @@ typedef struct Msg_00157DF0 {
 } Msg_00157DF0;
 
 extern "C" {
-extern LookSlot D_004EA1D0[16];
+extern LookSlot activeSlotList[16];
 #if 0 /* merge_units */
-extern char g_NpcDeadList[];
+extern char cNPC_deadActiveNpcs[];
 #endif /* merge_units */
-#define g_NpcDeadList (*(char (*)[])&g_NpcDeadList) /* merge_units */
+#define cNPC_deadActiveNpcs (*(char (*)[])&cNPC_deadActiveNpcs) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern unsigned char D_0055C780[4];
+extern unsigned char cNetObj_m_nRemoteClients[4];
 #endif /* merge_units */
-#define D_0055C780 (*(unsigned char (*)[4])&D_0055C780) /* merge_units */
+#define cNetObj_m_nRemoteClients (*(unsigned char (*)[4])&cNetObj_m_nRemoteClients) /* merge_units */
 
 
 
@@ -3439,7 +3439,7 @@ void cAI_Activate(Npc_00157DF0 *npc);
 int NetGetMyClientIndex(int *id, int session);
 }
 
-#define LOCALID(X) { int ld_a = D_005721A8; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID(X) { int ld_a = cDME_m_nConnectionIndex; if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 
 extern "C" void cNPC_Activate_void(Npc_00157DF0 *self)
 {
@@ -3459,12 +3459,12 @@ bool ok;
             if (self->s15())
                 cNPC_AddToActiveList(self->actor);
             else
-                std_list_cNPCPtr_push_back(g_NpcDeadList, &self);
-            self->slot = D_004EA1D0;
+                std_list_cNPCPtr_push_back(cNPC_deadActiveNpcs, &self);
+            self->slot = activeSlotList;
             for (i = 0; i < 16; i++) {
-                if (!D_004EA1D0[i].used) {
-                    D_004EA1D0[i].used = 1;
-                    self->slot = &D_004EA1D0[i];
+                if (!activeSlotList[i].used) {
+                    activeSlotList[i].used = 1;
+                    self->slot = &activeSlotList[i];
                     break;
                 }
             }
@@ -3520,7 +3520,7 @@ bool ok;
                 Actor *a3 = self->actor;
                 if (!a3->s29()) {
                     int j;
-                    unsigned char *p = D_0055C780;
+                    unsigned char *p = cNetObj_m_nRemoteClients;
                     for (j = 0; j < 4; j++, p++) {
                         if (*p == 2) {
                             int me;
@@ -3529,12 +3529,12 @@ bool ok;
                                 int id;
                                 Msg_00157DF0 m;
                                 LOCALID(id);
-                                cMessage_ctor_cMessageNameR(&m, D_00582760);
-                                m.vt = D_004E0F00;
+                                cMessage_ctor_cMessageNameR(&m, cNetTerrainActivation_mName);
+                                m.vt = cNetTerrainActivation_vtable;
                                 m.id = id;
                                 m.b28 = 0;
                                 cNetObj_SendMessage_int_cMessageR_int_int(self->actor->id, &m, -1, j);
-                                m.vt = D_004E0F00;
+                                m.vt = cNetTerrainActivation_vtable;
                                 cMessage_dtor(&m, 0);
                             }
                         }
@@ -3546,8 +3546,8 @@ bool ok;
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_NpcDeadList /* merge_units */
-#undef D_0055C780 /* merge_units */
+#undef cNPC_deadActiveNpcs /* merge_units */
+#undef cNetObj_m_nRemoteClients /* merge_units */
 #undef cHuman_IsHoldingGun /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cNetObj_SendMessage_int_cMessageR_int_int /* merge_units */
@@ -3565,7 +3565,7 @@ extern "C" void cMessage_getSOBJClassId();
 extern "C" void cNetCopyMsg_dtor();
 extern "C" void cNetCopyMsg_Clone();
 extern "C" void cNetCopyMsg_Pack();
-void * const D_004DE110[8] = { (void*)0x0, (void*)0x0, (void*)cNetCopyMsg_dtor, (void*)cNetCopyMsg_Clone, (void*)cNetCopyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cNetCopyMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetCopyMsg_dtor, (void*)cNetCopyMsg_Clone, (void*)cNetCopyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* p, char* name);
 #endif /* merge_units */
@@ -3610,7 +3610,7 @@ typedef struct Ev_8350 { void* vt; char pad[0x20]; int x24; } Ev_8350;
 static inline void Ev_Init(Ev_8350* p, Ctl_8350* c)
 {
     cMessage_ctor_cMessageNameR(p, D_0051EE58);
-    p->vt = ((char*)D_004DE110);
+    p->vt = ((char*)cNetCopyMsg_vtable);
     cNetworkTransferNpc_ctor_void((char*)p + 0x30);
     p->x24 = cObjectId_GetEncodedValue(cSystem_GetObjectID_void(c));
 }
@@ -3619,7 +3619,7 @@ extern "C" Ev_8350* cNPC_GetCopyMsg(NPC_8350* self)
     Snd_8350* s = self->ctl->snd;
     if (s)
         s->Stop();
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Ev_8350* p;
         {
             AllocGuard g;
@@ -3935,19 +3935,19 @@ extern "C" void cGobjController_GetCopyMsg();
 extern "C" void cGobjController_NoticeEnvironmentalDanger();
 extern "C" void cAI_SetTeam();
 extern "C" void cGobjController_ScriptGetObjectId();
-extern void * const D_004D9380[];
+extern void * const cNPC_vtable[];
 #if 0 /* merge_units */
-extern char g_NpcRouteMgr;
+extern char cPathSystem_name;
 #endif /* merge_units */
-extern char g_NpcRouteMgr []; /* merge_units */
-#define g_NpcRouteMgr (*(char*)&g_NpcRouteMgr) /* merge_units */
+extern char cPathSystem_name []; /* merge_units */
+#define cPathSystem_name (*(char*)&cPathSystem_name) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 }
@@ -3956,11 +3956,11 @@ extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
     int temp_s2;
 
     if (arg0 != NULL) {
-        arg0->f0 = &(*(char*)((char*)D_004D9380));
+        arg0->f0 = &(*(char*)((char*)cNPC_vtable));
         if (arg0->f159 == 0) {
             ((V158 *)arg0)->v17();
         } else {
-            cPathSystem_ClearRequests(cSystemContainer_GetSystem(&g_Game, &g_NpcRouteMgr), arg0->f30);
+            cPathSystem_ClearRequests(cSystemContainer_GetSystem(&gGameSystem, &cPathSystem_name), arg0->f30);
         }
         if (arg0->f30->v29() != 0) {
             cNetObjectMgr_Delete((char *)arg0->f30 + 0xC);
@@ -3990,7 +3990,7 @@ extern "C" char *cNPC_dtor(PS0_00158550 *arg0, long long arg1) {
     }
     return (char *)arg0;
 }
-void * const D_004D9380[140] = { (void*)0x0, (void*)0x0, (void*)cNPC_dtor, (void*)cNPC_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cNPC_getSOBJClassId, (void*)cNPC_ScriptHandleMessage, (void*)cNPC_CriticalNextFrame, (void*)cNPC_NextFrame, (void*)cNPC_WantsToBeActive, (void*)cNPC_Activate_void, (void*)cNPC_Deactivate_void, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cNPC_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)cNPC_GetBulletDir, (void*)cAI_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)cNPC_NoticeDamage, (void*)cNPC_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)cNPC_DetermineDeathType, (void*)cNPC_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)cNPC_GetCopyMsg, (void*)cGobjController_GetCopyMsg, (void*)cNPC_v24, (void*)cGobjController_NoticeEnvironmentalDanger, (void*)cAI_SetTeam, (void*)cNPC_v27, (void*)cNPC_UseCurrentLookAt, (void*)cNPC_TargetPositionValid, (void*)cLList_cCAMERA_GOBJPtr_Size, (void*)cNPC_IsTargetVisible, (void*)cNPC_GetTargetGobj, (void*)cNPC_SetAimMode_eAimMode_int, (void*)cNPC_DeactivateGlobal, (void*)cNPC_DeactivateLocal, (void*)cNPC_Activate_int, (void*)cNPC_WeaponFired, (void*)cNPC_Sound, (void*)cNPC_SelectTravelMode, (void*)cNPC_GetRawTravelSpeed, (void*)cNPC_SetMode, (void*)cNPC_ResumeAIMode, (void*)cNPC_AddAwareness, (void*)cNPC_RemoveAwareness, (void*)cNPC_AddAwarenessOfPlayers, (void*)cNPC_GetClosestPlayer, (void*)cNPC_ResendNewAwarenessMessage, (void*)cNPC_SendNewAwarenessOfPlayers, (void*)cNPC_Follow_cGOBJP_float_float, (void*)cNPC_MoveToNode, (void*)cNPC_MoveToGobj, (void*)cNPC_CarryBodyToNode, (void*)cNPC_Teleport, (void*)cNPC_SetAggressiveness, (void*)cNPC_SetAimMode_eAimMode, (void*)cNPC_SetAimSubtarget, (void*)cNPC_ResumeAIAiming, (void*)cNPC_SetFireMode, (void*)cNPC_ResumeAIFiring, (void*)cNPC_RequestLookAt_cGOBJP_float_int, (void*)cNPC_RequestFacial, (void*)cNPC_RequestLookAt_cVector_float_int, (void*)cNPC_LookAround, (void*)cNPC_StopAndLookAround, (void*)cNPC_ResumeAILookAt, (void*)cNPC_SetTravelSpeed, (void*)cNPC_ResumeAITravelSpeed, (void*)cNPC_GetTravelSpeed_eTravelSpeed, (void*)cNPC_GetTravelSpeed_void, (void*)cNPC_RequestAction, (void*)cNPC_StopMovement, (void*)cNPC_ResumeMovement, (void*)cNPC_SetDesiredDistance, (void*)cNPC_DeactivateDead, (void*)Npc_IsCorpseRemovable, (void*)cNPC_Kill, (void*)cNPC_SetFiringThreshold, (void*)cNPC_GetHitPoints, (void*)cNPC_SetHitPoints, (void*)cNPC_CheckHotbox, (void*)cNPC_SetOnFire, (void*)cNPC_SetViewConeRadius, (void*)cNPC_SetViewConeAngle, (void*)cNPC_InViewCone, (void*)cNPC_GetCurrentNode, (void*)cNPC_GetNextNode, (void*)cNPC_GetDestinationNode, (void*)cNPC_ForceWeaponFire, (void*)cNPC_SetGrenadeTarget, (void*)cNPC_SetGrenadeThrowAngle, (void*)cNPC_GetActiveWeapon, (void*)cNPC_StoreWeapon, (void*)cNPC_DrawWeapon, (void*)cNPC_ChangeWeapon, (void*)cNPC_DropWeapon, (void*)cNPC_AddWeapon, (void*)cNPC_RemoveWeapon, (void*)cNPC_GetWeapon, (void*)cNPC_SetWeaponPreference, (void*)cNPC_SetWeaponPreferenceDistance, (void*)cNPC_ActivateByRadius, (void*)cNPC_ActivateByRadiusOff, (void*)cNPC_SetPickupable, (void*)cNPC_SetHasDisguise, (void*)cNPC_SetDarkness, (void*)cNPC_GetDarkness, (void*)cNPC_GetAimPercent, (void*)cNPC_SetInvulnerable, (void*)cNPC_RequestDeathAnimation, (void*)cNPC_EquipGoggles, (void*)cNPC_RestrictMovementToNodeGroup, (void*)cNPC_AddGroupToPathRegion, (void*)cNPC_RemoveGroupFromPathRegion, (void*)cNPC_DontDropWeapons, (void*)cNPC_SetFireInvulnerability, (void*)cNPC_SetUnconscious, (void*)cNPC_SetNotTaserable, (void*)cNPC_SetNotGasable, (void*)cNPC_SetNotTargetable, (void*)cNPC_AddItem, (void*)cNPC_RemoveItem, (void*)cNPC_GetItemCount, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cNPC_vtable[140] = { (void*)0x0, (void*)0x0, (void*)cNPC_dtor, (void*)cNPC_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cNPC_getSOBJClassId, (void*)cNPC_ScriptHandleMessage, (void*)cNPC_CriticalNextFrame, (void*)cNPC_NextFrame, (void*)cNPC_WantsToBeActive, (void*)cNPC_Activate_void, (void*)cNPC_Deactivate_void, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cNPC_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)cNPC_GetBulletDir, (void*)cAI_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)cNPC_NoticeDamage, (void*)cNPC_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)cNPC_DetermineDeathType, (void*)cNPC_GetControllerType, (void*)cGameGobjController_SetGobj, (void*)cNPC_GetCopyMsg, (void*)cGobjController_GetCopyMsg, (void*)cNPC_v24, (void*)cGobjController_NoticeEnvironmentalDanger, (void*)cAI_SetTeam, (void*)cNPC_v27, (void*)cNPC_UseCurrentLookAt, (void*)cNPC_TargetPositionValid, (void*)cLList_cCAMERA_GOBJPtr_Size, (void*)cNPC_IsTargetVisible, (void*)cNPC_GetTargetGobj, (void*)cNPC_SetAimMode_eAimMode_int, (void*)cNPC_DeactivateGlobal, (void*)cNPC_DeactivateLocal, (void*)cNPC_Activate_int, (void*)cNPC_WeaponFired, (void*)cNPC_Sound, (void*)cNPC_SelectTravelMode, (void*)cNPC_GetRawTravelSpeed, (void*)cNPC_SetMode, (void*)cNPC_ResumeAIMode, (void*)cNPC_AddAwareness, (void*)cNPC_RemoveAwareness, (void*)cNPC_AddAwarenessOfPlayers, (void*)cNPC_GetClosestPlayer, (void*)cNPC_ResendNewAwarenessMessage, (void*)cNPC_SendNewAwarenessOfPlayers, (void*)cNPC_Follow_cGOBJP_float_float, (void*)cNPC_MoveToNode, (void*)cNPC_MoveToGobj, (void*)cNPC_CarryBodyToNode, (void*)cNPC_Teleport, (void*)cNPC_SetAggressiveness, (void*)cNPC_SetAimMode_eAimMode, (void*)cNPC_SetAimSubtarget, (void*)cNPC_ResumeAIAiming, (void*)cNPC_SetFireMode, (void*)cNPC_ResumeAIFiring, (void*)cNPC_RequestLookAt_cGOBJP_float_int, (void*)cNPC_RequestFacial, (void*)cNPC_RequestLookAt_cVector_float_int, (void*)cNPC_LookAround, (void*)cNPC_StopAndLookAround, (void*)cNPC_ResumeAILookAt, (void*)cNPC_SetTravelSpeed, (void*)cNPC_ResumeAITravelSpeed, (void*)cNPC_GetTravelSpeed_eTravelSpeed, (void*)cNPC_GetTravelSpeed_void, (void*)cNPC_RequestAction, (void*)cNPC_StopMovement, (void*)cNPC_ResumeMovement, (void*)cNPC_SetDesiredDistance, (void*)cNPC_DeactivateDead, (void*)Npc_IsCorpseRemovable, (void*)cNPC_Kill, (void*)cNPC_SetFiringThreshold, (void*)cNPC_GetHitPoints, (void*)cNPC_SetHitPoints, (void*)cNPC_CheckHotbox, (void*)cNPC_SetOnFire, (void*)cNPC_SetViewConeRadius, (void*)cNPC_SetViewConeAngle, (void*)cNPC_InViewCone, (void*)cNPC_GetCurrentNode, (void*)cNPC_GetNextNode, (void*)cNPC_GetDestinationNode, (void*)cNPC_ForceWeaponFire, (void*)cNPC_SetGrenadeTarget, (void*)cNPC_SetGrenadeThrowAngle, (void*)cNPC_GetActiveWeapon, (void*)cNPC_StoreWeapon, (void*)cNPC_DrawWeapon, (void*)cNPC_ChangeWeapon, (void*)cNPC_DropWeapon, (void*)cNPC_AddWeapon, (void*)cNPC_RemoveWeapon, (void*)cNPC_GetWeapon, (void*)cNPC_SetWeaponPreference, (void*)cNPC_SetWeaponPreferenceDistance, (void*)cNPC_ActivateByRadius, (void*)cNPC_ActivateByRadiusOff, (void*)cNPC_SetPickupable, (void*)cNPC_SetHasDisguise, (void*)cNPC_SetDarkness, (void*)cNPC_GetDarkness, (void*)cNPC_GetAimPercent, (void*)cNPC_SetInvulnerable, (void*)cNPC_RequestDeathAnimation, (void*)cNPC_EquipGoggles, (void*)cNPC_RestrictMovementToNodeGroup, (void*)cNPC_AddGroupToPathRegion, (void*)cNPC_RemoveGroupFromPathRegion, (void*)cNPC_DontDropWeapons, (void*)cNPC_SetFireInvulnerability, (void*)cNPC_SetUnconscious, (void*)cNPC_SetNotTaserable, (void*)cNPC_SetNotGasable, (void*)cNPC_SetNotTargetable, (void*)cNPC_AddItem, (void*)cNPC_RemoveItem, (void*)cNPC_GetItemCount, (void*)0x0, (void*)0x0, (void*)0x0 };
 /* merge_units: generate this block's code under its own pragmas */
 #undef cSystemContainer_GetSystem /* merge_units */
 #undef cPathSystem_ClearRequests /* merge_units */
@@ -4004,8 +4004,8 @@ void * const D_004D9380[140] = { (void*)0x0, (void*)0x0, (void*)cNPC_dtor, (void
 #undef cNPC_Activate_int /* merge_units */
 #undef cNPC_WantsToBeActive /* merge_units */
 #undef cNPC_GetCopyMsg /* merge_units */
-#undef g_NpcRouteMgr /* merge_units */
-#undef g_Game /* merge_units */
+#undef cPathSystem_name /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_00158550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00158550 */
@@ -4047,9 +4047,9 @@ namespace mu_func_00158740 { extern "C" void cNPC_Init(C6AiComp_e8_1588D0*, void
 
 
 #if 0 /* merge_units */
-extern "C" void* const D_004D9380[];
+extern "C" void* const cNPC_vtable[];
 #endif /* merge_units */
-#define D_004D9380 (*(void * const (*)[])&D_004D9380) /* merge_units */
+#define cNPC_vtable (*(void * const (*)[])&cNPC_vtable) /* merge_units */
 
 
 
@@ -4058,7 +4058,7 @@ extern "C" C6AiComp_e8_1588D0* cNPC_ctor_cGOBJP(C6AiComp_e8_1588D0* self, void* 
     cAI_ctor(self, owner, 0);
     C6B2_e8_1588D0& b = *self;
     b.Clear();
-    self->vtable = ((char*)D_004D9380);
+    self->vtable = ((char*)cNPC_vtable);
     self->kind = 0;
     C6Slot_e8_1588D0* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);
@@ -4073,7 +4073,7 @@ extern "C" C6AiComp_e8_1588D0* cNPC_ctor_cGOBJP(C6AiComp_e8_1588D0* self, void* 
 /* merge_units: generate this block's code under its own pragmas */
 #undef cAI_ctor /* merge_units */
 #undef cNPC_Init /* merge_units */
-#undef D_004D9380 /* merge_units */
+#undef cNPC_vtable /* merge_units */
 static inline void merge_flush_func_00158740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00158740 */
@@ -4115,9 +4115,9 @@ namespace mu_func_00158800 { extern "C" void cNPC_Init(C6AiComp_158800*, void*);
 
 
 #if 0 /* merge_units */
-extern "C" void* const D_004D9380[];
+extern "C" void* const cNPC_vtable[];
 #endif /* merge_units */
-#define D_004D9380 (*(void * const (*)[])&D_004D9380) /* merge_units */
+#define cNPC_vtable (*(void * const (*)[])&cNPC_vtable) /* merge_units */
 
 
 
@@ -4126,7 +4126,7 @@ extern "C" C6AiComp_158800* cNPC_ctor_cGOBJR_cObjectIdR_int(C6AiComp_158800* sel
     cAI_ctor(self, owner, 0);
     C6B2_158800& b = *self;
     b.Clear();
-    self->vtable = ((char*)D_004D9380);
+    self->vtable = ((char*)cNPC_vtable);
     self->kind = *kind;
     C6Slot_158800* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);
@@ -4140,7 +4140,7 @@ extern "C" C6AiComp_158800* cNPC_ctor_cGOBJR_cObjectIdR_int(C6AiComp_158800* sel
 /* merge_units: generate this block's code under its own pragmas */
 #undef cAI_ctor /* merge_units */
 #undef cNPC_Init /* merge_units */
-#undef D_004D9380 /* merge_units */
+#undef cNPC_vtable /* merge_units */
 static inline void merge_flush_func_00158800(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00158800 */
@@ -4178,9 +4178,9 @@ namespace mu_func_001588D0 { extern "C" void cNPC_Init(C6AiComp_e8_1588D0_001588
 
 
 #if 0 /* merge_units */
-extern "C" void* const D_004D9380[];
+extern "C" void* const cNPC_vtable[];
 #endif /* merge_units */
-#define D_004D9380 (*(void * const (*)[])&D_004D9380) /* merge_units */
+#define cNPC_vtable (*(void * const (*)[])&cNPC_vtable) /* merge_units */
 
 
 
@@ -4188,7 +4188,7 @@ extern "C" C6AiComp_e8_1588D0_001588D0* cNPC_ctor_cGOBJR(C6AiComp_e8_1588D0_0015
     cAI_ctor(self, owner, 0);
     C6B2_e8_1588D0& b = *self;
     b.Clear();
-    self->vtable = ((char*)D_004D9380);
+    self->vtable = ((char*)cNPC_vtable);
     self->kind = 0;
     C6Slot_e8_1588D0* s = self->slots;
     do { s->id = -2; s->handle = 0; s++; } while (s != self->slots + 3);
@@ -4201,7 +4201,7 @@ extern "C" C6AiComp_e8_1588D0_001588D0* cNPC_ctor_cGOBJR(C6AiComp_e8_1588D0_0015
 }
 #undef cAI_ctor /* merge_units */
 #undef cNPC_Init /* merge_units */
-#undef D_004D9380 /* merge_units */
+#undef cNPC_vtable /* merge_units */
 static inline void merge_flush_func_001588D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001588D0 */

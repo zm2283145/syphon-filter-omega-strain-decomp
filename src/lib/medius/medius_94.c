@@ -7,7 +7,7 @@
 /* merge_units: begin func_00300BD8 */
 typedef struct C { int type; char pad[0x1C]; char f20[0x48]; char q[4]; } C;
 extern unsigned char D_004908EC;
-extern int D_004908F8;
+extern int gpScratchBuffer;
 extern int rt_msg_client_is_valid_channel(void);
 extern int rt_circ_buf_get_used_nowrap(void *, int *);
 extern int rt_circ_buf_is_wrapped(void *, unsigned char *);
@@ -37,7 +37,7 @@ int rt_msg_client_send_channel_circ_buf(C *c)
         flag = 1;
         if (rt_circ_buf_is_wrapped(q, &flag) != 0) return 0x15;
         if (flag == 1) {
-            if (rt_circ_buf_normalize_with_buf(q, 1, D_004908F8) != 0) return 0x15;
+            if (rt_circ_buf_normalize_with_buf(q, 1, gpScratchBuffer) != 0) return 0x15;
             if (rt_circ_buf_get_used_nowrap(q, &avail) != 0) return 0x15;
         }
     }
@@ -216,17 +216,17 @@ int rt_msg_client_map_fdisconnect_reason(int *out, unsigned char v)
 /* merge_units: end func_00301190 */
 
 /* merge_units: begin func_00301220 */
-extern unsigned int D_004908FC;
+extern unsigned int gScratchBufferSize;
 extern void rt_memory_free(int *);
 extern int rt_memory_allocate_init_zero(int *, unsigned long);
 
 int rt_msg_client_set_scratch_buf_min_size(unsigned int n)
 {
     if (n == 0) return 2;
-    if (D_004908FC < n) {
-        if (D_004908F8 != 0) rt_memory_free(&D_004908F8);
-        if (rt_memory_allocate_init_zero(&D_004908F8, n)) return 8;
-        D_004908FC = n;
+    if (gScratchBufferSize < n) {
+        if (gpScratchBuffer != 0) rt_memory_free(&gpScratchBuffer);
+        if (rt_memory_allocate_init_zero(&gpScratchBuffer, n)) return 8;
+        gScratchBufferSize = n;
     }
     return 0;
 }

@@ -6,8 +6,8 @@ typedef struct Ent2E2878 {
     int x8; int xC; int buf; int end; int cur; int x1C; int x20;
     unsigned short h24; unsigned short h26; int x28; char x2C[4];
 } Ent2E2878;
-extern unsigned int D_0048C450;
-extern int D_0058DF78;
+extern unsigned int JoinConnectionIndex;
+extern int gDataStreamTypeCount;
 extern int NetGetConnInfo(unsigned int, Ctx2E2878 **);
 extern int NetIGetClient(Grp2E2878 **, unsigned int, int);
 extern int NetGetStreamChannel(int, Ent2E2878 **);
@@ -34,13 +34,13 @@ int NetIOpenDataStream(int *out, int size, int a2, int a3, int t0, int t1, int t
     *out = -1;
     if (size < 0) return 0x17;
     if (a2 < 0) return 0x17;
-    if (D_0048C450 >= 4) return 0xF;
-    if (a3 < 0 || a3 >= D_0058DF78) return 0x17;
-    ret = NetGetConnInfo(D_0048C450, &ctx);
+    if (JoinConnectionIndex >= 4) return 0xF;
+    if (a3 < 0 || a3 >= gDataStreamTypeCount) return 0x17;
+    ret = NetGetConnInfo(JoinConnectionIndex, &ctx);
     if (ret) return ret;
     if (!ctx) return ret;
     if (ctx->cur < 0 || ctx->cur >= ctx->max) return 0x15;
-    if (NetIGetClient(&grp, D_0048C450, ctx->cur) || !grp) return 0x15;
+    if (NetIGetClient(&grp, JoinConnectionIndex, ctx->cur) || !grp) return 0x15;
     if (grp->cnt == 0) return 0x14;
     for (i = 0; i < grp->cnt; i++) {
         id = i + grp->base;

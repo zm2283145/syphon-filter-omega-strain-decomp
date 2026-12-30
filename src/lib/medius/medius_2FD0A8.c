@@ -7,7 +7,7 @@
 /* merge_units: begin func_002FD0A8 */
 typedef struct S2FD0A8 { unsigned char flag; char pad[3]; int x4; int x8; } S2FD0A8;
 extern unsigned char D_004908EC;
-extern unsigned short D_004908F0;
+extern unsigned short gnConnectionArraySize;
 extern S2FD0A8 D_005297E0;
 extern int rt_msg_client_is_valid_connection_id(unsigned short);
 extern int rt_msg_client_update_single(unsigned short, unsigned char);
@@ -17,7 +17,7 @@ int rt_msg_client_iupdate_all(unsigned char k)
     unsigned int i = 0;
     int r;
     if (D_004908EC != 1) return 5;
-    for (; i < D_004908F0; i++) {
+    for (; i < gnConnectionArraySize; i++) {
         if (rt_msg_client_is_valid_connection_id(i) == 1) {
             r = rt_msg_client_update_single(i, k);
             if (r) return r;

@@ -120,7 +120,7 @@ extern "C" void std_vector_imp_cSkaAnimAnchorListEntry_reserve(V003B8230* v, uns
 {
     if (v->cap < n) {
         if (n > 0x40000) {
-            Libc_Fprintf(D_00489738->stream, D_004BCE80);
+            Libc_Fprintf(_impure_ptr->stream, D_004BCE80);
             Libc_Abort();
         }
         V003B8230 tmp;
@@ -436,7 +436,7 @@ extern "C" void std_deque_deleter_cSkaSystem_Request_push_back(BlockArray* self,
             D_00542C88 = 1;
         }
         if (self->count == D_004BCDF0) {
-            Libc_Fprintf(D_00489738->stream, "deque::push_back length error");
+            Libc_Fprintf(_impure_ptr->stream, "deque::push_back length error");
             Libc_Abort();
         }
         if (self->blocks.size == (self->blocks.cap == 0 ? 0 : self->blocks.cap - 1)) {
@@ -587,7 +587,7 @@ SkaNotifyTable* cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(SkaNotify
 SkaNotifyTable * cArray_FixedSize_cSkaAnimEvent_7_ctor_cArrayFixedSizeR(); /* merge_units */
 
 extern char D_004DFD80[]; /* base message vtable */
-extern char D_004DA930[]; /* blend channel vtable */
+extern char cSkaAnimEndedMessage_vtable[]; /* blend channel vtable */
 
 typedef struct ChannelBase {
     void* vtable;
@@ -667,7 +667,7 @@ static inline void ChannelBase_Copy(ChannelBase* d, ChannelBase* s)
 static inline void Channel_Copy(Channel* d, Channel* s)
 {
     ChannelBase_Copy(&d->base, &s->base);
-    d->base.vtable = D_004DA930;
+    d->base.vtable = cSkaAnimEndedMessage_vtable;
     d->target = s->target;
     d->mode = s->mode;
     d->count = s->count;
@@ -927,9 +927,9 @@ namespace mu_func_003B91B0 { extern "C" int Libc_Fprintf(...); } /* merge_units 
                           
 unsigned int _cdeque_deleter_common_int_max_size(...);                                
 #if 0 /* merge_units */
-extern char * D_00489738;
+extern char * _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(char **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(char **)&_impure_ptr) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -938,7 +938,7 @@ extern char D_0049AE50;
 extern char D_0049AE50 []; /* merge_units */
 #define D_0049AE50 (*(char*)&D_0049AE50) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" void _cdeque_deleter_int_1_init(char * arg0, unsigned int arg1, int *arg2) {
     int *temp_s0;
@@ -948,7 +948,7 @@ extern "C" void _cdeque_deleter_int_1_init(char * arg0, unsigned int arg1, int *
     var_s2 = arg1;
     if (var_s2 != 0) {
         if (_cdeque_deleter_common_int_max_size() < var_s2) {
-            Libc_Fprintf(F_(D_00489738, 0xC, int), "cdeque::construction length error");
+            Libc_Fprintf(F_(_impure_ptr, 0xC, int), "cdeque::construction length error");
             Libc_Abort();
         }
         {
@@ -971,7 +971,7 @@ extern "C" void _cdeque_deleter_int_1_init(char * arg0, unsigned int arg1, int *
 #undef cMemMan_Allocate /* merge_units */
 #undef Libc_Abort /* merge_units */
 #undef Libc_Fprintf /* merge_units */
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef D_0049AE50 /* merge_units */
 static inline void merge_flush_func_003B91B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -994,7 +994,7 @@ static inline void merge_flush_func_003B92E0(void) {} /* merge_units */
 
 /* merge_units: begin func_003B9310 */
 #pragma push /* merge_units */
-#define D_00489738 (*(char **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(char **)&_impure_ptr) /* merge_units */
 #pragma cplusplus on
 
 typedef union Str {
@@ -1041,7 +1041,7 @@ extern "C" Str* std_basic_string_char_char_traits_char_replace_uint_uint_basicst
         len = str->l.length;
     }
     if (len < pos2) {
-        Libc_Fprintf(*(int*)(D_00489738 + 0xC), "basic_string: out_of_range");
+        Libc_Fprintf(*(int*)(_impure_ptr + 0xC), "basic_string: out_of_range");
         Libc_Abort();
     }
     data += pos2;
@@ -1049,7 +1049,7 @@ extern "C" Str* std_basic_string_char_char_traits_char_replace_uint_uint_basicst
     return std_basic_string_char_char_traits_char_do_replace(self, pos, n1, data, data + n2, a);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef Libc_Abort /* merge_units */
 static inline void merge_flush_func_003B9310(void) {} /* merge_units */
@@ -1211,7 +1211,7 @@ static inline unsigned int MaxSize() { unsigned int r; r = 0xFFFFFFFFU; return r
 extern "C" TN_3B9840* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR(TT_3B9840* tree, TN_3B9840* parent, int left, int first, const TV_3B9840* src)
 {
     if (tree->count > MaxSize() - 1) {
-        Libc_Fprintf(D_00489738->stream, D_004BCEF0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BCEF0);
         Libc_Abort();
     }
     TN_3B9840* node = (TN_3B9840*)TStr_Alloc(0x50, D_004BCF98, 0x5C);
@@ -1272,7 +1272,7 @@ static inline void Copy2(void* d0, const void* s0)
 extern "C" TN_3B99D0* std_tree_pair_cString16N_value_compare_cAllocator_pair_insert_node_at_nodeP_bool_bool_pairR_2(TT_3B99D0* tree, TN_3B99D0* parent, int left, int first, const TV_3B99D0* src)
 {
     if (tree->count > MaxSize() - 1) {
-        Libc_Fprintf(D_00489738->stream, D_004BCEF0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BCEF0);
         Libc_Abort();
     }
     TN_3B99D0* node = (TN_3B99D0*)TStr_Alloc(0x40, D_004BCF88, 0x5C);

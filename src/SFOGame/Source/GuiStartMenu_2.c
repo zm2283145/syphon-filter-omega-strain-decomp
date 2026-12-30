@@ -447,7 +447,7 @@ extern char D_004E1430;
 #endif /* merge_units */
 #define D_004E1430 (*(char*)&D_004E1430) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * GuiStartMenu_Create(void) {
     char * temp_s0;

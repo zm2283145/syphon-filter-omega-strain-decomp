@@ -68,15 +68,15 @@ struct Obj { char pad[0x3E0]; Box box; char pad400[0x16]; unsigned char f416; ch
 struct Ent { char pad[0x34]; float x, y, w, h; char pad44[8]; Obj* obj; char pad50[4]; float f54; char pad58[8]; M4 m60; };
 struct MStack { char pad[0xA80]; M4 m[1]; };
 extern "C" {
-extern MStack g_Video;
+extern MStack gXLib;
 extern int D_00538C64;
 extern char D_00538C68;
 void GuiWidget_onRender(void);
 void XLib_ClearZBuffer(void*);
 void gunList_GunRender(Obj*, int, M4*, int);
 }
-static inline M4& Top() { return g_Video.m[D_00538C64]; }
-static inline void Push() { g_Video.m[D_00538C64 + 1] = g_Video.m[D_00538C64]; D_00538C64++; }
+static inline M4& Top() { return gXLib.m[D_00538C64]; }
+static inline void Push() { gXLib.m[D_00538C64 + 1] = gXLib.m[D_00538C64]; D_00538C64++; }
 static inline void Mult(const M4& m) { Top().Mul(m); D_00538C68 = 1; }
 static inline float FMin(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
 
@@ -86,7 +86,7 @@ extern "C" void GuiWeaponDisplay_onRender(Ent* e)
     Obj* o = e->obj;
     if (o != 0 && o->f417 == 0 && e->f54 != 1.0f && o->box.mn.x <= o->box.mx.x) {
         const Box& box = o->box;
-        XLib_ClearZBuffer(&g_Video);
+        XLib_ClearZBuffer(&gXLib);
         V4 c = box.Center();
         c.w = 1.0f;
         Push();

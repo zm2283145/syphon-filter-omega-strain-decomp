@@ -44,7 +44,7 @@ Frame model found (all named/temps placed, 57/65 slots by u15):
   .rodata 0x4A0070 MATCH); cases {3-7,10,11,23}: static quat (euler PI/2,0,PI/2 -> cMatrix_Set_ColumnMajorForm ->
   MtxToQuat asm) via explicit extern guard D_004F47C0 / storage D_0049FF60 (function statics would be .bss),
   gun recoil QLerp(Identity(), q250, 0.35), lookAt (new in retail: GetNormalized/Dot/Fabs/MakeLookAtMatrix with
-  g_IdentityMatrix fallbacks) -> named cMatrix copy -> Q(m) premul, w<0 negate, currAim premul, Inverse(elbow rot)
+  cMatrix_sUnitMatrix fallbacks) -> named cMatrix copy -> Q(m) premul, w<0 negate, currAim premul, Inverse(elbow rot)
   premul; {12,16}: second static (D_004F47C8/D_0049FF70) + aimAtRot premul; {13-15}: rw = rWristIk +0x40;
   {24}: h660.rot, Inverse(parent rot), hemisphere vs rWristIk.jointRef (cfc2/beql asm).
 - Keys: cEuler 16-byte aligned temp; cMatrixC ctors call cMatrix_ctor_void / cMatrix_ctor_cMatrixR; LookAt is 3 deep

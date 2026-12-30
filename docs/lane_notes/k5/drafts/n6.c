@@ -115,7 +115,7 @@ typedef struct G {
 extern G D_00539210;
 extern char D_005381F0[];
 extern long long D_005381F8;
-extern long long D_004BC1B0[];
+extern long long XLib_alphaBlendModes[];
 extern int* D_005381C8;
 
 static inline unsigned int Unpack(unsigned int a, unsigned int n) { return (0x6C000000 | ((n) << 16) | (a)); }
@@ -169,10 +169,10 @@ static inline void Vif_PadTo(unsigned int m)
         Vif_Put(0);
     }
 }
-extern char D_00537F80[];
-extern char D_00538080[];
-extern char D_0053B6A0[];
-extern unsigned char D_0053B540;
+extern char gDmaMan[];
+extern char gVU1Man[];
+extern char randomVector[];
+extern unsigned char gParticleSystem;
 void func_003820E0(void* m, int idx);
 void func_0025CD10(void* s);
 void func_0025CA40(void* s);
@@ -285,7 +285,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
         func_003820E0(D_00539248, OF_(o, 0x170, int));
         { int mn = OF_(o, 0x160, int) >= OF_(o, 0x168, int) ? OF_(o, 0x168, int) : OF_(o, 0x160, int); }
         D_005392D0 = 5;
-        D_005392D8 = D_004BC1B0[OF_(o, 0x120, Desc*)->type];
+        D_005392D8 = XLib_alphaBlendModes[OF_(o, 0x120, Desc*)->type];
         static V col(1.0f, 1.0f, 1.0f, 1.0f);
         sel = RandI(0, OF_(o, 0x15C, int) - 1);
         cnt = 0;
@@ -305,7 +305,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
         {
         Part* e = OF_(o, 0x124, Part*) + sel;
         if (e->dead == 0) {
-            D_005392D8 = D_004BC1B0[1];
+            D_005392D8 = XLib_alphaBlendModes[1];
             DRAW(m, e, col)
             func_00371200(D_005381F0);
         }
@@ -329,7 +329,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
         }
         OF_(o, 0xAC, float) = a;
         OF_(o, 0xBC, float) = b;
-        if (D_0053B540 == 0 || OF_(o, 0x120, Desc*)->f58 == 0) {
+        if (gParticleSystem == 0 || OF_(o, 0x120, Desc*)->f58 == 0) {
             OF_(OF_(o, 0x120, Desc*), 0x98C, float) = OF_(o, 0x120, Desc*)->f50 * c;
         } else {
             OF_(OF_(o, 0x120, Desc*), 0x98C, float) = OF_(o, 0x120, Desc*)->f54 * c;
@@ -340,7 +340,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
             OF_(o, 0xC0, V) = V(x, s, y, z);
             OF_(OF_(o, 0x120, Desc*), 0x920, float) = r;
             OF_(OF_(o, 0x120, Desc*), 0x930, float) = rm;
-            D_005381C8 = func_00375BA0(D_00537F80, 1, 1, 0, 0);
+            D_005381C8 = func_00375BA0(gDmaMan, 1, 1, 0, 0);
             Vif_PutV(0x11000000);
             Vif_Put(0);
             Vif_PadTo(0xC);
@@ -355,7 +355,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
             }
             D_005381C8 += 0x24;
             Vif_PadTo(0);
-            func_00375AC0(D_00537F80, 1, D_005381C8);
+            func_00375AC0(gDmaMan, 1, D_005381C8);
             {
                 Desc* p = OF_(o, 0x120, Desc*);
                 int base = o->f70;
@@ -376,7 +376,7 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
                     p->fD0 = 1 | (0x612F4000LL << 32);
                     p->fD8 = 1 | (0x602F4000LL << 32);
                 }
-                pk = (long long*)func_00375BA0(D_00537F80, 1, 1, 0, 1);
+                pk = (long long*)func_00375BA0(gDmaMan, 1, 1, 0, 1);
                 *pk = 0;
                 pk++;
                 while (left > 0) {
@@ -388,15 +388,15 @@ extern "C" void cParticleShatter_Render(Obj* o, float t, float a, float b, float
                     pk++;
                     func_001AE170(pk, p->f80, 12);
                     pk += 0x18;
-                    *(V*)pk = *func_00398AE0(D_0053B6A0, base + left);
+                    *(V*)pk = *func_00398AE0(randomVector, base + left);
                     pk += 2;
-                    *pk = (unsigned int)func_003700D0(D_00538080, 0x17);
+                    *pk = (unsigned int)func_003700D0(gVU1Man, 0x17);
                     pk++;
                     left -= n;
                     *pk = 0;
                     pk++;
                 }
-                func_00375AC0(D_00537F80, 1, pk);
+                func_00375AC0(gDmaMan, 1, pk);
             }
         }
     }

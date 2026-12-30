@@ -233,8 +233,8 @@ typedef struct _Bigint _Bigint;
 #define ulp	Newlib_Ulp
 #define ratio	Newlib_Ratio
 #define tens D_00499E38
-#define bigtens D_00499F00
-#define tinytens D_00499F28
+#define bigtens __mprec_bigtens
+#define tinytens __mprec_tinytens
 _Bigint *Balloc(struct _reent *p, int k);
 void Bfree(struct _reent *p, _Bigint *v);
 _Bigint *multadd(struct _reent *p, _Bigint *, int, int);
@@ -873,11 +873,11 @@ ret:
   return sign ? -rv.d : rv.d;
 }
 
-extern struct _reent *D_00489738;   /* _impure_ptr */
+extern struct _reent *_impure_ptr;   /* _impure_ptr */
 
 double strtod(const char *s00, char **se)   /* strtod */
 {
-    return _strtod_r(D_00489738, s00, se);
+    return _strtod_r(_impure_ptr, s00, se);
 }
 
 float strtodf(const char *s00, char **se)   /* strtodf */

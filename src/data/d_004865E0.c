@@ -7,9 +7,9 @@ extern int D_00486628[52];
 extern void *D_004866F8[72];
 extern int D_00486818[32];
 
-int D_004865E0[2] = { 0, 0 };
+int _kExecArg[2] = { 0, 0 };
 
-void *D_004865E8[16] __attribute__((aligned(8))) = {
+void *SysEntry[16] __attribute__((aligned(8))) = {
     (void *)0x5a, &kCopy_void, (void *)0x5b, (void *)0x80075000,
     (void *)0x54, (void *)0x115f80, (void *)0x55, 0,
     (void *)0x56, 0, (void *)0x57, 0,

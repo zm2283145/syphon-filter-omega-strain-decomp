@@ -509,7 +509,7 @@ void Alloc_Lock(int);
 void EnableIntc(int);
 int std_vector_pod_int_resize(char *, int, int *);
 int std_vector_deleter_1_dtor(int, int);
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
 extern int D_0055CA50;
@@ -529,7 +529,7 @@ void nGlobalization_UnloadLevelStrings(void) {
 
     temp_s0 = D_0055CA50;
     if (temp_s0 != 0) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
@@ -537,7 +537,7 @@ void nGlobalization_UnloadLevelStrings(void) {
             std_vector_deleter_1_dtor(temp_s0, 0);
         }
         cMemMan_Deallocate(0, (void*)temp_s0, "globalization.cc", REGION_KSEL(0x9B, 0x9f));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         D_0055CA50 = 0;
@@ -616,7 +616,7 @@ void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
     Libc_Strcat(sp30, sp20);
     temp_s0 = D_0055CA50;
     if (temp_s0 != NULL) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
@@ -624,7 +624,7 @@ void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
             std_vector_deleter_1_dtor(temp_s0, 0);
         }
         cMemMan_Deallocate(0, (void*)temp_s0, D_004BE440, REGION_KSEL(0x9B, 0x9f));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         D_0055CA50 = NULL;
@@ -633,12 +633,12 @@ void nGlobalization_LoadLevelStrings(int arg0, char *arg1) {
     sp138 = 0;
     std_vector_pod_int_resize(D_0055CA70, D_0055CA80, &sp138);
     if (D_0055CA50 == NULL) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0_2 = cMemMan_Allocate(0, 0x10, D_004BE440, REGION_KSEL(REGION_SEL(0x12C, 0x128), 0x12f));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -755,12 +755,12 @@ void nGlobalization_LoadCommonStrings(int arg0) {
     int temp_s1;
 
     sprintf(sp130, "%s\\COMMON\\STRINGS%s.DAT", arg0, F_(&D_00493A40, (D_0055D470 * 4), int));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s1 = cMemMan_Allocate(0, 0x1E000, D_004BE440, REGION_KSEL(REGION_SEL(0x110, 0x10c), 0x113));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     D_0055D458 = temp_s1;
@@ -1158,9 +1158,9 @@ struct Vec_3FECD0 { unsigned int cap; unsigned int count; E_3FECD0* data; };
 typedef struct Err_3FECD0 { char pad[0xC]; void* stream; } Err_3FECD0;
 extern "C" {
 #if 0 /* merge_units */
-extern Err_3FECD0* D_00489738;
+extern Err_3FECD0* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(Err_3FECD0 **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(Err_3FECD0 **)&_impure_ptr) /* merge_units */
 
 extern char D_004BE520[];
 extern char D_004BE530[];
@@ -1194,7 +1194,7 @@ extern "C" void std_vector_imp_1_reserve(void* obj, unsigned int n0)
     unsigned int n = n0;
     if (v0->cap < n) {
         if (n > 0x600000) {
-            Libc_Fprintf(D_00489738->stream, "vector::reserve length error\n");
+            Libc_Fprintf(_impure_ptr->stream, "vector::reserve length error\n");
             Libc_Abort();
         }
         {
@@ -1221,7 +1221,7 @@ extern "C" void std_vector_imp_1_reserve(void* obj, unsigned int n0)
     }
 }
 #pragma pop
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef Libc_Fprintf /* merge_units */
 #undef std_swap_vectordeleterR_vectordeleterR_46 /* merge_units */
 static inline void merge_flush_func_003FECD0(void) {} /* merge_units */

@@ -129,7 +129,7 @@ extern void* cMemMan_Allocate(int, int, char*, int);
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (unsigned int)(a1), (a2), (a3))) /* merge_units */
 
 extern char D_004DFD80[];
-extern char D_004DE0F0[];
+extern char cNetCalloutMsg_vtable[];
 }
 /* Clones a callout message. */
 extern "C" M2C4* cNetCalloutMsg_Clone(M2C4* src) {
@@ -148,7 +148,7 @@ extern "C" M2C4* cNetCalloutMsg_Clone(M2C4* src) {
         m->f18 = src->f18;
         m->f1c = src->f1c;
         m->b20 = src->b20;
-        m->vt = D_004DE0F0;
+        m->vt = cNetCalloutMsg_vtable;
         m->b24 = src->b24;
         m->f28 = src->f28;
         m->f2c = src->f2c;
@@ -172,8 +172,8 @@ static inline void merge_flush_func_002C4F80(void) {} /* merge_units */
 typedef struct Pk2C50E0 { int f0; int f4; signed char f8; unsigned char f9; unsigned char fA; char pB; int fC; int f10; float f14; float f18; int f1C; } Pk2C50E0;
 typedef struct Msg2C50E0 { void* vt; char p4[0x24]; int f28; float f2C; float f30; char name[16]; int f44; unsigned char b48; unsigned char b49; char p4A[2]; } Msg2C50E0;
 extern "C" {
-extern unsigned char D_005721D0;
-extern char D_0051EE48[], D_004DE0F0[];
+extern unsigned char cDME_m_bNetSync;
+extern char D_0051EE48[], cNetCalloutMsg_vtable[];
 extern void *g_Hud;
 extern void cMessage_ctor_cMessageNameR(Msg2C50E0* e, void* type);
 extern char *nGlobalization_GetStringTag(int);
@@ -187,12 +187,12 @@ extern void* cMessage_dtor(void*, short);
 /* Network receive handler: sets or clears the HUD callout label from the packet. */
 extern "C" int cNetCalloutMsg_NetCalloutMsgCallback(int a0, int a1, int a2, Pk2C50E0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Msg2C50E0 msg;
         Pk2C50E0* p = arg;
         Msg2C50E0* m = &msg;
         cMessage_ctor_cMessageNameR(m, D_0051EE48);
-        msg.vt = D_004DE0F0;
+        msg.vt = cNetCalloutMsg_vtable;
         msg.f28 = -1;
         msg.f28 = p->f10;
         msg.f2C = p->f14;
@@ -206,7 +206,7 @@ extern "C" int cNetCalloutMsg_NetCalloutMsgCallback(int a0, int a1, int a2, Pk2C
         } else {
             cHud_ClearCallout(g_Hud, &msg.f28, msg.f44, msg.b48, 0);
         }
-        msg.vt = D_004DE0F0;
+        msg.vt = cNetCalloutMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     return 0x20;

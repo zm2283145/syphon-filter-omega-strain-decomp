@@ -788,16 +788,16 @@ namespace mu_func_001CB160 { extern "C" void Mtx_LookAt(Mtx_L* out, const Q_L* d
 #define Mtx_LookAt mu_func_001CB160::Mtx_LookAt /* merge_units */
 
 
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 struct Tab_L { char pad[0x40]; eAS_L* f40; char pad44[4]; float* f48; char pad4C; unsigned char b4D; unsigned char b4E; unsigned char b4F; };
 struct P2_L { eAS_L a; eAS_L b; P2_L() {} P2_L(eAS_L x, eAS_L y) { a = x; b = y; } };
 static inline bool IsK_L(unsigned char k) { return k == 5 || k == 6; }
 struct E2_L { char pad[0xB0]; P2_L fB0; char padB2[2]; float fB4; char padB8[0x100 - 0xB8]; };
 #if 0 /* merge_units */
-extern E2_L UpperBodyNodeTable[21];
+extern E2_L nHumanIk_cHumanIkRoutine_boneIkList[21];
 #endif /* merge_units */
-extern char UpperBodyNodeTable []; /* merge_units */
-#define UpperBodyNodeTable (*(E2_L (*)[21])&UpperBodyNodeTable) /* merge_units */
+extern char nHumanIk_cHumanIkRoutine_boneIkList []; /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList (*(E2_L (*)[21])&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 Q_L* cVector_Rotate_cQuaternionR(Q_L* a, const void* b);
@@ -916,13 +916,13 @@ namespace mu_func_001CB160 { extern "C" void cDrawAndHolsterWeapon_ActionManager
 
 extern float D_0049F718;
 #if 0 /* merge_units */
-extern Tab_L SecondaryStateTable[];
+extern Tab_L nHumanIk_cHumanIkRoutine_modeList[];
 #endif /* merge_units */
-extern char SecondaryStateTable []; /* merge_units */
-#define SecondaryStateTable (*(Tab_L (*)[])&SecondaryStateTable) /* merge_units */
+extern char nHumanIk_cHumanIkRoutine_modeList []; /* merge_units */
+#define nHumanIk_cHumanIkRoutine_modeList (*(Tab_L (*)[])&nHumanIk_cHumanIkRoutine_modeList) /* merge_units */
 
 
-static inline Tab_L* Tab_P(unsigned char k) { return &SecondaryStateTable[k]; }
+static inline Tab_L* Tab_P(unsigned char k) { return &nHumanIk_cHumanIkRoutine_modeList[k]; }
 }
 struct Ret_L { char d[0x10]; Ret_L() {} } __attribute__((aligned(16)));
 struct SM_L { Q_L r[4]; SM_L() {} };
@@ -1727,7 +1727,7 @@ static inline void LookQ_L(Q_L* qb, Q_L* dir, Q_L* fwd)
 {
     Q_L t;
     Mtx_L look;
-    { Q_L* dd = dir; Mtx_LookAt(&look, dd, fwd, g_IdentityMatrix, 0.9999985f); }
+    { Q_L* dd = dir; Mtx_LookAt(&look, dd, fwd, cMatrix_sUnitMatrix, 0.9999985f); }
     MtxToQuat(&look, &t);
     IK_CopyAlignedVector(qb, &t);
 }
@@ -2053,16 +2053,16 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
     cHumanIkRoutine_CalculateBaseIkPose(self, &qh, dt);
     float w = self->f31C;
     {
-        Tab_L* ta = &SecondaryStateTable[self->f310];
-        Tab_L* tb = &SecondaryStateTable[self->f311];
+        Tab_L* ta = &nHumanIk_cHumanIkRoutine_modeList[self->f310];
+        Tab_L* tb = &nHumanIk_cHumanIkRoutine_modeList[self->f311];
         float iw = 1.0f - w;
         float* fa = ta->f48;
         float* fb = tb->f48;
         eAS_L* ba = ta->f40;
         eAS_L* bb = tb->f40;
         unsigned int i = 0;
-        E2_L* e = UpperBodyNodeTable;
-        for (; e != UpperBodyNodeTable + 21; i++, fa++, fb++, ba++, bb++, e++) {
+        E2_L* e = nHumanIk_cHumanIkRoutine_boneIkList;
+        for (; e != nHumanIk_cHumanIkRoutine_boneIkList + 21; i++, fa++, fb++, ba++, bb++, e++) {
             { float v = *fa; *fa = Max2_L(0.0f, v); }
             { float v = *fb; *fb = Max2_L(0.0f, v); }
             float r = 0.0f;
@@ -2098,7 +2098,7 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
     {
         char* p = self->f3A0;
         char* pe = self->f3A0 + 0xE0;
-        for (; p != pe; p += 0x70) cAimComponent_NextFrame(p, &wm, dt, sys, UpperBodyNodeTable);
+        for (; p != pe; p += 0x70) cAimComponent_NextFrame(p, &wm, dt, sys, nHumanIk_cHumanIkRoutine_boneIkList);
     }
     bool kb4F = Tab_P(self->f310)->b4F || Tab_P(self->f311)->b4F;
     if (kb4F) {
@@ -2206,7 +2206,7 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
     }
     cHumanIkRoutine_UpdateHipBeforeDoingLegIk(self, 0);
     {
-        E2_L* e = UpperBodyNodeTable;
+        E2_L* e = nHumanIk_cHumanIkRoutine_boneIkList;
         Q_L* pv1 = &v1;
         Q_L* pv2 = &v2;
         Q_L* psa = &sa;
@@ -2283,7 +2283,7 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
 #undef cVector_Y_void /* merge_units */
 #undef cVector_Z_void /* merge_units */
 #undef Mtx_LookAt /* merge_units */
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 #undef cHumanIkRoutine_UpdateHipBeforeDoingLegIk /* merge_units */
 #undef cHumanIkRoutine_PositionLegAndOrientFoot /* merge_units */
 #undef cHumanIkRoutine_AimHeadIndependently /* merge_units */
@@ -2296,7 +2296,7 @@ extern "C" void cHumanIkRoutine_NextFrame(Sec_L* self, float dt)
 #undef cHandIkTargetList_GetTransitionTimeLeftForBothHands /* merge_units */
 #undef cDrawAndHolsterWeapon_ActionManager_SwitchStage /* merge_units */
 #undef cDrawAndHolsterWeapon_ActionManager_TriggerCallback /* merge_units */
-#undef SecondaryStateTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_modeList /* merge_units */
 static inline void merge_flush_func_001CB160(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001CB160 */
@@ -2393,9 +2393,9 @@ struct Self_001CEA90 { unsigned char type; unsigned char active; signed char b2;
 extern "C" {
 extern signed char D_004E1D80;
 extern Plc D_00497F00;
-extern Ent* D_004F2D80;
-extern void* D_004F2D88;
-extern float D_0049F720;
+extern Ent* nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable;
+extern void* nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable;
+extern float nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime;
 void cQuaternion_GetIdentity(V* q);
 void cVector_Get0001(V* v);
 void cQuatVec_ctor_cQuaternionR_cVectorR(Plc* p, V* q, V* v);
@@ -2471,9 +2471,9 @@ void cDrawAndHolsterWeapon_ActionManager_StartTransitionIfNecessary(Self_001CEA9
             MIter f;
             MIter t;
             MkKey(&k, s->b2, s->b3);
-            std_tree_pair_cWeaponSlotPair_value_compare_find(&f, D_004F2D88, &k);
+            std_tree_pair_cWeaponSlotPair_value_compare_find(&f, nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable, &k);
             it = f;
-            std_map_cWeaponSlotPair_cIkTarget_LeftRight_end(&t, D_004F2D88);
+            std_map_cWeaponSlotPair_cIkTarget_LeftRight_end(&t, nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotTransitionTable);
             cAssocArray_cWeaponSlotPair_cIkTarget_LeftRight_Iterator_ctor(&e, &t);
             if (Ne(it, e)) {
                 mode = s->b5;
@@ -2483,34 +2483,34 @@ void cDrawAndHolsterWeapon_ActionManager_StartTransitionIfNecessary(Self_001CEA9
         }
         case 1:
             mode = s->b4;
-            src = &At(D_004F2D80, s->b2)->s;
+            src = &At(nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable, s->b2)->s;
             break;
         case 3:
             mode = s->b5;
-            src = &At(D_004F2D80, s->b3)->s;
+            src = &At(nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable, s->b3)->s;
             break;
         }
         if (src) {
             if (mode == 0 || mode == 2) {
-                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 0), D_0049F720, src);
+                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 0), nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime, src);
             } else {
                 Src_001CEA90 t;
                 Plc p = Ident();
                 t.a = p.rot;
                 t.b = p.pos;
                 t.c = 0x13;
-                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 0), D_0049F720, &t);
+                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 0), nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime, &t);
             }
             if (mode == 1 || mode == 2) {
                 Src_001CEA90* s1p = src + 1;
-                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 1), D_0049F720, s1p);
+                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 1), nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime, s1p);
             } else {
                 Src_001CEA90 t;
                 Plc p = Ident();
                 t.a = p.rot;
                 t.b = p.pos;
                 t.c = 0x14;
-                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 1), D_0049F720, &t);
+                cIkTargetWithSplinedTransition_TransitionToNewTarget(cArray_FixedSize_cIkTargetWithSplinedTransition_2_opIndex(aim, 1), nHumanIk_cDrawAndHolsterWeapon_ActionManager_kTransitionTime, &t);
             }
         }
         s->active = 0;
@@ -3902,20 +3902,20 @@ public:
 };
 
 #if 0 /* merge_units */
-extern cBoneIk UpperBodyNodeTable[];
+extern cBoneIk nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable (*(cBoneIk (*)[])&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList (*(cBoneIk (*)[])&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 
 struct cModeInfo { char pad[0x44]; eAnimSource* resultPoseSources; char pad48[8]; };
 #if 0 /* merge_units */
-extern cModeInfo SecondaryStateTable[];
+extern cModeInfo nHumanIk_cHumanIkRoutine_modeList[];
 #endif /* merge_units */
-#define SecondaryStateTable (*(cModeInfo (*)[])&SecondaryStateTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_modeList (*(cModeInfo (*)[])&nHumanIk_cHumanIkRoutine_modeList) /* merge_units */
 
 
-static inline cModeInfo& GetModeInfo(int mode) { return SecondaryStateTable[mode]; }
+static inline cModeInfo& GetModeInfo(int mode) { return nHumanIk_cHumanIkRoutine_modeList[mode]; }
 
 class __wrap_iterator {
 public:
@@ -4038,7 +4038,7 @@ extern "C" void cHumanIkRoutine_CalculateResultPose(cHumanIkRoutine_001D02B0* se
     cArray& boneList = self->skel->GetBoneList();
     Iterator currBone = boneList.Begin();
     Iterator endBone = boneList.End();
-    cBoneIk* currBoneIk = UpperBodyNodeTable;
+    cBoneIk* currBoneIk = nHumanIk_cHumanIkRoutine_boneIkList;
 
     for (; currBone != endBone; ++currBone) {
         cQuaternion_001D02B0 result;
@@ -4067,8 +4067,8 @@ extern "C" void cHumanIkRoutine_CalculateResultPose(cHumanIkRoutine_001D02B0* se
         next_AnimSourceForResultPose_Iterator++;
     }
 }
-#undef UpperBodyNodeTable /* merge_units */
-#undef SecondaryStateTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_modeList /* merge_units */
 #undef std_vector_deleter_cBone_data_void /* merge_units */
 static inline void merge_flush_func_001D02B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4143,9 +4143,9 @@ typedef struct Obj1D0780 {
 } Obj1D0780;
 
 #if 0 /* merge_units */
-extern Slot_001D0780 UpperBodyNodeTable[];
+extern Slot_001D0780 nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable (*(Slot_001D0780 (*)[])&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList (*(Slot_001D0780 (*)[])&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 
@@ -4226,7 +4226,7 @@ extern "C" void cHumanIkRoutine_AimHeadIndependently(Obj1D0780* self, const cQua
     if (notId) {
         rot = QNlerpA(0.5f, QIdent(), mu_func_001D0780::cQuaternion_GetConjugate(&self->q250));
     }
-    s = &UpperBodyNodeTable[idx];
+    s = &nHumanIk_cHumanIkRoutine_boneIkList[idx];
     o = s->other;
     if (t != 0.0f) {
         a = qa;
@@ -4249,7 +4249,7 @@ extern "C" void cHumanIkRoutine_AimHeadIndependently(Obj1D0780* self, const cQua
         { cQuaternion_001D0780* d = s->cur; cQuaternion_001D0780* p = s->base; d[0] = p[0]; d[1] = p[1]; d[2] = p[2]; }
     }
 }
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 static inline void merge_flush_func_001D0780(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001D0780 */
@@ -4301,9 +4301,9 @@ struct Slot_001D0CF0 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern Slot_001D0CF0 UpperBodyNodeTable[];
+extern Slot_001D0CF0 nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable (*(Slot_001D0CF0 (*)[])&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList (*(Slot_001D0CF0 (*)[])&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 
@@ -4333,7 +4333,7 @@ static inline void QMul_001D0CF0(V4_001D0CF0* o, const V4_001D0CF0* b, const V4_
 }
 extern "C" int cHumanIkRoutine_OrientFoot_AfterPositionLeg(void* self, const V4_001D0CF0* q, int idx, int flag)
 {
-    Slot_001D0CF0* s = &UpperBodyNodeTable[idx];
+    Slot_001D0CF0* s = &nHumanIk_cHumanIkRoutine_boneIkList[idx];
     Src_001D0CF0* src = s->src;
     if (flag) {
         V4_001D0CF0 a, d, r2, c, r;
@@ -4347,7 +4347,7 @@ extern "C" int cHumanIkRoutine_OrientFoot_AfterPositionLeg(void* self, const V4_
         Cp(&s->fD0, &s->bone->rot);
     }
 }
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 #undef nIk_OneBoneDirectionalIK /* merge_units */
 static inline void merge_flush_func_001D0CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -4998,7 +4998,7 @@ struct cHumanIkRoutine {
 };
 }
 
-extern char UpperBodyNodeTable[];
+extern char nHumanIk_cHumanIkRoutine_boneIkList[];
 
 #if 0 /* merge_units */
 extern "C" void nIk_TwoLimbIK(cQuaternion_001D1140& a, cQuaternion_001D1140& b, const cVector& c, const cVector& d, const cQuaternion_001D1140& e,
@@ -5017,7 +5017,7 @@ extern "C" void cBoneIk_LimbPose_CalculateSkelSpaceInfo(cBoneIk_001D1140* self);
 
 extern "C" void cHumanIkRoutine_PositionLeg(nHumanIk::cHumanIkRoutine* self, const cVector& desiredToePos_SkelSpace, unsigned int toeIndex, bool performIk)
 {
-    cBoneIk_001D1140* toeIk = &((cBoneIk_001D1140*)UpperBodyNodeTable)[toeIndex];
+    cBoneIk_001D1140* toeIk = &((cBoneIk_001D1140*)nHumanIk_cHumanIkRoutine_boneIkList)[toeIndex];
     cBoneIk_001D1140* ankleIk = toeIk->parent;
     cBoneIk_001D1140* kneeIk = ankleIk->parent;
     cBoneIk_001D1140* sideHipIk = kneeIk->parent;
@@ -5660,17 +5660,17 @@ struct V_001D2880 {
 struct M3 { V_001D2880 r[3]; };
 struct Slot_001D2880 { char pad[0x80]; M3 saved; char pad2[0x20]; M3 out; };
 #if 0 /* merge_units */
-extern "C" Slot_001D2880 UpperBodyNodeTable[];
+extern "C" Slot_001D2880 nHumanIk_cHumanIkRoutine_boneIkList[];
 #endif /* merge_units */
-#define UpperBodyNodeTable (*(Slot_001D2880 (*)[])&UpperBodyNodeTable) /* merge_units */
+#define nHumanIk_cHumanIkRoutine_boneIkList (*(Slot_001D2880 (*)[])&nHumanIk_cHumanIkRoutine_boneIkList) /* merge_units */
 
 
 #pragma opt_propagation off
 extern "C" void cHumanIkRoutine_UpdateHipBeforeDoingLegIk(void* self, int idx)
 {
-    Slot_001D2880* s = &UpperBodyNodeTable[idx]; const M3* o = &s->saved; M3* d = &s->out; *d = *o;
+    Slot_001D2880* s = &nHumanIk_cHumanIkRoutine_boneIkList[idx]; const M3* o = &s->saved; M3* d = &s->out; *d = *o;
 }
-#undef UpperBodyNodeTable /* merge_units */
+#undef nHumanIk_cHumanIkRoutine_boneIkList /* merge_units */
 static inline void merge_flush_func_001D2880(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001D2880 */

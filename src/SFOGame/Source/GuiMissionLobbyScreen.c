@@ -607,10 +607,10 @@ extern char D_004B9C98[];
 extern char* D_00533000;
 extern unsigned char D_00532FF0;
 extern int D_00532FF8;
-extern int D_005721A8;
+extern int cDME_m_nConnectionIndex;
 extern char g_GameState;
 extern char g_PrevGameState;
-extern char g_Game[];
+extern char gGameSystem[];
 extern char g_LevelDirName[];
 extern int g_OnlineMissionTable[];
 extern char* D_0048C160[];
@@ -785,7 +785,7 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
         void* ls;
         if (n < 1 || n > 4) n = 4;
         D_004FFC04->f254 = n;
-        Game_ClearOtherAgentsB70(g_Game);
+        Game_ClearOtherAgentsB70(gGameSystem);
         GetMachine();
         cMachine_InitDME();
         lobby->f2560 = lobby->f255C;
@@ -812,10 +812,10 @@ extern "C" void GuiMenuScreen_JoinGame(O5B0* o, Info5B0* info, int arg2) {
                 msg = nGlobalization_GetString_charP(timeout ? D_004B9C98 : D_00533000);
                 cGameFrontEnd_PushMessageBox(D_004FFC04, 2, std_basic_string_char_char_traits_char_c_str(&a4), msg, 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 if (timeout) {
-                    int s = D_005721A8;
-                    D_005721A8 = 0;
+                    int s = cDME_m_nConnectionIndex;
+                    cDME_m_nConnectionIndex = 0;
                     Net_CleanupGame();
-                    if (s) D_005721A8 = s;
+                    if (s) cDME_m_nConnectionIndex = s;
                 } else {
                     Net_CleanupGame();
                 }
@@ -1037,7 +1037,7 @@ extern "C" {
 extern char D_004B9C28[];
 static char* D_004928E0 = D_004B9C28;
 extern char D_004A7520[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern unsigned char D_00532FF0;
 extern int D_00532FF8;
 extern int D_00533000;
@@ -1085,7 +1085,7 @@ void GuiMissionLobbyScreen_onWake(O_0033F110* o)
     o->b78 = 1;
     w = Cast(GuiWidget_FindChild_charP(o, D_004928E0), D_004A7520);
     if (w)
-        GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
+        GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
     D_00532FF0 = 0;
     D_00532FF8 = 0;
     D_00533000 = 0;
@@ -1180,14 +1180,14 @@ static inline void merge_flush_func_0033F250(void) {} /* merge_units */
 
 #include "loose03_types.h"
 
-extern char D_004DE8A0[];       /* L3GuiMenuScreen vtable */
+extern char GuiMissionLobbyScreen_vtable[];       /* L3GuiMenuScreen vtable */
 extern int GuiLobbyScreen_ctor(L3GuiMenuScreen*);
 extern int SFOLobbyList_ctor(Member44FA00*);
 
 /* L3GuiMenuScreen constructor. */
 L3GuiMenuScreen* GuiMissionLobbyScreen_ctor(L3GuiMenuScreen* self) {
     GuiLobbyScreen_ctor(self);
-    self->base.vtable = D_004DE8A0;
+    self->base.vtable = GuiMissionLobbyScreen_vtable;
     SFOLobbyList_ctor(&self->unkAC);
     SFOLobbyList_ctor(&self->unkC8);
     SFOLobbyList_ctor(&self->unkE4);

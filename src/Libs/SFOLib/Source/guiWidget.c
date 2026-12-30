@@ -451,7 +451,7 @@ GuiFocusManager* Gui_Canvas(void);
 void GuiCanvas_SetFocus(GuiFocusManager* manager, TraversalWidget* selected);
 void GuiWidget_CheckSleepStatus(TraversalWidget* self);
 void GuiWidget_RenderFrame(TraversalWidget* self, const Vec4* color);
-unsigned int D_004BF3C0[1] = { 0x0 };
+unsigned int kFocusFrameColor[1] = { 0x0 };
 }
 
 static inline unsigned char notify_parent(TraversalWidget* receiver, TraversalWidget* sender,
@@ -555,7 +555,7 @@ extern "C" void GuiWidget_onRender(TraversalWidget* self)
         cLListIterator_GuiWidgetPtr_ctor_listR(&end, &rawEnd);
     }
     if ((self->flags & 0x100) && Gui_Canvas()->selected == self)
-        GuiWidget_RenderFrame(self, &(*(Vec4*)D_004BF3C0));
+        GuiWidget_RenderFrame(self, &(*(Vec4*)kFocusFrameColor));
 }
 static inline void merge_flush_func_0041E130(void) {} /* merge_units */
 #pragma pop /* merge_units */

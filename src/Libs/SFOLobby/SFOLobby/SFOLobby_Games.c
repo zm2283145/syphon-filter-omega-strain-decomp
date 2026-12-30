@@ -114,7 +114,7 @@ static inline void merge_flush_func_0044E1A0(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int SFOLobby_IgnoreCallbacks();
-extern SFOLobby * D_00585E60;
+extern SFOLobby * SFOLobby_g_ThisLobby;
 
 typedef struct SCc21 { char c[21]; } SCc21;
 typedef struct SCi39 { int c[39]; } SCi39;
@@ -131,8 +131,8 @@ void SFOLobby_Callback_JoinGame(int d0, int d1, int d2, signed char *arg3) {
     if (SFOLobby_IgnoreCallbacks() == 0) {
         var_a0 = 0x15;
         var_a2 = arg3;
-        D_00585E60->gotReply210 = 1;
-        temp_a3 = (signed char *)D_00585E60->reply1C30;
+        SFOLobby_g_ThisLobby->gotReply210 = 1;
+        temp_a3 = (signed char *)SFOLobby_g_ThisLobby->reply1C30;
         var_a1 = temp_a3;
         *(SCc21 *)(temp_a3) = *(SCc21 *)(arg3);
         var_a2_2 = arg3 + 0x20;
@@ -240,7 +240,7 @@ typedef struct LobbyGame {
 
 extern void* SFOLobbyList_GetSlot(LobbyArray*, int);
 extern LobbyAccountEntry* SFOLobby_FindAgentData(SFOLobby*, int);
-extern int D_005721A8;
+extern int cDME_m_nConnectionIndex;
 extern int D_00584520;
 void SFOLobby_Callback_JoinGame(); /* gsynth: address taken */
 
@@ -373,7 +373,7 @@ int SFOLobby_JoinGame(SFOLobby* s, int id) {
         return 0;
     }
     Net_StartSessionSingleTry(s->reply1C30 + 0x20);
-    D_00584520 = D_005721A8;
+    D_00584520 = cDME_m_nConnectionIndex;
     SFOMGCL_Set_MediusWorldID(req.id);
     s->state = 10;
     SFOLobby_SetError(s, 0, D_004C0F00, 0x248);
@@ -454,7 +454,7 @@ int SFOLobby_CreateGame(char* self, int a1, int a2, int a3)
     F_(self, 0x26A0, char) = 0;
     D_00494180 = a2;
     cDME_ConnectToGame(0);
-    D_00584520 = D_005721A8;
+    D_00584520 = cDME_m_nConnectionIndex;
     sprintf(buf, D_004C0F20, self + 0x243D, a2, a1, a3, F_(self, 0x2480, int));
     if (!SFOMGCL_CreateGameOnSelf(buf, (char*)&D_00585E70, D_004C0F30, F_(self, 0x1EA8, int), a2, 1, a1, 0, 0, 0, 0, 0, 2)) {
         SFOLobby_SetError(self, REGION_KSEL(REGION_SEL(0x32, 0x33), 0x33), D_004C0F00, 0x152);

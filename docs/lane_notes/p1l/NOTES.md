@@ -145,7 +145,7 @@ hash-exact 1.0: cMan_ManDMA, cInterfaceModel_ActuallyDraw, cParticleSpline_NextF
 - Retail = proto 0x237E60 (DWARF + line table) with a few changes: cHuman fields +4 (weapon 0x3524, inventory 0x3528,
   armor 0x339C/0x33A0), cSndFx layout (+384 int, +388 short, +390 byte), first sound is EffectMsg_WrapRequest (+flag 1)
   instead of cPlaySoundMsg, the ammo branch keeps `taken` (no RemoveAmmo/AddAmmo else-branch), goggles check after AddWeapon,
-  cWeapon_EqualizeDualWieldAmmo at the end, multiplayer message with NetGetMyClientIndex(&idx, D_005721A8).
+  cWeapon_EqualizeDualWieldAmmo at the end, multiplayer message with NetGetMyClientIndex(&idx, cDME_m_nConnectionIndex).
 - Reused from the matched siblings in src/SFOGame/Source/pickup_menu.c (PrevWeapon/Next/Prev): the stack cSndFx
   construction + EffectMsg block, and pickup_menu_2.c (Draw): Handle_Get (safe-pointer movz pattern), Item/Slot/Owner layouts.
 - Levers so far: human->GetPosition() as a REAL virtual call (46 dummy virtuals before it; MW vtable has an 8-byte
@@ -163,13 +163,13 @@ hash-exact 1.0: cMan_ManDMA, cInterfaceModel_ActuallyDraw, cParticleSpline_NextF
   armor stores through one temp (chained `a = b = x` stores right-to-left); message ctors with arguments
   (InvMsgCtor(id, ammo, human), NetMsgCtor(pack, idx)) as inlines so their argument loads precede the cMessage ctor call.
 - Remaining ~94: mostly the weapon(s1)/entry(s3) colour swap (it also moves initialArmor, the kind-5 id and the
-  multiplayer idx/pack registers), spill-slot order (db must be a temp), the D_005721A8 load placement, one
+  multiplayer idx/pack registers), spill-slot order (db must be a temp), the cDME_m_nConnectionIndex load placement, one
   `taken = entry->id` delay-slot fill.
 - 94 -> 27 (15:50): (a) declaration order is the s-register lever: entry and slot declared BEFORE inv at the top
   (`finished, db, entry, packHasWeapon, slot, inv` / then `isHolsterWpn, sameWpn, pb, pa, hasLeftWpn`) fixes the
   weapon s1 / slot s2 / entry s3 colouring (700-order random grid); (b) `packHasWeapon = sameWpn = false;`,
   `entry->id > -1` / `curWpn > -1` (slti/bnez, not bltz); (c) the multiplayer client index as an inline argument
-  `GetIdx(D_005721A8)` (`g_IsMultiplayer ? MyIdx(net) : 0`) so D_005721A8 is loaded before the test;
+  `GetIdx(cDME_m_nConnectionIndex)` (`cDME_m_bIsMultiplayer ? MyIdx(net) : 0`) so cDME_m_nConnectionIndex is loaded before the test;
   (d) `taken = entry->id;` BEFORE `wpnName = GetString(dbEntry->name);` (fills the call delay slot like retail).
 - Last 27: 6 = the cSafePtr(NULL) temp is loaded through a kept pointer in retail (`addiu a3,sp,0xA88 ... lw v0,0(a3)`),
   ours folds the address; 21 = spill-slot order. FINDING: MW assigns spill slots of named locals in DECLARATION order

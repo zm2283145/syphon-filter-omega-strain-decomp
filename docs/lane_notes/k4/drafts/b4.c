@@ -113,7 +113,7 @@ class cWeaponSlotIkTargetTable;
 extern "C" {
 cWeaponSlotIkTargetTable* cDrawAndHolsterWeapon_ActionManager_cWeaponSlotIkTargetTable_PushBack_WithIndexCheck(cWeaponSlotIkTargetTable* self, int index, const cIkTarget_LeftRight& target);
 void cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(cWeaponSlotIkTargetTable* self, const cIkTarget_LeftRight& target);
-extern cWeaponSlotIkTargetTable* D_004F2D80;
+extern cWeaponSlotIkTargetTable* nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable;
 }
 
 #define PI 3.1415927f
@@ -126,7 +126,7 @@ extern cWeaponSlotIkTargetTable* D_004F2D80;
 extern "C" void cDrawAndHolsterWeapon_ActionManager_InitWeaponSlotIkTargetTable(void)
 {
     cArray_FixedCapacity_cIkTarget_LeftRight_6_PushBackActual(
-        PB(PB(PB(PB(PB(D_004F2D80,
+        PB(PB(PB(PB(PB(nHumanIk_cDrawAndHolsterWeapon_ActionManager_mWeaponSlotIkTargetTable,
             0, cIkTarget_LeftRight(ET(0.0f, -H, 0.0f, -0.5f, 0.0f, 0.0f, 1), ET(0.0f, H, 0.0f, 0.5f, 0.0f, 0.0f, 3))),
             1, cIkTarget_LeftRight(ET(0.0f, -H, 0.0f, -0.5f, 0.0f, 0.0f, 1), ET(0.0f, H, 0.0f, 0.5f, 0.0f, 0.0f, 3))),
             2, cIkTarget_LeftRight(ET(0.0f, -H, -H3, 0.5f, -1.0f, 1.5f, 5), ET(0.0f, H, H3, 0.5f, -1.0f, 1.5f, 5))),

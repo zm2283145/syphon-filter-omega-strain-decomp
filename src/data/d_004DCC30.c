@@ -29,7 +29,7 @@ extern void cAIWaypointReachedMsg_dtor();
 extern void cAIWaypointReachedMsg_getSOBJClassId();
 extern void cAIWaypointReachedMsg_v01();
 
-void *D_004DCC30[8] = {
+void *nMSGGAME_cAIUnconsciousMsg_vtable[8] = {
     0, 0, &cAIUnconsciousMsg_dtor, &cAIUnconsciousMsg_Clone,
     &cAIUnconsciousMsg_Pack, &cAIUnconsciousMsg_v03, 0, 0,
 };
@@ -39,27 +39,27 @@ void *D_004DCC50[8] = {
     &cAIDisguiseTakenMsg_v02, &cAIDisguiseTakenMsg_v03, 0, 0,
 };
 
-void *D_004DCC70[8] = {
+void *nMSGGAME_cAIBodyMovedMsg_vtable[8] = {
     0, 0, &cAIBodyMovedMsg_dtor, &cAIBodyMovedMsg_v01,
     &cAIBodyMovedMsg_Pack, &cAIBodyMovedMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DCC90[8] = {
+void *nMSGGAME_cAINewAwarenessMsg_vtable[8] = {
     0, 0, &cAINewAwarenessMsg_dtor, &cAINewAwarenessMsg_v01,
     &cAINewAwarenessMsg_Pack, &cAINewAwarenessMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DCCB0[8] = {
+void *nMSGGAME_cAIDestinationReachedMsg_vtable[8] = {
     0, 0, &cAIDestinationReachedMsg_dtor, &cAIDestinationReachedMsg_v01,
     &cAIDestinationReachedMsg_Pack, &cAIDestinationReachedMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DCCD0[8] = {
+void *nMSGGAME_cAIWaypointReachedMsg_vtable[8] = {
     0, 0, &cAIWaypointReachedMsg_dtor, &cAIWaypointReachedMsg_v01,
     &cAIWaypointReachedMsg_Pack, &cAIWaypointReachedMsg_getSOBJClassId, 0, 0,
 };
 
-void *D_004DCCF0[8] = {
+void *nMSGGAME_cAIDeadMsg_vtable[8] = {
     0, 0, &cAIDeadMsg_dtor, &cAIDeadMsg_v01,
     &cAIDeadMsg_Pack, &cAIDeadMsg_getSOBJClassId, 0, 0,
 };

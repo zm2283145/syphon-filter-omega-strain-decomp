@@ -6,13 +6,13 @@
 
 /* merge_units: begin func_002ED570 */
 #include "types.h"
-extern int D_0048C458;
+extern int DmeInitialized;
 extern int D_0058C138[];
 extern int D_0058C0B8[];
 extern int D_0058C0F8[];
 int NetIRegisterRemoteObjectCallback(unsigned int i, int b, int c, int d)
 {
-    if (!D_0048C458) return 0x11;
+    if (!DmeInitialized) return 0x11;
     if (i >= 16) return 0x17;
     D_0058C0B8[i] = b;
     D_0058C0F8[i] = c;

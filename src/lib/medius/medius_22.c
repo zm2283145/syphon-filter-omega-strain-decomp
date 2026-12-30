@@ -36,8 +36,8 @@ extern short D_004908EE;
 extern char D_005297F0[];
 extern char D_005297E0[];
 unsigned int D_00490900[1] = { 0x0 };
-extern unsigned short D_004908F0;
-extern int D_004908F4;
+extern unsigned short gnConnectionArraySize;
+extern int gapConnections;
 extern unsigned char D_004908EC;
 extern int rt_mutex_create(char *);
 extern int rt_comm_startup(void);
@@ -51,8 +51,8 @@ int rt_msg_client_startup(int a)
         (*(unsigned char*)D_00490900) = 1;
         r = rt_msg_client_map_comm_error(rt_comm_startup());
         if (r) return r;
-        D_004908F4 = 0;
-        D_004908F0 = 0;
+        gapConnections = 0;
+        gnConnectionArraySize = 0;
         memset(D_005297E0, 0, 0xC);
         KM_Initialize(0, a);
         D_004908EC = 1;
@@ -455,12 +455,12 @@ int rt_msg_client_get_interface_data(unsigned short a, void *b)
 
 /* merge_units: begin func_002FC7A0 */
 #if 0 /* merge_units */
-extern int *D_004908F4;
+extern int *gapConnections;
 #endif /* merge_units */
-#define D_004908F4 (*(int **)&D_004908F4) /* merge_units */
+#define gapConnections (*(int **)&gapConnections) /* merge_units */
 
-extern int D_004908F8;
-extern int D_004908FC;
+extern int gpScratchBuffer;
+extern int gScratchBufferSize;
 #if 0 /* merge_units */
 extern unsigned char D_005297E0;
 #endif /* merge_units */
@@ -485,8 +485,8 @@ int rt_msg_client_ishutdown(void)
     if (D_004908EE <= 0) return 5;
     if (D_004908EC != 1) return 5;
     if (D_004908EE == 1) {
-        for (; i < D_004908F0; i++) {
-            if (D_004908F4[i]) {
+        for (; i < gnConnectionArraySize; i++) {
+            if (gapConnections[i]) {
                 if (rt_msg_client_is_valid_connection_id(i) == 1) rt_msg_client_idisconnect(i);
                 else rt_msg_client_free_connection_index(i);
             }
@@ -494,12 +494,12 @@ int rt_msg_client_ishutdown(void)
         if (D_005297E0 == 1) rt_msg_client_iecho_shutdown();
         r = rt_msg_client_map_comm_error(rt_comm_shutdown());
         if (r) return r;
-        if (D_004908F4) rt_memory_free(&D_004908F4);
-        D_004908F4 = 0;
-        D_004908F0 = 0;
-        if (D_004908F8) {
-            rt_memory_free(&D_004908F8);
-            D_004908FC = 0;
+        if (gapConnections) rt_memory_free(&gapConnections);
+        gapConnections = 0;
+        gnConnectionArraySize = 0;
+        if (gpScratchBuffer) {
+            rt_memory_free(&gpScratchBuffer);
+            gScratchBufferSize = 0;
         }
         KM_Cleanup(0);
         D_004908EC = 0;
@@ -507,7 +507,7 @@ int rt_msg_client_ishutdown(void)
     D_004908EE--;
     return 0;
 }
-#undef D_004908F4 /* merge_units */
+#undef gapConnections /* merge_units */
 #undef D_005297E0 /* merge_units */
 #undef rt_msg_client_iecho_shutdown /* merge_units */
 /* merge_units: end func_002FC7A0 */

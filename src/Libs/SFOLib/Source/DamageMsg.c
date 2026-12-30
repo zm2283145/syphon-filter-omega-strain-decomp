@@ -66,7 +66,7 @@ static inline void merge_flush_func_00407EC0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
 extern "C" char D_004DFD80[];
-extern "C" char D_004E08A0[];
+extern "C" char nMSGLIB_cDamageMsg_vtable[];
 /* Clones a damage message. */
 MSG_CLONE_BEGIN(cDamageMsg_Clone, 0x30, "DamageMsg.hh", 0x20)
     p->vt = D_004DFD80;
@@ -78,7 +78,7 @@ MSG_CLONE_BEGIN(cDamageMsg_Clone, 0x30, "DamageMsg.hh", 0x20)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004E08A0;
+    p->vt = nMSGLIB_cDamageMsg_vtable;
     F(int, 0x24) = S(int, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(char, 0x2C) = S(char, 0x2C);
@@ -98,8 +98,8 @@ static inline void merge_flush_func_00407F40(void) {} /* merge_units */
 
 #include "loose04_types.h"
 
-extern int D_00571700;
-extern int D_00571708;
+extern int nMSGLIB_cDamageMsg_SOBJ_classId;
+extern int nMSGLIB_cDamageMsg_SOBJClassId;
 extern int cGOBJ_SOBJ_toInt(int who);
 extern int* cMessage_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int baseType);
@@ -130,17 +130,17 @@ int Script_cDamageMsg_Damage(cDamageMsg** msg) {
 /* Script class init: declares cMessage as the parent class. */
 void cDamageMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
-    cScriptBase_declareParent(D_00571708, *base);
+    cScriptBase_declareParent(nMSGLIB_cDamageMsg_SOBJClassId, *base);
 }
 
 /* Returns the address of the cDamageMsg script class id. */
 int cDamageMsg_SOBJ_getClassId(void) {
-    return (int)&D_00571700;
+    return (int)&nMSGLIB_cDamageMsg_SOBJ_classId;
 }
 
 /* Returns the cDamageMsg script class id. */
 int cDamageMsg_getSOBJClassId(void) {
-    return D_00571700;
+    return nMSGLIB_cDamageMsg_SOBJ_classId;
 }
 static inline void merge_flush_func_00408060(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -153,7 +153,7 @@ extern int cMessage_RegisterFields(void* desc);
 
 extern int NetMessageField(void* desc, void* field, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_005716F8;
+extern int nMSGLIB_cDamageMsg_m_uiMsgID;
 extern int cDamageMsg_DamageCallback(int, int, int, void*);
 /* Registers the damage net message fields and its receive callback. */
 unsigned char cDamageMsg_InitNet(void* reg)
@@ -166,7 +166,7 @@ unsigned char cDamageMsg_InitNet(void* reg)
         && NetMessageField(&L.file, &L.f10, 2, 1) == 0
         && NetMessageField(&L.file, &L.f14, 2, 1) == 0
         && NetMessageField(&L.file, &L.f12, 2, 1) == 0
-        && NetRegisterMessage(&D_005716F8, 2, cDamageMsg_DamageCallback) == 0)
+        && NetRegisterMessage(&nMSGLIB_cDamageMsg_m_uiMsgID, 2, cDamageMsg_DamageCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -185,8 +185,8 @@ struct Obj4081E0 { VPAD32(a) VPAD16(b) VPAD8(c) VPAD4(d) VPAD2(e) virtual void H
 typedef struct Pk4081E0 { int kind; int id; unsigned char b8; char p9[3]; int fC; short h10; short h12; unsigned short h14; } Pk4081E0;
 typedef struct Evt4081E0 { void* vt; char p4[0x20]; int amt; Tgt4081E0* tgt; signed char b2C; signed char b2D; char p2E[6]; int tid; } Evt4081E0;
 extern "C" {
-extern unsigned char D_005721D0;
-extern char g_MsgLibDamageRequestKey[], D_004E08A0[];
+extern unsigned char cDME_m_bNetSync;
+extern char nMSGLIB_cDamageMsg_m_Name[], nMSGLIB_cDamageMsg_vtable[];
 extern void cMessage_ctor_cMessageNameR(Evt4081E0* e, void* type);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 Obj4081E0** cNetObj_GetNetSystem(int);
@@ -199,7 +199,7 @@ void* cMessage_dtor(void*, short);
 extern "C" int cDamageMsg_DamageCallback(int a0, int a1, int a2, void* packet) {
     Pk4081E0* arg = (Pk4081E0*)packet;
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt4081E0 e;
         int k[1];
         Obj4081E0** look;
@@ -207,8 +207,8 @@ extern "C" int cDamageMsg_DamageCallback(int a0, int a1, int a2, void* packet) {
 Tgt4081E0** pt;
 Pk4081E0* a = arg;
 Obj4081E0* o;
-        cMessage_ctor_cMessageNameR(p, g_MsgLibDamageRequestKey);
-        e.vt = D_004E08A0;
+        cMessage_ctor_cMessageNameR(p, nMSGLIB_cDamageMsg_m_Name);
+        e.vt = nMSGLIB_cDamageMsg_vtable;
         e.tid = a->fC;
         p->tgt = (Tgt4081E0*)nGobjManager_LookupGOBJ_cObjectIdR((int*)((char*)&e + 0x34));
         p->b2D = a->h10;
@@ -227,7 +227,7 @@ Obj4081E0* o;
                 } else o->Hit((float)e.amt, *pt, e.b2D, e.b2C, 0, 1, 0);
             }
         }
-        e.vt = D_004E08A0;
+        e.vt = nMSGLIB_cDamageMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x18;
@@ -244,7 +244,7 @@ static inline void merge_flush_func_004081E0(void) {} /* merge_units */
 #define PACK_BODY(e, b) MP_U(b, 8) = MP_U(e, 0x2E); MP_I(b, 0xC) = MP_I(MP_P(e, 0x28), 0xC); MP_H(b, 0x10) = MP_U(e, 0x2D); MP_H(b, 0x14) = MP_I(e, 0x24); MP_H(b, 0x12) = MP_U(e, 0x2C);
 
 /* Serializes a damage message into the network buffer. */
-DEFINE_MESSAGE_PACK(cDamageMsg_Pack, 0x18, D_005716F8, PACK_BODY)
+DEFINE_MESSAGE_PACK(cDamageMsg_Pack, 0x18, nMSGLIB_cDamageMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_004083D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004083D0 */

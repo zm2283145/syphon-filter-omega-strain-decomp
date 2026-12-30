@@ -141,7 +141,7 @@ void topThread(RingDE60 *r)
 /* SDK helper-thread start: semaphore + thread creation */
 typedef struct ThreadParamDF38 { int status; void (*func)(void *); void *stack; int stack_size; void *gp_reg; int initial_priority; int current_priority; unsigned int attr; unsigned int option; int waitType; int waitId; int wakeupCount; } ThreadParamDF38;
 typedef struct SemaParamDF38 { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } SemaParamDF38;
-extern int D_00486198;
+extern int topId;
 extern int D_004E2408[2];
 extern char D_004E2000[];
 extern char D_004E9B70[];
@@ -166,7 +166,7 @@ int InitThread(void)
 {
     ThreadParamDF38 tp;
     SemaParamDF38 sp;
-    if (D_00486198 > 0) return -1;
+    if (topId > 0) return -1;
     sp.init_count = 0;
     sp.max_count = 0xFF;
     D_004E2400 = CreateSema(&sp);
@@ -176,16 +176,16 @@ int InitThread(void)
     tp.stack_size = 0x400;
     tp.gp_reg = D_004E9B70;
     tp.initial_priority = 0;
-    D_00486198 = CreateThread(&tp);
-    if (D_00486198 < 0) {
+    topId = CreateThread(&tp);
+    if (topId < 0) {
         DeleteSema(D_004E2400);
         return -1;
     }
     D_004E2408[0] = 0;
     D_004E2408[1] = 0;
-    StartThread(D_00486198, D_004E2408);
+    StartThread(topId, D_004E2408);
     ChangeThreadPriority(GetThreadId(), 1);
-    return D_00486198;
+    return topId;
 }
 #undef topThread /* merge_units */
 #undef CreateSema /* merge_units */
@@ -211,7 +211,7 @@ int iWakeupThread(int tid)
     __asm__ volatile("li $3, -0x2F\n\tsyscall" : "=r"(v0) : : "$3");
     t = v0;
     if (t != tid) return _iWakeupThread(tid);
-    if (t >= 0x100 || D_00486198 == 0) return -1;
+    if (t >= 0x100 || topId == 0) return -1;
     i = D_004E2408.x4 & 0x1FF;
     D_004E2408.x4 = i + 1;
     D_004E2408.e[i].a = 0;
@@ -234,7 +234,7 @@ extern QE0A8 D_004E2408;
 int iRotateThreadReadyQueue(unsigned int c)
 {
     int i;
-    if (c >= 0x80 || D_00486198 == 0) return -1;
+    if (c >= 0x80 || topId == 0) return -1;
     i = D_004E2408.x4 & 0x1FF;
     D_004E2408.x4 = i + 1;
     D_004E2408.e[i].a = 1;
@@ -264,7 +264,7 @@ int iSuspendThread_2(int tid)
     __asm__ volatile("li $3, -0x2F\n\tsyscall" : "=r"(v0) : : "$3");
     t = v0;
     if (t != tid) return _iSuspendThread(tid);
-    if (t >= 0x100 || D_00486198 == 0) return -1;
+    if (t >= 0x100 || topId == 0) return -1;
     i = D_004E2408.x4 & 0x1FF;
     D_004E2408.x4 = i + 1;
     D_004E2408.e[i].a = 2;

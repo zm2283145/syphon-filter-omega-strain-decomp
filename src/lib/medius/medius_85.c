@@ -255,8 +255,8 @@ typedef struct Info {
     char x04[0x10];
     int x14;
 } Info;
-extern unsigned short D_0058C0B0;
-extern int D_0048C460;
+extern unsigned short gUdpBindPort;
+extern int gUPnPMaxMallocCeiling;
 extern char D_004B34A0[];
 
 #if 0 /* merge_units */
@@ -336,7 +336,7 @@ int NetStreamMediaEnableOnConnection(int slot, int unused, Cfg *cfg)
     obj->ready = 0;
     memset(&obj->prm, 0, sizeof(Prm));
     obj->prm.x28 = obj->cfg.x0C;
-    obj->prm.port = D_0058C0B0;
+    obj->prm.port = gUdpBindPort;
     obj->prm.x04 = obj->cfg.x14;
     obj->prm.x10 = obj->cfg.x20;
     obj->prm.x08 = obj->cfg.x18;
@@ -345,7 +345,7 @@ int NetStreamMediaEnableOnConnection(int slot, int unused, Cfg *cfg)
     obj->prm.x18 = obj->cfg.x28;
     obj->prm.x1C = obj->cfg.x3C;
     obj->prm.x20 = obj->cfg.x40;
-    obj->prm.x2C = D_0048C460;
+    obj->prm.x2C = gUPnPMaxMallocCeiling;
     if (cfg->x34 != 0 || cfg->x2C != 0) {
         obj->prm.x30 = NetStreamMediaRecordCallback;
         obj->prm.x34 = NetStreamMediaPlayCallback;

@@ -45,7 +45,7 @@ typedef struct Obj4411F0 {
 
 extern "C" {
 void GuiWidget_ctor(void*);
-extern void* const D_004E11A0[];
+extern void* const GuiWeaponDisplay_vtable[];
 char D_004C03D8[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
@@ -64,7 +64,7 @@ extern "C" Obj4411F0* ConcreteWidgetClassRep_GuiWeaponDisplay_Create(void) {
     }
     if (self) {
         GuiWidget_ctor(self);
-        self->vtable = (void*)D_004E11A0;
+        self->vtable = (void*)GuiWeaponDisplay_vtable;
         self->unk48 = -1;
         self->unk4C = 0;
         self->unk50 = 0;
@@ -102,7 +102,7 @@ struct Obj_441370 {
 };
 
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern int D_004FFC04;
 extern int g_OptionsRecord;
 extern int g_CardSlotId;
@@ -111,10 +111,10 @@ extern unsigned char D_004FFBB8;
 extern int D_pal_004F1C30;
 #endif
 #if 0 /* merge_units */
-extern Net_441370 g_MemCard;
+extern Net_441370 nDevices_mMemCard;
 #endif /* merge_units */
-extern char g_MemCard []; /* merge_units */
-#define g_MemCard (*(Net_441370*)&g_MemCard) /* merge_units */
+extern char nDevices_mMemCard []; /* merge_units */
+#define nDevices_mMemCard (*(Net_441370*)&nDevices_mMemCard) /* merge_units */
 
 
 extern char D_004C0448[]; extern char D_004C0458[]; extern char D_004C0468[];
@@ -143,8 +143,8 @@ static inline int ShowDlg(int mgr, int type, char* t, char* m, void* cb, int x) 
 extern "C" void GuiSaveAgentWidget_Write(void* widget)
 {
     Obj_441370* self = (Obj_441370*)widget;
-    Net_441370* net = &g_MemCard;
-    int agent = cGameSystem_GetAgentData(g_Game, -1);
+    Net_441370* net = &nDevices_mMemCard;
+    int agent = cGameSystem_GetAgentData(gGameSystem, -1);
     if (SaveAgentWidget_SpaceCheck(self)) {
         unsigned char ok;
         int old;
@@ -159,7 +159,7 @@ extern "C" void GuiSaveAgentWidget_Write(void* widget)
 #if REGION_PAL || REGION_KOR
             D_004FFBB8 = 1;
 #endif
-            if (SaveAgentWidget_FindSlotFile(self->f50, (char*)cGameSystem_GetAgentData(g_Game, -1) + 0x8AC, addr))
+            if (SaveAgentWidget_FindSlotFile(self->f50, (char*)cGameSystem_GetAgentData(gGameSystem, -1) + 0x8AC, addr))
                 cMemCard_DeleteFile(net, addr);
             if (self->mode == 0) ok = cAgentData_Create(agent, self->f50, 0);
             else ok = AgentData_Save(agent);
@@ -184,7 +184,7 @@ extern "C" void GuiSaveAgentWidget_Write(void* widget)
         cGameFrontEnd_PopMessageBox(D_004FFC04, old);
     }
 }
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef SaveAgentWidget_SpaceCheck /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_441370(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -209,9 +209,9 @@ struct Obj_4415A0 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern Net_4415A0 g_MemCard;
+extern Net_4415A0 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Net_4415A0*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Net_4415A0*)&nDevices_mMemCard) /* merge_units */
 
 
 extern char D_004C0498[]; extern char D_004C04A8[];
@@ -236,8 +236,8 @@ void GuiSaveAgentWidget_Write(void* widget);
 
 extern "C" void SaveAgentWidget_Prepare(Obj_4415A0* self)
 {
-    Net_4415A0* net = &g_MemCard;
-    if (!g_MemCard.impl->f59F) {
+    Net_4415A0* net = &nDevices_mMemCard;
+    if (!nDevices_mMemCard.impl->f59F) {
         if (!SaveAgentWidget_SpaceCheck()) return;
         if (!self->shown) {
             self->shown = 1;
@@ -251,8 +251,8 @@ extern "C" void SaveAgentWidget_Prepare(Obj_4415A0* self)
         }
     }
     {
-        char* agent = (char*)cGameSystem_GetAgentData(g_Game, -1);
-        bool other = g_MemCard.impl->f5A8 != g_CardSlotId;
+        char* agent = (char*)cGameSystem_GetAgentData(gGameSystem, -1);
+        bool other = nDevices_mMemCard.impl->f5A8 != g_CardSlotId;
         if (self->mode != 4) {
             char* name = 0;
             if (self->mode != 0 && !other) name = (self->mode == 3) ? self->name : agent + 0x8AC;
@@ -264,7 +264,7 @@ extern "C" void SaveAgentWidget_Prepare(Obj_4415A0* self)
         GuiSaveAgentWidget_Write(self);
     }
 }
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef cMemCard_MakeGameDir /* merge_units */
 #undef SaveAgentWidget_SpaceCheck /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_4415A0(void) {} /* merge_units */
@@ -292,9 +292,9 @@ struct Obj_441780 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern Net_441780 g_MemCard;
+extern Net_441780 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Net_441780*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Net_441780*)&nDevices_mMemCard) /* merge_units */
 
 extern char D_004C04B8[]; extern char D_004C04C0[]; extern char D_004C04C8[];
 extern char D_004C04D8[]; 
@@ -346,12 +346,12 @@ struct VObj_441780 {
 
 extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
 {
-    Net_441780* net = &g_MemCard;
+    Net_441780* net = &nDevices_mMemCard;
     int need = 0;
     int have;
     int lim;
     if (self->mode != 4 && !SaveAgentWidget_FindSlotFile(self->f50, 0, 0))
-        need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1));
+        need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(gGameSystem, -1));
     have = cMemCard_GetClustersNeeded(net, need);
     lim = net->impl->f5A4;
     if (!net->impl->f59D || !net->impl->f59E) {
@@ -408,14 +408,14 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
 #else
 extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
 {
-    Net_441780* net = &g_MemCard;
+    Net_441780* net = &nDevices_mMemCard;
     int need = 0;
     int have;
     int lim;
     if (self->mode == 4) {
         if (!cMemCard_FileExists(net, D_004C04B8)) need = 1000;
     } else if (!SaveAgentWidget_FindSlotFile(self->f50, 0, 0)) {
-        need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(g_Game, -1));
+        need = cAgentData_GetNumSavedBytes(cGameSystem_GetAgentData(gGameSystem, -1));
     }
     have = cMemCard_GetClustersNeeded(net, need);
     lim = net->impl->f5A4;
@@ -449,7 +449,7 @@ extern "C" int SaveAgentWidget_SpaceCheck(Obj_441780* self)
     return 1;
 }
 #endif
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef GuiSaveAgentWidget_HandleEvent /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_441780(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -465,9 +465,9 @@ namespace mu_GuiSaveAgentWidget_441960 { extern "C" int SaveAgentWidget_SpaceChe
 typedef struct G441 { char pad[REGION_KSEL(0x59D, 0x5A1)] /* Korean: the card state bytes sit 4 higher */; unsigned char b59d; unsigned char b59e; } G441;
 typedef struct O441 { char pad[0x48]; int f48; } O441;
 #if 0 /* merge_units */
-extern G441* g_MemCard;
+extern G441* nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(G441 **)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(G441 **)&nDevices_mMemCard) /* merge_units */
 
 extern char* nGlobalization_GetString_charP(char*);
 #if 0 /* merge_units */
@@ -500,7 +500,7 @@ static inline int ShowDlgP(int mgr, int type, char* t, char* m, void* cb, int x)
 
 static inline void PrepareP(O441P* self)
 {
-    if (!func_pal_0042F490((struct Net_441780*)&g_MemCard)) {
+    if (!func_pal_0042F490((struct Net_441780*)&nDevices_mMemCard)) {
         if (!SaveAgentWidget_SpaceCheck((struct Obj_441780*)self)) return;
         {
             /* code-shape device: the old handle is read through the O441 view and the new one stored
@@ -512,9 +512,9 @@ static inline void PrepareP(O441P* self)
         return;
     }
     {
-        struct Net_441780* net = (struct Net_441780*)&g_MemCard;
-        char* agent = (char*)cGameSystem_GetAgentData(g_Game, -1);
-        unsigned char other = ((struct Net_441780*)&g_MemCard)->impl->f5A8 != D_pal_004F1C34;
+        struct Net_441780* net = (struct Net_441780*)&nDevices_mMemCard;
+        char* agent = (char*)cGameSystem_GetAgentData(gGameSystem, -1);
+        unsigned char other = ((struct Net_441780*)&nDevices_mMemCard)->impl->f5A8 != D_pal_004F1C34;
         if (self->mode != 4) {
             char* name = 0;
             if (self->mode != 0 && !other) name = (self->mode == 3) ? self->name : agent + 0x8AC;
@@ -529,8 +529,8 @@ static inline void PrepareP(O441P* self)
 }
 
 void GuiSaveAgentWidget_StartChecks(O441* o) {
-    struct Net_441780* net = (struct Net_441780*)&g_MemCard;
-    if (!((struct Net_441780*)&g_MemCard)->impl->f59D) {
+    struct Net_441780* net = (struct Net_441780*)&nDevices_mMemCard;
+    if (!((struct Net_441780*)&nDevices_mMemCard)->impl->f59D) {
         (GuiSaveAgentWidget_HandleEvent)((struct Obj_441A10*)o);
     } else if (!net->impl->f59E) {
         int m = D_004FFC04;
@@ -547,7 +547,7 @@ void GuiSaveAgentWidget_StartChecks(O441* o) {
 #pragma pop
 #else
 void GuiSaveAgentWidget_StartChecks(O441* o) { extern void GuiSaveAgentWidget_HandleEvent(O441*); extern void SaveAgentWidget_Prepare(O441*); /* merge_units */
-    G441* g = g_MemCard;
+    G441* g = nDevices_mMemCard;
     if (!g->b59d) {
         GuiSaveAgentWidget_HandleEvent(o);
     } else if (!g->b59e) {
@@ -561,7 +561,7 @@ void GuiSaveAgentWidget_StartChecks(O441* o) { extern void GuiSaveAgentWidget_Ha
 #endif
 #undef SAVE_AGENT_DIALOG
 #undef SaveAgentWidget_SpaceCheck /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 static inline void merge_flush_GuiSaveAgentWidget_441960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiSaveAgentWidget_441960 */
@@ -589,9 +589,9 @@ struct Obj_441A10 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern Net_441A10 g_MemCard;
+extern Net_441A10 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Net_441A10*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Net_441A10*)&nDevices_mMemCard) /* merge_units */
 
 extern char D_004C04F0[]; extern char D_004C0500[];
 extern char D_004C0510[]; extern char D_004C0520[];
@@ -626,17 +626,17 @@ extern "C" int D_pal_004F1C30;
 extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
 #if REGION_PAL || REGION_KOR
 {
-    Net_441A10* net = &g_MemCard;
+    Net_441A10* net = &nDevices_mMemCard;
     int present;
     int changed;
     self->shown = 0;
-    g_MemCard.cb = (void*)SaveCallback;
+    nDevices_mMemCard.cb = (void*)SaveCallback;
     cMemCard_FullCheck(net);
-    present = g_MemCard.impl->f59D != 0;
+    present = nDevices_mMemCard.impl->f59D != 0;
     if (self->mode == 0)
         D_pal_004F1C30 = net->impl->f5A8;
     else if (self->mode != 4)
-        self->f50 = cGameSystem_GetAgentData(g_Game, -1)[1];
+        self->f50 = cGameSystem_GetAgentData(gGameSystem, -1)[1];
     if (!present) {
         if (self->mode == 2 && !D_004FFBB8) {
             net->cb = 0;
@@ -669,8 +669,8 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
 #endif
         return;
     }
-    changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;
-    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+    changed = nDevices_mMemCard.impl->f5A8 != D_pal_004F1C30;
+    D_pal_004F1C30 = nDevices_mMemCard.impl->f5A8;
     if (changed) {
         D_004FFBB8 = 1;
         self->dlg = ShowDlg(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);
@@ -680,8 +680,8 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
 }
 #else
 {
-    Net_441A10* net = &g_MemCard;
-    if (self->mode != 0 && self->mode != 4) self->f50 = cGameSystem_GetAgentData(g_Game, -1)[1];
+    Net_441A10* net = &nDevices_mMemCard;
+    if (self->mode != 0 && self->mode != 4) self->f50 = cGameSystem_GetAgentData(gGameSystem, -1)[1];
     self->shown = 0;
     net->cb = (void*)SaveCallback;
     cMemCard_FullCheck(net);
@@ -709,7 +709,7 @@ extern "C" void GuiSaveAgentWidget_HandleEvent(Obj_441A10* self)
     GuiSaveAgentWidget_StartChecks(self);
 }
 #endif
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef cMemCard_FullCheck /* merge_units */
 #undef GuiSaveAgentWidget_StartChecks /* merge_units */
@@ -756,8 +756,8 @@ extern void GuiSaveAgentWidget_HandleEvent(Obj00441C20* obj);
 void SaveAgentWidget_Rename(Obj00441C20* obj, int value)
 { extern char* cGameSystem_GetAgentData(void* mgr, int index); extern void GuiSaveAgentWidget_HandleEvent(Obj00441C20* obj); /* merge_units */
     obj->state = 3;
-    Libc_Strcpy(obj->name, cGameSystem_GetAgentData(g_Game, -1) + 0x8AC);
-    AgentData_SetName(cGameSystem_GetAgentData(g_Game, -1), value);
+    Libc_Strcpy(obj->name, cGameSystem_GetAgentData(gGameSystem, -1) + 0x8AC);
+    AgentData_SetName(cGameSystem_GetAgentData(gGameSystem, -1), value);
     GuiSaveAgentWidget_HandleEvent(obj);
 }
 static inline void merge_flush_GuiSaveAgentWidget_441C20(void) {} /* merge_units */
@@ -793,9 +793,9 @@ struct Obj_441CA0 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern Net_441CA0 g_MemCard;
+extern Net_441CA0 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Net_441CA0*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Net_441CA0*)&nDevices_mMemCard) /* merge_units */
 extern char D_004C0530[];
 extern char D_004C0540[]; extern char D_004C0550[]; extern char D_004C0560[];
 #if 0 /* merge_units */
@@ -870,7 +870,7 @@ static inline int Open2(int mgr, int type, char* t, char* key, void* cb, int x) 
 /* PAL: the card-change latches (D_pal_004F1C30 / D_pal_004F1C34), the game directory with the options
  * record as its first file, a "continue without saving" question (MC_CONTNOSAVE) and event 4 (create
  * directory confirmed, see StartChecks). */
-static inline int MakeDirP(void) { return cMemCard_MakeGameDir(&g_MemCard, func_pal_00378880(D_pal_004F1DA4), 0x24) != 0; }
+static inline int MakeDirP(void) { return cMemCard_MakeGameDir(&nDevices_mMemCard, func_pal_00378880(D_pal_004F1DA4), 0x24) != 0; }
 static inline void CancelP(Obj_441CA0* self, char* title)
 {
     if (self->mode == 2)
@@ -882,9 +882,9 @@ static inline void CancelP(Obj_441CA0* self, char* title)
 }
 static inline void SaveP(Obj_441CA0* self)
 {
-    Net_441CA0* net = &g_MemCard;
-    char* agent = cGameSystem_GetAgentData(g_Game, -1);
-    int changed = g_MemCard.impl->f5A8 != D_pal_004F1C34;
+    Net_441CA0* net = &nDevices_mMemCard;
+    char* agent = cGameSystem_GetAgentData(gGameSystem, -1);
+    int changed = nDevices_mMemCard.impl->f5A8 != D_pal_004F1C34;
     if (self->mode != 4) {
         char* name = 0;
         if (self->mode && !changed)
@@ -899,7 +899,7 @@ static inline void SaveP(Obj_441CA0* self)
 }
 extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)
 {
-    Net_441CA0* net = &g_MemCard;
+    Net_441CA0* net = &nDevices_mMemCard;
     char* err = nGlobalization_GetString_charP(D_004C0468);
     char* title = nGlobalization_GetString_charP(D_004C0448);
     unsigned short m = msg;
@@ -930,11 +930,11 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
         if (sub == 3 || sub == 11) {
             cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
             if (!self->mode)
-                cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), self->f50, 1);
+                cAgentData_Create(cGameSystem_GetAgentData(gGameSystem, -1), self->f50, 1);
             if (sub != 11) {
                 if (self->mode == 3 || !self->mode) {
                     D_pal_004F1C34 = -1;
-                    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                    D_pal_004F1C30 = nDevices_mMemCard.impl->f5A8;
                 }
             }
             net->cb = 0;
@@ -988,8 +988,8 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
             if (!net->impl->f59D) {
                 GuiSaveAgentWidget_HandleEvent(self);
             } else {
-                int changed = g_MemCard.impl->f5A8 != D_pal_004F1C30;
-                D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                int changed = nDevices_mMemCard.impl->f5A8 != D_pal_004F1C30;
+                D_pal_004F1C30 = nDevices_mMemCard.impl->f5A8;
                 if (changed) {
                     D_004FFBB8 = 1;
                     self->dlg = Open2(D_004FFC04, 5, D_004C0448, D_004C0520, self, 5);
@@ -1036,7 +1036,7 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
                 made = MakeDirP();
                 if (!made) {
                     old = ((O441*)self)->f48; /* second struct view, as in PrepareP */
-                    D_pal_004F1C30 = g_MemCard.impl->f5A8;
+                    D_pal_004F1C30 = nDevices_mMemCard.impl->f5A8;
                     self->dlg = Open2(D_004FFC04, 2, D_004C0468, D_004C04A8, self, 2);
                     cGameFrontEnd_PopMessageBox(D_004FFC04, old);
                 }
@@ -1052,7 +1052,7 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
 #else
 extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, int sub, void* arg)
 {
-    Net_441CA0* net = &g_MemCard;
+    Net_441CA0* net = &nDevices_mMemCard;
     char* err = nGlobalization_GetString_charP(D_004C0468);
     char* title = nGlobalization_GetString_charP(D_004C0448);
     unsigned short m = msg;
@@ -1079,7 +1079,7 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
         if (sub == 3) {
             cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
             if (!self->mode)
-                cAgentData_Create(cGameSystem_GetAgentData(g_Game, -1), self->f50, 1);
+                cAgentData_Create(cGameSystem_GetAgentData(gGameSystem, -1), self->f50, 1);
             if (self->mode == 3 || !self->mode)
                 g_CardSlotId = -1;
             net->cb = 0;
@@ -1111,8 +1111,8 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
                         cGameFrontEnd_PopMessageBox(D_004FFC04, self->dlg);
                         self->dlg = Open1(D_004FFC04, 2, err, D_004C04A8, self, 2);
                     } else {
-                        char* agent = cGameSystem_GetAgentData(g_Game, -1);
-                        int changed = g_MemCard.impl->f5A8 != g_CardSlotId;
+                        char* agent = cGameSystem_GetAgentData(gGameSystem, -1);
+                        int changed = nDevices_mMemCard.impl->f5A8 != g_CardSlotId;
                         if (self->mode != 4) {
                             char* name = 0;
                             if (self->mode && !changed)
@@ -1173,7 +1173,7 @@ extern "C" int GuiSaveAgentWidget_OnEvent(Obj_441CA0* self, void* w, int msg, in
 }
 #endif
 #undef SaveAgentWidget_SpaceCheck /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef cGameSystem_GetAgentData /* merge_units */
 #undef cAgentData_Create /* merge_units */
 #undef cMemCard_FullCheck /* merge_units */
@@ -1194,9 +1194,9 @@ struct Mc_4422D0 { char pad[0x59D]; unsigned char a; unsigned char b; unsigned c
 struct Wrap_4422D0 { Mc_4422D0* p; };
 extern "C" {
 #if 0 /* merge_units */
-extern Wrap_4422D0 g_MemCard;
+extern Wrap_4422D0 nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(Wrap_4422D0*)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(Wrap_4422D0*)&nDevices_mMemCard) /* merge_units */
 
 
 
@@ -1223,7 +1223,7 @@ extern "C" int SaveAgentWidget_FindSlotFile(int slot, const char* want, char* ou
     int i;
     std_vector_charPtr_ctor_void_2(&v);
     v.owns = 1;
-    cMemCard_GetFilenames(&g_MemCard, &v);
+    cMemCard_GetFilenames(&nDevices_mMemCard, &v);
     for (i = 0; i < v.Size(); i++) {
 #if REGION_KOR
         /* Korean: the LAST character of the file name must be a digit */
@@ -1243,7 +1243,7 @@ extern "C" int SaveAgentWidget_FindSlotFile(int slot, const char* want, char* ou
     std_vector_charPtr_dtor_void_2(&v, -1);
     return 0;
 }
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 static inline void merge_flush_func_004422D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004422D0 */
@@ -1255,7 +1255,7 @@ static inline void merge_flush_func_004422D0(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable and mode. */
 extern "C" { char D_004C0588[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiSaveAgentWidget_Create, 0x78, D_004C0588, GuiWidget_ctor, D_004E1220, 0x48, -2)
+DEFINE_GUARDED_NEW_VT_INT(ConcreteWidgetClassRep_GuiSaveAgentWidget_Create, 0x78, D_004C0588, GuiWidget_ctor, GuiSaveAgentWidget_vtable, 0x48, -2)
 static inline void merge_flush_func_00442450(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00442450 */

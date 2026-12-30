@@ -922,7 +922,7 @@ extern "C" void std_vector_imp_cEdgeGroup_reserve(V1EF530* v, unsigned int n)
 {
     if (v->cap < n) {
         if (n > 0x600000) {
-            Libc_Fprintf(D_00489738->stream, "vector::reserve length error\n");
+            Libc_Fprintf(_impure_ptr->stream, "vector::reserve length error\n");
             Libc_Abort();
         }
         V1EF530 tmp;
@@ -1008,7 +1008,7 @@ extern "C" void std_vector_imp_cCollisionEdge_reserve(V1EF6C0* v, unsigned int n
     if (v->cap < n) {
         unsigned int mx = 0x100000;
         if (n > mx) {
-            Libc_Fprintf(D_00489738->stream, D_004A04E0);
+            Libc_Fprintf(_impure_ptr->stream, D_004A04E0);
             Libc_Abort();
         }
         V1EF6C0 tmp;

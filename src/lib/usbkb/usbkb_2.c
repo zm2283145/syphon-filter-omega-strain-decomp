@@ -139,15 +139,15 @@ const unsigned short D_004A5650[2][256] = {
 
 /* merge_units: begin func_00223F10 */
 typedef struct K223F10 { unsigned char key; char pad; unsigned short val; } K223F10;
-extern K223F10 D_004A5A50[2][21];
+extern K223F10 Keypad_table[2][21];
 unsigned int cnv_keypad(int set, unsigned char k)
 {
     unsigned int c = k;
     unsigned int i;
     int t = set & 1;
     for (i = 0; i < 21; i++) {
-        if (k == D_004A5A50[t][i].key) {
-            c = D_004A5A50[t][i].val | 0x4000;
+        if (k == Keypad_table[t][i].key) {
+            c = Keypad_table[t][i].val | 0x4000;
             break;
         }
     }
@@ -184,7 +184,7 @@ typedef struct G223FF0 { unsigned int count; E223FF0* tbl; } G223FF0;
 #define D_004F5780 D_004F5780__mu_func_00223FF0 /* merge_units */
 extern G223FF0 D_004F5780 __asm__("D_004F5780");
 
-extern int D_0048AB18;
+extern int semaid_rpc;
 extern unsigned char D_004F5880[];
 extern char D_004F5820[];
 extern char D_004F58C0[];
@@ -197,10 +197,10 @@ int sceUsbKbClearRbuf(unsigned int port)
 {
     E223FF0* e;
     int r;
-    if (D_0048AB18 == -1) return -1;
+    if (semaid_rpc == -1) return -1;
     if (port >= D_004F5780.count) return -11;
     D_004F5880[0] = port;
-    WaitSema(D_0048AB18);
+    WaitSema(semaid_rpc);
     r = sceSifCallRpc(D_004F5820, 6, 1, D_004F5880, 0x10, D_004F58C0, 0, rpccall_end, 0);
     if (r != 0) {
         scePrintf(D_004A4D80, r);

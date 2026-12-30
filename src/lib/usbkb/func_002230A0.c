@@ -1,5 +1,5 @@
 typedef struct S30A0 { int x0; char p[0x8C]; int x90; int x94; int x98; } S30A0;
-extern int D_0048AB18;
+extern int semaid_rpc;
 extern S30A0 D_004F5780;
 extern unsigned char D_004F5880[];
 extern char D_004F5820[];
@@ -11,11 +11,11 @@ extern int scePrintf(const char *, ...);
 int sceUsbKbSetLEDStatus(int a, unsigned char b)
 {
     int r;
-    if (D_0048AB18 == -1) return -1;
+    if (semaid_rpc == -1) return -1;
     if (a >= D_004F5780.x0) return -11;
     D_004F5880[0] = a;
     D_004F5880[1] = b;
-    WaitSema(D_0048AB18);
+    WaitSema(semaid_rpc);
     r = sceSifCallRpc(D_004F5820, 4, 1, D_004F5880, 0x10, D_004F58C0, 0x10, rpccall_end, 0);
     if (r) {
         scePrintf("sceUsbKbSetLEDStatus: sceSifCallRpc -> %d

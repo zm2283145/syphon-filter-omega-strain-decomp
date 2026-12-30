@@ -49,7 +49,7 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DDAF0[];
+extern void * const GuiOnlineOptions_vtable[];
 void* SFOLobbyList_dtor(void* self, short deleteFlag);
 void* GuiLobbyScreen_dtor(void* self, short deleteFlag);
 void operator_delete(void* allocation);
@@ -58,7 +58,7 @@ struct O2A95F0 { void* vtable; char pad[0x9C]; char member[4]; };
 extern "C" O2A95F0* GuiOnlineOptions_dtor(O2A95F0* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DDAF0);
+        self->vtable = ((char*)GuiOnlineOptions_vtable);
         SFOLobbyList_dtor(self->member, -1);
         GuiLobbyScreen_dtor(self, 0);
         if (deleteFlag > 0)
@@ -66,7 +66,7 @@ extern "C" O2A95F0* GuiOnlineOptions_dtor(O2A95F0* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DDAF0[28] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineOptions_dtor, (void*)GuiOnlineOptions_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiScreen_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineOptions_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiOnlineOptions_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineOptions_GetClassName, (void*)GuiOnlineOptions_IsClass, (void*)GuiOnlineOptions_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiOnlineOptions_Activate, (void*)GuiOnlineOptions_Deactivate, (void*)0x0 };
+void * const GuiOnlineOptions_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineOptions_dtor, (void*)GuiOnlineOptions_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiScreen_Wake, (void*)GuiScreen_Sleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineOptions_HandleInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiLobbyScreen_onAdvanceTime, (void*)GuiOnlineOptions_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineOptions_GetClassName, (void*)GuiOnlineOptions_IsClass, (void*)GuiOnlineOptions_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiOnlineOptions_Activate, (void*)GuiOnlineOptions_Deactivate, (void*)0x0 };
 #undef GuiOnlineOptions_GetClassName /* merge_units */
 static inline void merge_flush_GuiNetJoinMission_2A95F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -375,7 +375,7 @@ struct S_002A9A20 {
 extern "C" {
 extern struct Ui* D_004FFC04;
 extern char D_004AB808[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 G_002A9A20* cDME_GetLobby(void);
 #endif /* merge_units */
@@ -455,7 +455,7 @@ extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
             std_basic_string_char_char_traits_char_ctor_charP(&msg, (char*)GuiLobbyScreen_GetLobbyString(self, 0x94, (char*)std_basic_string_char_char_traits_char_c_str(&s), 0, 0, 0));
             h = cGameFrontEnd_PushMessageBox(D_004FFC04, 0, (char*)0, std_basic_string_char_char_traits_char_c_str(&msg), 0, 0);
             if (SFOLobby_RegionSelect(g, self->f9C)) {
-                Prof_002A9A20* pr = &cGameSystem_GetAgentData(g_Game, -1)->prof;
+                Prof_002A9A20* pr = &cGameSystem_GetAgentData(gGameSystem, -1)->prof;
                 strncpy(pr->name, std_basic_string_char_char_traits_char_c_str(&s), 0x40);
                 pr->fC4 = e->f0;
                 self->f98 = self->f9C;
@@ -489,7 +489,7 @@ extern "C" void GuiOnlineOptions_ApplyChanges(S_002A9A20* self)
         E_002A9A20* e = SFOLobbyList_GetSlot(self->fA0, self->f9C);
         if (e) {
             if (SFOLobby_RegionSelect(g, self->f9C)) {
-                Prof_002A9A20* pr = &cGameSystem_GetAgentData(g_Game, -1)->prof;
+                Prof_002A9A20* pr = &cGameSystem_GetAgentData(gGameSystem, -1)->prof;
                 Str_002A9A20 s;
                 std_basic_string_char_char_traits_char_ctor_charP(&s, e->name);
                 globalization_Utf8ToLocal_String(&s);
@@ -686,12 +686,12 @@ extern "C" void GuiOnlineOptions_Activate(S_002A9BA0* self)
     }
     w = FindAs_002A9BA0(self, REGION_KSEL(REGION_SEL(D_0048BBF8, D_pal_00492DC0), D_pal_00492DC0), D_004A7520);
     if (w)
-        GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
+        GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
     w = FindAs_002A9BA0(self, REGION_KSEL(REGION_SEL(D_0048BBE8, D_pal_00492DB0), D_pal_00492DB0), D_004A7520);
     if (w && self->p88)
         GuiTextWidget_SetText(w, std_basic_string_char_char_traits_char_c_str(self->p88->s48), 0);
     self->f9C = -1;
-    ag = cGameSystem_GetAgentData(g_Game, -1);
+    ag = cGameSystem_GetAgentData(gGameSystem, -1);
     pr = &ag->prof;
     key = pr->fC4;
     pname = pr->name;
@@ -852,14 +852,14 @@ static inline void merge_flush_func_002A9FE0(void) {} /* merge_units */
 #include "loose02_types.h"
 
 
-extern void* const D_004DDAF0[];   /* GuiOnlineOptions vtable */
+extern void* const GuiOnlineOptions_vtable[];   /* GuiOnlineOptions vtable */
 extern GuiScreen* GuiLobbyScreen_ctor(GuiScreen* self);
 extern GuiSlot* SFOLobbyList_ctor(GuiSlot* slot);
 
 /* GuiOnlineOptions constructor. */
 GuiOnlineOptions* GuiOnlineOptions_ctor(GuiOnlineOptions* self) {
     GuiLobbyScreen_ctor(&self->base);
-    self->base.base.base.vtable = ((char*)D_004DDAF0);
+    self->base.base.base.vtable = ((char*)GuiOnlineOptions_vtable);
     SFOLobbyList_ctor(&self->slot);
     self->base.screenId = 5;
     self->unk88 = 0;

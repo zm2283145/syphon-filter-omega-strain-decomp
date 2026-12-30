@@ -502,7 +502,7 @@ namespace mu_func_003AE5E0 { extern "C" C6Ent_3AE5E0** std_vector_deleter_cSkaAn
 #define std_vector_deleter_cSkaAnimAnchorListEntry_data mu_func_003AE5E0::std_vector_deleter_cSkaAnimAnchorListEntry_data /* merge_units */
 
 
-extern "C" char D_005429F0[];
+extern "C" char cSkaAnimAnchorList_kNotFound[];
 static inline int C6Eq(C6Ent_3AE5E0* a, C6Ent_3AE5E0* b) { return a == b; }
 extern "C" void* RootCollection_FindByKey(C6Coll_3AE5E0* self, int* key) {
     C6Ent_3AE5E0* it = *std_vector_deleter_cSkaAnimAnchorListEntry_data(self);
@@ -510,7 +510,7 @@ extern "C" void* RootCollection_FindByKey(C6Coll_3AE5E0* self, int* key) {
     for (; C6Eq(it, end) ^ 1; it++) {
         if (it->key == *key) return it->value;
     }
-    return D_005429F0;
+    return cSkaAnimAnchorList_kNotFound;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef std_vector_deleter_cSkaAnimAnchorListEntry_data /* merge_units */
@@ -537,7 +537,7 @@ extern "C" void* cSkaAnimAnchorList_Find(C6Coll_3AE5E0* self, int* key) {
     for (; C6Eq(it, end) ^ 1; it++) {
         if (it->key == *key) return it->value;
     }
-    return D_005429F0;
+    return cSkaAnimAnchorList_kNotFound;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef PtrAdd8_3AE740 /* merge_units */
@@ -1642,7 +1642,7 @@ static inline const V_003AFCB0* Pick(Sel* self, const V_003AFCB0* q) {
     return q;
 }
 extern "C" {
-extern float D_004BCD68;
+extern float cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize;
 #if 0 /* merge_units */
 Child* cSkaParams_GetTransPlayback(Ctx* c, Sel* s);
 #endif /* merge_units */
@@ -1743,7 +1743,7 @@ void cSkaSwitch_UpdateNodes(Sel* self, float t, const V_003AFCB0* q, Ctx* ctx);
 
 void cSkaSwitch_UpdateNodes(Sel* self, float t, const V_003AFCB0* q, Ctx* ctx)
 {
-    if (t < D_004BCD68) return;
+    if (t < cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize) return;
     const V_003AFCB0* r = Pick(self, q);
     Child* ch = cSkaParams_GetTransPlayback(ctx, self);
     if (ch) {
@@ -1775,7 +1775,7 @@ static inline void merge_flush_func_003AFCB0(void) {} /* merge_units */
 
 /* merge_units: begin func_003AFF10 */
 #pragma push /* merge_units */
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern void Alloc_Lock(int);
 extern void EnableIntc(int);
@@ -1791,10 +1791,10 @@ int std_list_cSkaTransPlaybackPtr_push_back(); /* merge_units */
 static inline void* AllocL_f3(int size, char* file, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, size, file, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -2260,7 +2260,7 @@ void cSkaSlider_UpdateNodes(Sel_003B0760* self, float t, const V_003B0760* q, Ct
 
 void cSkaSlider_UpdateNodes(Sel_003B0760* self, float t, const V_003B0760* q, Ctx* ctx)
 {
-    if (t < D_004BCD68) return;
+    if (t < cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize) return;
     const V_003B0760* r = Pick_003B0760(self, q);
     float pos = cSkaParams_GetSliderValue(ctx, self->idx);
     unsigned int n = self->n;
@@ -2398,7 +2398,7 @@ static inline void Submit(Sel_003B0A50* self, const V_003B0A50* r, char* ctx, fl
 static inline void Submit2(Sel_003B0A50* self, const V_003B0A50* r, char* ctx, float w) { Submit(self, r, ctx, w); }
 extern "C" void cSkaRotatableAnim_UpdateNodes(Sel_003B0A50* self, const V_003B0A50* q, char* ctx, float t)
 {
-    if (t < D_004BCD68) return;
+    if (t < cSkaNode_kMinWeightForProcessingNode_ForOptimizationAndAvoidingUnderflowDownTheLineDuringQuaternionNormalize) return;
     float k = cSkaSliderValue_opCast_float(cArray_cSkaSliderValue_opIndex(ctx + 0x78, self->ch));
     V_003B0A50 quat;
     V_003B0A50 aa;

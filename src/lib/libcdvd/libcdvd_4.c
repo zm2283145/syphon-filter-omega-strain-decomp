@@ -6,12 +6,12 @@
 
 /* merge_units: begin func_00118FA0 */
 #if 0 /* merge_units */
-extern volatile int D_00487890;
+extern volatile int SCE_CD_debug;
 #endif /* merge_units */
-extern char D_00487890 []; /* merge_units */
-#define D_00487890 (*(volatile int*)&D_00487890) /* merge_units */
+extern char SCE_CD_debug []; /* merge_units */
+#define SCE_CD_debug (*(volatile int*)&SCE_CD_debug) /* merge_units */
 
-extern char D_00489400[];
+extern char _sceCd_cd_scmd[];
 extern int scePrintf(const char *, ...);
 extern int sceSifCheckStatRpc(void *);
 extern void DelayThread(int);
@@ -19,39 +19,39 @@ extern void DelayThread(int);
 int sceCdSyncS(int mode)
 {
     if (mode == 0) {
-        if (D_00487890 > 0) scePrintf("S cmd wait
+        if (SCE_CD_debug > 0) scePrintf("S cmd wait
 ");
-        while (sceSifCheckStatRpc(D_00489400)) DelayThread(0xFA0);
+        while (sceSifCheckStatRpc(_sceCd_cd_scmd)) DelayThread(0xFA0);
         return 0;
     }
-    return sceSifCheckStatRpc(D_00489400);
+    return sceSifCheckStatRpc(_sceCd_cd_scmd);
 }
-#undef D_00487890 /* merge_units */
+#undef SCE_CD_debug /* merge_units */
 /* merge_units: end func_00118FA0 */
 
 /* merge_units: begin func_00119010 */
 typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
 #if 0 /* merge_units */
-extern int D_00487890;
+extern int SCE_CD_debug;
 #endif /* merge_units */
-#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+#define SCE_CD_debug (*(int*)&SCE_CD_debug) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern volatile int D_004878AC;
+extern volatile int _sceCd_scmd_semid;
 #endif /* merge_units */
-extern char D_004878AC []; /* merge_units */
-#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+extern char _sceCd_scmd_semid []; /* merge_units */
+#define _sceCd_scmd_semid (*(volatile int*)&_sceCd_scmd_semid) /* merge_units */
 
-extern int D_00487898;
-extern int D_004878CC;
+extern int scmd_sema_keep_cmd;
+extern int _scmd_bind;
 extern int D_004E9D18;
 extern int D_004E9D20;
 #if 0 /* merge_units */
-extern RpcCd D_00489400;
+extern RpcCd _sceCd_cd_scmd;
 #endif /* merge_units */
-extern char D_00489400 []; /* merge_units */
-#define D_00489400 (*(RpcCd*)&D_00489400) /* merge_units */
+extern char _sceCd_cd_scmd []; /* merge_units */
+#define _sceCd_cd_scmd (*(RpcCd*)&_sceCd_cd_scmd) /* merge_units */
 
 
 extern char D_00498D30[];
@@ -73,55 +73,55 @@ int _sceCd_scmd_prechk(int cmd)
 {
     int i;
     cmd_sem_init();
-    if (D_004878AC != PollSema(D_004878AC)) {
-        if (D_00487890 > 0) scePrintf(D_00498D30, cmd, D_00487898);
+    if (_sceCd_scmd_semid != PollSema(_sceCd_scmd_semid)) {
+        if (SCE_CD_debug > 0) scePrintf(D_00498D30, cmd, scmd_sema_keep_cmd);
         return 0;
     }
-    D_00487898 = cmd;
+    scmd_sema_keep_cmd = cmd;
     ReferThreadStatus(D_004E9D18, &D_004E9D20);
     if (sceCdSyncS(1)) {
-        SignalSema(D_004878AC);
+        SignalSema(_sceCd_scmd_semid);
         return 0;
     }
     sceSifInitRpc(0);
-    if (D_004878CC >= 0) return 1;
+    if (_scmd_bind >= 0) return 1;
     while (1) {
-        if (sceSifBindRpc(&D_00489400, 0x80000593, 0) < 0) {
-            if (D_00487890 > 0) scePrintf(D_00498D58);
+        if (sceSifBindRpc(&_sceCd_cd_scmd, 0x80000593, 0) < 0) {
+            if (SCE_CD_debug > 0) scePrintf(D_00498D58);
             i = 0x100000;
             while (i--) ;
             continue;
         }
-        if (D_00489400.serve != 0) break;
+        if (_sceCd_cd_scmd.serve != 0) break;
         i = 0x100000;
         while (i--) ;
     }
-    D_004878CC = 0;
+    _scmd_bind = 0;
     return 1;
 }
-#undef D_00487890 /* merge_units */
-#undef D_004878AC /* merge_units */
-#undef D_00489400 /* merge_units */
+#undef SCE_CD_debug /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
+#undef _sceCd_cd_scmd /* merge_units */
 #undef sceCdSyncS /* merge_units */
 /* merge_units: end func_00119010 */
 
 /* merge_units: begin func_00119180 */
 #if 0 /* merge_units */
-extern int D_004878A8;
+extern int _sceCd_ncmd_semid;
 #endif /* merge_units */
-extern char D_004878A8 []; /* merge_units */
-#define D_004878A8 (*(int*)&D_004878A8) /* merge_units */
+extern char _sceCd_ncmd_semid []; /* merge_units */
+#define _sceCd_ncmd_semid (*(int*)&_sceCd_ncmd_semid) /* merge_units */
 
 #if 0 /* merge_units */
-extern volatile int D_004878AC;
+extern volatile int _sceCd_scmd_semid;
 #endif /* merge_units */
-#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(volatile int*)&_sceCd_scmd_semid) /* merge_units */
 
 extern char D_00487900[];
 char D_00487980[0x1000] = { 0 };
-extern char D_00488A50[];
-extern char D_00488A80[];
-extern char D_00488EC0[];
+extern char _sceCd_cd_ncmd[];
+extern char _sceCd_scmdrdata[];
+extern char _sceCd_scmdsdata[];
 int _sceCdSC(int cmd,int *out){
  int v;
  if(cmd!=0x8001){
@@ -131,50 +131,50 @@ int _sceCdSC(int cmd,int *out){
      if(cmd!=0x8011){
       if(cmd!=0x8013){
        if(cmd!=0x8012){
-        if(cmd==0x8014)v=(int)D_00489400; else v=0;
-       }else v=(int)D_00488EC0;
-      }else v=(int)D_00488A80;
-     }else { v=D_004878AC; *out=v; goto done; }
-    }else v=(int)D_00488A50;
+        if(cmd==0x8014)v=(int)_sceCd_cd_scmd; else v=0;
+       }else v=(int)_sceCd_scmdsdata;
+      }else v=(int)_sceCd_scmdrdata;
+     }else { v=_sceCd_scmd_semid; *out=v; goto done; }
+    }else v=(int)_sceCd_cd_ncmd;
    }else v=(int)((char*)D_00487980);
   }else v=(int)D_00487900;
- }else v=D_004878A8;
+ }else v=_sceCd_ncmd_semid;
  *out=v; done: return 1;
 }
-#undef D_004878A8 /* merge_units */
-#undef D_004878AC /* merge_units */
+#undef _sceCd_ncmd_semid /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
 /* merge_units: end func_00119180 */
 
 /* merge_units: begin func_00119230 */
-#define D_004878A8 (*(int*)&D_004878A8) /* merge_units */
+#define _sceCd_ncmd_semid (*(int*)&_sceCd_ncmd_semid) /* merge_units */
 
 #if 0 /* merge_units */
-extern int D_00487890;
+extern int SCE_CD_debug;
 #endif /* merge_units */
-#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+#define SCE_CD_debug (*(int*)&SCE_CD_debug) /* merge_units */
 
-extern int D_004878A4;
-extern int D_004878A0;
+extern int Init_seq;
+extern int cb_semid;
 #if 0 /* merge_units */
-extern int D_004878AC;
+extern int _sceCd_scmd_semid;
 #endif /* merge_units */
-#define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(int*)&_sceCd_scmd_semid) /* merge_units */
 
 
-extern volatile int D_004878B8;
-extern int D_004878BC;
-extern int D_004878C0;
-extern int D_004878C4;
-extern int D_004878C8;
-extern int D_004878D0;
-extern int D_004878D4;
+extern volatile int _sceCd_ee_read_mode;
+extern int _ncmd_bind;
+extern int _icmd_bind;
+extern int _sf_bind;
+extern int _scmd_dr_bind;
+extern int _it_bind;
+extern int c_cnt_66;
 extern RpcCd D_004E9F28;
 extern int D_004E9F80;
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-extern char D_00488A80 []; /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+extern char _sceCd_scmdrdata []; /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 extern char D_00498D70[];
@@ -196,7 +196,7 @@ int sceSifCallRpc(void* cd, int fno, int mode, void* send, int ssize, void* recv
 
 
 /* libcdvd: binds the init RPC and reads the IOP module's version reply.
- * The busy flag (D_004878A4) and the read mode (D_004878B8) are volatile;
+ * The busy flag (Init_seq) and the read mode (_sceCd_ee_read_mode) are volatile;
  * the bind-state reset order was found by searching the sched1 output
  * against the retail store/relocation order. */
 int sceCdInit(int mode)
@@ -214,20 +214,20 @@ int sceCdInit(int mode)
     }
     sceSifInitRpc(0);
     D_004E9D18 = GetThreadId();
-    *(volatile int *)&D_004878A4 = 1;
-    D_004878C4 = -1;
-    D_004878BC = -1;
-    D_004878CC = -1;
-    D_004878C8 = -1;
-    D_004878D0 = -1;
-    D_004878C0 = -1;
-    D_004878B8 = 0;
-    D_004878D4++;
+    *(volatile int *)&Init_seq = 1;
+    _sf_bind = -1;
+    _ncmd_bind = -1;
+    _scmd_bind = -1;
+    _scmd_dr_bind = -1;
+    _it_bind = -1;
+    _icmd_bind = -1;
+    _sceCd_ee_read_mode = 0;
+    c_cnt_66++;
     while (1) {
         r = sceSifBindRpc(&D_004E9F28, 0x80000592, 0);
         if (r < 0) {
-            if (D_00487890 > 0) {
-                scePrintf(D_00498D70, r, D_004878D4);
+            if (SCE_CD_debug > 0) {
+                scePrintf(D_00498D70, r, c_cnt_66);
             }
             w = 0x100000;
             while (w--) {}
@@ -235,11 +235,11 @@ int sceCdInit(int mode)
         }
         if (D_004E9F28.serve != 0) {
             D_004E9F80 = mode;
-            D_004878D0 = 0;
+            _it_bind = 0;
             sceSifWriteBackDCache(&D_004E9F80, 4);
-            p = D_00488A80;
+            p = _sceCd_scmdrdata;
             if (sceSifCallRpc(&D_004E9F28, 0, 0, &D_004E9F80, 4, p, 16, 0, 0) < 0) {
-                *(volatile int *)&D_004878A4 = 0;
+                *(volatile int *)&Init_seq = 0;
                 return 0;
             }
             break;
@@ -253,20 +253,20 @@ int sceCdInit(int mode)
     ver = 1;
     if (type == 0xFF) {
     } else if (type == 0xFE) {
-        D_00487890 = 1;
+        SCE_CD_debug = 1;
     } else if (v1 / 256 < 2 || v2 / 256 < 2) {
         ver = 2;
     }
-    *(volatile int *)&D_004878A4 = 0;
+    *(volatile int *)&Init_seq = 0;
     switch (mode) {
     case 5:
-        if (D_00487890 > 0) {
+        if (SCE_CD_debug > 0) {
             scePrintf(D_00498D90);
         }
         cdvd_exit();
-        *(volatile int *)&D_004878A8 = -1;
-        *(volatile int *)&D_004878AC = -1;
-        *(volatile int *)&D_004878A0 = -1;
+        *(volatile int *)&_sceCd_ncmd_semid = -1;
+        *(volatile int *)&_sceCd_scmd_semid = -1;
+        *(volatile int *)&cb_semid = -1;
         break;
     case 0:
     case 1:
@@ -277,26 +277,26 @@ int sceCdInit(int mode)
     }
     return ver;
 }
-#undef D_004878A8 /* merge_units */
-#undef D_00487890 /* merge_units */
-#undef D_004878AC /* merge_units */
-#undef D_00488A80 /* merge_units */
+#undef _sceCd_ncmd_semid /* merge_units */
+#undef SCE_CD_debug /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
 #undef sceCdSyncS /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119230 */
 
 /* merge_units: begin func_00119510 */
 #define sceCdSyncS(a0) (sceCdSyncS((a0))) /* merge_units */
-#define D_00487890 (*(int*)&D_00487890) /* merge_units */
-#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+#define SCE_CD_debug (*(int*)&SCE_CD_debug) /* merge_units */
+#define _sceCd_scmd_semid (*(volatile int*)&_sceCd_scmd_semid) /* merge_units */
 extern RpcCd D_004E9F50;
 /* asm label: same symbol, but changes gcse's name hash so the hi-part pseudos
    are numbered as in the original build (priority tie-break) */
 extern int D_004E9F90 __asm__("D_004E9F90");
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 extern char D_00498DA0[];
@@ -321,23 +321,23 @@ extern void scePrintf(const char *, ...);
 int sceCdDiskReady_old(int mode)
 {
     int ret;
-    if (D_00487890 > 0) scePrintf(D_00498DA0);
+    if (SCE_CD_debug > 0) scePrintf(D_00498DA0);
     cmd_sem_init();
-    if (D_004878AC != PollSema(D_004878AC)) return 6;
+    if (_sceCd_scmd_semid != PollSema(_sceCd_scmd_semid)) return 6;
     if (sceCdSyncS(1)) {
-        SignalSema(D_004878AC);
+        SignalSema(_sceCd_scmd_semid);
         return mode != 8 ? 6 : -1;
     }
     sceSifInitRpc(0);
-    if (D_004878C8 < 0) {
+    if (_scmd_dr_bind < 0) {
         do {
             if (sceSifBindRpc(&D_004E9F50, 0x8000059A, 0) < 0) {
-                if (D_00487890 > 0) scePrintf(D_00498DB8);
+                if (SCE_CD_debug > 0) scePrintf(D_00498DB8);
                 DELAY();
                 continue;
             }
             if (D_004E9F50.serve != 0) {
-                D_004878C8 = 0;
+                _scmd_dr_bind = 0;
                 break;
             }
             DELAY();
@@ -345,25 +345,25 @@ int sceCdDiskReady_old(int mode)
     }
     D_004E9F90 = mode;
     sceSifWriteBackDCache(&D_004E9F90, 4);
-    if (sceSifCallRpc(&D_004E9F50, 0, 0, &D_004E9F90, 4, D_00488A80, 4, 0, 0) < 0) {
-        SignalSema(D_004878AC);
+    if (sceSifCallRpc(&D_004E9F50, 0, 0, &D_004E9F90, 4, _sceCd_scmdrdata, 4, 0, 0) < 0) {
+        SignalSema(_sceCd_scmd_semid);
         return mode != 8 ? 6 : -1;
     }
-    if (D_00487890 > 0) scePrintf(D_00498DD8);
-    ret = *(int *)((int)D_00488A80 | 0x20000000);
-    SignalSema(D_004878AC);
+    if (SCE_CD_debug > 0) scePrintf(D_00498DD8);
+    ret = *(int *)((int)_sceCd_scmdrdata | 0x20000000);
+    SignalSema(_sceCd_scmd_semid);
     return ret;
 }
 #undef sceCdSyncS /* merge_units */
-#undef D_00487890 /* merge_units */
-#undef D_004878AC /* merge_units */
-#undef D_00488A80 /* merge_units */
+#undef SCE_CD_debug /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119510 */
 
 /* merge_units: begin func_00119708 */
-#define D_00487890 (*(int*)&D_00487890) /* merge_units */
-extern volatile int D_004878B0;
+#define SCE_CD_debug (*(int*)&SCE_CD_debug) /* merge_units */
+extern volatile int _sceCd_rcmd_semid;
 extern int D_004E9F90;
 extern int D_00489300[];
 extern char D_00498DF0[];
@@ -394,24 +394,24 @@ int sceCdDiskReady(int mode)
     int i;
     int ret;
     int j;
-    if (D_00487890 > 0) scePrintf(D_00498DF0);
+    if (SCE_CD_debug > 0) scePrintf(D_00498DF0);
     cmd_sem_init();
-    if (D_004878B0 != PollSema(D_004878B0)) return mode != 8 ? 6 : -1;
+    if (_sceCd_rcmd_semid != PollSema(_sceCd_rcmd_semid)) return mode != 8 ? 6 : -1;
     sceSifInitRpc(0);
     i = 0;
-    if (D_004878C8 < 0) {
+    if (_scmd_dr_bind < 0) {
         do {
             if (sceSifBindRpc(&D_004E9F50, 0x8000059C, 0) < 0) {
-                if (D_00487890 > 0) scePrintf(D_00498DB8);
+                if (SCE_CD_debug > 0) scePrintf(D_00498DB8);
                 DELAY(j);
                 continue;
             }
             if (D_004E9F50.serve != 0) {
-                D_004878C8 = 0;
+                _scmd_dr_bind = 0;
                 break;
             }
             if (i > 16) {
-                SignalSema(D_004878B0);
+                SignalSema(_sceCd_rcmd_semid);
                 return sceCdDiskReady_old(mode);
             }
             DELAY(j);
@@ -421,21 +421,21 @@ int sceCdDiskReady(int mode)
     D_004E9F90 = mode;
     sceSifWriteBackDCache(&D_004E9F90, 4);
     if (sceSifCallRpc(&D_004E9F50, 0, 0, &D_004E9F90, 4, D_00489300, 4, 0, 0) < 0) {
-        SignalSema(D_004878B0);
+        SignalSema(_sceCd_rcmd_semid);
         return mode != 8 ? 6 : -1;
     }
-    if (D_00487890 > 0) scePrintf(D_00498DD8);
+    if (SCE_CD_debug > 0) scePrintf(D_00498DD8);
     ret = *(int *)((int)D_00489300 | 0x20000000);
-    SignalSema(D_004878B0);
+    SignalSema(_sceCd_rcmd_semid);
     return ret;
 }
-#undef D_00487890 /* merge_units */
+#undef SCE_CD_debug /* merge_units */
 #undef sceCdDiskReady_old /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119708 */
 
 /* merge_units: begin func_00119910 */
-#define D_00487890 (*(int*)&D_00487890) /* merge_units */
+#define SCE_CD_debug (*(int*)&SCE_CD_debug) /* merge_units */
 typedef struct CdRMode {
     unsigned char trycount;
     unsigned char spindlctrl;
@@ -453,12 +453,12 @@ typedef struct CdReadCmd {
     int *intr_data;
     int *cur_pos;
 } CdReadCmd;
-extern volatile int D_004878D8;
-extern volatile int D_004878B4;
+extern volatile int sceCdCbfunc_num;
+extern volatile int _sceCd_c_cb_sem;
 #if 0 /* merge_units */
-extern volatile int D_004878A8;
+extern volatile int _sceCd_ncmd_semid;
 #endif /* merge_units */
-#define D_004878A8 (*(volatile int*)&D_004878A8) /* merge_units */
+#define _sceCd_ncmd_semid (*(volatile int*)&_sceCd_ncmd_semid) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -467,13 +467,13 @@ extern int D_00487980[];
 #define D_00487980 (*(int (*)[])&D_00487980) /* merge_units */
 
 
-extern int D_00488980[];
-extern int D_00488A40[];
+extern int _sceCd_rd_intr_data[];
+extern int _sceCd_Read_cur_pos[];
 #if 0 /* merge_units */
-extern RpcCd D_00488A50;
+extern RpcCd _sceCd_cd_ncmd;
 #endif /* merge_units */
-extern char D_00488A50 []; /* merge_units */
-#define D_00488A50 (*(RpcCd*)&D_00488A50) /* merge_units */
+extern char _sceCd_cd_ncmd []; /* merge_units */
+#define _sceCd_cd_ncmd (*(RpcCd*)&_sceCd_cd_ncmd) /* merge_units */
 
 
 extern char D_00498E08[];
@@ -498,7 +498,7 @@ int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
     CdReadCmd *sd = (CdReadCmd *)D_00487980;
     int size;
 
-    if ((D_004878B8 & 1) == 0) {
+    if ((_sceCd_ee_read_mode & 1) == 0) {
         if (sceCdNcmdDiskReady() == 6) {
             return 0;
         }
@@ -512,8 +512,8 @@ int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
     sd->trycount = mode->trycount;
     sd->spindlctrl = mode->spindlctrl;
     sd->datapattern = mode->datapattern;
-    sd->intr_data = D_00488980;
-    sd->cur_pos = D_00488A40;
+    sd->intr_data = _sceCd_rd_intr_data;
+    sd->cur_pos = _sceCd_Read_cur_pos;
     switch (mode->datapattern) {
     case 1:
         size = sectors * 2328;
@@ -526,47 +526,47 @@ int sceCdRead(int lsn, int sectors, void *buf, CdRMode *mode)
         size = sectors * 2048;
         break;
     }
-    D_00488A40[0] = 0;
-    if ((D_004878B8 & 2) == 0) {
+    _sceCd_Read_cur_pos[0] = 0;
+    if ((_sceCd_ee_read_mode & 2) == 0) {
         sceSifWriteBackDCache(buf, size);
     }
-    sceSifWriteBackDCache(D_00488980, 144);
+    sceSifWriteBackDCache(_sceCd_rd_intr_data, 144);
     sceSifWriteBackDCache(sd, 24);
-    sceSifWriteBackDCache(D_00488A40, 4);
-    if (D_00487890 > 0) {
+    sceSifWriteBackDCache(_sceCd_Read_cur_pos, 4);
+    if (SCE_CD_debug > 0) {
         scePrintf(D_00498E08);
     }
-    D_004878D8 = 1;
-    D_004878B4 = 1;
-    if (sceSifCallRpc(&D_00488A50, 1, 1, sd, 24, 0, 0, _sceCd_cd_read_intr, D_00488980) < 0) {
-        D_004878D8 = 0;
-        D_004878B4 = 0;
-        SignalSema(D_004878A8);
+    sceCdCbfunc_num = 1;
+    _sceCd_c_cb_sem = 1;
+    if (sceSifCallRpc(&_sceCd_cd_ncmd, 1, 1, sd, 24, 0, 0, _sceCd_cd_read_intr, _sceCd_rd_intr_data) < 0) {
+        sceCdCbfunc_num = 0;
+        _sceCd_c_cb_sem = 0;
+        SignalSema(_sceCd_ncmd_semid);
         return 0;
     }
-    if (D_00487890 > 0) {
+    if (SCE_CD_debug > 0) {
         scePrintf(D_00498E20);
     }
     return 1;
 }
-#undef D_00487890 /* merge_units */
-#undef D_004878A8 /* merge_units */
+#undef SCE_CD_debug /* merge_units */
+#undef _sceCd_ncmd_semid /* merge_units */
 #undef D_00487980 /* merge_units */
-#undef D_00488A50 /* merge_units */
+#undef _sceCd_cd_ncmd /* merge_units */
 #undef sceSifCallRpc /* merge_units */
 /* merge_units: end func_00119910 */
 
 /* merge_units: begin func_00119AF0 */
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_004878AC;
+extern int _sceCd_scmd_semid;
 #endif /* merge_units */
-#define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(int*)&_sceCd_scmd_semid) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -580,31 +580,31 @@ int sceCdGetDiskType(void)
 {
     int r;
     if (!_sceCd_scmd_prechk(1)) return 0;
-    if (sceSifCallRpc(D_00489400, 3, 0, 0, 0, D_00488A80, 4, 0, 0) < 0) {
-        SignalSema(D_004878AC);
+    if (sceSifCallRpc(_sceCd_cd_scmd, 3, 0, 0, 0, _sceCd_scmdrdata, 4, 0, 0) < 0) {
+        SignalSema(_sceCd_scmd_semid);
         return 0;
     }
-    r = *(int *)((unsigned int)D_00488A80 | 0x20000000);
-    SignalSema(D_004878AC);
+    r = *(int *)((unsigned int)_sceCd_scmdrdata | 0x20000000);
+    SignalSema(_sceCd_scmd_semid);
     return r;
 }
-#undef D_00488A80 /* merge_units */
-#undef D_004878AC /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
 #undef _sceCd_scmd_prechk /* merge_units */
 /* merge_units: end func_00119AF0 */
 
 /* merge_units: begin func_00119B88 */
 #define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_004878AC;
+extern int _sceCd_scmd_semid;
 #endif /* merge_units */
-#define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(int*)&_sceCd_scmd_semid) /* merge_units */
 
 
 
@@ -612,26 +612,26 @@ int sceCdGetError(void)
 {
     int r;
     if (!_sceCd_scmd_prechk(3)) return -1;
-    if (sceSifCallRpc(D_00489400, 4, 0, 0, 0, D_00488A80, 4, 0, 0) < 0) {
-        SignalSema(D_004878AC);
+    if (sceSifCallRpc(_sceCd_cd_scmd, 4, 0, 0, 0, _sceCd_scmdrdata, 4, 0, 0) < 0) {
+        SignalSema(_sceCd_scmd_semid);
         return -1;
     }
-    r = *(int *)((unsigned int)D_00488A80 | 0x20000000);
-    SignalSema(D_004878AC);
+    r = *(int *)((unsigned int)_sceCd_scmdrdata | 0x20000000);
+    SignalSema(_sceCd_scmd_semid);
     return r;
 }
 #undef _sceCd_scmd_prechk /* merge_units */
-#undef D_00488A80 /* merge_units */
-#undef D_004878AC /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
 /* merge_units: end func_00119B88 */
 
 /* merge_units: begin func_00119C20 */
 #define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
-#define D_004878AC (*(volatile int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(volatile int*)&_sceCd_scmd_semid) /* merge_units */
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 
@@ -639,34 +639,34 @@ int sceCdBreak(void)
 {
     int r;
     if (!_sceCd_scmd_prechk(0x1E)) return 0;
-    D_004878D8 = 8;
-    if (sceSifCallRpc(D_00489400, 0x16, 0, 0, 0, D_00488A80, 4, 0, 0) < 0) {
-        SignalSema(D_004878AC);
-    D_004878D8 = 0;
+    sceCdCbfunc_num = 8;
+    if (sceSifCallRpc(_sceCd_cd_scmd, 0x16, 0, 0, 0, _sceCd_scmdrdata, 4, 0, 0) < 0) {
+        SignalSema(_sceCd_scmd_semid);
+    sceCdCbfunc_num = 0;
         return 0;
     }
-    D_004878D8 = 0;
-    r = *(int *)((unsigned int)D_00488A80 | 0x20000000);
-    SignalSema(D_004878AC);
+    sceCdCbfunc_num = 0;
+    r = *(int *)((unsigned int)_sceCd_scmdrdata | 0x20000000);
+    SignalSema(_sceCd_scmd_semid);
     return r;
 }
 #undef _sceCd_scmd_prechk /* merge_units */
-#undef D_004878AC /* merge_units */
-#undef D_00488A80 /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
 /* merge_units: end func_00119C20 */
 
 /* merge_units: begin func_00119CD8 */
 #define _sceCd_scmd_prechk(a0) (_sceCd_scmd_prechk((a0))) /* merge_units */
 #if 0 /* merge_units */
-extern int D_00488A80[];
+extern int _sceCd_scmdrdata[];
 #endif /* merge_units */
-#define D_00488A80 (*(int (*)[])&D_00488A80) /* merge_units */
+#define _sceCd_scmdrdata (*(int (*)[])&_sceCd_scmdrdata) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_004878AC;
+extern int _sceCd_scmd_semid;
 #endif /* merge_units */
-#define D_004878AC (*(int*)&D_004878AC) /* merge_units */
+#define _sceCd_scmd_semid (*(int*)&_sceCd_scmd_semid) /* merge_units */
 
 
 #define UNCACHED(p) (*(int *)((unsigned int)(p) | 0x20000000))
@@ -674,16 +674,16 @@ int sceCdPowerOff(int *out)
 {
     int r;
     if (!_sceCd_scmd_prechk(0x21)) return 0;
-    if (sceSifCallRpc(D_00489400, 0x21, 0, 0, 0, D_00488A80, 8, 0, 0) < 0) {
-        SignalSema(D_004878AC);
+    if (sceSifCallRpc(_sceCd_cd_scmd, 0x21, 0, 0, 0, _sceCd_scmdrdata, 8, 0, 0) < 0) {
+        SignalSema(_sceCd_scmd_semid);
         return 0;
     }
-    *out = UNCACHED(&D_00488A80[1]);
-    r = UNCACHED(D_00488A80);
-    SignalSema(D_004878AC);
+    *out = UNCACHED(&_sceCd_scmdrdata[1]);
+    r = UNCACHED(_sceCd_scmdrdata);
+    SignalSema(_sceCd_scmd_semid);
     return r;
 }
 #undef _sceCd_scmd_prechk /* merge_units */
-#undef D_00488A80 /* merge_units */
-#undef D_004878AC /* merge_units */
+#undef _sceCd_scmdrdata /* merge_units */
+#undef _sceCd_scmd_semid /* merge_units */
 /* merge_units: end func_00119CD8 */

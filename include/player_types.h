@@ -29,7 +29,7 @@ typedef struct PlayerInputState {
     char data[0x1A0 - 0x50];
 } PlayerInputState;
 
-/* Player component (class table D_004D9CF0); attached to the actor at actor +0x58. */
+/* Player component (class table cPlayer_vtable); attached to the actor at actor +0x58. */
 typedef struct PlayerComponent {
     void* vtable;            /* 0x000 */
     char pad004[0x30 - 0x04];

@@ -308,10 +308,10 @@ namespace mu_func_0027D620 { extern "C" int cEulerAngle_T_1_2_ctor_cMatrixR_2(in
 
 extern int D_00497F00;
 #if 0 /* merge_units */
-extern s32 g_HumanActorClassKey;
+extern s32 cHuman_mSubclassId;
 #endif /* merge_units */
-extern char g_HumanActorClassKey []; /* merge_units */
-#define g_HumanActorClassKey (*(s32*)&g_HumanActorClassKey) /* merge_units */
+extern char cHuman_mSubclassId []; /* merge_units */
+#define cHuman_mSubclassId (*(s32*)&cHuman_mSubclassId) /* merge_units */
 
 extern s8 g_HeadNodeCode;
 #if 0 /* merge_units */
@@ -1083,7 +1083,7 @@ void cPlayerCamera_UpdateCameraTrackingPoint(int arg0, int arg1) {
         s128* p530 = &sp530;
         { s128* p4b0 = &sp4B0; QCopy(p530, p4b0); }
         if ((*(int*)((char*)(arg0) + 0xD84)) != -1) {
-            int* pg = &g_HumanActorClassKey;
+            int* pg = &cHuman_mSubclassId;
             var_v1_2 = WRGet(arg0 + 0xCFC);
             int g = *(volatile int*)pg;
             if ((*(volatile int*)((char*)(var_v1_2) + 0x4C)) == g) {
@@ -1469,7 +1469,7 @@ block_290:
 #undef ModifyCameraTrackingPoint_ForHuman /* merge_units */
 #undef cPlayerCamera_UpdateTrackingOffset_280470 /* merge_units */
 #undef cEulerAngle_T_1_2_ctor_cMatrixR_2 /* merge_units */
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 #undef D_004A9338 /* merge_units */
 #undef D_004E1D88 /* merge_units */
 #undef D_004E1D90 /* merge_units */
@@ -2003,7 +2003,7 @@ struct cSafePtr {
 };
 struct cPlayerCamera { char pad[0xD04]; cSafePtr target; int subTarget; };
 extern "C" {
-extern signed char ActorNodeCodeTable[];
+extern signed char cHuman_boneIdLookupTable[];
 #if 0 /* merge_units */
 cSkeleton* cSKM_GOBJ_GetSkeleton_void(const cGOBJ* h);
 #endif /* merge_units */
@@ -2025,7 +2025,7 @@ extern "C" bool cPlayerCamera_GetAngleToTarget(cPlayerCamera* self, cEulerAngle_
         if (isInThirdPersonManualAim)
             targetFromPoint = cameraCurrPos;
         else
-            targetFromPoint = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(human), ActorNodeCodeTable[pivotPoint_BoneIndex]);
+            targetFromPoint = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(human), cHuman_boneIdLookupTable[pivotPoint_BoneIndex]);
         {
             cVector targetDir = targetPoint - targetFromPoint;
             angle.x = Libc_Atan2f(targetDir.z, Length(targetDir.Flat()));
@@ -2233,9 +2233,9 @@ struct Cam_00280690 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 #endif /* merge_units */
-#define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+#define cHuman_mSubclassId (*(int*)&cHuman_mSubclassId) /* merge_units */
 
 extern float D_004A9318;
 extern float D_004A9320;
@@ -2419,7 +2419,7 @@ void cPlayerCamera_UpdateMotion(Cam_00280690* c, float dt)
     CTgt* human;
     {
         bool isHuman = false;
-        if (WRGet_00280690(&c->target) != 0 && IEqRB(g_HumanActorClassKey, WRGet_00280690(&c->target)->cls))
+        if (WRGet_00280690(&c->target) != 0 && IEqRB(cHuman_mSubclassId, WRGet_00280690(&c->target)->cls))
             isHuman = true;
         human = isHuman ? WRGet_00280690(&c->target) : 0;
     }
@@ -2497,7 +2497,7 @@ void cPlayerCamera_UpdateMotion(Cam_00280690* c, float dt)
         }
     }
 }
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 #undef cMatrix_Set_ColumnMajorForm /* merge_units */
 #undef cGameCamera_GetGlobalOffset /* merge_units */
 #undef cVector_ctor_cVectorR /* merge_units */
@@ -2632,8 +2632,8 @@ void cVector_ctor_cVectorR(V_002810A0*, V_002810A0*);
 namespace mu_func_002810A0 { extern "C" void cVector_ctor_cVectorR(V_002810A0*, V_002810A0*); } /* merge_units */
 #define cVector_ctor_cVectorR mu_func_002810A0::cVector_ctor_cVectorR /* merge_units */
 
-extern float D_004A9328;
-extern M_002810A0 g_IdentityMatrix;
+extern float kDefaultPitchAngle;
+extern M_002810A0 cMatrix_sUnitMatrix;
 }
 struct R { int a, b, c, d; };
 static inline const int* Id(const R* p) {
@@ -2681,7 +2681,7 @@ extern "C" PlayerCamera* cPlayerCamera_ctor(PlayerCamera* self, int* k, float fo
     cVector_ctor_cVectorR(&self->vD40, cVector_GetZero());
     cVector_ctor_cVectorR(&self->vD50, cVector_GetZero());
     cVector_ctor_cVectorR(&self->vD60, cVector_GetZero());
-    self->fD70 = D_004A9328;
+    self->fD70 = kDefaultPitchAngle;
     self->fD74 = 0;
     self->fD78 = 0;
     self->bD80 = 0;
@@ -2689,7 +2689,7 @@ extern "C" PlayerCamera* cPlayerCamera_ctor(PlayerCamera* self, int* k, float fo
     self->fD84 = 0;
     self->fD88 = 0;
     self->vD90 = VZero();
-    self->mDA0 = g_IdentityMatrix;
+    self->mDA0 = cMatrix_sUnitMatrix;
     self->f30 = 2;
     return self;
 }
@@ -2706,7 +2706,7 @@ static inline void merge_flush_func_002810A0(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
 
-extern unsigned char D_004A9340[16];
+extern unsigned char playerCamera_PartOfSequence_1_isForward[16];
 static inline void G1(void* d, const void* s) { __int128 t; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=r"(t) : "r"(d), "r"(s) : "memory"); }
 static inline void G4(void* d, const void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 struct V_00281220 { float x, y, z, w; V_00281220(const V_00281220& o) { const void* s = &o; void* d = this; G1(d, s); } } __attribute__((aligned(16)));
@@ -2770,15 +2770,15 @@ extern "C" E* cEulerAngle_T_1_2_ctor_cMatrixR_2(E* self, const M_00281220& rotMa
     float angle2;
     V_00281220 axis0(*(const V_00281220*)rotMatrix.m[0]);
     angle2 = Libc_Atan2f(-axis0.y, axis0.x);
-    if (D_004A9340[0]) angle2 = -angle2;
+    if (playerCamera_PartOfSequence_1_isForward[0]) angle2 = -angle2;
     angle1 = Libc_Atan2f(axis0.z, Sqrt(Sq(axis0.x) + Sq(axis0.y)));
-    if (D_004A9340[0]) angle1 = -angle1;
+    if (playerCamera_PartOfSequence_1_isForward[0]) angle1 = -angle1;
     {
         M_00281220 reverse21Matrix = M_00281220(M_00281220::Y_AXIS, -angle1) * M_00281220(M_00281220::Z_AXIS, -angle2);
         M_00281220 reversedMatrix = reverse21Matrix * rotMatrix;
         V_00281220 axis1(*(const V_00281220*)reversedMatrix.m[1]);
         float a = Libc_Atan2f(-axis1.z, axis1.y);
-        if (D_004A9340[0]) a = -a;
+        if (playerCamera_PartOfSequence_1_isForward[0]) a = -a;
         self->x = a;
     }
     self->y = angle1;

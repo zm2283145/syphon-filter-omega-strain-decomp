@@ -179,7 +179,7 @@ extern float FlashDist, FlashShortDist, FlashHitRad, FlashAdjusty, FlashMinOuter
 extern float FlashMinRG, FlashMinB, FlashVel, FlashAcc, FlashMinInner, FlashSqueeze;
 extern float D_00497A00, D_00497A08; /* FlashMaxRG, FlashMaxB (unnamed in symbol_addrs) */
 extern char g_CameraObject[];
-extern char g_NpcThinkList[];
+extern char cNPC_activeList[];
 int cLList_cCAMERA_GOBJPtr_Size_2(void*);
 cCAMERA_GOBJ** cLList_cCAMERA_GOBJPtr_Front(void*);
 int cWeapon_GetEquipmentType(void*);
@@ -276,7 +276,7 @@ extern "C" void cFlashlight_Update(cFlashlight* self, float timeStep, const M& m
     self->mLight->SetColor(col);
     self->mLight->mInner = innerDist;
     self->mLight->mOuter = outerDist;
-    void* list = g_NpcThinkList;
+    void* list = cNPC_activeList;
     FIter iter = Begin(list);
     FIter end = End(list);
     float radSq = outerDist * outerDist;
@@ -344,12 +344,12 @@ typedef struct Pt1FsSelf {
     int visId;
 } Pt1FsSelf;
 extern char g_FlashlightClickSound[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
-extern char g_LightMgr[];
-extern char D_004D9280[];
-extern char D_004D9240[];
-extern char D_004D9200[];
+extern char gLightMan[];
+extern char cSpecFx_vtable[];
+extern char cLightSrc_vtable[];
+extern char cPointLight_vtable[];
 #if 0 /* merge_units */
 extern "C" void cDazzleLight_DazzleCoversScreen();
 #endif /* merge_units */
@@ -382,8 +382,8 @@ extern "C" void cLightSrc_SfxStop();
 extern "C" void PointLightComp_Start();
 extern "C" void cSpecFx_SfxUpdate();
 extern "C" void cSpecFx_SfxRender();
-void * const D_004E15E0[16] = { (void*)0x0, (void*)0x0, (void*)cDazzleLight_dtor, (void*)PointLightComp_Start, (void*)cLightSrc_SfxStop, (void*)cSpecFx_SfxUpdate, (void*)cSpecFx_SfxRender, (void*)cLightSrc_Update, (void*)cDazzleLight_GetDazzlePct, (void*)cDazzleLight_DazzleCoversScreen, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)cDazzleLight_GetAttenDist, (void*)0x0, (void*)0x0 };
-extern char g_TargetVisMgr[];
+void * const cDazzleLight_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cDazzleLight_dtor, (void*)PointLightComp_Start, (void*)cLightSrc_SfxStop, (void*)cSpecFx_SfxUpdate, (void*)cSpecFx_SfxRender, (void*)cLightSrc_Update, (void*)cDazzleLight_GetDazzlePct, (void*)cDazzleLight_DazzleCoversScreen, (void*)cLightSrc_SetPosition, (void*)cLightSrc_Activate, (void*)cLightSrc_Deactivate, (void*)cDazzleLight_GetAttenDist, (void*)0x0, (void*)0x0 };
+extern char gTargetManager[];
 extern signed char D_004979B0;
 extern unsigned char g_LevelLightsDirty;
 extern "C" void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(Pt1FsSnd* e, void* preset, Pt1FsId* id);
@@ -411,7 +411,7 @@ extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
         Pt1FsSnd snd;
         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&snd, g_FlashlightClickSound, &id);
         snd.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
         cWeapon_SetHardpointActivation(self->owner->weapons, 7, on);
         snd.vt = D_004DAE30;
         cFileMan_dtor(&snd.s114, -1);
@@ -420,12 +420,12 @@ extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
     }
     self->on = on;
     if (self->on) {
-        Pt1FsLight* l = cLightMan_AddLight(g_LightMgr, 4);
+        Pt1FsLight* l = cLightMan_AddLight(gLightMan, 4);
         if (l) {
-            *(void**)((char*)l + 4) = D_004D9280;
+            *(void**)((char*)l + 4) = cSpecFx_vtable;
             l->kind = D_004979B0;
             l->flag1 = 0;
-            *(void**)((char*)l + 4) = D_004D9240;
+            *(void**)((char*)l + 4) = cLightSrc_vtable;
             l->intensity = 0.0f;
             l->enabled = 0;
             l->aux = 3;
@@ -440,28 +440,28 @@ extern "C" void cFlashlight_SetState(Pt1FsSelf* self, int on)
             l->dir.w = 1.0f;
             g_LevelLightsDirty = 1;
             l->id = 0;
-            *(void**)((char*)l + 4) = D_004D9200;
+            *(void**)((char*)l + 4) = cPointLight_vtable;
         }
         self->beam = l;
-        l = cLightMan_AddLight(g_LightMgr, 4);
+        l = cLightMan_AddLight(gLightMan, 4);
         if (l) {
             Pt1FsV4 color;
             Pt1FsV4 pos;
             cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(l, 0x40, tRGBA_ctor_float_float_float_float(&color, 1.0f, 1.0f, 1.0f, 1.0f), cVector_ctor_float_float_float_float(&pos, 0.0f, 0.0f, 0.0f, 0.0f), 0x10);
-            *(void**)((char*)l + 4) = ((char*)((char*)D_004E15E0));
+            *(void**)((char*)l + 4) = ((char*)((char*)cDazzleLight_vtable));
             l->extra = 0;
         }
         self->glow = l;
         self->level = -1.0f;
         if (self->beam) {
-            cTargetManager_AddGobj(g_TargetVisMgr, self->visId);
+            cTargetManager_AddGobj(gTargetManager, self->visId);
             self->beam->Enable();
         }
         if (self->glow)
             self->glow->Enable();
     } else {
         if (self->beam) {
-            cTargetManager_RemoveGobj(g_TargetVisMgr, self->visId);
+            cTargetManager_RemoveGobj(gTargetManager, self->visId);
             if (self->beam)
                 self->beam->Destroy(1);
             self->beam = 0;
@@ -485,9 +485,9 @@ static inline void merge_flush_func_0045B610(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
-extern void* const D_004E15E0[];
+extern void* const cDazzleLight_vtable[];
 #endif /* merge_units */
-#define D_004E15E0 ((char*)&D_004E15E0) /* merge_units */
+#define cDazzleLight_vtable ((char*)&cDazzleLight_vtable) /* merge_units */
 
 void cLightMan_RemoveLight(void* pool, void* p);
 }
@@ -504,22 +504,22 @@ extern "C" S_8580* cDazzleLight_dtor(S_8580* self, short flag)
 {
     S_8580* s = self;
     if (s) {
-        VT(s) = ((char*)D_004E15E0);
+        VT(s) = ((char*)cDazzleLight_vtable);
         if (s) {
-            VT(s) = D_004D9240;
+            VT(s) = cLightSrc_vtable;
             s->id = -1;
             self->Shutdown();
             g_LevelLightsDirty = 1;
             if (s)
-                VT(s) = D_004D9280;
+                VT(s) = cSpecFx_vtable;
         }
         if (flag > 0)
-            cLightMan_RemoveLight(g_LightMgr, s);
+            cLightMan_RemoveLight(gLightMan, s);
     }
     return s;
 }
 #pragma opt_common_subs reset
-#undef D_004E15E0 /* merge_units */
+#undef cDazzleLight_vtable /* merge_units */
 static inline void merge_flush_flashlight_45B8E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end flashlight_45B8E0 */
@@ -541,11 +541,11 @@ int cMemMan_Deallocate(...);
 int cTargetManager_RemoveGobj(...);
 int operator_delete(...);
 #if 0 /* merge_units */
-extern char g_TargetVisMgr;
+extern char gTargetManager;
 #endif /* merge_units */
-#define g_TargetVisMgr (*(char*)&g_TargetVisMgr) /* merge_units */
+#define gTargetManager (*(char*)&gTargetManager) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 /* Deleting destructor (called as (fl, 1) from 001b57c0); frees the object when (short)flags > 0. */
 extern "C" char * cFlashlight_dtor(Flashlight *fl, long long flags) {
@@ -554,7 +554,7 @@ extern "C" char * cFlashlight_dtor(Flashlight *fl, long long flags) {
     char * glare;
 
     if (fl != NULL) {
-        cTargetManager_RemoveGobj(&g_TargetVisMgr, fl->litSpot);
+        cTargetManager_RemoveGobj(&gTargetManager, fl->litSpot);
         light = (char *)(fl->beamLight);
         if ((light != NULL) && (light != NULL)) { /* inlined delete */
             ((VC0045B990 *)(light))->v0(1);
@@ -575,7 +575,7 @@ extern "C" char * cFlashlight_dtor(Flashlight *fl, long long flags) {
     }
     return (char *)(fl);
 }
-#undef g_TargetVisMgr /* merge_units */
+#undef gTargetManager /* merge_units */
 static inline void merge_flush_func_0045B990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045B990 */
@@ -592,7 +592,7 @@ int nGobjManager_GetNextId(...);
 void **cMemMan_Allocate(...);
 void **cGOBJ_ctor(...);
 extern char D_004C2018;
-extern char g_IdentityMatrix; /* identity matrix */
+extern char cMatrix_sUnitMatrix; /* identity matrix */
 }
 extern "C" Flashlight * cFlashlight_ctor(Flashlight * fl, int owner) {
     int kind;
@@ -611,7 +611,7 @@ extern "C" Flashlight * cFlashlight_ctor(Flashlight * fl, int owner) {
     }
     fl->litSpot = obj;
     spotObj = (void **)(fl->litSpot);
-    ((VC0045BAD0 *)(spotObj))->v34(&g_IdentityMatrix, 0); /* vcall +0x90: set transform to identity */
+    ((VC0045BAD0 *)(spotObj))->v34(&cMatrix_sUnitMatrix, 0); /* vcall +0x90: set transform to identity */
     fl->on = 0;
     fl->beamLight = 0;
     fl->glareLight = 0;

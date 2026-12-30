@@ -21,7 +21,7 @@ int stubDecode(void) {
 /* merge_units: begin medius_2DCA70 */
 #define F(p,T,o) (*(T *)((char *)(p) + (o)))
 typedef struct M2DCA70 { unsigned char b0, b1, b2, b3; int f4; int f8; int fC; } M2DCA70;
-extern int D_00598420;
+extern int PacketTypeUpdateClientStatus;
 extern int NetGetConnInfo(unsigned int, void **);
 extern int NetGetClientInfo(unsigned int, unsigned int, void **);
 extern unsigned char NetClientIndexToClientIndexPacket(unsigned int);
@@ -58,16 +58,16 @@ void SendMyClientStatus(unsigned int slot, int who)
             if (q == 0) continue;
             if (F(q, unsigned char, 0x28) != 1) continue;
             if (i == id) continue;
-            NetSendDmeMessage(0x50, slot, i, D_00598420, 0x10, &m);
+            NetSendDmeMessage(0x50, slot, i, PacketTypeUpdateClientStatus, 0x10, &m);
         }
         return;
     }
-    NetSendDmeMessage(0x50, slot, who, D_00598420, 0x10, &m);
+    NetSendDmeMessage(0x50, slot, who, PacketTypeUpdateClientStatus, 0x10, &m);
 }
 /* merge_units: end medius_2DCA70 */
 
 /* merge_units: begin func_002DCC08 */
-extern unsigned int D_0048C450;
+extern unsigned int JoinConnectionIndex;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, char **);
 #endif /* merge_units */
@@ -83,9 +83,9 @@ int NetGetMyPersistantObjectCount(unsigned short *out)
     int r;
     if (out == 0) return 0x17;
     *out = 0;
-    if (D_0048C450 == 4) return 0;
-    if (D_0048C450 >= 4) return 8;
-    r = NetGetConnInfo(D_0048C450, &p);
+    if (JoinConnectionIndex == 4) return 0;
+    if (JoinConnectionIndex >= 4) return 8;
+    r = NetGetConnInfo(JoinConnectionIndex, &p);
     if (r) return r;
     if (p == 0) return r;
     if (*(unsigned int *)(p + 0x400) >= 0x100) return 8;
@@ -109,16 +109,16 @@ unsigned short DmeToRtMsgConnectionIndex(int a)
 /* merge_units: end func_002DCD00 */
 
 /* merge_units: begin medius_2DCD20 */
-int D_0048C49C = 0x2000;
-int D_0048C4A0 = 0x2000;
+int gMesgLayerSendBufferSize = 0x2000;
+int gMesgLayerReceiveBufferSize = 0x2000;
 
 int RtMsgToDmeConnectionIndex(int a0) {
     return ((a0 & 65535) + ((unsigned int)((a0 & 65535)) < (unsigned int)(5)));
 }
 
 int NetISetBufferSize(int a0, int a1) {
-    *(int*)((char*)&D_0048C49C) = a0;
-    *(int*)((char*)&D_0048C4A0) = a1;
+    *(int*)((char*)&gMesgLayerSendBufferSize) = a0;
+    *(int*)((char*)&gMesgLayerReceiveBufferSize) = a1;
     return 0;
 }
 /* merge_units: end medius_2DCD20 */
@@ -194,7 +194,7 @@ int NetGetPercentileDelayToClient(unsigned int *out, unsigned int id)
 /* merge_units: end func_002DCE20 */
 
 /* merge_units: begin func_002DCF40 */
-const unsigned int D_0048C4B0[1] = { 0x0 };
+const unsigned int gP2P[1] = { 0x0 };
 extern int rt_p2p_get_buffer_stats(int, int *, int *, int *, int *);
 #if 0 /* merge_units */
 extern int DmeToRtMsgConnectionIndex(unsigned int);
@@ -208,7 +208,7 @@ int NetIGetBufferStatus(unsigned int a, int *o0, int *o1, int *o2, int *o3)
     int v[4];
     int r;
     if (a == 0xFFFF || a == 0) {
-        if (rt_p2p_get_buffer_stats((*(int*)D_0048C4B0), &v[0], &v[1], &v[2], &v[3])) return 0x25;
+        if (rt_p2p_get_buffer_stats((*(int*)gP2P), &v[0], &v[1], &v[2], &v[3])) return 0x25;
     } else {
         r = NetMapMsgClientError(rt_msg_client_get_buffer_status(DmeToRtMsgConnectionIndex(a), &v[0], &v[1], &v[2], &v[3]), 0x18);
         if (r) return r;

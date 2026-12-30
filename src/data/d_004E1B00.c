@@ -6,7 +6,7 @@ extern char D_1E68000[];
 extern void cActivateBodyTossMsg_v06();
 
 #if REGION_PAL || REGION_KOR
-extern char D_004B4EE8[];
+extern char ASK6_7_mblk[];
 #else
 extern int D_004E1D00[2];
 #endif
@@ -223,7 +223,7 @@ float D_004E1CF0[1] = { 0.07142857f };
 float D_004E1CF4[3] __attribute__((aligned(4))) = { 85.121086f, 0.0f, 0.0f };
 
 #if REGION_PAL || REGION_KOR
-void *D_004E1D00[2] = { (void *)0x20, D_004B4EE8 + 0x20 };
+void *D_004E1D00[2] = { (void *)0x20, ASK6_7_mblk + 0x20 };
 #else
 int D_004E1D00[2] = { 0x20, 0x4b4f08 };
 #endif
@@ -231,7 +231,7 @@ int D_004E1D00[2] = { 0x20, 0x4b4f08 };
 struct D_004E1D08_s D_004E1D08 __attribute__((aligned(8))) = {
     " ",
 #if REGION_PAL || REGION_KOR
-    { D_004B4EE8 + 0x120, D_004E1D00, &D_004E1D08 },
+    { ASK6_7_mblk + 0x120, D_004E1D00, &D_004E1D08 },
 #else
     { (void *)0x4b5008, D_004E1D00, &D_004E1D08 },
 #endif

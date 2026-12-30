@@ -99,7 +99,7 @@ extern struct ObjCC260* D_004FFC04;
 
 
 extern unsigned char g_DebugTriangle;
-extern char D_0055A300[];
+extern char nDevices_mJoystick[];
 void cGameFrontEnd_Render(struct ObjCC260*);
 void cGameFrontEnd_NextFrame(struct ObjCC260*);
 void cJoystick_Poll(void*);
@@ -125,7 +125,7 @@ void cGameFrontEnd_LobbyCallback(int arg0, int arg1)
             cGameFrontEnd_Render(D_004FFC04);
         }
     } else if (arg0 == 1) {
-        cJoystick_Poll(D_0055A300);
+        cJoystick_Poll(nDevices_mJoystick);
         GuiCanvas_ProcessInput_void(Gui_Canvas());
 #if REGION_PAL || REGION_KOR
         if (arg1) {

@@ -69,7 +69,7 @@ extern void cSystem_IsNetworked();
 extern void cPathSystem_HandleMessage();
 extern void cSystem_getSOBJClassId();
 extern void cSystem_ScriptHandleMessage();
-extern void * const D_004D96C0[];
+extern void * const cPathSystem_vtable[];
 #if 0 /* merge_units */
 extern void std_list_cPathSystemRequestPtr_dtor(void* p, int flag);
 #endif /* merge_units */
@@ -84,7 +84,7 @@ S_D170* cPathSystem_dtor(S_D170* self, short flag)
 { extern void std_list_cPathSystemRequestPtr_dtor(void* p, int flag); /* merge_units */
     if (self) {
         void* m;
-        self->vt = ((char*)D_004D96C0);
+        self->vt = ((char*)cPathSystem_vtable);
         m = (char*)self + 0x2C;
         if (m)
             std_list_cPathSystemRequestPtr_dtor(m, 0);
@@ -97,7 +97,7 @@ S_D170* cPathSystem_dtor(S_D170* self, short flag)
     }
     return self;
 }
-void * const D_004D96C0[16] = { (void*)0x0, (void*)0x0, (void*)cPathSystem_dtor, (void*)cPathSystem_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+void * const cPathSystem_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cPathSystem_dtor, (void*)cPathSystem_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
 static inline void merge_flush_func_0015D170(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015D170 */
@@ -477,10 +477,10 @@ struct Region { int p0; int n; int p8[2]; };
 struct RegionVec { int p0; int n; Region* data; };
 extern "C" {
 #if 0 /* merge_units */
-extern BoxVec* D_004EE118;
+extern BoxVec* cAIPathData_groupBox;
 #endif /* merge_units */
-extern char D_004EE118 []; /* merge_units */
-#define D_004EE118 (*(BoxVec **)&D_004EE118) /* merge_units */
+extern char cAIPathData_groupBox []; /* merge_units */
+#define cAIPathData_groupBox (*(BoxVec **)&cAIPathData_groupBox) /* merge_units */
 
 
 extern int D_004FFBE4;
@@ -575,11 +575,11 @@ int cAIPathData_GetGroupIndex(V4* pos, int hint)
     float bestD;
     int i;
     cAIPathData_InitSystem();
-    if (hint >= 0 && D_004EE118 && Contains(&D_004EE118->data[hint], pos)) {
+    if (hint >= 0 && cAIPathData_groupBox && Contains(&cAIPathData_groupBox->data[hint], pos)) {
         best = hint;
     } else
     for (i = 0; i < D_004FFBE4; i++) {
-        if (Contains(&D_004EE118->data[i], pos)) {
+        if (Contains(&cAIPathData_groupBox->data[i], pos)) {
             if (count == 0) {
                 best = i;
             } else {
@@ -604,7 +604,7 @@ int cAIPathData_GetGroupIndex(V4* pos, int hint)
     }
     return best;
 }
-#undef D_004EE118 /* merge_units */
+#undef cAIPathData_groupBox /* merge_units */
 #undef D_004FFBE8 /* merge_units */
 #undef cNode_GetLoc /* merge_units */
 #undef cAIPathData_GetClosestNodeIndex /* merge_units */
@@ -650,9 +650,9 @@ struct Box_0015DA70 : Box0_0015DA70 {
 struct BoxVec_0015DA70 { int p0; int n; Box_0015DA70* data; unsigned char owned; void Resize(int n, Box_0015DA70* f); Box_0015DA70& At(int i) { Box_0015DA70** pd = &data; return (*pd)[i]; } };
 extern "C" {
 #if 0 /* merge_units */
-extern BoxVec_0015DA70* D_004EE118;
+extern BoxVec_0015DA70* cAIPathData_groupBox;
 #endif /* merge_units */
-#define D_004EE118 (*(BoxVec_0015DA70 **)&D_004EE118) /* merge_units */
+#define cAIPathData_groupBox (*(BoxVec_0015DA70 **)&cAIPathData_groupBox) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -703,30 +703,30 @@ static inline void Grow(Box_0015DA70* b, float d)
 }
 void cAIPathData_InitSystem(void)
 {
-    if (!D_004EE118 && D_004FFBE4 > 0) {
+    if (!cAIPathData_groupBox && D_004FFBE4 > 0) {
         BoxVec_0015DA70* v;
         { AllocGuard g; v = (BoxVec_0015DA70*)cMemMan_Allocate(0, 0x10, D_0049C1B8, 0xB1A); }
         if (v) {
             std_vector_cBox_ctor(v);
             v->owned = 1;
         }
-        D_004EE118 = v;
+        cAIPathData_groupBox = v;
         {
             Box_0015DA70 init;
-            D_004EE118->Resize(D_004FFBE4, &init);
+            cAIPathData_groupBox->Resize(D_004FFBE4, &init);
         }
         for (int i = 0; i < D_004FFBE4; i++) {
             Region* r = &D_004FFBE8->data[i];
-            D_004EE118->data[i].Reset();
+            cAIPathData_groupBox->data[i].Reset();
             for (int j = 0; j < r->n; j++) {
                 V4_0015DA70 p = cNode_GetLoc(cAIPathData_GetNode(*std_vector_int_opIndex_uint(r, j)));
-                D_004EE118->At(i).Extend(&p);
+                cAIPathData_groupBox->At(i).Extend(&p);
             }
-            Grow(&D_004EE118->At(i), 2.0f);
+            Grow(&cAIPathData_groupBox->At(i), 2.0f);
         }
     }
 }
-#undef D_004EE118 /* merge_units */
+#undef cAIPathData_groupBox /* merge_units */
 #undef D_004FFBE8 /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef std_vector_cBox_ctor /* merge_units */
@@ -774,12 +774,12 @@ extern PtrTable* D_004FFBE0;
 #define D_004FFBE0 (*(PtrTable **)&D_004FFBE0) /* merge_units */
 
 
-extern int D_004EE130;
+extern int BogusNode;
 
-/* Returns table item i, or &D_004EE130 when no table exists. */
+/* Returns table item i, or &BogusNode when no table exists. */
 void* cAIPathData_GetNode(int i) {
     if (D_004FFBE0 != 0) return D_004FFBE0->items[i];
-    return &D_004EE130;
+    return &BogusNode;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004FFBE0 /* merge_units */
@@ -1432,7 +1432,7 @@ typedef struct Pt1NsMsg {
 typedef struct Pt1NsRouter { char pad0[0x20]; char queue[0x10]; } Pt1NsRouter;
 typedef struct Pt1NsIt { int i; } Pt1NsIt;
 extern "C" {
-extern char D_004ED9B8[];
+extern char nMSGGAME_cPathMessage_name[];
 extern "C" void Event_PackHeader();
 extern "C" void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
@@ -1444,7 +1444,7 @@ namespace mu_func_0015EBC0 { extern "C" void cPathMessage_dtor(); } /* merge_uni
 
 
 extern "C" void cPathMessage_Clone();
-void * const D_004D9760[6] = { (void*)0x0, (void*)0x0, (void*)cPathMessage_dtor, (void*)cPathMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId };
+void * const nMSGGAME_cPathMessage_vtable[6] = { (void*)0x0, (void*)0x0, (void*)cPathMessage_dtor, (void*)cPathMessage_Clone, (void*)Event_PackHeader, (void*)cMessage_getSOBJClassId };
 void cMessage_ctor_cMessageNameR(void* msg, void* name);
 void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int immediate);
 void* cMessage_dtor(void* msg, short flags);
@@ -1520,25 +1520,25 @@ extern "C" unsigned char cPathSystem_RequestNodeIndexFromGroup(Pt1NsRouter* r, P
                     node = res->node;
                     node2 = res->node2;
                     mp = &m;
-                    cMessage_ctor_cMessageNameR(mp, D_004ED9B8);
-                    mp->vt = ((char*)D_004D9760);
+                    cMessage_ctor_cMessageNameR(mp, nMSGGAME_cPathMessage_name);
+                    mp->vt = ((char*)nMSGGAME_cPathMessage_vtable);
                     mp->found = 0;
                     mp->node = node;
                     mp->node2 = node2;
                     actor = Pt1Ns_Root(actor);
                     QueueMessage_cMessageR_cSystemP_int(&m, actor, 1);
-                    m.vt = ((char*)D_004D9760);
+                    m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
                     cMessage_dtor(&m, 0);
                 } else {
                     Pt1NsMsg m;
                     Pt1NsMsg* mp = &m;
-                    cMessage_ctor_cMessageNameR(mp, D_004ED9B8);
-                    mp->vt = ((char*)D_004D9760);
+                    cMessage_ctor_cMessageNameR(mp, nMSGGAME_cPathMessage_name);
+                    mp->vt = ((char*)nMSGGAME_cPathMessage_vtable);
                     mp->found = 1;
                     mp->node = -1;
                     actor = Pt1Ns_Root(actor);
                     QueueMessage_cMessageR_cSystemP_int(&m, actor, 1);
-                    m.vt = ((char*)D_004D9760);
+                    m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
                     cMessage_dtor(&m, 0);
                 }
                 return 1;
@@ -1570,13 +1570,13 @@ extern "C" unsigned char cPathSystem_RequestNodeIndexFromGroup(Pt1NsRouter* r, P
     } else {
         Pt1NsMsg m;
         Pt1NsMsg* mp = &m;
-        cMessage_ctor_cMessageNameR(mp, D_004ED9B8);
-        mp->vt = ((char*)D_004D9760);
+        cMessage_ctor_cMessageNameR(mp, nMSGGAME_cPathMessage_name);
+        mp->vt = ((char*)nMSGGAME_cPathMessage_vtable);
         mp->found = 1;
         mp->node = -1;
         actor = Pt1Ns_Root(actor);
         QueueMessage_cMessageR_cSystemP_int(&m, actor, 1);
-        m.vt = ((char*)D_004D9760);
+        m.vt = ((char*)nMSGGAME_cPathMessage_vtable);
         cMessage_dtor(&m, 0);
     }
     return result;
@@ -1597,7 +1597,7 @@ static inline void merge_flush_func_0015EBC0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cPathMessage_dtor, D_004D9760, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cPathMessage_dtor, nMSGGAME_cPathMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_0015EF10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0015EF10 */
@@ -1675,7 +1675,7 @@ typedef struct RqMsg {
 typedef struct RqRouter { char pad0[0x20]; char queue[0x10]; } RqRouter;
 typedef struct RqIt { int i; } RqIt;
 extern "C" {
-extern void* const D_004D9760[6];
+extern void* const nMSGGAME_cPathMessage_vtable[6];
 
 #if 0 /* merge_units */
 RqReq* cPathSystem_GetRequestPending(RqRouter* r, RqActor* a, int kind);
@@ -1785,13 +1785,13 @@ extern "C" unsigned char cPathSystem_RequestPath(RqRouter* r, RqActor* actor, in
                 RqMsg m2;
                 if (actor) {
                 RqMsg* mp = &m2;
-                cMessage_ctor_cMessageNameR(mp, D_004ED9B8);
-                mp->vt = ((char*)D_004D9760);
+                cMessage_ctor_cMessageNameR(mp, nMSGGAME_cPathMessage_name);
+                mp->vt = ((char*)nMSGGAME_cPathMessage_vtable);
                 mp->found = 3;
                 mp->node = -1;
                 actor = Rq_Root(actor);
                 QueueMessage_cMessageR_cSystemP_int(&m2, actor, 1);
-                m2.vt = ((char*)D_004D9760);
+                m2.vt = ((char*)nMSGGAME_cPathMessage_vtable);
                 cMessage_dtor(&m2, 0);
                 return 1;
                 }
@@ -1855,12 +1855,12 @@ fill:
             RqMsg* mp;
             actor = Rq_Root(actor);
             mp = &m3;
-            cMessage_ctor_cMessageNameR(mp, D_004ED9B8);
-            mp->vt = ((char*)D_004D9760);
+            cMessage_ctor_cMessageNameR(mp, nMSGGAME_cPathMessage_name);
+            mp->vt = ((char*)nMSGGAME_cPathMessage_vtable);
             mp->found = 2;
             mp->node = -1;
             QueueMessage_cMessageR_cSystemP_int(&m3, actor, 1);
-            m3.vt = ((char*)D_004D9760);
+            m3.vt = ((char*)nMSGGAME_cPathMessage_vtable);
             cMessage_dtor(&m3, 0);
         }
         result = 1;
@@ -2203,8 +2203,8 @@ static inline void merge_flush_func_0015F780(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct CxPathNode { char pad[0x7C]; int region; } CxPathNode;
 typedef struct CxPathFollower { char pad[0x5C]; int current; char gap60[0x10]; void* actor; void* buffer; } CxPathFollower;
-extern char g_Game[];
-extern char g_NpcRouteMgr[];
+extern char gGameSystem[];
+extern char cPathSystem_name[];
 extern void* cSystemContainer_GetSystem(void*, void*);
 #if 0 /* merge_units */
 extern CxPathNode* cAIPathData_GetNode(int);
@@ -2217,7 +2217,7 @@ extern int cPathSystem_RequestPath(void*,void*,int,int,int,int,int,int,long long
 
 int cPathNavigator_Request_int_int_cVectorP(CxPathFollower* self,int start,int destination,int useRegion) { extern CxPathNode* cAIPathData_GetNode(int); extern int cPathSystem_RequestPath(void*,void*,int,int,int,int,int,int,long long); /* merge_units */
     int region=-1;
-    void* manager=cSystemContainer_GetSystem(g_Game,g_NpcRouteMgr);
+    void* manager=cSystemContainer_GetSystem(gGameSystem,cPathSystem_name);
     if(useRegion && destination>=0) region=cAIPathData_GetNode(destination)->region;
     return cPathSystem_RequestPath(manager,self->actor,start,-1,self->current,destination,region,useRegion,(long long)(int)self->buffer);
 }
@@ -2236,7 +2236,7 @@ typedef struct CxPathFollower2 {
     void* actor; void* buffer;
 } CxPathFollower2;
 unsigned char cPathNavigator_Request_cVectorR_int(CxPathFollower2* self,int kind,int region) { extern int cPathSystem_RequestPath(void*,void*,int,int,int,int,int,int,long long); /* merge_units */
-    void* manager=cSystemContainer_GetSystem(g_Game,g_NpcRouteMgr);
+    void* manager=cSystemContainer_GetSystem(gGameSystem,cPathSystem_name);
     int start=self->start;
     int previous=-1;
     if(self->flags.first || self->flags.second) {
@@ -2266,7 +2266,7 @@ extern int cPathSystem_RequestPath(void*, int, int, int, int, int, int, int, int
 
 unsigned char cPathNavigator_Request_int(Route_e1* self, int arg)
 { extern int cPathSystem_RequestPath(void*, int, int, int, int, int, int, int, int); /* merge_units */
-    void* svc = cSystemContainer_GetSystem(g_Game, g_NpcRouteMgr);
+    void* svc = cSystemContainer_GetSystem(gGameSystem, cPathSystem_name);
     int node = self->node;
     int extra = -1;
     if (self->b1 || self->b2) {
@@ -2523,9 +2523,9 @@ struct SnPath { char pad[0x70]; SnActor* actor; SnRoute* route; };
 struct SnMsg { void* vt; char pad[0x20]; unsigned char kind; char pad25[3]; int id; char pad2c[4]; };
 extern "C" {
 #if 0 /* merge_units */
-extern void* const D_004D9760[];
+extern void* const nMSGGAME_cPathMessage_vtable[];
 #endif /* merge_units */
-#define D_004D9760 (*(void * const (*)[])&D_004D9760) /* merge_units */
+#define nMSGGAME_cPathMessage_vtable (*(void * const (*)[])&nMSGGAME_cPathMessage_vtable) /* merge_units */
 
 
 
@@ -2554,8 +2554,8 @@ namespace mu_func_0015FE80 { extern "C" void QueueMessage_cMessageR_cSystemP_int
 void* cMessage_dtor(void* m, short flags);
 }
 static inline void Push(SnRoute* r, int v) { r->nodes[r->count] = v; r->count++; }
-static inline void Construct(SnMsg* m) { cMessage_ctor_cMessageNameR(m, D_004ED9B8); m->vt = ((char*)D_004D9760); m->kind = 2; m->id = -1; }
-static inline void Destroy(SnMsg* loc) { loc->vt = ((char*)D_004D9760); cMessage_dtor(loc, 0); }
+static inline void Construct(SnMsg* m) { cMessage_ctor_cMessageNameR(m, nMSGGAME_cPathMessage_name); m->vt = ((char*)nMSGGAME_cPathMessage_vtable); m->kind = 2; m->id = -1; }
+static inline void Destroy(SnMsg* loc) { loc->vt = ((char*)nMSGGAME_cPathMessage_vtable); cMessage_dtor(loc, 0); }
 #pragma opt_propagation off
 extern "C" bool cPathNavigator_FallToNode(SnPath* self, int node)
 {
@@ -2583,7 +2583,7 @@ extern "C" bool cPathNavigator_FallToNode(SnPath* self, int node)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004D9760 /* merge_units */
+#undef nMSGGAME_cPathMessage_vtable /* merge_units */
 #undef cNode_GetLoc /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */

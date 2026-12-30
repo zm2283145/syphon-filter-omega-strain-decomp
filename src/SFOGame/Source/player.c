@@ -48,14 +48,14 @@ void* cNetObj_GetPlayer(int); /* merge_units */
 
 
 
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 int Script_SetPlayerBodies(int* args)
 {
     unsigned char f = ((unsigned char)(args[0] != 0) != 0) ^ 1;
     int i;
     for (i = 0; i < 4; i++) {
         Plr_5400* p = cNetObj_GetPlayer(i);
-        if (p && p->kind == g_HumanActorClassKey)
+        if (p && p->kind == cHuman_mSubclassId)
             p->bodies = f;
     }
     return 0;
@@ -91,7 +91,7 @@ int Script_SetPlayerInvulnerability(int* args)
     C3Ent175480* e;
     for (i = 0; i < 4; i++) {
         e = cNetObj_GetPlayer(i);
-        if (e != 0 && e->team == g_HumanActorClassKey) {
+        if (e != 0 && e->team == cHuman_mSubclassId) {
             cHuman_SetInvulnerable(e, on);
         }
     }
@@ -115,7 +115,7 @@ typedef struct Msg_RB {
     int a;
 } Msg_RB;
 typedef struct Plr_RB { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_RB;
-extern char D_004F80A8[];
+extern char nMSGGAME_cRestoreBodyMsg_m_Name[];
 extern void cMessage_getSOBJClassId();
 #if 0 /* merge_units */
 extern void cRestoreBodyMsg_dtor();
@@ -126,7 +126,7 @@ void* cRestoreBodyMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 extern void cRestoreBodyMsg_Clone();
 extern void cRestoreBodyMsg_Pack();
-void * const D_004DC7D0[8] = { (void*)0x0, (void*)0x0, (void*)cRestoreBodyMsg_dtor, (void*)cRestoreBodyMsg_Clone, (void*)cRestoreBodyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cRestoreBodyMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cRestoreBodyMsg_dtor, (void*)cRestoreBodyMsg_Clone, (void*)cRestoreBodyMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_RB* msg, void* name);
 #endif /* merge_units */
@@ -155,21 +155,21 @@ void* cGOBJ_SOBJ_convert(void*); /* merge_units */
 int Script_RestoreBody(void** args)
 {
     Plr_RB* p = cGOBJ_SOBJ_convert(args[0]);
-    if (p->kind == g_HumanActorClassKey) {
+    if (p->kind == cHuman_mSubclassId) {
         Msg_RB m1;
         Msg_RB m2;
-        cMessage_ctor_cMessageNameR(&m1, D_004F80A8);
-        m1.vtable = ((char*)D_004DC7D0);
+        cMessage_ctor_cMessageNameR(&m1, nMSGGAME_cRestoreBodyMsg_m_Name);
+        m1.vtable = ((char*)nMSGGAME_cRestoreBodyMsg_vtable);
         m1.a = p->id;
         m1.kind = 0x15;
         m1.x1C = 0x40;
-        cMessage_ctor_cMessageNameR(&m2, D_004F80A8);
-        m2.vtable = ((char*)D_004DC7D0);
+        cMessage_ctor_cMessageNameR(&m2, nMSGGAME_cRestoreBodyMsg_m_Name);
+        m2.vtable = ((char*)nMSGGAME_cRestoreBodyMsg_vtable);
         m2.a = p->id;
         QueueMessage_cMessageR_cSystemP_int(&m2, p, 0);
-        m2.vtable = ((char*)D_004DC7D0);
+        m2.vtable = ((char*)nMSGGAME_cRestoreBodyMsg_vtable);
         cMessage_dtor(&m2, 0);
-        m1.vtable = ((char*)D_004DC7D0);
+        m1.vtable = ((char*)nMSGGAME_cRestoreBodyMsg_vtable);
         cMessage_dtor(&m1, 0);
     }
     return 0;
@@ -187,7 +187,7 @@ static inline void merge_flush_func_001754F0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cRestoreBodyMsg_dtor, D_004DC7D0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cRestoreBodyMsg_dtor, nMSGGAME_cRestoreBodyMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001755D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001755D0 */
@@ -205,7 +205,7 @@ typedef struct Msg_SB {
 } Msg_SB;
 typedef struct Plr_SB { char pad[0xC]; int id; char pad2[0x4C - 0x10]; int kind; } Plr_SB;
 typedef struct GObj_SB { char pad[0xC]; int id; char pad2[0x30 - 0x10]; Plr_SB* ctl; } GObj_SB;
-extern char D_004F80B8[];
+extern char nMSGGAME_cSwitchBodiesMsg_m_Name[];
 #if 0 /* merge_units */
 extern void cSwitchBodiesMsg_dtor();
 #endif /* merge_units */
@@ -215,7 +215,7 @@ void* cSwitchBodiesMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 extern void cSwitchBodiesMsg_Clone();
 extern void cSwitchBodiesMsg_Pack();
-void * const D_004DC7F0[8] = { (void*)0x0, (void*)0x0, (void*)cSwitchBodiesMsg_dtor, (void*)cSwitchBodiesMsg_Clone, (void*)cSwitchBodiesMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cSwitchBodiesMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSwitchBodiesMsg_dtor, (void*)cSwitchBodiesMsg_Clone, (void*)cSwitchBodiesMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_SB* msg, void* name);
 #endif /* merge_units */
@@ -252,16 +252,16 @@ int Script_SwitchBodies_2(void** args)
     b = cNPC_SOBJ_convert(args[1]);
     a = (Plr_SB*)cGOBJ_SOBJ_convert(args[0]);
     bp = b->ctl;
-    if (a->kind == g_HumanActorClassKey && bp->kind == g_HumanActorClassKey) {
+    if (a->kind == cHuman_mSubclassId && bp->kind == cHuman_mSubclassId) {
         Msg_SB msg;
-        cMessage_ctor_cMessageNameR(&msg, D_004F80B8);
-        msg.vtable = ((char*)D_004DC7F0);
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cSwitchBodiesMsg_m_Name);
+        msg.vtable = ((char*)nMSGGAME_cSwitchBodiesMsg_vtable);
         msg.a = a->id;
         msg.b = b->ctl->id;
         msg.kind = 0x15;
         msg.x1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&msg, a, 0);
-        msg.vtable = ((char*)D_004DC7F0);
+        msg.vtable = ((char*)nMSGGAME_cSwitchBodiesMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     return 0;
@@ -278,7 +278,7 @@ static inline void merge_flush_func_00175630(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cSwitchBodiesMsg_dtor, D_004DC7F0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cSwitchBodiesMsg_dtor, nMSGGAME_cSwitchBodiesMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00175700(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00175700 */
@@ -286,7 +286,7 @@ static inline void merge_flush_func_00175700(void) {} /* merge_units */
 /* merge_units: begin func_00175760 */
 #pragma push /* merge_units */
 #define cNPC_SOBJ_convert(a0) ((GObj_SB *)cNPC_SOBJ_convert((int)(a0))) /* merge_units */
-extern void* const D_004DC7F0[];
+extern void* const nMSGGAME_cSwitchBodiesMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_SB* msg, void* name);
 #endif /* merge_units */
@@ -316,16 +316,16 @@ int Script_SwitchBodies(void** args)
     b = cNPC_SOBJ_convert(args[0]);
     bp = b->ctl;
     a = g_LocalPlayer->ctl;
-    if (a->kind == g_HumanActorClassKey && bp->kind == g_HumanActorClassKey) {
+    if (a->kind == cHuman_mSubclassId && bp->kind == cHuman_mSubclassId) {
         Msg_SB msg;
-        cMessage_ctor_cMessageNameR(&msg, D_004F80B8);
-        msg.vtable = ((char*)D_004DC7F0);
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cSwitchBodiesMsg_m_Name);
+        msg.vtable = ((char*)nMSGGAME_cSwitchBodiesMsg_vtable);
         msg.a = a->id;
         msg.b = b->ctl->id;
         msg.kind = 0x15;
         msg.x1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&msg, a, 0);
-        msg.vtable = ((char*)D_004DC7F0);
+        msg.vtable = ((char*)nMSGGAME_cSwitchBodiesMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
     return 0;
@@ -370,7 +370,7 @@ int Script_PlayerGetItemCount(ScriptArg* args) {
     item[0] = args[1].i;
     itemValue = *(int*)item;
     actor = cGOBJ_SOBJ_convert(args[0].p);
-    if (actor->type == g_HumanActorClassKey) {
+    if (actor->type == cHuman_mSubclassId) {
         count = cInventory_GetCount_charP(actor->items, itemValue);
     } else {
         count = 0;
@@ -397,7 +397,7 @@ extern void cInventory_Remove_charP_int(void* inv, int a, int b);
 static inline void Do_001758A0(int b, int a, void* o)
 {
     Obj_P* p = cGOBJ_SOBJ_convert(o);
-    if (p->kind == g_HumanActorClassKey)
+    if (p->kind == cHuman_mSubclassId)
         cInventory_Remove_charP_int(p->inv, a, b);
 }
 int Script_PlayerRemoveItem(int* args)
@@ -424,7 +424,7 @@ extern void cInventory_Add_charP_int(void* inv, int a, int b);
 static inline void Do_00175910(int b, int a, void* o)
 {
     Obj_P* p = cGOBJ_SOBJ_convert(o);
-    if (p->kind == g_HumanActorClassKey)
+    if (p->kind == cHuman_mSubclassId)
         cInventory_Add_charP_int(p->inv, a, b);
 }
 int Script_PlayerAddItem(int* args)
@@ -454,7 +454,7 @@ typedef struct Msg_SM {
 } Msg_SM;
 typedef struct Ctl_SM { char pad[0x14]; unsigned char local; } Ctl_SM;
 typedef struct Plr_SM { char pad[0x30]; Ctl_SM* ctl; char pad2[0x1B8 - 0x34]; int maxNpc; } Plr_SM;
-extern char D_004F53F8[];
+extern char cMaxActiveNpcCountMsg_m_Name[];
 #if 0 /* merge_units */
 extern void cMaxActiveNpcCountMsg_dtor();
 #endif /* merge_units */
@@ -466,8 +466,8 @@ extern void cMaxActiveNpcCountMsg_Clone();
 extern void cMaxActiveNpcCountMsg_Pack();
 extern void cMaxActiveNpcCountMsg_GetMsgId();
 extern void cNetMsg_Pack();
-void * const D_004DAE70[8] = { (void*)0x0, (void*)0x0, (void*)cMaxActiveNpcCountMsg_dtor, (void*)cMaxActiveNpcCountMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cMaxActiveNpcCountMsg_Pack, (void*)cMaxActiveNpcCountMsg_GetMsgId };
-extern char D_004DCF10[];
+void * const cMaxActiveNpcCountMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cMaxActiveNpcCountMsg_dtor, (void*)cMaxActiveNpcCountMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cMaxActiveNpcCountMsg_Pack, (void*)cMaxActiveNpcCountMsg_GetMsgId };
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_SM* msg, void* name);
 #endif /* merge_units */
@@ -486,12 +486,12 @@ static inline void SetMax(int n, Plr_SM* p)
         p->maxNpc = n;
     } else {
         Msg_SM msg;
-        cMessage_ctor_cMessageNameR(&msg, D_004F53F8);
+        cMessage_ctor_cMessageNameR(&msg, cMaxActiveNpcCountMsg_m_Name);
         msg.count = n;
-        msg.vtable = ((char*)D_004DAE70);
+        msg.vtable = ((char*)cMaxActiveNpcCountMsg_vtable);
         msg.kind = 8;
         QueueMessage_cMessageR_cSystemP_int(&msg, p->ctl, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -515,7 +515,7 @@ static inline void merge_flush_func_00175980(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cMaxActiveNpcCountMsg_dtor, D_004DAE70, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cMaxActiveNpcCountMsg_dtor, cMaxActiveNpcCountMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00175A20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00175A20 */
@@ -592,7 +592,7 @@ int Script_cPlayer_RemoveWeaponFromSlot(Args_5B60* args)
     unsigned char slot = args->slot;
     GObj_P* o = args->o;
     Plr_P* p = o->ctl;
-    if (p && p->kind == g_HumanActorClassKey)
+    if (p && p->kind == cHuman_mSubclassId)
         cPlayer_RemoveWeapon(o, p->inv->s[slot].id, p);
     return 0;
 }
@@ -659,7 +659,7 @@ int Script_cPlayer_AddWeapon(Arg_5BF0* args)
     w[0] = args->id;
     h = args->obj->hum;
     id = w[0];
-    if (h && h->classKey == g_HumanActorClassKey && cWeaponDB_GetEntry(g_WeaponDatabase, id)->ok)
+    if (h && h->classKey == cHuman_mSubclassId && cWeaponDB_GetEntry(g_WeaponDatabase, id)->ok)
         cWeapon_Add(h->inv, id, 1, 1, 0, 0);
     return 0;
 }
@@ -687,7 +687,7 @@ int Script_cPlayer_ArmWeapon(int a0) {
     a1 = *(int*)(char*)loc;
     if (cond) goto L00175CC0;
     v1 = *(int*)((char*)a0 + 76);
-    v0 = g_HumanActorClassKey;
+    v0 = cHuman_mSubclassId;
     cond = v1 != v0;
     if (cond) goto L00175CC0;
     a0 = *(int*)((char*)a0 + 13604);
@@ -718,13 +718,13 @@ extern Game_P* g_Hud;
 
 
 
-static inline Plr_P_00175CD0* AsPlayer(GObj_P_00175CD0* o) { Plr_P_00175CD0* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
+static inline Plr_P_00175CD0* AsPlayer(GObj_P_00175CD0* o) { Plr_P_00175CD0* p = o->ctl; if (p && p->kind == cHuman_mSubclassId) return p; return 0; }
 static inline int ActiveId(Inv_P_00175CD0* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
 static inline int GetW(GObj_P_00175CD0* o)
 {
     int r = -1;
     Plr_P_00175CD0* p = o->ctl;
-    if (p && p->kind == g_HumanActorClassKey)
+    if (p && p->kind == cHuman_mSubclassId)
         r = ActiveId(p->inv);
     return r;
 }
@@ -876,7 +876,7 @@ extern Game_P_00175E20* g_Hud;
 
 
 
-static inline Plr_P* AsPlayer_00175E20(GObj_P* o) { Plr_P* p = o->ctl; return (p && p->kind == g_HumanActorClassKey) ? p : 0; }
+static inline Plr_P* AsPlayer_00175E20(GObj_P* o) { Plr_P* p = o->ctl; return (p && p->kind == cHuman_mSubclassId) ? p : 0; }
 extern void GuiGameScreen_BeginChooseMenu(Plr_P* pl, Plr_P* who);
 int Script_cPlayer_LaunchChooseMenu(GObj_P** args)
 {
@@ -896,8 +896,8 @@ static inline void merge_flush_func_00175E20(void) {} /* merge_units */
 #pragma push /* merge_units */
 extern int D_004EE788;     /* cPlayer class type id */
 extern int D_004EE790;     /* cPlayer script type */
-extern char D_00555070[];
-extern unsigned char g_IsMultiplayer;
+extern char gScriptInterpreter[];
+extern unsigned char cDME_m_bIsMultiplayer;
 extern int cGOBJ_SOBJ_toInt(void*);
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 #if 0 /* merge_units */
@@ -979,19 +979,19 @@ int cPlayer_getSOBJClassId(void) {
 }
 
 int cPlayer_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /*
  * For an NPC-class actor: calls cWeapon_Select on its inventory (a1 is passed
- * through) and, when the g_IsMultiplayer flag is set, cPlayerControls_NetSelectNextWeapon on the input state.
+ * through) and, when the cDME_m_bIsMultiplayer flag is set, cPlayerControls_NetSelectNextWeapon on the input state.
  */
 void cPlayer_SelectWeapon(PlayerComponent* self, int a1) {
     PlayerActor* actor = self->actor;
 
-    if (actor != 0 && actor->classToken == g_HumanActorClassKey) {
+    if (actor != 0 && actor->classToken == cHuman_mSubclassId) {
         cWeapon_Select(actor->inventory, a1);
-        if (g_IsMultiplayer != 0) {
+        if (cDME_m_bIsMultiplayer != 0) {
             cPlayerControls_NetSelectNextWeapon(&self->input, actor);
         }
     }
@@ -1026,7 +1026,7 @@ void cPlayer_RemoveWeapon(char * arg0, int arg1) {
     char * temp_s1;
 
     temp_s1 = (char *)(F_(arg0, 0x30, int));
-    if ((temp_s1 != NULL) && (F_(temp_s1, 0x4C, int) == g_HumanActorClassKey) && (F_(cWeaponDB_GetEntry(g_WeaponDatabase), 0x13C, int) != 0)) {
+    if ((temp_s1 != NULL) && (F_(temp_s1, 0x4C, int) == cHuman_mSubclassId) && (F_(cWeaponDB_GetEntry(g_WeaponDatabase), 0x13C, int) != 0)) {
         temp_v0 = cWeapon_GetWeaponSlot(arg1);
         temp_a0 = (char *)(F_(temp_s1, 0x3524, int));
         temp_a2 = temp_v0 & 0xFF;
@@ -1060,13 +1060,13 @@ extern Game_P_00176110* g_Hud;
 
 
 
-static inline Plr_P_00176110* AsPlayer_00176110(GObj_P_00176110* o) { Plr_P_00176110* p = o->ctl; if (p && p->kind == g_HumanActorClassKey) return p; return 0; }
+static inline Plr_P_00176110* AsPlayer_00176110(GObj_P_00176110* o) { Plr_P_00176110* p = o->ctl; if (p && p->kind == cHuman_mSubclassId) return p; return 0; }
 static inline int ActiveId_00176110(Inv_P_00176110* inv) { unsigned char c = inv->cur; if (c != 6) return inv->s[c].id; return -1; }
 int cPlayer_GetActiveWeapon(GObj_P_00176110* o)
 {
     int r = -1;
     Plr_P_00176110* p = o->ctl;
-    if (p && p->kind == g_HumanActorClassKey)
+    if (p && p->kind == cHuman_mSubclassId)
         r = ActiveId_00176110(p->inv);
     return r;
 }
@@ -1186,7 +1186,7 @@ static inline void merge_flush_func_00176220(void) {} /* merge_units */
 #define g_Hud (*(Game_P_00176220 **)&g_Hud) /* merge_units */
 #pragma global_optimizer off
 
-static inline Plr_P* AsPlayer_00176260(GObj_P* o) { Plr_P* p = o->ctl; return (p && p->kind == g_HumanActorClassKey) ? p : 0; }
+static inline Plr_P* AsPlayer_00176260(GObj_P* o) { Plr_P* p = o->ctl; return (p && p->kind == cHuman_mSubclassId) ? p : 0; }
 void cPlayer_LaunchChooseMenu_2(GObj_P* o)
 {
     Plr_P* pl = g_Hud->player;
@@ -1329,12 +1329,12 @@ static inline void merge_flush_func_00176400(void) {} /* merge_units */
 /* merge_units: begin func_00176540 */
 #pragma push /* merge_units */
 extern void* cGameSystem_GetAgentData(void* agents, int index);
-extern char g_Game[];
+extern char gGameSystem[];
 extern void cPlayerControls_HandleDeath(PlayerInputState* input);
 extern void cAgentData_AddScore(void* agent, int a1, int a2);
 
 void cPlayer_NoticeDeath(PlayerComponent* self) {
-    cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 8, 1);
+    cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 8, 1);
     cPlayerControls_HandleDeath(&self->input);
 }
 static inline void merge_flush_func_00176540(void) {} /* merge_units */
@@ -1425,7 +1425,7 @@ struct PC_76660 {
 };
 extern "C" {
 extern void* g_Fader;
-extern char D_004D9DE0[];
+extern char cCBData_vtable[];
 extern char D_004D9DC0[];
 extern char D_0049CAE8[];
 void nCallback_SetCallback(Q_76660* q);
@@ -1443,7 +1443,7 @@ void cPlayerControls_HandleRespawn(void*);
 }
 static inline void Init_76660(Q_76660* q, void* obj)
 {
-    q->vt = D_004D9DE0;
+    q->vt = cCBData_vtable;
     q->a = 1;
     q->type = 0xF;
     q->b = 0;
@@ -1523,7 +1523,7 @@ extern void operator_delete(void* p);
 S_6E60* cCBData_dtor(S_6E60* self, short flag)
 {
     if (self) {
-        self->vt = D_004D9DE0;
+        self->vt = cCBData_vtable;
         if (flag > 0)
             operator_delete(self);
     }

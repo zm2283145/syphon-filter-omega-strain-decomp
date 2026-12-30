@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D58[];
-extern char D_00497D5C[];
+extern char FindWorldByNameCallbackFunctionPtr[];
+extern char FindPlayerCallbackFunctionPtr[];
 
 int MediusUniqueCallbackFindWorldByNameResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D58;
+    v0 = *(int*)(char*)FindWorldByNameCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CE94;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackFindPlayerResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D5C;
+    v0 = *(int*)(char*)FindPlayerCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CECC;
     v0 = ((int (*)(void))v0)();

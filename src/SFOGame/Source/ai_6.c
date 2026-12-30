@@ -12,7 +12,7 @@
 #include "vtable_chain_dtor.h"
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cPriorityQueueItem_cPathCell_dtor, D_004D9788, D_004D9778)
+DEFINE_VTABLE_CHAIN_DTOR2(cPriorityQueueItem_cPathCell_dtor, cPriorityQueueItem_cPathCell_vtable, cParticleListItem_cPathCell_vtable)
 static inline void merge_flush_func_00165310(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00165310 */
@@ -22,7 +22,7 @@ static inline void merge_flush_func_00165310(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR1(cParticleListItem_cPathCell_dtor, D_004D9778)
+DEFINE_VTABLE_CHAIN_DTOR1(cParticleListItem_cPathCell_dtor, cParticleListItem_cPathCell_vtable)
 static inline void merge_flush_func_00165370(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00165370 */

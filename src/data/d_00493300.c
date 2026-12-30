@@ -23,7 +23,7 @@ float D_00493348[2] = { 0.95f, 0.0f };
 
 float D_00493350[4] = { 0.02f, 0.0f, 0.0f, 0.0f };
 
-int g_MorphCurveGrip[8] = {
+int triggerPullAnim[8] = {
     0, 0, 0x2, 0x3f800000,
     0x6, 0x3f800000, 0x8, 0,
 };
@@ -39,7 +39,7 @@ int g_MorphCurvePeriodic[12] = {
     0xffff, 0, 0, 0,
 };
 
-int WoundEffectTable[1] = { 0xffffffff };
+int bloodEffect[1] = { 0xffffffff };
 
 int D_004933D4[5] __attribute__((aligned(4))) = {
     0xffffffff, 0xffffffff, 0xffffffff, 0,
@@ -48,9 +48,9 @@ int D_004933D4[5] __attribute__((aligned(4))) = {
 
 int D_004933E8[2] = { 0xffffffff, 0 };
 
-int D_004933F0[2] = { 0xd06e2000, 0 };
+int specularMagic[2] = { 0xd06e2000, 0 };
 
-float D_004933F8[2] = { 16.0f, 0.0f };
+float specularPower[2] = { 16.0f, 0.0f };
 
 int D_00493400[2] = { 0x12c, 0 };
 

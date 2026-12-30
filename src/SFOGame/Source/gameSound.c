@@ -24,14 +24,14 @@ namespace mu_cPauseMusicCB_dtor { extern "C" void cPauseMusicCB_Call(); } /* mer
 #define cPauseMusicCB_Call mu_cPauseMusicCB_dtor::cPauseMusicCB_Call /* merge_units */
 
 extern void * const D_004DAC30[];
-extern char D_004D9DE0[];
+extern char cCBData_vtable[];
 }
 extern "C" Vt8Object* cPauseMusicCB_dtor(Vt8Object* self, short deleteFlag)
 {
     if (self) {
         self->vtable = ((char*)D_004DAC30);
         if (self)
-            self->vtable = D_004D9DE0;
+            self->vtable = cCBData_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }
@@ -48,7 +48,7 @@ static inline void merge_flush_func_001C61A0(void) {}
 #pragma push /* merge_units */
 #define AND &&
 typedef struct Msg_1C6200 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; } Msg_1C6200;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 extern void* g_Hud;
 #endif /* merge_units */
@@ -56,8 +56,8 @@ extern char g_Hud []; /* merge_units */
 #define g_Hud (*(void **)&g_Hud) /* merge_units */
 
 extern char D_0049F490[];
-extern char D_0051F098[];
-extern char D_004DE280[];
+extern char cNetLabelMsg_m_Name[];
+extern char cNetLabelMsg_vtable[];
 extern void cHud_AddPDAQuip(void* hud, char* a, char* b);
 extern void* nGlobalization_GetString_charP(char* key);
 extern void cHud_Message(void* hud, void* text);
@@ -92,18 +92,18 @@ void nGameSound_AddPDAQuip(char* name, char* text0, int silent)
             void* hud = g_Hud;
             cHud_Message(hud, nGlobalization_GetString_charP(D_0049F490));
         }
-        if (!silent AND g_IsMultiplayer) {
+        if (!silent AND cDME_m_bIsMultiplayer) {
             Msg_1C6200 m;
             Msg_1C6200* p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
             m.w24 = 0;
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             m.b28 = 2;
             p->key0 = name ? nGlobalization_GetStringIndex(name) : -1;
             p->key1 = text ? nGlobalization_GetStringIndex(text) : -1;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -118,7 +118,7 @@ static inline void merge_flush_func_001C6200(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
-DEFINE_VTABLE_BASE_DTOR(cNetLabelMsg_dtor, D_004DE280, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetLabelMsg_dtor, cNetLabelMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001C6350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6350 */
@@ -154,18 +154,18 @@ int Script_AddPDAQuip_2(ScriptArg_1C63B0* args)
             void* hud = g_Hud;
             cHud_Message(hud, nGlobalization_GetString_charP(D_0049F490));
         }
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             Msg_1C63B0 m;
             Msg_1C63B0* p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
             m.w24 = 0;
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             m.b28 = 2;
             p->key0 = name ? nGlobalization_GetStringIndex(name) : -1;
             p->key1 = text ? nGlobalization_GetStringIndex(text) : -1;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -198,18 +198,18 @@ int Script_AddPDAQuip(ScriptArg_1C63B0* args)
             void* hud = g_Hud;
             cHud_Message(hud, nGlobalization_GetString_charP(D_0049F490));
         }
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             Msg_1C63B0 m;
             Msg_1C63B0* p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
             m.w24 = 0;
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             m.b28 = 2;
             p->key0 = name ? nGlobalization_GetStringIndex(name) : -1;
             p->key1 = text ? nGlobalization_GetStringIndex(text) : -1;
             m.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(0, &m, -1, -1);
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -233,8 +233,8 @@ void* cMessage_dtor(void*, short);
 
 
 void* cFileMan_dtor(void*, short);
-extern char D_004DADF0[];
-extern char g_Game[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
+extern char gGameSystem[];
 extern unsigned char gameSound_MultiplayerFlag_1C6700(void);
 typedef struct A2C4 { int w[43]; } A2C4; typedef struct A228 { int w[39]; } A228; typedef struct A1E0 { int w[18]; } A1E0; typedef struct A124 { int w[47]; } A124; typedef struct A88 { int w[39]; } A88; typedef struct A10 { void* vt; int w[29]; } A10;
 /* stop all quips: broadcast a stop sound event; the message objects share one
@@ -246,8 +246,8 @@ void nGameSound_StopAllQuips(int unused) {
     if (&gameSound_MultiplayerFlag_1C6700 != 0) {
         cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&L.sp1E0, 4, "", 0, 0);
         cStopSoundMsg_ctor_cSndFxR_bool(&L.sp10, &L.sp1E0, 0);
-        QueueMessage_cMessageR_cSystemP_int(&L.sp10, g_Game, 0);
-        L.sp10.vt = D_004DADF0;
+        QueueMessage_cMessageR_cSystemP_int(&L.sp10, gGameSystem, 0);
+        L.sp10.vt = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(&L.sp124, -1);
         cFileMan_dtor(&L.sp88, -1);
         cMessage_dtor(&L.sp10, 0);
@@ -263,8 +263,8 @@ static inline void merge_flush_func_001C6650(void) {} /* merge_units */
 
 /* merge_units: begin func_001C6700 */
 #pragma push /* merge_units */
-extern unsigned char D_005721C0;
-unsigned char gameSound_MultiplayerFlag_1C6700(void) { if (g_IsMultiplayer) return D_005721C0; return 1; }
+extern unsigned char cDME_m_bIsHost;
+unsigned char gameSound_MultiplayerFlag_1C6700(void) { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_001C6700(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -284,7 +284,7 @@ typedef struct SoundMsg {
     char partA[0x9C];   /* 0x078 */
     char partB[0xAC];   /* 0x114 */
 } SoundMsg; /* size 0x1C0 */
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 
 
 #if 0 /* merge_units */
@@ -309,8 +309,8 @@ void nGameSound_PlayQuip_charP_cGOBJP_int(int a, int b, int c) { extern void Sou
     SoundMsg msg;
     cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, (const char*)a, (struct VoiceA210*)b, c);
     SoundMsg_WrapAction(&msg, &req);
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
-    msg.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
+    msg.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
@@ -374,11 +374,11 @@ void Voice_PlayQuip(char* name, int arg, int flags) { extern void SoundMsg_WrapA
 #endif
     cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req, 4, name, 0, arg);
     req.play = 1;
-    ok = g_IsMultiplayer ? D_005721C0 : 1;
+    ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         SoundMsg_WrapAction(&msg, &req);
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
-        msg.vtbl = D_004DAE10;
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
+        msg.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(msg.b, -1);
         cFileMan_dtor(msg.a, -1);
         cMessage_dtor(&msg, 0);
@@ -412,7 +412,7 @@ int nGameSound_StopMusic(const char* name, Hum_6890* h); /* merge_units */
 
 }
 static inline unsigned char IsPlayer_6890(Hum_6890* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
-static inline int LocalId_6890(Hum_6890* h) { int id; if (g_IsMultiplayer) { if (IsPlayer_6890(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline int LocalId_6890(Hum_6890* h) { int id; if (cDME_m_bIsMultiplayer) { if (IsPlayer_6890(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 extern "C" int nGameSound_StopMusic(const char* name, Hum_6890* h)
 {
     SoundEvent ev;
@@ -421,17 +421,17 @@ extern "C" int nGameSound_StopMusic(const char* name, Hum_6890* h)
     cStopSoundMsg_ctor_cSndFxR_bool(&ev, &req, 1);
     cFileMan_dtor(&req.b, -1);
     cFileMan_dtor(&req.a, -1);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (h->b14) {
             ev.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
         } else {
             cNetObj_SendMessage_int_cMessageR_int_int(0, &ev, 0, LocalId_6890(h));
         }
     } else {
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
     }
-    ev.vtable = D_004DADF0;
+    ev.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&ev.req.b, -1);
     cFileMan_dtor(&ev.req.a, -1);
     cMessage_dtor(&ev, 0);
@@ -467,15 +467,15 @@ extern "C" int nGameSound_PlayMusic(const char* name, Hum_6890* h)
     EffectMsg_WrapRequest(&ev, &req);
     cFileMan_dtor(&req.b, -1);
     cFileMan_dtor(&req.a, -1);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (h->b14) {
             ev.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
         } else {
             cNetObj_SendMessage_int_cMessageR_int_int(0, &ev, 0, LocalId_6890(h));
         }
     } else {
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
     }
     ev.vtable = D_004DAE30;
     cFileMan_dtor(&ev.req.b, -1);
@@ -509,18 +509,18 @@ typedef struct EventMsg {
 } EventMsg;
 
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_004DADF0;
+extern int nMSGGAME_cStopSoundMsg_vtable;
 #endif /* merge_units */
-extern char D_004DADF0 []; /* merge_units */
-#define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
+extern char nMSGGAME_cStopSoundMsg_vtable []; /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(int*)&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 
 
@@ -530,7 +530,7 @@ extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
 
 
 
-static inline int Snd_Allowed(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int Snd_Allowed(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 int nGameSound_StopSnd_eSndBank_charP_cGOBJP(int channel, int id, int obj) { extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int); /* merge_units */
     EventMsg msg;
     SndCmd cmd;
@@ -538,16 +538,16 @@ int nGameSound_StopSnd_eSndBank_charP_cGOBJP(int channel, int id, int obj) { ext
     cStopSoundMsg_ctor_cSndFxR_bool(&msg, &cmd, 0);
     cFileMan_dtor(cmd.partB, -1);
     cFileMan_dtor(cmd.partA, -1);
-    if (!g_IsMultiplayer || !Snd_Allowed()) msg.immediate = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 0);
-    msg.vtable = &D_004DADF0;
+    if (!cDME_m_bIsMultiplayer || !Snd_Allowed()) msg.immediate = 1;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 0);
+    msg.vtable = &nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_001C6B70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6B70 */
@@ -555,16 +555,16 @@ static inline void merge_flush_func_001C6B70(void) {} /* merge_units */
 /* merge_units: begin func_001C6C50 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_004DADF0;
+extern int nMSGGAME_cStopSoundMsg_vtable;
 #endif /* merge_units */
-#define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(int*)&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 struct SoundActionA210;
 struct VoiceA210;
@@ -584,14 +584,14 @@ int nGameSound_StopSnd_eSndBank_charP(int channel, int id) { extern void cStopSo
     cFileMan_dtor(cmd.partB, -1);
     cFileMan_dtor(cmd.partA, -1);
     msg.immediate = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 0);
-    msg.vtable = &D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 0);
+    msg.vtable = &nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
 }
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_001C6C50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C6C50 */
@@ -634,9 +634,9 @@ int Global_PlaySnd_2(int channel, int a, int b) { extern void SoundMsg_WrapActio
         SoundMsg_WrapAction(&msg1, &req1);
         cFileMan_dtor(req1.partB, -1);
         cFileMan_dtor(req1.partA, -1);
-        if (!g_IsMultiplayer || !Snd_Allowed()) msg1.immediate = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg1, g_Game, 0);
-        msg1.vtbl = D_004DAE10;
+        if (!cDME_m_bIsMultiplayer || !Snd_Allowed()) msg1.immediate = 1;
+        QueueMessage_cMessageR_cSystemP_int(&msg1, gGameSystem, 0);
+        msg1.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(msg1.partB, -1);
         cFileMan_dtor(msg1.partA, -1);
         cMessage_dtor(&msg1, 0);
@@ -645,8 +645,8 @@ int Global_PlaySnd_2(int channel, int a, int b) { extern void SoundMsg_WrapActio
         EffectMsg_WrapRequest(&msg2, &req2);
         cFileMan_dtor(req2.partB, -1);
         cFileMan_dtor(req2.partA, -1);
-        if (!g_IsMultiplayer || !Snd_Allowed()) msg2.immediate = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg2, g_Game, 0);
+        if (!cDME_m_bIsMultiplayer || !Snd_Allowed()) msg2.immediate = 1;
+        QueueMessage_cMessageR_cSystemP_int(&msg2, gGameSystem, 0);
         msg2.vtbl = D_004DAE30;
         cFileMan_dtor(msg2.partB, -1);
         cFileMan_dtor(msg2.partA, -1);
@@ -678,14 +678,14 @@ int Global_PlaySnd(int chan, int a) {
         msg1.immediate = 1;
         cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req2, channel, (const char*)a, 0, 0);
         SoundMsg_WrapAction(&msg2, &req2);
-        QueueMessage_cMessageR_cSystemP_int(&msg2, g_Game, 0);
-        msg2.vtbl = D_004DAE10;
+        QueueMessage_cMessageR_cSystemP_int(&msg2, gGameSystem, 0);
+        msg2.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(msg2.partB, -1);
         cFileMan_dtor(msg2.partA, -1);
         cMessage_dtor(&msg2, 0);
         cFileMan_dtor(req2.partB, -1);
         cFileMan_dtor(req2.partA, -1);
-        msg1.vtbl = D_004DAE10;
+        msg1.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(msg1.partB, -1);
         cFileMan_dtor(msg1.partA, -1);
         cMessage_dtor(&msg1, 0);
@@ -697,7 +697,7 @@ int Global_PlaySnd(int chan, int a) {
         msg3.immediate = 1;
         cSndFx_ctor_int_charP_cGOBJP_int((struct SoundActionA210*)&req4, channel, (const char*)a, 0, 0);
         EffectMsg_WrapRequest(&msg4, &req4);
-        QueueMessage_cMessageR_cSystemP_int(&msg4, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&msg4, gGameSystem, 0);
         msg4.vtbl = D_004DAE30;
         cFileMan_dtor(msg4.partB, -1);
         cFileMan_dtor(msg4.partA, -1);
@@ -905,7 +905,7 @@ int cNetMsg_GetInt(); /* merge_units */
 
 void* nGlobalization_GetStringTag(int);
 void Voice_PlayQuip(char* name, int arg, int flags);
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern char D_004DAC70[];
 extern char D_004F2D00[];
 
@@ -920,7 +920,7 @@ void cPlayQuipMsg_NetReceive(void)
     cNetMsg_GetInt(&m.arg);
     p = (m.id != -1) ? nGlobalization_GetStringTag(m.id) : 0;
     if (p) Voice_PlayQuip((char*)p, m.arg, 1);
-    m.vt = D_004DCF10;
+    m.vt = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
 }
 static inline void merge_flush_func_001C7340(void) {} /* merge_units */
@@ -933,18 +933,18 @@ static inline void merge_flush_func_001C7340(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cStopAllQuipsMsg_dtor_2, D_004DAC70, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cStopAllQuipsMsg_dtor_2, D_004DAC70, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001C73F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C73F0 */
 
 /* merge_units: begin func_001C7460 */
 #pragma push /* merge_units */
-extern unsigned char* D_005061D0; /* stream cursor */
+extern unsigned char* cNetMsg_sBuffPtr; /* stream cursor */
 
 static inline unsigned char ReadU8(void)
 {
-    return *D_005061D0++;
+    return *cNetMsg_sBuffPtr++;
 }
 
 static inline short ReadS16(void)
@@ -1020,7 +1020,7 @@ void cStopAllQuipsMsg_NetReceive(void)
     cMessage_ctor_cMessageNameR(&ev, D_004F2CE8);
     ev.vtable = ((char*)D_004DAC50);
     nGameSound_StopAllQuips(1);
-    ev.vtable = D_004DCF10;
+    ev.vtable = cNetMsg_vtable;
     cMessage_dtor(&ev, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1033,7 +1033,7 @@ static inline void merge_flush_func_001C7500(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cPlayQuipMsg_dtor_2, D_004DAC50, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cPlayQuipMsg_dtor_2, D_004DAC50, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001C7550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C7550 */
@@ -1377,7 +1377,7 @@ extern "C" void cGameSound_PauseMusic(Self_7E00* self, int on)
                 e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x591, 0x597), 0x597));
             }
             if (e) {
-                e->vt = D_004D9DE0;
+                e->vt = cCBData_vtable;
                 e->b4 = 0;
                 e->time = 0xFA0;
                 e->b5 = 0;
@@ -1399,7 +1399,7 @@ extern "C" void cGameSound_PauseMusic(Self_7E00* self, int on)
                 e = (SndEv_7E00*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x5A2, 0x5a8), 0x5a8));
             }
             if (e) {
-                e->vt = D_004D9DE0;
+                e->vt = cCBData_vtable;
                 e->b4 = 0;
                 e->time = 0xFA0;
                 e->b5 = 0;
@@ -1620,7 +1620,7 @@ extern "C" void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* 
                     e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x4C4, 0x4ca), 0x4ca));
                 }
                 if (e) {
-                    e->vt = D_004D9DE0;
+                    e->vt = cCBData_vtable;
                     e->b4 = 0;
                     e->time = 0x7D0;
                     e->b5 = 0;
@@ -1643,7 +1643,7 @@ extern "C" void cGameSound_StopVAG(Ent_83A0* self, signed char type, Slot_83A0* 
                     e = (SndEv_83A0*)cMemMan_Allocate(0, 0x10, D_0049F4A0, REGION_KSEL(REGION_SEL(0x4DA, 0x4e0), 0x4e0));
                 }
                 if (e) {
-                    e->vt = D_004D9DE0;
+                    e->vt = cCBData_vtable;
                     e->b4 = 0;
                     e->time = 0x7D0;
                     e->b5 = 0;
@@ -1745,7 +1745,7 @@ extern "C" {
 extern unsigned char g_GameState;
 
 extern char D_004F53C8[];
-extern char D_004DAE10[], D_004DAE30[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[], D_004DAE30[];
 extern char D_0049F520[], D_0049F528[];
 #if 0 /* merge_units */
 cSndFx* cGameSound_AddToPlaylist(cGameSound* self, const cSndFx* fx, unsigned char flag);
@@ -1842,7 +1842,7 @@ namespace mu_func_001C8770 { extern "C" void cGameSound_CalcVolPan(cGameSound* s
 
 struct cPlaySoundMsg : cMessageX {
     cPlaySoundMsg(const cSndFx& f) { SoundMsg_WrapAction(this, &f); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cPlaySoundMsg() { vt = D_004DAE10; cFileMan_dtor(&fx.mLipFile, -1); cFileMan_dtor(&fx.mSndFile, -1); cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cPlaySoundMsg() { vt = nMSGGAME_cPlaySoundMsg_vtable; cFileMan_dtor(&fx.mLipFile, -1); cFileMan_dtor(&fx.mSndFile, -1); cMessage_dtor(this, 0); }
 };
 struct cEffectMsg : cMessageX {
     cEffectMsg(const cSndFx& f) { EffectMsg_WrapRequest(this, &f); }
@@ -1910,7 +1910,7 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
             {
                 cPlaySoundMsg msg(sndFx);
                 msg.immediate = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
             }
         } else {
             char vagName[64];
@@ -1967,7 +1967,7 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
     } else {
         cEffectMsg msg(sndFx);
         msg.immediate = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
     }
 }
 #undef cGameSound_AddToPlaylist /* merge_units */
@@ -2408,7 +2408,7 @@ typedef struct E1C9710 { char pad[0x90]; void* ptr; unsigned char flag; char pad
 extern void snd_CloseVAGStreaming(void);
 extern void snd_UnloadBank(int);
 extern void cHogList_Close(void* a, const char* name);
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char D_004FFB8C[];
 #if REGION_PAL
 #define D_0049F550 D_pal_004A6730 /* PAL format has a language suffix */
@@ -2457,7 +2457,7 @@ void cGameSound_Unload(char* arg0) {
     char c[0x80];
     char* fs = D_004FFB8C;
     /* Korean: both the voice and the second bank name carry the language suffix */
-    sprintf(a, D_0049F550, D_0048B2F8, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()) REGION_KARG(Loc_GetLanguageSuffix()));
+    sprintf(a, D_0049F550, gDataPath, g_LevelDirName REGION_PAL_ARG(Loc_GetLanguageSuffix()) REGION_KARG(Loc_GetLanguageSuffix()));
     sprintf(b, D_0049F570 REGION_KARG(Loc_GetLanguageSuffix()));
     sprintf(c, D_0049F590, g_LevelDirName);
     cHogList_Close(fs, a);
@@ -2530,13 +2530,13 @@ int cGameSound_Load(char* arg0) { extern int cHogFile_GetBlockIndex(Arc1C98D0* a
             suf = Loc_GetLanguageSuffix_eLanguage(0);
         else
             suf = Loc_GetLanguageSuffix();
-        sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
-        sprintf(vag, "%s\\%s\\SNDVAG%s.HOG", D_0048B2F8, g_LevelDirName, suf);
+        sprintf(snd, "%s\\%s\\SND.HOG", gDataPath, g_LevelDirName);
+        sprintf(vag, "%s\\%s\\SNDVAG%s.HOG", gDataPath, g_LevelDirName, suf);
         sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", suf);
     }
 #else
-    sprintf(snd, "%s\\%s\\SND.HOG", D_0048B2F8, g_LevelDirName);
-    sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", D_0048B2F8, g_LevelDirName, Loc_GetLanguageSuffix());
+    sprintf(snd, "%s\\%s\\SND.HOG", gDataPath, g_LevelDirName);
+    sprintf(vag, "%s\\%s\\SNDVAG.HOG%s", gDataPath, g_LevelDirName, Loc_GetLanguageSuffix());
     sprintf(vagloc, "ZMEDIA\\SNDVAG%s.HOG", Loc_GetLanguageSuffix());
 #endif
     sprintf(music, D_0049F590);
@@ -2650,7 +2650,7 @@ extern "C" {
 int* cMessage_Name(void* msg);
 extern int D_004F5370;
 extern int D_004F5378;
-extern int D_005436B0;
+extern int nMSGLIB_cNextFrameMsg_mName;
 extern int g_PlaySndMsgClass;
 #if 0 /* merge_units */
 extern int D_004F53C8;
@@ -2722,7 +2722,7 @@ extern "C" unsigned char cGameSound_HandleMessage(void* self, Msg* msg)
         cGameSound_Init(self);
     } else if (t = *cMessage_Name(msg), t == D_004F5378) {
         cGameSound_Load(self);
-    } else if (t = *cMessage_Name(msg), t == D_005436B0) {
+    } else if (t = *cMessage_Name(msg), t == nMSGLIB_cNextFrameMsg_mName) {
         cGameSound_NextFrame(self);
     } else if (t = *cMessage_Name(msg), t == g_PlaySndMsgClass) {
         cGameSound_PlaySound(self, msg->data);
@@ -2789,9 +2789,9 @@ struct O1CA750* cGameSound_dtor(struct O1CA750* self, short deleteFlag); /* merg
 
 extern void cSystem_getSOBJClassId();
 extern void cSystem_ScriptHandleMessage();
-void * const D_004DACB0[16] = { (void*)0x0, (void*)0x0, (void*)cGameSound_dtor, (void*)cGameSound_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
+void * const cGameSound_vtable[16] = { (void*)0x0, (void*)0x0, (void*)cGameSound_dtor, (void*)cGameSound_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)0x0 };
 /* receiver registration data */
-extern char D_004F2CC0[];
+extern char cGameSound_mSystemName[];
 extern void* cSystem_ctor(void* self, void* info);
 extern void* __construct_array(void* array, void* ctor, void* dtor, int size, int count);
 #if 0 /* merge_units */
@@ -2816,8 +2816,8 @@ char* cGameSound_tSndFxPlayList_ctor(char* self); /* merge_units */
 
 
 SoundMgr* cGameSound_ctor(SoundMgr* self) { extern void* cGameSound_tSndFxPlayList_dtor(void* channel, int flags); extern void* cGameSound_tSndFxPlayList_ctor(void* channel); /* merge_units */
-    cSystem_ctor(self, D_004F2CC0);
-    self->vtable = ((char*)D_004DACB0);
+    cSystem_ctor(self, cGameSound_mSystemName);
+    self->vtable = ((char*)cGameSound_vtable);
     __construct_array(self->channels, cGameSound_tSndFxPlayList_ctor, cGameSound_tSndFxPlayList_dtor, sizeof(SoundChannel), 50);
     self->unk54A8 = 0;
     self->unk54AC = 0;
@@ -3270,7 +3270,7 @@ static inline void merge_flush_func_001CA5D0(void) {} /* merge_units */
 /* merge_units: begin cStopVagCB_dtor */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_VT8_CHAIN_DTOR(cStopVagCB_dtor, D_004DAC90, D_004D9DE0)
+DEFINE_VT8_CHAIN_DTOR(cStopVagCB_dtor, D_004DAC90, cCBData_vtable)
 static inline void merge_flush_cStopVagCB_dtor(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopVagCB_dtor */
@@ -3279,7 +3279,7 @@ static inline void merge_flush_cStopVagCB_dtor(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern void* const D_004DACB0[];
+extern void* const cGameSound_vtable[];
 void __destroy_array(void* p, void* dtor, int size, int n);
 #if 0 /* merge_units */
 void* cGameSound_tSndFxPlayList_dtor(void* self, short deleteFlag);
@@ -3297,7 +3297,7 @@ struct O1CA750 { void* vtable; char pad[0x2C]; char items[0x32][0x1B0]; };
 extern "C" O1CA750* cGameSound_dtor(O1CA750* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DACB0);
+        self->vtable = ((char*)cGameSound_vtable);
         __destroy_array(self->items, (void*)cGameSound_tSndFxPlayList_dtor, 0x1B0, 0x32);
         cSystem_dtor(self, 0);
         if (deleteFlag > 0) operator_delete(self);

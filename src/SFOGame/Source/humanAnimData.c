@@ -294,20 +294,20 @@ static inline void merge_flush_func_001EFE70(void) {} /* merge_units */
 extern "C" {
 extern "C" void cSkaAnim_PlaybackGroupId();
 extern "C" void cSkaRotatableAnim_UpdateNodes();
-extern void * const D_004DFC10[];
+extern void * const cSkaRotatableAnim_vtable[];
 void* cSkaAnim_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* cSkaRotatableAnim_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DFC10);
+        self->vtable = ((char*)cSkaRotatableAnim_vtable);
         cSkaAnim_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DFC10[8] = { (void*)0x0, (void*)0x0, (void*)cSkaRotatableAnim_dtor, (void*)cSkaRotatableAnim_UpdateNodes, (void*)cSkaAnim_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSkaRotatableAnim_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSkaRotatableAnim_dtor, (void*)cSkaRotatableAnim_UpdateNodes, (void*)cSkaAnim_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
 static inline void merge_flush_func_001F04E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F04E0 */
@@ -315,9 +315,9 @@ static inline void merge_flush_func_001F04E0(void) {} /* merge_units */
 /* merge_units: begin func_001F0540 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DFC10;
+extern void* cSkaRotatableAnim_vtable;
 #endif /* merge_units */
-#define D_004DFC10 (*(void **)&D_004DFC10) /* merge_units */
+#define cSkaRotatableAnim_vtable (*(void **)&cSkaRotatableAnim_vtable) /* merge_units */
 
 
 
@@ -328,14 +328,14 @@ extern int cSkaAnim_ctor_eType_cSkaAnimR_eAxisOfMotion_bool(Unk1F0540*, int, int
 
 Unk1F0540* cSkaRotatableAnim_ctor(Unk1F0540* self, int a1, int a2, Vec4* a3, int t0, float f12, float f13) {
     cSkaAnim_ctor_eType_cSkaAnimR_eAxisOfMotion_bool(self, 1, a2, 0, t0);
-    self->vtable = &D_004DFC10;
+    self->vtable = &cSkaRotatableAnim_vtable;
     self->unk50 = a1;
     self->unk54 = f12;
     self->unk58 = f13;
     cVector_ctor_cVectorR(&self->unk60, a3);
     return self;
 }
-#undef D_004DFC10 /* merge_units */
+#undef cSkaRotatableAnim_vtable /* merge_units */
 static inline void merge_flush_func_001F0540(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F0540 */
@@ -1137,7 +1137,7 @@ static inline void merge_flush_func_001F2930(void) {} /* merge_units */
 extern "C" {
 extern "C" void cSkaSwitch_UpdateNodes();
 extern "C" void cSkaNode_PlaybackGroupId();
-extern void * const D_004DFBB0[];
+extern void * const cSkaSwitch_vtable[];
 void* cArray_cSkaSwitchItem_dtor(void* self, short deleteFlag);
 #if 0 /* merge_units */
 void* cSkaNode_dtor(void* self, short deleteFlag);
@@ -1156,7 +1156,7 @@ struct O1F2990 { void* vtable; char pad[0x20]; char member[4]; };
 extern "C" O1F2990* cSkaSwitch_dtor(O1F2990* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DFBB0);
+        self->vtable = ((char*)cSkaSwitch_vtable);
         cArray_cSkaSwitchItem_dtor(self->member, -1);
         cSkaNode_dtor(self, 0);
         if (deleteFlag > 0)
@@ -1164,7 +1164,7 @@ extern "C" O1F2990* cSkaSwitch_dtor(O1F2990* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DFBB0[8] = { (void*)0x0, (void*)0x0, (void*)cSkaSwitch_dtor, (void*)cSkaSwitch_UpdateNodes, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSkaSwitch_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSkaSwitch_dtor, (void*)cSkaSwitch_UpdateNodes, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
 #undef cSkaNode_dtor /* merge_units */
 static inline void merge_flush_func_001F2990(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1175,18 +1175,18 @@ static inline void merge_flush_func_001F2990(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_chain_dtor.h"
 
-extern void * const D_004DFC50[];
+extern void * const cSkaNode_vtable[];
 extern "C" VtableChainObject* cSkaNode_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DFC50);
+        self->vtable = ((char*)cSkaNode_vtable);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DFC50[8] = { (void*)0x0, (void*)0x0, (void*)cSkaNode_dtor, (void*)0x0, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cSkaNode_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cSkaNode_dtor, (void*)0x0, (void*)cSkaNode_PlaybackGroupId, (void*)0x0, (void*)0x0, (void*)0x0 };
 static inline void merge_flush_func_001F2A00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F2A00 */
@@ -1218,9 +1218,9 @@ static inline void merge_flush_func_001F2B10(void) {} /* merge_units */
 /* merge_units: begin func_001F2B70 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DFBB0;
+extern void* cSkaSwitch_vtable;
 #endif /* merge_units */
-#define D_004DFBB0 (*(void **)&D_004DFBB0) /* merge_units */
+#define cSkaSwitch_vtable (*(void **)&cSkaSwitch_vtable) /* merge_units */
 
 
 
@@ -1249,13 +1249,13 @@ ObjVec * cArray_cSkaSwitchItem_ctor_void(); /* merge_units */
 /* Constructor of the type-3 motion node (same layout as MotionSlider up to 0x34). */
 MotionSlider* cSkaSwitch_ctor(MotionSlider* self, int a1, int a2, int a3) { extern void cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(int, ObjVec*); /* merge_units */
     cSkaNode_ctor_eType_cQuaternionR(&self->base, 3, a3);
-    self->base.vtable = &D_004DFBB0;
+    self->base.vtable = &cSkaSwitch_vtable;
     self->unk20 = a1;
     cArray_cSkaSwitchItem_ctor_void(&self->children);
     cSkaInitListOfPointers_cSkaSwitchItem_CopyPointerContentsToArray(a2, &self->children);
     return self;
 }
-#undef D_004DFBB0 /* merge_units */
+#undef cSkaSwitch_vtable /* merge_units */
 static inline void merge_flush_func_001F2B70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F2B70 */
@@ -1744,9 +1744,9 @@ static inline void merge_flush_func_001F3140(void) {} /* merge_units */
 /* merge_units: begin func_001F31B0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DFC50;
+extern void* cSkaNode_vtable;
 #endif /* merge_units */
-#define D_004DFC50 (*(void **)&D_004DFC50) /* merge_units */
+#define cSkaNode_vtable (*(void **)&cSkaNode_vtable) /* merge_units */
 
 extern int cQuaternion_ctor_cQuaternionR(int*, int);
 
@@ -1755,12 +1755,12 @@ void* cAllocator_cSkaSwitchItem_ctor_void(void* self) {
 }
 
 MotionNode* cSkaNode_ctor_eType_cQuaternionR(MotionNode* self, int type, int name) {
-    self->vtable = &D_004DFC50;
+    self->vtable = &cSkaNode_vtable;
     self->type = type;
     cQuaternion_ctor_cQuaternionR(&self->name, name);
     return self;
 }
-#undef D_004DFC50 /* merge_units */
+#undef cSkaNode_vtable /* merge_units */
 static inline void merge_flush_func_001F31B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001F31B0 */

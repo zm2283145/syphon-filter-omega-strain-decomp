@@ -88,9 +88,9 @@ int rt_comm_metric_print(void)
 
 /* merge_units: begin func_002F6B80 */
 const unsigned int D_004908A0[2] = { 0x0, 0x0 };
-const unsigned int D_004908A8[6] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
-const unsigned int D_004908C0[5] = { 0x0, 0x0, 0x0, 0x0, 0x0 };
-extern int D_004908D4;
+const unsigned int gszLocalIP[6] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+const unsigned int gszBroadcastIP[5] = { 0x0, 0x0, 0x0, 0x0, 0x0 };
+extern int gInterfaceID;
 extern char D_00525600[];
 extern char D_00525640[];
 extern void sceSifMInitRpc(int);
@@ -108,10 +108,10 @@ int rt_comm_platform2_startup(void)
     if (sceLibnetRegisterHandler(D_00525600, D_00525640) < 0) return 1;
     r = rt_comm_platform2_wait_for_interface_startup();
     if (r) return r;
-    if (D_004908D4 < 0) return 1;
-    r = rt_comm_platform2_get_local_ip_from_stack(((char*)D_004908A8));
+    if (gInterfaceID < 0) return 1;
+    r = rt_comm_platform2_get_local_ip_from_stack(((char*)gszLocalIP));
     if (r) return r;
-    r = rt_comm_platform2_get_broadcast_ip_from_stack(((char*)D_004908C0));
+    r = rt_comm_platform2_get_broadcast_ip_from_stack(((char*)gszBroadcastIP));
     if (r) return r;
     (*(unsigned char*)D_004908A0) = 1;
     return 0;
@@ -132,7 +132,7 @@ int rt_comm_platform2_shutdown(void)
     if (sceLibnetUnregisterHandler(D_00525600, D_00525640) < 0) return 1;
     sceLibnetTerminate(D_00525600);
     D_004908A0 = 0;
-    D_004908D4 = -1;
+    gInterfaceID = -1;
     return 0;
 }
 #undef D_004908A0 /* merge_units */

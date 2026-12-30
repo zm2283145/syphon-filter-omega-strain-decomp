@@ -61,20 +61,20 @@ struct Screen; /* merge_units */
 void GuiWeaponDisplay_onAdd(Screen* self); /* merge_units */
 #define GuiWeaponDisplay_onAdd(a0) (GuiWeaponDisplay_onAdd((Screen *)(a0))) /* merge_units */
 
-extern void * const D_004E11A0[];
+extern void * const GuiWeaponDisplay_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiWeaponDisplay_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E11A0);
+        self->vtable = ((char*)GuiWeaponDisplay_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004E11A0[24] = { (void*)0x0, (void*)0x0, (void*)GuiWeaponDisplay_dtor, (void*)GuiWeaponDisplay_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiWeaponDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiWeaponDisplay_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiWeaponDisplay_GetClassName, (void*)GuiWeaponDisplay_IsClass, (void*)0x0 };
+void * const GuiWeaponDisplay_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiWeaponDisplay_dtor, (void*)GuiWeaponDisplay_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiWeaponDisplay_onRender, (void*)GuiWidget_onAction, (void*)GuiWeaponDisplay_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiWeaponDisplay_GetClassName, (void*)GuiWeaponDisplay_IsClass, (void*)0x0 };
 #undef GuiWeaponDisplay_GetClassName /* merge_units */
 #undef GuiWeaponDisplay_IsClass /* merge_units */
 #undef GuiWeaponDisplay_onRender /* merge_units */
@@ -195,15 +195,15 @@ struct Obj { char pad[0x3E0]; Box box; char pad400[0x16]; unsigned char f416; ch
 struct Ent { char pad[0x34]; float x, y, w, h; char pad44[8]; Obj* obj; char pad50[4]; float f54; char pad58[8]; M4 m60; };
 struct MStack { char pad[0xA80]; M4 m[1]; };
 extern "C" {
-extern MStack g_Video;
+extern MStack gXLib;
 extern int D_00538C64;
 extern char D_00538C68;
 void GuiWidget_onRender(void);
 void XLib_ClearZBuffer(void*);
 void gunList_GunRender(Obj*, int, M4*, int);
 }
-static inline M4& Top() { return g_Video.m[D_00538C64]; }
-static inline void Push() { g_Video.m[D_00538C64 + 1] = g_Video.m[D_00538C64]; D_00538C64++; }
+static inline M4& Top() { return gXLib.m[D_00538C64]; }
+static inline void Push() { gXLib.m[D_00538C64 + 1] = gXLib.m[D_00538C64]; D_00538C64++; }
 static inline void Mult(const M4& m) { Top().Mul(m); D_00538C68 = 1; }
 static inline void RA1(const Ent* e, float& w, float& h, V4& a) { const float* pw = &e->w; const float* ph = &e->h; const float* px = &e->x; const float* py = &e->y; w = *pw; h = *ph; a.x = *px; a.y = *py; }
 static inline void RA2(const Ent* e, float& w, float& h, V4& a) { RA1(e, w, h, a); }
@@ -215,7 +215,7 @@ extern "C" void GuiWeaponDisplay_onRender(Ent* e)
     Obj* o = e->obj;
     if (o != 0 && o->f417 == 0 && 1.0f != e->f54 && o->box.mn.x <= o->box.mx.x) {
         const Box& box = o->box;
-        XLib_ClearZBuffer(&g_Video);
+        XLib_ClearZBuffer(&gXLib);
         V4 c = box.Center();
         c.w = 1.0f;
         float w, h;
@@ -282,7 +282,7 @@ typedef struct WeaponDisplay {
     unsigned char active; /* +0xA4 */
 } WeaponDisplay;
 
-extern float D_004C0390;
+extern float kRotateVec;
 extern float D_004C0394;
 extern float D_004C0398;
 
@@ -307,7 +307,7 @@ void GuiWeaponDisplay_onAdvanceTime(WeaponDisplay* self, float dt)
         a = kPi * (a / 180.0f); /* const local for kPi gives retail constant-load order */
         { Mtx* m = &self->mtx; VU0_UnitMatrix(m); }
         cMatrix_ctor_void(&rot);
-        cMatrix_SetWithAxisAngle(&rot, D_004C0390, D_004C0394, D_004C0398, a);
+        cMatrix_SetWithAxisAngle(&rot, kRotateVec, D_004C0394, D_004C0398, a);
         cMatrix_Rotate(&self->mtx, &rot);
     }
 }
@@ -456,7 +456,7 @@ void GuiWidget_ctor(void*);
 }
 extern "C" Obj4411F0* GuiWeaponDisplay_ctor(Obj4411F0* self) {
     GuiWidget_ctor(self);
-    self->vtable = (void*)D_004E11A0;
+    self->vtable = (void*)GuiWeaponDisplay_vtable;
     self->unk48 = -1;
     self->unk4C = 0;
     self->unk50 = 0;

@@ -9,7 +9,7 @@
 #pragma cplusplus on
 #include "types.h"
 extern "C" {
-extern unsigned char* D_005061D0;
+extern unsigned char* cNetMsg_sBuffPtr;
 #if 0 /* merge_units */
 extern int g_HotboxTracker;
 #endif /* merge_units */
@@ -28,9 +28,9 @@ namespace mu_func_002536D0 { extern "C" void Backpack_UpdateBoxPriority(void* o)
 
 }
 struct VC_002536D0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual void v21(int a); };
-static inline int R8_002536D0(void) { return *(char*)D_005061D0++; }
-static inline unsigned char RU8_002536D0(void) { return *D_005061D0++; }
-static inline short R16_002536D0(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline int R8_002536D0(void) { return *(char*)cNetMsg_sBuffPtr++; }
+static inline unsigned char RU8_002536D0(void) { return *cNetMsg_sBuffPtr++; }
+static inline short R16_002536D0(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 typedef struct Sub_002536D0 { int a[4]; int b[4]; int x; int n; } Sub_002536D0;
 typedef struct Ent_002536D0 { char id; char pad[3]; Sub_002536D0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002536D0;
 typedef struct Obj_002536D0 { char pad[0x94]; int v; } Obj_002536D0;
@@ -77,8 +77,8 @@ static inline void merge_flush_func_002536D0(void) {} /* merge_units */
 
 /* merge_units: begin func_002539B0 */
 #pragma push /* merge_units */
-static inline void W8_002539B0(int v) { *D_005061D0++ = v; }
-static inline void W16_002539B0(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W8_002539B0(int v) { *cNetMsg_sBuffPtr++ = v; }
+static inline void W16_002539B0(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 typedef struct Sub_002539B0 { int a[4]; int b[4]; int x; int n; } Sub_002539B0;
 typedef struct Ent_002539B0 { unsigned char id; char pad[3]; Sub_002539B0 s[5]; int count; unsigned char flag; char pad2[3]; } Ent_002539B0;
 typedef struct S_002539B0 { char pad[0x64]; Ent_002539B0 e[3]; int count; int b; int c; int d; char pad2f0; unsigned char f; } S_002539B0;
@@ -122,7 +122,7 @@ extern int D_004F7EB8;
 extern int D_004F7EF8;
 extern int D_004F7F78;
 extern int D_004F7F80;
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 #if 0 /* merge_units */
 extern int cBackpack_StealPlayerWeapons(cBackpack* backpack, int a1, int a2, int a3);
@@ -185,7 +185,7 @@ int cBackpack_getSOBJClassId(void) {
 }
 
 int cBackpack_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 static inline void merge_flush_func_00253C60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -288,14 +288,14 @@ extern char g_WeaponDatabase []; /* merge_units */
 
 
 
-extern char D_005716C0[];
+extern char emptyBox[];
 
 char* cBackpack_GetBBox(void) {
     char* p = g_WeaponDatabase->unkB8;
     if (p != 0) {
         return p + 0x3E0;
     }
-    return D_005716C0;
+    return emptyBox;
 }
 #undef g_WeaponDatabase /* merge_units */
 static inline void merge_flush_func_00253FB0(void) {} /* merge_units */
@@ -353,7 +353,7 @@ extern WeaponDb_3FE0* g_WeaponDatabase;
 
 
 
-extern float D_0048AF18;
+extern float backpack_PackFadeTime;
 extern V_3FE0 D_00535D40;
 extern unsigned char D_00535D60;
 extern unsigned char D_00535D61;
@@ -408,7 +408,7 @@ extern "C" void cBackpack_Render(Bp_3FE0* self)
                 Model_3FE0* m = w->backpack;
                 int a = -1;
                 if (!(self->age <= 0.0f))
-                    a = F2I(127.0f * ((D_0048AF18 - self->age) / D_0048AF18));
+                    a = F2I(127.0f * ((backpack_PackFadeTime - self->age) / backpack_PackFadeTime));
                 m->alpha = a;
                 {
                     V_3FE0 p = self->GetPos();
@@ -474,10 +474,10 @@ struct Bp {
     Hnd h;
 };
 extern "C" {
-extern char g_Game[];
-extern char g_LosCheckService[];
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
+extern char gGameSystem[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
 #if 0 /* merge_units */
 Svc* cSystemContainer_GetSystem(void* a, void* b);
 #endif /* merge_units */
@@ -506,8 +506,8 @@ extern "C" void cBackpack_v10(Bp* self)
                 V dir(0.0f, 0.0f, -5.0f, 1.0f);
                 RayMsg msg;
                 RayMsg* m = &msg;
-                cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-                m->vt = D_004D9180;
+                cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+                m->vt = cLosRequestMessage_vtable;
                 m->f24 = 0;
                 m->f28 = 0;
                 m->res = &res;
@@ -519,13 +519,13 @@ extern "C" void cBackpack_v10(Bp* self)
                 m->b5C = 0;
                 m->start.w = 1.0f;
                 m->end.w = 0.0f;
-                cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Send(&msg);
+                cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName)->Send(&msg);
                 if (res.hit) {
                     V d = *(V*)&res.pos - start;
                     self->OnHit(d);
                 }
                 self->b2F4 = 0;
-                msg.vt = D_004D9180;
+                msg.vt = cLosRequestMessage_vtable;
                 cMessage_dtor(&msg, 0);
             }
         }
@@ -553,11 +553,11 @@ struct Ev_00254600 { char pad[0x30]; int id; };
 struct Msg_00254600 { void* vtable; char pad4[0x1C]; signed char b20; char pad21[3]; signed char b24; char pad25[3]; void* bp; int id; };
 struct Bp_00254600 { char pad0[0xC]; int net; char pad10[0x2F3 - 0x10]; unsigned char b2F3; char pad2F4[0x308 - 0x2F4]; int owner; char pad30C[8]; float f314; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern int g_TriggerMsgKey;
-extern char D_005061B0[];
-extern char D_004DCEF0[];
-extern char D_004DCF10[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cGOBJTriggerEventMsg_mName;
+extern char cNetBackpackMsg_m_Name[];
+extern char cNetBackpackMsg_vtable[];
+extern char cNetMsg_vtable[];
 int* cMessage_Name(void* ev);
 Obj_00254600* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 void cNetObj_SendMessage_int_cMessageR_int_int(int target, Msg_00254600* msg, int a, int b);
@@ -567,7 +567,7 @@ int cGOBJ_HandleMessage(Bp_00254600* b, Ev_00254600* ev);
 extern "C" int cBackpack_HandleMessage(Bp_00254600* bp, Ev_00254600* ev)
 {
     int t = *cMessage_Name(ev);
-    if (t == g_TriggerMsgKey) {
+    if (t == cGOBJTriggerEventMsg_mName) {
         int id = ev->id;
         Ctl_00254600* c = nGobjManager_LookupGOBJ_cObjectIdR(&id)->ctl;
         if (c && c->IsActive() && ((CtlObj_00254600*)c)->b14) {
@@ -577,16 +577,16 @@ extern "C" int cBackpack_HandleMessage(Bp_00254600* bp, Ev_00254600* ev)
                     cPlayer_BeginPickup(c, bp);
                 }
             } else {
-                if (g_IsMultiplayer) {
+                if (cDME_m_bIsMultiplayer) {
                     Msg_00254600 m;
-                    cMessage_ctor_cMessageNameR(&m, D_005061B0);
+                    cMessage_ctor_cMessageNameR(&m, cNetBackpackMsg_m_Name);
                     m.id = who;
-                    m.vtable = D_004DCEF0;
+                    m.vtable = cNetBackpackMsg_vtable;
                     m.bp = bp;
                     m.b24 = 2;
                     m.b20 = 4;
                     cNetObj_SendMessage_int_cMessageR_int_int(bp->net, &m, -1, bp->owner);
-                    m.vtable = D_004DCF10;
+                    m.vtable = cNetMsg_vtable;
                     cMessage_dtor(&m, 0);
                 }
             }
@@ -609,8 +609,8 @@ struct Vec { int cap; int count; void** items; };
 struct Msg { void* vt; char pad4[0x1C]; signed char b20; char pad21[3]; signed char b24; char pad25[3]; void* bp; int id; };
 struct Bp_00254770 { char pad0[0x2F3]; unsigned char b2F3; char pad2F4[0x2FC - 0x2F4]; void* fx; Hnd_00254770 h; int owner; };
 extern "C" {
-extern int D_00494178;
-extern int D_005721A8;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
 #if 0 /* merge_units */
 extern void* g_HotboxTracker;
 #endif /* merge_units */
@@ -619,10 +619,10 @@ extern void* g_HotboxTracker;
 
 
 #if 0 /* merge_units */
-extern Vec* g_BackpackList;
+extern Vec* cBackpack_sBackpacks;
 #endif /* merge_units */
-extern char g_BackpackList []; /* merge_units */
-#define g_BackpackList (*(Vec **)&g_BackpackList) /* merge_units */
+extern char cBackpack_sBackpacks []; /* merge_units */
+#define cBackpack_sBackpacks (*(Vec **)&cBackpack_sBackpacks) /* merge_units */
 
 
 int NetGetMyClientIndex(int*, int);
@@ -653,7 +653,7 @@ void std_vector_pod_int_resize(Vec* v, int n, int* fill);
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-static inline int LocalId() { int r;int a=D_005721A8;if(g_IsMultiplayer) { if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,a);r=D_00494178; }else { r=0; }return r; }
+static inline int LocalId() { int r;int a=cDME_m_nConnectionIndex;if(cDME_m_bIsMultiplayer) { if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,a);r=cDME_m_nClientIndex; }else { r=0; }return r; }
 #pragma pop
 static inline bool IdEq_00254770(Tgt_00254770* p, Hnd_00254770* h) { return p->id == h->id; }
 static inline Tgt_00254770* HGet_00254770(Hnd_00254770* h) {
@@ -664,17 +664,17 @@ static inline Tgt_00254770* HGet_00254770(Hnd_00254770* h) {
 extern "C" void cBackpack_Remove(Bp_00254770* self)
 {
     if (HGet_00254770(&self->h)) HGet_00254770(&self->h)->f3464 = 0;
-    if (!self->b2F3 && g_IsMultiplayer) {
+    if (!self->b2F3 && cDME_m_bIsMultiplayer) {
         if (self->owner == LocalId()) {
             Msg m;
-            cMessage_ctor_cMessageNameR(&m, D_005061B0);
-            m.vt = D_004DCEF0;
+            cMessage_ctor_cMessageNameR(&m, cNetBackpackMsg_m_Name);
+            m.vt = cNetBackpackMsg_vtable;
             m.bp = self;
             m.b24 = 1;
             m.id = -1;
             m.b20 = 4;
             QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-            m.vt = D_004DCF10;
+            m.vt = cNetMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     }
@@ -686,7 +686,7 @@ extern "C" void cBackpack_Remove(Bp_00254770* self)
     }
     nGobjManager_RemoveGOBJ(self);
     {
-        Vec* v = g_BackpackList;
+        Vec* v = cBackpack_sBackpacks;
         int i;
         int last = v->count - 1;
         int fill;
@@ -707,7 +707,7 @@ extern "C" void cBackpack_Remove(Bp_00254770* self)
     cSystem_ActualScheduleDelete(self, 0.1f);
 }
 #undef g_HotboxTracker /* merge_units */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 #undef nGobjManager_RemoveGOBJ /* merge_units */
 #undef cSystem_ActualScheduleDelete /* merge_units */
 static inline void merge_flush_func_00254770(void) {} /* merge_units */
@@ -1107,7 +1107,7 @@ void cBackpack_AutoPickup(Bp_254DA0* self, Player_254DA0* pl)
                 same = have == ids[i];
                 dualOk = HasDual_254DA0(inv);
                 unsigned char hasDual = first && dualOk;
-                bool dual = first && !hasDual && same && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(g_Game, -1), 1);
+                bool dual = first && !hasDual && same && cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(gGameSystem, -1), 1);
                 char* name;
                 cBackpack_GetAmmoCounts(self, ids[i], &spare, &clip, &extra);
                 name = nGlobalization_GetString_charP(cWeaponDB_GetEntry(db, ids[i]) + 0x80);
@@ -1125,7 +1125,7 @@ void cBackpack_AutoPickup(Bp_254DA0* self, Player_254DA0* pl)
                         SndMsg_254DA0 m1;
                         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&m1, D_004F1AF0, &pos);
                         m1.flag = 1;
-                        QueueMessage_cMessageR_cSystemP_int(&m1, g_Game, 0);
+                        QueueMessage_cMessageR_cSystemP_int(&m1, gGameSystem, 0);
                         played = true;
                     }
                 }
@@ -1137,7 +1137,7 @@ void cBackpack_AutoPickup(Bp_254DA0* self, Player_254DA0* pl)
                 SndMsgP_254DA0 m2;
                 cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&m2, D_004F17B0, &pos);
                 m2.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&m2, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&m2, gGameSystem, 0);
                 m2.vtbl = D_004DAE30;
                 played = true;
                 cFileMan_dtor(&m2.req[0xE4], -1);
@@ -1181,7 +1181,7 @@ void cBackpack_AutoPickup(Bp_254DA0* self, Player_254DA0* pl)
                     SndMsgP_254DA0 m3;
                     cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&m3, D_004F1C90, &pos);
                     m3.flag = 1;
-                    QueueMessage_cMessageR_cSystemP_int(&m3, g_Game, 0);
+                    QueueMessage_cMessageR_cSystemP_int(&m3, gGameSystem, 0);
                     m3.vtbl = D_004DAE30;
                     cFileMan_dtor(&m3.req[0xE4], -1);
                     cFileMan_dtor(&m3.req[0x48], -1);
@@ -2109,8 +2109,8 @@ struct Pack_61D0 { char pad[0x50]; Link_61D0* link; char pad54[0x2F4 - 0x54]; un
 struct Holder_61D0 { char pad[0x30]; void* world; };
 struct Svc_002561D0 { VPAD1(a) virtual bool Post(void*); };
 extern "C" {
-extern char D_004D9180[], g_Game[], g_LosRequestMsgClass[], g_LosCheckService[];
-extern void* g_GameGobjClassWord;
+extern char cLosRequestMessage_vtable[], gGameSystem[], cLosRequestMessage_mName[], cLosManager_cCollisionModelList_Game_mSystemName[];
+extern void* cGameGOBJ_mSubclassId;
 #if 0 /* merge_units */
 extern Holder_61D0* g_LocalPlayer;
 #endif /* merge_units */
@@ -2221,9 +2221,9 @@ struct MsgB {
 };
 struct MsgRay : MsgB {
     int a24; int a28; HitInfo* info; V_002561D0 pos; V_002561D0 dir; Pack_61D0* src; void* tgt; int n; unsigned char b5C;
-    MsgRay(HitInfo* i, const V_002561D0& p, const V_002561D0& d, Pack_61D0* s, void* t) : MsgB(g_LosRequestMsgClass) {
-        vtable = D_004D9180; a24 = 0; a28 = 0; info = i; V_002561D0* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; n = 0; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgRay() { vtable = D_004D9180; }
+    MsgRay(HitInfo* i, const V_002561D0& p, const V_002561D0& d, Pack_61D0* s, void* t) : MsgB(cLosRequestMessage_mName) {
+        vtable = cLosRequestMessage_vtable; a24 = 0; a28 = 0; info = i; V_002561D0* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; n = 0; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgRay() { vtable = cLosRequestMessage_vtable; }
 } __attribute__((aligned(16)));
 static inline bool Clear(Region_61D0* g) { return !(g->b2E != 0); }
 void cBackpack_SetBodyLoc(Pack_61D0* p, Mtx_61D0* m, int drop)
@@ -2252,10 +2252,10 @@ void cBackpack_SetBodyLoc(Pack_61D0* p, Mtx_61D0* m, int drop)
             V_002561D0 dir(0.0f, 0.0f, -3.0f, 1.0f);
             {
                 MsgRay msg(&hi, from, dir, p, 0);
-                cSystemContainer_GetSystem(g_Game, g_LosCheckService)->Post(&msg);
+                cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName)->Post(&msg);
                 if (hi.hit) {
                     Obj_61D0* o = *hi.s.obj;
-                    if (o->cls == g_GameGobjClassWord && o->kind == 3) {
+                    if (o->cls == cGameGOBJ_mSubclassId && o->kind == 3) {
                         Ref_61D0 r1;
                         It_61D0 it;
                         It_61D0 end;
@@ -2559,18 +2559,18 @@ static inline void merge_flush_func_002566B0(void) {} /* merge_units */
 typedef struct A2O256 { char pad[0x314]; float t; } A2O256;
 typedef struct A2L256 { int pad0; int count; A2O256** items; } A2L256;
 #if 0 /* merge_units */
-extern float D_004F7F70;
+extern float cBackpack_sTotalTime;
 #endif /* merge_units */
-extern char D_004F7F70 []; /* merge_units */
-#define D_004F7F70 (*(float*)&D_004F7F70) /* merge_units */
+extern char cBackpack_sTotalTime []; /* merge_units */
+#define cBackpack_sTotalTime (*(float*)&cBackpack_sTotalTime) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern A2L256* g_BackpackList;
+extern A2L256* cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(A2L256 **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(A2L256 **)&cBackpack_sBackpacks) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -2584,21 +2584,21 @@ void cBackpack_Update(float dt) { extern void cBackpack_Remove(A2O256* o); /* me
     A2L256* l;
     int i;
     float* t;
-    D_004F7F70 += dt;
-    l = g_BackpackList;
+    cBackpack_sTotalTime += dt;
+    l = cBackpack_sBackpacks;
     for (i = 0; i < l->count; i++) {
         t = &l->items[i]->t;
         if (!(*t < 0.0f)) {
             *t += dt;
-            if (!(l->items[i]->t <= D_0048AF18)) {
+            if (!(l->items[i]->t <= backpack_PackFadeTime)) {
                 cBackpack_Remove(l->items[i--]);
             }
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004F7F70 /* merge_units */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sTotalTime /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 static inline void merge_flush_func_002568F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002568F0 */
@@ -2720,9 +2720,9 @@ struct CrateVec {
 
 extern "C" {
 #if 0 /* merge_units */
-extern CrateVec* g_BackpackList;
+extern CrateVec* cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(CrateVec **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(CrateVec **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -2829,7 +2829,7 @@ union SnapRef { Snapshot* p; };
 
 void cBackpack_SaveCratesInfo(void)
 {
-    CrateVec* list = g_BackpackList;
+    CrateVec* list = cBackpack_sBackpacks;
     int i;
     cBackpack_PurgeCrateSaves();
     for (i = 0; i < list->count; i++) {
@@ -2859,7 +2859,7 @@ void cBackpack_SaveCratesInfo(void)
         }
     }
 }
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 #undef D_004F7F48 /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef cBackpack_InitCrate /* merge_units */
@@ -2923,9 +2923,9 @@ struct Raw { int p; };
 struct SNode { SNode* prev; SNode* next; Snapshot* snap; };
 extern "C" {
 #if 0 /* merge_units */
-extern CrateVec_00256D90* g_BackpackList;
+extern CrateVec_00256D90* cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(CrateVec_00256D90 **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(CrateVec_00256D90 **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3024,7 +3024,7 @@ struct SIt {
 
 void cBackpack_ResetCrates(void)
 {
-    CrateVec_00256D90* list = g_BackpackList;
+    CrateVec_00256D90* list = cBackpack_sBackpacks;
     SIt it;
     SIt old;
     SNode* end;
@@ -3069,7 +3069,7 @@ void cBackpack_ResetCrates(void)
 #undef std_list_CrateSavePtr_generic_iterator_ctor
 #undef cLListIterator_CrateSavePtr_ctor
 #undef D_004F7F48 /* merge_units */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 #undef std_vector_cBackpackPtr_opIndex /* merge_units */
 #undef g_HotboxTracker /* merge_units */
 #undef cHotboxMan_CreateInteractBox /* merge_units */
@@ -3107,9 +3107,9 @@ static inline void merge_flush_func_00256FD0(void) {} /* merge_units */
 typedef struct G3E_00257040 { char pad[0x2F3]; unsigned char b2F3; char pad2[0x308 - 0x2F4]; int x308; } G3E_00257040;
 typedef struct G3L_00257040 { int pad; int count; G3E_00257040** items; } G3L_00257040;
 #if 0 /* merge_units */
-extern G3L_00257040* g_BackpackList;
+extern G3L_00257040* cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(G3L_00257040 **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(G3L_00257040 **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3120,8 +3120,8 @@ extern G3L_00257040* g_BackpackList;
 
 
 void cBackpack_ClearOwnerIdAll(int x) {
-    if (g_IsMultiplayer) {
-        G3L_00257040* l = g_BackpackList;
+    if (cDME_m_bIsMultiplayer) {
+        G3L_00257040* l = cBackpack_sBackpacks;
         int i;
         for (i = 0; i < l->count; i++) {
             G3E_00257040* e = l->items[i];
@@ -3133,7 +3133,7 @@ void cBackpack_ClearOwnerIdAll(int x) {
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 static inline void merge_flush_cBackpack_ClearOwnerIdAll(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cBackpack_ClearOwnerIdAll */
@@ -3145,9 +3145,9 @@ static inline void merge_flush_cBackpack_ClearOwnerIdAll(void) {} /* merge_units
 typedef struct BackpackEntry{char pad[0x60];unsigned char active;}BackpackEntry;
 typedef struct BackpackRegistry{int capacity,count;BackpackEntry**items;}BackpackRegistry;
 #if 0 /* merge_units */
-extern BackpackRegistry*g_BackpackList;
+extern BackpackRegistry*cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(BackpackRegistry **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(BackpackRegistry **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3166,9 +3166,9 @@ void cBackpack_Remove(BackpackEntry*);
 
 void ResetInteractBoxes(void);
 static inline int Identity(int n){return n;}
-int cBackpack_RemoveAll(void){ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */BackpackRegistry*list=g_BackpackList;int i;for(i=0;i<list->count;i++){int offset=i<<2;int base=(int)list->items;BackpackEntry*p=*(BackpackEntry**)(base+offset);if(!p->active){i--;cBackpack_Remove(p);}}cBackpack_ResetCrates();ResetInteractBoxes();}
+int cBackpack_RemoveAll(void){ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */ extern void cBackpack_Remove(BackpackEntry*); /* merge_units */BackpackRegistry*list=cBackpack_sBackpacks;int i;for(i=0;i<list->count;i++){int offset=i<<2;int base=(int)list->items;BackpackEntry*p=*(BackpackEntry**)(base+offset);if(!p->active){i--;cBackpack_Remove(p);}}cBackpack_ResetCrates();ResetInteractBoxes();}
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 static inline void merge_flush_func_002570C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002570C0 */
@@ -3179,9 +3179,9 @@ static inline void merge_flush_func_002570C0(void) {} /* merge_units */
 #pragma opt_loop_invariants off
 typedef struct BackpackRegistry_00257150{int capacity,count;void**items;}BackpackRegistry_00257150;
 #if 0 /* merge_units */
-extern BackpackRegistry_00257150*g_BackpackList;
+extern BackpackRegistry_00257150*cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(BackpackRegistry_00257150 **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(BackpackRegistry_00257150 **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3191,9 +3191,9 @@ extern BackpackRegistry_00257150*g_BackpackList;
 
 
 #if 0 /* merge_units */
-extern int D_004F7F70;
+extern int cBackpack_sTotalTime;
 #endif /* merge_units */
-#define D_004F7F70 (*(int*)&D_004F7F70) /* merge_units */
+#define cBackpack_sTotalTime (*(int*)&cBackpack_sTotalTime) /* merge_units */
 
 
 
@@ -3235,12 +3235,12 @@ void cMemMan_Deallocate(int,void*,char*,int);
 
 
 void cBackpack_Reset(void){ extern void nGobjManager_RemoveGOBJ(void*); extern void cSystem_ActualScheduleDelete(void*,float); extern void cArray_cBackpackPtr_dtor(BackpackRegistry_00257150*,int); extern void cMemMan_Deallocate(int,void*,char*,int); /* merge_units */
- BackpackRegistry_00257150*list=g_BackpackList;int i;int guard;
+ BackpackRegistry_00257150*list=cBackpack_sBackpacks;int i;int guard;
  for(i=0;i<list->count;i++){int off=i*4;nGobjManager_RemoveGOBJ(*(void**)((char*)list->items+off));cSystem_ActualScheduleDelete(*(void**)((char*)list->items+off),0.1f);}
- list=g_BackpackList;cTimerDisable_ctor(&guard);cArray_cBackpackPtr_dtor(list,-1);cMemMan_Deallocate(0,list,D_004A7B50,0x18A);cTimerDisable_dtor(&guard,-1);g_BackpackList=0;D_004F7F70=0;
+ list=cBackpack_sBackpacks;cTimerDisable_ctor(&guard);cArray_cBackpackPtr_dtor(list,-1);cMemMan_Deallocate(0,list,D_004A7B50,0x18A);cTimerDisable_dtor(&guard,-1);cBackpack_sBackpacks=0;cBackpack_sTotalTime=0;
 }
-#undef g_BackpackList /* merge_units */
-#undef D_004F7F70 /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
+#undef cBackpack_sTotalTime /* merge_units */
 static inline void merge_flush_func_00257150(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00257150 */
@@ -3342,9 +3342,9 @@ extern char D_004A7B50 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int g_BackpackList;
+extern int cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(int*)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(int*)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3352,19 +3352,19 @@ extern int g_BackpackList;
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 void cBackpack_InitLevel(void) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int cMemMan_Allocate(int, int, int *, int); /* merge_units */
     int sp2C;
     int temp_s0;
 
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0 = cMemMan_Allocate(0, 0x10, &D_004A7B50, 0x17D);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -3374,12 +3374,12 @@ void cBackpack_InitLevel(void) { extern int Alloc_Lock(int); extern int EnableIn
         std_vector_cBackpackPtr_reserve(temp_s0, cArrayCapacity_Int(&sp2C));
         F_(temp_s0, 0xC, signed char) = 1;
     }
-    g_BackpackList = temp_s0;
+    cBackpack_sBackpacks = temp_s0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef std_vector_cBackpackPtr_ctor /* merge_units */
 #undef D_004A7B50 /* merge_units */
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 static inline void merge_flush_func_00257380(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00257380 */
@@ -3426,9 +3426,9 @@ struct Backpack {
 
 extern "C" {
 #if 0 /* merge_units */
-extern int g_BackpackList;
+extern int cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(int*)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(int*)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3487,17 +3487,17 @@ extern "C" Backpack* cBackpack_NewBackpack_cPopulationR(int rec)
     void* p = New_00257480(0x318, 0x16F);
     if (p) p = cBackpack_ctor(p, rec);
     bp = (Backpack*)p;
-    std_vector_cBackpackPtr_push_back(g_BackpackList, &bp);
-    if (g_IsMultiplayer) {
+    std_vector_cBackpackPtr_push_back(cBackpack_sBackpacks, &bp);
+    if (cDME_m_bIsMultiplayer) {
         Backpack* b = bp;
         b->netid = b->id;
-        if (!(g_IsMultiplayer ? D_005721C0 : 1)) b->active = 0;
+        if (!(cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) b->active = 0;
         int nid = b->netid;
         cNetObj_AddSystem(nid, NetObjId(), b);
     }
     return bp;
 }
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 #undef cMemMan_Allocate /* merge_units */
 #undef cBackpack_ctor /* merge_units */
 #undef std_vector_cBackpackPtr_push_back /* merge_units */
@@ -3525,14 +3525,14 @@ static inline void merge_flush_func_00257620(void) {} /* merge_units */
 
 /* merge_units: begin func_00257640 */
 #pragma push /* merge_units */
-#define g_BackpackList (*(int*)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(int*)&cBackpack_sBackpacks) /* merge_units */
 #pragma cplusplus on
 #include "vu0_ops.h"
 extern "C" {
 #if 0 /* merge_units */
-extern bool D_005721C0;
+extern bool cDME_m_bIsHost;
 #endif /* merge_units */
-#define D_005721C0 (*(bool*)&D_005721C0) /* merge_units */
+#define cDME_m_bIsHost (*(bool*)&cDME_m_bIsHost) /* merge_units */
 
 
 
@@ -3541,9 +3541,9 @@ extern bool D_005721C0;
 
 
 #if 0 /* merge_units */
-extern bool g_IsMultiplayer;
+extern bool cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(bool*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(bool*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 
 int NetGetPeerToPeerHostClientIndex(int,int*);
@@ -3552,10 +3552,10 @@ int NetGetPeerToPeerHostClientIndex(int,int*);
 #pragma inline_depth(12)
 #pragma opt_common_subs off
 #pragma opt_propagation off
-static inline int LocalId_00257640() { int r=0;int a=D_005721A8;if(g_IsMultiplayer) { if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,a);r=D_00494178; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
-static inline int KnownLocal(bool online) { int r=0;int a=D_005721A8;if(online) { if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,a);r=D_00494178; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
-static inline bool Hosting() {bool r;if(g_IsMultiplayer)r=D_005721C0;else {r=1; /* Preserve the offline branch. */ asm { .set reorder }}return r;}
-static inline int OwnerId() {int id;if(Hosting())id=LocalId_00257640();else{int tmp;NetGetPeerToPeerHostClientIndex(D_005721A8,&tmp);id=tmp;}return id;}
+static inline int LocalId_00257640() { int r=0;int a=cDME_m_nConnectionIndex;if(cDME_m_bIsMultiplayer) { if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,a);r=cDME_m_nClientIndex; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
+static inline int KnownLocal(bool online) { int r=0;int a=cDME_m_nConnectionIndex;if(online) { if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,a);r=cDME_m_nClientIndex; }else { /* Keep the default-id branch. */ asm { .set reorder } }return r; }
+static inline bool Hosting() {bool r;if(cDME_m_bIsMultiplayer)r=cDME_m_bIsHost;else {r=1; /* Preserve the offline branch. */ asm { .set reorder }}return r;}
+static inline int OwnerId() {int id;if(Hosting())id=LocalId_00257640();else{int tmp;NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex,&tmp);id=tmp;}return id;}
 struct Mat { __int128 q[4]; Mat() {} };
 struct Backpack_00257640 {
  VPAD32(a) VPAD2(b) virtual void attach(void*,int);
@@ -3563,9 +3563,9 @@ struct Backpack_00257640 {
 };
 extern "C" {
 #if 0 /* merge_units */
-extern float D_004F7F70;
+extern float cBackpack_sTotalTime;
 #endif /* merge_units */
-#define D_004F7F70 (*(float*)&D_004F7F70) /* merge_units */
+#define cBackpack_sTotalTime (*(float*)&cBackpack_sTotalTime) /* merge_units */
 
 
 
@@ -3693,8 +3693,8 @@ extern "C" void cGOBJ_NetActivate();
 extern "C" void cGOBJ_Load();
 extern "C" void cGOBJ_Init();
 extern "C" void cGOBJ_ProcessMessage();
-void * const D_004DC350[68] = { (void*)0x0, (void*)0x0, (void*)cBackpack_dtor, (void*)cBackpack_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cBackpack_getSOBJClassId, (void*)cBackpack_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cBackpack_v10, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cBackpack_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cBackpack_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cBackpack_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
-extern char g_IdentityMatrix[];
+void * const cBackpack_vtable[68] = { (void*)0x0, (void*)0x0, (void*)cBackpack_dtor, (void*)cBackpack_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cBackpack_getSOBJClassId, (void*)cBackpack_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cBackpack_v10, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cBackpack_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cBackpack_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cBackpack_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+extern char cMatrix_sUnitMatrix[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int,int,char*,int);
 #endif /* merge_units */
@@ -3775,11 +3775,11 @@ static inline void ConstructBack(Backpack_00257640* obj,int* id) {
   localId=tmp;id=&localId;
  }
  cGOBJ_ctor(obj,id,3,&z);
- *(void**)obj=((char*)D_004DC350);
+ *(void**)obj=((char*)cBackpack_vtable);
  obj->x304=-2;obj->x300=0;obj->flag2f=1;
  cBackpack_Clear(obj,0);
- obj->attach(g_IdentityMatrix,0);
- obj->dropped=1;obj->flag60=0;obj->timer=D_004F7F70;
+ obj->attach(cMatrix_sUnitMatrix,0);
+ obj->dropped=1;obj->flag60=0;obj->timer=cBackpack_sTotalTime;
 }
 
 static inline void Bind(Backpack_00257640* obj) {
@@ -3790,7 +3790,7 @@ static inline void Bind(Backpack_00257640* obj) {
 }
 extern "C" Backpack_00257640* cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(void* actor,int carry,int* id) {
  Backpack_00257640* result=0;
- int registry=g_BackpackList;
+ int registry=cBackpack_sBackpacks;
  cBackpack_GarbageCollect();
  Backpack_00257640* obj=(Backpack_00257640*)AllocBack();
  if(obj) ConstructBack(obj,id);
@@ -3799,14 +3799,14 @@ extern "C" Backpack_00257640* cBackpack_NewBackpack_cHumanP_bool_cObjectIdP(void
  else {Mat m;VU0_UnitMatrix(&m);cBackpack_SetBodyLoc(result,&m,1);}
  if(carry) { /* Preserve the carry branch before clearing the owner. */ asm { .set reorder } } else actor=0;
  cBackpack_SetBody(result,actor);
- { bool online=g_IsMultiplayer;if(online) {result->owner=KnownLocal(online);Bind(result);} }
+ { bool online=cDME_m_bIsMultiplayer;if(online) {result->owner=KnownLocal(online);Bind(result);} }
  return result;
 }
 #pragma pop
-#undef g_BackpackList /* merge_units */
-#undef D_005721C0 /* merge_units */
-#undef g_IsMultiplayer /* merge_units */
-#undef D_004F7F70 /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
+#undef cDME_m_bIsHost /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
+#undef cBackpack_sTotalTime /* merge_units */
 #undef cBackpack_dtor /* merge_units */
 #undef cBackpack_HandleMessage /* merge_units */
 #undef cBackpack_getSOBJClassId /* merge_units */
@@ -3896,9 +3896,9 @@ struct List_7A40 { int pad0; int count; BP_7A40** items; };
 
 extern "C" {
 #if 0 /* merge_units */
-extern List_7A40* g_BackpackList;
+extern List_7A40* cBackpack_sBackpacks;
 #endif /* merge_units */
-#define g_BackpackList (*(List_7A40 **)&g_BackpackList) /* merge_units */
+#define cBackpack_sBackpacks (*(List_7A40 **)&cBackpack_sBackpacks) /* merge_units */
 
 
 
@@ -3938,7 +3938,7 @@ static inline bool HolderReady_00257A40(BP_7A40* bp) {
 
 #pragma opt_strength_reduction off
 extern "C" void cBackpack_GarbageCollect(void) {
-    List_7A40* list = g_BackpackList;
+    List_7A40* list = cBackpack_sBackpacks;
     int n;
     int cnt;
     int i;
@@ -3955,16 +3955,16 @@ extern "C" void cBackpack_GarbageCollect(void) {
         int best = 0;
         int me;
         {
-            int a = D_005721A8;
-            if (g_IsMultiplayer) {
-                if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-                me = D_00494178;
+            int a = cDME_m_nConnectionIndex;
+            if (cDME_m_bIsMultiplayer) {
+                if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+                me = cDME_m_nClientIndex;
             } else me = 0;
         }
         int j;
         for (j = 0; j < n; j++) {
             BP_7A40* bp = list->items[j];
-            if (!g_IsMultiplayer || bp->owner == me) {
+            if (!cDME_m_bIsMultiplayer || bp->owner == me) {
                 if (HolderReady_00257A40(bp)) {
                     if (bp->level > best && !bp->b2F2 && bp->timer < 0.0f) best = bp->level;
                 }
@@ -3976,7 +3976,7 @@ extern "C" void cBackpack_GarbageCollect(void) {
             int k;
             for (k = 0; k < n; k++) {
                 BP_7A40* bp = list->items[k];
-                if (!g_IsMultiplayer || bp->owner == me) {
+                if (!cDME_m_bIsMultiplayer || bp->owner == me) {
                     if (HolderReady_00257A40(bp) && bp->level == best && !bp->b2F2 && bp->timer < 0.0f) {
                         if (bp->dist < bestd) {
                             bestd = bp->dist;
@@ -3996,7 +3996,7 @@ extern "C" void cBackpack_GarbageCollect(void) {
         }
     }
 }
-#undef g_BackpackList /* merge_units */
+#undef cBackpack_sBackpacks /* merge_units */
 #undef g_HotboxTracker /* merge_units */
 #undef cHuman_CanPackBeDeleted /* merge_units */
 #undef cHotboxMan_RemoveHotbox /* merge_units */
@@ -4007,7 +4007,7 @@ static inline void merge_flush_func_00257A40(void) {} /* merge_units */
 /* merge_units: begin func_00257E90 */
 #pragma push /* merge_units */
 typedef struct Backpack_00257E90{void*vt;char pad[0x2F8];void*actor;}Backpack_00257E90;
-extern void* const D_004DC350[];
+extern void* const cBackpack_vtable[];
 #if 0 /* merge_units */
 extern void*g_HotboxTracker;
 #endif /* merge_units */
@@ -4037,7 +4037,7 @@ void cSystem_ActualScheduleDelete(void*,float);
 
 void* cGOBJ_dtor(void*, short);void operator_delete(void*);
 Backpack_00257E90*cBackpack_dtor(Backpack_00257E90*self,int flags){ extern void nGobjManager_RemoveGOBJ(void*); extern void cSystem_ActualScheduleDelete(void*,float); /* merge_units */
- if(self){self->vt=((char*)D_004DC350);if(self->actor){cHotboxMan_RemoveHotbox(g_HotboxTracker,self->actor);nGobjManager_RemoveGOBJ(self->actor);cSystem_ActualScheduleDelete(self->actor,0.1f);self->actor=0;}
+ if(self){self->vt=((char*)cBackpack_vtable);if(self->actor){cHotboxMan_RemoveHotbox(g_HotboxTracker,self->actor);nGobjManager_RemoveGOBJ(self->actor);cSystem_ActualScheduleDelete(self->actor,0.1f);self->actor=0;}
  cGOBJ_dtor(self,0);if((short)flags>0)operator_delete(self);}
  return self;
 }
@@ -4142,8 +4142,8 @@ extern "C" Backpack_00257F30* cBackpack_ctor(Backpack_00257F30* obj0,Reader* r0)
  int id=-1;
  V4 pos;
  cGOBJ_ctor(obj,&id,0,D_004F7F68);
- *(void**)obj=((char*)D_004DC350);obj->x304=-2;obj->x300=0;
- cBackpack_Clear(obj,0);obj->attach(g_IdentityMatrix,0);
+ *(void**)obj=((char*)cBackpack_vtable);obj->x304=-2;obj->x300=0;
+ cBackpack_Clear(obj,0);obj->attach(cMatrix_sUnitMatrix,0);
  int hi=Read(r);int lo=Read(r);obj->id=lo|(hi<<16);
  ReadFloat(r,&pos.x);ReadFloat(r,&pos.y);ReadFloat(r,&pos.z);pos.w=1.0f;
  obj->transform->set(&pos);
@@ -4261,8 +4261,8 @@ static inline void merge_flush_func_002583F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 static inline short read16(void)
 {
-    unsigned char lo = *D_005061D0++;
-    unsigned char hi = *D_005061D0++;
+    unsigned char lo = *cNetMsg_sBuffPtr++;
+    unsigned char hi = *cNetMsg_sBuffPtr++;
     return lo + (hi << 8);
 }
 
@@ -4299,8 +4299,8 @@ static inline void merge_flush_func_00258480(void) {} /* merge_units */
 static inline void write16(int v)
 {
     short s = v;
-    *D_005061D0++ = s;
-    *D_005061D0++ = s >> 8;
+    *cNetMsg_sBuffPtr++ = s;
+    *cNetMsg_sBuffPtr++ = s >> 8;
 }
 
 static inline void write32(int v)
@@ -4359,7 +4359,7 @@ void cInventoryMsg_NetReceive(void* target)
     cMessage_ctor_cMessageNameR(&v, D_004F7EE0);
     v.vtable = D_004DC460;
     cInventoryMsg_UnpackAndProcess(&v, target);
-    v.vtable = D_004DCF10;
+    v.vtable = cNetMsg_vtable;
     cMessage_dtor(&v, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -4376,7 +4376,7 @@ static inline void merge_flush_func_00258770(void) {} /* merge_units */
 
 
 
-extern int D_004F7EC0;
+extern int cCrateInteractMsg_SOBJClassId;
 
 int Script_cCrateInteractMsg_Who(cItemMsg** msg) {
     return cGOBJ_SOBJ_toInt((*msg)->who);
@@ -4395,7 +4395,7 @@ int Script_cCrateInteractMsg_Given(cItemMsg** msg) {
 
 void cCrateInteractMsg_SOBJ_init(void) {
     int* base = cMessage_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F7EC0, *base);
+    cScriptBase_declareParent(cCrateInteractMsg_SOBJClassId, *base);
 }
 
 int cCrateInteractMsg_v03(void) {
@@ -4488,7 +4488,7 @@ void cCrateInteractMsg_NetReceive(void* target) { extern void cMessage_ctor_cMes
     cMessage_ctor_cMessageNameR(&msg, D_004F7EA0);
     msg.vtable = D_004DC480;
     cCrateInteractMsg_UnpackAndProcess(&msg, target);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -4529,9 +4529,9 @@ extern "C" char D_004DC460[];
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 #endif /* merge_units */
-#define D_004DCF10 (*(char (*)[])&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char (*)[])&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -4553,14 +4553,14 @@ MSG_CLONE_BEGIN(cInventoryMsg_Clone, 0x30, dat_004A7C68, 0xCB)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
+    p->vt = cNetMsg_vtable;
     p->vt = D_004DC460;
     F(int, 0x24) = S(int, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);
 MSG_CLONE_END
 #undef D_004DC460 /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 static inline void merge_flush_func_00258BC0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00258BC0 */
@@ -4593,9 +4593,9 @@ extern "C" char D_004DC480[];
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DCF10[];
+extern "C" char cNetMsg_vtable[];
 #endif /* merge_units */
-#define D_004DCF10 (*(char (*)[])&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char (*)[])&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -4610,14 +4610,14 @@ MSG_CLONE_BEGIN(cCrateInteractMsg_v01, 0x30, dat_004A7C78, 0xB4)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004DCF10;
+    p->vt = cNetMsg_vtable;
     p->vt = D_004DC480;
     F(int, 0x24) = S(int, 0x24);
     F(int, 0x28) = S(int, 0x28);
     F(int, 0x2C) = S(int, 0x2C);
 MSG_CLONE_END
 #undef D_004DC480 /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 static inline void merge_flush_func_00258CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00258CF0 */

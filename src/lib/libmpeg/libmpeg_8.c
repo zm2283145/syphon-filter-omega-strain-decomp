@@ -130,7 +130,7 @@ typedef struct VlcEnt {
     unsigned long mask;
 } VlcEnt;
 
-extern VlcEnt D_00485FB0[];
+extern VlcEnt _strmap[];
 
 unsigned long _type2id(unsigned int i, int v)
 {
@@ -138,7 +138,7 @@ unsigned long _type2id(unsigned int i, int v)
     int sh = 0;
 
     if (i < 10) {
-        switch (D_00485FB0[i].mask) {
+        switch (_strmap[i].mask) {
         case 0xFFFFFFFFFF:
             sh = 0;
             break;
@@ -149,7 +149,7 @@ unsigned long _type2id(unsigned int i, int v)
             sh = 32;
             break;
         }
-        r = D_00485FB0[i].code | (unsigned long)v << sh;
+        r = _strmap[i].code | (unsigned long)v << sh;
     }
     return r;
 }
@@ -158,7 +158,7 @@ unsigned long _type2id(unsigned int i, int v)
 /* merge_units: begin func_0010A1B0 */
 int _id2type(int *idx, int *val, unsigned long x)
 {
-    VlcEnt *e = D_00485FB0;
+    VlcEnt *e = _strmap;
     int found = 0;
     unsigned int i = 0;
     unsigned long t;
@@ -404,8 +404,8 @@ typedef struct Hook6E0 { unsigned long long key, mask; int handler, arg; void *g
 typedef struct Lib6E0 { char pad[0x60]; Hook6E0 *hooks; int count; } Lib6E0;
 typedef struct Ctx6E0 { char pad[0x40]; Lib6E0 *lib; } Ctx6E0;
 typedef struct Pair6E0 { unsigned long long a,b; } Pair6E0;
-#define D_00485FB0 D_00485FB0__mu_func_0010A6E0 /* merge_units */
-extern Pair6E0 D_00485FB0[] __asm__("D_00485FB0");
+#define _strmap D_00485FB0__mu_func_0010A6E0 /* merge_units */
+extern Pair6E0 _strmap[] __asm__("_strmap");
 #define _type2id _type2id__mu_func_0010A6E0 /* merge_units */
 extern unsigned long long _type2id(int,int) __asm__("_type2id");
 static inline int current_gp(void){int v=context_gp; /* Snapshot the callback global-pointer context. */ __asm__ volatile("" : "+r"(v) :: "memory"); return v;}
@@ -422,7 +422,7 @@ int sceMpegAddStrCallback(Ctx6E0 *ctx,int kind,int code,int handler,int arg)
   hooks[i].key=key;
   hooks[i].handler=handler;
   hooks[i].arg=arg;
-  hooks[i].mask=D_00485FB0[kind].b;
+  hooks[i].mask=_strmap[kind].b;
   /* Publish the callback mask before snapshotting its global-pointer context. */
   __asm__ volatile("" : "+r"(context_gp) :: "memory");
   hooks[i].gp=(void *)current_gp();
@@ -430,7 +430,7 @@ int sceMpegAddStrCallback(Ctx6E0 *ctx,int kind,int code,int handler,int arg)
  }
  return old;
 }
-#undef D_00485FB0 /* merge_units */
+#undef _strmap /* merge_units */
 #undef _type2id /* merge_units */
 /* merge_units: end func_0010A6E0 */
 

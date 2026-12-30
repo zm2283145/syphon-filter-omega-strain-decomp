@@ -25,13 +25,13 @@ typedef struct Cam {
     unsigned char useA;
 } Cam;
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern V4f D_00493320;
 extern float D_00538258[];
 extern float D_00538268[];
 extern int D_00538278;
-extern char D_00537F80[];
+extern char gDmaMan[];
 extern Mtx4 D_005390F0;
 extern Mtx4 D_005390B0;
 extern void XLib_UpdateCompMat(void* r);
@@ -40,7 +40,7 @@ extern void* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(void* q, int a,
 }
 typedef struct Obj7C70 { char pad[0x150]; __int128 q150; } Obj7C70;
 /* Returns the current viewport camera. */
-static inline Cam* CurCam() { return (Cam*)(g_Video + D_00538C60 * 0x110 + 0x1F0); }
+static inline Cam* CurCam() { return (Cam*)(gXLib + D_00538C60 * 0x110 + 0x1F0); }
 /* Validates the camera and returns its active quadword block. */
 static inline __int128* CamQ(Cam* c) { cXViewport_Validate(c); if (c->useA) return &c->qB0; return &c->qD0; }
 /* Validates the camera and returns its active matrix. */
@@ -49,9 +49,9 @@ static inline float* CamMtx(Cam* c) { cXViewport_Validate(c); if (c->useA) retur
 /* Refreshes camera matrices and uploads view/projection matrices, camera vectors, the object's
    vector at +0x150 and the viewport scale as a 14-qword VU packet. */
 extern "C" void cVU1Man_SetView(Obj7C70* o) {
-    XLib_UpdateCompMat(g_Video);
+    XLib_UpdateCompMat(gXLib);
     Mtx4* view = &D_005390F0;
-    XLib_UpdateCompMat(g_Video);
+    XLib_UpdateCompMat(gXLib);
     Mtx4* proj = &D_005390B0;
     Cam* c;
     c = CurCam(); cXViewport_Validate(c); __int128* p90 = &c->q90;
@@ -63,7 +63,7 @@ extern "C" void cVU1Man_SetView(Obj7C70* o) {
     float sy = 1.0f / D_00538268[D_00538278];
     float* m = CamMtx(CurCam());
     V4f v(m[0] * sx, m[5] * sy, m[10], m[15]);
-    __int128* pkt = (__int128*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(D_00537F80, 1, 1, 14, 0, 1);
+    __int128* pkt = (__int128*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_int_etc(gDmaMan, 1, 1, 14, 0, 1);
     *(unsigned long*)pkt = 0x6C0E000111000000;
 #if REGION_KOR
     __int128* p = (__int128*)((char*)pkt + 8);
@@ -93,7 +93,7 @@ static inline void merge_flush_func_00377C70(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct R377F20 { int first; unsigned int last; } R377F20;
 typedef struct G377F20 { int count; R377F20 r[20]; } G377F20;
-extern G377F20 D_00492F80[5];
+extern G377F20 cVU1Man_uCodePages[5];
 extern unsigned int D_00493300[5];
 
 /* Fills the VU1 address table with the offset of each microprogram entry (-1 for unused ids). */
@@ -107,7 +107,7 @@ int j;
 unsigned int* ep;
     k = 0;
     acc = 0;
-    for (g = 0, gp = D_00492F80, ep = D_00493300; g < 5; g++, gp++, ep++) {
+    for (g = 0, gp = cVU1Man_uCodePages, ep = D_00493300; g < 5; g++, gp++, ep++) {
         G377F20* gq = gp;
         for (j = 0; j < gp->count; j++) {
             int* fp = &gp->r[j].first;
@@ -131,9 +131,9 @@ typedef struct R378020 { int first; int last; } R378020;
 typedef struct G378020 { int count; R378020 r[20]; } G378020;
 typedef struct O378020 { char p0[0x78]; int map[1]; } O378020;
 #if 0 /* merge_units */
-extern G378020 D_00492F80[5];
+extern G378020 cVU1Man_uCodePages[5];
 #endif /* merge_units */
-#define D_00492F80 ((G378020*)&D_00492F80) /* merge_units */
+#define cVU1Man_uCodePages ((G378020*)&cVU1Man_uCodePages) /* merge_units */
 
 /* Builds the index -> group map: -1 for gaps, the group number inside each range. */
 void cVU1Man_BuildPageTable(O378020* o)
@@ -143,7 +143,7 @@ int g;
 G378020* gp;
 int j;
     k = 0;
-    for (g = 0, gp = D_00492F80; g < 5; g++, gp++) {
+    for (g = 0, gp = cVU1Man_uCodePages; g < 5; g++, gp++) {
         for (j = 0; j < gp->count; j++) {
             int* fp = &gp->r[j].first;
             if (k != *fp) { do { o->map[k++] = -1; } while (k != *fp); }
@@ -151,7 +151,7 @@ int j;
         }
     }
 }
-#undef D_00492F80 /* merge_units */
+#undef cVU1Man_uCodePages /* merge_units */
 static inline void merge_flush_func_00378020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00378020 */

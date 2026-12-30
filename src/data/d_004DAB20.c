@@ -67,7 +67,7 @@ extern void cSystem_ScriptGetObjectId();
 extern void cSystem_SendCreated();
 extern void cGOBJ_GetMovementState_140E90();
 
-void *D_004DAB20[68] = {
+void *cGameSky_vtable[68] = {
     0, 0, &cGameSky_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

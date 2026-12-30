@@ -67,11 +67,11 @@ struct GuiGameScreen : GuiWidget {
 };
 extern "C" {
 extern unsigned char D_00582B88;
-extern int D_00582CF0;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
-extern int D_00494178;
-extern char g_Game[];
+extern int cHeadSet_m_HeadSetSemaphore;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cDME_m_nClientIndex;
+extern char gGameSystem[];
 extern char D_004C2268[];
 extern char D_004C2270[];
 extern char D_004C2278[];
@@ -110,11 +110,11 @@ void GuiGameScreen_onAdvanceTime(GuiGameScreen* self, float timeStep);
 }
 static inline int LocalSlot(void)
 {
-    int session = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, session);
-        return D_00494178;
+    int session = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -146,7 +146,7 @@ void GuiGameScreen_onAdvanceTime(GuiGameScreen* self, float timeStep)
         self->mSubTitles->mFlags &= ~2;
     if (D_00582B88) {
         self->mHeadset->mFlags |= 2;
-        owner = HeadsetSemaphore_GetOwner(D_00582CF0);
+        owner = HeadsetSemaphore_GetOwner(cHeadSet_m_HeadSetSemaphore);
         if (owner >= 0 && owner < 4) {
             if (owner == LocalSlot()) {
                 self->mHeadsetTalking->mFlags &= ~2;
@@ -154,7 +154,7 @@ void GuiGameScreen_onAdvanceTime(GuiGameScreen* self, float timeStep)
                 GuiWidget_SendMessage(self, self->mHeadset, 0xA, 1, 0);
             } else {
                 self->mHeadsetTalking->mFlags |= 2;
-                name = cGameSystem_GetClientPlayerName(g_Game, owner);
+                name = cGameSystem_GetClientPlayerName(gGameSystem, owner);
                 sprintf(nameBuf, D_004C2270, 0x11, name);
                 GuiTextWidget_SetText(self->mHeadset, nameBuf, 0);
                 GuiWidget_SendMessage(self, self->mHeadset, 0xA, 2, 0);
@@ -267,7 +267,7 @@ static inline void merge_flush_func_0045DD90(void) {} /* merge_units */
 #include "GuiGameScreen_types.h"
 #undef GuiGameScreen
 
-extern char D_0055A300[];
+extern char nDevices_mJoystick[];
 extern void cJoystick_Debounce(void* p);
 #if 0 /* merge_units */
 extern void* Gui_Canvas(void);
@@ -284,7 +284,7 @@ extern void GuiCanvas_SetFocus(void* gui, int a1);
 
 int GuiGameScreen_ReleaseInput(int a0) { extern void* Gui_Canvas(void); extern void GuiCanvas_SetFocus(void* gui, int a1); /* merge_units */
     GuiCanvas_SetFocus(Gui_Canvas(), a0);
-    cJoystick_Debounce(D_0055A300);
+    cJoystick_Debounce(nDevices_mJoystick);
 }
 static inline void merge_flush_func_0045DE40(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -310,7 +310,7 @@ extern "C" {
 int String_Dtor(int, int);                            
 int ActorModel_Release(int);                               
 int GuiWidget_onRemove();                                  
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" void GuiGameScreen_onRemove(char * arg0) {
     int temp_a0;
@@ -424,8 +424,8 @@ void GuiGameScreen_onAdd(O_45DFD0* o)
     if (!o->fE0 || !o->fE4 || !o->fE8) o->fE0 = 0;
     o->f114 = Cast_45DFD0(GuiWidget_FindChild_charP(o, "value_codename"), D_004A7520);
     if (o->f114) {
-        if (g_IsMultiplayer) {
-            char* s = cGameSystem_GetClientPlayerName(g_Game, NetLocalId());
+        if (cDME_m_bIsMultiplayer) {
+            char* s = cGameSystem_GetClientPlayerName(gGameSystem, NetLocalId());
             GuiTextWidget_SetText(o->f114, s ? s : D_004C2268, 0);
             o->f114->flags |= 2;
         } else {
@@ -617,7 +617,7 @@ extern "C" void cClearClientInteractMsg_v04();
 extern "C" void cClearClientInteractMsg_v05();
 extern "C" void cNetMsg_Pack();
 void * const D_004E16A0[8] = { (void*)0x0, (void*)0x0, (void*)cClearClientInteractMsg_dtor, (void*)cClearClientInteractMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cClearClientInteractMsg_v04, (void*)cClearClientInteractMsg_v05 };
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_E730* m, void* type);
 #endif /* merge_units */
@@ -641,7 +641,7 @@ void ClearInteract_void(void);
 }
 static inline int OwnerOf_E730(Ent_E730* e)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         unsigned char ok = 0;
         Ctl_E730* c = e->ctl;
         if (c && c->isNet()) ok = 1;
@@ -653,7 +653,7 @@ static inline int OwnerOf_E730(Ent_E730* e)
 extern "C" int ClearInteract_cGOBJP(Ent_E730* e)
 {
     Msg_E730 m;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         cMessage_ctor_cMessageNameR(&m, D_00586170);
         m.vt = ((char*)D_004E16A0);
         m.f1C = 0x40;
@@ -666,7 +666,7 @@ extern "C" int ClearInteract_cGOBJP(Ent_E730* e)
             if (own != NetLocalId()) cNetObj_SendMessage_int_cMessageR_int_int(0, &m, 0, own);
             else ClearInteract_void();
         }
-        m.vt = D_004DCF10;
+        m.vt = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     } else {
         ClearInteract_void();
@@ -684,7 +684,7 @@ static inline void merge_flush_func_0045E730(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable2_base_dtor.h"
 
-DEFINE_VTABLE2_BASE_DTOR_PV(cClearClientInteractMsg_dtor, D_004E16A0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cClearClientInteractMsg_dtor, D_004E16A0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0045E8C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045E8C0 */
@@ -732,7 +732,7 @@ namespace mu_func_0045E930 { extern "C" void DisplayInteractLabel(char* text, un
 }
 static inline int OwnerOf_E930(Ent_E930* e)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         unsigned char ok = 0;
         Ctl_E930* c = e->ctl;
         if (c && c->isNet()) ok = 1;
@@ -750,7 +750,7 @@ static inline void Msg_Init_E930(Msg_E930* p, char* text, unsigned char flag)
 extern "C" int DisplayInteract_cGOBJP_charP_eJoystickButton(Ent_E930* e, char* text, unsigned char flag)
 {
     Msg_E930 m;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_E930* p = &m;
         cMessage_ctor_cMessageNameR(p, D_00586158);
         m.vt = D_004E1680;
@@ -765,7 +765,7 @@ extern "C" int DisplayInteract_cGOBJP_charP_eJoystickButton(Ent_E930* e, char* t
             if (own != NetLocalId()) cNetObj_SendMessage_int_cMessageR_int_int(0, &m, 0, own);
             else DisplayInteractLabel(text, flag);
         }
-        m.vt = D_004DCF10;
+        m.vt = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     } else {
         DisplayInteractLabel(text, flag);
@@ -783,7 +783,7 @@ static inline void merge_flush_func_0045E930(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cDisplayClientInteractMsg_dtor, D_004E1680, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cDisplayClientInteractMsg_dtor, D_004E1680, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0045EB00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045EB00 */
@@ -810,7 +810,7 @@ void cClearClientInteractMsg_NetReceive(void) { extern void cMessage_ctor_cMessa
     cMessage_ctor_cMessageNameR(&msg, D_00586170);
     msg.vtbl = ((char*)D_004E16A0);
     ClearInteract_void();
-    msg.vtbl = D_004DCF10;
+    msg.vtbl = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 static inline void merge_flush_cClearClientInteractMsg_NetReceive(void) {} /* merge_units */
@@ -828,9 +828,9 @@ void* cMessage_dtor(void*, short);
 int nGlobalization_GetStringTag(int);                             
 int DisplayInteractLabel(int, unsigned char);                           
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -865,11 +865,11 @@ void cDisplayClientInteractMsg_NetReceive(void) {
     if (temp_a0 != -1) {
         DisplayInteractLabel(nGlobalization_GetStringTag(temp_a0), sl.f58[0]);
     }
-    sl.f30[0] = &D_004DCF10;
+    sl.f30[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f30, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004E1680 /* merge_units */
 #undef D_00586158 /* merge_units */
 static inline void merge_flush_cDisplayClientInteractMsg_NetReceive(void) {} /* merge_units */

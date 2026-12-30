@@ -13,7 +13,7 @@
 
 #include "types.h"
 
-extern char D_00489738[];
+extern char _impure_ptr[];
 
 void Newlib_EnvUnlock(void) {
 
@@ -22,7 +22,7 @@ void Newlib_EnvUnlock(void) {
 int Newlib_Errno(void) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return tmp0;
 }
 /* merge_units: end libc_123318 */
@@ -31,31 +31,31 @@ int Newlib_Errno(void) {
 typedef struct A00123330 { struct A00123330 *_next; int _ind; void (*_fns[32])(void); } A00123330;
 typedef struct R00123330 { char p[0x3C]; void (*__cleanup)(void *); char q[0x108]; A00123330 *_atexit; } R00123330;
 #if 0 /* merge_units */
-extern R00123330 *D_00489738;
+extern R00123330 *_impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(R00123330 **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(R00123330 **)&_impure_ptr) /* merge_units */
 
 extern void Newlib_SysExit_Thunk(int);
 void Libc_Exit(int code)
 {
     A00123330 *p;
     int n;
-    for (p = D_00489738->_atexit; p; p = p->_next)
+    for (p = _impure_ptr->_atexit; p; p = p->_next)
         for (n = p->_ind; --n >= 0;)
             (*p->_fns[n])();
-    if (D_00489738->__cleanup) (*D_00489738->__cleanup)(D_00489738);
+    if (_impure_ptr->__cleanup) (*_impure_ptr->__cleanup)(_impure_ptr);
     Newlib_SysExit_Thunk(code);
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end func_00123330 */
 
 /* merge_units: begin func_001233E0 */
 typedef struct reent_X { char pad[0x38]; int __sdidinit; void (*__cleanup)(void); } reent_X;
 typedef struct FILE_X { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; void* _read; void* _write; void* _seek; int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
 #if 0 /* merge_units */
-extern reent_X* D_00489738;
+extern reent_X* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(reent_X **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(reent_X **)&_impure_ptr) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -68,7 +68,7 @@ extern void _free_r(reent_X* r, void* p);
 #endif /* merge_units */
 void _free_r(); /* merge_units */
 
-#define CHECK_INIT(fp) do { if ((fp)->_data == 0) (fp)->_data = D_00489738; if (!(fp)->_data->__sdidinit) __sinit ((fp)->_data); } while (0)
+#define CHECK_INIT(fp) do { if ((fp)->_data == 0) (fp)->_data = _impure_ptr; if (!(fp)->_data->__sdidinit) __sinit ((fp)->_data); } while (0)
 #define HASUB(fp) ((fp)->_ub_base != 0)
 #define FREEUB(fp) { if ((fp)->_ub_base != (fp)->_ubuf) _free_r((fp)->_data, (char *)(fp)->_ub_base); (fp)->_ub_base = 0; }
 #define HASLB(fp) ((fp)->_lb_base != 0)
@@ -99,7 +99,7 @@ int Libc_Fclose(FILE_X * fp)
   fp->_flags = 0;
   return (r);
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end func_001233E0 */
 
 /* merge_units: begin func_001234E0 */
@@ -116,9 +116,9 @@ typedef struct __sFILE {
 struct _glue { struct _glue *_next; int _niobs; FILE *_iobs; };
 struct _reent { int _errno; char p0[0x34]; int __sdidinit; char p1[0x1D8 - 0x3C]; struct _glue __sglue; };
 #if 0 /* merge_units */
-extern struct _reent *D_00489738;
+extern struct _reent *_impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(struct _reent **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(struct _reent **)&_impure_ptr) /* merge_units */
 
 #if 0 /* merge_units */
 extern void __sinit(struct _reent *);
@@ -130,10 +130,10 @@ int fflush(FILE *fp)
 {
     int n, t;
     unsigned char *p;
-    if (fp == 0) return Newlib_Fwalk(D_00489738, fflush);
+    if (fp == 0) return Newlib_Fwalk(_impure_ptr, fflush);
     do {
         if ((fp)->_data == 0)
-            (fp)->_data = D_00489738;
+            (fp)->_data = _impure_ptr;
         if (!(fp)->_data->__sdidinit)
             __sinit((fp)->_data);
     } while (0);
@@ -153,7 +153,7 @@ int fflush(FILE *fp)
     }
     return 0;
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end func_001234E0 */
 
 /* merge_units: begin func_001235F8 */
@@ -307,17 +307,17 @@ int Newlib_CleanupR(int a0) {
 
 /* merge_units: begin libc_123920 */
 #if 0 /* merge_units */
-extern int D_00489738;
+extern int _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(int*)&D_00489738) /* merge_units */
+#define _impure_ptr (*(int*)&_impure_ptr) /* merge_units */
 
 #if 0 /* merge_units */
 extern int Newlib_CleanupR(int r);
 #endif /* merge_units */
 #define Newlib_CleanupR(a0) (Newlib_CleanupR((a0))) /* merge_units */
 
-int Newlib_Cleanup(void) { return Newlib_CleanupR(D_00489738); }
-#undef D_00489738 /* merge_units */
+int Newlib_Cleanup(void) { return Newlib_CleanupR(_impure_ptr); }
+#undef _impure_ptr /* merge_units */
 #undef Newlib_CleanupR /* merge_units */
 /* merge_units: end libc_123920 */
 
@@ -464,7 +464,7 @@ extern int Newlib_FopenR(int, int, int);
 int Libc_Fopen(int a0, int a1) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_FopenR(tmp0, a0, a1);
 }
 #undef Newlib_FopenR /* merge_units */
@@ -533,13 +533,13 @@ struct malloc_chunk {
 };
 typedef struct malloc_chunk *mchunkptr;
 typedef struct malloc_chunk *mbinptr;
-extern mbinptr D_00489748[];
+extern mbinptr __malloc_av_[];
 unsigned long D_00489B50 = 0x20000;
-unsigned long D_00489B58 = 0;
+unsigned long __malloc_top_pad = 0;
 extern void Newlib_MallocLock(void *);
 extern void Newlib_MallocUnlock(void *);
 extern int Newlib_MallocTrimR(void *, unsigned int);
-#define av_ D_00489748
+#define av_ __malloc_av_
 #define SIZE_SZ 4
 #define PREV_INUSE 0x1
 #define SIZE_BITS 3
@@ -632,7 +632,7 @@ void _free_r(void *reent_ptr, void *mem)
         set_head(p, sz | PREV_INUSE);
         top = p;
         if ((unsigned long)(sz) >= (unsigned long)D_00489B50)
-            Newlib_MallocTrimR(reent_ptr, D_00489B58);
+            Newlib_MallocTrimR(reent_ptr, __malloc_top_pad);
         Newlib_MallocUnlock(reent_ptr);
         return;
     }

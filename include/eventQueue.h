@@ -3,7 +3,7 @@
 
 /*
  * Timed event queue (callback.cc). Events live in an intrusive list
- * (g_EventQueue); nCallback_Process counts each event's timer down and runs and
+ * (nCallback_sCallbackList); nCallback_Process counts each event's timer down and runs and
  * destroys the expired ones. C++ only (#pragma cplusplus on before including).
  */
 

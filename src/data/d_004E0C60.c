@@ -61,7 +61,7 @@ void *D_004E0CF8[10] __attribute__((aligned(8))) = {
     0, 0,
 };
 
-void *D_004E0D20[30] = {
+void *GuiArrayWidget_vtable[30] = {
     0, 0, &GuiArrayWidget_dtor, &GuiArrayWidget_onAdd,
     &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiArrayWidget_onWake,
     &GuiArrayWidget_onSleep, &GuiArrayWidget_onGainFocus, &GuiArrayWidget_onLoseFocus, &GuiArrayWidget_onInput,

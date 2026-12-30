@@ -6,13 +6,13 @@
 
 #include "types.h"
 
-extern char D_00497D24[];
+extern char AnonymousLoginCallbackFunctionPtr[];
 
 int MediusUniqueCallbackAnonymousLoginResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D24;
+    v0 = *(int*)(char*)AnonymousLoginCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CB94;
     v0 = ((int (*)(void))v0)();

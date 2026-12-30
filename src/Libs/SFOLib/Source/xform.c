@@ -1192,14 +1192,14 @@ static inline void merge_flush_func_0036FB90(void) {} /* merge_units */
 
 /* Deleting destructor of a class with nothing to destroy: restore the vtable, delete. */
 extern "C" {
-extern char D_004DF6A0[];
+extern char cXform_vtable[];
 void operator_delete(void* allocation);
 }
 struct O36FC80 { void* vtable; };
 extern "C" O36FC80* cXform_dtor(O36FC80* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004DF6A0;
+        self->vtable = cXform_vtable;
         if (deleteFlag > 0)
             operator_delete(self);
     }
@@ -1235,7 +1235,7 @@ static inline void merge_flush_func_0036FCD0(void) {} /* merge_units */
 struct M4 { __int128 r[4]; };
 static inline void GQR(void* d, const void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 extern "C" {
-extern char D_004DF640[];
+extern char cXformNode_vtable[];
 }
 struct R { int a, b, c; unsigned char own; };
 #if 0 /* merge_units */
@@ -1260,10 +1260,10 @@ extern "C" X* cXformNode_ctor_cMatrixR(X* x0, M4* m)
     R* r;
     X* x = x0;
     M4* d2; M4* d;
-    x->vt = D_004DF6A0;
+    x->vt = cXform_vtable;
     d = &x->m; GQR(d, m);
     x->dirty = 1;
-    x->vt = D_004DF640;
+    x->vt = cXformNode_vtable;
     void* xx = &x->w; /* dead on purpose: retail keeps this addiu */
     d2 = &x->w; GQR(d2, m);
     x->a0 = 0;
@@ -1281,7 +1281,7 @@ static inline void merge_flush_func_0036FCF0(void) {} /* merge_units */
 #pragma cplusplus on
 
 extern "C" {
-extern M4 g_IdentityMatrix;
+extern M4 cMatrix_sUnitMatrix;
 }
 extern "C" X* cXformNode_ctor_void(X* x0)
 {
@@ -1291,12 +1291,12 @@ extern "C" X* cXformNode_ctor_void(X* x0)
     M4* d2;
     const M4* s;
     M4* d;
-    x->vt = D_004DF6A0;
-    s = &g_IdentityMatrix; d = &x->m; GQR(d, s);
+    x->vt = cXform_vtable;
+    s = &cMatrix_sUnitMatrix; d = &x->m; GQR(d, s);
     x->dirty = 1;
-    x->vt = D_004DF640;
+    x->vt = cXformNode_vtable;
     void* xx = &x->w; /* dead on purpose: retail keeps this addiu */
-    s2 = &g_IdentityMatrix; d2 = &x->w; GQR(d2, s2);
+    s2 = &cMatrix_sUnitMatrix; d2 = &x->w; GQR(d2, s2);
     x->a0 = 0;
     r = &x->rel; std_vector_cXformNodePtr_ctor(r); r->own = 1;
     return x;
@@ -1418,7 +1418,7 @@ static inline void merge_flush_func_0036FF40(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Obj370000 virtual (vtable D_004DF6A0 slot 8).
+ * Obj370000 virtual (vtable cXform_vtable slot 8).
  */
 
 
@@ -1464,7 +1464,7 @@ static inline void merge_flush_func_0036FFD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * Obj370000 virtual (vtable D_004DF6A0 slot 12).
+ * Obj370000 virtual (vtable cXform_vtable slot 12).
  */
 
 

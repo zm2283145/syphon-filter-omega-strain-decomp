@@ -267,8 +267,8 @@ static inline void merge_flush_func_0023E5D0(void) {} /* merge_units */
 /* merge_units: begin func_0023E720 */
 #pragma push /* merge_units */
 typedef struct Msg0023E720 { void* vtable; char pad4[0x20]; int type; char pad28[8]; } Msg0023E720;
-extern char D_004F7C28[];
-extern char D_004DC2F0[];
+extern char cNIShuttle_mName[];
+extern char cNIShuttle_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg0023E720* ev, void* desc);
 #endif /* merge_units */
@@ -290,11 +290,11 @@ extern void* cMessage_dtor(void* ev, short flags);
 void cNIEventBase_Reset(void* target)
 {
     Msg0023E720 ev;
-    cMessage_ctor_cMessageNameR(&ev, D_004F7C28);
-    ev.vtable = D_004DC2F0;
+    cMessage_ctor_cMessageNameR(&ev, cNIShuttle_mName);
+    ev.vtable = cNIShuttle_vtable;
     ev.type = 2;
     QueueMessage_cMessageR_cSystemP_int(&ev, target, 0);
-    ev.vtable = D_004DC2F0;
+    ev.vtable = cNIShuttle_vtable;
     cMessage_dtor(&ev, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -336,13 +336,13 @@ extern void* cMessage_dtor(void* m, short flags);
 void cNIEventBase_Stop(void* target, int flag)
 {
     Msg0023E790 m;
-    cMessage_ctor_cMessageNameR(&m, D_004F7C28);
-    m.vtable = D_004DC2F0;
+    cMessage_ctor_cMessageNameR(&m, cNIShuttle_mName);
+    m.vtable = cNIShuttle_vtable;
     m.i24 = 1;
     if (!flag)
         m.b20 = 1;
     QueueMessage_cMessageR_cSystemP_int(&m, target, 0);
-    m.vtable = D_004DC2F0;
+    m.vtable = cNIShuttle_vtable;
     cMessage_dtor(&m, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -391,11 +391,11 @@ extern void* cMessage_dtor(void* msg, short flags);
 /* Builds a stack event message and sends it to target. */
 void cNIEventBase_Play(void* target) {
     EventMsg24 msg;
-    cMessage_ctor_cMessageNameR(&msg, D_004F7C28);
-    msg.vtbl = D_004DC2F0;
+    cMessage_ctor_cMessageNameR(&msg, cNIShuttle_mName);
+    msg.vtbl = cNIShuttle_vtable;
     msg.unk24 = 0;
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 0);
-    msg.vtbl = D_004DC2F0;
+    msg.vtbl = cNIShuttle_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -430,10 +430,10 @@ public:
 };
 extern "C" {
 #if 0 /* merge_units */
-extern cMessageName D_004F7C28;
+extern cMessageName cNIShuttle_mName;
 #endif /* merge_units */
-extern char D_004F7C28 []; /* merge_units */
-#define D_004F7C28 (*(cMessageName*)&D_004F7C28) /* merge_units */
+extern char cNIShuttle_mName []; /* merge_units */
+#define cNIShuttle_mName (*(cMessageName*)&cNIShuttle_mName) /* merge_units */
 
 
 
@@ -445,7 +445,7 @@ unsigned char cNIEventBase_HandleMessage(cNIEventBase* self, const cMessage* m);
 
 extern "C" unsigned char cNIEventBase_HandleMessage(cNIEventBase* self, const cMessage* m)
 {
-    if (*cMessage_Name(m) == D_004F7C28) {
+    if (*cMessage_Name(m) == cNIShuttle_mName) {
         cNIShuttle* msg = (cNIShuttle*)m;
         int action = msg->mAction;
         switch (action) {
@@ -468,7 +468,7 @@ extern "C" unsigned char cNIEventBase_HandleMessage(cNIEventBase* self, const cM
     }
     return cGOBJ_HandleMessage(self, m);
 }
-#undef D_004F7C28 /* merge_units */
+#undef cNIShuttle_mName /* merge_units */
 static inline void merge_flush_func_0023E890(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023E890 */
@@ -520,7 +520,7 @@ struct Obj_0023EA50 {
     float f134;
 };
 extern "C" {
-extern char D_004F7C30[];
+extern char cNINotice_mName[];
 extern char D_004DBEB0[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg*, void*);
@@ -557,7 +557,7 @@ extern "C" void cNIEventBase_ProcessNextFrame(Obj_0023EA50* o, float dt)
         float x = dt * o->f134; o->v75(b ? x : 0.0f);
         if (b && !o->b130) {
             Msg m;
-            cMessage_ctor_cMessageNameR(&m, D_004F7C30);
+            cMessage_ctor_cMessageNameR(&m, cNINotice_mName);
             m.vt = D_004DBEB0;
             m.i24 = 0;
             QueueMessage_cMessageR_cSystemP_int(&m, o, 0);
@@ -816,7 +816,7 @@ typedef struct Obj_0023F350 {
     char padC[0x134 - 0xC4 - sizeof(Part)];
     float scale;
 } Obj_0023F350;
-extern void* const D_004DC190[];
+extern void* const cNIEventBase_vtable[];
 extern void cGOBJ_ctor(Obj_0023F350* self, int* id, int a2, int a3);
 #if 0 /* merge_units */
 extern void std_vector_cNIEventBasePtr_ctor(Part* p);
@@ -845,7 +845,7 @@ Obj_0023F350* cNIEventBase_ctor(Obj_0023F350* self, int a2, int a3)
     Part* pc;
     int id = -1;
     cGOBJ_ctor(self, &id, a2, a3);
-    self->vtable = ((char*)D_004DC190);
+    self->vtable = ((char*)cNIEventBase_vtable);
     pa = &self->a;
     std_vector_cNIEventBasePtr_ctor(pa);
     pa->enabled = 1;
@@ -970,7 +970,7 @@ extern void* cMessage_dtor(void* e, short f);
 
 extern void cGameCamera_PushCurrent(void* c);
 extern void cGameCamera_RemoveCamera(void* c);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_find_intR(NodeF680** out, void* map, int* key);
 #endif /* merge_units */
@@ -990,13 +990,13 @@ void cAssocArray_int_netSystemField_Iterator_ctor(void*, void*); /* merge_units 
 
 
 #if 0 /* merge_units */
-extern void* const D_004DC2D0[];
+extern void* const cNICameraMsg_vtable[];
 #endif /* merge_units */
-extern char D_004DC2D0 []; /* merge_units */
-#define D_004DC2D0 (*(void * const (*)[])&D_004DC2D0) /* merge_units */
+extern char cNICameraMsg_vtable []; /* merge_units */
+#define cNICameraMsg_vtable (*(void * const (*)[])&cNICameraMsg_vtable) /* merge_units */
 
-extern char D_004F7C38[];
-extern unsigned char D_005721D0;
+extern char cNICameraMsg_mName[];
+extern unsigned char cDME_m_bNetSync;
 }
 static inline int EqF680(NodeF680* a, NodeF680* b) { return a == b; }
 #pragma push
@@ -1004,7 +1004,7 @@ static inline int EqF680(NodeF680* a, NodeF680* b) { return a == b; }
 #pragma opt_propagation off
 extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         int k[1];
         NodeF680* end[1];
         NodeF680* it[1];
@@ -1012,9 +1012,9 @@ extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* ar
         NodeF680* n;
         ArgF680* a = arg;
         k[0] = a->id;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (EqF680(n, end[0]) ^ 1) {
             ObjF680* o = n->val;
@@ -1022,26 +1022,26 @@ extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* ar
                 if (!a->off) {
                     if (o->kind == 5 && o->cam) {
                         cGameCamera_PushCurrent(o->cam);
-                        if (g_IsMultiplayer && NpcAuth_IsLocal()) {
+                        if (cDME_m_bIsMultiplayer && NpcAuth_IsLocal()) {
                             EvF680 e;
-                            cMessage_ctor_cMessageNameR(&e, D_004F7C38);
-                            e.vt = ((char*)D_004DC2D0);
+                            cMessage_ctor_cMessageNameR(&e, cNICameraMsg_mName);
+                            e.vt = ((char*)cNICameraMsg_vtable);
                             e.b24 = 0;
                             cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
-                            e.vt = ((char*)D_004DC2D0);
+                            e.vt = ((char*)cNICameraMsg_vtable);
                             cMessage_dtor(&e, 0);
                         }
                     }
                 } else {
                     if (o->kind == 5 && o->cam) {
                         cGameCamera_RemoveCamera(o->cam);
-                        if (g_IsMultiplayer && NpcAuth_IsLocal()) {
+                        if (cDME_m_bIsMultiplayer && NpcAuth_IsLocal()) {
                             EvF680 e;
-                            cMessage_ctor_cMessageNameR(&e, D_004F7C38);
-                            e.vt = ((char*)D_004DC2D0);
+                            cMessage_ctor_cMessageNameR(&e, cNICameraMsg_mName);
+                            e.vt = ((char*)cNICameraMsg_vtable);
                             e.b24 = 1;
                             cNetObj_SendMessage_int_cMessageR_int_int(o->id, &e, -1, -1);
-                            e.vt = ((char*)D_004DC2D0);
+                            e.vt = ((char*)cNICameraMsg_vtable);
                             cMessage_dtor(&e, 0);
                         }
                     }
@@ -1056,7 +1056,7 @@ extern "C" int cNICameraMsg_NICameraCallback(int a0, int a1, int a2, ArgF680* ar
 #undef cMessage_dtor /* merge_units */
 #undef std_tree_pair_int_value_compare_find_intR /* merge_units */
 #undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
-#undef D_004DC2D0 /* merge_units */
+#undef cNICameraMsg_vtable /* merge_units */
 static inline void merge_flush_func_0023F680(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023F680 */
@@ -1067,10 +1067,10 @@ static inline void merge_flush_func_0023F680(void) {} /* merge_units */
 
 typedef struct Proto_0023F890 { char a; } Proto_0023F890;
 #if 0 /* merge_units */
-extern char D_004F7C48[];
+extern char cNICameraMsg_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_004F7C48; /* merge_units */
-#define D_004F7C48 (*(char (*)[])&D_004F7C48) /* merge_units */
+extern int cNICameraMsg_m_uiMsgID; /* merge_units */
+#define cNICameraMsg_m_uiMsgID (*(char (*)[])&cNICameraMsg_m_uiMsgID) /* merge_units */
 
 
 
@@ -1084,8 +1084,8 @@ extern void cNICameraMsg_NICameraCallback(void);
 
 NETREG_BEGIN_KEEP(cNICameraMsg_InitNet, Proto_0023F890)
 NETREG_FIELD(a, 1, 1)
-NETREG_END(D_004F7C48, cNICameraMsg_NICameraCallback)
-#undef D_004F7C48 /* merge_units */
+NETREG_END(cNICameraMsg_m_uiMsgID, cNICameraMsg_NICameraCallback)
+#undef cNICameraMsg_m_uiMsgID /* merge_units */
 #undef cNICameraMsg_NICameraCallback /* merge_units */
 static inline void merge_flush_func_0023F890(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1101,7 +1101,7 @@ static inline void merge_flush_func_0023F890(void) {} /* merge_units */
 #define PACK_PRE(e) MP_I(e, 0x1C) = 0x40;
 #define PACK_BODY(e, b) MP_S(b, 8) = MP_S(e, 0x24);
 
-DEFINE_MESSAGE_PACK_PRE(cNICameraMsg_Pack, 12, D_004F7C48, PACK_PRE, PACK_BODY)
+DEFINE_MESSAGE_PACK_PRE(cNICameraMsg_Pack, 12, cNICameraMsg_m_uiMsgID, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0023F920(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023F920 */
@@ -1148,7 +1148,7 @@ static inline int Eq0023F9A0(Node0023F9A0* a, Node0023F9A0* b) { return a == b; 
 #pragma opt_propagation off
 extern "C" int cNIShuttle_NIShuttleCallback(int a0, int a1, int a2, Arg0023F9A0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0023F9A0 e;
         int k[1];
         Node0023F9A0* end[1];
@@ -1156,16 +1156,16 @@ extern "C" int cNIShuttle_NIShuttleCallback(int a0, int a1, int a2, Arg0023F9A0*
         int tmp[1];
         Node0023F9A0* n;
         Arg0023F9A0* a = arg;
-        cMessage_ctor_cMessageNameR(&e, D_004F7C28);
-        e.vt = D_004DC2F0;
+        cMessage_ctor_cMessageNameR(&e, cNIShuttle_mName);
+        e.vt = cNIShuttle_vtable;
         e.f24 = a->a8;
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0023F9A0(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DC2F0;
+        e.vt = cNIShuttle_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0xC;
@@ -1184,10 +1184,10 @@ static inline void merge_flush_func_0023F9A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Proto_0023FAA0 { int a; } Proto_0023FAA0;
 #if 0 /* merge_units */
-extern char D_004F7C40[];
+extern char cNIShuttle_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_004F7C40; /* merge_units */
-#define D_004F7C40 (*(char (*)[])&D_004F7C40) /* merge_units */
+extern int cNIShuttle_m_uiMsgID; /* merge_units */
+#define cNIShuttle_m_uiMsgID (*(char (*)[])&cNIShuttle_m_uiMsgID) /* merge_units */
 
 
 
@@ -1201,8 +1201,8 @@ extern void cNIShuttle_NIShuttleCallback(void);
 
 NETREG_BEGIN_KEEP(cNIShuttle_InitNet, Proto_0023FAA0)
 NETREG_FIELD(a, 4, 1)
-NETREG_END(D_004F7C40, cNIShuttle_NIShuttleCallback)
-#undef D_004F7C40 /* merge_units */
+NETREG_END(cNIShuttle_m_uiMsgID, cNIShuttle_NIShuttleCallback)
+#undef cNIShuttle_m_uiMsgID /* merge_units */
 #undef cNIShuttle_NIShuttleCallback /* merge_units */
 static inline void merge_flush_func_0023FAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1213,7 +1213,7 @@ static inline void merge_flush_func_0023FAA0(void) {} /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x24);
 
-DEFINE_MESSAGE_PACK_PRE(cNIShuttle_Pack, 12, D_004F7C40, PACK_PRE, PACK_BODY)
+DEFINE_MESSAGE_PACK_PRE(cNIShuttle_Pack, 12, cNIShuttle_m_uiMsgID, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0023FB30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023FB30 */
@@ -1237,7 +1237,7 @@ typedef struct Light_23FBB0 {
 } Light_23FBB0;
 typedef struct LightP_23FBB0 { char pad[0x140]; VObj_23FBB0* obj; } LightP_23FBB0;
 extern "C" {
-extern char D_004DBED0[];
+extern char cNIEventLight_vtable[];
 #if 0 /* merge_units */
 extern void std_vector_deleter_FloatKey_dtor(void* p, int f);
 #endif /* merge_units */
@@ -1280,7 +1280,7 @@ static inline void Del_23FBB0(VObj_23FBB0* p) { if (p) p->Destroy(1); }
 static inline void Base_23FBB0(Light_23FBB0* l)
 {
     if (l) {
-        l->vt = ((char*)D_004DC190);
+        l->vt = ((char*)cNIEventBase_vtable);
         cArray_VisKey_dtor(l->mC4, -1);
         cArray_VectorKey_dtor(l->mAC, -1);
         cArray_cNIEventBasePtr_dtor(l->m9C, -1);
@@ -1291,7 +1291,7 @@ extern "C" Light_23FBB0* cNIEventLight_dtor(Light_23FBB0* l, short flag)
 {
     if (l) {
         VObj_23FBB0* o;
-        l->vt = D_004DBED0;
+        l->vt = cNIEventLight_vtable;
         o = ((LightP_23FBB0*)l)->obj;
         if (o)
             Del_23FBB0(o);
@@ -1404,7 +1404,7 @@ static inline void L1_23FD00(char* p) { if (p) L2_23FD00(p + 4); }
 static inline void Base_23FD00(Obj_23FD00* l)
 {
     if (l) {
-        l->vt = ((char*)D_004DC190);
+        l->vt = ((char*)cNIEventBase_vtable);
         cArray_VisKey_dtor(l->mC4, -1);
         cArray_VectorKey_dtor(l->mAC, -1);
         cArray_cNIEventBasePtr_dtor(l->m9C, -1);
@@ -1479,20 +1479,20 @@ static inline void merge_flush_func_0023FED0(void) {} /* merge_units */
 #include "message_clone.h"
 
 #if 0 /* merge_units */
-extern "C" char D_004DC2D0[];
+extern "C" char cNICameraMsg_vtable[];
 #endif /* merge_units */
-#define D_004DC2D0 (*(char (*)[])&D_004DC2D0) /* merge_units */
+#define cNICameraMsg_vtable (*(char (*)[])&cNICameraMsg_vtable) /* merge_units */
 
 
 struct Msg_0023FF50 : ClonedMessageBase {
     char b24;
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DC2D0; p->b24 = s->b24;
+#define CLONE_BODY(p, s) p->vtable = cNICameraMsg_vtable; p->b24 = s->b24;
 
 extern "C" { char D_004A71B8[] = "NIEvent.hh"; }
 DEFINE_MESSAGE_CLONE(cNICameraMsg_Clone, Msg_0023FF50, 40, D_004A71B8, 105, CLONE_BODY)
-#undef D_004DC2D0 /* merge_units */
+#undef cNICameraMsg_vtable /* merge_units */
 static inline void merge_flush_func_0023FF50(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0023FF50 */
@@ -1503,7 +1503,7 @@ static inline void merge_flush_func_0023FF50(void) {} /* merge_units */
 #include "msg_clone_inline28.h"
 
 extern "C" { char D_004A71C8[] = "NIEvent.hh"; }
-DEFINE_MSG_CLONE_INLINE28(cNIShuttle_Clone, 0x28, D_004A71C8, 0x47, D_004DFD80, D_004DC2F0)
+DEFINE_MSG_CLONE_INLINE28(cNIShuttle_Clone, 0x28, D_004A71C8, 0x47, D_004DFD80, cNIShuttle_vtable)
 static inline void merge_flush_func_00240050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00240050 */

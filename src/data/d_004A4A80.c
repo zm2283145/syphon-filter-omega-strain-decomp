@@ -2,6 +2,6 @@
 
 int D_004A4A80[2] = { 0, 0 };
 
-int D_004A4A88[2] = { 0, 0 };
+int nMSGGAME_cDespawnedNPCMsg_name[2] = { 0, 0 };
 
 char D_004A4A90[16] = "Generator.cc";

@@ -8,8 +8,8 @@
 extern void *memset(void *, int, unsigned int);
 extern unsigned char D_0048C4B4;
 extern int D_00522758;
-extern int D_0048C474;
-extern void (*D_0048C470)(void *);
+extern int NetLocalDisconnectCallbackData;
+extern void (*NetLocalDisconnectCallback)(void *);
 extern void rt_time_elapsed(int *, unsigned int *);
 typedef struct M2E5ED8 { int a, b, c, d, e; } M2E5ED8;
 int func_002E5ED8(void)
@@ -20,12 +20,12 @@ int func_002E5ED8(void)
         rt_time_elapsed(&D_00522758, &t);
         if (t >= 0x1F5) {
             memset(&m, 0, 0x14);
-            m.e = D_0048C474;
+            m.e = NetLocalDisconnectCallbackData;
             m.a = 0;
             m.b = 0;
             m.c = 0;
             m.d = 0;
-            D_0048C470(&m);
+            NetLocalDisconnectCallback(&m);
             D_0048C4B4 = 0;
         }
     }
@@ -35,16 +35,16 @@ int func_002E5ED8(void)
 
 /* merge_units: begin func_002E5F68 */
 typedef struct E2E5F68 { char pad[0x10]; int h; char pad2[0x18]; char sub[0x18]; } E2E5F68;
-extern E2E5F68 *D_0048C4A8;
+extern E2E5F68 *gpStreamChannels;
 extern void DmeFree(int *);
 extern void rt_circ_buf_destroy(char *);
 int NetFreeAllDataStreams(void)
 {
     unsigned int i;
-    if (D_0048C4A8 == 0) return 0;
+    if (gpStreamChannels == 0) return 0;
     for (i = 0; i < 0x800; i++) {
-        if (D_0048C4A8[i].h) DmeFree(&D_0048C4A8[i].h);
-        if (D_0048C4A8[i].sub) rt_circ_buf_destroy(D_0048C4A8[i].sub);
+        if (gpStreamChannels[i].h) DmeFree(&gpStreamChannels[i].h);
+        if (gpStreamChannels[i].sub) rt_circ_buf_destroy(gpStreamChannels[i].sub);
     }
     return 0;
 }

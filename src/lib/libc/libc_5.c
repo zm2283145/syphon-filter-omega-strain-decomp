@@ -5,9 +5,9 @@
  */
 
 /* merge_units: begin func_00124F60 */
-extern int D_00489738;
+extern int _impure_ptr;
 extern int Newlib_LocaleconvR(int r);
-int localeconv(void) { return Newlib_LocaleconvR(D_00489738); }
+int localeconv(void) { return Newlib_LocaleconvR(_impure_ptr); }
 /* merge_units: end func_00124F60 */
 
 /* merge_units: begin func_00124F80 */
@@ -88,9 +88,9 @@ void Newlib_Smakebuf(register FILE_X *fp)
 /* merge_units: begin func_00125138 */
 #include "types.h"
 #if 0 /* merge_units */
-extern void* D_00489738;
+extern void* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(void **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(void **)&_impure_ptr) /* merge_units */
 
 
 extern void Newlib_MallocLock(void* r);
@@ -103,12 +103,12 @@ void * Newlib_MemalignR(); /* merge_units */
 void* Libc_Memalign(unsigned int n, unsigned int size)
 {
     void* r;
-    Newlib_MallocLock(D_00489738);
-    r = Newlib_MemalignR(D_00489738, n, size);
-    Newlib_MallocUnlock(D_00489738);
+    Newlib_MallocLock(_impure_ptr);
+    r = Newlib_MemalignR(_impure_ptr, n, size);
+    Newlib_MallocUnlock(_impure_ptr);
     return r;
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 /* merge_units: end func_00125138 */
 
 /* merge_units: begin libc_1251A0 */
@@ -244,9 +244,9 @@ extern void Newlib_MallocUnlock(int);
 int Libc_Malloc(int a)
 {
     int r;
-    Newlib_MallocLock(D_00489738);
-    r = _malloc_r(D_00489738, a);
-    Newlib_MallocUnlock(D_00489738);
+    Newlib_MallocLock(_impure_ptr);
+    r = _malloc_r(_impure_ptr, a);
+    Newlib_MallocUnlock(_impure_ptr);
     return r;
 }
 #undef Newlib_MallocLock /* merge_units */
@@ -257,9 +257,9 @@ int Libc_Malloc(int a)
 extern void _free_r(int, int);
 void Libc_Free(int a)
 {
-    Newlib_MallocLock(D_00489738);
-    _free_r(D_00489738, a);
-    Newlib_MallocUnlock(D_00489738);
+    Newlib_MallocLock(_impure_ptr);
+    _free_r(_impure_ptr, a);
+    Newlib_MallocUnlock(_impure_ptr);
 }
 /* merge_units: end func_001253C0 */
 
@@ -267,7 +267,7 @@ void Libc_Free(int a)
 #define INTERNAL_SIZE_T unsigned int
 
 typedef struct malloc_chunk *mbinptr;
-extern mbinptr D_00489748[];
+extern mbinptr __malloc_av_[];
 #if 0 /* merge_units */
 extern void Newlib_MallocLock(void *);
 #endif /* merge_units */
@@ -280,7 +280,7 @@ extern void Newlib_MallocUnlock(void *);
 #define Newlib_MallocUnlock(a0) (Newlib_MallocUnlock((a0))) /* merge_units */
 
 
-#define av_ D_00489748
+#define av_ __malloc_av_
 #undef SIZE_SZ /* merge_units */
 #define SIZE_SZ 4
 #undef SIZE_BITS /* merge_units */
@@ -335,9 +335,9 @@ extern void Newlib_MallocUnlock(void *);
   } \
 }
 struct mallinfo { int arena; int ordblks; };
-extern struct mallinfo D_00489B78;
-extern unsigned long D_00489B58;
-extern char *D_00489B60;
+extern struct mallinfo __malloc_current_mallinfo;
+extern unsigned long __malloc_top_pad;
+extern char *__malloc_sbrk_base;
 unsigned long D_00489B68 = 0;
 unsigned long D_00489B70 = 0;
 extern char *Newlib_SbrkR(void *, int);
@@ -347,7 +347,7 @@ extern void _free_r(void *, void *);
 #define _free_r(a0, a1) (_free_r((int)(a0), (int)(a1))) /* merge_units */
 
 
-#define sbrked_mem (D_00489B78.arena)
+#define sbrked_mem (__malloc_current_mallinfo.arena)
 #define initial_top ((mchunkptr)(bin_at(0)))
 #undef MINSIZE /* merge_units */
 #define MINSIZE 16
@@ -365,10 +365,10 @@ void Newlib_MallocExtendTop(void *reent_ptr, INTERNAL_SIZE_T nb)
     INTERNAL_SIZE_T old_top_size = chunksize(old_top);
     char *old_end = (char *)(chunk_at_offset(old_top, old_top_size));
 
-    INTERNAL_SIZE_T sbrk_size = nb + D_00489B58 + MINSIZE;
+    INTERNAL_SIZE_T sbrk_size = nb + __malloc_top_pad + MINSIZE;
     unsigned long pagesz = 4096;
 
-    if (D_00489B60 != (char *)(-1))
+    if (__malloc_sbrk_base != (char *)(-1))
         sbrk_size = (sbrk_size + (pagesz - 1)) & ~(pagesz - 1);
 
     brk = (char *)(Newlib_SbrkR(reent_ptr, sbrk_size));
@@ -383,8 +383,8 @@ void Newlib_MallocExtendTop(void *reent_ptr, INTERNAL_SIZE_T nb)
         top_size = sbrk_size + old_top_size;
         set_head(top, top_size | PREV_INUSE);
     } else {
-        if (D_00489B60 == (char *)(-1))
-            D_00489B60 = brk;
+        if (__malloc_sbrk_base == (char *)(-1))
+            __malloc_sbrk_base = brk;
         else
             sbrked_mem += brk - (char *)old_end;
 

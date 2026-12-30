@@ -75,11 +75,11 @@ struct Ctl_2B0F00 { VPAD16(a) VPAD2(b) VPAD1(c) virtual unsigned char IsPlayer()
 struct Hum_2B0F00 { char pad[0xC]; unsigned int flags; char pad10[0x48]; Ctl_2B0F00* ctl; };
 struct Msg_2B0F00 { void* vtable; char base[0x1C]; unsigned char b20; char pad21[3]; int f24; int f28; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern char g_Game[];
-extern char D_0052ACD8[];
-extern char D_004DE630[];
-extern char D_004DCF10[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char gGameSystem[];
+extern char cNetQuickChatMsg_m_Name[];
+extern char cNetQuickChatMsg_vtable[];
+extern char cNetMsg_vtable[];
 int nGlobalization_GetStringIndex(int key);
 void cGameSystem_SetClientPlayerLocation(void* list, int id, int key);
 #if 0 /* merge_units */
@@ -100,22 +100,22 @@ void* cMessage_dtor(void* m, short flags);
 
 }
 static inline unsigned char IsPlayer_2B0F00(Hum_2B0F00* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
-static inline int LocalId_2B0F00(Hum_2B0F00* h) { int id; if (g_IsMultiplayer) { if (IsPlayer_2B0F00(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline int LocalId_2B0F00(Hum_2B0F00* h) { int id; if (cDME_m_bIsMultiplayer) { if (IsPlayer_2B0F00(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 extern "C" void Global_SetLocation(Hum_2B0F00* h, int key)
 {
     if (!h || LocalId_2B0F00(h) < 0 || LocalId_2B0F00(h) >= 4)
         return;
     key = nGlobalization_GetStringIndex(key);
-    cGameSystem_SetClientPlayerLocation(g_Game, LocalId_2B0F00(h), key);
-    if (g_IsMultiplayer) {
+    cGameSystem_SetClientPlayerLocation(gGameSystem, LocalId_2B0F00(h), key);
+    if (cDME_m_bIsMultiplayer) {
         Msg_2B0F00 m;
-        cMessage_ctor_cMessageNameR(&m, D_0052ACD8);
-        m.vtable = D_004DE630;
+        cMessage_ctor_cMessageNameR(&m, cNetQuickChatMsg_m_Name);
+        m.vtable = cNetQuickChatMsg_vtable;
         m.f24 = -1;
         m.b20 = 8;
         m.f28 = key;
         QueueMessage_cMessageR_cSystemP_int(&m, h, 0);
-        m.vtable = D_004DCF10;
+        m.vtable = cNetMsg_vtable;
         cMessage_dtor(&m, 0);
     }
 }
@@ -131,7 +131,7 @@ static inline void merge_flush_func_002B0F00(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cNetQuickChatMsg_dtor, D_004DE630, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cNetQuickChatMsg_dtor, cNetQuickChatMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_002B1120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002B1120 */
@@ -212,13 +212,13 @@ extern "C" int GuiQuickChat_GetLocationID(void)
     if (g_LocalPlayer && g_LocalPlayer->obj) {
         O_2B1280* o = g_LocalPlayer->obj;
         int idx;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (Has_2B1280(o)) idx = ((o->id & 0x7F000000) >> 24) - 1;
             else idx = -1;
         } else {
             idx = 0;
         }
-        return cGameSystem_GetClientPlayerLocation(g_Game, idx);
+        return cGameSystem_GetClientPlayerLocation(gGameSystem, idx);
     }
     return -1;
 }
@@ -279,13 +279,13 @@ char* nGlobalization_GetStringTag(int);
     int sprintf(char*,const char*,...);
     
 #if 0 /* merge_units */
-extern unsigned char D_0048BD10[];
+extern unsigned char chatMenus[];
 #endif /* merge_units */
-extern char D_0048BD10 []; /* merge_units */
-#define D_0048BD10 ((unsigned char*)&D_0048BD10) /* merge_units */
+extern char chatMenus []; /* merge_units */
+#define chatMenus ((unsigned char*)&chatMenus) /* merge_units */
 
 
-    extern char D_0048BD14[],D_004ABEB8[],D_004ABEC8[],D_004ABED0[],D_004ABED8[],D_004ABEE8[],D_004ABEF8[],D_004DCF10[],D_004DE630[],g_Game[],D_0052ACD8[],D_00587C90[];
+    extern char D_0048BD14[],D_004ABEB8[],D_004ABEC8[],D_004ABED0[],D_004ABED8[],D_004ABEE8[],D_004ABEF8[],cNetMsg_vtable[],cNetQuickChatMsg_vtable[],gGameSystem[],cNetQuickChatMsg_m_Name[],D_00587C90[];
     
 #if 0 /* merge_units */
 extern State* g_LocalPlayer;
@@ -301,7 +301,7 @@ static inline unsigned char B13Has(Entity* e) {
 }
 static inline int B13Index(Entity* e) {
     int idx;
-    if(g_IsMultiplayer) {
+    if(cDME_m_bIsMultiplayer) {
         if(B13Has(e)) idx=((e->unkC & 0x7F000000)>>24)-1;
         else idx=-1;
     } else idx=0;
@@ -310,7 +310,7 @@ static inline int B13Index(Entity* e) {
 static inline int B13Player() {
     if(g_LocalPlayer && g_LocalPlayer->unk30) {
         Entity* e=g_LocalPlayer->unk30;
-        return cGameSystem_GetClientPlayerLocation(g_Game,B13Index(e));
+        return cGameSystem_GetClientPlayerLocation(gGameSystem,B13Index(e));
     }
     return -1;
 }
@@ -364,7 +364,7 @@ extern "C" int GuiQuickChat_onInput(Screen* arg0, Input* arg1) {
         }
         if (var_s4 != -1) {
             temp_v1_2 = arg0->unk48 * 0x14;
-            if (*(D_0048BD10 + temp_v1_2) != 0) {
+            if (*(chatMenus + temp_v1_2) != 0) {
                 temp_a0 = var_s4 * 4;
                 arg0->unk48 = (int) *(int*)(temp_a0 + (D_0048BD14 + temp_v1_2));
                 slot = &((Screen*)(temp_a0 + (int)arg0))->unk4C;
@@ -375,7 +375,7 @@ extern "C" int GuiQuickChat_onInput(Screen* arg0, Input* arg1) {
                 var_s0 = 0;
                 do {
                     if (var_s1->unk4C != 0) {
-                        temp_v1_3 = D_0048BD10 + (arg0->unk48 * 0x14);
+                        temp_v1_3 = chatMenus + (arg0->unk48 * 0x14);
                         if (*temp_v1_3 != 0) {
                             sprintf(sp2D0, D_004ABEE8, *(int*)(temp_v1_3 + var_s0 + 4));
                         } else {
@@ -412,17 +412,17 @@ extern "C" int GuiQuickChat_onInput(Screen* arg0, Input* arg1) {
                     var_s3_2=var_s3_2 ? var_s3_2 : D_004ABED0;
                     sprintf(sp90, D_004ABEC8, temp_s6, var_s3_2);
                     cInfoBar_AddMessage(g_Hud + 0x100, sp90, D_00587C90, 1);
-                    if (g_IsMultiplayer != 0) {
+                    if (cDME_m_bIsMultiplayer != 0) {
                         var_s2_3=B13Player();
                         temp_a2 = arg0->unk48;
                         temp_s0_2 = *(int*)(temp_s0 + (D_0048BD14 + (temp_a2 * 0x14)));
-                        cMessage_ctor_cMessageNameR(&msg, D_0052ACD8);
+                        cMessage_ctor_cMessageNameR(&msg, cNetQuickChatMsg_m_Name);
                         msg.value = temp_s0_2;
-                        msg.vtable = D_004DE630;
+                        msg.vtable = cNetQuickChatMsg_vtable;
                         msg.agent = var_s2_3;
                         msg.kind = 4;
                         QueueMessage_cMessageR_cSystemP_int(&msg, temp_s1->unk30, 0);
-                        msg.vtable = D_004DCF10;
+                        msg.vtable = cNetMsg_vtable;
                         cMessage_dtor(&msg, 0);
                     }
                 }
@@ -455,7 +455,7 @@ block_80:
 #undef nGlobalization_GetString_charP /* merge_units */
 #undef cGameSystem_GetClientPlayerLocation /* merge_units */
 #undef nGlobalization_GetStringTag /* merge_units */
-#undef D_0048BD10 /* merge_units */
+#undef chatMenus /* merge_units */
 #undef g_LocalPlayer /* merge_units */
 static inline void merge_flush_func_002B1350(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -467,9 +467,9 @@ static inline void merge_flush_func_002B1350(void) {} /* merge_units */
 typedef struct Row2B1970 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1970;
 typedef struct S2B1970 { char p0[0x48]; int sel; void* labels[4]; } S2B1970;
 #if 0 /* merge_units */
-extern Row2B1970 D_0048BD10[];
+extern Row2B1970 chatMenus[];
 #endif /* merge_units */
-#define D_0048BD10 ((Row2B1970*)&D_0048BD10) /* merge_units */
+#define chatMenus ((Row2B1970*)&chatMenus) /* merge_units */
 
 
 
@@ -491,7 +491,7 @@ void GuiQuickChat_Reset(S2B1970* s)
     for (i = 0; i < 4; i++) {
         if (s->labels[i]) {
             char buf[0x20];
-            Row2B1970* r = &D_0048BD10[s->sel];
+            Row2B1970* r = &chatMenus[s->sel];
             if (r->flag) sprintf(buf, D_004ABEE8, r->vals[i]);
             else sprintf(buf, D_004ABEF8, r->vals[i]);
             GuiTextWidget_SetText(s->labels[i], nGlobalization_GetString_charP(buf), 0);
@@ -499,7 +499,7 @@ void GuiQuickChat_Reset(S2B1970* s)
     }
 }
 #undef nGlobalization_GetString_charP /* merge_units */
-#undef D_0048BD10 /* merge_units */
+#undef chatMenus /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_002B1970(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -511,9 +511,9 @@ static inline void merge_flush_func_002B1970(void) {} /* merge_units */
 typedef struct Row2B1A50 { unsigned char flag; char p1[3]; int vals[4]; } Row2B1A50;
 typedef struct S2B1A50 { char p0[0x48]; int sel; void* labels[4]; } S2B1A50;
 #if 0 /* merge_units */
-extern Row2B1A50 D_0048BD10[];
+extern Row2B1A50 chatMenus[];
 #endif /* merge_units */
-#define D_0048BD10 ((Row2B1A50*)&D_0048BD10) /* merge_units */
+#define chatMenus ((Row2B1A50*)&chatMenus) /* merge_units */
 
 
 
@@ -531,7 +531,7 @@ void GuiQuickChat_UpdateDirText(S2B1A50* s)
     for (i = 0; i < 4; i++) {
         if (s->labels[i]) {
             char buf[0x20];
-            Row2B1A50* r = &D_0048BD10[s->sel];
+            Row2B1A50* r = &chatMenus[s->sel];
             if (r->flag) sprintf(buf, D_004ABEE8, r->vals[i]);
             else sprintf(buf, D_004ABEF8, r->vals[i]);
             GuiTextWidget_SetText(s->labels[i], nGlobalization_GetString_charP(buf), 0);
@@ -539,7 +539,7 @@ void GuiQuickChat_UpdateDirText(S2B1A50* s)
     }
 }
 #undef nGlobalization_GetString_charP /* merge_units */
-#undef D_0048BD10 /* merge_units */
+#undef chatMenus /* merge_units */
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_002B1A50(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -570,7 +570,7 @@ static inline void merge_flush_func_002B1B30(void) {} /* merge_units */
 
 /* merge_units: begin func_002B1BB0 */
 #pragma push /* merge_units */
-extern char D_004DDE60[];   /* GuiQuickChat vtable */
+extern char GuiQuickChat_vtable[];   /* GuiQuickChat vtable */
 #if 0 /* merge_units */
 extern void GuiWidget_ctor(GuiWidget* self);
 #endif /* merge_units */
@@ -582,7 +582,7 @@ void GuiWidget_ctor(void* self); /* merge_units */
 /* GuiQuickChat constructor. */
 GuiQuickChat* GuiQuickChat_ctor(GuiQuickChat* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = D_004DDE60;
+    self->base.vtable = GuiQuickChat_vtable;
     self->unk48 = 0;
     return self;
 }
@@ -598,7 +598,7 @@ static inline void merge_flush_func_002B1BB0(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004ABF30[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiQuickChat_Create, 0x5C, D_004ABF30, GuiWidget_ctor, D_004DDE60,
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiQuickChat_Create, 0x5C, D_004ABF30, GuiWidget_ctor, GuiQuickChat_vtable,
                            GN_W(0x48, 0))
 static inline void merge_flush_func_002B1BF0(void) {} /* merge_units */
 #pragma pop /* merge_units */

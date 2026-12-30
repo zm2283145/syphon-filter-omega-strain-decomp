@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_002DB388 */
 extern int D_0051F0D0;
-extern char D_0048C440;
+extern char gbMyClientIsJoined;
 extern void NetFreeClient(unsigned int, unsigned int);
 void NetFreeClients(unsigned int a)
 {
@@ -14,7 +14,7 @@ void NetFreeClients(unsigned int a)
     if (a >= 4) return;
     if (D_0051F0D0)
         for (i = 0; i < 0x100; i++) NetFreeClient(a, i);
-    D_0048C440 = 0;
+    gbMyClientIsJoined = 0;
 }
 /* merge_units: end func_002DB388 */
 
@@ -29,7 +29,7 @@ void NetFreeAllClients(void)
     int i;
     if (D_0051F0D0)
         for (i = 0; i < 4; i++) NetFreeClients(i);
-    D_0048C440 = 0;
+    gbMyClientIsJoined = 0;
 }
 #undef NetFreeClients /* merge_units */
 /* merge_units: end func_002DB3F0 */
@@ -51,7 +51,7 @@ void NetFreeClientPointers(void)
 
 /* merge_units: begin func_002DB470 */
 typedef struct N2DB470 { int x0; unsigned short x4, x6, x8, xA, xC; } N2DB470;
-extern signed char D_0058C178[];
+extern signed char NetObjectStatus[];
 extern int NetIGetDataStream(unsigned char **, unsigned int);
 void ReserveNetObjectsAndDataStreamsForClient(N2DB470 *n)
 {
@@ -60,7 +60,7 @@ void ReserveNetObjectsAndDataStreamsForClient(N2DB470 *n)
     if (n == 0) return;
     if (n->x6 < 0x1000) {
         for (i = 0; i < n->x8; i++)
-            if (D_0058C178[i + n->x6] == 0) D_0058C178[i + n->x6] = 1;
+            if (NetObjectStatus[i + n->x6] == 0) NetObjectStatus[i + n->x6] = 1;
     }
     if (n->xA < 0x800) {
         for (i = 0; i < n->xC; i++) {
@@ -85,8 +85,8 @@ typedef struct Msg {
     char pad12[4];
     char name[0x12];
 } Msg;
-extern unsigned int D_0048C450;
-extern int D_00598410;
+extern unsigned int JoinConnectionIndex;
+extern int PacketTypeClientUpdate;
 extern int NetGetConnInfo(unsigned int, void **);
 extern int NetGetClientInfo(unsigned int, unsigned int, void **);
 extern unsigned char NetClientIndexToClientIndexPacket(unsigned int);
@@ -118,7 +118,7 @@ int NetISendMyClientUpdate(unsigned int slot, int who)
     m.sE = e->fA;
     m.s10 = e->fC;
     Libc_Strcpy(m.name, e->name);
-    NetSendDmeMessage(0x50, D_0048C450, who, D_00598410, 0x24, &m);
+    NetSendDmeMessage(0x50, JoinConnectionIndex, who, PacketTypeClientUpdate, 0x24, &m);
     return 0;
     }
     return 0x15;
@@ -163,9 +163,9 @@ void MyClientJoins(unsigned int a, int b)
 /* merge_units: end func_002DB688 */
 
 /* merge_units: begin func_002DB720 */
-extern int D_0058806C;
-extern void (*D_0058DF8C)(int *);
-int D_0048C47C = 0;
+extern int CurrentNetTime;
+extern void (*gpfRemoteClientEventCallback)(int *);
+int gpRemoteClientEventCallbackData = 0;
 #if 0 /* merge_units */
 extern void NetIGetClient(char **, unsigned int, int);
 #endif /* merge_units */
@@ -198,15 +198,15 @@ void NetClientJoins(unsigned int a, int b)
     if (e == 0) e = NetCreateClient(a, b);
     if (NetGetClientInfo(a, b, &q)) return;
     if (q == 0) return;
-    *(int *)e = D_0058806C;
+    *(int *)e = CurrentNetTime;
     q[0x29] = st;
     ReserveNetObjectsAndDataStreamsForClient(e);
-    if (D_0058DF8C) {
+    if (gpfRemoteClientEventCallback) {
         t[0] = 0;
         t[1] = a;
         t[2] = b;
-        t[3] = D_0048C47C;
-        D_0058DF8C(t);
+        t[3] = gpRemoteClientEventCallbackData;
+        gpfRemoteClientEventCallback(t);
     }
     NetISendMyClientUpdate(a, b);
 }
@@ -239,17 +239,17 @@ int NetISetMyClientObject(unsigned int id)
     char *q;
     char *e;
     int r;
-    if (D_0048C450 >= 4) return 8;
+    if (JoinConnectionIndex >= 4) return 8;
     if (id >= 0x1000) return 0x17;
-    r = NetGetConnInfo(D_0048C450, &p);
+    r = NetGetConnInfo(JoinConnectionIndex, &p);
     if (r) return r;
-    NetIGetClient(&q, D_0048C450, *(int *)(p + 0x400));
+    NetIGetClient(&q, JoinConnectionIndex, *(int *)(p + 0x400));
     if (q == 0) return 0x15;
     NetIGetObject(&e, id);
     if (e == 0) return 0x1E;
     if (*(int *)(e + 4) != *(int *)(p + 0x400)) return 8;
     ((struct { int a; unsigned short id; } *)q)->id = id;
-    NetISendMyClientUpdate(D_0048C450, -1);
+    NetISendMyClientUpdate(JoinConnectionIndex, -1);
     return 0;
 }
 #undef NetGetConnInfo /* merge_units */

@@ -48,26 +48,26 @@ ret:
 /* merge_units: end medius_46E478 */
 
 /* merge_units: begin func_0046E4D8 */
-extern int D_00497CE8;
-extern void (*D_00497DE4)(void);
+extern int uiCurInfoType;
+extern void (*MediusUniverseNewsCallbackFunctionPtr)(void);
 int MediusUniqueCallbackUniverseNewsHandler(int a0, int a1, int a2, signed char* p)
 {
     if (p[0x11C] == 1)
-        D_00497CE8 |= 2;
-    if (D_00497DE4)
-        D_00497DE4();
+        uiCurInfoType |= 2;
+    if (MediusUniverseNewsCallbackFunctionPtr)
+        MediusUniverseNewsCallbackFunctionPtr();
     return 0x120;
 }
 /* merge_units: end func_0046E4D8 */
 
 /* merge_units: begin func_0046E530 */
-extern void (*D_00497DE8)(void);
+extern void (*MediusUniverseStatusListCallbackFunctionPtr)(void);
 int MediusUniqueCallbackUniverseStatusListHandler(int a0, int a1, int a2, signed char* p)
 {
     if (p[0x22C] == 1)
-        D_00497CE8 |= 1;
-    if (D_00497DE8)
-        D_00497DE8();
+        uiCurInfoType |= 1;
+    if (MediusUniverseStatusListCallbackFunctionPtr)
+        MediusUniverseStatusListCallbackFunctionPtr();
     return 0x230;
 }
 /* merge_units: end func_0046E530 */
@@ -92,13 +92,13 @@ ret:
 /* merge_units: end medius_46E588 */
 
 /* merge_units: begin medius_46E5B8 */
-extern void (*D_00497DF0)(void);
+extern void (*MediusUniverseStatusList_ExtraInfoCallbackFunctionPtr)(void);
 int MediusUniqueCallbackUniverseStatusList_ExtraInfoHandler(int a0, int a1, int a2, signed char* p)
 {
     if (p[0x2B4] == 1)
-        D_00497CE8 |= 1;
-    if (D_00497DF0)
-        D_00497DF0();
+        uiCurInfoType |= 1;
+    if (MediusUniverseStatusList_ExtraInfoCallbackFunctionPtr)
+        MediusUniverseStatusList_ExtraInfoCallbackFunctionPtr();
     return 0x338;
 }
 /* merge_units: end medius_46E5B8 */

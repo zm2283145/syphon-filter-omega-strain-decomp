@@ -15,7 +15,7 @@ int SFOLobbyList_Append(int, int *);
 int SFOLobby_IgnoreCallbacks();                                
 int memset(int *, int, int);                              
 int strncpy(char*, const char*, int);                          
-extern char * D_00585E60;
+extern char * SFOLobby_g_ThisLobby;
 
 void SFOLobby_Callback_ChatTextFilter(int d0, int d1, int d2, char * arg3) {
     struct { int f40; int f44[8]; int f64[16]; signed char fA4[12]; } sl;
@@ -24,13 +24,13 @@ void SFOLobby_Callback_ChatTextFilter(int d0, int d1, int d2, char * arg3) {
     int temp_s2;
 
     if (SFOLobby_IgnoreCallbacks() == 0) {
-        temp_s0 = F_(D_00585E60, 0x23EC, int);
+        temp_s0 = F_(SFOLobby_g_ThisLobby, 0x23EC, int);
         if ((temp_s0 != 0) && ((temp_a0 = F_(arg3, 0x58, int), (temp_a0 == 0)) || (temp_a0 == 4))) {
             temp_s2 = atoi(arg3);
             memset(&sl.f40, 0, 0x68);
             sl.fA4[0] = temp_s2 != 0;
             sl.f40 = temp_s2;
-            strncpy(sl.f44, D_00585E60 + 0x243D, 0x1F);
+            strncpy(sl.f44, SFOLobby_g_ThisLobby + 0x243D, 0x1F);
             strncpy(sl.f64, arg3 + 0x15, 0x3F);
             SFOLobbyList_Append(temp_s0, &sl.f40);
         }
@@ -54,7 +54,7 @@ void SFOLobby_Callback_LobbyChat(int d0, int d1, int d2, char * arg3) {
     char * temp_s1;
 
     if (SFOLobby_IgnoreCallbacks() == 0) {
-        temp_s1 = (char *)(F_(D_00585E60, 0x23EC, int));
+        temp_s1 = (char *)(F_(SFOLobby_g_ThisLobby, 0x23EC, int));
         if (temp_s1 == NULL) {
             if (F_(arg3, 0x3C, int) == 1) {
                 memset(sl.fA0, 0, 0xAC);
@@ -62,7 +62,7 @@ void SFOLobby_Callback_LobbyChat(int d0, int d1, int d2, char * arg3) {
                 sl.fA8 = F_(arg3, 0x18, int);
                 Libc_Strcpy(sl.fAC, arg3 + 0x1C);
                 Libc_Strcpy(sl.fCC, arg3 + 0x40);
-                SFOLobbyList_Append(D_00585E60 + 0x1C, sl.fA0);
+                SFOLobbyList_Append(SFOLobby_g_ThisLobby + 0x1C, sl.fA0);
             }
             return;
         }

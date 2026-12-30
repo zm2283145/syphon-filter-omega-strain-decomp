@@ -79,7 +79,7 @@ extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
 extern void * const D_004DEF90[];
-extern char D_004DF0B0[];
+extern char GuiPersonnelScreen_vtable[];
 void operator_delete(void* allocation);
 void* String_Dtor(void* self, short deleteFlag);
 void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag);
@@ -101,7 +101,7 @@ extern "C" O3533B0* GuiAchievementScreen_dtor(O3533B0* self, short deleteFlag)
             }
         }
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -368,7 +368,7 @@ static inline void merge_flush_func_00353790(void) {} /* merge_units */
 
 
 extern int cGameSystem_GetAgentData(void* agents, int index);
-extern char g_Game[];       /* agent list */
+extern char gGameSystem[];       /* agent list */
 extern void std_vector_deleter_tAchievementInfo_clear(void*);
 extern int cAgentData_GetAchievements(int agent, int a1, void* a2);
 extern void GuiPersonnelScreen_onWake(GuiAchievementScreen*);  /* GuiPersonnelScreen slot 5 */
@@ -376,7 +376,7 @@ extern void GuiPersonnelScreen_onWake(GuiAchievementScreen*);  /* GuiPersonnelSc
 /* GuiAchievementScreen vtable slot 5: refresh unk6C, pass it with unk7C to the selected agent, then call GuiPersonnelScreen_onWake. */
 void GuiAchievementScreen_onWake(GuiAchievementScreen* self) {
     std_vector_deleter_tAchievementInfo_clear(self->unk6C);
-    cAgentData_GetAchievements(cGameSystem_GetAgentData(g_Game, -1), self->unk7C, self->unk6C);
+    cAgentData_GetAchievements(cGameSystem_GetAgentData(gGameSystem, -1), self->unk7C, self->unk6C);
     GuiPersonnelScreen_onWake(self);
 }
 static inline void merge_flush_func_00353800(void) {} /* merge_units */
@@ -650,7 +650,7 @@ static inline void merge_flush_OwnedBuffer8_dtor_3545C0(void) {} /* merge_units 
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3546B0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3546B0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_003546B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003546B0 */
@@ -797,7 +797,7 @@ extern "C" O3548B0* GuiPersonnelMenu_dtor(O3548B0* self, short deleteFlag)
         if (b)
             String_Dtor(b, 0);
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)

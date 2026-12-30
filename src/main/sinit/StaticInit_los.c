@@ -1,7 +1,7 @@
 #include "types.h"
-extern char* g_LosRequestMsgClass;
-extern char* g_LosResultMsgClass;
+extern char* cLosRequestMessage_mName;
+extern char* cLosResultReadyMessage_mName;
 void StaticInit_los(void) {
-    g_LosRequestMsgClass = "LOS Request";
-    g_LosResultMsgClass = "LOS Result Ready";
+    cLosRequestMessage_mName = "LOS Request";
+    cLosResultReadyMessage_mName = "LOS Result Ready";
 }

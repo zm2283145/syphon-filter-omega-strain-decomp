@@ -4,10 +4,10 @@ int D_004912E4[1] = { 0 };
 
 unsigned char D_004912E8[4] = { 0x00, 0x00, 0x00, 0x00 };
 
-int D_004912EC[1] = { 0 };
+int gpTempBuf[1] = { 0 };
 
-int D_004912F0[1] = { 0 };
+int gapfParsers[1] = { 0 };
 
-int D_004912F4[1] = { 0 };
+int gaTypeCount[1] = { 0 };
 
-int D_004912F8[2] = { 0, 0 };
+int gaExecutionCount[2] = { 0, 0 };

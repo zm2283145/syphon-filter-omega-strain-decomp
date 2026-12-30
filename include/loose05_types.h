@@ -32,7 +32,7 @@ typedef struct GuiWidget {
     void* self;                     /* 0x44 points back to the widget */
 } GuiWidget;
 
-/* Widget built by GuiScrollBarWidget_ctor (vtable D_004E0F40). */
+/* Widget built by GuiScrollBarWidget_ctor (vtable GuiScrollBarWidget_vtable). */
 typedef struct GuiWidget43BEF0 {
     GuiWidget base;                 /* 0x00 */
     char unk48;                     /* 0x48 */
@@ -46,7 +46,7 @@ typedef struct GuiWidget43BEF0 {
     int unk60;                      /* 0x60 default 10 */
 } GuiWidget43BEF0;
 
-/* Widget built by GuiBitmapWidget_ctor (vtable D_004E0FC0); owns a registry handle. */
+/* Widget built by GuiBitmapWidget_ctor (vtable GuiBitmapWidget_vtable); owns a registry handle. */
 typedef struct GuiWidget43CB20 {
     GuiWidget base;                 /* 0x00 */
     int handle;                     /* 0x48 -1 = none, released through g_TextureMgr */
@@ -59,12 +59,12 @@ typedef struct GuiWidget43CB20 {
     float unk70;                    /* 0x70 defaults to 1.0 */
 } GuiWidget43CB20;
 
-/* Widget built by GuiMLTextWidget_ctor (vtable D_004E1040; its methods sit in guiMLTextWidget.cc). */
+/* Widget built by GuiMLTextWidget_ctor (vtable GuiMLTextWidget_vtable; its methods sit in guiMLTextWidget.cc). */
 typedef struct GuiWidget43E5D0 {
     GuiWidget base;                 /* 0x00 */
     int unk48;                      /* 0x48 */
     int unk4C;                      /* 0x4C */
-    float color[4];                 /* 0x50 RGBA, copied from D_004C0100..D_004C010C */
+    float color[4];                 /* 0x50 RGBA, copied from kDefaultColor..D_004C010C */
     int unk60;                      /* 0x60 */
     int unk64;                      /* 0x64 */
     int unk68;                      /* 0x68 */
@@ -72,7 +72,7 @@ typedef struct GuiWidget43E5D0 {
     List lines;                     /* 0x70 collection header */
 } GuiWidget43E5D0;
 
-/* Widget built by GuiSliderWidget_ctor_2 (vtable D_004E10C0). */
+/* Widget built by GuiSliderWidget_ctor_2 (vtable GuiSliderWidget_vtable). */
 typedef struct GuiWidget43F910 {
     GuiWidget base;                 /* 0x00 */
     int unk48;                      /* 0x48 defaults to 1 */

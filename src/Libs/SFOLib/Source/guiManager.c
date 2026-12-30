@@ -1042,7 +1042,7 @@ int GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP(GuiScreenList *, int, 
 #endif /* merge_units */
 
 
-extern char D_00571DC0;                             /* interface manager */
+extern char gInterfaceManager;                             /* interface manager */
 
 /* Load "<name>.GUI" from whichever mounted archive contains name; 0 on failure. */
 int GuiManager_ConstructWidget_charP_GuiWidgetP(GuiScreenList *self, signed char *name, int existing) { extern int GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP(GuiScreenList *, int, signed char *, int); /* merge_units */
@@ -1052,7 +1052,7 @@ int GuiManager_ConstructWidget_charP_GuiWidgetP(GuiScreenList *self, signed char
     if ((name == NULL) || (*name == 0)) {
         return 0;
     }
-    if (cInterfaceManager_OpenHogFile(&D_00571DC0, &hog, name) != 0) {
+    if (cInterfaceManager_OpenHogFile(&gInterfaceManager, &hog, name) != 0) {
         root = GuiManager_ConstructWidget_cHogFileR_charP_GuiWidgetP(self, hog, name, existing);
     } else {
         root = 0;

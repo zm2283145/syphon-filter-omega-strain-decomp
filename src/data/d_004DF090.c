@@ -125,7 +125,7 @@ void *D_004DF090[8] = {
     0, 0, 0, 0,
 };
 
-void *D_004DF0B0[28] = {
+void *GuiPersonnelScreen_vtable[28] = {
     0, 0, &GuiPersonnelScreen_dtor, &GuiPersonnelScreen_onAdd,
     &GuiWidget_onRemove, &GuiWidget_onActivate, &GuiWidget_onDeactivate, &GuiPersonnelScreen_onWake,
     &GuiWidget_onSleep, &GuiWidget_onGainFocus, &GuiWidget_onLoseFocus, &GuiPersonnelScreen_onInput,

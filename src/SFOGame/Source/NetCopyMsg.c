@@ -51,7 +51,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_0051EE50;
+extern int cNetCopyMsg_m_uiMsgID;
 
 #if 0 /* merge_units */
 extern void cNetCopyMsg_CopyMsgCallback(void);
@@ -78,7 +78,7 @@ unsigned char cNetCopyMsg_InitNet(void)
     if (err == 0 && cMessage_RegisterFields(&L.file) && err == 0 &&
         NetMessageField(&L.file, &L.version, 4, 1) == 0 &&
         NetMessageField(&L.file, p, 0x2E0, 1) == 0 &&
-        NetRegisterMessage((char*)&D_0051EE50, 2, cNetCopyMsg_CopyMsgCallback) == 0)
+        NetRegisterMessage((char*)&cNetCopyMsg_m_uiMsgID, 2, cNetCopyMsg_CopyMsgCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -102,9 +102,9 @@ struct Obj5B80 { char pad[0x58]; Ctl5B80* ctl; };
 struct Src5B80 { int a; int b; int id; };
 struct Msg5B80 { void* vtable; char pad[0x2C]; char payload[0x2E0]; };
 extern "C" {
-extern unsigned char D_005723C8;
-extern unsigned char D_005721D0;
-extern char D_004DE110[];
+extern unsigned char cDME_m_bInCallback;
+extern unsigned char cDME_m_bNetSync;
+extern char cNetCopyMsg_vtable[];
 #if 0 /* merge_units */
 void cNetCopyMsg_ctor(Msg5B80* m, Src5B80* src);
 #endif /* merge_units */
@@ -121,9 +121,9 @@ void* cMessage_dtor(void* self, short flags);
 }
 extern "C" int cNetCopyMsg_CopyMsgCallback(int a, int b, int c, Src5B80* src)
 {
-    if (!D_005723C8)
-        D_005723C8 = 1;
-    if (D_005721D0) {
+    if (!cDME_m_bInCallback)
+        cDME_m_bInCallback = 1;
+    if (cDME_m_bNetSync) {
         Msg5B80 m;
         int id[2];
         Obj5B80* o;
@@ -133,10 +133,10 @@ extern "C" int cNetCopyMsg_CopyMsgCallback(int a, int b, int c, Src5B80* src)
         if (o && o->ctl && o->ctl->isActive() && o->ctl->kind() == 2)
             cNetNPC_ConvertToNpc(o->ctl, m.payload);
         NetObjectMgr_RequestRemoveTransferTimer(id);
-        m.vtable = D_004DE110;
+        m.vtable = cNetCopyMsg_vtable;
         cMessage_dtor(&m, 0);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x2F0;
 }
 #undef cNetCopyMsg_ctor /* merge_units */
@@ -213,7 +213,7 @@ void* cTargetAwareness_opAssign(struct S2C5D90* d, struct S2C5D90* s); /* merge_
     cTargetAwareness_opAssign((char*)(b) + 0x230, (char*)(e) + 0x250); \
     cTargetAwareness_opAssign((char*)(b) + 0x270, (char*)(e) + 0x290); \
     cTargetAwareness_opAssign((char*)(b) + 0x2B0, (char*)(e) + 0x2D0);
-DEFINE_MESSAGE_PACK(cNetCopyMsg_Pack, 0x2F0, D_0051EE50, PACK_BODY)
+DEFINE_MESSAGE_PACK(cNetCopyMsg_Pack, 0x2F0, cNetCopyMsg_m_uiMsgID, PACK_BODY)
 #undef cNpcTransfer_opAssign /* merge_units */
 #undef cAiTargetTransfer_opAssign /* merge_units */
 #undef cPathNavigatorTransfer_opAssign /* merge_units */
@@ -555,7 +555,7 @@ Msg* cNetCopyMsg_ctor(Msg* m, Src* s) {
     char* q;
     cMessage_ctor_cMessageNameR(m, D_0051EE58);
     p = (char*)&m->p;
-    m->vtable = D_004DE110;
+    m->vtable = cNetCopyMsg_vtable;
     cNpcTransfer_ctor(p);
     cAiTransfer_ctor(p + 0xF0);
     cAiTargetTransfer_ctor(p + 0x110);

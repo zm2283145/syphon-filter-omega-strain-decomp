@@ -6,10 +6,10 @@
 
 /* merge_units: begin func_003583A0 */
 typedef struct N81E0 { struct N81E0 *next; struct N81E0 *prev; int tid; int err; int x10; char x14[0x3C]; void *x50; } N81E0;
-extern N81E0 *D_00492CD0;
-extern N81E0 *D_00492CD4;
-extern int D_00492CCC;
-extern int D_00492CC8;
+extern N81E0 *thread_head;
+extern N81E0 *thread_tail;
+extern int thread_count;
+extern int sema_id;
 extern void sceLibnetTerminate(void *);
 extern void my_free(void *);
 extern int unblock(void);

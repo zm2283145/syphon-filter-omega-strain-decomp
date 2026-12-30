@@ -6,13 +6,13 @@
 
 #include "types.h"
 
-extern char D_00497D84[];
+extern char GetPolicyCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetPolicyResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D84;
+    v0 = *(int*)(char*)GetPolicyCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D124;
     v0 = ((int (*)(void))v0)();

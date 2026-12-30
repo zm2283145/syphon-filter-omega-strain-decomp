@@ -10,7 +10,7 @@
 #include "types.h"
 
 typedef union ScriptArg_00232570 { int i; float f; void* p; } ScriptArg_00232570;
-extern char D_0053B5C0[];
+extern char cParticle_wind[];
 extern void cWind_Set(void* wind, float a, float b, float c, float d, float e);
 
 /* Script native: sets the global wind parameters from five float args; returns 0. */
@@ -26,7 +26,7 @@ int Script_Wind(ScriptArg_00232570* args)
     c[0] = args[2].i;
     b[0] = args[1].i;
     a[0] = args[0].i;
-    cWind_Set(D_0053B5C0, *(float*)a, *(float*)b, *(float*)c, *(float*)d, *(float*)e);
+    cWind_Set(cParticle_wind, *(float*)a, *(float*)b, *(float*)c, *(float*)d, *(float*)e);
     return 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -178,8 +178,8 @@ static inline void merge_flush_func_00232690(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg00232730 { void* vtable; char pad4[0x1C]; unsigned char type; char pad21[0xF]; } Msg00232730;
 typedef struct Net00232730 { char pad[0x30]; void* target; } Net00232730;
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
 extern Net00232730* g_LocalPlayer;
 #endif /* merge_units */
@@ -187,7 +187,7 @@ extern char g_LocalPlayer []; /* merge_units */
 #define g_LocalPlayer (*(Net00232730 **)&g_LocalPlayer) /* merge_units */
 
 
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 extern void cWind_Set(void* a, float b, float c, float d, float e, float f);
 #if 0 /* merge_units */
 extern void World_StartAtmosphereEffect_Thunk(int a, int b, float c, float d, float e, float f);
@@ -201,15 +201,15 @@ extern void* cMessage_dtor(void* ev, short flags);
 /* Script global: Belarus snow effect. */
 int Global_SnowBelarus2(void)
 { extern void World_StartAtmosphereEffect_Thunk(int a, int b, float c, float d, float e, float f); /* merge_units */
-    cWind_Set(D_0053B5C0, 0.0f, 0.0f, 10.0f, 20.0f, 0.5f);
+    cWind_Set(cParticle_wind, 0.0f, 0.0f, 10.0f, 20.0f, 0.5f);
     World_StartAtmosphereEffect_Thunk(0x16, 0x4B0, 0.0f, 15.0f, 45.0f, 0.4f);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg00232730 ev;
         Net00232730* net = g_LocalPlayer;
         cAtmosphericEffectMsg_ctor(&ev, 3);
         ev.type = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, net->target, 0);
-        ev.vtable = D_004DCF10;
+        ev.vtable = cNetMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
@@ -224,15 +224,15 @@ static inline void merge_flush_func_00232730(void) {} /* merge_units */
 /* Script global: Lorelei rain effect. */
 int Global_RainLorelei(void)
 { extern void World_StartAtmosphereEffect_Thunk(int type, int id, float p1, float p2, float p3, float p4); /* merge_units */
-    cWind_Set(D_0053B5C0, 0.0f, 0.0f, 20.0f, 40.0f, 1.0f);
+    cWind_Set(cParticle_wind, 0.0f, 0.0f, 20.0f, 40.0f, 1.0f);
     World_StartAtmosphereEffect_Thunk(0x18, 0x1F4, 0.0f, 25.0f, 45.0f, 1.0f);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg00232730 ev;
         Net00232730* net = g_LocalPlayer;
         cAtmosphericEffectMsg_ctor(&ev, 2);
         ev.type = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, net->target, 0);
-        ev.vtable = D_004DCF10;
+        ev.vtable = cNetMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
@@ -248,15 +248,15 @@ static inline void merge_flush_func_00232810(void) {} /* merge_units */
 /* Script global: Tokyo rain effect. */
 int Global_RainTokyo(void)
 { extern void World_StartAtmosphereEffect_Thunk(int type, int id, float p1, float p2, float p3, float p4); /* merge_units */
-    cWind_Set(D_0053B5C0, 0.0f, 0.0f, 10.0f, 20.0f, 0.5f);
+    cWind_Set(cParticle_wind, 0.0f, 0.0f, 10.0f, 20.0f, 0.5f);
     World_StartAtmosphereEffect_Thunk(0x17, 0x12C, 0.0f, 25.0f, 45.0f, 1.0f);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg00232730 ev;
         Net00232730* net = g_LocalPlayer;
         cAtmosphericEffectMsg_ctor(&ev, 1);
         ev.type = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, net->target, 0);
-        ev.vtable = D_004DCF10;
+        ev.vtable = cNetMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
@@ -273,13 +273,13 @@ static inline void merge_flush_func_002328F0(void) {} /* merge_units */
 int Global_SmokeToronto3(void)
 { extern void World_StartAtmosphereEffect_Thunk(int type, int id, float p1, float p2, float p3, float p4); /* merge_units */
     World_StartAtmosphereEffect_Thunk(0x15, -1, 20.0f, 0.0f, 40.0f, 0.4f);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg00232730 ev;
         Net00232730* net = g_LocalPlayer;
         cAtmosphericEffectMsg_ctor(&ev, 0);
         ev.type = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, net->target, 0);
-        ev.vtable = D_004DCF10;
+        ev.vtable = cNetMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
@@ -296,13 +296,13 @@ static inline void merge_flush_func_002329D0(void) {} /* merge_units */
 int Global_FogMyanmar(void)
 { extern void World_StartAtmosphereEffect_Thunk(int type, int id, float p1, float p2, float p3, float p4); /* merge_units */
     World_StartAtmosphereEffect_Thunk(0x14, -1, 20.0f, 0.0f, 40.0f, 0.4f);
-    if (g_IsMultiplayer && (g_IsMultiplayer ? D_005721C0 : 1)) {
+    if (cDME_m_bIsMultiplayer && (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
         Msg00232730 ev;
         Net00232730* net = g_LocalPlayer;
         cAtmosphericEffectMsg_ctor(&ev, 4);
         ev.type = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, net->target, 0);
-        ev.vtable = D_004DCF10;
+        ev.vtable = cNetMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
@@ -756,10 +756,10 @@ struct Self10 {
 
 extern "C" {
 extern FxFlag D_004F7A54[];
-extern FxDef SpecFxTable[];
+extern FxDef nSfxLoader_effects[];
 extern char D_004A6F38[];
 extern char g_CameraObject[];
-extern char g_HotboxList[];
+extern char cHotboxMan_mHotboxList[];
 #if 0 /* merge_units */
 Cam10** cLList_cCAMERA_GOBJPtr_Front(void* p);
 #endif /* merge_units */
@@ -868,7 +868,7 @@ namespace mu_func_00232F10 { extern "C" Box KeepInBox(Box0* a, Box0* b); } /* me
 
 static inline FxDef* GetDef_(int id)
 {
-    if ((unsigned int)id < 41) return &SpecFxTable[id];
+    if ((unsigned int)id < 41) return &nSfxLoader_effects[id];
     return 0;
 }
 static inline FxDef* GetDef(signed char id)
@@ -1002,7 +1002,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
             }
         }
 
-        char* gl = g_HotboxList;
+        char* gl = cHotboxMan_mHotboxList;
 
         for (OBegin(&oit, gl); ONotEnd(&oit, gl); oit.n = oit.n->next) {
             Obj10* o = oit.n->value;
@@ -1066,7 +1066,7 @@ extern "C" void SnowField_Update(Self10* self, float dt)
         }
         scale = 1.0f;
         if (total > 0) scale = (float)self->weight / (float)total;
-        cWind_NextFrame(D_0053B5C0, dt);
+        cWind_NextFrame(cParticle_wind, dt);
         for (Begin(&it, self->list); NotEnd(&it, self->list); it.n = it.n->next) {
             e = *it;
             if (e->t && e->vis) {
@@ -1234,7 +1234,7 @@ static inline void merge_flush_KeepInBox(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 extern char SnowField_vtable[];
-extern char D_004DF860[];
+extern char cPARTICLE_GOBJ_vtable[];
 void* cGOBJ_dtor(void* p, short flag);
 void cParticle_dtor(void* p, int flag);
 void operator_delete(void* p);
@@ -1315,7 +1315,7 @@ extern "C" S_345D0* cSnowEffect_dtor(S_345D0* self, short flag)
             if (l) std_list_cElementPtr_dtor_void(l, 0);
         }
         if (self) {
-            *(char**)self = D_004DF860;
+            *(char**)self = cPARTICLE_GOBJ_vtable;
             if (Ok(self)) self->v22(1);
             cGOBJ_dtor(self, 0);
         }
@@ -1426,7 +1426,7 @@ extern "C" SnowSelf* cSnowEffect_ctor(SnowSelf* self, signed char id, int weight
     nGobjManager_GetNextId(&gid, 0xE7);
     z = 0;
     cGOBJ_ctor(self, &gid, 4, &z);
-    self->f0 = (int)D_004DF860;
+    self->f0 = (int)cPARTICLE_GOBJ_vtable;
     self->f60 = -1;
     self->f64 = 0;
     self->f68 = 0;

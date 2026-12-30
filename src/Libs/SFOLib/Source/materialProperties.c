@@ -472,7 +472,7 @@ struct Alloc { char c; };
 struct Cmp { char c; };
 
 extern "C" {
-extern char D_0053B540[];
+extern char gParticleSystem[];
 extern char D_004BEB78[];
 extern void* g_TextureMgr;
 #if 0 /* merge_units */
@@ -629,7 +629,7 @@ void cMaterialPropertiesTable_Init_cHogFileR(MProps_004089F0* s, int arc)
         for (i = 0; i < 5; i++) {
             MProp* pr = &m->props[i];
             if (cString_Length(&pr->name) && First(&pr->name)) {
-                cParticleSystem_RequestEffectLoad(D_0053B540, std_basic_string_char_char_traits_char_c_str(&pr->name), &pr->fx);
+                cParticleSystem_RequestEffectLoad(gParticleSystem, std_basic_string_char_char_traits_char_c_str(&pr->name), &pr->fx);
                 Clear(&pr->name);
             }
             if (cString_Length(&pr->tex) && First(&pr->tex)) {
@@ -806,7 +806,7 @@ T8FB0* cAssocArray_cString_char_dtor(T8FB0* t, short del); /* merge_units */
                             
 void* std_vector_deleter_cMaterialProperties_dtor(void* self, short deleteFlag);
                             
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 typedef struct PS0_00408EA0 { int f0; int f4; unsigned char f8; } PS0_00408EA0;
@@ -823,7 +823,7 @@ void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) { extern int Alloc_Lock(
         cTimerDisable_dtor(sp38, -1);
         arg0->f0 = 0;
         temp_s1_2 = arg0->f4;
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
@@ -831,7 +831,7 @@ void cMaterialPropertiesTable_Reset(PS0_00408EA0 *arg0) { extern int Alloc_Lock(
             std_vector_deleter_cMaterialProperties_dtor((void*)temp_s1_2, 0);
         }
         cMemMan_Deallocate(0, temp_s1_2, "materialProperties.cc", 0x78);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;

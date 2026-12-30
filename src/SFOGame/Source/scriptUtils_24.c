@@ -22,7 +22,7 @@ int std_list_cNodeListPtr_push_back();
 extern char D_004A82B8;
 extern char D_004DCA80;
 extern char D_004F83C0;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 #pragma push
@@ -31,12 +31,12 @@ char * cNodeList_ctor(int arg0) {
     struct { int f30; int f34[2]; char * f3C; } sl;
     char * temp_s1;
 
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s1 = (char *)(cMemMan_Allocate(0, 0x64, &D_004A82B8, 0x70));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;

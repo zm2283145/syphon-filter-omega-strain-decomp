@@ -17,10 +17,10 @@ typedef struct E2E7118 {
 } E2E7118;
 typedef struct P2E7118 { int f0; unsigned char b4; unsigned char b5; } P2E7118;
 typedef struct M2E7118 { int w0; unsigned char b4; unsigned char b5; char pad[10]; } M2E7118;
-extern E2E7118 D_0058D188[];
-extern unsigned short D_0058D178;
-extern char D_005880A0[];
-extern unsigned int D_005983DC;
+extern E2E7118 PingInfo[];
+extern unsigned short UDPSourcePort;
+extern char UDPSourceIpString[];
+extern unsigned int PacketTypePing;
 extern int NetGetClientInfo(unsigned int, unsigned int, void**);
 extern int NetIGetTime(void *);
 extern int NetIGetLocalTime(int *);
@@ -45,22 +45,22 @@ int PingPacketHandler(unsigned int slot, int unused, int id, P2E7118 *p)
         NetIGetTime(&m);
         m.b4 = p->b4;
         m.b5 = 0;
-        NetISendMessage(-0x80, slot, id, 0, D_005983DC, 8, &m);
+        NetISendMessage(-0x80, slot, id, 0, PacketTypePing, 8, &m);
         goto done;
     }
     NetIGetLocalTime(&t);
-    cb = D_0058D188[p->b4].fC;
+    cb = PingInfo[p->b4].fC;
     if (cb == 0) goto done;
     NetIGetLocalTime(&t);
-    dt = t - D_0058D188[p->b4].f10;
-    NetIIpBinaryToString(buf, &D_0058D188[p->b4]);
-    NetIIpBinaryToString(D_005880A0, &D_0058D188[p->b4]);
-    D_0058D178 = D_0058D188[p->b4].f4;
-    if (D_0058D188[p->b4].f8 == 1)
-        cb(0, buf, dt, p->f0, D_0058D188[p->b4].f14, D_0058D188[p->b4].f18);
+    dt = t - PingInfo[p->b4].f10;
+    NetIIpBinaryToString(buf, &PingInfo[p->b4]);
+    NetIIpBinaryToString(UDPSourceIpString, &PingInfo[p->b4]);
+    UDPSourcePort = PingInfo[p->b4].f4;
+    if (PingInfo[p->b4].f8 == 1)
+        cb(0, buf, dt, p->f0, PingInfo[p->b4].f14, PingInfo[p->b4].f18);
     else
         ((void (*)(int, void *, int))cb)(0, buf, dt);
-    D_0058D188[p->b4].fC = 0;
+    PingInfo[p->b4].fC = 0;
 done:
     return 8;
 }

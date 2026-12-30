@@ -802,7 +802,7 @@ struct Actor {
 struct cGameEventMsg;
 
 extern "C" {
-extern char D_004A03C8[];
+extern char cHumanCollisionRoutine_kFloorAnchorName[];
 extern void* const D_004DAD20[];
 extern char D_004F82F0[];
 #if 0 /* merge_units */
@@ -949,7 +949,7 @@ void cHumanCollisionRoutine_HandleAnyLethalCollisions(Actor* self, void* target,
     if (!sent) {
         char* w = self->world;
         eps = 0.01f;
-        cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(w + 0xB0, D_004A03C8, phys)));
+        cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(w + 0xB0, cHumanCollisionRoutine_kFloorAnchorName, phys)));
         if (vel.z < -eps && c->normal.z < -0.9397f) {
             found = false;
             for (i = 0; i < 3; i++) {
@@ -1018,21 +1018,21 @@ namespace mu_func_001E5CF0 { extern "C" void cWaterFx_RemoveBody(int, O_5CF0*); 
 
 void cWaterFx_ChangeWaterHeight(float, int, O_5CF0*);
 }
-extern float g_NegFltMax;
+extern float cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
 extern int D_004FFC34;
 #if 0 /* merge_units */
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 #endif /* merge_units */
-extern char g_HumanActorClassKey []; /* merge_units */
-#define g_HumanActorClassKey (*(int*)&g_HumanActorClassKey) /* merge_units */
+extern char cHuman_mSubclassId []; /* merge_units */
+#define cHuman_mSubclassId (*(int*)&cHuman_mSubclassId) /* merge_units */
 
 
 static inline unsigned char C54(O_5CF0* o) { unsigned char r = 0; Ctl5CF0* c = o->ctl; if (c && c->Check54()) r = 1; return r; }
 #pragma opt_common_subs off
 static inline unsigned char IsDeep(A_5CF0* a, float d) {
     unsigned char r = 0;
-    float k = g_NegFltMax;
-    if (d != g_NegFltMax) {
+    float k = cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
+    if (d != cHumanCollisionRoutine_kWaterSurfaceZNotDetected) {
         W_5CF0* w = (d != k) ? &a->water : 0;
         if (!(w->level <= 0.974f)) r = 1;
     }
@@ -1051,7 +1051,7 @@ extern "C" void cHumanCollisionRoutine_HandleWaterCollisionIfDetected(A_5CF0* a,
     left = Left(wasIn, isIn);
     moved = Moved(wasIn, isIn, prev, d);
     o = 0;
-    { O_5CF0* ob = a->obj; if (ob->kind == g_HumanActorClassKey) { unsigned char ok = 0; Ctl5CF0* c = ob->ctl; if (c && c->Check58(ob)) ok = 1; if (ok || C54(a->obj)) o = a->obj; } }
+    { O_5CF0* ob = a->obj; if (ob->kind == cHuman_mSubclassId) { unsigned char ok = 0; Ctl5CF0* c = ob->ctl; if (c && c->Check58(ob)) ok = 1; if (ok || C54(a->obj)) o = a->obj; } }
     if (o) o->inWater = isIn;
     if (isIn) {
         cWaterFx_AddBody_cGOBJP_float(d, D_004FFC34, a->obj);
@@ -1061,7 +1061,7 @@ extern "C" void cHumanCollisionRoutine_HandleWaterCollisionIfDetected(A_5CF0* a,
     }
 }
 #undef cWaterFx_RemoveBody /* merge_units */
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 static inline void merge_flush_func_001E5CF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E5CF0 */
@@ -1353,8 +1353,8 @@ namespace mu_func_001E6300 { extern "C" RootC* RootCollection_FindByKey(void*, v
 void cMatrix_Copy_InvertRotTrans(MtxC*, MtxC*);
 PlcC* cSkaAnimAnchor_GetTransform(RootC*);
 }
-extern char D_004A03D0[];
-extern char D_004A03D8[];
+extern char cHumanCollisionRoutine_kLedgeAnchorName[];
+extern char cHumanCollisionRoutine_kLadderAnchorName[];
 
 
 static inline PlcC* MtxToPlc(PlcC* out, MtxC* m) {
@@ -1496,7 +1496,7 @@ extern "C" void cHumanCollisionRoutine_Transport_EndOfFrameUpdate(ActorC* a)
         if (s) {
             NodeC* n = s->node;
             if (n) {
-                RootC* r = RootCollection_FindByKey(a->owner->coll, D_004A03C8);
+                RootC* r = RootCollection_FindByKey(a->owner->coll, cHumanCollisionRoutine_kFloorAnchorName);
                 a->sup[0] = s;
                 Capture(n, r, &a->world[0], &a->local[0]);
             }
@@ -1506,7 +1506,7 @@ extern "C" void cHumanCollisionRoutine_Transport_EndOfFrameUpdate(ActorC* a)
     {
         SupportC* s = a->sup[1];
         if (s) {
-            RootC* r = RootCollection_FindByKey(a->owner->coll, D_004A03D0);
+            RootC* r = RootCollection_FindByKey(a->owner->coll, cHumanCollisionRoutine_kLedgeAnchorName);
             if (!(r->weight <= 0.0f) || a->keep[1]) {
                 NodeC* n = s->node;
                 if (n) Capture(n, r, &a->world[1], &a->local[1]);
@@ -1519,7 +1519,7 @@ extern "C" void cHumanCollisionRoutine_Transport_EndOfFrameUpdate(ActorC* a)
     {
         SupportC* s = a->sup[2];
         if (s) {
-            RootC* r = RootCollection_FindByKey(a->owner->coll, D_004A03D8);
+            RootC* r = RootCollection_FindByKey(a->owner->coll, cHumanCollisionRoutine_kLadderAnchorName);
             if (!(r->weight <= 0.0f) || a->keep[2]) {
                 NodeC* n = s->node;
                 if (n) Capture(n, r, &a->world[2], &a->local[2]);
@@ -1959,7 +1959,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V_0
                 PlcC_001E7110 curr = MulB(PlcC_001E7110(xform->GetMatrix()), self->anchorXf[0]);
                 deltaPos[0] = curr.pos - prev.pos;
                 vel[0] = deltaPos[0] * oneOverTimeStep;
-                AnchorC& floorAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03C8);
+                AnchorC& floorAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kFloorAnchorName);
                 V_001E7110 deltaRot(PreMul2(curr.rot, Inverse(prev.rot)));
                 V_001E7110 rot = deltaRot * *cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&floorAnchor));
                 if (!floorAnchor.parent) {
@@ -1978,7 +1978,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V_0
                 PlcC_001E7110 curr = MulB(PlcC_001E7110(xform->GetMatrix()), self->anchorXf[1]);
                 deltaPos[1] = curr.pos - prev.pos;
                 vel[1] = deltaPos[1] * oneOverTimeStep;
-                AnchorC& ledgeAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03D0);
+                AnchorC& ledgeAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kLedgeAnchorName);
                 deltaXf[1] = prev.Inverse().RotM(curr).TransM(curr);
                 PlcC_001E7110 transform;
                 transform = *cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ledgeAnchor);
@@ -2000,7 +2000,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V_0
                 PlcC_001E7110 curr = MulB(PlcC_001E7110(xform->GetMatrix()), self->anchorXf[2]);
                 deltaPos[2] = curr.pos - prev.pos;
                 vel[2] = deltaPos[2] * oneOverTimeStep;
-                AnchorC& ladderAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03D8);
+                AnchorC& ladderAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kLadderAnchorName);
                 deltaXf[2] = prev.Inverse().RotM(curr).TransM(curr);
                 PlcC_001E7110 transform;
                 transform = *cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ladderAnchor);
@@ -2185,15 +2185,15 @@ DelIt std_list_deleter_voidPtr_begin_void_2(void*);
 DelIt std_list_deleter_voidPtr_end_void_2(void*);
 LIt std_list_cActiveListItemPtr_generic_iterator_1_ctor(cLLNode*);
 #if 0 /* merge_units */
-extern void* g_HumanActorClassKey;
+extern void* cHuman_mSubclassId;
 #endif /* merge_units */
-#define g_HumanActorClassKey (*(void **)&g_HumanActorClassKey) /* merge_units */
+#define cHuman_mSubclassId (*(void **)&cHuman_mSubclassId) /* merge_units */
 
 
-extern char g_NpcThinkList[];
-extern char g_Game[];
-extern char D_004EE5C0[];
-extern char D_004D92A0[];
+extern char cNPC_activeList[];
+extern char gGameSystem[];
+extern char cAISoundSystem_name[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 cSystem* cSystemContainer_GetSystem(void*, void*);
 void cAISoundSystemGobjToGobjMessage_ctor(cMessage*, cObjectId*, cObjectId*, int);
 #if 0 /* merge_units */
@@ -2226,7 +2226,7 @@ static inline float MinF(float a, float b) { float r = 0.0f; asm { min.s r, a, b
 static inline float MA(float a, float b) { float r = 0.0f; float aa = a; float bb = b; asm volatile { .set reorder; min.s r, aa, bb } return r; }
 static inline float MB(float a, float b) { float r = 0.0f; asm volatile { min.s r, a, b } return r; }
 static inline float MinF2(float b, float a) { float r = 0.0f; asm volatile { .set reorder; min.s r, a, b } return r; }
-static inline unsigned char IsHuman(cSKM_GOBJ* g) { void* k = g_HumanActorClassKey; return g->classKey == k; }
+static inline unsigned char IsHuman(cSKM_GOBJ* g) { void* k = cHuman_mSubclassId; return g->classKey == k; }
 static inline unsigned char CheckState(cSKM_GOBJ* g, unsigned char i) { return ((g->mStateBits[(unsigned int)i >> 5] >> (i & 0x1F)) & 1) != 0; }
 static inline unsigned char IsPlayerHuman(cSKM_GOBJ* g)
 {
@@ -2264,8 +2264,8 @@ static inline unsigned char IsDying(cSKM_GOBJ* g)
 }
 static inline cNpc* Deref(cHandle* h) { unsigned char ok = !h->obj || (unsigned char)(h->obj->id == h->id); return ok ? h->obj : 0; }
 
-static inline bool OnLedge(cSkaSystem* sys) { bool r = 1; if (sys->Find(D_004A03D0).weight <= 0.0f && sys->Find(D_004A03D8).weight <= 0.0f) r = 0; return r; }
-static inline bool IsHumanB(cSKM_GOBJ* g) { void* k = g_HumanActorClassKey; return g->classKey == k; }
+static inline bool OnLedge(cSkaSystem* sys) { bool r = 1; if (sys->Find(cHumanCollisionRoutine_kLedgeAnchorName).weight <= 0.0f && sys->Find(cHumanCollisionRoutine_kLadderAnchorName).weight <= 0.0f) r = 0; return r; }
+static inline bool IsHumanB(cSKM_GOBJ* g) { void* k = cHuman_mSubclassId; return g->classKey == k; }
 static inline unsigned char IsHumanU(cSKM_GOBJ* g) { return IsHumanB(g); }
 /* int return with an unsigned char flag: gives retail's single andi into s8. */
 static inline int IsPH(cSKM_GOBJ* g) { unsigned char r = 0; if (IsHumanU(g) && CheckState(g, 0)) r = 1; return r; }
@@ -2287,7 +2287,7 @@ extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithO
         cBox box_WorldSpace = box;
         TB(&box_WorldSpace, &self->mGobj->mXform->GetMatrix());
         {
-            char* npcActiveList = g_NpcThinkList;
+            char* npcActiveList = cNPC_activeList;
             cConstLListIterator curr(LBegin(npcActiveList));
             cConstLListIterator end(LEnd(npcActiveList));
             for (; curr.p != end.p; curr.p = curr.p->next) {
@@ -2303,11 +2303,11 @@ extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithO
                         IsActive(self->mGobj) ? (otherIsPlayerHuman ? rateHuman : rate) : rate);
                     collisionDetected = collisionDetectedWithCurrGobj || collisionDetected;
                     if (collisionDetectedWithCurrGobj && self->mGobj->b14 && (Is58(gobj) || Is5C(gobj))) {
-                        cSystem* aiSoundSystem = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+                        cSystem* aiSoundSystem = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
                         cMessage msg;
                         cAISoundSystemGobjToGobjMessage_ctor(&msg, &self->mGobj->mId, &gobj->mId, 7);
                         QueueMessage_cMessageR_cSystemP_int(&msg, aiSoundSystem, 0);
-                        msg.vt = D_004D92A0;
+                        msg.vt = nMSGGAME_cAISoundSystemMessage_vtable;
                         cMessage_dtor(&msg, 0);
                     }
                 }
@@ -2335,7 +2335,7 @@ extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithO
 #undef cVector_Transform_cMatrixR /* merge_units */
 #undef cVector_ctor_float_float_float_float /* merge_units */
 #undef cBox_Include /* merge_units */
-#undef g_HumanActorClassKey /* merge_units */
+#undef cHuman_mSubclassId /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cHumanCollisionRoutine_DetectForAndHandleCollisionWithHuman /* merge_units */
 static inline void merge_flush_func_001E7F40(void) {} /* merge_units */
@@ -3210,7 +3210,7 @@ void cHumanCollisionRoutine_InitializePosition(HCR* self)
     Plane pl;
     Mtx rot;
     VC tmp;
-    void* anchor = RootCollection_FindByKey(self->ctx->anchors, D_004A03C8);
+    void* anchor = RootCollection_FindByKey(self->ctx->anchors, cHumanCollisionRoutine_kFloorAnchorName);
     void* t = cSkaAnimAnchor_GetSkeletonTargetTransform(anchor);
     Mtx* r = cMatrix_ctor_cQuaternionR(&rot, cQuatVec_Rotation(t));
     cMatrix_Set_cMatrixR_cVectorR(&xf, r, cQuatVec_Translation(t));
@@ -3309,10 +3309,10 @@ static inline void merge_flush_func_001E9630(void) {} /* merge_units */
 typedef struct B5aOwner { char pad[0xB0]; int coll; } B5aOwner;
 typedef struct B5aObj { char pad[0xC]; B5aOwner* owner; char pad2[0xE4 - 0x10]; float z; } B5aObj;
 #if 0 /* merge_units */
-extern int D_004A03C8;
+extern int cHumanCollisionRoutine_kFloorAnchorName;
 #endif /* merge_units */
-extern char D_004A03C8 []; /* merge_units */
-#define D_004A03C8 (*(int*)&D_004A03C8) /* merge_units */
+extern char cHumanCollisionRoutine_kFloorAnchorName []; /* merge_units */
+#define cHumanCollisionRoutine_kFloorAnchorName (*(int*)&cHumanCollisionRoutine_kFloorAnchorName) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -3328,15 +3328,15 @@ extern float* cQuatVec_Translation(void* p);
 
 float cHumanCollisionRoutine_GetWaterDepth(B5aObj* o) { extern void* RootCollection_FindByKey(void* coll, void* key); extern float* cQuatVec_Translation(void* p); /* merge_units */
     float r;
-    if (o->z != g_NegFltMax) {
-        float* p = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(&o->owner->coll, &D_004A03C8)));
+    if (o->z != cHumanCollisionRoutine_kWaterSurfaceZNotDetected) {
+        float* p = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(&o->owner->coll, &cHumanCollisionRoutine_kFloorAnchorName)));
         r = o->z - p[2];
     } else {
         r = 0.0f;
     }
     return r;
 }
-#undef D_004A03C8 /* merge_units */
+#undef cHumanCollisionRoutine_kFloorAnchorName /* merge_units */
 static inline void merge_flush_func_001E96A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001E96A0 */
@@ -3452,9 +3452,9 @@ void cHumanCollisionRoutine_HandleHumanDeactivation(A_98F0* a)
 {
     unsigned char r = 0;
     {
-        float k = g_NegFltMax;
+        float k = cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
         float d = a->depth;
-        if (d != g_NegFltMax) {
+        if (d != cHumanCollisionRoutine_kWaterSurfaceZNotDetected) {
             W_98F0* w = (d != k) ? &a->water : 0;
             if (!(w->level <= 0.974f)) r = 1;
         }
@@ -3726,7 +3726,7 @@ struct cHumanCollisionRoutine_001E9980 {
             return cVector_opAdd(Physical_GetPositionPtr(&pointMass), &collisionSphereOffsetFromCenterOfMass);
         return cVector_opAdd(BonePos1(), &collisionSphereOffsetFromCenterOfMass);
     }
-    bool IsWaterDetected() const { return mWaterSurfaceZ != g_NegFltMax; }
+    bool IsWaterDetected() const { return mWaterSurfaceZ != cHumanCollisionRoutine_kWaterSurfaceZNotDetected; }
     const cCollisionFace* GetWaterPoly() const { return IsWaterDetected() ? &mWaterPoly : 0; }
     bool IsInWater() const { return IsWaterDetected() && GetWaterPoly()->unitNormal.z > 0.974f; }
 };
@@ -3764,7 +3764,7 @@ extern "C" void cHumanCollisionRoutine_NextFrame(cHumanCollisionRoutine_001E9980
     }
     cHumanCollisionRoutine_Transport_EndOfFrameUpdate(self);
     self->jumpInitVelocity.Zero();
-    void* found = RootCollection_FindByKey(self->animationSystem->root, D_004A03D0);
+    void* found = RootCollection_FindByKey(self->animationSystem->root, cHumanCollisionRoutine_kLedgeAnchorName);
     ActorPhys_AuxiliaryProbe(&self->auxProbe, faceList, &self->GetSphereCenter(), found, self->mFloorZ);
     cHumanCollisionRoutine_HandleWaterCollisionIfDetected(self, prevWaterSurfaceZ);
     ((V_001E9980*)((char*)self + 0x1E0))->Zero();
@@ -3936,7 +3936,7 @@ void cHumanCollisionRoutine_ConstructTestObjectForFirstPassCull(Phys_001EA240* s
         }
     }
     {
-        V_001EA240 pos = *cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(self->owner->coll, D_004A03C8)));
+        V_001EA240 pos = *cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(self->owner->coll, cHumanCollisionRoutine_kFloorAnchorName)));
         V_001EA240 d = self->pos - self->prev;
         V_001EA240 lo, hi;
         lo.x = -radius - pad; lo.y = -radius - pad; lo.z = floor - pad; lo.w = 1.0f;

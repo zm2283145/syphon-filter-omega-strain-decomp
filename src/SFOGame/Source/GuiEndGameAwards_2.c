@@ -150,9 +150,9 @@ typedef struct Self_4610F0 {
 } Self_4610F0;
 
 extern "C" {
-extern char g_Game[];
-extern char D_004DADF0[];
-extern char D_004DAE10[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_4610F0* msg, void* action, int flags);
 extern void QueueMessage_cMessageR_cSystemP_int(void* msg, void* target, int flags);
 extern void* cFileMan_dtor(void* part, short flags);
@@ -167,8 +167,8 @@ static inline void StopVoice_4610F0(Self_4610F0* self)
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
     stop.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -182,8 +182,8 @@ static inline void PlayVoice_4610F0(Self_4610F0* self, char* voice)
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -208,7 +208,7 @@ static inline void merge_flush_func_004610F0(void) {} /* merge_units */
 /* merge_units: begin func_00461220 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-extern char D_004F2CC0[];
+extern char cGameSound_mSystemName[];
 
 /* Address of 12-byte element `i`. */
 #pragma push /* merge_units */
@@ -237,7 +237,7 @@ int cArray_tQuip_Size(Vec12* v) {
 #pragma cplusplus on /* merge_units */
 namespace mu_func_00461220 { extern "C" /* merge_units */
 char* cGameSound_Name(void) {
-    return D_004F2CC0;
+    return cGameSound_mSystemName;
 }
 } /* merge_units */
 #pragma pop /* merge_units */

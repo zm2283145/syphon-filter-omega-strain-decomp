@@ -88,12 +88,12 @@ struct D_00491432_s D_00491432 __attribute__((aligned(2))) = {
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-void *D_00491438[6] __attribute__((aligned(8))) = {
+void *ptab_ASK12_V_Pred[6] __attribute__((aligned(8))) = {
     0, D_004B3BC8, D_004B3BD8, D_004B3BF8,
     D_004B3C28, D_004B3C68,
 };
 
-void *D_00491450[6] = {
+void *ptab_ASK12_UV_Pred[6] = {
     0, D_004B3CB8, D_004B3CC8, D_004B3CE8,
     D_004B3D18, D_004B3D58,
 };
@@ -124,7 +124,7 @@ void *D_00491488[6] __attribute__((aligned(8))) = {
     (void *)0x20206663, (void *)0x30303832,
 };
 
-unsigned char D_004914A0[2] = { 0x1c, 0x02 };
+unsigned char gConfig[2] = { 0x1c, 0x02 };
 
 unsigned char D_004914A2[1] __attribute__((aligned(2))) = { 0x00 };
 
@@ -138,7 +138,7 @@ unsigned char D_004914A6[1] __attribute__((aligned(2))) = { 0x00 };
 
 unsigned char D_004914A7[1] __attribute__((aligned(1))) = { 0x00 };
 
-unsigned char D_004914A8[152] __attribute__((aligned(8))) = {
+unsigned char gRomName[152] __attribute__((aligned(8))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -568,7 +568,7 @@ void *D_004926D0[2] = { D_004B8E00, 0 };
 
 int D_004926D8[2] = { 0, 0 };
 
-int D_004926E0[4] = { 0x6, 0, 0, 0 };
+int cAgentData_sBonusBitIndex[4] = { 0x6, 0, 0, 0 };
 
 void *D_004926F0[92] = {
     0, D_004B8E10, 0, (void *)0x1,

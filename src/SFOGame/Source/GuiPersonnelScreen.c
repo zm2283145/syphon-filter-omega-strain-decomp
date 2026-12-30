@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiPersonnelScreen class-name getter (vtable D_004DF0B0 slot 19).
+ * GuiPersonnelScreen class-name getter (vtable GuiPersonnelScreen_vtable slot 19).
  */
 
 #include "loose03_types.h"
@@ -292,7 +292,7 @@ extern char D_004AA640[];
 extern char D_004AAE00[];
 extern char D_004B88F0[];
 extern char D_004BB3D0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern QCol_356CD0 D_00587BA0;
 extern QCol_356CD0 D_00587BB0;
 extern QCol_356CD0 D_00587BC0;
@@ -331,7 +331,7 @@ void GuiPersonnelScreen_onAdd(S_356CD0* o)
     }
     o->w50 = cast_356CD0(GuiWidget_FindChild_charP(o, D_00492C98), D_004B88F0);
     w = cast_356CD0(GuiWidget_FindChild_charP(o, D_00492C80), D_004A7520);
-    if (w) GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
+    if (w) GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
 }
 #undef GuiTextWidget_SetText /* merge_units */
 static inline void merge_flush_func_00356CD0(void) {} /* merge_units */
@@ -342,11 +342,11 @@ static inline void merge_flush_func_00356CD0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiPersonnelScreen constructor (vtable D_004DF0B0).
+ * GuiPersonnelScreen constructor (vtable GuiPersonnelScreen_vtable).
  */
 
 
-extern char D_004DF0B0[];       /* GuiPersonnelScreen vtable */
+extern char GuiPersonnelScreen_vtable[];       /* GuiPersonnelScreen vtable */
 #if 0 /* merge_units */
 extern void GuiWidget_ctor(GuiPersonnelScreen*);
 #endif /* merge_units */
@@ -357,7 +357,7 @@ void GuiWidget_ctor(void* self); /* merge_units */
 /* GuiPersonnelScreen constructor. */
 GuiPersonnelScreen* GuiPersonnelScreen_ctor(GuiPersonnelScreen* self) {
     GuiWidget_ctor(self);
-    self->base.vtable = D_004DF0B0;
+    self->base.vtable = GuiPersonnelScreen_vtable;
     self->unk48 = 0;
     self->unk4C = 0;
     self->unk50 = 0;
@@ -396,7 +396,7 @@ extern "C" O357050* ConcreteWidgetClassRep_GuiPersonnelScreen_Create(void)
     }
     if (p) {
         GuiWidget_ctor(p);
-        p->vtable = D_004DF0B0;
+        p->vtable = GuiPersonnelScreen_vtable;
         p->a48 = 0;
         p->a4C = 0;
         p->a50 = 0;

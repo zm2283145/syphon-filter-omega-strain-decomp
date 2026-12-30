@@ -189,16 +189,16 @@ extern void GuiDecorator_onAdvanceTime();
 #endif /* merge_units */
 #define GuiDecorator_onAdvanceTime(a0) (GuiDecorator_onAdvanceTime((void *)(a0))) /* merge_units */
 
-extern void * const D_004E0960[];
-extern void * const D_004E09B0[];
-extern int D_00572130;
+extern void * const GuiDecorator_vtable[];
+extern void * const GuiAbstractInterface_vtable[];
+extern int GuiAbstractInterface_smInstanceCount;
 
 /* Deleting destructor for GuiDecorator. */
 char * GuiDecorator_dtor(char * arg0, long long arg1) {
     char * temp_v0;
 
     if (arg0 != NULL) {
-        F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E0960));
+        F_(arg0, 0x0, int) = (int)(&(*(char*)GuiDecorator_vtable));
         temp_v0 = (char *)(F_(arg0, 0x4, int));
         if (temp_v0 != NULL) {
             F_(temp_v0, 0x44, int) = (int)(temp_v0);
@@ -207,8 +207,8 @@ char * GuiDecorator_dtor(char * arg0, long long arg1) {
         GuiAbstractInterface_dtor((struct GuiObject*)arg0, 0);
 #else
         if (arg0 != NULL) {
-            F_(arg0, 0x0, int) = (int)(&(*(char*)D_004E09B0));
-            D_00572130 -= 1;
+            F_(arg0, 0x0, int) = (int)(&(*(char*)GuiAbstractInterface_vtable));
+            GuiAbstractInterface_smInstanceCount -= 1;
         }
 #endif
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
@@ -217,8 +217,8 @@ char * GuiDecorator_dtor(char * arg0, long long arg1) {
     }
     return arg0;
 }
-void * const D_004E0960[20] = { (void*)0x0, (void*)0x0, (void*)GuiDecorator_dtor, (void*)GuiDecorator_onAdd, (void*)GuiDecorator_onRemove, (void*)GuiDecorator_onActivate, (void*)GuiDecorator_onDeactivate, (void*)GuiDecorator_onWake, (void*)GuiDecorator_onSleep, (void*)GuiDecorator_onGainFocus, (void*)GuiDecorator_onLoseFocus, (void*)GuiDecorator_onInput, (void*)GuiDecorator_onRender, (void*)GuiDecorator_onAction, (void*)GuiDecorator_onAdvanceTime, (void*)GuiDecorator_onMessage, (void*)GuiDecorator_Load, (void*)0x0, (void*)0x0, (void*)0x0 };
-void * const D_004E09B0[16] = { (void*)0x0, (void*)0x0, (void*)GuiAbstractInterface_dtor, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const GuiDecorator_vtable[20] = { (void*)0x0, (void*)0x0, (void*)GuiDecorator_dtor, (void*)GuiDecorator_onAdd, (void*)GuiDecorator_onRemove, (void*)GuiDecorator_onActivate, (void*)GuiDecorator_onDeactivate, (void*)GuiDecorator_onWake, (void*)GuiDecorator_onSleep, (void*)GuiDecorator_onGainFocus, (void*)GuiDecorator_onLoseFocus, (void*)GuiDecorator_onInput, (void*)GuiDecorator_onRender, (void*)GuiDecorator_onAction, (void*)GuiDecorator_onAdvanceTime, (void*)GuiDecorator_onMessage, (void*)GuiDecorator_Load, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const GuiAbstractInterface_vtable[16] = { (void*)0x0, (void*)0x0, (void*)GuiAbstractInterface_dtor, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0, (void*)0x0 };
 #undef GuiDecorator_onAdd /* merge_units */
 #undef GuiDecorator_onRemove /* merge_units */
 #undef GuiDecorator_onWake /* merge_units */
@@ -249,10 +249,10 @@ GuiObject* GuiDecorator_ctor(GuiObject* self) {
 #if REGION_KOR
     GuiAbstractInterface_ctor(self);
 #else
-    self->vtable = ((char*)D_004E09B0);
-    D_00572130 = D_00572130 + 1;
+    self->vtable = ((char*)GuiAbstractInterface_vtable);
+    GuiAbstractInterface_smInstanceCount = GuiAbstractInterface_smInstanceCount + 1;
 #endif
-    self->vtable = ((char*)D_004E0960);
+    self->vtable = ((char*)GuiDecorator_vtable);
     self->unk04 = 0;
     return self;
 }
@@ -271,8 +271,8 @@ extern void operator_delete(void* allocation);
 /* Restore the base vtable, release the instance count, and optionally delete. */
 GuiObject* GuiAbstractInterface_dtor(GuiObject* self, short deleteFlag) {
     if (self != 0) {
-        self->vtable = ((char*)D_004E09B0);
-        D_00572130--;
+        self->vtable = ((char*)GuiAbstractInterface_vtable);
+        GuiAbstractInterface_smInstanceCount--;
         if (deleteFlag > 0) {
             operator_delete(self);
         }

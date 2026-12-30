@@ -96,14 +96,14 @@ static inline void merge_flush_func_0039B210(void) {}
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
 int operator_delete(char **);                            
-extern char D_004DFAD8;
+extern char cParticleListItem_cParticleBase_vtable;
 extern void cParticleBox_Render();
 extern void WeatherEmitter_Update();
 extern void cParticleBase_GetRenderMatrix();
 extern void cParticleBox_Done();
 extern void cParticleBox_Definition();
 extern void * const D_004DFAF0[];
-extern char D_004DFB50;
+extern char cParticleBase_vtable;
 #if 0 /* merge_units */
 extern char D_0053B560;
 #endif /* merge_units */
@@ -131,9 +131,9 @@ loop_2:
             }
         }
         if (arg0 != NULL) {
-            *arg0 = &D_004DFB50;
+            *arg0 = &cParticleBase_vtable;
             if (arg0 != NULL) {
-                *arg0 = &D_004DFAD8;
+                *arg0 = &cParticleListItem_cParticleBase_vtable;
             }
         }
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
@@ -245,7 +245,7 @@ extern "C" int GetEffectID__15cParticleSystemCFRC1(void* sys, Elem* e);
 extern "C" void* GetEffectID__15cParticleSystemCFRC1(void* a, void* b); /* merge_units */
 #define GetEffectID__15cParticleSystemCFRC1(a0, a1) ((int)GetEffectID__15cParticleSystemCFRC1((a0), (void *)(a1))) /* merge_units */
 
-extern char D_0053B540;
+extern char gParticleSystem;
 extern W D_00538350;
 extern V D_004BC550;
 
@@ -309,7 +309,7 @@ extern "C" Obj* cParticleBox_ctor(Obj* self, Obj* parent, Def* def, M* m, float 
     for (int i = 0; i < def->count; i++) {
         float triggerFrame = def->elems[i].x14;
         if (triggerFrame < 0.0f) {
-            self->floorCollisionChildId = GetEffectID__15cParticleSystemCFRC1(&D_0053B540, &def->elems[i]);
+            self->floorCollisionChildId = GetEffectID__15cParticleSystemCFRC1(&gParticleSystem, &def->elems[i]);
         }
     }
     self->pieceBlockPtr = 0;
@@ -438,9 +438,9 @@ typedef struct G {
     int f10; int pad14[3]; int f20; int f24; int f28; int* f2C; int f30; int f34; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G;
 extern G D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
-extern long long D_004BC1B0[];
+extern long long XLib_alphaBlendModes[];
 extern int* D_005381C8;
 
 static inline unsigned int Unpack(unsigned int a, unsigned int n) { return (0x6C000000 | ((n) << 16) | (a)); }
@@ -494,13 +494,13 @@ static inline void Vif_PadTo(unsigned int m)
         Vif_Put(0);
     }
 }
-extern char D_00537F80[];
-extern char D_00538080[];
-extern char D_0053B6A0[];
+extern char gDmaMan[];
+extern char gVU1Man[];
+extern char randomVector[];
 #if 0 /* merge_units */
-extern unsigned char D_0053B540;
+extern unsigned char gParticleSystem;
 #endif /* merge_units */
-#define D_0053B540 (*(unsigned char*)&D_0053B540) /* merge_units */
+#define gParticleSystem (*(unsigned char*)&gParticleSystem) /* merge_units */
 
 
 void cTexMan_SetActive(void* m, int idx);
@@ -545,7 +545,7 @@ int cVU1Man_GetMSCAL(void* t, int i);
 #define g_TextureMgr (D_00539210.f48)
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
-#define RS ((Rs*)g_Video)
+#define RS ((Rs*)gXLib)
 
 static inline unsigned char Prim(void) { if (g_DrawMode & 1) return 3; return 2; }
 static inline int Mode(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
@@ -561,7 +561,7 @@ static inline void Flush(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 static inline V_0039B7B0* UVT1(float u, const V_0039B7B0& uv) { V_0039B7B0 tmp; return cVector_ctor_float_float_float_float(&tmp, u, uv.y + tVifFloatToInt_short_4_Bias(), uv.z, uv.w); }
@@ -572,7 +572,7 @@ static inline void Emit(const V_0039B7B0& pos, const V_0039B7B0& col, const V_00
 {
     Ent* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -590,7 +590,7 @@ static inline void EndStrip(void)
         } else {
 
             if (D_00539220 > 0) D_0053922C[D_00539220 - 1] = D_00539230;
-            { int v; int j; Strip* s; v = D_00539238 - 1; s = ((Strip**)(g_Video + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->idx[j] = v; }
+            { int v; int j; Strip* s; v = D_00539238 - 1; s = ((Strip**)(gXLib + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->idx[j] = v; }
             D_00539230 = 0;
             D_00539234 = 0;
             D_00539228++;
@@ -626,7 +626,7 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
         cTexMan_SetActive(g_TextureMgr, OF_(o, 0x170, int));
         { int mn = OF_(o, 0x160, int) >= OF_(o, 0x168, int) ? OF_(o, 0x168, int) : OF_(o, 0x160, int); }
         g_DrawMode = 5;
-        D_005392D8 = D_004BC1B0[OF_(o, 0x120, Desc*)->type];
+        D_005392D8 = XLib_alphaBlendModes[OF_(o, 0x120, Desc*)->type];
         /* function-scope `static cVector col(1,1,1,1)`: its guard byte and storage are linked as data, so the
            compiler's one-time initialisation is written out on the extern objects */
         if (D_0053BB28 == 0) { float f = 1.0f; D_0053BB28 = 1; D_0053BB30.x = f; D_0053BB30.y = f; D_0053BB30.z = f; D_0053BB30.w = f; }
@@ -642,15 +642,15 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
             }
         }
         if (cnt > 0) {
-            XLib_DrawStrip(g_Video);
+            XLib_DrawStrip(gXLib);
             Flush();
         }
         {
         Part* e = OF_(o, 0x124, Part*) + sel;
         if (e->dead == 0) {
-            D_005392D8 = D_004BC1B0[1];
+            D_005392D8 = XLib_alphaBlendModes[1];
             DRAW(m, e, D_0053BB30)
-            XLib_DrawStrip(g_Video);
+            XLib_DrawStrip(gXLib);
         }
         }
         return;
@@ -672,7 +672,7 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
         }
         OF_(o, 0xAC, float) = a;
         OF_(o, 0xBC, float) = b;
-        if (D_0053B540 == 0 || OF_(o, 0x120, Desc*)->f58 == 0) {
+        if (gParticleSystem == 0 || OF_(o, 0x120, Desc*)->f58 == 0) {
             OF_(OF_(o, 0x120, Desc*), 0x98C, float) = OF_(o, 0x120, Desc*)->f50 * c;
         } else {
             OF_(OF_(o, 0x120, Desc*), 0x98C, float) = OF_(o, 0x120, Desc*)->f54 * c;
@@ -683,7 +683,7 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
             OF_(o, 0xC0, V_0039B7B0) = V_0039B7B0(x, s, y, z);
             OF_(OF_(o, 0x120, Desc*), 0x920, float) = r;
             OF_(OF_(o, 0x120, Desc*), 0x930, float) = rm;
-            D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
+            D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 0);
             Vif_PutV(0x11000000);
             Vif_Put(0);
             Vif_PadTo(0xC);
@@ -698,7 +698,7 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
             }
             D_005381C8 += 0x24;
             Vif_PadTo(0);
-            cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
+            cDmaMan_EndChain_int_ulongP(gDmaMan, 1, D_005381C8);
             {
                 Desc* p = OF_(o, 0x120, Desc*);
                 int base = o->f70;
@@ -709,8 +709,8 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
                 left = o->n6C;
                 y += p->f44;
                 z += p->f48;
-                p->fB0 = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), p->f74));
-                p->fC0 = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), p->f74));
+                p->fB0 = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), p->f74));
+                p->fC0 = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), p->f74));
                 max = 0x21;
                 if (p->f64) {
                     p->fB8 = 0x15;
@@ -719,7 +719,7 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
                     p->fD0 = 1 | (0x612F4000LL << 32);
                     p->fD8 = 1 | (0x602F4000LL << 32);
                 }
-                pk = (long long*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 1);
+                pk = (long long*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 1);
                 *pk = 0;
                 pk++;
                 while (left > 0) {
@@ -731,20 +731,20 @@ extern "C" void cParticleShatter_Render(Obj_0039B7B0* o, float t, float a, float
                     pk++;
                     MEMCPY16(pk, p->f80, 12);
                     pk += 0x18;
-                    *(V_0039B7B0*)pk = *cRandomVector_Vector(D_0053B6A0, base + left);
+                    *(V_0039B7B0*)pk = *cRandomVector_Vector(randomVector, base + left);
                     pk += 2;
-                    *pk = (unsigned int)cVU1Man_GetMSCAL(D_00538080, 0x17);
+                    *pk = (unsigned int)cVU1Man_GetMSCAL(gVU1Man, 0x17);
                     pk++;
                     left -= n;
                     *pk = 0;
                     pk++;
                 }
-                cDmaMan_EndChain_int_ulongP(D_00537F80, 1, pk);
+                cDmaMan_EndChain_int_ulongP(gDmaMan, 1, pk);
             }
         }
     }
 }
-#undef D_0053B540 /* merge_units */
+#undef gParticleSystem /* merge_units */
 #undef cVector_ctor_float_float_float_float /* merge_units */
 static inline void merge_flush_func_0039B7B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -803,9 +803,9 @@ extern V_0039CB70 D_004BC550;
 
 extern int D_0053BB20;
 #if 0 /* merge_units */
-extern char D_0053B540[];
+extern char gParticleSystem[];
 #endif /* merge_units */
-#define D_0053B540 ((char*)&D_0053B540) /* merge_units */
+#define gParticleSystem ((char*)&gParticleSystem) /* merge_units */
 
 }
 
@@ -972,11 +972,11 @@ struct Obj9C {
 };
 struct Rnd9C { int i; float t[260]; };
 #if 0 /* merge_units */
-extern "C" Rnd9C D_0053B6A0;
+extern "C" Rnd9C randomVector;
 #endif /* merge_units */
-#define D_0053B6A0 (*(Rnd9C*)&D_0053B6A0) /* merge_units */
+#define randomVector (*(Rnd9C*)&randomVector) /* merge_units */
 
-static inline V_0039CB70& Rnd9CV() { return *(V_0039CB70*)&D_0053B6A0.t[++D_0053B6A0.i & 0xFF]; }
+static inline V_0039CB70& Rnd9CV() { return *(V_0039CB70*)&randomVector.t[++randomVector.i & 0xFF]; }
 
 static inline V_0039CB70 Sc(const V_0039CB70& a, float k) { return cVector_opMul(a, k); }
 static inline V_0039CB70 Sc2(const V_0039CB70& a, float k) { const V_0039CB70* p = &a; return cVector_opMul(*p, k); }
@@ -1193,7 +1193,7 @@ void cParticleShatter_NextFrame(Obj9C* o, float dt, Ctx9C* ctx, Ctx9C* a2, void*
                             {
                                 void* r;
                                 m[3].AC(pos);
-                                r = GetEffectID__15cParticleSystemCFRC1(D_0053B540, EMIT(e).x0);
+                                r = GetEffectID__15cParticleSystemCFRC1(gParticleSystem, EMIT(e).x0);
                                 o->bC = 0;
                                 cParticle_AddChild(ctx, o, r, m, dt);
                                 o->bC = 1;
@@ -1231,8 +1231,8 @@ void cParticleShatter_NextFrame(Obj9C* o, float dt, Ctx9C* ctx, Ctx9C* a2, void*
 #undef cMemMan_Allocate /* merge_units */
 #undef D_004BC5D0 /* merge_units */
 #undef D_004BC550 /* merge_units */
-#undef D_0053B540 /* merge_units */
-#undef D_0053B6A0 /* merge_units */
+#undef gParticleSystem /* merge_units */
+#undef randomVector /* merge_units */
 static inline void merge_flush_func_0039CB70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0039CB70 */

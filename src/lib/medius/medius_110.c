@@ -6,7 +6,7 @@
 
 /* merge_units: begin func_00468420 */
 typedef struct P { int a; int b; } P;
-extern int D_00497CC4;
+extern int MyConnectionIndex;
 #if 0 /* merge_units */
 extern void *MediusGetClientConnectCallback(void);
 #endif /* merge_units */
@@ -14,10 +14,10 @@ int MediusGetClientConnectCallback(); /* merge_units */
 
 void MediusLocalConnectCallback(P *p)
 {
-    if (p->b == 1) D_00497CC4 = p->a;
-    else D_00497CC4 = p->a;
+    if (p->b == 1) MyConnectionIndex = p->a;
+    else MyConnectionIndex = p->a;
     if (MediusGetClientConnectCallback() == 0) return;
-    ((void (*)(int))MediusGetClientConnectCallback())(D_00497CC4);
+    ((void (*)(int))MediusGetClientConnectCallback())(MyConnectionIndex);
 }
 /* merge_units: end func_00468420 */
 

@@ -49,7 +49,7 @@ struct Act {
 extern "C" {
 
 extern char D_0049D8D0[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern int StartingArmor;
 
 void* cMemMan_Allocate(int, int, char*, int);
@@ -78,7 +78,7 @@ static inline void* Alloc(int size, int line)
 }
 extern "C" void cHuman_CreateGobjController(Act* a, unsigned char kind, int* ai, void* comp)
 {
-    if (g_IsMultiplayer && a->p58) {
+    if (cDME_m_bIsMultiplayer && a->p58) {
         if (Ready(a)) {
             a->b2D = 0;
             Detach(a);
@@ -395,10 +395,10 @@ void cSplinedMotion_Scalar0To1_ZeroVel();
 void cSplinedMotion_Scalar0To1_UpdateSplinePoints();
 void cSplinedMotion_Scalar0To1_FixUpResultOfSplineEvaluation();
 void cSplinedMotion_Scalar0To1_UpdateVelocity();
-extern char D_004DA380[];
+extern char cSplinedMotion_float_vtable[];
 void operator_delete(void* allocation);
 
-void* const D_004DA840[12] = { 0, 0, (void*)cSplinedMotion_Scalar0To1_dtor, (void*)cSplinedMotion_Scalar0To1_TeleportByDelta, (void*)cSplinedMotion_Scalar0To1_InitPos,
+void* const cSplinedMotion_Scalar0To1_vtable[12] = { 0, 0, (void*)cSplinedMotion_Scalar0To1_dtor, (void*)cSplinedMotion_Scalar0To1_TeleportByDelta, (void*)cSplinedMotion_Scalar0To1_InitPos,
     (void*)cSplinedMotion_Scalar0To1_ZeroVel, (void*)cSplinedMotion_Scalar0To1_UpdateSplinePoints, (void*)cSplinedMotion_Scalar0To1_FixUpResultOfSplineEvaluation,
     (void*)cSplinedMotion_Scalar0To1_UpdateVelocity, 0, 0, 0 };
 }
@@ -411,9 +411,9 @@ extern "C" AnimChannelObj* cSkaSliderValue_dtor(AnimChannelObj* self, short dele
 {
     if (self) {
         if (self) {
-            self->vtable = (void*)D_004DA840;
+            self->vtable = (void*)cSplinedMotion_Scalar0To1_vtable;
             if (self)
-                self->vtable = D_004DA380;
+                self->vtable = cSplinedMotion_float_vtable;
         }
         if (deleteFlag > 0)
             operator_delete(self);

@@ -12,7 +12,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* f);
 extern int NetMessageField(void* f, void* buf, int size, int count);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_0051F060;
+extern int nMSGGAME_cNetGeneratorCreateMsg_m_uiMsgID;
 
 #if 0 /* merge_units */
 extern void cNetGeneratorCreateMsg_GeneratorCreateCallback(void);
@@ -37,7 +37,7 @@ unsigned char cNetGeneratorCreateMsg_InitNet(void)
         NetMessageField(&L.file, L.e, 12, 3) == 0 &&
         NetMessageField(&L.file, &L.f, 4, 1) == 0 &&
         NetMessageField(&L.file, &L.g, 4, 1) == 0 &&
-        NetRegisterMessage(&D_0051F060, 2, cNetGeneratorCreateMsg_GeneratorCreateCallback) == 0)
+        NetRegisterMessage(&nMSGGAME_cNetGeneratorCreateMsg_m_uiMsgID, 2, cNetGeneratorCreateMsg_GeneratorCreateCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -51,7 +51,7 @@ static inline void merge_flush_func_002D0FE0(void) {} /* merge_units */
 #include "message_pack.h"
 #define MP_F(p, off) (*(float*)((char*)(p) + (off)))
 #define PACK_BODY(e, b) MP_I(b, 0x8) = MP_I(e, 0x50); MP_I(b, 0xC) = MP_I(e, 0x54); MP_I(b, 0x10) = MP_I(e, 0x58); MP_F(b, 0x14) = MP_F(e, 0x40); MP_F(b, 0x18) = MP_F(e, 0x44); MP_F(b, 0x1C) = MP_F(e, 0x48); MP_F(b, 0x20) = MP_F(e, 0x30); MP_F(b, 0x24) = MP_F(e, 0x34); MP_F(b, 0x28) = MP_F(e, 0x38); MP_I(b, 0x2C) = MP_I(e, 0x5C); MP_I(b, 0x30) = MP_I(e, 0x60);
-DEFINE_MESSAGE_PACK(cNetGeneratorCreateMsg_Pack, 0x34, D_0051F060, PACK_BODY)
+DEFINE_MESSAGE_PACK(cNetGeneratorCreateMsg_Pack, 0x34, nMSGGAME_cNetGeneratorCreateMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_002D1100(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002D1100 */
@@ -75,7 +75,7 @@ Evt2D1290* cNetGeneratorCreateMsg_ctor(Evt2D1290* self, Src2D1290* s); /* merge_
 
 extern void QueueMessage_cMessageR_cSystemP_int_int(Evt2D11D0* e, void* obj, int a, int b);
 extern void* cMessage_dtor(void* e, short f);
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void** cNetObj_GetNetSystem(int);
 #if 0 /* merge_units */
 extern Ent2D11D0* std_tree_pair_int_value_compare_find_or_insert(void* map, int* key);
@@ -86,24 +86,24 @@ C3NrPair* std_tree_pair_int_value_compare_find_or_insert(C3NrMap* m, int* key); 
 #define std_tree_pair_int_value_compare_find_or_insert(a0, a1) ((Ent2D11D0 *)std_tree_pair_int_value_compare_find_or_insert((C3NrMap *)(a0), (a1))) /* merge_units */
 
 
-extern char D_004DE240[];
-extern unsigned char D_005721D0;
+extern char nMSGGAME_cNetGeneratorCreateMsg_vtable[];
+extern unsigned char cDME_m_bNetSync;
 }
 #pragma push
 #pragma opt_propagation off
 extern "C" int cNetGeneratorCreateMsg_GeneratorCreateCallback(int a0, int a1, int a2, Arg2D11D0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt2D11D0 e;
         int k[1];
         Arg2D11D0* a = arg;
-void* m = D_0055C7A0;
+void* m = cNetObj_m_MapOfNetObjs;
         cNetGeneratorCreateMsg_ctor(&e, a);
         if (cNetObj_GetNetSystem(a->id)) {
             k[0] = a->id;
             QueueMessage_cMessageR_cSystemP_int_int(&e, std_tree_pair_int_value_compare_find_or_insert(m, k)->b, 0, 0);
         }
-        e.vt = D_004DE240;
+        e.vt = nMSGGAME_cNetGeneratorCreateMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x34;
@@ -128,13 +128,13 @@ struct P4 : V4 { P4(float a, float b, float c) { x = a; y = b; z = c; w = 1.0f; 
 struct Src2D1290 { char p0[8]; int a; int b; int c; float px, py, pz; float qx, qy, qz; int d; int e; };
 struct Evt2D1290 { void* vt; char p4[0x2C]; V4 v30; V4 v40; int a50, a54, a58, a5C, a60; };
 extern "C" {
-extern char D_0051F058[];
+extern char nMSGGAME_cNetGeneratorCreateMsg_m_Name[];
 void cMessage_ctor_cMessageNameR(Evt2D1290* e, void* type);
 Evt2D1290* cNetGeneratorCreateMsg_ctor(Evt2D1290* self, Src2D1290* s);
 }
 extern "C" Evt2D1290* cNetGeneratorCreateMsg_ctor(Evt2D1290* self, Src2D1290* s) {
-    cMessage_ctor_cMessageNameR(self, D_0051F058);
-    self->vt = D_004DE240;
+    cMessage_ctor_cMessageNameR(self, nMSGGAME_cNetGeneratorCreateMsg_m_Name);
+    self->vt = nMSGGAME_cNetGeneratorCreateMsg_vtable;
     self->a50 = s->a;
     self->a54 = s->b;
     self->a58 = s->c;
@@ -238,7 +238,7 @@ struct TIValueII { int a; int b; };
                                  unsigned char left, unsigned char first, const VT* src)          \
     {                                                                         \
         if (tree->count > 0xFFFFFFFFU - 1) {                                  \
-            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         name##_Node* node = (name##_Node*)TStr_Alloc(sizeof(name##_Node), allocFile, (allocLine)); \

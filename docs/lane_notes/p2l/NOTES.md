@@ -50,4 +50,4 @@ Keys:
 - Plane (0xF0): `Init(V p, const V& n)` called as `Init(UnitQ(), V(0,0,1,0))`; UnitQ = `sqc2 vf0` in a
   `.set noreorder` MW asm volatile + `return *p` (fixes the lq position); Dot via a wrapper whose asm operands are
   local copies `const V* A = a; const V* B = b;` (fixes the n/p addiu order); floats `float x,y,z,k; k = Dot; z=..; y=..; x=..; d = -k`.
-- Vtable at +0xA0 is D_004DA3E0 (0x4E0000-23584), not ...4E0.
+- Vtable at +0xA0 is cSplinedMotion_Scalar_vtable (0x4E0000-23584), not ...4E0.

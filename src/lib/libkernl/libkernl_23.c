@@ -361,18 +361,18 @@ extern int CreateSema(SemaParam0C50 *);
 #define CreateSema(a0) (CreateSema((void *)(a0))) /* merge_units */
 
 
-int D_00486248 = -1;
-int D_0048624C = -1;
+int _fs_iob_semid = -1;
+int _fs_fsq_semid = -1;
 
 void _sceFsIobSemaMK(void)
 {
     SemaParam0C50 p;
-    if (D_00486248 == -1) {
+    if (_fs_iob_semid == -1) {
         p.option = 0;
         p.initCount = 1;
         p.maxCount = 1;
-        D_00486248 = CreateSema(&p);
-        D_0048624C = CreateSema(&p);
+        _fs_iob_semid = CreateSema(&p);
+        _fs_fsq_semid = CreateSema(&p);
     }
 }
 #undef CreateSema /* merge_units */
@@ -381,7 +381,7 @@ void _sceFsIobSemaMK(void)
 /* merge_units: begin func_00110CB0 */
 typedef struct Ent0CB0 { int x0; int x4; int x8; int xC; } Ent0CB0;
 extern Ent0CB0 D_004E5D00[];
-extern int D_00486248;
+extern int _fs_iob_semid;
 extern void _sceFsIobSemaMK(void);
 extern int SignalSema(int);
 
@@ -389,15 +389,15 @@ Ent0CB0 *new_iob(void)
 {
     Ent0CB0 *e;
     _sceFsIobSemaMK();
-    WaitSema(D_00486248);
+    WaitSema(_fs_iob_semid);
     for (e = D_004E5D00; e < D_004E5D00 + 32; e++) {
         if (e->x4 == 0) {
             e->x4 = 0x10000000;
-            SignalSema(D_00486248);
+            SignalSema(_fs_iob_semid);
             return e;
         }
     }
-    SignalSema(D_00486248);
+    SignalSema(_fs_iob_semid);
     return 0;
 }
 /* merge_units: end func_00110CB0 */
@@ -416,13 +416,13 @@ Ent0D38 *get_iob(unsigned int idx)
 {
     Ent0D38 *r;
     _sceFsIobSemaMK();
-    WaitSema(D_00486248);
+    WaitSema(_fs_iob_semid);
     if (idx >= 32) {
-        SignalSema(D_00486248);
+        SignalSema(_fs_iob_semid);
         return 0;
     }
     r = &D_004E5D00[idx];
-    SignalSema(D_00486248);
+    SignalSema(_fs_iob_semid);
     return r;
 }
 #undef D_004E5D00 /* merge_units */
@@ -437,10 +437,10 @@ typedef struct SceFsDirent { char v[0x144]; } SceFsDirent;
 typedef struct SceFsStatRec { char v[0x40]; } SceFsStatRec;
 extern void *memcpy(void *, const void *, size_t);
 extern int iSignalSema(int);
-extern int D_00486240;
-extern int D_00486238;
+extern int _fs_rcv_bufdbl;
+extern int ee_retbuf_sel;
 extern char D_004E5480[];
-extern volatile int D_004861B8[32];
+extern volatile int _sceFs_q[32];
 
 void _sceFs_Rcv_Intr(int *arg)
 {
@@ -456,8 +456,8 @@ void _sceFs_Rcv_Intr(int *arg)
     int idx;
     char *pkt;
 
-    D_00486238 = D_00486240 ? arg[3] : 0;
-    pkt = (char *)((int)(D_004E5480 + D_00486238 * 0x440) | 0x20000000);
+    ee_retbuf_sel = _fs_rcv_bufdbl ? arg[3] : 0;
+    pkt = (char *)((int)(D_004E5480 + ee_retbuf_sel * 0x440) | 0x20000000);
     *(SceFsVersion *)&id = *(SceFsVersion *)(pkt + 0x0);
     *(SceFsVersion *)&cmd = *(SceFsVersion *)(pkt + 0x4);
     *(SceFsVersion *)&buf = *(SceFsVersion *)(pkt + 0x8);
@@ -520,8 +520,8 @@ void _sceFs_Rcv_Intr(int *arg)
     if (id < 0) {
         id = -id;
         for (i = 0; i < 32; i++) {
-            if (D_004861B8[i] == id) {
-                D_004861B8[i] = -1;
+            if (_sceFs_q[i] == id) {
+                _sceFs_q[i] = -1;
                 break;
             }
         }

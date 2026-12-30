@@ -338,7 +338,7 @@ struct cHumanIkRoutine {
     eLod mLod;
 };
 
-extern cBoneIk UpperBodyNodeTable[];
+extern cBoneIk nHumanIk_cHumanIkRoutine_boneIkList[];
 
 extern "C" void nIk_TwoLimbIK(cQuaternion& a, cQuaternion& b, const cVector& c, const cVector& d, const cQuaternion& e,
     const cJointLimits& f, const cQuaternion& g, const cVector& h, const cQuaternion& i, const cJointLimits& j,
@@ -347,7 +347,7 @@ extern "C" void cBoneIk_LimbPose_CalculateSkelSpaceInfo(cBoneIk* self);
 
 extern "C" void cHumanIkRoutine_PositionLeg(cHumanIkRoutine* self, const cVector& desiredToePos_SkelSpace, unsigned int toeIndex, bool performIk)
 {
-    cBoneIk* toeIk = &UpperBodyNodeTable[toeIndex];
+    cBoneIk* toeIk = &nHumanIk_cHumanIkRoutine_boneIkList[toeIndex];
     cBoneIk* ankleIk = toeIk->parent;
     cBoneIk* kneeIk = ankleIk->parent;
     cBoneIk* sideHipIk = kneeIk->parent;

@@ -61,13 +61,13 @@ extern int cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_f
 extern int cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(CurveSegment*, int, int, float);
 static const float dat_0048A198[2] = { 0.0f, 0.0f };
 static const float dat_0048A1A0[2] = { 0.0f, 0.0f };
-extern char D_004DA380[];   /* CurveChannel base vtable */
-extern void* const D_004DA840[];   /* AnimChannel vtable */
+extern char cSplinedMotion_float_vtable[];   /* CurveChannel base vtable */
+extern void* const cSplinedMotion_Scalar0To1_vtable[];   /* AnimChannel vtable */
 extern void std_tree_pair_cString_value_compare_find_cStringR_2(int*, int, int);
 
 /* AnimChannel constructor: zero scalars, constant segment, wrapping off. */
 AnimChannel* cSplinedMotion_Scalar0To1_ctor(AnimChannel* self) {
-    self->base.vtable = D_004DA380;
+    self->base.vtable = cSplinedMotion_float_vtable;
     self->base.previous = (*(float*)dat_0048A198);
     self->base.current = (*(float*)dat_0048A198);
     self->base.target = (*(float*)dat_0048A1A0);
@@ -75,7 +75,7 @@ AnimChannel* cSplinedMotion_Scalar0To1_ctor(AnimChannel* self) {
     self->base.damping = 0.0f;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->base.segment, (int)&(*(float*)dat_0048A198), (int)&(*(float*)dat_0048A1A0), 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(self->base.binding, &self->base.segment);
-    self->base.vtable = ((char*)D_004DA840);
+    self->base.vtable = ((char*)cSplinedMotion_Scalar0To1_vtable);
     self->wrap = 0;
     return self;
 }
@@ -207,10 +207,10 @@ int cArray_cBone_Begin(); /* merge_units */
 
                        
 #if 0 /* merge_units */
-extern int D_004EE9D0;
+extern int COMContributionList;
 #endif /* merge_units */
-extern char D_004EE9D0 []; /* merge_units */
-#define D_004EE9D0 (*(int*)&D_004EE9D0) /* merge_units */
+extern char COMContributionList []; /* merge_units */
+#define COMContributionList (*(int*)&COMContributionList) /* merge_units */
 
 
 void cHuman_SetupCenterOfMassInfo(char * arg0) {
@@ -222,7 +222,7 @@ void cHuman_SetupCenterOfMassInfo(char * arg0) {
     int sp30;
     int temp_s0_2;
 
-    temp_s0 = D_004EE9D0;
+    temp_s0 = COMContributionList;
     temp_s1 = arg0 + 0x2E50;
     if (F_(arg0, 0x2E64, unsigned char) != 0) {
         cArray_cBone_Begin(&sp3C, temp_s1 + 0x18);
@@ -249,7 +249,7 @@ void cHuman_SetupCenterOfMassInfo(char * arg0) {
 #undef cArray_cSkeletonCenterOfMassContributionPtr_ConstIterator_opMul /* merge_units */
 #undef cArray_cBone_Iterator_opInc /* merge_units */
 #undef cBone_GetSkeletonCenterOfMassContribution /* merge_units */
-#undef D_004EE9D0 /* merge_units */
+#undef COMContributionList /* merge_units */
 static inline void merge_flush_func_001AF190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AF190 */
@@ -478,10 +478,10 @@ void * cBone_GetSkeletonBBoxContribution(); /* merge_units */
 #define cBone_GetSkeletonBBoxContribution(...) ((int)cBone_GetSkeletonBBoxContribution(__VA_ARGS__)) /* merge_units */
                              
 #if 0 /* merge_units */
-extern int D_004EE9D8;
+extern int BBoxContributionList;
 #endif /* merge_units */
-extern char D_004EE9D8 []; /* merge_units */
-#define D_004EE9D8 (*(int*)&D_004EE9D8) /* merge_units */
+extern char BBoxContributionList []; /* merge_units */
+#define BBoxContributionList (*(int*)&BBoxContributionList) /* merge_units */
 
 
 /* Warning: Gap in callee-saved word stack region.
@@ -497,7 +497,7 @@ void cHuman_SetupSkelBBoxInfo(char * arg0) { extern int cArray_cBone_opIndex_int
     int sp50;
     float temp_f20;
 
-    temp_s0 = D_004EE9D8;
+    temp_s0 = BBoxContributionList;
     temp_s1 = arg0 + 0x2E50;
     if (F_(arg0, 0x2E64, unsigned char) != 0) {
         cArray_cBone_Begin(&sp5C, temp_s1 + 0x18);
@@ -524,7 +524,7 @@ void cHuman_SetupSkelBBoxInfo(char * arg0) { extern int cArray_cBone_opIndex_int
 #undef cSkeletonBBoxContribution_ContributionPointOffset /* merge_units */
 #undef cArray_cSkeletonBBoxContributionPtr_ConstIterator_opMul /* merge_units */
 #undef cBone_GetSkeletonBBoxContribution /* merge_units */
-#undef D_004EE9D8 /* merge_units */
+#undef BBoxContributionList /* merge_units */
 static inline void merge_flush_func_001AF460(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AF460 */
@@ -706,14 +706,14 @@ static inline void merge_flush_func_001AF790(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct G_1AF7A0 { int w; } G_1AF7A0;
 #if 0 /* merge_units */
-extern void* D_004EE9D0;
+extern void* COMContributionList;
 #endif /* merge_units */
-#define D_004EE9D0 (*(void **)&D_004EE9D0) /* merge_units */
+#define COMContributionList (*(void **)&COMContributionList) /* merge_units */
 
 #if 0 /* merge_units */
-extern void* D_004EE9D8;
+extern void* BBoxContributionList;
 #endif /* merge_units */
-#define D_004EE9D8 (*(void **)&D_004EE9D8) /* merge_units */
+#define BBoxContributionList (*(void **)&BBoxContributionList) /* merge_units */
 
 extern char D_0049D8D0[];
 extern void cTimerDisable_ctor(G_1AF7A0* g);
@@ -738,29 +738,29 @@ void cHuman_UnInitStatics(void)
 { extern void cArray_cSkeletonCenterOfMassContributionPtr_dtor(void* p, int f); /* merge_units */
     G_1AF7A0 g1;
     G_1AF7A0 g2;
-    void* p = D_004EE9D0;
+    void* p = COMContributionList;
     if (p) {
         cTimerDisable_ctor(&g1);
         cArray_cSkeletonCenterOfMassContributionPtr_dtor(p, -1);
         cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0xB2A, 0xb40), 0xb58));
         cTimerDisable_dtor(&g1, -1);
-        D_004EE9D0 = 0;
+        COMContributionList = 0;
     }
-    p = D_004EE9D8;
+    p = BBoxContributionList;
     if (p) {
         cTimerDisable_ctor(&g2);
         cArray_cSkeletonBBoxContributionPtr_dtor(p, -1);
         cMemMan_Deallocate(0, p, D_0049D8D0, REGION_KSEL(REGION_SEL(0xB30, 0xb46), 0xb5e));
         cTimerDisable_dtor(&g2, -1);
-        D_004EE9D8 = 0;
+        BBoxContributionList = 0;
     }
     cHumanIkRoutine_UnInitStatics();
     cHumanCollisionRoutine_UnInitStatics();
     cCollisionSystem_cBox_UnInitStatics();
     nCollision_UnInitStatics();
 }
-#undef D_004EE9D0 /* merge_units */
-#undef D_004EE9D8 /* merge_units */
+#undef COMContributionList /* merge_units */
+#undef BBoxContributionList /* merge_units */
 static inline void merge_flush_func_001AF7A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AF7A0 */
@@ -885,18 +885,18 @@ extern char D_0049D8D0 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char * D_004EE9D0;
+extern char * COMContributionList;
 #endif /* merge_units */
-#define D_004EE9D0 (*(char **)&D_004EE9D0) /* merge_units */
+#define COMContributionList (*(char **)&COMContributionList) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char * D_004EE9D8;
+extern char * BBoxContributionList;
 #endif /* merge_units */
-#define D_004EE9D8 (*(char **)&D_004EE9D8) /* merge_units */
+#define BBoxContributionList (*(char **)&BBoxContributionList) /* merge_units */
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 void cHuman_InitStatics(void) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int InitStatics_BBox(char * ); /* merge_units */
@@ -909,13 +909,13 @@ void cHuman_InitStatics(void) { extern int Alloc_Lock(int); extern int EnableInt
     cHumanCollisionRoutine_InitStatics();
     cHumanIkRoutine_InitStatics();
     sp2C = 0x15;
-    if (D_004EE9D0 == NULL) {
-        if (g_ProfileLockEnabled != 0) {
+    if (COMContributionList == NULL) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_KSEL(REGION_SEL(0xB1A, 0xb30), 0xb48));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -924,16 +924,16 @@ void cHuman_InitStatics(void) { extern int Alloc_Lock(int); extern int EnableInt
             std_vector_cSkeletonCenterOfMassContributionPtr_reserve(temp_s0, cArrayCapacity_Int(&sp2C));
             F_(temp_s0, 0xC, signed char) = 1;
         }
-        D_004EE9D0 = temp_s0;
+        COMContributionList = temp_s0;
         InitStatics_CenterOfMass(temp_s0);
     }
-    if (D_004EE9D8 == NULL) {
-        if (g_ProfileLockEnabled != 0) {
+    if (BBoxContributionList == NULL) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0_2 = cMemMan_Allocate(0, 0x10, &D_0049D8D0, REGION_KSEL(REGION_SEL(0xB20, 0xb36), 0xb4e));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -942,7 +942,7 @@ void cHuman_InitStatics(void) { extern int Alloc_Lock(int); extern int EnableInt
             std_vector_cSkeletonBBoxContributionPtr_reserve(temp_s0_2, cArrayCapacity_Int(&sp2C));
             F_(temp_s0_2, 0xC, signed char) = 1;
         }
-        D_004EE9D8 = temp_s0_2;
+        BBoxContributionList = temp_s0_2;
         InitStatics_BBox(temp_s0_2);
     }
 }
@@ -950,8 +950,8 @@ void cHuman_InitStatics(void) { extern int Alloc_Lock(int); extern int EnableInt
 #undef std_vector_cSkeletonBBoxContributionPtr_ctor /* merge_units */
 #undef std_vector_cSkeletonCenterOfMassContributionPtr_ctor /* merge_units */
 #undef D_0049D8D0 /* merge_units */
-#undef D_004EE9D0 /* merge_units */
-#undef D_004EE9D8 /* merge_units */
+#undef COMContributionList /* merge_units */
+#undef BBoxContributionList /* merge_units */
 static inline void merge_flush_func_001AFB20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001AFB20 */

@@ -7,7 +7,7 @@ extern void cNetQuickChatMsg_GetMsgId();
 extern void cNetQuickChatMsg_Pack();
 extern void cNetQuickChatMsg_dtor();
 
-void *D_004DE630[8] = {
+void *cNetQuickChatMsg_vtable[8] = {
     0, 0, &cNetQuickChatMsg_dtor, &cNetQuickChatMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetQuickChatMsg_Pack, &cNetQuickChatMsg_GetMsgId,
 };

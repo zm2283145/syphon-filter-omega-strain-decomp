@@ -18,17 +18,17 @@ extern "C" int cPathedNotice_getSOBJClassId(void); /* merge_units */
 #define cPathedNotice_getSOBJClassId() ((void)cPathedNotice_getSOBJClassId()) /* merge_units */
 
 extern "C" void* cPathedNotice_dtor(void* self, short deleteFlag);
-extern void * const D_004DAE90[];
+extern void * const cPathedNotice_vtable[];
 
 struct Msg_002104B0 : ClonedMessageBase {
     int a24;
     int a28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DAE90); p->a24 = s->a24; p->a28 = s->a28;
+#define CLONE_BODY(p, s) p->vtable = ((char*)cPathedNotice_vtable); p->a24 = s->a24; p->a28 = s->a28;
 
 DEFINE_MESSAGE_CLONE(cPathedNotice_Clone, Msg_002104B0, 44, D_004A4A48, 75, CLONE_BODY)
-void * const D_004DAE90[8] = { (void*)0x0, (void*)0x0, (void*)cPathedNotice_dtor, (void*)cPathedNotice_Clone, (void*)Event_PackHeader, (void*)cPathedNotice_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cPathedNotice_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cPathedNotice_dtor, (void*)cPathedNotice_Clone, (void*)Event_PackHeader, (void*)cPathedNotice_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #undef cPathedNotice_getSOBJClassId /* merge_units */
 static inline void merge_flush_func_002104B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -47,7 +47,7 @@ extern "C" void* cMessage_dtor(void* self, short deleteFlag);
 extern "C" void* cPathedNotice_dtor(void* self, short deleteFlag)
 {
     if (self) {
-        ((VtableObject*)self)->vtable = (void*)D_004DAE90;
+        ((VtableObject*)self)->vtable = (void*)cPathedNotice_vtable;
         cMessage_dtor(((VtableObject*)self), 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -60,7 +60,7 @@ static inline void merge_flush_func_002105C0(void) {} /* merge_units */
 
 /* merge_units: begin tGimmeTheElevatorMenu_UpdateCallback */
 #pragma push /* merge_units */
-#define LOCALID_(X) { int ld_a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */ if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID_(X) { int ld_a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */ if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -80,10 +80,10 @@ int NetGetObject(...); /* merge_units */
 
 
 int NetGetMyClientIndex(int *, int);
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005723C8;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bInCallback;
 
 #pragma push
 #pragma opt_common_subs off
@@ -94,8 +94,8 @@ void tGimmeTheElevatorMenu_UpdateCallback(void) {
     int var_a1;
     char* o;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject(&sl.f18) == 0) {
         LOCALID_(var_a1)
@@ -108,7 +108,7 @@ void tGimmeTheElevatorMenu_UpdateCallback(void) {
             }
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 
 #pragma pop
@@ -142,8 +142,8 @@ void tGimmeTheElevatorMenu_CreationCallback(int d0, int arg1) {
     int temp_s0;
     int temp_v0;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject(sl.f38, arg1) == 0) {
         temp_s0 = F_(sl.f38[0], 0x1C, int);
@@ -154,7 +154,7 @@ void tGimmeTheElevatorMenu_CreationCallback(int d0, int arg1) {
             F_(temp_s0, 0x4, int) = arg1;
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 
 #pragma pop
@@ -183,8 +183,8 @@ void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 }
 #pragma define_section GUARD_DTOR ".dtors_drop" far_absolute RX
 struct Guard210780 {
-    Guard210780() { if (!D_005723C8) D_005723C8 = 1; }
-    __declspec(weak) __declspec(GUARD_DTOR) ~Guard210780() { D_005723C8 = 0; }
+    Guard210780() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
+    __declspec(weak) __declspec(GUARD_DTOR) ~Guard210780() { cDME_m_bInCallback = 0; }
 };
 typedef struct R210780 { char pad[0x1C]; int* ids; } R210780;
 extern "C" void tGimmeTheElevatorMenu_DeleteCallback(void) {
@@ -253,8 +253,8 @@ static inline void merge_flush_func_002107F0(void) {} /* merge_units */
 #define SOUND_EVENT_NO_PROTOS
 #include "sound_event.h"
 extern int g_LocalPlayer;
-extern char g_Game[];
-extern char D_004DADF0[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(SoundEvent* ev, void* src, void* voice);
 
 int Script_cSoundGOBJ_KillSnd(void** arg0) {
@@ -265,8 +265,8 @@ int Script_cSoundGOBJ_KillSnd(void** arg0) {
     else if (g_LocalPlayer) v = 0;
     else v = o;
     cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev, o + 0x60, v);
-    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
-    ev.vtable = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
+    ev.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&ev.req.b, -1);
     cFileMan_dtor(&ev.req.a, -1);
     cMessage_dtor(&ev, 0);
@@ -310,10 +310,10 @@ void* cFileMan_dtor(void*, short);
                             
 extern char D_004DAE30;
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
@@ -333,7 +333,7 @@ int Script_cSoundGOBJ_Trigger(void **arg0) {
         if (&gameSound_MultiplayerFlag_1C6700 == NULL) {
             sl.f30[0] = 1;
         }
-        QueueMessage_cMessageR_cSystemP_int(sl.f10, &g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(sl.f10, &gGameSystem, 1);
         sl.f10[0] = &D_004DAE30;
         cFileMan_dtor(sl.f124, -1);
         cFileMan_dtor(sl.f88, -1);
@@ -345,7 +345,7 @@ int Script_cSoundGOBJ_Trigger(void **arg0) {
 #undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cFileMan_dtor /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_00210940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00210940 */
@@ -362,7 +362,7 @@ static inline void merge_flush_func_00210940(void) {} /* merge_units */
 
 extern int D_004F5680;   /* cSoundGOBJ script-type value */
 extern int D_004F5688;   /* cSoundGOBJ script-type key */
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 extern int cGOBJ_SOBJ_toInt(int obj);
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
@@ -381,7 +381,7 @@ int cSoundGOBJ_getSOBJClassId(void) {
 }
 
 int cSoundGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /* GetLocationObj(interact): returns the object stored at +0xA8. */
@@ -432,7 +432,7 @@ static inline void merge_flush_func_00210A60(void) {} /* merge_units */
  */
 
 
-extern int D_004F54D0;   /* cGameGOBJ script-type value */
+extern int cGameGOBJ_SOBJ_classId;   /* cGameGOBJ script-type value */
 extern int D_004F55D8;   /* cGOBJTriggerEventMsg script-type value */
 extern int D_004F55E0;   /* cGOBJTriggerEventMsg script-type key */
 extern int D_004F5610;   /* cElevatorNotice script-type value */
@@ -453,7 +453,7 @@ extern int* cMessage_SOBJ_getClassId(void);
 
 /* Registers the cInteractGOBJ script type under cGameGOBJ. */
 void cInteractGOBJ_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F5668, D_004F54D0);
+    cScriptBase_declareParent(D_004F5668, cGameGOBJ_SOBJ_classId);
 }
 
 int cInteractGOBJ_getSOBJClassId(void) {
@@ -461,7 +461,7 @@ int cInteractGOBJ_getSOBJClassId(void) {
 }
 
 int cInteractGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /* --- cPathedNotice --- */
@@ -646,12 +646,12 @@ struct LiftMsg_00210E70 { void* vtable; char base[0x1C]; unsigned char b20; char
 struct Lift_00210E70 { char pad0[0xC]; int id; };
 extern "C" {
 #if 0 /* merge_units */
-extern int g_TriggerMsgKey;
+extern int cGOBJTriggerEventMsg_mName;
 #endif /* merge_units */
-extern char g_TriggerMsgKey []; /* merge_units */
-#define g_TriggerMsgKey (*(int*)&g_TriggerMsgKey) /* merge_units */
+extern char cGOBJTriggerEventMsg_mName []; /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(int*)&cGOBJTriggerEventMsg_mName) /* merge_units */
 
-extern char D_004DAF10[];
+extern char cGOBJTriggerEventMsg_vtable[];
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 #endif /* merge_units */
@@ -693,14 +693,14 @@ extern "C" int Script_cElevatorGOBJ_ChooseFloor_2(void** args)
             LiftMsg_00210E70* p = &msg;
             int dest;
             int tid;
-            cMessage_ctor_cMessageNameR(p, &g_TriggerMsgKey);
-            msg.vtable = D_004DAF10;
+            cMessage_ctor_cMessageNameR(p, &cGOBJTriggerEventMsg_mName);
+            msg.vtable = cGOBJTriggerEventMsg_vtable;
             msg.kind = 1;
             msg.floor = -1;
             p->to = ObjId_00210E70(o);
             p->from = ObjId_00210E70(0);
             tid = l->id;
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 if (IsPlayerCtl_00210E70(o))
                     dest = ((unsigned int)(o->id & 0x7F000000) >> 24) - 1;
                 else
@@ -709,13 +709,13 @@ extern "C" int Script_cElevatorGOBJ_ChooseFloor_2(void** args)
                 dest = 0;
             }
             cNetObj_SendMessage_int_cMessageR_int_int(tid, &msg, 0, dest);
-            msg.vtable = D_004DAF10;
+            msg.vtable = cGOBJTriggerEventMsg_vtable;
             cMessage_dtor(&msg, 0);
         }
     }
     return 0;
 }
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cElevatorGOBJ_SeekFloor /* merge_units */
@@ -734,7 +734,7 @@ static inline void merge_flush_func_00210E70(void) {} /* merge_units */
 
 extern int D_004F54F0;   /* cPathedGOBJ script-type value */
 extern int D_004F5540;   /* cElevatorGOBJ script-type value */
-extern int D_004F5548;   /* cElevatorGOBJ script-type key */
+extern int cElevatorGOBJ_SOBJClassId;   /* cElevatorGOBJ script-type key */
 extern unsigned char cElevatorGOBJ_CloseDoors(cElevatorGOBJ* lift);
 extern unsigned char cElevatorGOBJ_OpenDoors(cElevatorGOBJ* lift);
 #if 0 /* merge_units */
@@ -797,8 +797,8 @@ int Script_cElevatorGOBJ_SeekFloor(ScriptArg* args) {
 
 /* Registers the cElevatorGOBJ script type under cPathedGOBJ; accepts cElevatorNotice. */
 int cElevatorGOBJ_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F5548, D_004F54F0);
-    return cScriptBase_declareMsgUse(D_004F5548, D_004F5610);
+    cScriptBase_declareParent(cElevatorGOBJ_SOBJClassId, D_004F54F0);
+    return cScriptBase_declareMsgUse(cElevatorGOBJ_SOBJClassId, D_004F5610);
 }
 
 int cElevatorGOBJ_getSOBJClassId(void) {
@@ -806,7 +806,7 @@ int cElevatorGOBJ_getSOBJClassId(void) {
 }
 
 int cElevatorGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 int Script_Mover_SetSpeed(Args* a) {
@@ -867,7 +867,7 @@ typedef struct PathObj_f3 {
     char padD4[0xDC - 0xD4]; unsigned char bDC; char padDD[3]; int fE0;
 } PathObj_f3;
 typedef struct PathArgs_f3 { PathObj_f3* obj; int target; } PathArgs_f3;
-extern char D_004F5450[];
+extern char cPathedNotice_mName[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(PathMsg_f3* m, void* type);
 #endif /* merge_units */
@@ -899,12 +899,12 @@ static inline void PathObj_SetPos_f3(int idx, PathObj_f3* o)
         o->path->target = idx;
         o->posCC = idx;
         o->bDC = 0;
-        cMessage_ctor_cMessageNameR(&msg, D_004F5450);
-        msg.vtable = ((char*)D_004DAE90);
+        cMessage_ctor_cMessageNameR(&msg, cPathedNotice_mName);
+        msg.vtable = ((char*)cPathedNotice_vtable);
         msg.kind = 1;
         msg.index = idx;
         QueueMessage_cMessageR_cSystemP_int(&msg, o, 0);
-        msg.vtable = ((char*)D_004DAE90);
+        msg.vtable = ((char*)cPathedNotice_vtable);
         cMessage_dtor(&msg, 0);
     }
 }
@@ -956,9 +956,9 @@ struct Obj211350 { char pad0[0xC]; int id; char p10[0xD0]; int fE0; };
 struct Msg211350 { void* vtable; char base[0x20]; int f24; int f28; int from; int to; char pad34[4]; };
 extern "C" {
 #if 0 /* merge_units */
-extern char g_TriggerMsgKey[];
+extern char cGOBJTriggerEventMsg_mName[];
 #endif /* merge_units */
-#define g_TriggerMsgKey ((char*)&g_TriggerMsgKey) /* merge_units */
+#define cGOBJTriggerEventMsg_mName ((char*)&cGOBJTriggerEventMsg_mName) /* merge_units */
 
 
 
@@ -977,21 +977,21 @@ extern "C" int PathObj_ScriptTrigger(Obj211350** args) {
     Msg211350* p = &m;
     Obj211350* self = args[0];
     self->fE0 = 0;
-    cMessage_ctor_cMessageNameR(&m, g_TriggerMsgKey);
+    cMessage_ctor_cMessageNameR(&m, cGOBJTriggerEventMsg_mName);
     m.f24 = 0;
     m.f28 = 0;
-    m.vtable = D_004DAF10;
+    m.vtable = cGOBJTriggerEventMsg_vtable;
     p->to = ObjId211350(0);
     p->from = ObjId211350(0);
     QueueMessage_cMessageR_cSystemP_int(&m, self, 0);
-    m.vtable = D_004DAF10;
+    m.vtable = cGOBJTriggerEventMsg_vtable;
     cMessage_dtor(&m, 0);
     return 0;
 }
 #pragma pop
 #undef cMessage_dtor /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 static inline void merge_flush_func_00211350(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1006,12 +1006,12 @@ static inline void merge_flush_func_00211350(void) {} /* merge_units */
 
 
 
-extern int D_004F54F8;   /* cPathedGOBJ script-type key */
+extern int cPathedGOBJ_SOBJClassId;   /* cPathedGOBJ script-type key */
 
 /* Registers the cPathedGOBJ script type under cGameGOBJ; accepts cPathedNotice. */
 int cPathedGOBJ_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F54F8, D_004F54D0);
-    return cScriptBase_declareMsgUse(D_004F54F8, D_004F5638);
+    cScriptBase_declareParent(cPathedGOBJ_SOBJClassId, cGameGOBJ_SOBJ_classId);
+    return cScriptBase_declareMsgUse(cPathedGOBJ_SOBJClassId, D_004F5638);
 }
 
 int cPathedGOBJ_getSOBJClassId(void) {
@@ -1019,7 +1019,7 @@ int cPathedGOBJ_getSOBJClassId(void) {
 }
 
 int cPathedGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00211400(void) {} /* merge_units */
@@ -1089,23 +1089,23 @@ static inline void merge_flush_func_002114A0(void) {} /* merge_units */
  */
 
 
-extern int D_004F54D8;   /* cGameGOBJ script-type key */
+extern int cGameGOBJ_SOBJClassId;   /* cGameGOBJ script-type key */
 
 /* Registers the cGameGOBJ script type under cGOBJ; accepts cGOBJTriggerEventMsg. */
 int cGameGOBJ_SOBJ_init(void) {
     int* base;
 
     base = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F54D8, *base);
-    return cScriptBase_declareMsgUse(D_004F54D8, D_004F55D8);
+    cScriptBase_declareParent(cGameGOBJ_SOBJClassId, *base);
+    return cScriptBase_declareMsgUse(cGameGOBJ_SOBJClassId, D_004F55D8);
 }
 
 int cGameGOBJ_getSOBJClassId(void) {
-    return D_004F54D0;
+    return cGameGOBJ_SOBJ_classId;
 }
 
 int cGameGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_002114D0(void) {} /* merge_units */
@@ -1120,7 +1120,7 @@ extern int NetRegisterMessageStart(void* reg);
 extern int cMessage_RegisterFields(Desc00211540* d);
 extern int NetMessageField(Desc00211540* d, void* field, int size, int count);
 extern int NetRegisterMessage(void* type, int version, void* factory);
-extern char D_004F54C0[];
+extern char cNetLockElevatorMsg_m_uiMsgID[];
 extern void cNetLockElevatorMsg_NetLockElevatorMsgCallback(void);
 unsigned char cNetLockElevatorMsg_InitNet(void* reg)
 {
@@ -1130,7 +1130,7 @@ unsigned char cNetLockElevatorMsg_InitNet(void* reg)
     if (NetRegisterMessageStart(reg) == 0 && cMessage_RegisterFields(&d) != 0 &&
         NetMessageField(&d, &p.a, 4, 1) == 0 &&
         NetMessageField(&d, &p.b, 1, 1) == 0 &&
-        NetRegisterMessage(D_004F54C0, 2, cNetLockElevatorMsg_NetLockElevatorMsgCallback) == 0)
+        NetRegisterMessage(cNetLockElevatorMsg_m_uiMsgID, 2, cNetLockElevatorMsg_NetLockElevatorMsgCallback) == 0)
         ok = 1;
     return ok;
 }

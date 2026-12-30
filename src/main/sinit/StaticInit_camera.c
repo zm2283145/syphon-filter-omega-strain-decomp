@@ -1,8 +1,8 @@
 #include "types.h"
-extern char D_00583878[];
+extern char cCAMERA_GOBJ_smActiveCamera[];
 extern char D_0058387C[];
 void StaticInit_camera(void)
 {
-    *(int*)D_00583878 = 0;
+    *(int*)cCAMERA_GOBJ_smActiveCamera = 0;
     *(int*)D_0058387C = -2;
 }

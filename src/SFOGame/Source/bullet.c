@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 
-extern char D_004FFE60[];
+extern char cBulletManager_mBullets[];
 extern char D_004FFEDC[];
 extern char D_004FFF75[];
 
@@ -17,7 +17,7 @@ void cBulletManager_Reset(void) {
     int cond;
 
     a1 = 0;
-    a0 = (int)D_004FFE60;
+    a0 = (int)cBulletManager_mBullets;
 L00275560:;
     *(char*)((char*)a0 + 277) = 0;
     *(int*)((char*)a0 + 124) = 0;
@@ -63,9 +63,9 @@ ret:;
 #pragma push /* merge_units */
 typedef struct E2755 { char pad[0x110]; int w110; char pad2; unsigned char b115; char pad3; unsigned char b117; char pad4[0x150 - 0x118]; } E2755;
 #if 0 /* merge_units */
-extern E2755 D_004FFE60[50];
+extern E2755 cBulletManager_mBullets[50];
 #endif /* merge_units */
-#define D_004FFE60 ((E2755*)&D_004FFE60) /* merge_units */
+#define cBulletManager_mBullets ((E2755*)&cBulletManager_mBullets) /* merge_units */
 
 extern void cBullet_Render(E2755* e);
 static inline int ok_2755(E2755* p) { return p->b117 != 0 || p->w110 != 0; }
@@ -73,13 +73,13 @@ void cBulletManager_Render(void)
 {
     int i;
     for (i = 0; i < 50; i++) {
-        if (D_004FFE60[i].b115) {
-            if (ok_2755(&D_004FFE60[i]))
-                cBullet_Render(&D_004FFE60[i]);
+        if (cBulletManager_mBullets[i].b115) {
+            if (ok_2755(&cBulletManager_mBullets[i]))
+                cBullet_Render(&cBulletManager_mBullets[i]);
         }
     }
 }
-#undef D_004FFE60 /* merge_units */
+#undef cBulletManager_mBullets /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002755F0 */
 
@@ -87,22 +87,22 @@ void cBulletManager_Render(void)
 #pragma push /* merge_units */
 typedef struct G7_E275 { char pad[0x115]; unsigned char active; char pad2[0x150 - 0x116]; } G7_E275;
 #if 0 /* merge_units */
-extern G7_E275 D_004FFE60[];
+extern G7_E275 cBulletManager_mBullets[];
 #endif /* merge_units */
-#define D_004FFE60 ((G7_E275*)&D_004FFE60) /* merge_units */
+#define cBulletManager_mBullets ((G7_E275*)&cBulletManager_mBullets) /* merge_units */
 
 extern void cBullet_Move(G7_E275* e, float f);
 void cBulletManager_NextFrame(float f)
 {
     int i;
-    G7_E275* e = D_004FFE60;
+    G7_E275* e = cBulletManager_mBullets;
     for (i = 0; i < 50; i++, e++) {
         if (e->active) {
             cBullet_Move(e, f);
         }
     }
 }
-#undef D_004FFE60 /* merge_units */
+#undef cBulletManager_mBullets /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00275670 */
 
@@ -290,9 +290,9 @@ typedef struct G_002757A0 {
     int f10; int pad14[3]; int f20; int f24; int f28; int* f2C; int f30; int f34; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G_002757A0;
 extern G_002757A0 D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
-extern V4 D_004A90A0[];
+extern V4 cBullet_sUvSets[];
 void cParticle_Render(int h, int k, void* p);
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
@@ -324,7 +324,7 @@ void XLib_DrawStrip(void* s);
 #define g_TextureMgr (D_00539210.f48)
 #define g_DrawMode (D_00539210.fD0)
 
-#define RS_002757A0 ((Rs_002757A0*)g_Video)
+#define RS_002757A0 ((Rs_002757A0*)gXLib)
 
 struct V4c_002757A0 {
     float x, y, z, w;
@@ -339,7 +339,7 @@ static inline V4* UV_002757A0(const V4& uv)
 static inline void Emit_002757A0(const V4& pos, const V4c_002757A0& col, const V4& uv)
 {
     Ent_002757A0* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_002757A0->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], (V4*)&col);
@@ -359,7 +359,7 @@ static inline void Restart_002757A0(void)
                 D_00539234++;
             } else {
                 if (D_00539220 > 0) D_0053922C[D_00539220 - 1] = D_00539230;
-                { int v; int j; Rec_002757A0* s; v = D_00539238 - 1; s = ((Rec_002757A0**)(g_Video + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->v[j] = v; }
+                { int v; int j; Rec_002757A0* s; v = D_00539238 - 1; s = ((Rec_002757A0**)(gXLib + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->v[j] = v; }
                 D_00539230 = 0;
                 D_00539234 = 0;
                 D_00539228++;
@@ -403,18 +403,18 @@ extern "C" void cBullet_Render(Bullet_002757A0* b)
         e->c2C += D_00539224;
         e->c30 += D_00539224;
         e->c34 += D_00539224;
-        XLib_NewStrip(g_Video);
+        XLib_NewStrip(gXLib);
         D_00539224 = 0;
-        Emit_002757A0(p0, c1, D_004A90A0[b->uv]);
-        Emit_002757A0(p1, c1, D_004A90A0[b->uv + 1]);
-        Emit_002757A0(p2, c2, D_004A90A0[b->uv + 2]);
-        Emit_002757A0(p3, c2, D_004A90A0[b->uv + 3]);
+        Emit_002757A0(p0, c1, cBullet_sUvSets[b->uv]);
+        Emit_002757A0(p1, c1, cBullet_sUvSets[b->uv + 1]);
+        Emit_002757A0(p2, c2, cBullet_sUvSets[b->uv + 2]);
+        Emit_002757A0(p3, c2, cBullet_sUvSets[b->uv + 3]);
         Restart_002757A0();
-        Emit_002757A0(p4, c1, D_004A90A0[b->uv]);
-        Emit_002757A0(p5, c1, D_004A90A0[b->uv + 1]);
-        Emit_002757A0(p6, c2, D_004A90A0[b->uv + 2]);
-        Emit_002757A0(p7, c2, D_004A90A0[b->uv + 3]);
-        XLib_DrawStrip(g_Video);
+        Emit_002757A0(p4, c1, cBullet_sUvSets[b->uv]);
+        Emit_002757A0(p5, c1, cBullet_sUvSets[b->uv + 1]);
+        Emit_002757A0(p6, c2, cBullet_sUvSets[b->uv + 2]);
+        Emit_002757A0(p7, c2, cBullet_sUvSets[b->uv + 3]);
+        XLib_DrawStrip(gXLib);
         g_DrawMode = saved;
     }
 }
@@ -582,15 +582,15 @@ extern float D_0048B318;
 extern float D_0048B320;
 extern float D_0048B328;
 extern S3 D_0048B350;
-extern int g_HumanActorClassKey[];
+extern int cHuman_mSubclassId[];
 extern signed char D_004E1DA0;
 extern signed char D_004E1DA8;
 extern V D_00497F20;
 extern V D_00497F30;
-extern char g_Game[];
-extern char D_004EE5C0[];
+extern char gGameSystem[];
+extern char cAISoundSystem_name[];
 extern SoundRequest D_004EF590;
-extern char D_004D92A0[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 extern char D_004DAE30[];
 extern char D_004A91A0[];
 extern char D_004A91B0[];
@@ -651,7 +651,7 @@ struct AiMsg {
     AiMsg() {}
     inline AiMsg& Init(struct Bullet* s);
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = D_004D92A0; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AiMsg() { vt = nMSGGAME_cAISoundSystemMessage_vtable; cMessage_dtor(this, 0); }
 };
 
 struct AreaEffect {
@@ -660,10 +660,10 @@ struct AreaEffect {
     static void* operator new(unsigned int sz, int line)
     {
         void* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, sz, D_004A91A0, line);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         return p;
     }
@@ -681,7 +681,7 @@ enum MI { MI0, MI1, MI2, MI3 };
 #pragma enumsalwaysint reset
 static inline float Pow(float b, int n) { float r = 1.0f; int i; for (i = 0; i < n; i++) r *= b; return r; }
 
-static inline bool SameTeam(Obj* o) { int* p = g_HumanActorClassKey; int t = p[0]; return o->team == t; }
+static inline bool SameTeam(Obj* o) { int* p = cHuman_mSubclassId; int t = p[0]; return o->team == t; }
 inline AiMsg& AiMsg::Init(Bullet* s) { cAISoundSystemGOBJPositionMessage_ctor(this, 1.0f, s->type->noise, &HGet(&s->h68)->serial, &s->pos, 4); return *this; }
 static inline V Scl(V* d) { return *d * 0.2f; }
 namespace BulletPoolImpl00276460 {
@@ -760,7 +760,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                         cSndFx_ctor_int_charP_cGOBJP_int(&req, snd, cString_CStr(mat->e[j].name), 0, 0);
                         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &req, &s->pos);
                         msg.flag = 1;
-                        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                         msg.vtbl = D_004DAE30;
                         cFileMan_dtor(msg.partB, -1);
                         cFileMan_dtor(msg.partA, -1);
@@ -772,7 +772,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                     SoundMsg msg;
                     cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &D_004EF590, &s->pos);
                     msg.flag = 1;
-                    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                     msg.vtbl = D_004DAE30;
                     cFileMan_dtor(msg.partB, -1);
                     cFileMan_dtor(msg.partA, -1);
@@ -813,7 +813,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                 }
             }
             if (HGet(&s->h68)) {
-                void* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+                void* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
                 AiMsg().Init(s).Send(svc);
                 Obj* tgt = HGet(&s->h70);
                 Obj* src = HGet(&s->h68);
@@ -851,7 +851,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                 if (s->type->fxD8 != -1) SfxParticleEffect_int_cMatrixR(s->type->fxD8, (M*)&s->m0);
                 if (q.hit) {
                     if (HasCtl(HGet(&s->h68)) && HGet(&s->h68)->b14 && s->type->cls == 9 && !HasCtl(q.hit) && SameTeam(q.hit))
-                        cAgentData_AddScore(cGameSystem_GetAgentData(g_Game, -1), 0xA, 1);
+                        cAgentData_AddScore(cGameSystem_GetAgentData(gGameSystem, -1), 0xA, 1);
                 }
                 AreaEffect* ae = (AreaEffect*)AreaEffect::operator new(0xE0, REGION_KSEL(REGION_SEL(0x1F5, 0x1F7), 0x1f8)); if (ae) cAreaEffect_ctor(ae, HGet(&s->h68), s->m3, s->type, 1);
                 V b; b = s->m3;
@@ -862,7 +862,7 @@ extern "C" void cBullet_Move(Bullet* s, float dt)
                     cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, D_004A91B0, 0, 0);
                     cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &req, &s->pos);
                     msg.flag = 1;
-                    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                     msg.vtbl = D_004DAE30;
                     cFileMan_dtor(msg.partB, -1);
                     cFileMan_dtor(msg.partA, -1);
@@ -1054,7 +1054,7 @@ static inline void merge_flush_func_00277AA0(void) {} /* merge_units */
 struct V_00277E20;
 
 extern "C" {
-extern char g_LosCheckService[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 extern char D_00504030[];
 int cLosManager_cCollisionModelList_Game_PerformImmediateRayIntersectionTest(void* mgr, V_00277E20* a, struct LosHit* b, V_00277E20* c, V_00277E20 d, int e1, void* e2, int g, unsigned char h, unsigned char i, void* j, unsigned char k);
 void cMatrix_ctor_cMatrixR(void* d, const void* s);
@@ -1134,13 +1134,13 @@ struct Req_00277E20 {
 static inline void CopyReq(Req_00277E20* d, const Req_00277E20* s) { cMatrix_ctor_cMatrixR(&d->m, &s->m); d->f40 = s->f40; d->f44 = s->f44; d->f48 = s->f48; d->f4C = s->f4C; cCollisionFace_ctor_cCollisionFaceR(&d->tr, &s->tr); cVector_ctor_cVectorR(&d->hit, &s->hit); d->fD0 = s->fD0; d->fD4 = s->fD4; d->fD5 = s->fD5; d->fD6 = s->fD6; d->fD8 = s->fD8; d->fDC = s->fDC; d->fE0 = s->fE0; d->fE4 = s->fE4; }
 struct BulletReq : Req_00277E20 {};
 struct Bullet_00277E20 { char pad[0x115]; unsigned char active; char pad116[0x150 - 0x116]; };
-namespace BulletPoolState { extern "C" Bullet_00277E20 D_004FFE60[]; }
-#define D_004FFE60 BulletPoolState::D_004FFE60
+namespace BulletPoolState { extern "C" Bullet_00277E20 cBulletManager_mBullets[]; }
+#define cBulletManager_mBullets BulletPoolState::cBulletManager_mBullets
 
 
 Bullet_00277E20* cBulletManager_AddBullet(Req_00277E20* req)
 {
-    void* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+    void* svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
     V_00277E20 hit;
     LosHit res;
     V_00277E20 start = *(V_00277E20*)&req->m.r[3];
@@ -1164,15 +1164,15 @@ Bullet_00277E20* cBulletManager_AddBullet(Req_00277E20* req)
     }
     Bullet_00277E20* b = 0;
     for (int i = 0; !b && i < 50; i++) {
-        if (!D_004FFE60[i].active) {
-            b = &D_004FFE60[i];
+        if (!cBulletManager_mBullets[i].active) {
+            b = &cBulletManager_mBullets[i];
             cBullet_InitBullet(b, &r);
         }
     }
     return b;
 }
 #undef cVector_opAssign /* merge_units */
-#undef D_004FFE60
+#undef cBulletManager_mBullets
 #undef cBullet_InitBullet /* merge_units */
 static inline void merge_flush_func_00277E20(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1193,8 +1193,8 @@ typedef struct HitFlags {
 } HitFlags;
 
 extern void* D_004FFC34;
-extern float D_004A9098;
-extern char g_Game[];
+extern float BulletSplashSize;
+extern char gGameSystem[];
 extern char D_004DAE30[];
 extern void cWaterFx_AddBody_cVectorR_float_float(void* fx, float a, float b);
 
@@ -1203,11 +1203,11 @@ void cBulletCollideContinueCallback_Trigger(void* self, Hit08* hit, HitFlags* in
     SoundRequest req;
     SoundMsg msg;
     if (info->flags & 0x80) {
-        cWaterFx_AddBody_cVectorR_float_float(D_004FFC34, D_004A9098, hit->strength);
+        cWaterFx_AddBody_cVectorR_float_float(D_004FFC34, BulletSplashSize, hit->strength);
         cSndFx_ctor_int_charP_cGOBJP_int(&req, 1, "B_HIT_WATER", 0, 0);
         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &req, (struct V*)hit);
         msg.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
         msg.vtbl = D_004DAE30;
         cFileMan_dtor(msg.partB, -1);
         cFileMan_dtor(msg.partA, -1);
@@ -1241,9 +1241,9 @@ struct Obj_00351FC0* cBullet_dtor(struct Obj_00351FC0* self, short deleteFlag); 
 #define cBullet_dtor(a0, a1) ((int)cBullet_dtor((void *)(a0), (short)(a1))) /* merge_units */
 
 
-/* Constructs the static array D_004FFE60: 50 elements of 0x150 bytes with cBullet_dtor. */
+/* Constructs the static array cBulletManager_mBullets: 50 elements of 0x150 bytes with cBullet_dtor. */
 void __arraydtor_cBullet(void) {
-    __destroy_array(D_004FFE60, cBullet_dtor, 336, 50);
+    __destroy_array(cBulletManager_mBullets, cBullet_dtor, 336, 50);
 }
 #undef cBullet_dtor /* merge_units */
 static inline void merge_flush___arraydtor_cBullet(void) {} /* merge_units */

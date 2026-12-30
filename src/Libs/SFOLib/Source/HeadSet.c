@@ -135,16 +135,16 @@ static inline void merge_flush_func_004375B0(void) {} /* merge_units */
 
 /* merge_units: begin func_004375D0 */
 #pragma push /* merge_units */
-extern volatile unsigned char D_005723C8;
-extern volatile int D_00582CF0;
+extern volatile unsigned char cDME_m_bInCallback;
+extern volatile int cHeadSet_m_HeadSetSemaphore;
 
 /* Reset the shared NPC information state. */
 void HeadsetSemaphore_NetHumanDeleteCallback(void)
 {
-    if (D_005723C8 == 0)
-        D_005723C8 = 1;
-    D_00582CF0 = 0;
-    D_005723C8 = 0;
+    if (cDME_m_bInCallback == 0)
+        cDME_m_bInCallback = 1;
+    cHeadSet_m_HeadSetSemaphore = 0;
+    cDME_m_bInCallback = 0;
 }
 static inline void merge_flush_func_004375D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -183,9 +183,9 @@ static inline void merge_flush_func_00437600(void) {} /* merge_units */
 #pragma opt_dead_code off
 typedef struct P_437640 { int f0; int f4; } P_437640;
 #if 0 /* merge_units */
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 #endif /* merge_units */
-#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(unsigned char*)&cDME_m_bInCallback) /* merge_units */
 
 
 extern unsigned char D_00582B88;
@@ -239,8 +239,8 @@ void HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback(int id, void* sess, int 
 {
     P_437640* x;
     P_437640* h;
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject(&h, sess) == 0 && kind == -2 && h->f4 == NetLocalId()) {
         if (D_00583860) {
@@ -256,9 +256,9 @@ void HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback(int id, void* sess, int 
         }
     }
     if (0) NetGetObject(&x, 0); /* dead under opt_dead_code off: reserves retail's unused 0x2C stack slot */
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 #undef NetGetObject /* merge_units */
 #undef NetReleaseObjectPrivateOwnership /* merge_units */
 static inline void merge_flush_HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallback(void) {} /* merge_units */
@@ -267,14 +267,14 @@ static inline void merge_flush_HeadsetSemaphore_NetHeadsetSemaphoreUpdateCallbac
 
 /* merge_units: begin func_00437830 */
 #pragma push /* merge_units */
-#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(unsigned char*)&cDME_m_bInCallback) /* merge_units */
 #include "NetObjectMgr_types.h"
 
 
 #if 0 /* merge_units */
-extern int D_00582CF0;
+extern int cHeadSet_m_HeadSetSemaphore;
 #endif /* merge_units */
-#define D_00582CF0 (*(int*)&D_00582CF0) /* merge_units */
+#define cHeadSet_m_HeadSetSemaphore (*(int*)&cHeadSet_m_HeadSetSemaphore) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -289,17 +289,17 @@ extern int NetGetObject(NetSessionEntry** result, void* key);
 void HeadsetSemaphore_NetHeadsetSemaphoreCreationCallback(void* unused, void* key)
 {
     NetSessionEntry* result[2];
-    if (!D_005723C8)
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback)
+        cDME_m_bInCallback = 1;
     if (!NetGetObject(result, key)) {
         int value = result[0]->value;
         D_00583870 = key;
-        D_00582CF0 = value;
+        cHeadSet_m_HeadSetSemaphore = value;
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
-#undef D_005723C8 /* merge_units */
-#undef D_00582CF0 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
+#undef cHeadSet_m_HeadSetSemaphore /* merge_units */
 #undef NetGetObject /* merge_units */
 static inline void merge_flush_func_00437830(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -424,7 +424,7 @@ static inline void merge_flush_cHeadSet_Record(void) {} /* merge_units */
 
 /* merge_units: begin func_00437BF0 */
 #pragma push /* merge_units */
-#define LOCALID_(X) { int ld_a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */ if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID_(X) { int ld_a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */ if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
@@ -446,17 +446,17 @@ int nellymoser_ResetState();
 int cNellyMoser_nmsDestroy();
 int lgAudClose(int);
 int lgAudStopPlayback(int);
-extern int D_00494178;
+extern int cDME_m_nClientIndex;
 #if 0 /* merge_units */
 extern int D_00497548;
 #endif /* merge_units */
 #define D_00497548 (*(int*)&D_00497548) /* merge_units */
 
-unsigned int D_00497550[2] = { 0xFFFFFFFF, 0x0 };
-unsigned int D_00497558[2] = { 0xFFFFFFFF, 0x0 };
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
-extern signed char D_00582D00;
+unsigned int cHeadSet_m_ConnectionIndex[2] = { 0xFFFFFFFF, 0x0 };
+unsigned int cHeadSet_m_CurrentChannel[2] = { 0xFFFFFFFF, 0x0 };
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern signed char cHeadSet_m_bJoinedChannel;
 extern int D_00582D10;
 extern int D_00582D18;
 #if 0 /* merge_units */
@@ -508,10 +508,10 @@ void cHeadSet_ShutdownAudio(void) {
         lgAudStopPlayback(D_00497548);
         D_00582B88 = 0;
         lgAudClose(D_00497548);
-        NetStreamMediaQuitChannel((*(int*)D_00497550), *(volatile int*)&(*(int*)D_00497558));
-        D_00582D00 = 0;
-        (*(int*)D_00497550) = -1;
-        (*(int*)D_00497558) = -1;
+        NetStreamMediaQuitChannel((*(int*)cHeadSet_m_ConnectionIndex), *(volatile int*)&(*(int*)cHeadSet_m_CurrentChannel));
+        cHeadSet_m_bJoinedChannel = 0;
+        (*(int*)cHeadSet_m_ConnectionIndex) = -1;
+        (*(int*)cHeadSet_m_CurrentChannel) = -1;
         nellymoser_ResetState();
         cNellyMoser_nmsDestroy();
         D_00582D18 = 0;
@@ -647,10 +647,10 @@ int cNellyMoser_nmsEncode(char* in, char* out, char* flag);
 static inline int LocalIdX_7F90(void)
 {
     int r = 0;
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        r = D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        r = cDME_m_nClientIndex;
     } else { asm { .set reorder } } /* scheduling barrier: keeps the empty else block (b + nop) */
     return r;
 }
@@ -771,9 +771,9 @@ int cDME_GetTime(int);
 
 int cNellyMoser_nmsAddBlockToBuffer(int, char*);
 #if 0 /* merge_units */
-extern int D_00497550;
+extern int cHeadSet_m_ConnectionIndex;
 #endif /* merge_units */
-#define D_00497550 (*(int*)&D_00497550) /* merge_units */
+#define cHeadSet_m_ConnectionIndex (*(int*)&cHeadSet_m_ConnectionIndex) /* merge_units */
 
 extern int D_00582D30;
 /* Play callback: queues the received voice blocks for decoding. */
@@ -783,10 +783,10 @@ void cHeadSet_AudioPlayCallback(Buf_8240* b)
     if (D_00582B88 && b && b->len) {
         unsigned int n;
         char* p = b->data;
-        int a = D_00497550;
+        int a = cHeadSet_m_ConnectionIndex;
         n = 0;
-        if (a == -1) a = D_005721A8;
-        if (g_IsMultiplayer && D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
+        if (a == -1) a = cDME_m_nConnectionIndex;
+        if (cDME_m_bIsMultiplayer && cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
         if (n < b->len) {
             do {
                 int k = cNellyMoser_nmsAddBlockToBuffer(1, p + n);
@@ -799,7 +799,7 @@ void cHeadSet_AudioPlayCallback(Buf_8240* b)
     D_00582D30 = cDME_GetTime(1) - t0;
 }
 #undef cDME_GetTime /* merge_units */
-#undef D_00497550 /* merge_units */
+#undef cHeadSet_m_ConnectionIndex /* merge_units */
 static inline void merge_flush_func_00438240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00438240 */
@@ -807,12 +807,12 @@ static inline void merge_flush_func_00438240(void) {} /* merge_units */
 /* merge_units: begin cHeadSet_InitAudio */
 #pragma push /* merge_units */
 typedef struct P_438340 { char pad[0x1C]; int f1C; } P_438340;
-extern unsigned char D_005721C0;
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bNetSync;
 #if 0 /* merge_units */
-extern int D_00582CF0;
+extern int cHeadSet_m_HeadSetSemaphore;
 #endif /* merge_units */
-#define D_00582CF0 (*(int*)&D_00582CF0) /* merge_units */
+#define cHeadSet_m_HeadSetSemaphore (*(int*)&cHeadSet_m_HeadSetSemaphore) /* merge_units */
 
 #if 0 /* merge_units */
 extern int D_00583870;
@@ -841,7 +841,7 @@ int lgAudEnumHint(int* hint);
 unsigned char cHeadSet_DetectAndSetupUSB(void);
 
 /* Returns whether the network allows creating objects (always true offline). */
-static inline int NetOk_438340(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int NetOk_438340(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 
 /* Creates the headset semaphore object and initialises the USB audio library on first use, then (re)detects the headset when needed. */
 unsigned char cHeadSet_InitAudio(void)
@@ -850,15 +850,15 @@ unsigned char cHeadSet_InitAudio(void)
     int key;
     P_438340* p;
     unsigned char ok = 1;
-    if (NetOk_438340() && D_00582CF0 == 0) {
+    if (NetOk_438340() && cHeadSet_m_HeadSetSemaphore == 0) {
         int v = 0;
-        if (D_005721D0) {
+        if (cDME_m_bNetSync) {
             if (!NetCreateObject(&key, 2, 4, 1000, 0, 0, 0, 0, D_004BFD20, D_00583868)) {
                 D_00583870 = key;
                 if (!NetGetObject(&p, key)) v = p->f1C;
             }
         }
-        D_00582CF0 = v;
+        cHeadSet_m_HeadSetSemaphore = v;
     }
     if (D_00497568) {
         D_00497568 = 0;
@@ -874,7 +874,7 @@ unsigned char cHeadSet_InitAudio(void)
     }
     return ok;
 }
-#undef D_00582CF0 /* merge_units */
+#undef cHeadSet_m_HeadSetSemaphore /* merge_units */
 #undef D_00583870 /* merge_units */
 #undef D_00497548 /* merge_units */
 #undef NetGetObject /* merge_units */
@@ -884,7 +884,7 @@ static inline void merge_flush_cHeadSet_InitAudio(void) {} /* merge_units */
 
 /* merge_units: begin func_004384C0 */
 #pragma push /* merge_units */
-#define D_00497550 (*(int*)&D_00497550) /* merge_units */
+#define cHeadSet_m_ConnectionIndex (*(int*)&cHeadSet_m_ConnectionIndex) /* merge_units */
 #define D_00497548 (*(int*)&D_00497548) /* merge_units */
 #pragma inline_depth(10)
 typedef struct P_4384C0 { int f0; int f4; } P_4384C0;
@@ -894,14 +894,14 @@ typedef struct Cfg_4384C0 {
 } Cfg_4384C0;
 extern char D_00582BA0[];
 #if 0 /* merge_units */
-extern int D_00497558;
+extern int cHeadSet_m_CurrentChannel;
 #endif /* merge_units */
-#define D_00497558 (*(int*)&D_00497558) /* merge_units */
+#define cHeadSet_m_CurrentChannel (*(int*)&cHeadSet_m_CurrentChannel) /* merge_units */
 
 #if 0 /* merge_units */
-extern unsigned char D_00582D00;
+extern unsigned char cHeadSet_m_bJoinedChannel;
 #endif /* merge_units */
-#define D_00582D00 (*(unsigned char*)&D_00582D00) /* merge_units */
+#define cHeadSet_m_bJoinedChannel (*(unsigned char*)&cHeadSet_m_bJoinedChannel) /* merge_units */
 
 #if 0 /* merge_units */
 void NetGetObject(P_4384C0** out, void* s);
@@ -1014,10 +1014,10 @@ unsigned char cHeadSet_DetectAndSetupUSB(void)
         lgAudStopPlayback(D_00497548);
         D_00582B88 = 0;
         lgAudClose(D_00497548);
-        Free_4384C0(D_00497550, *(volatile int*)&D_00497558);
-        D_00582D00 = 0;
-        D_00497550 = -1;
-        D_00497558 = -1;
+        Free_4384C0(cHeadSet_m_ConnectionIndex, *(volatile int*)&cHeadSet_m_CurrentChannel);
+        cHeadSet_m_bJoinedChannel = 0;
+        cHeadSet_m_ConnectionIndex = -1;
+        cHeadSet_m_CurrentChannel = -1;
         nellymoser_ResetState();
         cNellyMoser_nmsDestroy();
         D_00582D18 = 0;
@@ -1026,10 +1026,10 @@ unsigned char cHeadSet_DetectAndSetupUSB(void)
     }
     return ok;
 }
-#undef D_00497550 /* merge_units */
+#undef cHeadSet_m_ConnectionIndex /* merge_units */
 #undef D_00497548 /* merge_units */
-#undef D_00497558 /* merge_units */
-#undef D_00582D00 /* merge_units */
+#undef cHeadSet_m_CurrentChannel /* merge_units */
+#undef cHeadSet_m_bJoinedChannel /* merge_units */
 #undef NetGetObject /* merge_units */
 #undef NetReleaseObjectPrivateOwnership /* merge_units */
 #undef lgAudStopRecording /* merge_units */
@@ -1044,9 +1044,9 @@ static inline void merge_flush_func_004384C0(void) {} /* merge_units */
 
 /* merge_units: begin func_00438770 */
 #pragma push /* merge_units */
-#define D_00497550 (*(int*)&D_00497550) /* merge_units */
-#define D_00497558 (*(int*)&D_00497558) /* merge_units */
-#define D_00582D00 (*(unsigned char*)&D_00582D00) /* merge_units */
+#define cHeadSet_m_ConnectionIndex (*(int*)&cHeadSet_m_ConnectionIndex) /* merge_units */
+#define cHeadSet_m_CurrentChannel (*(int*)&cHeadSet_m_CurrentChannel) /* merge_units */
+#define cHeadSet_m_bJoinedChannel (*(unsigned char*)&cHeadSet_m_bJoinedChannel) /* merge_units */
 #if 0 /* merge_units */
 extern int cHeadSet_InitAudio(void);
 #endif /* merge_units */
@@ -1080,13 +1080,13 @@ void cHeadSet_NextFrame(int force)
 
     if (!cHeadSet_InitAudio()) return;
     if (!D_00582B88) return;
-    if (!D_005721D0 && !force) return;
-    if (!D_00582D00 && D_005721D0 && !force) {
-        if (!NetStreamMediaJoinChannel(D_005721A8, 0)) D_00582D00 = 1;
-        D_00497558 = 0;
-        D_00497550 = D_005721A8;
+    if (!cDME_m_bNetSync && !force) return;
+    if (!cHeadSet_m_bJoinedChannel && cDME_m_bNetSync && !force) {
+        if (!NetStreamMediaJoinChannel(cDME_m_nConnectionIndex, 0)) cHeadSet_m_bJoinedChannel = 1;
+        cHeadSet_m_CurrentChannel = 0;
+        cHeadSet_m_ConnectionIndex = cDME_m_nConnectionIndex;
     }
-    if (!D_00582D00) return;
+    if (!cHeadSet_m_bJoinedChannel) return;
     now = cDME_GetTime(1);
     acc = D_00582D18 + (now - D_00582D10);
     if (acc < 20) return;
@@ -1123,9 +1123,9 @@ void cHeadSet_NextFrame(int force)
     }
     D_00582D10 = now;
 }
-#undef D_00497550 /* merge_units */
-#undef D_00497558 /* merge_units */
-#undef D_00582D00 /* merge_units */
+#undef cHeadSet_m_ConnectionIndex /* merge_units */
+#undef cHeadSet_m_CurrentChannel /* merge_units */
+#undef cHeadSet_m_bJoinedChannel /* merge_units */
 #undef cHeadSet_InitAudio /* merge_units */
 #undef cDME_GetTime /* merge_units */
 #undef cHeadSet_AudioOutput /* merge_units */
@@ -1135,8 +1135,8 @@ static inline void merge_flush_func_00438770(void) {} /* merge_units */
 
 /* merge_units: begin func_00438A10 */
 #pragma push /* merge_units */
-#define D_00497550 (*(int*)&D_00497550) /* merge_units */
-#define D_00497558 (*(int*)&D_00497558) /* merge_units */
+#define cHeadSet_m_ConnectionIndex (*(int*)&cHeadSet_m_ConnectionIndex) /* merge_units */
+#define cHeadSet_m_CurrentChannel (*(int*)&cHeadSet_m_CurrentChannel) /* merge_units */
 #pragma mpwc_relax on
 
 
@@ -1149,18 +1149,18 @@ unsigned char cHeadSet_LeaveChannel(void) {
     int b; int a;
 
     var_s0 = 0;
-    b = D_00497558; a = D_00497550;
+    b = cHeadSet_m_CurrentChannel; a = cHeadSet_m_ConnectionIndex;
     if (NetStreamMediaQuitChannel(a, b) == 0) {
         var_s0 = 1;
     }
-    D_00582D00 = 0;
-    D_00497550 = -1;
-    D_00497558 = -1;
+    cHeadSet_m_bJoinedChannel = 0;
+    cHeadSet_m_ConnectionIndex = -1;
+    cHeadSet_m_CurrentChannel = -1;
     return var_s0;
 }
 #pragma pop
-#undef D_00497550 /* merge_units */
-#undef D_00497558 /* merge_units */
+#undef cHeadSet_m_ConnectionIndex /* merge_units */
+#undef cHeadSet_m_CurrentChannel /* merge_units */
 static inline void merge_flush_func_00438A10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00438A10 */
@@ -1168,16 +1168,16 @@ static inline void merge_flush_func_00438A10(void) {} /* merge_units */
 /* merge_units: begin func_00438A70 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_00497550;
+extern void* cHeadSet_m_ConnectionIndex;
 #endif /* merge_units */
-#define D_00497550 (*(void **)&D_00497550) /* merge_units */
+#define cHeadSet_m_ConnectionIndex (*(void **)&cHeadSet_m_ConnectionIndex) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern void* D_00497558;
+extern void* cHeadSet_m_CurrentChannel;
 #endif /* merge_units */
-#define D_00497558 (*(void **)&D_00497558) /* merge_units */
+#define cHeadSet_m_CurrentChannel (*(void **)&cHeadSet_m_CurrentChannel) /* merge_units */
 
 
 
@@ -1193,15 +1193,15 @@ unsigned char cHeadSet_JoinChannel(void* a, void* b)
 {
     unsigned char ok = 0;
     if (NetStreamMediaJoinChannel(a, b) == 0) {
-        D_00497550 = a;
+        cHeadSet_m_ConnectionIndex = a;
         ok = 1;
-        D_00582D00 = 1;
-        D_00497558 = b;
+        cHeadSet_m_bJoinedChannel = 1;
+        cHeadSet_m_CurrentChannel = b;
     }
     return ok;
 }
-#undef D_00497550 /* merge_units */
-#undef D_00497558 /* merge_units */
+#undef cHeadSet_m_ConnectionIndex /* merge_units */
+#undef cHeadSet_m_CurrentChannel /* merge_units */
 #undef NetStreamMediaJoinChannel /* merge_units */
 static inline void merge_flush_func_00438A70(void) {} /* merge_units */
 #pragma pop /* merge_units */

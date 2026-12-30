@@ -52,7 +52,7 @@ struct cAgentData {
 };
 
 extern "C" {
-extern Tbl D_00532A70[5];
+extern Tbl cAgentData_sAchievementRecords[5];
 extern int D_00532AD4;
 extern int D_004926C8;
 extern int D_004926D8;
@@ -99,7 +99,7 @@ cAgentData* cAgentData_ctor(cAgentData* self)
     }
     int off = 0;
     for (int i = 0; i < 5; i++, off += 16) {
-        if (0 < D_00532A70[i].count) { int j = 0; do { { char* s = (char*)self; __asm__("" : "+r"(s)); ((AchArr*)(s + off + 0xAA8))->push_back(Ach(D_00532A70[i][j].n)); } j++; } while (j < D_00532A70[i].count); }
+        if (0 < cAgentData_sAchievementRecords[i].count) { int j = 0; do { { char* s = (char*)self; __asm__("" : "+r"(s)); ((AchArr*)(s + off + 0xAA8))->push_back(Ach(cAgentData_sAchievementRecords[i][j].n)); } j++; } while (j < cAgentData_sAchievementRecords[i].count); }
     }
     for (int i = 0; i < D_00532AD4; i++) {
         std_vector_eAchievementState_push_back(&self->mRatings, &D_004926D8);

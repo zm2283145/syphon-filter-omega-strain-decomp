@@ -34,7 +34,7 @@ extern "C" {
 int cMemMan_Allocate(int, int, char *, int);                      
 int memset(int, int, int);                              
 extern char D_004C0B20;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" int SFOLobby_MemAlloc(int arg0) {
     int temp_s1;
@@ -115,16 +115,16 @@ void SFOLobby_GuiCallback(char*, int, int);
 void Callback_MGCLSessionEnd(void);
 extern unsigned char D_00584231;
 extern unsigned char D_00584237;
-extern int D_00584528;
-extern char* D_00585E60;
+extern int _mgcl_BusyStartTime;
+extern char* SFOLobby_g_ThisLobby;
 extern char D_004C0B38[];
 }
 
 static inline bool Poll(void) {
     int now = 0;
     NetGetLocalTime(&now);
-    if (now - D_00584528 > 30000) return false;
-    SFOLobby_GuiCallback(D_00585E60, 0, 0);
+    if (now - _mgcl_BusyStartTime > 30000) return false;
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 0, 0);
     return true;
 }
 
@@ -141,9 +141,9 @@ extern "C" int SFOMGCL_Shutdown(int arg) {
         memset(buf, 0, sizeof(buf));
         Libc_Strcpy(buf, D_004C0B38);
         if (MGCLSessionEnd(buf, (void*)Callback_MGCLSessionEnd) == 0) {
-            D_00584528 = 0;
-            NetGetLocalTime(&D_00584528);
-            SFOLobby_GuiCallback(D_00585E60, 2, 1);
+            _mgcl_BusyStartTime = 0;
+            NetGetLocalTime(&_mgcl_BusyStartTime);
+            SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 2, 1);
             while (D_00584237 == 0) {
                 if (!Poll()) break;
                 if (SFOMGCL_Update(0)) break;
@@ -304,16 +304,16 @@ extern int D_005844F4;
 extern int D_005844F8;
 extern int D_005844FC;
 #if 0 /* merge_units */
-extern int D_00585E60;
+extern int SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(int*)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(int*)&SFOLobby_g_ThisLobby) /* merge_units */
 
 
 static inline unsigned char Poll444(void) {
     int now = 0;
     NetGetLocalTime(&now);
-    if (now - D_00584528 > 30000) return 0;
-    SFOLobby_GuiCallback(D_00585E60, 0, 0);
+    if (now - _mgcl_BusyStartTime > 30000) return 0;
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 0, 0);
     return 1;
 }
 int SFOMGCL_CreateGameOnSelf(const char* name, const void* data, const char* str, int a, int b, int c, int d, int e,
@@ -342,9 +342,9 @@ int SFOMGCL_CreateGameOnSelf(const char* name, const void* data, const char* str
     Libc_Strcpy(D_005843B4, name);
     D_0058423C = 0;
     if (MGCLCreateGameOnMeRequest(&req, Callback_MGCLCreateGameOnMeRequest)) return 0;
-    D_00584528 = 0;
-    NetGetLocalTime(&D_00584528);
-    SFOLobby_GuiCallback(D_00585E60, 2, 1);
+    _mgcl_BusyStartTime = 0;
+    NetGetLocalTime(&_mgcl_BusyStartTime);
+    SFOLobby_GuiCallback(SFOLobby_g_ThisLobby, 2, 1);
     while (!D_0058423C) {
         if (!Poll444()) return 0;
         if (SFOMGCL_Update(0)) return 0;
@@ -356,6 +356,6 @@ int SFOMGCL_CreateGameOnSelf(const char* name, const void* data, const char* str
 #undef NetGetLocalTime /* merge_units */
 #undef SFOMGCL_Update /* merge_units */
 #undef SFOLobby_GuiCallback /* merge_units */
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00444460 */

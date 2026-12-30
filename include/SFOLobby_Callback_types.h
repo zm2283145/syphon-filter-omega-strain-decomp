@@ -1,7 +1,7 @@
 #ifndef SFOLOBBY_CALLBACK_TYPES_H
 #define SFOLOBBY_CALLBACK_TYPES_H
 
-/* Lobby state object reached through the global pointer D_00585E60 (partial). */
+/* Lobby state object reached through the global pointer SFOLobby_g_ThisLobby (partial). */
 typedef struct LobbyState {
     char pad000[0x180];
     int unk180;             /* 0x180 value reported by the callback (only set when > 0) */

@@ -1,4 +1,4 @@
-extern volatile int D_0048B378;
+extern volatile int g_sema_callrpc;
 extern int WaitSema(int);
 extern int PollSema(int);
 #ifdef SFO_PAL
@@ -12,8 +12,8 @@ extern int DeleteSema(int);
 int sce_delete_sema(void)
 {
     int s = DIntr();
-    int sem = D_0048B378;
-    D_0048B378 = -1;
+    int sem = g_sema_callrpc;
+    g_sema_callrpc = -1;
     if (s) EIntr();
     if (sem >= 0) DeleteSema(sem);
     return 0;
@@ -25,15 +25,15 @@ extern int sce_delete_sema(void);
 int sce_sync(int mode)
 {
     int r = 1;
-    if (D_0048B378 < 0) return -1;
+    if (g_sema_callrpc < 0) return -1;
     switch (mode) {
     case 0:
-        WaitSema(D_0048B378);
+        WaitSema(g_sema_callrpc);
         r = 0;
         sce_delete_sema();
         break;
     case 1:
-        if (PollSema(D_0048B378) == -1) break;
+        if (PollSema(g_sema_callrpc) == -1) break;
         r = 0;
         sce_delete_sema();
         break;

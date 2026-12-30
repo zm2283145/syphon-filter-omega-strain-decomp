@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_005436B0;
+extern char *nMSGLIB_cNextFrameMsg_mName;
 
 void StaticInit_lib_msg(void) {
-    D_005436B0 = "MSGLIB_NEXTFRAME";
+    nMSGLIB_cNextFrameMsg_mName = "MSGLIB_NEXTFRAME";
 }

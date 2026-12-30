@@ -248,7 +248,7 @@ typedef struct L4Iter {
     L4Node* node;
 } L4Iter;
 
-/* Message built by cCharActionMsg_ctor_netcharactionreqR / cCharActionMsg_ctor_messagebaseR_int_eParamType (vtable D_004E0840, >= 0x29 bytes). */
+/* Message built by cCharActionMsg_ctor_netcharactionreqR / cCharActionMsg_ctor_messagebaseR_int_eParamType (vtable nMSGLIB_cCharActionMsg_vtable, >= 0x29 bytes). */
 typedef struct Msg3E43D0 {
     void* vtable;                  /* 0x00 */
     char pad04[0x20];
@@ -498,7 +498,7 @@ typedef struct L4WordVec {
     int unk0C;                     /* 0x0C */
 } L4WordVec;
 
-/* Node of the free list headed by D_00572118 (link at +4). */
+/* Node of the free list headed by AbstractWidgetClassRep_mClassList (link at +4). */
 typedef struct L4FreeNode {
     int unk00;                     /* 0x00 */
     struct L4FreeNode* next;       /* 0x04 */

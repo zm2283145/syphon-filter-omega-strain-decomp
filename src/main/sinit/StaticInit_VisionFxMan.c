@@ -1,5 +1,5 @@
 #include "types.h"
-extern float D_004A7DE0;
+extern float cVisionFxMan_coronaCols;
 extern float D_004A7DE4;
 extern float D_004A7DE8;
 extern float D_004A7DEC;
@@ -35,14 +35,14 @@ extern float D_004A7E5C;
 extern float D_004A7E64;
 extern float D_004A7E68;
 extern float D_004A7E6C;
-extern int D_004F80C0; extern int D_004F80C8; extern int D_004F80D0; extern int D_004F80D8; extern int D_004F80E0;
-extern char D_0048B030[]; extern char D_0048B070[]; extern char D_00493880[]; extern char D_00493890[];
+extern int cVisionFxMan_eMode_SOBJ_classId; extern int cVisionFxMan_eFlair_SOBJ_classId; extern int D_004F80D0; extern int D_004F80D8; extern int D_004F80E0;
+extern char D_0048B030[]; extern char D_0048B070[]; extern char void_SOBJ_classId[]; extern char float_SOBJ_classId[];
 extern char Script_setFxMode[]; extern char Script_setFxFlair[]; extern char Script_setFxLightDist[];
 extern int cScriptBase_registerEnum(void* a, void* b, int n);
 extern int cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(void* fn, void* name, void* desc, int n, ...);
 void StaticInit_VisionFxMan(void)
 {
-    D_004A7DE0 = 1.0f;
+    cVisionFxMan_coronaCols = 1.0f;
     D_004A7DE4 = 1.0f;
     D_004A7DE8 = 1.0f;
     D_004A7DEC = 0.699999988079071f;
@@ -78,9 +78,9 @@ void StaticInit_VisionFxMan(void)
     D_004A7E64 = 0.6499999761581421f;
     D_004A7E68 = 0.10999999940395355f;
     D_004A7E6C = 0.10000000149011612f;
-    D_004F80C0 = cScriptBase_registerEnum("cVisionFxMan::eMode", D_0048B030, 5);
-    D_004F80C8 = cScriptBase_registerEnum("cVisionFxMan::eFlair", D_0048B070, 4);
-    D_004F80D0 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxMode, D_00493880, "setFxMode", 1, &D_004F80C0);
-    D_004F80D8 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxFlair, D_00493880, "setFxFlair", 4, &D_004F80C8, D_00493890, D_00493890, D_00493890);
-    D_004F80E0 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxLightDist, D_00493880, "setFxLightDist", 2, &D_004F80C0, D_00493890);
+    cVisionFxMan_eMode_SOBJ_classId = cScriptBase_registerEnum("cVisionFxMan::eMode", D_0048B030, 5);
+    cVisionFxMan_eFlair_SOBJ_classId = cScriptBase_registerEnum("cVisionFxMan::eFlair", D_0048B070, 4);
+    D_004F80D0 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxMode, void_SOBJ_classId, "setFxMode", 1, &cVisionFxMan_eMode_SOBJ_classId);
+    D_004F80D8 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxFlair, void_SOBJ_classId, "setFxFlair", 4, &cVisionFxMan_eFlair_SOBJ_classId, float_SOBJ_classId, float_SOBJ_classId, float_SOBJ_classId);
+    D_004F80E0 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_setFxLightDist, void_SOBJ_classId, "setFxLightDist", 2, &cVisionFxMan_eMode_SOBJ_classId, float_SOBJ_classId);
 }

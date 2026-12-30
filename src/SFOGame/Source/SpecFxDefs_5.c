@@ -87,9 +87,9 @@ typedef struct LObj_f4 { int pad0; void* vt; } LObj_f4;
 extern void cLightBundle_dtor();
 extern void cSfxScheduler_Render();
 extern void cSfxScheduler_NextFrame();
-void * const D_004DBB20[8] = { (void*)0x0, (void*)0x0, (void*)cLightBundle_dtor, (void*)cSfxScheduler_NextFrame, (void*)cSfxScheduler_Render, (void*)0x0, (void*)0x0, (void*)0x0 };
-extern char g_LightMgr[];
-extern char D_004D9200[];
+void * const cLightBundle_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cLightBundle_dtor, (void*)cSfxScheduler_NextFrame, (void*)cSfxScheduler_Render, (void*)0x0, (void*)0x0, (void*)0x0 };
+extern char gLightMan[];
+extern char cPointLight_vtable[];
 extern void cSfxBundle_ctor(LFx_f4*);
 extern LObj_f4* cLightMan_AddLight(void*, int);
 extern V4_f4* tRGBA_ctor_tRGBR_float(V4_f4*, LDesc_f4*, float);
@@ -108,15 +108,15 @@ LFx_f4* cLightBundle_ctor(LFx_f4* self, LDesc_f4* d)
 {
     LObj_f4* o;
     cSfxBundle_ctor(self);
-    self->vt = ((char*)D_004DBB20);
-    o = cLightMan_AddLight(g_LightMgr, 4);
+    self->vt = ((char*)cLightBundle_vtable);
+    o = cLightMan_AddLight(gLightMan, 4);
     if (o) {
         float a, b;
         V4_f4 v;
         b = d->b;
         a = d->a;
         cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(o, 4, tRGBA_ctor_tRGBR_float(&v, d, 0.0f), d->dir, 3);
-        o->vt = D_004D9200;
+        o->vt = cPointLight_vtable;
         LightEffect_SetInner(o, a);
         LightEffect_SetOuter(o, b);
     }
@@ -140,8 +140,8 @@ typedef struct FxSlot232050 {
     int pad;
 } FxSlot232050;
 
-extern FxSlot232050 D_0055A890[384];
-extern int D_0055C090;
+extern FxSlot232050 cSfxScheduler_allocItems[384];
+extern int cSfxScheduler_numAllocItems;
 #if 0 /* merge_units */
 extern void* std_list_tItemPtr_push_back(void* list, FxSlot232050** value);
 #endif /* merge_units */
@@ -158,12 +158,12 @@ void cSfxScheduler_AddItem(void* list, void* owner, float x, float y) {
     int i;
 
     for (i = 0; i < 384; i++) {
-        if (D_0055A890[i].owner == 0) {
-            found = &D_0055A890[i];
+        if (cSfxScheduler_allocItems[i].owner == 0) {
+            found = &cSfxScheduler_allocItems[i];
             found->owner = owner;
             found->x = fx;
             found->y = fy;
-            D_0055C090++;
+            cSfxScheduler_numAllocItems++;
             break;
         }
     }
@@ -203,12 +203,12 @@ static inline void merge_flush_func_002320F0(void) {} /* merge_units */
 /* merge_units: begin func_00232120 */
 #pragma push /* merge_units */
 typedef struct FxEnt232120 { int x0; unsigned char x4; } FxEnt232120;
-extern FxEnt232120 SpecFxTable[];
+extern FxEnt232120 nSfxLoader_effects[];
 void SfxParticleEffect_int_cMatrixR(int id, void* matrix);
 
 static inline FxEnt232120* GetFx232120(int id) {
-    if (!SpecFxTable[id].x4) return 0;
-    if ((unsigned int)id < 41) return &SpecFxTable[id];
+    if (!nSfxLoader_effects[id].x4) return 0;
+    if ((unsigned int)id < 41) return &nSfxLoader_effects[id];
     return 0;
 }
 void SfxParticleEffect_eEffectName_cMatrixR(signed char id, void* matrix) {
@@ -362,9 +362,9 @@ typedef struct FxObj2324A0 {
 
 
 
-extern char D_004DBB00[];
-extern char D_004D9280[];
-extern char D_004DBE90[];
+extern char cParticleBundle_vtable[];
+extern char cSpecFx_vtable[];
+extern char cParticleFx_vtable[];
 extern signed char D_0048AD80;
 
 extern FxObj2324A0* cSpecFx_opNew(int size);
@@ -372,7 +372,7 @@ extern
 
 Fx2324A0* cParticleBundle_ctor(Fx2324A0* self, FxDesc2324A0* d) {
     cSfxBundle_ctor((LFx_f4*)self);
-    self->vt = D_004DBB00;
+    self->vt = cParticleBundle_vtable;
     if (d->id >= 0) {
         FxObj2324A0* o = cSpecFx_opNew(0x50);
         if (o != 0) {
@@ -380,10 +380,10 @@ Fx2324A0* cParticleBundle_ctor(Fx2324A0* self, FxDesc2324A0* d) {
             Mtx2324A0* dst;
             __int128 qa;
             __int128 qb;
-            o->vt = D_004D9280;
+            o->vt = cSpecFx_vtable;
             o->flag = D_0048AD80;
             o->active = 0;
-            o->vt = D_004DBE90;
+            o->vt = cParticleFx_vtable;
             o->id = d->id;
             o->count = 0;
             dst = &o->m;

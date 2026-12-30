@@ -1,8 +1,8 @@
 extern int D_005227E0[4];
 typedef struct NetRes { int size; int conn[4]; int p2p; } NetRes;
 extern NetRes D_00520340;
-extern unsigned char D_0048C4AC;
-extern int D_0048C4B0;
+extern unsigned char gbUDPEnabled;
+extern int gP2P;
 
 typedef struct Info {
     char pad[0x438];
@@ -62,11 +62,11 @@ int NetUpdateAll(unsigned char flag)
             }
         }
     }
-    if (D_0048C4AC == 1) {
+    if (gbUDPEnabled == 1) {
         if (flag)
-            r = rt_p2p_update(D_0048C4B0) ? 0x25 : 0;
+            r = rt_p2p_update(gP2P) ? 0x25 : 0;
         else
-            r = rt_p2p_tick(D_0048C4B0) ? 0x25 : 0;
+            r = rt_p2p_tick(gP2P) ? 0x25 : 0;
         if (r) {
             D_00520340.p2p = r;
             return r;

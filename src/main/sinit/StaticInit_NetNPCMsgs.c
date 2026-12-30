@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_0051F0A8;
+extern char *cNetNPCMsgs_m_Name;
 
 void StaticInit_NetNPCMsgs(void) {
-    D_0051F0A8 = "NET_NPCMSGS_REQUEST";
+    cNetNPCMsgs_m_Name = "NET_NPCMSGS_REQUEST";
 }

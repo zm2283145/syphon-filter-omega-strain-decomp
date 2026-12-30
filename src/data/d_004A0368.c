@@ -18,11 +18,11 @@ float D_004A03B8[2] = { 0.0f, 0.0f };
 
 float D_004A03C0[2] = { 0.75f, 0.0f };
 
-unsigned char D_004A03C8[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+unsigned char cHumanCollisionRoutine_kFloorAnchorName[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-unsigned char D_004A03D0[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+unsigned char cHumanCollisionRoutine_kLedgeAnchorName[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-unsigned char D_004A03D8[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+unsigned char cHumanCollisionRoutine_kLadderAnchorName[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
 float D_004A03E0[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
@@ -32,7 +32,7 @@ float D_004A0400[2] = { 0.0f, 0.0f };
 
 float D_004A0408[2] = { 0.0f, 0.0f };
 
-float D_004A0410[2] = { 0.0f, 0.0f };
+float cHumanCollisionRoutine_kFeetToLadderAnchorDist[2] = { 0.0f, 0.0f };
 
 float D_004A0418[2] = { 0.0f, 0.0f };
 
@@ -42,4 +42,4 @@ int D_004A0428[2] = { 0, 0 };
 
 float D_004A0430[2] = { 0.0f, 0.0f };
 
-float g_NegFltMax[2] = { -3.4028235e+38f, 0.0f };
+float cHumanCollisionRoutine_kWaterSurfaceZNotDetected[2] = { -3.4028235e+38f, 0.0f };

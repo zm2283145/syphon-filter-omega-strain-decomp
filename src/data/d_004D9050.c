@@ -20,7 +20,7 @@ extern void std_bad_exception_what();
 
 extern void *D_004980D8[6];
 
-void *D_004D9050[4] = {
+void *std_bad_exception_vtable[4] = {
 #if REGION_PAL || REGION_KOR
     &D_004980D8[4], 0, &std_bad_exception_dtor, &std_bad_exception_what,
 #else

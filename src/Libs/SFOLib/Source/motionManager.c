@@ -27,7 +27,7 @@ struct WHandle { WObj* obj; int serial; };
 struct WNode { char pad[0x10]; WHandle h; };
 struct WIt { WNode* n; WIt() {} };
 extern "C" {
-extern void* g_MotionManager;
+extern void* cMotionManager_mUpdateList;
 #if 0 /* merge_units */
 void Tree_Begin(WIt* out, void* tree);
 #endif /* merge_units */
@@ -69,17 +69,17 @@ extern "C" void cMotionManager_NextFrame(float dt)
     WIt end;
     {
         WIt tb;
-        Tree_Begin(&tb, g_MotionManager);
+        Tree_Begin(&tb, cMotionManager_mUpdateList);
         it = tb;
     }
     {
         WIt te;
-        Tree_End(&te, g_MotionManager);
+        Tree_End(&te, cMotionManager_mUpdateList);
         end = te;
     }
     for (; (it.n == end.n) ^ 1; std_red_black_tree_1_increment(&it))
         WStep(&it.n->h, dt);
-    World_ClearPending(g_MotionManager);
+    World_ClearPending(cMotionManager_mUpdateList);
 }
 #undef Tree_Begin /* merge_units */
 #undef Tree_End /* merge_units */
@@ -92,9 +92,9 @@ static inline void merge_flush_func_0040F3E0(void) {} /* merge_units */
 #include "loose04_types.h"
 
 #if 0 /* merge_units */
-extern Tree* g_MotionManager;
+extern Tree* cMotionManager_mUpdateList;
 #endif /* merge_units */
-#define g_MotionManager (*(Tree **)&g_MotionManager) /* merge_units */
+#define cMotionManager_mUpdateList (*(Tree **)&cMotionManager_mUpdateList) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -114,15 +114,15 @@ void Tree_Begin(Iter* out, Tree* t) {
     out->p = t->leftmost;
 }
 
-/* Clears the global tree g_MotionManager if it exists. */
+/* Clears the global tree cMotionManager_mUpdateList if it exists. */
 void cMotionManager_FlushUpdateList(void) {
-    Tree* t = g_MotionManager;
+    Tree* t = cMotionManager_mUpdateList;
 
     if (t != 0) {
         World_ClearPending(t);
     }
 }
-#undef g_MotionManager /* merge_units */
+#undef cMotionManager_mUpdateList /* merge_units */
 #undef World_ClearPending /* merge_units */
 static inline void merge_flush_func_0040F520(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -144,9 +144,9 @@ int cTimerDisable_ctor(char *);                          /* scope object ctor */
 #include "motionManager_types.h"
 MotionManager* MotionManager_Dtor(MotionManager*, short); /* MotionManager dtor */
 #if 0 /* merge_units */
-extern int g_MotionManager;                              /* MotionManager* */
+extern int cMotionManager_mUpdateList;                              /* MotionManager* */
 #endif /* merge_units */
-#define g_MotionManager (*(int*)&g_MotionManager) /* merge_units */
+#define cMotionManager_mUpdateList (*(int*)&cMotionManager_mUpdateList) /* merge_units */
 
 
 /* Destroy and free the motion manager. */
@@ -154,17 +154,17 @@ void cMotionManager_UnInitStatics(void) {
     int scope;
     int mgr;
 
-    mgr = g_MotionManager;
+    mgr = cMotionManager_mUpdateList;
     if (mgr != 0) {
         cTimerDisable_ctor((char *)&scope);
         MotionManager_Dtor((MotionManager *)mgr, -1);
         cMemMan_Deallocate(0, mgr, "motionManager.cc", 0x2B);
         cTimerDisable_dtor((char *)&scope, -1);
-        g_MotionManager = 0;
+        cMotionManager_mUpdateList = 0;
     }
 }
 #undef cMemMan_Deallocate /* merge_units */
-#undef g_MotionManager /* merge_units */
+#undef cMotionManager_mUpdateList /* merge_units */
 static inline void merge_flush_func_0040F570(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040F570 */
@@ -205,7 +205,7 @@ static inline void merge_flush_func_0040F5E0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040F650 */
 #pragma push /* merge_units */
-#define g_MotionManager (*(int*)&g_MotionManager) /* merge_units */
+#define cMotionManager_mUpdateList (*(int*)&cMotionManager_mUpdateList) /* merge_units */
 #pragma mpwc_relax on
 #if 0 /* merge_units */
 int Alloc_Lock(int);
@@ -230,7 +230,7 @@ void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line); /* me
 
 int MotionManager_Ctor(int, char *, char *);             /* MotionManager ctor (compare, allocator) */
 extern char D_004BEDD0;                             /* "motionManager.cc" */
-extern unsigned char g_ProfileLockEnabled;                    /* allocator locking enabled */
+extern unsigned char cTimerDisable_m_bEnable;                    /* allocator locking enabled */
 extern int g_ProfileLockDepth;                              /* allocation guard depth */
 
 /* Create the motion manager once (an inlined AllocGuard wraps the allocation). */
@@ -238,23 +238,23 @@ void cMotionManager_InitStatics(void) {
     struct { char pad20[4]; int alloc; int less[2]; } sl; /* empty functor/allocator temporaries */
     int mgr;
 
-    if (g_MotionManager == 0) {
-        if (g_ProfileLockEnabled != 0) {
+    if (cMotionManager_mUpdateList == 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         mgr = cMemMan_Allocate(0, sizeof(MotionManager), &D_004BEDD0, 0x20);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
         if (mgr != 0) {
             MotionManager_Ctor(mgr, (char *)sl.less, (char *)&sl.alloc);
         }
-        g_MotionManager = mgr;
+        cMotionManager_mUpdateList = mgr;
     }
 }
-#undef g_MotionManager /* merge_units */
+#undef cMotionManager_mUpdateList /* merge_units */
 #undef Alloc_Lock /* merge_units */
 #undef EnableIntc /* merge_units */
 #undef cMemMan_Allocate /* merge_units */

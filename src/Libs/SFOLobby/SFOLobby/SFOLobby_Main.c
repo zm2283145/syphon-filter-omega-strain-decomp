@@ -678,10 +678,10 @@ static inline void merge_flush_SFOLobby_UsesNumberedChannels(void) {} /* merge_u
 typedef struct Lobby_452A70 { char pad0[0x244]; char flag; char pad245[3]; int* table; } Lobby_452A70;
 typedef struct Msg_452A70 { char pad0[0x18]; int busy; char pad1C[0x44 - 0x1C]; int val; char name[0x8C - 0x48]; char kind; } Msg_452A70;
 #if 0 /* merge_units */
-extern Lobby_452A70* D_00585E60;
+extern Lobby_452A70* SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-extern char D_00585E60 []; /* merge_units */
-#define D_00585E60 (*(Lobby_452A70 **)&D_00585E60) /* merge_units */
+extern char SFOLobby_g_ThisLobby []; /* merge_units */
+#define SFOLobby_g_ThisLobby (*(Lobby_452A70 **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 extern int SFOLobby_IgnoreCallbacks(int a, int b, int c, Msg_452A70* s);
 #if 0 /* merge_units */
@@ -695,7 +695,7 @@ void SFOLobby_Callback_FindWorldByName(int a, int b, int c, Msg_452A70* s) { ext
     char buf[0x40];
     char* p;
     int n;
-    if (SFOLobby_IgnoreCallbacks(a, b, c, s) || !D_00585E60->table) return;
+    if (SFOLobby_IgnoreCallbacks(a, b, c, s) || !SFOLobby_g_ThisLobby->table) return;
     if (s->busy == 0) {
         Libc_Strcpy(buf, s->name);
         *strrchr(buf, ':') = 0;
@@ -703,15 +703,15 @@ void SFOLobby_Callback_FindWorldByName(int a, int b, int c, Msg_452A70* s) { ext
         if (p) {
             n = atoi(p + 1);
             if (n < D_00585F90) {
-                D_00585E60->table[n] = s->val;
+                SFOLobby_g_ThisLobby->table[n] = s->val;
             }
         }
     }
     if (s->kind == 1) {
-        D_00585E60->flag = 1;
+        SFOLobby_g_ThisLobby->flag = 1;
     }
 }
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 static inline void merge_flush_SFOLobby_Callback_FindWorldByName(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_Callback_FindWorldByName */
@@ -881,7 +881,7 @@ extern void SFOLobby_Callback_LobbyChat(void);
 extern void SFOLobby_Callback_BuddyConfirmationRequest(void);
 extern void SFOLobby_Callback_MediusErrorMessage(void);
 extern void SFOLobby_Callback_ReassignGameMediusWorldID(void);
-extern int D_00572538;
+extern int cThreadMgr_m_MillisecondTimer;
 extern double SoftFloat_IntToDouble(int);
 extern double SoftFloat_FloatToDouble(float);
 extern double SoftFloat_DoubleMultiply(double, double);
@@ -912,7 +912,7 @@ int SFOLobby_InitializeMediusBare(Net* s)
     }
     req.f4 = KM_GetSoftwareID();
     req.f8 = s->b23D6 ? 0 : &buf;
-    x = D_00572538;
+    x = cThreadMgr_m_MillisecondTimer;
     srand(SoftFloat_DoubleToInt(SoftFloat_DoubleSub(SoftFloat_IntToDouble(x), SoftFloat_DoubleMultiply(0.0625, SoftFloat_FloatToDouble((float)x)))));
     req.fC = Libc_Rand() % 1000 + 6000;
     req.f14 = SFOLobby_Callback_SystemMessage;
@@ -1116,7 +1116,7 @@ int MediusUpdate(void);
 int MediusUpdateUniverseInformation(void);
 int MediusUpdateBare(void);
 extern int D_00497928;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_005723B8;
 extern unsigned char D_00585FC0;
 }
@@ -1177,7 +1177,7 @@ extern "C" int SFOLobby_Poll(Conn4534A0* self, int start, int timeout, int flag)
     self->now = now;
     if (flag != 0) {
         ok = MediusUpdateUniverseInformation();
-    } else if (self->mode == 0xA && g_IsMultiplayer != 0) {
+    } else if (self->mode == 0xA && cDME_m_bIsMultiplayer != 0) {
         ok = MediusUpdateBare();
     } else {
         fallback = true;
@@ -1503,9 +1503,9 @@ int memcpy(char * , int, int);
 
 /* Existing preceding declaration is used. */
 #if 0 /* merge_units */
-extern char * D_00585E60;
+extern char * SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(char **)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(char **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 
 extern signed char D_00585E68;
@@ -1530,7 +1530,7 @@ void SFOLobby_Init(char * arg0, int arg1, int arg2, int arg3, char * arg4, char 
     F_(arg0, 0x2564, signed char) = 0;
     F_(arg0, 0x2660, int) = 0;
     SFOLobby_ParseConfigFile(arg0, arg3, arg4, 0);
-    D_00585E60 = arg0;
+    SFOLobby_g_ThisLobby = arg0;
     if (arg2 != 0) {
         memcpy(arg0 + 0x2488, arg2, 0xC4);
     }
@@ -1543,7 +1543,7 @@ void SFOLobby_Init(char * arg0, int arg1, int arg2, int arg3, char * arg4, char 
     }
     F_(arg0, 0x26A4, int) = 1;
 }
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 static inline void merge_flush_SFOLobby_Main_453C70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_Main_453C70 */
@@ -1578,9 +1578,9 @@ typedef struct Game {
     char pad2418[REGION_KSEL(REGION_SEL(0x26AC, 0x27AC), 0x27AC) - 0x2418];
 } Game;
 #if 0 /* merge_units */
-extern Game* D_00585E60;
+extern Game* SFOLobby_g_ThisLobby;
 #endif /* merge_units */
-#define D_00585E60 (*(Game **)&D_00585E60) /* merge_units */
+#define SFOLobby_g_ThisLobby (*(Game **)&SFOLobby_g_ThisLobby) /* merge_units */
 
 
 
@@ -1618,7 +1618,7 @@ Game* SFOLobby_ctor(Game* self)
     SFOLobbyList_ctor(&self->slots[10]);
     SFOLobbyList_ctor(&self->slots[11]);
     SFOLobbyList_ctor(&self->slots[12]);
-    D_00585E60 = self;
+    SFOLobby_g_ThisLobby = self;
     memset(self->state, 0, (char*)(self + 1) - self->state);
     self->unk2414 = 0;
     self->mode = 8;
@@ -1633,7 +1633,7 @@ Game* SFOLobby_ctor(Game* self)
     Libc_Strcpy(self->name, "MediusLobby");
     return self;
 }
-#undef D_00585E60 /* merge_units */
+#undef SFOLobby_g_ThisLobby /* merge_units */
 static inline void merge_flush_SFOLobby_Main_453E20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end SFOLobby_Main_453E20 */

@@ -23,10 +23,10 @@ struct L18B0 {
 
 extern "C" {
 extern char D_004DF700[];
-extern char D_004D9240[];
-extern char D_004D9280[];
+extern char cLightSrc_vtable[];
+extern char cSpecFx_vtable[];
 extern unsigned char g_LevelLightsDirty;
-extern LM18B0 g_LightMgr;
+extern LM18B0 gLightMan;
 #if 0 /* merge_units */
 void SyncDCache(LE18B0*, LE18B0*);
 #endif /* merge_units */
@@ -83,13 +83,13 @@ extern "C" L18B0* cSceneLight_dtor(L18B0* p, short flag)
     if (p) {
         p->vt = D_004DF700;
         if (p) {
-            p->vt = D_004D9240;
+            p->vt = cLightSrc_vtable;
             p->x8 = -1;
             ((VI18B0*)p)->Disable();
             g_LevelLightsDirty = 1;
-            if (p) p->vt = D_004D9280;
+            if (p) p->vt = cSpecFx_vtable;
         }
-        if (flag > 0) Remove18B0(&g_LightMgr, p);
+        if (flag > 0) Remove18B0(&gLightMan, p);
     }
     return p;
 }
@@ -797,7 +797,7 @@ struct Mgr {
     char pad58[8]; char slots[0x10];
 };
 extern "C" {
-extern char D_00543790[];
+extern char gShadowMan[];
 extern int D_00543794;
 #if 0 /* merge_units */
 unsigned char cLightSrc_GetType(Light_00372C50* l);
@@ -988,10 +988,10 @@ extern "C" void cLightMan_AquireShadowSources(Mgr* m, V_00372C50* pos)
             if (l->type == 2) {
                 /* directional light: pass the reversed direction */
                 V_00372C50 d = -l->dir;
-                cShadowMan_AddParallelSource(D_00543790, &d, s);
+                cShadowMan_AddParallelSource(gShadowMan, &d, s);
             } else {
                 float k = Intensity_00372C50(l, pos, 0);
-                cShadowMan_AddPointSource(D_00543790, &l->pos, k * s);
+                cShadowMan_AddPointSource(gShadowMan, &l->pos, k * s);
             }
             left--;
         }
@@ -1422,7 +1422,7 @@ struct L50 { char d[0x50]; };
 struct LEnt { char d[0x20]; };
 struct LMgr_00373670 { int pad0; L50* l50; L40* l40; LE0* lE0; int pad10; int n50; int n40; int nE0; char pad20[0x4C - 0x20]; int count; char pad50[0x10]; LEnt ents[1]; };
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
@@ -1441,8 +1441,8 @@ void cLightMan_TestVisibleLight(LMgr_00373940* self, Light_00373940* l, M* m, V_
 
 void cLightMan_BuildVisibleLightSubset(LMgr_00373670* self);
 }
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
-static inline Cam* CurCam() { return (Cam*)(g_Video + D_00538C60 * 0x110 + 0x1F0); }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
+static inline Cam* CurCam() { return (Cam*)(gXLib + D_00538C60 * 0x110 + 0x1F0); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
 extern "C" void cLightMan_BuildVisibleLightSubset(LMgr_00373670* self)
@@ -1539,9 +1539,9 @@ extern "C" void cLightMan_TestVisibleLight(LMgr_00373940* self, Light_00373940* 
         ok = true;
     } else {
         V_00373940 q = Xform3(l->pos, m); V_00373940 e; V_00373940 d;
-        XLib_UpdateCompMat(g_Video);
+        XLib_UpdateCompMat(gXLib);
         M* view = &D_005390F0;
-        ok = (XLib_GetOutCode(g_Video, view, &q) & ~0x40) == 0;
+        ok = (XLib_GetOutCode(gXLib, view, &q) & ~0x40) == 0;
         if (ok) {
             code = 3;
         } else {
@@ -1990,7 +1990,7 @@ static inline void merge_flush_func_00374740(void) {} /* merge_units */
 #pragma cplusplus on
 #pragma always_inline on
 #pragma inline_depth(8)
-/* cLightMan_ctor: the LightMgr constructor (g_LightMgr, StaticInit_lights.c): bounds set to the
+/* cLightMan_ctor: the LightMgr constructor (gLightMan, StaticInit_lights.c): bounds set to the
  * inverted extreme box, the scratchpad light table at 0x70000000, everything else cleared,
  * then the per-frame Reset. Returns the object as a constructor does (retail's move v0,a0). */
 

@@ -148,7 +148,7 @@ typedef struct ScfNow { unsigned int ms; int pad[3]; } ScfNow;
 /* retail defines rt_time_platform_update_date_time earlier in the same unit; declaring it pure reproduces that delay-slot fill */
 extern int rt_time_platform_update_date_time(void) __attribute__((pure));
 extern int sprintf(char *s, const char *fmt, ...);
-extern unsigned char D_00491309;
+extern unsigned char gbTimeDateSet;
 #if 0 /* merge_units */
 extern ScfClock_00306870 D_00529840;
 #endif /* merge_units */
@@ -161,9 +161,9 @@ int rt_time_platform_get_time_string(char *out)
     ScfClock_00306870 c;
     ScfNow now;
     if (out == 0) return 2;
-    if (D_00491309 == 0) {
+    if (gbTimeDateSet == 0) {
         if (rt_time_platform_update_date_time() != 0) return 1;
-        D_00491309 = 1;
+        gbTimeDateSet = 1;
     }
     c = D_00529840;
     if (rt_time_get_msecs(&now) != 0) return 1;
@@ -194,9 +194,9 @@ int rt_time_platform_get_date_time(ScfClock_003069E0 *out)
     ScfClock_003069E0 c;
     ScfNow now;
     if (out == 0) return 2;
-    if (D_00491309 == 0) {
+    if (gbTimeDateSet == 0) {
         if (rt_time_platform_update_date_time() != 0) return 1;
-        D_00491309 = 1;
+        gbTimeDateSet = 1;
     }
     c = D_00529840;
     if (rt_time_get_msecs(&now) != 0) return 1;

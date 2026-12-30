@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497D08[];
-extern char D_00497D0C[];
+extern char AccountLogoutCallbackFunctionPtr[];
+extern char AccountRegistrationCallbackFunctionPtr[];
 
 int MediusUniqueCallbackAccountLogoutResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D08;
+    v0 = *(int*)(char*)AccountLogoutCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CA44;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackAccountRegistrationResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D0C;
+    v0 = *(int*)(char*)AccountRegistrationCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CA7C;
     v0 = ((int (*)(void))v0)();

@@ -45,11 +45,11 @@ typedef struct Msg_12FA60 {
     char pad25[3];
     int f28;
 } Msg_12FA60;
-extern "C" char D_004F5398[];
+extern "C" char nMSGGAME_cEndLevelMsg_mName[];
 extern "C" char D_004DADB0[];
-extern "C" char g_Game[];
-extern "C" unsigned char g_IsMultiplayer;
-extern "C" unsigned char D_005721C0;
+extern "C" char gGameSystem[];
+extern "C" unsigned char cDME_m_bIsMultiplayer;
+extern "C" unsigned char cDME_m_bIsHost;
 extern "C" void cMessage_ctor_cMessageNameR(void* m, void* type);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(Msg_12FA60* m, void* target, int c);
 extern "C" void* cMessage_dtor(void* m, short f);
@@ -72,7 +72,7 @@ extern "C" void cGameSystem_Restart(char* self, signed char arg1)
     } else if (mode == 0) {
         self[REGION_KSEL(REGION_SEL(0x1C4, 0x1cc), 0x1cc)] = 0;
         self[REGION_KSEL(REGION_SEL(0x1C5, 0x1cd), 0x1cd)] = 0;
-        if (g_IsMultiplayer) self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 1;
+        if (cDME_m_bIsMultiplayer) self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 1;
         else self[REGION_KSEL(REGION_SEL(0x1C6, 0x1ce), 0x1ce)] = 0;
         self[REGION_KSEL(REGION_SEL(0x1C7, 0x1cf), 0x1cf)] = 0;
         end = true;
@@ -84,12 +84,12 @@ extern "C" void cGameSystem_Restart(char* self, signed char arg1)
     }
     cAgentData_EndLevel(cGameSystem_GetAgentData(self, -1), end);
     p = &m;
-    cMessage_ctor_cMessageNameR(p, D_004F5398);
+    cMessage_ctor_cMessageNameR(p, nMSGGAME_cEndLevelMsg_mName);
     m.vt = D_004DADB0;
     m.id = arg1;
     p->f28 = mode == 2;
-    if (!(g_IsMultiplayer ? D_005721C0 : 1)) m.kind = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+    if (!(cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) m.kind = 1;
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
     m.vt = D_004DADB0;
     cMessage_dtor(&m, 0);
 }
@@ -235,7 +235,7 @@ extern char D_0049A890 []; /* merge_units */
 #define D_0049A890 (*(char*)&D_0049A890) /* merge_units */
 
 
-extern char D_004F2CC0[];
+extern char cGameSound_mSystemName[];
 extern int D_004EA048;
 }
 class Q_12FD60 {
@@ -273,7 +273,7 @@ extern "C" void cGameSystem_UpdateMovie(S_12FD60* self)
             }
             self->b0 = 0;
             cMemMan_ReleaseBin(1);
-            cGameSound_SetMasterVolume(cSystemContainer_GetSystem(self, D_004F2CC0), 2, D_004EA048);
+            cGameSound_SetMasterVolume(cSystemContainer_GetSystem(self, cGameSound_mSystemName), 2, D_004EA048);
         }
     }
     if (!self->b0) {
@@ -590,7 +590,7 @@ extern char D_0049A890;
 #define D_0049A890 (*(char*)&D_0049A890) /* merge_units */
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 typedef struct PS0_001303F0 { char p0[REGION_KSEL(REGION_SEL(172, 0xb4), 0xb4)]; int fAC; } PS0_001303F0;
 #pragma push
@@ -723,7 +723,7 @@ extern void* cFileMan_dtor(void*, short);
 extern "C" void GameFlow_StartMovie(O130* o, void* name, unsigned char flag) {
     int svc;
     if (!o->b61) return;
-    svc = cSystemContainer_GetSystem(o, D_004F2CC0);
+    svc = cSystemContainer_GetSystem(o, cGameSound_mSystemName);
     D_004EA048 = cGameSound_GetMasterVolume(svc, 2);
     cGameSound_SetMasterVolume(svc, 2, 0x400);
     if (!o->fb0) {
@@ -819,9 +819,9 @@ static inline void merge_flush_func_00130520(void) {} /* merge_units */
 #pragma cplusplus on
 extern "C" {
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
 
 int String_CompareNoCase(const char* a, const char* b); 
@@ -844,7 +844,7 @@ extern "C" int confunc_RELOADSYS(int n, char** args, char* out)
 {
     if (n == 1) {
         if (!String_CompareNoCase("INTERFACE", args[0])) {
-            cGameSystem_LoadHud(g_Game);
+            cGameSystem_LoadHud(gGameSystem);
             return 1;
         }
         Libc_Strcpy(out, "Cannot reload that system.");
@@ -853,7 +853,7 @@ extern "C" int confunc_RELOADSYS(int n, char** args, char* out)
     Libc_Strcpy(out, "Name your system.");
     return 0;
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef cGameSystem_LoadHud /* merge_units */
 #undef Libc_Strcpy /* merge_units */
 static inline void merge_flush_func_00130770(void) {} /* merge_units */
@@ -911,7 +911,7 @@ static inline void merge_flush_func_001307F0(void) {} /* merge_units */
 
 /* merge_units: begin func_00130950 */
 #pragma push /* merge_units */
-extern char D_0053BB70[];
+extern char gSkeletonDataBank[];
 extern char D_0049AA00[]; /* format string */
 extern void cSkeletonDataBank_Clear(void* obj);
 #if 0 /* merge_units */
@@ -929,7 +929,7 @@ extern void cHogList_Close(void* str, const char* text);
 /* Formats D_0049AA00 with "GAMEDATA" into a buffer and assigns it to the string at self+0x3C. */
 void cGameSystem_DestroySkeletons(char* self) { extern void sprintf(char* buf, const char* fmt, const char* arg); extern void cHogList_Close(void* str, const char* text); /* merge_units */
     char buf[128];
-    cSkeletonDataBank_Clear(D_0053BB70);
+    cSkeletonDataBank_Clear(gSkeletonDataBank);
     sprintf(buf, D_0049AA00, "GAMEDATA");
     cHogList_Close(self + REGION_KSEL(REGION_SEL(0x3C, 0x40), 0x40), buf);
 }
@@ -1162,12 +1162,12 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) { extern int
     int temp_s3;
 
     temp_s3 = strlen(arg2) + 1;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s3_2 = (char *)(cMemMan_Allocate(0, temp_s3, &D_0049A890, REGION_KSEL(REGION_SEL(0x92C, 0x936), 0x94d)));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     var_s4 = NULL;
@@ -1175,23 +1175,23 @@ void cGameSystem_AddVUMGOBJ(int arg0, int arg1, int arg2, int arg3) { extern int
     Libc_Strcpy(temp_s3_2, arg2);
     if (arg3 != 0) {
         temp_s4 = strlen(arg3) + 1;
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         var_s4 = (char *)(cMemMan_Allocate(0, temp_s4, &D_0049A890, REGION_KSEL(REGION_SEL(0x933, 0x93d), 0x954)));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
         Libc_Strcpy(var_s4, arg3);
     }
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s2 = (char *)(cMemMan_Allocate(0, 0xC, &D_0049A890, REGION_KSEL(REGION_SEL(0x937, 0x941), 0x958)));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     sp6C = temp_s2;
@@ -1335,10 +1335,10 @@ struct AlEq_r { char c; };
 struct AlPred_r { AlEq_r op; AlObj_r** ref; AlPred_r(const AlEq_r& e, AlObj_r** r) : op(e), ref(r) {} };
 extern "C" {
 #if 0 /* merge_units */
-extern AlObj_r* D_00583878;
+extern AlObj_r* cCAMERA_GOBJ_smActiveCamera;
 #endif /* merge_units */
-extern char D_00583878 []; /* merge_units */
-#define D_00583878 (*(AlObj_r **)&D_00583878) /* merge_units */
+extern char cCAMERA_GOBJ_smActiveCamera []; /* merge_units */
+#define cCAMERA_GOBJ_smActiveCamera (*(AlObj_r **)&cCAMERA_GOBJ_smActiveCamera) /* merge_units */
 
 
 extern int D_0058387C;
@@ -1349,7 +1349,7 @@ static inline void AlSetCurrent_r(AlObj_r* o)
 {
     int def[1];
     int* p;
-    D_00583878 = o;
+    cCAMERA_GOBJ_smActiveCamera = o;
     if (o) {
         p = &o->id;
     } else {
@@ -1376,7 +1376,7 @@ void cGameSystem_RemoveCamera(AlList_r* l, AlObj_r* o)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00583878 /* merge_units */
+#undef cCAMERA_GOBJ_smActiveCamera /* merge_units */
 static inline void merge_flush_func_001310F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001310F0 */
@@ -1400,9 +1400,9 @@ typedef struct AlNode_f3 { struct AlNode_f3* next; struct AlNode_f3* prev; AlObj
 typedef struct AlList_f3 { char pad[REGION_KSEL(REGION_SEL(0xC4, 0xcc), 0xcc)]; int list; int padC8; AlNode_f3* head; } AlList_f3;
 extern "C" {
 #if 0 /* merge_units */
-extern AlObj_f3* D_00583878;
+extern AlObj_f3* cCAMERA_GOBJ_smActiveCamera;
 #endif /* merge_units */
-#define D_00583878 (*(AlObj_f3 **)&D_00583878) /* merge_units */
+#define cCAMERA_GOBJ_smActiveCamera (*(AlObj_f3 **)&cCAMERA_GOBJ_smActiveCamera) /* merge_units */
 
 
 
@@ -1416,7 +1416,7 @@ static inline void AlSetCurrent_f3(AlObj_f3* o)
 {
     int def[1];
     int* p;
-    D_00583878 = o;
+    cCAMERA_GOBJ_smActiveCamera = o;
     if (o) {
         p = &o->id;
     } else {
@@ -1449,7 +1449,7 @@ AlObj_f3* cGameSystem_PopCamera(AlList_f3* l)
     return obj;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00583878 /* merge_units */
+#undef cCAMERA_GOBJ_smActiveCamera /* merge_units */
 static inline void merge_flush_func_00131240(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00131240 */
@@ -1470,9 +1470,9 @@ struct C_1320 { int pad0; int pad4; Obj_1320* cur; };
 struct S_1320 { char pad[REGION_KSEL(REGION_SEL(0xC4, 0xcc), 0xcc)]; int list; int pad8; C_1320* ctl; };
 extern "C" {
 #if 0 /* merge_units */
-extern Obj_1320* D_00583878;
+extern Obj_1320* cCAMERA_GOBJ_smActiveCamera;
 #endif /* merge_units */
-#define D_00583878 (*(Obj_1320 **)&D_00583878) /* merge_units */
+#define cCAMERA_GOBJ_smActiveCamera (*(Obj_1320 **)&cCAMERA_GOBJ_smActiveCamera) /* merge_units */
 
 
 
@@ -1491,7 +1491,7 @@ extern "C" void cGameSystem_PushCamera(S_1320* self, Obj_1320* o)
             c->Detach(1);
     }
     o->Attach(1);
-    D_00583878 = o;
+    cCAMERA_GOBJ_smActiveCamera = o;
     if (o)
         p = &o->id;
     else {
@@ -1502,7 +1502,7 @@ extern "C" void cGameSystem_PushCamera(S_1320* self, Obj_1320* o)
     std_list_cCAMERA_GOBJPtr_push_front((LinkList*)&self->list, &o);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00583878 /* merge_units */
+#undef cCAMERA_GOBJ_smActiveCamera /* merge_units */
 static inline void merge_flush_func_00131320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00131320 */
@@ -1564,16 +1564,16 @@ typedef struct Cfg_1470 { char pad[5]; unsigned char v; } Cfg_1470;
 typedef struct S_1470 { char pad[REGION_KSEL(REGION_SEL(0x67, 0x6b), 0x6b)]; unsigned char on; char pad68[0x1DC - 0x68 + REGION_KSEL(REGION_SEL(0, 4), 4)]; Cfg_1470* cfg; } S_1470;
 typedef struct G_1470 { char pad[0xC]; unsigned char flag; } G_1470;
 #if 0 /* merge_units */
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 extern G_1470* g_Fader;
 void nRumbleManager_StopAll(void);
 void nRumbleManager_SetEnabled(unsigned char v);
 void cGameSystem_PauseGame(S_1470* self, unsigned char on)
 {
-    if (!g_IsMultiplayer)
+    if (!cDME_m_bIsMultiplayer)
         self->on = on;
     if (self->on) {
         nRumbleManager_StopAll();
@@ -1585,7 +1585,7 @@ void cGameSystem_PauseGame(S_1470* self, unsigned char on)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_00131470(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00131470 */
@@ -1693,8 +1693,8 @@ struct G { char pad[REGION_KSEL(REGION_SEL(0xD4, 0xdc), 0xdc)]; Cam* weaponCam; 
 
 extern "C" {
 extern signed char g_HeadNodeCode;
-extern float D_00489BD8, D_00489BC8, D_00489BD0;
-extern char g_LosRequestMsgClass[], D_004D9180[], g_Game[], g_LosCheckService[];
+extern float WpnCamAngz, WpnCamDist, D_00489BD0;
+extern char cLosRequestMessage_mName[], cLosRequestMessage_vtable[], gGameSystem[], cLosManager_cCollisionModelList_Game_mSystemName[];
 #if 0 /* merge_units */
 void* cSKM_GOBJ_GetSkeleton_void(H*);
 #endif /* merge_units */
@@ -1807,8 +1807,8 @@ struct LosMsg : MsgB {
     LosMsg(LosRes* r, const V& f, V d, void* o, int mask)
     {
         LosMsg* m = this;
-        cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-        m->vtable = D_004D9180;
+        cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+        m->vtable = cLosRequestMessage_vtable;
         m->x24 = 0;
         m->x28 = 0;
         m->res = r;
@@ -1821,7 +1821,7 @@ struct LosMsg : MsgB {
         m->from.w = 1.0f;
         m->dir.w = 0.0f;
     }
-    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = D_004D9180; }
+    __declspec(weak) __declspec(MSG_DTOR) ~LosMsg() { vtable = cLosRequestMessage_vtable; }
 };
 
 static inline void SetAxisAngle(M* m, V axis, float a) { cMatrix_SetWithAxisAngle(m, cVector_X_void(&axis), cVector_Y_void(&axis), cVector_Z_void(&axis), a); }
@@ -1853,23 +1853,23 @@ extern "C" void cGameSystem_PushWeaponCam(G* self, H* nearHuman, H* farHuman)
     float camHeight;
     if (farHuman) {
         V farpos = farHuman->GetPos();
-        float angB = Deg(D_00489BD8);
+        float angB = Deg(WpnCamAngz);
         float lenB = (farpos - nearHeadPos).GetLength();
-        float lenA = D_00489BC8;
+        float lenA = WpnCamDist;
         float numer = lenA * Libc_Sinf(angB);
         float angA = Libc_Asinf(numer / lenB);
         float angC = PiMinus(angA + angB);
         E result;
         GetTargetAngle_cHumanP_cGOBJP_cEulerAngleTP(nearHuman, farHuman, &result);
         camAngz = result.z + angC;
-        camHeight = D_00489BC8 * (nearHuman->GetPos().z - farpos.z) / lenB;
+        camHeight = WpnCamDist * (nearHuman->GetPos().z - farpos.z) / lenB;
     } else {
-        camAngz = Deg(D_00489BD8);
+        camAngz = Deg(WpnCamAngz);
         camHeight = D_00489BD0;
     }
     M mat = nearHuman->GetMtx();
     mat.r3 = nearHeadPos;
-    V off(0.0f, D_00489BC8, camHeight, 1.0f);
+    V off(0.0f, WpnCamDist, camHeight, 1.0f);
     M rotMat;
     SetAxisAngle(&rotMat, V(0.0f, 0.0f, 1.0f, 1.0f, 0), camAngz);
     Apply(&off, &rotMat, &off);
@@ -1877,7 +1877,7 @@ extern "C" void cGameSystem_PushWeaponCam(G* self, H* nearHuman, H* farHuman)
     V dir = nearHeadPos - off;
     LosRes result;
     LosMsg msg(&result, nearHeadPos, -dir, nearHuman, 4);
-    ((Svc*)cSystemContainer_GetSystem(g_Game, g_LosCheckService))->Post(&msg);
+    ((Svc*)cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName))->Post(&msg);
     if (result.hit) {
         off = (result.pt * 8.0f + nearHeadPos) / 9.0f;
     }
@@ -1906,7 +1906,7 @@ static inline void merge_flush_func_00131540(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cLosRequestMessage_dtor, D_004D9180, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cLosRequestMessage_dtor, cLosRequestMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_00131B10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00131B10 */
@@ -3029,7 +3029,7 @@ extern char D_0049A890[];
 #endif /* merge_units */
 #define D_0049A890 (*(char (*)[])&D_0049A890) /* merge_units */
 
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 }
 
 struct World132A40 {
@@ -3046,7 +3046,7 @@ extern "C" void cGameSystem_DestroyPlayerCameraAndScene(World132A40* w)
 {
     void* p;
     Erase_c(&w->list, &w->c0);
-    cTargetManager_RemoveGobj(g_TargetVisMgr, w->c0);
+    cTargetManager_RemoveGobj(gTargetManager, w->c0);
     nGobjManager_RemoveGOBJ(w->c0);
     nGobjManager_RemoveGOBJ(w->d4);
     if (w->c0) {
@@ -3152,7 +3152,7 @@ extern "C" void cGameSystem_CreatePlayerCameraAndScene(World132BC0* w)
     }
     w->c0 = o;
     nGobjManager_AddGOBJ(w->c0);
-    cTargetManager_AddGobj(g_TargetVisMgr, w->c0);
+    cTargetManager_AddGobj(gTargetManager, w->c0);
     cGameSystem_PushCamera(w, w->c0);
     {
         AllocGuard g;
@@ -3238,15 +3238,15 @@ struct World {
 };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int g_DrawMode;
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
-extern int D_00543790;
+extern int gShadowMan;
 extern int D_00543794;
 extern long D_005392D8;
-extern long D_004BC1B0;
+extern long XLib_alphaBlendModes;
 void* cGOBJ_GetXform_void(void* o);
 #if 0 /* merge_units */
 Mq cXform_GetInverseMatrix(void* xf);
@@ -3273,8 +3273,8 @@ int cTexMan_UseMrYuckTexture(void* self);
 void cGameSystem_Render(World* self);
 }
 
-#define RS ((Rs*)g_Video)
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
+#define RS ((Rs*)gXLib)
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
 
 static inline void QR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void SetTop(const Mq& m) { const Mq* xx = &m; QR(&RS->mtx[D_00538C64], (void*)&m); }
@@ -3322,8 +3322,8 @@ void cGameSystem_Render(World* self)
         else mode |= 0x80;
     }
     g_DrawMode = mode;
-    D_005392D8 = D_004BC1B0;
-    D_00543790 = 2;
+    D_005392D8 = XLib_alphaBlendModes;
+    gShadowMan = 2;
     D_00543794 = 4;
     {
         ViewColor c(SLOT(*(volatile int*)&D_00538C60)->col, 0);

@@ -6,8 +6,8 @@ typedef struct NcConn {
     unsigned short id; short pad2; unsigned int kind; char pad8[0x70]; NcSock *sock[2];
 } NcConn;
 extern unsigned char D_004908EC;
-extern unsigned short D_004908F0;
-extern NcConn **D_004908F4;
+extern unsigned short gnConnectionArraySize;
+extern NcConn **gapConnections;
 extern void *memcpy(void *, const void *, unsigned int);
 extern int rt_memory_allocate_init_zero(void *, int);
 extern void rt_memory_free(void *);
@@ -28,26 +28,26 @@ int rt_msg_client_create_new_connection_index(unsigned short *out, unsigned int 
     if (kind >= 2) return 2;
     if (!rx) return 2;
     if (!tx) return 2;
-    if (D_004908F0 != 0) {
-        for (i = 0; i < D_004908F0; i++)
-            if (D_004908F4[i] == 0) break;
+    if (gnConnectionArraySize != 0) {
+        for (i = 0; i < gnConnectionArraySize; i++)
+            if (gapConnections[i] == 0) break;
     } else i = 0;
-    if (i == D_004908F0) {
-        n = D_004908F0 + 10;
+    if (i == gnConnectionArraySize) {
+        n = gnConnectionArraySize + 10;
         tab = 0;
         if (rt_memory_allocate_init_zero(&tab, n * 4)) return 8;
-        if (D_004908F4) {
-            memcpy(tab, D_004908F4, D_004908F0 * 4);
-            rt_memory_free(&D_004908F4);
+        if (gapConnections) {
+            memcpy(tab, gapConnections, gnConnectionArraySize * 4);
+            rt_memory_free(&gapConnections);
         }
-        D_004908F0 = n;
-        D_004908F4 = tab;
+        gnConnectionArraySize = n;
+        gapConnections = tab;
     }
     if (rt_memory_allocate_init_zero(&tab, 0x98)) return 8;
-    D_004908F4[i] = (NcConn *)tab;
-    D_004908F4[i]->id = i;
-    D_004908F4[i]->kind = kind;
-    if ((r = rt_msg_client_change_state(D_004908F4[i], 0)) != 0) return r;
+    gapConnections[i] = (NcConn *)tab;
+    gapConnections[i]->id = i;
+    gapConnections[i]->kind = kind;
+    if ((r = rt_msg_client_change_state(gapConnections[i], 0)) != 0) return r;
     if (kind == 1) {
         rx >>= 1;
         tx >>= 1;
@@ -65,7 +65,7 @@ int rt_msg_client_create_new_connection_index(unsigned short *out, unsigned int 
         s->size50 = rx;
         if (rt_circ_buf_create(s->q50, tx, 0)) return 0x15;
         s->size4C = tx;
-        D_004908F4[i]->sock[0] = s;
+        gapConnections[i]->sock[0] = s;
     }
     if (kind == 1) {
         s = 0;
@@ -78,11 +78,11 @@ int rt_msg_client_create_new_connection_index(unsigned short *out, unsigned int 
         s->size50 = rx;
         if (rt_circ_buf_create(s->q50, tx, 0)) return 0x15;
         s->size4C = tx;
-        D_004908F4[i]->sock[1] = s;
+        gapConnections[i]->sock[1] = s;
     }
     if ((r = rt_msg_client_set_scratch_buf_min_size(rx)) != 0) return r;
     if ((r = rt_msg_client_set_scratch_buf_min_size(tx)) != 0) return r;
-    if ((r = rt_msg_client_change_state(D_004908F4[i], 1)) != 0) return r;
+    if ((r = rt_msg_client_change_state(gapConnections[i], 1)) != 0) return r;
     *out = i;
     return 0;
 }

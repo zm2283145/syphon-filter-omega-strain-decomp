@@ -49,7 +49,7 @@ void std_red_black_tree_1_balance_insert(N* x, N* root); /* merge_units */
 extern "C" TONode* std_tree_pair_cString_value_compare_insert_node_at_nodeP_bool_bool_pairR(TOTree* tree, TONode* parent, int left, int first, const Val_1C4F20* src)
 {
     if (tree->count > 0xFFFFFFFFU - 1) {
-        Libc_Fprintf(D_00489738->stream, "tree::insert length error\n");
+        Libc_Fprintf(_impure_ptr->stream, "tree::insert length error\n");
         Libc_Abort();
     }
     TONode* node = (TONode*)TStr_Alloc(0x1C, "allocator.hh", 0x5C);
@@ -442,7 +442,7 @@ extern char D_0049AF50[];
 extern char D_0049AF70[];
 extern char D_0049AF90[];
 extern char D_0049AFF8[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern signed char g_GameState;
 extern signed char g_PrevGameState;
 extern StrObj D_004FFBA4;
@@ -452,10 +452,10 @@ extern signed char D_004FFBB4;
 extern signed char D_004FFBB5;
 extern int D_004FFC04;
 extern char g_LevelDirName[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern signed char D_005723C0;
-extern char D_005724A0[];
-extern unsigned char D_005724B0;
+extern char cDME_m_ListOfGames[];
+extern unsigned char cDME_m_CurrState;
 
 extern void mwInit(void);
 extern char *strrchr(const char *, int);
@@ -577,7 +577,7 @@ int Game_ParseCommandLine(int argc, char **argv)
                     D_00494170 = 0;
                     Game_SetState(14);
                     host = 1;
-                    g_IsMultiplayer = 1;
+                    cDME_m_bIsMultiplayer = 1;
                     run = 0;
                     named = host;
                     break;
@@ -589,12 +589,12 @@ int Game_ParseCommandLine(int argc, char **argv)
                         pv = t;
                         strncpy(t, val, 0x10);
                         D_005723C0 = 1;
-                        cArray_tServerPtr_PushBackActual((PtrVec *)D_005724A0, &pv);
+                        cArray_tServerPtr_PushBackActual((PtrVec *)cDME_m_ListOfGames, &pv);
                         Game_SetState(14);
                         strncpy(name, val, 0x10);
                         named = 1;
                     }
-                    g_IsMultiplayer = 1;
+                    cDME_m_bIsMultiplayer = 1;
                     host = 1;
                     run = 0;
                     break;
@@ -602,7 +602,7 @@ int Game_ParseCommandLine(int argc, char **argv)
                     D_00494190 = 0;
                     break;
                 case 'p':
-                    cGameSystem_SetPlayerFilename(g_Game, val);
+                    cGameSystem_SetPlayerFilename(gGameSystem, val);
                     break;
                 case 'x':
                     Game_SetState(1);
@@ -624,12 +624,12 @@ int Game_ParseCommandLine(int argc, char **argv)
     if (skip) {
         App_BindIopRpc(GetMachine());
     } else {
-        if (g_IsMultiplayer && host) {
+        if (cDME_m_bIsMultiplayer && host) {
             App_BindIopRpc(GetMachine());
             cMachine_InitDME();
             if (named) {
                 Net_RetryConnect(name);
-                while (D_005724B0 == 5) DME_Update();
+                while (cDME_m_CurrState == 5) DME_Update();
             }
         }
         while (cMachine_NextFrame(GetMachine())) {

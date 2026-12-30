@@ -13,23 +13,23 @@
 
 #include "types.h"
 
-int D_0048C480 = 0;
-int D_0048C484 = 0;
+int gpfHostChangeCallback = 0;
+int gpHostChangeCallbackData = 0;
 
 int NetSetPeerToPeerHostChangeCallback(int a0, int a1) {
-    *(int*)((char*)&D_0048C480) = a0;
-    *(int*)((char*)&D_0048C484) = a1;
+    *(int*)((char*)&gpfHostChangeCallback) = a0;
+    *(int*)((char*)&gpHostChangeCallbackData) = a1;
     return 0;
 }
 /* merge_units: end medius_2DD268 */
 
 /* merge_units: begin medius_2DD280 */
-extern unsigned int D_0048C450;
+extern unsigned int JoinConnectionIndex;
 extern int NetGetConnInfo(unsigned int, void **);
 int NetGetMyWorldID(void)
 {
     void *p;
-    unsigned int slot = D_0048C450;
+    unsigned int slot = JoinConnectionIndex;
     if (slot < 4) {
         p = 0;
         if (NetGetConnInfo(slot, &p) == 0 && p != 0) return *(int *)((char *)p + 0x43C);
@@ -41,11 +41,11 @@ int NetGetMyWorldID(void)
 /* merge_units: begin medius_2DD2D8 */
 /* Library code: matches with EE-GCC 2.95 -O2 (check.py --gcc). */
 
-extern int D_0058806C;
+extern int CurrentNetTime;
 
 /* Stores the given value into a global setting. */
 void NetResetTime(int value)
 {
-    D_0058806C = value;
+    CurrentNetTime = value;
 }
 /* merge_units: end medius_2DD2D8 */

@@ -67,7 +67,7 @@ extern void cVUM_GOBJ_ScriptHandleMessage();
 extern void cVUM_GOBJ_getSOBJClassId();
 extern void cGOBJ_GetMovementState_140E90();
 
-void *D_004D9BE0[68] = {
+void *cTerrain_vtable[68] = {
     0, 0, &cTerrain_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

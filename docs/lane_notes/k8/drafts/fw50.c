@@ -134,22 +134,22 @@ typedef struct Ev { void* vt; char pad[0x40 - 4]; } Ev;
 typedef struct Ev2 { void* vt; char pad[0x30 - 4]; } Ev2;
 
 extern "C" {
-extern void* g_Game;
-extern int D_004EE5C0;
+extern void* gGameSystem;
+extern int cAISoundSystem_name;
 extern void* g_WeaponDatabase;
-extern int D_004D92A0;
+extern int nMSGGAME_cAISoundSystemMessage_vtable;
 extern int D_004DAE30;
-extern int D_004E0840;
+extern int nMSGLIB_cCharActionMsg_vtable;
 extern int D_004D91E0;
-extern int g_ActorActionMsgClass;
+extern int nMSGLIB_cCharActionMsg_mName;
 extern int g_OutOfAmmoMsgClass;
 extern int D_0049B1D0;
 extern float D_00489C28;
 extern float D_00489C30;
 extern float D_00489C50;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 extern WDef* cWeaponDB_GetEntry(void*, int);
 extern int cAirTaser_Shoot_cGOBJP_bool_int(void*, VObj*, unsigned char, int);
@@ -259,12 +259,12 @@ static inline void LaunchAt(void* proj, VObj* tgt) {
 static inline void SendReload(Wpn* self) {
     Ev2 ev;
     Ev2* p = &ev;
-    cMessage_ctor_cMessageNameR(p, &g_ActorActionMsgClass);
-    p->vt = &D_004E0840;
+    cMessage_ctor_cMessageNameR(p, &nMSGLIB_cCharActionMsg_mName);
+    p->vt = &nMSGLIB_cCharActionMsg_vtable;
     *(int*)(p->pad + 0x20) = 0x3C;
     *(unsigned char*)(p->pad + 0x24) = 0;
     QueueMessage_cMessageR_cSystemP_int(p, self->actor, 0);
-    ev.vt = &D_004E0840;
+    ev.vt = &nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(p, 0);
 }
 static inline void SendOut(Wpn* self, Slot* slot) {
@@ -281,10 +281,10 @@ static inline void SendOut(Wpn* self, Slot* slot) {
 static inline bool IsMul(int a, int b) { return !(a % b); }
 static inline void SendNoise(Wpn* self, WDef* def) {
     Ev ev;
-    void* svc = cSystemContainer_GetSystem(&g_Game, &D_004EE5C0);
+    void* svc = cSystemContainer_GetSystem(&gGameSystem, &cAISoundSystem_name);
     cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float(&ev, self->actor->xC, 1.0f, def->xB8, 4);
     QueueMessage_cMessageR_cSystemP_int(&ev, svc, 0);
-    ev.vt = &D_004D92A0;
+    ev.vt = &nMSGGAME_cAISoundSystemMessage_vtable;
     cMessage_dtor(&ev, 0);
 }
 extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsigned char quiet, unsigned char alt) {
@@ -334,7 +334,7 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
             cSndFx_ctor_int_charP_cGOBJP_int(req, loud, snd, 0, 0);
             cPlaySoundMsg_ctor_cSndFxR(sev, req, self->actor);
             sev[0x20] = 1;
-            QueueMessage_cMessageR_cSystemP_int(sev, &g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(sev, &gGameSystem, 0);
             if (once) {
                 self->xC4[self->hand] = def->name;
                 self->xCC[self->hand] = def->kind == 8 ? 0.0f : 0.5f;
@@ -413,10 +413,10 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
             }
             if (def->xD4 == 2 || def->xD4 == 1) {
                 void* proj;
-                if (g_ProfileLockEnabled) Alloc_Lock(9);
+                if (cTimerDisable_m_bEnable) Alloc_Lock(9);
                 g_ProfileLockDepth++;
                 proj = cMemMan_Allocate(0, 0x130, &D_0049B1D0, 0xB12);
-                if (g_ProfileLockEnabled) EnableIntc(9);
+                if (cTimerDisable_m_bEnable) EnableIntc(9);
                 g_ProfileLockDepth--;
                 if (proj) proj = cGrenade_ctor(proj, self->actor, &shot, def);
                 if (!tgt || quiet) {
@@ -492,7 +492,7 @@ extern "C" unsigned char cWeapon_FireIfReady(Wpn* self, VObj* tgt, int id, unsig
                     unsigned char pl = 0;
                     VObj* c = self->actor->ctl;
                     if (c && c->f54()) pl = 1;
-                    if (pl && !g_IsMultiplayer) {
+                    if (pl && !cDME_m_bIsMultiplayer) {
                         SendOut(self, slot);
                     }
                 }

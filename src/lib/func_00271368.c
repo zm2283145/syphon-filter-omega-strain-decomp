@@ -1,9 +1,9 @@
 int sceSifSetSreg(int, int);
-extern int D_0048B2C8;
+extern int _sceSifMInitCheck;
 
 void _iopnotify(int a) {
     if (a == 1) {
-        D_0048B2C8 = 0;
+        _sceSifMInitCheck = 0;
         sceSifSetSreg(1, 0);
     }
 }

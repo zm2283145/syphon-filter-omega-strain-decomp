@@ -5,7 +5,7 @@ extern void cNetTerrainActivation_Clone();
 extern void cNetTerrainActivation_Pack();
 extern void cNetTerrainActivation_dtor();
 
-void *D_004E0F00[8] = {
+void *cNetTerrainActivation_vtable[8] = {
     0, 0, &cNetTerrainActivation_dtor, &cNetTerrainActivation_Clone,
     &cNetTerrainActivation_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

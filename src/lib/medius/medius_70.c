@@ -6,12 +6,12 @@
 
 /* merge_units: begin func_00306258 */
 typedef struct ScfTime { int sec; int usec; } ScfTime;
-const unsigned int D_00491300[2] = { 0x0, 0x0 };
+const unsigned int gbBaseTimeInitialized[2] = { 0x0, 0x0 };
 extern ScfTime D_00529828;
 extern int rt_time_get_time_stamp(ScfTime *tv);
 int rt_time_initialize(void)
 {
-    unsigned char *flag = &(*(unsigned char*)D_00491300);
+    unsigned char *flag = &(*(unsigned char*)gbBaseTimeInitialized);
     int ret = 1;
     if (*flag == 1) return ret;
     ret = rt_time_get_time_stamp(&D_00529828);

@@ -102,7 +102,7 @@ extern "C" {
 extern char D_004A6E38[];
 extern char D_004A6F48[];
 extern char D_004DBC70[];
-extern char D_004DF860[];
+extern char cPARTICLE_GOBJ_vtable[];
 void* cGOBJ_dtor(void* p, short flag);
 void cParticle_dtor(void* p, int flag);
 void operator_delete(void* p);
@@ -194,7 +194,7 @@ extern "C" S_35AE0* cCameraAtmosphericEffect_dtor(S_35AE0* self, short flag)
             if (l) std_list_cElementPtr_dtor_void_2(l, 0);
         }
         if (self) {
-            *(char**)self = D_004DF860;
+            *(char**)self = cPARTICLE_GOBJ_vtable;
             if (Ok(self)) self->v22(1);
             cGOBJ_dtor(self, 0);
         }
@@ -259,7 +259,7 @@ S_35DF0* cCameraAtmosphericEffect_ctor(S_35DF0* self, unsigned char kind, float 
     nGobjManager_GetNextId(&id, 0xE7);
     z = 0;
     cGOBJ_ctor(self, &id, 4, &z);
-    self->f0 = (int)D_004DF860;
+    self->f0 = (int)cPARTICLE_GOBJ_vtable;
     self->f60 = -1;
     self->f64 = 0;
     self->f68 = 0;
@@ -323,7 +323,7 @@ struct Self5F60 {
 };
 
 extern "C" {
-extern char D_0053B540[];
+extern char gParticleSystem[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int a, int size, char* file, int line);
 #endif /* merge_units */
@@ -394,7 +394,7 @@ extern "C" void cHumanParticleGroup_NextFrame(Self5F60* self, float dt)
                 AllocGuard g;
                 p = (Obj5F60*)cMemMan_Allocate(0, 0x70, D_004A6E38, REGION_KSEL(0x1E6, 0x1e9));
             }
-            if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(D_0053B540, def->id), &m, def->rate);
+            if (p) p = cParticle_ctor(p, cParticleSystem_GetEffectID(gParticleSystem, def->id), &m, def->rate);
             e->obj = p;
             { const V* s = &m.t; e->pos = *s; }
         }
@@ -502,7 +502,7 @@ struct E_6450 { int pad0; unsigned char b4; char pad5[3]; int i8; char padC[0x10
 struct S_6450 { char pad[0x74]; void* actor; E_6450* ents; };
 
 extern "C" {
-extern signed char ActorNodeCodeTable[];
+extern signed char cHuman_boneIdLookupTable[];
 void* cSKM_GOBJ_GetSkeleton_void(void* h);
 V_6450 cSkeleton_GetBoneToWorldTranslation(void* skel, int node);
 }
@@ -533,11 +533,11 @@ extern "C" void cHumanParticleGroup_SetMatrix(S_6450* s, int i, M_6450* out)
 {
     E_6450* e = &s->ents[i];
     unsigned char b = e->b4;
-    V_6450 p = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(s->actor), ActorNodeCodeTable[b]);
+    V_6450 p = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(s->actor), cHuman_boneIdLookupTable[b]);
     int k = e->i8;
     if (k != 0x15) {
         unsigned char c = k;
-        V_6450 q = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(s->actor), ActorNodeCodeTable[c]);
+        V_6450 q = cSkeleton_GetBoneToWorldTranslation(cSKM_GOBJ_GetSkeleton_void(s->actor), cHuman_boneIdLookupTable[c]);
         Add_6450(&p, &q);
         {
             int tt; V_6450* d; V_6450* src; float h;
@@ -594,7 +594,7 @@ extern "C" S_00236580* cHumanParticleGroup_dtor(S_00236580* self, short flag)
         Free_00236580(self->arr, REGION_KSEL(0x1AA, 0x1ad));
         if (self) {
             bool ok;
-            *(char**)self = D_004DF860;
+            *(char**)self = cPARTICLE_GOBJ_vtable;
             ok = self->b2D && self->b2C && !self->b2E;
             if (ok) self->v22(1);
             cGOBJ_dtor(self, 0);
@@ -661,15 +661,15 @@ extern char D_004DBD80 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004DF860;
+extern char cPARTICLE_GOBJ_vtable;
 #endif /* merge_units */
-extern char D_004DF860 []; /* merge_units */
-#define D_004DF860 (*(char*)&D_004DF860) /* merge_units */
+extern char cPARTICLE_GOBJ_vtable []; /* merge_units */
+#define cPARTICLE_GOBJ_vtable (*(char*)&cPARTICLE_GOBJ_vtable) /* merge_units */
 
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 typedef struct PS0_00236810 { int f0; char p4[43]; signed char f2F; char p30[48]; int f60; int f64; short f68; char p6A[6]; int f70; int f74; int f78; int f7C; int f80; int f84; } PS0_00236810;
@@ -684,31 +684,31 @@ char * cHumanParticleGroup_ctor(PS0_00236810 *arg0, int arg1, int arg2, int arg3
     nGobjManager_GetNextId(&sp9C, 0xE7);
     sp98 = 0;
     cGOBJ_ctor(arg0, &sp9C, 4, &sp98);
-    arg0->f0 = (int)(&D_004DF860);
+    arg0->f0 = (int)(&cPARTICLE_GOBJ_vtable);
     arg0->f60 = -1;
     arg0->f64 = 0;
     arg0->f68 = 0;
     arg0->f70 = 0x3F800000;
     arg0->f2F = 1;
     arg0->f0 = (int)(&D_004DBD80);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s5 = cMemMan_Allocate(0, arg3 * 4, &D_004A6E38, REGION_KSEL(0x194, 0x197));
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     var_s0 = 0;
     g_ProfileLockDepth -= 1;
     arg0->f7C = (int)(temp_s5);
     for (var_s0 = 0; var_s0 < arg3; var_s0++) {
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             temp_s6 = cMemMan_Allocate(0, 0x20, &D_004A6E38, REGION_KSEL(0x197, 0x19a));
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
@@ -727,7 +727,7 @@ char * cHumanParticleGroup_ctor(PS0_00236810 *arg0, int arg1, int arg2, int arg3
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004A6E38 /* merge_units */
 #undef D_004DBD80 /* merge_units */
-#undef D_004DF860 /* merge_units */
+#undef cPARTICLE_GOBJ_vtable /* merge_units */
 static inline void merge_flush_func_00236810(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00236810 */
@@ -768,11 +768,11 @@ struct tRGBA { float r, g, b, a; };
 
 extern "C" {
 extern char D_004DBAE0[];
-extern char D_004D9200[];
-extern char D_004D9280[];
-extern char D_004DBE90[];
+extern char cPointLight_vtable[];
+extern char cSpecFx_vtable[];
+extern char cParticleFx_vtable[];
 extern signed char D_0048AD80;
-extern char g_LightMgr[];
+extern char gLightMan[];
 void cSfxBundle_ctor(cWeaponFx* self);
 cParticleFx* cSpecFx_opNew(int size);
 struct cPointLight* cLightMan_AddLight(void*, int);
@@ -790,7 +790,7 @@ struct cPointLight {
     {
         tRGBA v;
         cLightSrc_ctor_eLightSrcTypes_tRGBAR_cVectorR_uint(this, 4, tRGBA_ctor_tRGBR_float(&v, &col, 0.0f), pos, 3);
-        vt = D_004D9200;
+        vt = cPointLight_vtable;
         LightEffect_SetInner(this, 0.0f);
         LightEffect_SetOuter(this, 10.0f);
     }
@@ -810,7 +810,7 @@ extern "C" cWeaponFx* cWeaponFx_ctor(cWeaponFx* self0, tInit* init0)
     lightSrc = 0;
     particleFx0 = 0;
     if (init->light) {
-        lightSrc = new (cLightMan_AddLight(g_LightMgr, 4)) cPointLight(&init->mat->r[3], tRGB(1.0f, 1.0f, 0.7f));
+        lightSrc = new (cLightMan_AddLight(gLightMan, 4)) cPointLight(&init->mat->r[3], tRGB(1.0f, 1.0f, 0.7f));
     }
     if (init->partFx0 > 0) {
         cParticleFx* o = cSpecFx_opNew(0x50);
@@ -819,10 +819,10 @@ extern "C" cWeaponFx* cWeaponFx_ctor(cWeaponFx* self0, tInit* init0)
             cMatrix* dst;
             __int128 qa;
             __int128 qb;
-            o->vt = D_004D9280;
+            o->vt = cSpecFx_vtable;
             o->flag = D_0048AD80;
             o->active = 0;
-            o->vt = D_004DBE90;
+            o->vt = cParticleFx_vtable;
             o->effectDefId = init->partFx0;
             o->particle = 0;
             dst = &o->mat;
@@ -872,7 +872,7 @@ extern "C" void cParticle_Render(void* node, int arg, M4b* m);
 namespace mu_func_00236BE0 { extern "C" void cParticle_Render(void* node, int arg, M4b* m); } /* merge_units */
 #define cParticle_Render mu_func_00236BE0::cParticle_Render /* merge_units */
 
-extern "C" char g_Video[];
+extern "C" char gXLib[];
 static inline void My_236BE0(V4b* a, M4b* b) {
     asm {
         lqc2 vf8, 0x0(a)
@@ -901,7 +901,7 @@ void cParticleFx_SfxRender(Obj_236BE0* self) {
         V4b* v = cParticle_GetBBox(n);
         V4b p0 = Xf_236BE0(self, v[0]);
         V4b p1 = Xf_236BE0(self, v[1]);
-        cParticle_Render(self->node, XLib_TestBBox_cVectorR_cVectorR(g_Video, &p0, &p1), &self->m);
+        cParticle_Render(self->node, XLib_TestBBox_cVectorR_cVectorR(gXLib, &p0, &p1), &self->m);
     }
 }
 #undef cParticle_Render /* merge_units */
@@ -1012,15 +1012,15 @@ public:
 };
 struct Raw00236EA0 { int id; void* vt; };
 #if 0 /* merge_units */
-extern "C" char D_004DBE90[];
+extern "C" char cParticleFx_vtable[];
 #endif /* merge_units */
-#define D_004DBE90 (*(char (*)[])&D_004DBE90) /* merge_units */
+#define cParticleFx_vtable (*(char (*)[])&cParticleFx_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern "C" char D_004D9280[];
+extern "C" char cSpecFx_vtable[];
 #endif /* merge_units */
-#define D_004D9280 (*(char (*)[])&D_004D9280) /* merge_units */
+#define cSpecFx_vtable (*(char (*)[])&cSpecFx_vtable) /* merge_units */
 
 
 extern "C" void cSpecFx_opDelete(void* p);
@@ -1028,18 +1028,18 @@ extern "C" Obj00236EA0* cParticleFx_dtor(Obj00236EA0* self, short deleteFlag)
 {
     if (self) {
         Raw00236EA0* r = (Raw00236EA0*)self;
-        r->vt = D_004DBE90;
+        r->vt = cParticleFx_vtable;
         self->release();
         if (self)
-            r->vt = D_004D9280;
+            r->vt = cSpecFx_vtable;
         if (deleteFlag > 0)
             cSpecFx_opDelete(self);
     }
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DBE90 /* merge_units */
-#undef D_004D9280 /* merge_units */
+#undef cParticleFx_vtable /* merge_units */
+#undef cSpecFx_vtable /* merge_units */
 static inline void merge_flush_func_00236EA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00236EA0 */
@@ -1050,13 +1050,13 @@ typedef struct D2_FxFlag { unsigned char flag; char pad[7]; } D2_FxFlag;
 typedef struct D2_FxEntry { int a; int b; } D2_FxEntry;
 extern D2_FxFlag D_004F7A54[];
 #if 0 /* merge_units */
-extern D2_FxEntry SpecFxTable[];
+extern D2_FxEntry nSfxLoader_effects[];
 #endif /* merge_units */
-extern char SpecFxTable []; /* merge_units */
-#define SpecFxTable (*(D2_FxEntry (*)[])&SpecFxTable) /* merge_units */
+extern char nSfxLoader_effects []; /* merge_units */
+#define nSfxLoader_effects (*(D2_FxEntry (*)[])&nSfxLoader_effects) /* merge_units */
 
 static inline D2_FxEntry* d2_get(int id) {
-    if ((unsigned int)id < 41) return &SpecFxTable[id];
+    if ((unsigned int)id < 41) return &nSfxLoader_effects[id];
     return 0;
 }
 D2_FxEntry* nSfxLoader_GetHandle(signed char id) {
@@ -1064,7 +1064,7 @@ D2_FxEntry* nSfxLoader_GetHandle(signed char id) {
     return d2_get(id);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef SpecFxTable /* merge_units */
+#undef nSfxLoader_effects /* merge_units */
 static inline void merge_flush_func_00236F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00236F20 */
@@ -1074,9 +1074,9 @@ static inline void merge_flush_func_00236F20(void) {} /* merge_units */
 typedef struct E236F { int obj; unsigned char flag; char pad[3]; } E236F;
 typedef struct G236F { char pad[0xD0]; E236F e[15]; } G236F;
 #if 0 /* merge_units */
-extern G236F SpecFxTable;
+extern G236F nSfxLoader_effects;
 #endif /* merge_units */
-#define SpecFxTable (*(G236F*)&SpecFxTable) /* merge_units */
+#define nSfxLoader_effects (*(G236F*)&nSfxLoader_effects) /* merge_units */
 
 
 
@@ -1087,14 +1087,14 @@ void nSfxLoader_UnloadEffects(void)
 {
     int i;
     for (i = 0; i < 15; i++) {
-        if (SpecFxTable.e[i].flag) {
-            cTexMan_RemoveTexture(g_TextureMgr, SpecFxTable.e[i].obj, 1);
-            SpecFxTable.e[i].flag = 0;
+        if (nSfxLoader_effects.e[i].flag) {
+            cTexMan_RemoveTexture(g_TextureMgr, nSfxLoader_effects.e[i].obj, 1);
+            nSfxLoader_effects.e[i].flag = 0;
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef SpecFxTable /* merge_units */
+#undef nSfxLoader_effects /* merge_units */
 static inline void merge_flush_func_00236F80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00236F80 */

@@ -105,14 +105,14 @@ void *D_004DFD80[8] = {
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DFDA0[16] = {
+void *cSystemContainer_vtable[16] = {
     0, 0, &cSystemContainer_dtor, &cSystemContainer_HandleMessage,
     &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cSystem_IsNetworked, &cSystem_SendCreated,
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,
     &cSystem_IsDeliverable, &cSystem_getSOBJClassId, &cSystem_ScriptHandleMessage, 0,
 };
 
-void *D_004DFDE0[16] = {
+void *cSystem_vtable[16] = {
     0, 0, &cSystem_dtor, &cSystem_HandleMessage,
     &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cSystem_IsNetworked, &cSystem_SendCreated,
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

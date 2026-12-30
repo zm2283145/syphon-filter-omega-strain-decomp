@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_00582750;
+extern char *cNetSetGobjMsg_m_Name;
 
 void StaticInit_NetSetGobjMsg(void) {
-    D_00582750 = "NetSetGobjMsg";
+    cNetSetGobjMsg_m_Name = "NetSetGobjMsg";
 }

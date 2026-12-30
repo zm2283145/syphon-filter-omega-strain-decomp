@@ -12,13 +12,13 @@ struct TankObj {
     char pad4[8]; int idC; int id10; unsigned char b14; char pad15[0x4B]; int f60; int f64; int f68; int f6C; unsigned char b70; char pad71[3]; int f74;
 };
 extern "C" {
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 extern void* const cTank_vtable[]; /* defined by the cTank factory unit */
 void cTargetManager_AddGobj(void* list, int arg);
 void nGobjManager_AddGOBJ(TankObj* o);
 int cNetObj_AddSystem(int id, int owner, TankObj* o);
 }
-static inline int TankObj_HostOk(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int TankObj_HostOk(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline void TankObj_Init(TankObj* o, int arg)
 {
     *(void* const**)o = cTank_vtable;
@@ -27,11 +27,11 @@ static inline void TankObj_Init(TankObj* o, int arg)
     o->f68 = 0;
     o->f64 = 0;
     o->b70 = 1;
-    cTargetManager_AddGobj(g_TargetVisMgr, arg);
+    cTargetManager_AddGobj(gTargetManager, arg);
     nGobjManager_AddGOBJ(o);
     o->activate(1);
     o->f74 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         o->id10 = o->idC;
         if (!TankObj_HostOk()) o->b14 = 0;
         {

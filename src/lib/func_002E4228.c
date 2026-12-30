@@ -27,12 +27,12 @@ typedef struct Ent_2E4228 {
     void* data;
 } Ent_2E4228;
 
-extern u32 D_0048C450;
+extern u32 JoinConnectionIndex;
 extern double D_004ADC80;
 extern char D_0051FCD8[];
-extern volatile int D_0058806C;
+extern volatile int CurrentNetTime;
 extern int D_00590318[];
-extern int D_0059840C;
+extern int PacketTypeDataStreamUpdate;
 extern int NetGetConnInfo(u32, Conn_2E4228**);
 extern int NetIGetClient(Tbl_2E4228**, u32, int);
 extern int NetIGetSessionMasterClientIndex(int*, u32);
@@ -49,7 +49,7 @@ extern void SendCloseDataStream(int, int);
 
 static inline void Stamp_2E4228(Ent_2E4228* x, u32 n)
 {
-    x->time = D_0058806C;
+    x->time = CurrentNetTime;
     rt_circ_buf_free(x->q, n);
 }
 
@@ -73,13 +73,13 @@ void SendClientDataStreams(void)
     tbl = 0;
     conn = 0;
 
-    if (D_0048C450 >= 4) return;
-    if (NetGetConnInfo(D_0048C450, &conn) != 0) return;
+    if (JoinConnectionIndex >= 4) return;
+    if (NetGetConnInfo(JoinConnectionIndex, &conn) != 0) return;
     if (conn == 0) return;
-    if (NetIGetClient(&tbl, D_0048C450, conn->f400) != 0) return;
+    if (NetIGetClient(&tbl, JoinConnectionIndex, conn->f400) != 0) return;
     if (tbl == 0) return;
     if (tbl->base >= 0x800) return;
-    if (NetIGetSessionMasterClientIndex(&idx, D_0048C450) != 0) return;
+    if (NetIGetSessionMasterClientIndex(&idx, JoinConnectionIndex) != 0) return;
     if (idx < 0) return;
     if (idx >= 0x100) return;
 
@@ -102,11 +102,11 @@ void SendClientDataStreams(void)
             u32 len;
             int dt;
             m = ent->maxLen < n ? ent->maxLen : n;
-            dt = D_0058806C - ent->time;
+            dt = CurrentNetTime - ent->time;
             n = m < 0x100 ? m : 0xFF;
             len = n;
             if ((double)(n * 1000) < (double)(ent->rate * dt) * 1.02) {
-                if (NetSendDmeMessage(0x50, D_0048C450, dest, D_0059840C,
+                if (NetSendDmeMessage(0x50, JoinConnectionIndex, dest, PacketTypeDataStreamUpdate,
                                   NetGetDataStreamPacket(D_0051FCD8, id, len), D_0051FCD8) == 0) {
                     Stamp_2E4228(e, n);
                     rt_circ_buf_normalize(e->q, 1);

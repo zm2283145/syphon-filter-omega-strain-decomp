@@ -5,7 +5,7 @@
 int __construct_array(char *, char *, char *, int, int);              
 int __register_global_object(char *, char *, char *);          
 extern char D_00571DB0;
-extern char D_00571DC0;
+extern char gInterfaceManager;
 extern int D_00571FA0;
 extern int D_00571FA4;
 extern int D_00571FA8;
@@ -18,8 +18,8 @@ void StaticInit_interface_manager(void) {
     char *var_s0;
     int var_v1;
 
-    var_s0 = &D_00571DC0;
-    __construct_array(&D_00571DC0, &cInterfaceManager_Entry_ctor, &cInterfaceManager_Entry_dtor, 0x18, 20);
+    var_s0 = &gInterfaceManager;
+    __construct_array(&gInterfaceManager, &cInterfaceManager_Entry_ctor, &cInterfaceManager_Entry_dtor, 0x18, 20);
     var_v1 = 0;
     D_00571FA0 = 0;
     D_00571FA4 = 0;
@@ -39,5 +39,5 @@ void StaticInit_interface_manager(void) {
         F_(var_s0, 0x70, int) = 0;
         var_s0 += 0x78;
     } while (var_v1 < 0x14);
-    __register_global_object(&D_00571DC0, &cInterfaceManager_dtor, &D_00571DB0);
+    __register_global_object(&gInterfaceManager, &cInterfaceManager_dtor, &D_00571DB0);
 }

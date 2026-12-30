@@ -45,7 +45,7 @@ struct TStrErr {
 };
 
 extern "C" {
-extern TStrErr* D_00489738;
+extern TStrErr* _impure_ptr;
 void Libc_Fprintf(int stream, const char* msg);
 void Libc_Abort(void);
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);

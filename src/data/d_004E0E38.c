@@ -15,12 +15,12 @@ void *D_004E0E38[10] __attribute__((aligned(8))) = {
     0, 0,
 };
 
-void *D_004E0E60[8] = {
+void *cActivateMsg_vtable[8] = {
     0, 0, &cActivateMsg_dtor, &cActivateMsg_Clone,
     &cActivateMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004E0E80[8] = {
+void *cDeactivateMsg_vtable[8] = {
     0, 0, &cDeactivateMsg_dtor, &cDeactivateMsg_Clone,
     &cDeactivateMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

@@ -5,7 +5,7 @@ extern void cMessage_getSOBJClassId();
 extern void cMoveMsg_Template_Clone();
 extern void cMoveMsg_Template_dtor();
 
-void *D_004D9360[8] = {
+void *nMSGLIB_cMoveMsg_Template_1_vtable[8] = {
     0, 0, &cMoveMsg_Template_dtor, &cMoveMsg_Template_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

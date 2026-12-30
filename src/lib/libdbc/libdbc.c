@@ -34,7 +34,7 @@ typedef struct DbcRD { int x0, x4, x8; unsigned char data[0x200]; int x20C; } Db
 /* 64-byte socket state block DMA'd by dbcman.irx */
 typedef struct Blk64 { unsigned char b[64]; } Blk64;
 
-extern int D_0048B238;                  /* initialised flag */
+extern int isInit;                  /* initialised flag */
 extern SifRpcClientData D_004F85C8;     /* main RPC client */
 extern SifRpcClientData D_004F85F0;     /* SendData2 client */
 extern SifRpcClientData D_004F8618;     /* SendData3 client */
@@ -71,7 +71,7 @@ int sceDbcInit(void)
     int i;
     int ver;
 
-    if (D_0048B238 == 1) return 1;
+    if (isInit == 1) return 1;
     D_004FBB80 = 0;
     sceSifInitRpc(0);
     for (;;) {
@@ -114,15 +114,15 @@ int sceDbcInit(void)
     for (i = 15; i >= 0; i--) ((int *)&D_004FBB40)[i] = 0;
     DPRINT("libdbc: SifDmaAddr %08x\n", &D_004FBAC0);
     sceDbcSetWorkAddr((int)&D_004FBAC0);
-    D_0048B238 = 1;
+    isInit = 1;
     return 1;
 }
 
 /* Shutdown: if initialised, clears the flag and deletes the semaphore (if valid); returns 1, else 0. */
 int sceDbcEnd(void)
 {
-    if (D_0048B238 == 0) return 0;
-    D_0048B238 = 0;
+    if (isInit == 0) return 0;
+    isInit = 0;
     if (D_004FBB80 >= 0) DeleteSema(D_004FBB80);
     return 1;
 }
@@ -141,7 +141,7 @@ int sceDbcCreateSocket(DbcSock *s, int a, int b)
 {
     int i;
     DbcSock *p;
-    if (D_0048B238 == 0) return 0;
+    if (isInit == 0) return 0;
     p = (DbcSock *)D_004F8640;
     p->h.f0 = s->h.f0;
     p->a = a;
@@ -160,7 +160,7 @@ int sceDbcCreateSocket(DbcSock *s, int a, int b)
 
 int sceDbcDeleteSocket(int a)
 {
-    if (D_0048B238 == 0) return 0;
+    if (isInit == 0) return 0;
     D_004F8640[0] = a;
     if (sceSifCallRpc(&D_004F85C8, 0x80001302, 0, D_004F8640, DBC_RPC_SIZE, D_004F8640, DBC_RPC_SIZE, 0, 0) < 0) {
         DPRINT("sceDbcDeleteSocket: rpc error\n");

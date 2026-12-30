@@ -15,7 +15,7 @@ typedef struct V2_BE80 { float x, y; } V2_BE80;
 typedef struct I2_BE80 { int x, y; } I2_BE80; /* the sticks are cleared as words (sw zero); float stores make MW keep &v.y in a saved register */
 extern float D_004FF070;
 extern unsigned char D_004FF060;
-extern float D_0048B2B0;
+extern float currentFOV;
 extern float D_0048B2A0;
 void cJoyPad_GetStickPosition(void* pad, V2_BE80* a, V2_BE80* b, int n);
 void* Gui_Canvas(void);
@@ -50,14 +50,14 @@ void cMap_MapUserInterface(void* self, char* ply)
             D_004FF070 = 0.2617994f;
     }
     if (ly < 0.0f) {
-        D_0048B2B0 += 0.0001f * ly;
-        if (D_0048B2B0 < D_0048B2A0)
-            D_0048B2B0 = D_0048B2A0;
+        currentFOV += 0.0001f * ly;
+        if (currentFOV < D_0048B2A0)
+            currentFOV = D_0048B2A0;
     }
     if (ly > 0.0f) {
-        D_0048B2B0 += 0.0001f * ly;
-        if (D_0048B2B0 > 0.7853982f)
-            D_0048B2B0 = 0.7853982f;
+        currentFOV += 0.0001f * ly;
+        if (currentFOV > 0.7853982f)
+            currentFOV = 0.7853982f;
     }
     if (0.0f == ry && 0.0f == ly && 0.0f == rx && 0.0f == lx) {
         if (D_004FF060) {
@@ -98,7 +98,7 @@ void cMap_ResetCamera(Unk26C130* self) {
     D_004FF078 = 0;
     D_004FF07C = 0;
     D_004FF070 = 0x3EB33333; /* 0.35f */
-    D_0048B2B0 = (*(float*)D_0048B2A8);
+    currentFOV = (*(float*)D_0048B2A8);
     self->unk60 = 0;
     self->unk64 = 0;
     self->unk90 = 0;
@@ -395,10 +395,10 @@ extern char g_LocalPlayer []; /* merge_units */
 #define g_LocalPlayer (*(CamT **)&g_LocalPlayer) /* merge_units */
 
 
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
-extern float D_0048B278;
-extern float D_0048B2B0;
+extern float mapScaleBy;
+extern float currentFOV;
 extern float D_004FF084;
 int cHudTargetManager_GetObjectiveTarget(int a);
 char* cHudTargetInfo_GetObjectiveLocationString(int id, char* buf);
@@ -437,11 +437,11 @@ extern "C" void cMap_ObjectiveSelected(Self* self)
         CamT* c = g_LocalPlayer;
         if (c && c->target) {
             V offset = Sub(c->target->GetPos(), o->GetPos());
-            float k = D_0048B278 * (20.0f + offset.Length());
-            F4 vp = *(F4*)(g_Video + 0x1F0 + D_00538C60 * 0x110);
+            float k = mapScaleBy * (20.0f + offset.Length());
+            F4 vp = *(F4*)(gXLib + 0x1F0 + D_00538C60 * 0x110);
             float f = k * (vp.z / vp.w);
             float r = Libc_Atanf(f / AbsF(D_004FF084));
-            D_0048B2B0 = Clamp(r, D_0048B2B0, 0.78539819f);
+            currentFOV = Clamp(r, currentFOV, 0.78539819f);
         }
     }
 }
@@ -552,7 +552,7 @@ struct S_26C8D0 { int f0; int f4; G_26C8D0** f8; };
 struct M_26C8D0 { int id; char pad[0xC]; int f10; };
 struct Buf_26C8D0 { char b0; char text[0x8F]; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 Hum_26C8D0* nGobjManager_LookupGOBJ_cObjectIdR(M_26C8D0* id);
 #endif /* merge_units */
@@ -605,7 +605,7 @@ namespace mu_func_0026C8D0 { extern "C" void cHud_SetCallout(int a, M_26C8D0* m,
 void cMap_TargetAdded(S_26C8D0* s, M_26C8D0* m);
 }
 static inline unsigned char IsPlayer_26C8D0(Hum_26C8D0* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
-static inline int LocalId_26C8D0(Hum_26C8D0* h) { int id; if (g_IsMultiplayer) { if (IsPlayer_26C8D0(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline int LocalId_26C8D0(Hum_26C8D0* h) { int id; if (cDME_m_bIsMultiplayer) { if (IsPlayer_26C8D0(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 
 void cMap_TargetAdded(S_26C8D0* s, M_26C8D0* m)
 {
@@ -665,7 +665,7 @@ extern int D_005382E4;
 extern char g_CameraObject[];
 extern float D_0048B290;
 extern float D_0048B298;
-extern Mtx D_0055C0C0;
+extern Mtx cInterfaceModel_mPerspectiveMatrix;
 extern char D_0055C100;
 int cLList_cCAMERA_GOBJPtr_Size_2(void* l);
 void* cLList_cCAMERA_GOBJPtr_Front(void* l);
@@ -691,8 +691,8 @@ void cAssocMultiArray_float_cGOBJPtr_Iterator_opInc(DbIt* it);
 void cAssocMultiArray_float_cGOBJPtr_dtor(DbMap* m, short del);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { void* pp = p; int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(pp) : "memory"); }
 static inline void MM(void* d, void* a, void* b)
@@ -730,9 +730,9 @@ extern "C" void cMap_Render(HSelf* self)
     D_00538C64++;
     GQR(MtxAt(D_00538C64), &self->mtx);
     D_00538C68 = 1;
-    SetClip(SlotAt(D_00538C60), D_0048B2B0, D_0048B298, D_0048B290);
+    SetClip(SlotAt(D_00538C60), currentFOV, D_0048B298, D_0048B290);
     g_DrawMode = 1;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     D_005382E4 = 2;
     ProcessVisibility(self->cull);
     std_tree_pair_float_value_compare_ctor(&map, cmp, alloc);
@@ -756,27 +756,27 @@ extern "C" void cMap_Render(HSelf* self)
     g_DrawMode = 0;
     D_00538C68 = 1;
     D_00538C64--;
-    XLib_ClearZBuffer(g_Video);
-    SetClip(SlotAt(D_00538C60), D_0048B2B0, 1.25f, D_0048B290);
+    XLib_ClearZBuffer(gXLib);
+    SetClip(SlotAt(D_00538C60), currentFOV, 1.25f, D_0048B290);
     D_005382E4 = 1;
     UM(&m208);
     {
         M4* pd = &m80;
         M4* pm = &m208;
-        float s = D_0048B278;
+        float s = mapScaleBy;
         m208.m[0][0] *= s; m208.m[0][1] *= s; m208.m[0][2] *= s;
         m208.m[1][0] *= s; m208.m[1][1] *= s; m208.m[1][2] *= s;
         m208.m[2][0] *= s; m208.m[2][1] *= s; m208.m[2][2] *= s;
     MM(pd, &self->mtx, pm);
     }
     m144 = m80;
-    *(M4*)&D_0055C0C0 = m144;
+    *(M4*)&cInterfaceModel_mPerspectiveMatrix = m144;
     D_0055C100 = 1;
     cInterface_Render(self->ctx);
-    UM(&D_0055C0C0);
+    UM(&cInterfaceModel_mPerspectiveMatrix);
     D_005382E4 = 2;
     D_0055C100 = 0;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     {
         Slot* s = SlotAt(D_00538C60);
         s->fF0 = nearZ;
@@ -920,7 +920,7 @@ extern cPlayerHolder* g_LocalPlayer;
 extern float D_004FF080;
 extern float D_004FF088;
 extern float D_004FF070;
-extern cMatrix D_0055A290;
+extern cMatrix cPROJECTED_GOBJ_mMatrix;
 #if 0 /* merge_units */
 cCAMERA_GOBJ** cLList_cCAMERA_GOBJPtr_Front(void* l);
 #endif /* merge_units */
@@ -983,17 +983,17 @@ extern "C" void cMap_UpdateModelPerspective(cMap* self, float timeStep)
         }
     }
     cameraPos.Set0(self->mCurrentTargetPosition);
-    cameraPos.Scale(D_0048B278);
+    cameraPos.Scale(mapScaleBy);
     cameraPos.Negate();
     cameraOffsetMat.SetTranslation(cameraPos);
     self->mModelPerspective = MulMat(invCameraMat, rotMat) * cameraOffsetMat;
     {
         cMatrix tmp = self->mModelPerspective;
-        float k = D_0048B278;
+        float k = mapScaleBy;
         tmp.m[0][0] *= k; tmp.m[0][1] *= k; tmp.m[0][2] *= k;
         tmp.m[1][0] *= k; tmp.m[1][1] *= k; tmp.m[1][2] *= k;
         tmp.m[2][0] *= k; tmp.m[2][1] *= k; tmp.m[2][2] *= k;
-        D_0055A290 = tmp;
+        cPROJECTED_GOBJ_mMatrix = tmp;
     }
 }
 #undef g_LocalPlayer /* merge_units */
@@ -1363,7 +1363,7 @@ namespace mu_func_0026D940 { extern "C" void cHud_SetCallout(int a, M_26D940* m,
 void cMap_AddCallouts(Self_26D940* self);
 }
 static inline unsigned char IsPlayer_26D940(Hum_26D940* h) { unsigned char r = 0; if (h->ctl && h->ctl->IsPlayer()) r = 1; return r; }
-static inline int LocalId_26D940(Hum_26D940* h) { int id; if (g_IsMultiplayer) { if (IsPlayer_26D940(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
+static inline int LocalId_26D940(Hum_26D940* h) { int id; if (cDME_m_bIsMultiplayer) { if (IsPlayer_26D940(h)) id = ((h->flags & 0x7F000000) >> 24) - 1; else id = -1; } else id = 0; return id; }
 static inline Node_26D940* Begin_26D940(int* list) { Node_26D940* n; int b; std_list_deleter_voidPtr_begin_void_2(&b, list); std_list_cHudTargetInfoPtr_generic_iterator_1_ctor(&n, b); return n; }
 static inline void End_26D940(Node_26D940** out, int* list) { int e; std_list_cHudTargetInfoPtr_end_void(&e, list); cConstLListIterator_cHudTargetInfoPtr_ctor(out, &e); }
 
@@ -1578,7 +1578,7 @@ namespace mu_func_0026DDC0 { extern "C" void std_vector_cVUM_GOBJPtr_dtor(PtrVec
 
 
 extern char D_004DCBB0[];
-extern char D_004DC930[];
+extern char cHudTargetsObserver_vtable[];
 }
 
 struct Elem {
@@ -1613,7 +1613,7 @@ extern "C" Holder* cMap_dtor(Holder* self, short deleteFlag) {
         }
         self->list.count = 0;
         if (&self->list) std_vector_cVUM_GOBJPtr_dtor(&self->list, -1);
-        if (self) self->vtbl = D_004DC930;
+        if (self) self->vtbl = cHudTargetsObserver_vtable;
         if (deleteFlag > 0) operator_delete(self);
     }
     return self;
@@ -1759,7 +1759,7 @@ extern char D_004A8830[];
 extern char D_004A8850[];
 extern char D_004A8870[];
 extern char D_004A8890[];
-extern char D_0048B2F8[];
+extern char gDataPath[];
 extern char g_LevelDirName[];
 extern char D_004A88A8[];
 extern char D_004FF0C0[];
@@ -1781,7 +1781,7 @@ extern cInterfaceModel* D_004FFD80;
 extern cGameMan* D_004FFC04;
 extern float D_004ACCE0[];
 extern unsigned char D_004FF058;
-extern float D_0048B278;
+extern float mapScaleBy;
 extern float D_0048B280;
 extern float D_0048B288;
 extern float D_004FF084;
@@ -1851,7 +1851,7 @@ static inline float ClampF(float x, float lo, float hi) { asm { max.s lo, x, lo;
 
 extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
 {
-    self->vt = D_004DC930;
+    self->vt = cHudTargetsObserver_vtable;
     self->vt = D_004DCBB0;
     cArray* parts = &self->mMapParts;
     std_vector_cVUM_GOBJPtr_ctor(parts);
@@ -1873,8 +1873,8 @@ extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
 
     char texName[128];
     char vumName[128];
-    sprintf(texName, D_004A8870, D_0048B2F8, g_LevelDirName);
-    sprintf(vumName, D_004A8890, D_0048B2F8, g_LevelDirName);
+    sprintf(texName, D_004A8870, gDataPath, g_LevelDirName);
+    sprintf(vumName, D_004A8890, gDataPath, g_LevelDirName);
     cHogFile& texHog = *cHogList_Open(hogList, texName, 0, 0);
     cHogFile& vumHog = *cHogList_Open(hogList, vumName, 0, 0);
     if (!texHog.mHogOpenMode || !vumHog.mHogOpenMode)
@@ -1921,19 +1921,19 @@ extern "C" cMap* cMap_ctor(cMap* self, cHogList& hogList, const char* mapFname)
     int levelID = D_004FFC04->GetLevel().GetLevelID();
     if (levelID == -1) {
         D_004FF058 = 0;
-        D_0048B278 = 0.25f;
+        mapScaleBy = 0.25f;
     } else {
         float f = D_004ACCE0[levelID];
         float s;
         if (f <= 0.0f) s = 0.25f;
         else s = 128.0f / f;
-        D_0048B278 = s;
+        mapScaleBy = s;
         D_004FF058 = 1;
     }
-    D_0048B280 = 1.0f / D_0048B278;
+    D_0048B280 = 1.0f / mapScaleBy;
     cMAP_GOBJ_SetScale(1.25f);
     D_004FF084 = -(D_0048B288 / Libc_Sinf(0.7853982f));
-    D_0048B2A0 = Libc_Atanf((150.0f * D_0048B278) / AbsF(D_004FF084));
+    D_0048B2A0 = Libc_Atanf((150.0f * mapScaleBy) / AbsF(D_004FF084));
     { float pm = D_0048B2A0; D_0048B2A0 = MinF(0.7853982f, pm); }
     D_0048B2A8 = Libc_Atanf((D_0048B288 / 2.0f) / AbsF(D_004FF084));
     {
@@ -2004,7 +2004,7 @@ static inline void merge_flush_func_0026E930(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #define Obj MapBatchObject
-/* Batch flush of per-object keys into the global batcher D_00542DC0 (count/size live at +0x7D0/+0x7D4). */
+/* Batch flush of per-object keys into the global batcher gBBoxMan (count/size live at +0x7D0/+0x7D4). */
 
 class Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual int get(); };
 struct Item { char pad[0x38]; int a; float b; };
@@ -2020,7 +2020,7 @@ struct Batch {
 struct Vec { int unk0; int count; Obj** data; };
 
 extern "C" {
-extern Batch D_00542DC0;
+extern Batch gBBoxMan;
 #if 0 /* merge_units */
 Item** std_vector_cVUM_GOBJPtr_opIndex_uint_2(Vec* v, int i);
 #endif /* merge_units */
@@ -2042,31 +2042,31 @@ extern "C" void ProcessVisibility(Vec* v) {
     int k;
 
     if (v->count != 0) {
-        D_00542DC0.count = 0;
+        gBBoxMan.count = 0;
         first = 0;
         last = 0;
-        D_00542DC0.size = 5;
+        gBBoxMan.size = 5;
         i = 0;
         /* retail places the loop entry test out of line after the body */
         goto guard;
     body:
         {
             int r = v->data[i]->get();
-            D_00542DC0.key[D_00542DC0.count] = r;
-            D_00542DC0.flag[D_00542DC0.count] = 0;
-            D_00542DC0.count++;
-            D_00542DC0.size += 2;
-            if (D_00542DC0.size > 0xF9) {
-                cBBoxMan_StartVisibilityTest(&D_00542DC0);
-                cBBoxMan_EndVisibilityTest(&D_00542DC0);
+            gBBoxMan.key[gBBoxMan.count] = r;
+            gBBoxMan.flag[gBBoxMan.count] = 0;
+            gBBoxMan.count++;
+            gBBoxMan.size += 2;
+            if (gBBoxMan.size > 0xF9) {
+                cBBoxMan_StartVisibilityTest(&gBBoxMan);
+                cBBoxMan_EndVisibilityTest(&gBBoxMan);
                 for (k = 0; first < last; first++, k++) {
-                    int o = D_00542DC0.out[k];
+                    int o = gBBoxMan.out[k];
                 (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->a = o;
-                    (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->b = D_00542DC0.val[k];
+                    (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->b = gBBoxMan.val[k];
                 }
-                D_00542DC0.count = 0;
+                gBBoxMan.count = 0;
                 first = last;
-                D_00542DC0.size = 5;
+                gBBoxMan.size = 5;
             }
             last = i;
             i++;
@@ -2075,12 +2075,12 @@ extern "C" void ProcessVisibility(Vec* v) {
         if (i < v->count) goto body;
     post:
         if (first <= last) {
-            cBBoxMan_StartVisibilityTest(&D_00542DC0);
-            cBBoxMan_EndVisibilityTest(&D_00542DC0);
+            cBBoxMan_StartVisibilityTest(&gBBoxMan);
+            cBBoxMan_EndVisibilityTest(&gBBoxMan);
             for (k = 0; last >= first; first++, k++) {
-                int o = D_00542DC0.out[k];
+                int o = gBBoxMan.out[k];
                 (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->a = o;
-                (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->b = D_00542DC0.val[k];
+                (*std_vector_cVUM_GOBJPtr_opIndex_uint_2(v, first))->b = gBBoxMan.val[k];
             }
         }
         return;

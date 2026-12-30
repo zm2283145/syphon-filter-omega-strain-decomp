@@ -6,15 +6,15 @@
 
 #include "types.h"
 
-extern char D_00497DBC[];
-extern char D_00497DC0[];
-extern char D_00497DC4[];
+extern char MediusChatToggleCallbackFunctionPtr[];
+extern char MediusTextFilterCallbackFunctionPtr[];
+extern char MediusReassignGameMediusWorldIDCallbackFunctionPtr[];
 
 int MediusUniqueCallbackChatToggleResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DBC;
+    v0 = *(int*)(char*)MediusChatToggleCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DA64;
     v0 = ((int (*)(void))v0)();
@@ -33,7 +33,7 @@ int MediusUniqueCallbackTextFilterResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DC0;
+    v0 = *(int*)(char*)MediusTextFilterCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DA9C;
     v0 = ((int (*)(void))v0)();
@@ -48,7 +48,7 @@ int MediusUniqueCallbackReassignGameMediusWorldIDHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DC4;
+    v0 = *(int*)(char*)MediusReassignGameMediusWorldIDCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DACC;
     v0 = ((int (*)(void))v0)();

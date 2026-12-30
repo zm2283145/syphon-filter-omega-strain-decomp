@@ -418,7 +418,7 @@ extern "C" void std_vector_pod_eRequirementState_init(V33B860* v, char* first, c
 {
     v->count = v->cap = last - first;
     if (v->count > 0x6000000) {
-        Libc_Fprintf(D_00489738->stream, "vector length error\n");
+        Libc_Fprintf(_impure_ptr->stream, "vector length error\n");
         Libc_Abort();
     }
     if (v->count) {
@@ -445,7 +445,7 @@ extern "C" void std_vector_pod_eRequirementState_do_assign(V33B980* v, char* fir
     unsigned int n = last - first;
     if (v->cap < n) {
         if (n > 0x6000000) {
-            Libc_Fprintf(D_00489738->stream, "vector::assign length error\n");
+            Libc_Fprintf(_impure_ptr->stream, "vector::assign length error\n");
             Libc_Abort();
         }
         v->count = 0;

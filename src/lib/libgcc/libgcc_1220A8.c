@@ -231,8 +231,8 @@ typedef struct _Bigint _Bigint;
 #define d2b	Newlib_D2b
 #define quorem	Newlib_Quorem
 #define tens D_00499E38
-#define bigtens D_00499F00
-#define tinytens D_00499F28
+#define bigtens __mprec_bigtens
+#define tinytens __mprec_tinytens
 _Bigint *Balloc(struct _reent *p, int k);
 void Bfree(struct _reent *p, _Bigint *v);
 _Bigint *multadd(struct _reent *p, _Bigint *, int, int);

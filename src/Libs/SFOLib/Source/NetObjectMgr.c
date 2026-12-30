@@ -284,8 +284,8 @@ extern RbTree D_005826E0;
 extern char D_005826E0 []; /* merge_units */
 #define D_005826E0 (*(RbTree*)&D_005826E0) /* merge_units */
 
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 void std_tree_pair_int_value_compare_find_uintR(PendingTransferIterator* result, RbTree* tree, const GobjId* id);
 #if 0 /* merge_units */
 PendingTransferIterator std_map_int_cMessagePtr_end(RbTree* tree);
@@ -340,7 +340,7 @@ static inline bool needs_transfer_update(cGOBJ* object)
 
 static inline int is_host(void)
 {
-    return g_IsMultiplayer ? D_005721C0 : 1;
+    return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
 }
 
 static inline void assign_end(PendingTransferIterator* result, RbTree* tree)
@@ -587,15 +587,15 @@ static inline void merge_flush_func_0042DA10(void) {} /* merge_units */
 
 extern "C" {
 extern RbTree D_005826A0;
-extern int D_005721A8;
-extern int D_00494178;
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
 extern char D_00582770[];
-extern char D_00572198[];
+extern char cDeactivateMsg_mName[];
 extern "C" void cMessage_getSOBJClassId();
 extern "C" void cNetTransferMsg_Clone();
 extern "C" void cNetTransferMsg_Pack();
 extern void * const D_004E0F20[];
-extern char D_004E0E80[];
+extern char cDeactivateMsg_vtable[];
 void std_tree_pair_int_value_compare_find_intR_3(TransferObjectIterator* result, RbTree* tree, const GobjId* id);
 #if 0 /* merge_units */
 void std_map_int_tNetObjectPtr_end(TransferObjectIterator* result, RbTree* tree);
@@ -636,11 +636,11 @@ static inline const GobjId* object_id(cGOBJ* object)
 
 static inline int current_peer(void)
 {
-    int session = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, session);
-        return D_00494178;
+    int session = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -662,10 +662,10 @@ static inline void request_transfer(cGOBJ* object, int peer, int owner)
 static inline void request_release(cGOBJ* object, int peer)
 {
     TransferReleaseNotice notice;
-    cMessage_ctor_cMessageNameR(&notice, D_00572198);
-    notice.vtable = D_004E0E80;
+    cMessage_ctor_cMessageNameR(&notice, cDeactivateMsg_mName);
+    notice.vtable = cDeactivateMsg_vtable;
     cDeactivateMsg_SendDeactivated(&notice, object_id(object)->word, peer);
-    notice.vtable = D_004E0E80;
+    notice.vtable = cDeactivateMsg_vtable;
     cMessage_dtor(&notice, 0);
 }
 
@@ -939,8 +939,8 @@ struct ActivateController {
 };
 
 extern "C" {
-extern char D_00582680[];
-extern char D_004E0EA0[];
+extern char nMSGLIB_cNetActivateAndControlMsg_m_Name[];
+extern char nMSGLIB_cNetActivateAndControlMsg_vtable[];
 #if 0 /* merge_units */
 void std_tree_pair_int_value_compare_insert_one_pairR_2(TransferReferenceInsertResult* result, RbTree* tree, const TransferReferenceValue* value);
 #endif /* merge_units */
@@ -989,8 +989,8 @@ static inline void request_transfer_0042E180(cGOBJ* object, int peer, int owner)
 static inline void request_activate(cGOBJ* object, int target, int peer)
 {
     ActivateNotice notice;
-    cMessage_ctor_cMessageNameR(&notice, D_00582680);
-    notice.vtable = D_004E0EA0;
+    cMessage_ctor_cMessageNameR(&notice, nMSGLIB_cNetActivateAndControlMsg_m_Name);
+    notice.vtable = nMSGLIB_cNetActivateAndControlMsg_vtable;
     notice.flags = 0x40;
     notice.target = target;
     if (peer != current_peer())
@@ -998,7 +998,7 @@ static inline void request_activate(cGOBJ* object, int target, int peer)
     else
         notice.state = 1;
     QueueMessage_cMessageR_cSystemP_int(&notice, object, 1);
-    notice.vtable = D_004E0EA0;
+    notice.vtable = nMSGLIB_cNetActivateAndControlMsg_vtable;
     cMessage_dtor(&notice, 0);
 }
 

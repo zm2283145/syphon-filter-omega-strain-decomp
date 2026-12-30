@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497DFC[];
-extern char D_0059849C[];
+extern char MediusGetLobbyPlayerNames_ExtraInfoCallbackFunctionPtr[];
+extern char GetClanMemberList_ExtraInfoCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetLobbyPlayerNames_ExtraInfoResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DFC;
+    v0 = *(int*)(char*)MediusGetLobbyPlayerNames_ExtraInfoCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DD34;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackGetClanMemberList_ExtraInfoResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_0059849C;
+    v0 = *(int*)(char*)GetClanMemberList_ExtraInfoCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046DD6C;
     v0 = ((int (*)(void))v0)();

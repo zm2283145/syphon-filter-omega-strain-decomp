@@ -27,7 +27,7 @@ struct Self {
 struct Hog { char pad[0xA0]; };
 
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_004BEF30[], D_004BEF48[];
 void Alloc_Lock(int id);
@@ -193,10 +193,10 @@ extern "C" int cInterfaceManager_AddInterface(Self* self, const char* name)
         sprintf(buf, D_004BEF48, name);
         cFileMan_ctor_void(&hog);
         cFileMan_EncodeFilename_charP_cHogFileR_bool(&hog, buf, arc, 0);
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = cMemMan_Allocate(0, 8, D_004BEF30, 0x133);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (p) p = cInterface_ctor(p, &hog);
         { char* t = up2.text; Copy(&up2, t, name); Upper(&up2, t); }
@@ -968,7 +968,7 @@ extern "C" void std_vector_imp_cString_insert(V413FB0* v, E413FB0* pos, unsigned
     if (n == 0)
         return;
     if (n > 0x800000 || v->count > 0x800000 - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BEF70);
+        Libc_Fprintf(_impure_ptr->stream, D_004BEF70);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

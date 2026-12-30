@@ -51,8 +51,8 @@ struct Node_C88 {
 };
 extern "C" {
 extern void* const cNode_vtable[];
-extern char D_004EA770[];
-extern M_C88 g_IdentityMatrix;
+extern char cNode_mSubclassId[];
+extern M_C88 cMatrix_sUnitMatrix;
 void cGOBJ_ctor(Node_C88* self, int* id, int n, char* name);
 #if 0 /* merge_units */
 void std_vector_tNodeLink_ctor(Rel_C88* r);
@@ -66,11 +66,11 @@ typedef void (*SetM_C88)(Node_C88*, M_C88*, int);
 Node_C88* cNode_ctor_int_float_float_float_etc(Node_C88* self, int a, int b, int c, float x, float y, float z)
 {
     int id = -1;
-    cGOBJ_ctor(self, &id, 10, D_004EA770);
+    cGOBJ_ctor(self, &id, 10, cNode_mSubclassId);
     *(void**)self = (void*)cNode_vtable;
     { Rel_C88* r = &self->x68; std_vector_tNodeLink_ctor(r); r->d = 1; }
     {
-        M_C88 m = g_IdentityMatrix;
+        M_C88 m = cMatrix_sUnitMatrix;
         self->x64 = a;
         m.r[3].x = x;
         m.r[3].y = y;

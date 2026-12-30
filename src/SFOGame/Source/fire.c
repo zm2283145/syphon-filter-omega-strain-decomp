@@ -32,7 +32,7 @@ static inline void merge_flush_func_00261BD0(void) {} /* merge_units */
 #include "event_toggle_send.h"
 
 /* Post the "on" event and set the state flag. */
-DEFINE_EVENT_TOGGLE_SEND(cFireObj_Enable, g_cEnableMsgClass, D_004E0880, cEnableMsg_SendEnabled, 1)
+DEFINE_EVENT_TOGGLE_SEND(cFireObj_Enable, nMSGLIB_cEnableMsg_mName, nMSGLIB_cEnableMsg_vtable, cEnableMsg_SendEnabled, 1)
 static inline void merge_flush_func_00261C00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00261C00 */
@@ -41,8 +41,8 @@ static inline void merge_flush_func_00261C00(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg_261C90 { void* vtable; char pad[0x18]; int flags; char pad2[4]; int target; char pad3[8]; } Msg_261C90;
 typedef struct S_261C90 { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_261C90;
-extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern char nMSGLIB_cDisableMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_261C90* m, void* type);
 #endif /* merge_units */
@@ -64,13 +64,13 @@ extern void* cMessage_dtor(void* m, short flags);
 void cFireObj_Disable(S_261C90* s)
 {
     Msg_261C90 msg;
-    cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
-    msg.vtable = D_004E0860;
+    cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
+    msg.vtable = nMSGLIB_cDisableMsg_vtable;
     msg.target = -1;
     msg.flags = 0x40;
     cDisableMsg_SendDisabled(&msg, s->id, -1);
     s->state = 0;
-    msg.vtable = D_004E0860;
+    msg.vtable = nMSGLIB_cDisableMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -164,9 +164,9 @@ static inline void merge_flush_func_00261D60(void) {}
  */
 
 
-extern int D_004F8310;   /* cFireObj class type id */
-extern int D_004F8318;   /* cFireObj script type */
-extern char D_00555070[];
+extern int cFireObj_SOBJ_classId;   /* cFireObj class type id */
+extern int cFireObj_SOBJClassId;   /* cFireObj script type */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -175,17 +175,17 @@ extern void cScriptBase_declareParent(int type, int parentType);
 void cFireObj_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_004F8318, *parent);
+    cScriptBase_declareParent(cFireObj_SOBJClassId, *parent);
 }
 
 /* Returns the cFireObj script class id. */
 int cFireObj_getSOBJClassId(void) {
-    return D_004F8310;
+    return cFireObj_SOBJ_classId;
 }
 
 /* Forwards a script message to the script interpreter as an event. */
 int cFireObj_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00261D90(void) {}
@@ -327,13 +327,13 @@ struct cFireObj_00261DF0 : FireGobjView {
 };
 
 extern "C" {
-extern float D_0048B0E8;
-extern FireSubclassIdView g_HumanActorClassKey;
+extern float FireDangerRad;
+extern FireSubclassIdView cHuman_mSubclassId;
 extern cLList D_004F78DC;
 }
 
 /* Returns the human actor subclass key. */
-static inline const FireSubclassIdView& HumanKey() { return g_HumanActorClassKey; }
+static inline const FireSubclassIdView& HumanKey() { return cHuman_mSubclassId; }
 /* Follows the owner, damages targets inside the fire's box and warns danger-aware targets near it. */
 extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
 {
@@ -347,7 +347,7 @@ extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
         cConstLListIterator targ = targets.begin();
         cConstLListIterator end = targets.end();
         cVector halfRad = self->mRad * 0.5f;
-        cVector dangerRad = self->mRad + cVector(D_0048B0E8, D_0048B0E8, D_0048B0E8, 0.0f);
+        cVector dangerRad = self->mRad + cVector(FireDangerRad, FireDangerRad, FireDangerRad, 0.0f);
         for (; targ != end; targ++) {
             FireGobjView* gobj = (*targ).Get();
             if (!gobj) continue;
@@ -375,8 +375,8 @@ extern "C" void cFireObj_NextFrame(cFireObj_00261DF0* self, float timeStep)
                     loc -= self->mRad;
                     float val = Max_FO(loc.x, loc.y);
                     val = Max_FO(val, loc.z);
-                    val = Min_FO(val, D_0048B0E8);
-                    float pct = (D_0048B0E8 - val) / D_0048B0E8;
+                    val = Min_FO(val, FireDangerRad);
+                    float pct = (FireDangerRad - val) / FireDangerRad;
                     gobj->mController->NearFire(pct, self);
                 }
             }
@@ -403,11 +403,11 @@ static inline void merge_flush_func_00262460(void) {} /* merge_units */
 
 /* merge_units: begin func_00262470 */
 #pragma push /* merge_units */
-const float D_0048B0E0[2] = { 1.4013e-42f, 0.0f };
+const float FireMaxDmg[2] = { 1.4013e-42f, 0.0f };
 typedef struct T262470 { char pad[0x60]; int v; } T262470;
 /* Sets the damage per second as a percentage of the base value. */
 void cFireObj_SetIntensity(T262470* p, float f) {
-    p->v = (int)((float)(*(int*)D_0048B0E0) * f / 100.0f);
+    p->v = (int)((float)(*(int*)FireMaxDmg) * f / 100.0f);
 }
 static inline void merge_flush_func_00262470(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -423,12 +423,12 @@ typedef struct Fire24 {
     Own24* owner; int ownerId;
 } Fire24;
 extern "C" {
-extern void* D_004DC970[];
-extern int D_004F8308[];
+extern void* cFireObj_vtable[];
+extern int cFireObj_mSubclassId[];
 #if 0 /* merge_units */
-extern int D_0048B0E0;
+extern int FireMaxDmg;
 #endif /* merge_units */
-#define D_0048B0E0 (*(int*)&D_0048B0E0) /* merge_units */
+#define FireMaxDmg (*(int*)&FireMaxDmg) /* merge_units */
 
 
 void nGobjManager_GetNextId(int* out, int kind);
@@ -440,8 +440,8 @@ extern "C" Fire24* cFireObj_ctor_cGOBJP_float_float(Fire24* s, Own24* o, float r
 {
     int id;
     nGobjManager_GetNextId(&id, 0xF8);
-    cGOBJ_ctor(s, &id, 0x12, D_004F8308);
-    s->vt = D_004DC970;
+    cGOBJ_ctor(s, &id, 0x12, cFireObj_mSubclassId);
+    s->vt = cFireObj_vtable;
     s->ownerId = -2;
     s->owner = 0;
     s->owner = o;
@@ -452,12 +452,12 @@ extern "C" Fire24* cFireObj_ctor_cGOBJP_float_float(Fire24* s, Own24* o, float r
     s->x88 = r;
     s->x84 = r;
     s->x80 = r;
-    s->x60 = (int)((float)D_0048B0E0 * t / 100.0f);
+    s->x60 = (int)((float)FireMaxDmg * t / 100.0f);
     nGobjManager_AddGOBJ(s);
     ((VF24*)s)->f5C(1);
     return s;
 }
-#undef D_0048B0E0 /* merge_units */
+#undef FireMaxDmg /* merge_units */
 static inline void merge_flush_func_002624A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002624A0 */
@@ -706,15 +706,15 @@ int mDamagePerSecond; char pad64[0xC]; cVector_002625B0 mCenter; cVector_002625B
 #pragma pop
 extern "C" {
 #if 0 /* merge_units */
-extern int D_0048B0E0;
+extern int FireMaxDmg;
 #endif /* merge_units */
-#define D_0048B0E0 (*(int*)&D_0048B0E0) /* merge_units */
+#define FireMaxDmg (*(int*)&FireMaxDmg) /* merge_units */
 
-extern char g_IdentityMatrix[];
-extern unsigned char g_IsMultiplayer;
-extern bool D_005721C0;
-extern int D_005721A8;
-extern int D_00494178;
+extern char cMatrix_sUnitMatrix[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern bool cDME_m_bIsHost;
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
 #if 0 /* merge_units */
 void cGOBJ_ctor(void* p, const cObjectId* id, int cls, int* sub);
 #endif /* merge_units */
@@ -728,16 +728,16 @@ void cNetObj_AddSystem(int id, int owner, void* sys);
 }
 
 /* Returns whether this machine is the host (always true offline). */
-static inline bool IsHost() { bool r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+static inline bool IsHost() { bool r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else r = true; return r; }
 
 /* Returns this machine's client index, looking it up once. */
-static inline int MyClientIndex(int connectionIndex) { int r = 0; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, connectionIndex); return D_00494178; } return r; }
+static inline int MyClientIndex(int connectionIndex) { int r = 0; if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, connectionIndex); return cDME_m_nClientIndex; } return r; }
 /* peerIndex is read back whether or not the callee stored it, as in retail */
-static inline int HostClientIndex() { int peerIndex; NetGetPeerToPeerHostClientIndex(D_005721A8, &peerIndex); return peerIndex; }
+static inline int HostClientIndex() { int peerIndex; NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &peerIndex); return peerIndex; }
 /* Sets the fire's owner. */
 static inline void SetOwner(cFireObj* s, cGOBJ* o) { s->mOwner = o; }
 /* Constructor from population data: reads the fire settings, registers its terrain activations and sets up networking. */
-cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CLASS_FIRE_GOBJ, *(const cSubclassId*)D_004F8308)
+cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CLASS_FIRE_GOBJ, *(const cSubclassId*)cFireObj_mSubclassId)
 {
     cFireObj* self=this;
     float tempx;
@@ -766,7 +766,7 @@ cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CL
     self->mCenter = (max + min) * 0.5f;
     self->mRad = (max - min) * 0.5f;
     intensity = ReadBFloat(&popData);
-    self->mDamagePerSecond = (int)((float)D_0048B0E0 * intensity / 100.0f);
+    self->mDamagePerSecond = (int)((float)FireMaxDmg * intensity / 100.0f);
     actCount = ReadBInt(&popData);
     for (i = 0; i < actCount; i++) {
         levelID = ReadAInt(&popData);
@@ -776,20 +776,20 @@ cFireObj::cFireObj(cPopulation& popData) : cGOBJ(cObjectId((unsigned int)-1), CL
             if (terrObj) cTerrain_AddActivation(terrObj, self, 1, 0);
         }
     }
-    self->CreateXform(*(const cMatrix*)g_IdentityMatrix, false);
-    if (g_IsMultiplayer) {
+    self->CreateXform(*(const cMatrix*)cMatrix_sUnitMatrix, false);
+    if (cDME_m_bIsMultiplayer) {
         self->mNetworkID = oid.mId;
         if (!IsHost()) self->mbIsLocal = 0;
         {
             int id = self->mNetworkID;
             int owner;
-            if (IsHost()) owner = MyClientIndex(D_005721A8);
+            if (IsHost()) owner = MyClientIndex(cDME_m_nConnectionIndex);
             else owner = HostClientIndex();
             cNetObj_AddSystem(id, owner, self);
         }
     }
 }
-#undef D_0048B0E0 /* merge_units */
+#undef FireMaxDmg /* merge_units */
 #undef cGOBJ_ctor /* merge_units */
 static inline void merge_flush_func_002625B0(void) {} /* merge_units */
 #pragma pop /* merge_units */

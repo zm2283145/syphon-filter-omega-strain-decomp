@@ -2,16 +2,16 @@
 
 unsigned char D_00491308[1] = { 0x00 };
 
-unsigned char D_00491309[7] __attribute__((aligned(1))) = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+unsigned char gbTimeDateSet[7] __attribute__((aligned(1))) = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-int D_00491310[1] = { 0 };
+int gCommChannel[1] = { 0 };
 
-short D_00491314[2] = { 0, 0 };
+short gCommPort[2] = { 0, 0 };
 
-int D_00491318[1] = { 0 };
+int gpSendBuf[1] = { 0 };
 
-int D_0049131C[1] = { 0 };
+int gpRecvBuf[1] = { 0 };
 
-int D_00491320[1] = { 0 };
+int gigd[1] = { 0 };
 
-unsigned char D_00491324[4] = { 0x00, 0x00, 0x00, 0x00 };
+unsigned char gbResolving[4] = { 0x00, 0x00, 0x00, 0x00 };

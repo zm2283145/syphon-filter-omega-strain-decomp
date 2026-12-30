@@ -1,5 +1,5 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-extern int D_00497CC4; extern int D_00598564; extern int D_0059857C;
+extern int MyConnectionIndex; extern int PacketTypeCreateGameOnSelfRequest; extern int PacketTypeJoinGameRequest;
 extern int MediusGetProcessingState(void);
 extern void MediusSetProcessingState(int);
 extern void MediusGetQueuedRequestType(int *);
@@ -22,12 +22,12 @@ int MediusCheckRequestQueue(void)
         case 0x2C:
             MediusGetQueuedRequest(a);
             MediusGetClientAddrList(a + 0x94);
-            r = NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_0059857C, 0xC4, a);
+            r = NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeJoinGameRequest, 0xC4, a);
             break;
         case 0x12:
             MediusGetQueuedRequest(b);
             MediusGetClientAddrList(b + 0xBC);
-            r = NetSendMessage(0x40, D_00497CC4, 0xFFFF, 1, D_00598564, 0xEC, b);
+            r = NetSendMessage(0x40, MyConnectionIndex, 0xFFFF, 1, PacketTypeCreateGameOnSelfRequest, 0xEC, b);
             break;
         }
     }

@@ -225,11 +225,11 @@ typedef struct G {
     int f10; int pad14[3]; int f20; int f24; int f28; int* f2C; int f30; int f34; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G;
 extern G D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C64;
 extern char D_00538C68;
-extern long long D_004BC1B0[];
+extern long long XLib_alphaBlendModes[];
 void cTexMan_SetActive(void* m, int idx);
 void XLib_NewStrip(void* s);
 void XLib_NextBatchVert(void* s);
@@ -251,7 +251,7 @@ V* cVector_ctor_float_float_float_float(V* o, float x, float y, float z, float w
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
 
-#define RS ((Rs*)g_Video)
+#define RS ((Rs*)gXLib)
 
 /* Copies a 4x4 matrix. */
 static inline void QR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -281,7 +281,7 @@ static inline void Begin(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 /* Emits one decal vertex with position, colour and texture coordinates. */
@@ -290,7 +290,7 @@ static inline void Emit(const V& pos, const V& col, const V& uv)
     V tmp;
     Ent* e;
     float u;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -309,7 +309,7 @@ static inline bool EndStrip(void)
         } else {
 
             if (D_00539220 > 0) D_0053922C[D_00539220 - 1] = D_00539230;
-            { int v; int j; Strip** pc; Strip* s; v = D_00539238 - 1; s = ((Strip**)(g_Video + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->idx[j] = v; }
+            { int v; int j; Strip** pc; Strip* s; v = D_00539238 - 1; s = ((Strip**)(gXLib + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->idx[j] = v; }
             D_00539230 = 0;
             D_00539234 = 0;
             D_00539228++;
@@ -365,7 +365,7 @@ extern "C" void cDecalMan_Render(Arg* a)
             if (!c1 && b == blend) c2 = 0;
             if (!c2 && it->obj == obj) c3 = 0;
             if (c3 != false) {
-                XLib_DrawStrip(g_Video);
+                XLib_DrawStrip(gXLib);
                 Begin();
                 if (tex != it->tex) {
                     tex = it->tex;
@@ -373,7 +373,7 @@ extern "C" void cDecalMan_Render(Arg* a)
                 }
                 if (b != blend) {
                     blend = b;
-                    D_005392D8 = D_004BC1B0[b];
+                    D_005392D8 = XLib_alphaBlendModes[b];
                 }
                 if (it->obj != obj) {
                     if (obj) {
@@ -407,13 +407,13 @@ extern "C" void cDecalMan_Render(Arg* a)
         }
         first = !EndStrip();
     }
-    XLib_DrawStrip(g_Video);
+    XLib_DrawStrip(gXLib);
     if (obj) {
         D_00538C64--;
         D_00538C68 = 1;
     }
     g_DrawMode = saved;
-    D_005392D8 = D_004BC1B0[0];
+    D_005392D8 = XLib_alphaBlendModes[0];
 }
 static inline void merge_flush_func_00278650(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -494,7 +494,7 @@ struct Proj_92F0 {
 struct Self_92F0 { char pad0[4]; Proj_92F0** items; char pad8[0xC]; int count; };
 
 extern "C" {
-extern char D_00543790[];
+extern char gShadowMan[];
 void cShadowMan_ClearProjTexs(void* list);
 void cShadowMan_AddProjTex(void* list, Caster_92F0* c, V4_92F0* pos, V4_92F0* dir, float a, float b, int c2);
 }
@@ -503,7 +503,7 @@ void cShadowMan_AddProjTex(void* list, Caster_92F0* c, V4_92F0* pos, V4_92F0* di
 extern "C" void cDecalMan_PreRender(Self_92F0* self)
 {
     int i;
-    cShadowMan_ClearProjTexs(D_00543790);
+    cShadowMan_ClearProjTexs(gShadowMan);
     for (i = 0; i < self->count; i++) {
         Proj_92F0* p = self->items[i];
         Caster_92F0* c;
@@ -539,7 +539,7 @@ extern "C" void cDecalMan_PreRender(Self_92F0* self)
                 m = n->GetMatrix();
                 dir = Xform_92F0(dir, m);
             }
-            cShadowMan_AddProjTex(D_00543790, c, &pos, &dir, p->f50, 0.33f * k, p->i54);
+            cShadowMan_AddProjTex(gShadowMan, c, &pos, &dir, p->f50, 0.33f * k, p->i54);
         }
     }
 }
@@ -638,10 +638,10 @@ struct DecalMgr_7C0 {
 struct Svc_7C0 { VPAD1(a) virtual void Post(void*); };
 
 extern "C" {
-extern char g_Game[];
-extern char g_LosCheckService[];
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
+extern char gGameSystem[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
 void cMessage_ctor_cMessageNameR(void*, void*);
 void* cMessage_dtor(void*, short);
 Svc_7C0* cSystemContainer_GetSystem(void*, void*);
@@ -669,9 +669,9 @@ struct MsgB {
 };
 struct MsgRay : MsgB {
     int a24; int a28; HitInfo* info; V_002797C0 pos; V_002797C0 dir; Obj_7C0* src; Obj_7C0* tgt; int n; unsigned char b5C;
-    MsgRay(HitInfo* i, const V_002797C0& p, V_002797C0 d, Obj_7C0* s, Obj_7C0* t) : MsgB(g_LosRequestMsgClass) {
-        vtable = D_004D9180; a24 = 0; a28 = 0; info = i; V_002797C0* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; n = 4; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgRay() { vtable = D_004D9180; }
+    MsgRay(HitInfo* i, const V_002797C0& p, V_002797C0 d, Obj_7C0* s, Obj_7C0* t) : MsgB(cLosRequestMessage_mName) {
+        vtable = cLosRequestMessage_vtable; a24 = 0; a28 = 0; info = i; V_002797C0* dp = &pos; Q16(dp, &p); dir = d; src = s; tgt = t; n = 4; b5C = 0; pos.w = 1.0f; dir.w = 0.0f; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgRay() { vtable = cLosRequestMessage_vtable; }
 } __attribute__((aligned(16)));
 
 /* Returns whether the owner has model info. */
@@ -693,7 +693,7 @@ void cDecalMan_AddProjectedDecal(DecalMgr_7C0* self, V_002797C0* pos, int seed, 
     sum.z = 0.0f;
     sum.w = 0.0f;
     for (i = 0; i < 32; i++) {
-        Svc_7C0* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+        Svc_7C0* svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
         info.Init();
         MsgRay m(&info, *pos, Scale(self->dirs[i], k), 0, 0);
         svc->Post(&m);

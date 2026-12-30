@@ -42,8 +42,8 @@ extern int D_00571300;
 extern char D_00571304[];
 extern char D_004BE900[];
 extern cVector* D_00571484;
-extern cVector D_00571570[];
-extern cBox D_005716C0;
+extern cVector defaultBones[];
+extern cBox emptyBox;
 void func_0036E5D0(void*);
 void func_00407EC0(void*, int, void*);
 Monster* Monster_ctor(Monster* self);
@@ -101,10 +101,10 @@ Monster* Monster_ctor(Monster* self)
     self->X_MASK = kfrom(X_MASK2);
     D_00571300 = 1;
     func_00407EC0(D_00571304, 0xF, D_004BE900);
-    D_00571484 = D_00571570;
+    D_00571484 = defaultBones;
     cVector boneScale(1.0f, 1.0f, 1.0f, 1.0f);
-    for (j = 0; j < 21; j++) D_00571570[j] = boneScale;
-    D_005716C0.Reset();
-    D_005716C0.Extend(cVector(0.0f, 0.0f, 0.0f, 0.0f));
+    for (j = 0; j < 21; j++) defaultBones[j] = boneScale;
+    emptyBox.Reset();
+    emptyBox.Extend(cVector(0.0f, 0.0f, 0.0f, 0.0f));
     return self;
 }

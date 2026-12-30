@@ -114,7 +114,7 @@ static inline void merge_flush_func_0040BEA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "GobjMan_types.h"
 
-extern GobjEntry* D_00571770;
+extern GobjEntry* nGobjManager_mPlayerPtr;
 extern GobjId D_00571774;
 
 /* Publish the local player and retain its ID for subsequent validity checks. */
@@ -122,7 +122,7 @@ void nGobjManager_SetPlayer(GobjEntry* player)
 {
     GobjId missing;
     const GobjId* id;
-    D_00571770 = player;
+    nGobjManager_mPlayerPtr = player;
     if (player)
         id = &player->id;
     else {
@@ -140,25 +140,25 @@ static inline void merge_flush_func_0040BED0(void) {} /* merge_units */
 typedef struct Tgt40BF10 { char pad[0xC]; int serial; } Tgt40BF10;
 typedef struct Ref40BF10 { Tgt40BF10* obj; int serial; } Ref40BF10;
 #if 0 /* merge_units */
-extern Ref40BF10 D_00571770;
+extern Ref40BF10 nGobjManager_mPlayerPtr;
 #endif /* merge_units */
-#define D_00571770 (*(Ref40BF10*)&D_00571770) /* merge_units */
+#define nGobjManager_mPlayerPtr (*(Ref40BF10*)&nGobjManager_mPlayerPtr) /* merge_units */
 
 
 
 
 
 Tgt40BF10* nGobjManager_GetPlayer(void) {
-    Tgt40BF10* obj = D_00571770.obj;
+    Tgt40BF10* obj = nGobjManager_mPlayerPtr.obj;
     unsigned char valid = 1;
     if (!((obj != 0) ^ 1)) {
-        if (obj->serial != D_00571770.serial) {
+        if (obj->serial != nGobjManager_mPlayerPtr.serial) {
             valid = 0;
         }
     }
     return valid ? obj : 0;
 }
-#undef D_00571770 /* merge_units */
+#undef nGobjManager_mPlayerPtr /* merge_units */
 static inline void merge_flush_func_0040BF10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040BF10 */
@@ -184,7 +184,7 @@ void cArray_cObjectId_Find(int** out, PtrVec* v, int* id); /* gsynth: defined be
 struct GobjVirt { virtual ~GobjVirt(); };
 struct IdIter { int* p; };
 extern "C" {
-extern GobjScope* g_GobjRootScope;
+extern GobjScope* nGobjManager_mGobjAndNodeList;
 extern unsigned char g_GobjDeleting;
 extern char D_004BECA8[]; /* "GobjMan.cc" */
 int cSystem_GetObjectID_void(void); /* returns its argument + 0xC: here &obj->id */
@@ -245,7 +245,7 @@ static inline bool CanDelete(GobjScope* scope, int id)
 /* Deletes obj (with g_GobjDeleting set) when CanDelete allows it in the root scope. */
 extern "C" void nGobjManager_DeleteNow(GobjVirt* obj)
 {
-    GobjScope* root = g_GobjRootScope;
+    GobjScope* root = nGobjManager_mGobjAndNodeList;
     int id = cSystem_GetObjectID_void();
     if (CanDelete(root, id)) {
         g_GobjDeleting = 1;
@@ -433,7 +433,7 @@ static inline void merge_flush_func_0040C240(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 extern "C" {
-extern GobjScope* g_GobjWorldScope;
+extern GobjScope* nGobjManager_mGobjList;
 #if 0 /* merge_units */
 extern int g_GobjIdCounters[256];
 #endif /* merge_units */
@@ -468,12 +468,12 @@ extern "C" void nGobjManager_InitIDs(void)
     if (scope) {
         cBaseObjList_ctor(scope, 4500, 0);
     }
-    g_GobjRootScope = scope;
+    nGobjManager_mGobjAndNodeList = scope;
     scope = (GobjScope*)AllocL_n1(sizeof(GobjScope), D_004BECA8, 0xD0);
     if (scope) {
-        cBaseObjList_ctor(scope, 2500, g_GobjRootScope);
+        cBaseObjList_ctor(scope, 2500, nGobjManager_mGobjAndNodeList);
     }
-    g_GobjWorldScope = scope;
+    nGobjManager_mGobjList = scope;
 #if REGION_KOR
     /* Korean: the array is cleared from the last element down */
     for (i = 255; i >= 0; i--) {
@@ -527,7 +527,7 @@ extern GobjEntry* cObjList_cGOBJPtr_LookupObj(GobjScope* scope, const GobjId* id
 /* Check whether a valid category and index already identify a visible object. */
 GobjEntry* nGobjManager_LookupGOBJ_int_int(unsigned int category, unsigned int index)
 {
-    GobjScope* root = g_GobjRootScope;
+    GobjScope* root = nGobjManager_mGobjAndNodeList;
     GobjId id;
     if (!cObjectId_IsValidLevelID(category) || !cObjectId_IsValidItemID(index))
         return 0;
@@ -596,7 +596,7 @@ extern GobjScope* cBaseObjList_GetParent(GobjScope* scope);
 GobjEntry* nGobjManager_LookupGOBJ_cObjectIdR(const GobjId* id) {
     GobjEntry* o;
     GobjScope* s;
-    GobjScope* root = g_GobjRootScope;
+    GobjScope* root = nGobjManager_mGobjAndNodeList;
     o = cBaseObjList_LookupObj(root, id);
     if (o) {
         for (s = cSystem_GetOwningList(o); s; s = cBaseObjList_GetParent(s)) {
@@ -655,9 +655,9 @@ extern "C" void cTimerDisable_ctor(AllocGuardCall* g);
 struct AllocGuardCall { char c; AllocGuardCall() { cTimerDisable_ctor(this); } __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~AllocGuardCall() { cTimerDisable_dtor(this, -1); } };
 extern "C" {
 #if 0 /* merge_units */
-extern void* g_GobjWorldScope;
+extern void* nGobjManager_mGobjList;
 #endif /* merge_units */
-#define g_GobjWorldScope (*(void **)&g_GobjWorldScope) /* merge_units */
+#define nGobjManager_mGobjList (*(void **)&nGobjManager_mGobjList) /* merge_units */
 
 
 
@@ -667,7 +667,7 @@ extern void* g_GobjWorldScope;
 extern Pool_40C5D0* D_00571750;
 extern Pool_40C5D0* D_00571758;
 extern Pool_40C5D0* D_00571760;
-extern char D_00571C10[]; /* global id -> object map (GobjMap) */
+extern char cBaseObjList_sObjMap[]; /* global id -> object map (GobjMap) */
 GobjIterB cArray_cGOBJPtr_Begin(int v);
 void cArray_cGOBJPtr_End(GobjIter* out, int v);
 int cObjList_cGOBJPtr_GetList(void* p);
@@ -705,7 +705,7 @@ extern "C" void nGobjManager_RemoveAll(void)
 {
     nGobjManager_PurgeRemovals();
     {
-        void* root = g_GobjRootScope;
+        void* root = nGobjManager_mGobjAndNodeList;
         GobjIter end;
         unsigned char wasDeleting;
         cArray_cGOBJPtr_End(&end, cObjList_cGOBJPtr_GetList(root));
@@ -719,11 +719,11 @@ extern "C" void nGobjManager_RemoveAll(void)
         }
         g_GobjDeleting = wasDeleting;
     }
-    std_tree_pair_cObjectId_value_compare_clear(D_00571C10);
-    DeleteScope(g_GobjWorldScope, 0xA0);
-    DeleteScope(g_GobjRootScope, 0xA1);
-    g_GobjWorldScope = 0;
-    g_GobjRootScope = 0;
+    std_tree_pair_cObjectId_value_compare_clear(cBaseObjList_sObjMap);
+    DeleteScope(nGobjManager_mGobjList, 0xA0);
+    DeleteScope(nGobjManager_mGobjAndNodeList, 0xA1);
+    nGobjManager_mGobjList = 0;
+    nGobjManager_mGobjAndNodeList = 0;
     if (D_00571750) {
         D_00571750->unk04 = 0;
         D_00571758->unk04 = 0;
@@ -738,7 +738,7 @@ extern "C" void nGobjManager_RemoveAll(void)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Deallocate /* merge_units */
-#undef g_GobjWorldScope /* merge_units */
+#undef nGobjManager_mGobjList /* merge_units */
 #undef cObjList_cGOBJPtr_dtor /* merge_units */
 #undef std_tree_pair_cObjectId_value_compare_clear /* merge_units */
 static inline void merge_flush_func_0040C5D0(void) {} /* merge_units */
@@ -775,9 +775,9 @@ static inline void merge_flush_func_0040C8E0(void) {} /* merge_units */
 /* merge_units: begin GobjMan_40C940 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* g_GobjRootScope;
+extern void* nGobjManager_mGobjAndNodeList;
 #endif /* merge_units */
-#define g_GobjRootScope (*(void **)&g_GobjRootScope) /* merge_units */
+#define nGobjManager_mGobjAndNodeList (*(void **)&nGobjManager_mGobjAndNodeList) /* merge_units */
 
 
 
@@ -801,10 +801,10 @@ int cBaseObjList_Add(int registry, int obj); /* merge_units */
 void nGobjManager_AddNode(void* obj)
 {
     void* registry;
-    cSystem_SetOwningList(obj, registry = g_GobjRootScope);
+    cSystem_SetOwningList(obj, registry = nGobjManager_mGobjAndNodeList);
     cBaseObjList_Add(registry, obj);
 }
-#undef g_GobjRootScope /* merge_units */
+#undef nGobjManager_mGobjAndNodeList /* merge_units */
 #undef cBaseObjList_Add /* merge_units */
 static inline void merge_flush_GobjMan_40C940(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -830,7 +830,7 @@ extern void cBaseObjList_Remove(GobjScope* registry, GobjEntry* object);
 void nGobjManager_RemoveGOBJ(GobjEntry* object)
 {
     if (object)
-        cBaseObjList_Remove(g_GobjWorldScope, object);
+        cBaseObjList_Remove(nGobjManager_mGobjList, object);
 }
 static inline void merge_flush_func_0040C9A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -845,17 +845,17 @@ static inline void merge_flush_func_0040C9A0(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int g_GobjRootScope;
+extern int nGobjManager_mGobjAndNodeList;
 #endif /* merge_units */
-#define g_GobjRootScope (*(int*)&g_GobjRootScope) /* merge_units */
+#define nGobjManager_mGobjAndNodeList (*(int*)&nGobjManager_mGobjAndNodeList) /* merge_units */
 
 
 /* Object registry (actor array). Declared as bytes: an int declaration changes
  * the register choice in nGobjManager_AddGOBJ. */
 #if 0 /* merge_units */
-extern char g_GobjWorldScope[];
+extern char nGobjManager_mGobjList[];
 #endif /* merge_units */
-#define g_GobjWorldScope ((char*)&g_GobjWorldScope) /* merge_units */
+#define nGobjManager_mGobjList ((char*)&nGobjManager_mGobjList) /* merge_units */
 
 
 
@@ -873,21 +873,21 @@ int nGobjManager_AddGOBJ(int obj) {
     int registry;
     int ret;
 
-    registry = *(int*)g_GobjWorldScope;
+    registry = *(int*)nGobjManager_mGobjList;
     cSystem_SetOwningList(obj, registry);
     ret = cBaseObjList_Add(registry, obj);
     return ret;
 }
 
 int nGobjManager_GetGOBJAndNodeList(void) {
-    return g_GobjRootScope;
+    return nGobjManager_mGobjAndNodeList;
 }
 
 int nGobjManager_GetGOBJList(void) {
-    return *(int*)g_GobjWorldScope;
+    return *(int*)nGobjManager_mGobjList;
 }
-#undef g_GobjRootScope /* merge_units */
-#undef g_GobjWorldScope /* merge_units */
+#undef nGobjManager_mGobjAndNodeList /* merge_units */
+#undef nGobjManager_mGobjList /* merge_units */
 #undef cSystem_SetOwningList /* merge_units */
 static inline void merge_flush_func_0040C9D0(void) {} /* merge_units */
 #pragma pop /* merge_units */

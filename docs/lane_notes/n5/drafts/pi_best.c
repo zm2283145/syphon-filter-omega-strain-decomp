@@ -71,15 +71,15 @@ typedef void (*FnOut)(void*, char*);
 typedef void (*FnE4)(void*, char**);
 typedef void (*Fn64)(char**, void*, int, int);
 
-extern char D_0055A300[], g_ActorActionMsgClass[], D_0055D4D8[];
-extern char D_004E0840[], D_004E0180[], D_004E0120[], D_004E0200[], D_004D9320[], D_004D9DA0[], D_004DAE30[];
-extern char g_Game[], g_CameraObject[], D_004A75A0[], D_004A77B8[], D_004A77C8[], D_004A77D8[], D_004A77E8[], D_004A77F0[];
-extern char g_NoneWord[];
+extern char nDevices_mJoystick[], nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cMoveMsg_Template_mName[];
+extern char nMSGLIB_cCharActionMsg_vtable[], D_004E0180[], D_004E0120[], nMSGLIB_cCharActionMsg_TargetInfo_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[], nMSGLIB_cMoveMsg_Template_vtable[], D_004DAE30[];
+extern char gGameSystem[], g_CameraObject[], D_004A75A0[], D_004A77B8[], D_004A77C8[], D_004A77D8[], D_004A77E8[], D_004A77F0[];
+extern char nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId[];
 extern char* g_Hud;
 extern float D_004BBE10, D_004BBE18, D_004FFB98, D_0048AE58, D_0048AE60, D_0048AE68, D_0048AE80, D_0048AE88;
 extern float D_004A7548, D_004A7560, D_004A7568, D_004A7588, D_004A7598;
-extern unsigned char g_LoadoutPending, g_GameState, D_005721C0, g_IsMultiplayer, D_0048AE90, D_0048AE98;
-extern int g_HumanActorClassKey, g_HotboxTracker, D_004FFC10, g_TimerAccum;
+extern unsigned char g_LoadoutPending, g_GameState, cDME_m_bIsHost, cDME_m_bIsMultiplayer, D_0048AE90, D_0048AE98;
+extern int cHuman_mSubclassId, g_HotboxTracker, D_004FFC10, g_TimerAccum;
 extern long g_TickCounter64;
 extern signed char D_0049D02C;
 
@@ -493,7 +493,7 @@ static inline unsigned char IWA(char* a) { char* sec = AP(0x3314); return sec ? 
 static inline int NotAB(char* s) { return !SB(0xAB); }
 static inline unsigned char GateOk()
 {
-    if (g_IsMultiplayer) return D_005721C0;
+    if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost;
     return 1;
 }
 static inline Vec2f StickL(char* p)
@@ -580,38 +580,38 @@ static inline void SendEv_(char* dst, int id, int fl, int f)
 {
     Ev30 e;
     char* ep = e.c;
-    cMessage_ctor_cMessageNameR(ep, g_ActorActionMsgClass);
-    PP(ep, 0) = D_004E0840;
+    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cCharActionMsg_mName);
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_vtable;
     PI(ep, 0x24) = id;
     PB(ep, 0x28) = 0;
     if (fl) PB(&e, 0x20) = 1;
     QueueMessage_cMessageR_cSystemP_int(ep, dst, f);
-    PP(&e, 0) = D_004E0840;
+    PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(ep, 0);
 }
 static inline void SendEvN_(char* dst, int id, int f)
 {
     Ev30 e;
     char* ep = e.c;
-    cMessage_ctor_cMessageNameR(ep, g_ActorActionMsgClass);
-    PP(ep, 0) = D_004E0840;
+    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cCharActionMsg_mName);
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_vtable;
     PI(ep, 0x24) = id;
     PB(ep, 0x28) = 0;
     QueueMessage_cMessageR_cSystemP_int(ep, dst, f);
-    PP(&e, 0) = D_004E0840;
+    PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(ep, 0);
 }
 static inline void SendEvF_(char* dst, int id, int f)
 {
     Ev30 e;
     char* ep = e.c;
-    cMessage_ctor_cMessageNameR(ep, g_ActorActionMsgClass);
-    PP(ep, 0) = D_004E0840;
+    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cCharActionMsg_mName);
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_vtable;
     PI(ep, 0x24) = id;
     PB(ep, 0x28) = 0;
     PB(&e, 0x20) = 1;
     QueueMessage_cMessageR_cSystemP_int(ep, dst, f);
-    PP(&e, 0) = D_004E0840;
+    PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(ep, 0);
 }
 static inline void SendCas_(char* dst, int k, int n, char* vt, unsigned char* b)
@@ -647,13 +647,13 @@ struct Ax {
 static inline float AxR(char* p, int o) { return U2F(PU(p, o)) / D_004BBE18; }
 static inline unsigned char IsSt(char* s, int n) { return SI(0x38) == n; }
 static inline unsigned char IsK(char* o, int k) { return PI(o, 0x4C) == k; }
-static inline unsigned char IsA(char* o) { return IsK(o, g_HumanActorClassKey); }
+static inline unsigned char IsA(char* o) { return IsK(o, cHuman_mSubclassId); }
 
 static inline void SendFx(Snd* sd)
 {
     Ev80 em;
     EffectMsg_WrapRequest(&em, sd);
-    QueueMessage_cMessageR_cSystemP_int(&em, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&em, gGameSystem, 1);
     PP(&em, 0) = D_004DAE30;
     cString_dtor(em.c + 0x30, -1);
     cMessage_dtor(&em, 0);
@@ -705,12 +705,12 @@ static inline void SendRot(char* o, Mtx* m)
 {
     Ev70 e;
     char* ep = e.c;
-    cMessage_ctor_cMessageNameR(ep, D_0055D4D8);
-    PP(ep, 0) = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cMoveMsg_Template_mName);
+    PP(ep, 0) = nMSGLIB_cMoveMsg_Template_vtable;
     PB(ep, 0x24) = 4;
     cMatrix_ctor_cMatrixR(ep + 0x30, m);
     QueueMessage_cMessageR_cSystemP_int(ep, o, 1);
-    PP(&e, 0) = D_004D9DA0;
+    PP(&e, 0) = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(ep, 0);
 }
 
@@ -744,13 +744,13 @@ static inline void SendXf(char* o, V4* dd)
     Ev70 e;
     char* ep = e.c;
     int id;
-    cMessage_ctor_cMessageNameR(ep, D_0055D4D8);
-    PP(ep, 0) = D_004D9DA0;
+    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cMoveMsg_Template_mName);
+    PP(ep, 0) = nMSGLIB_cMoveMsg_Template_vtable;
     PB(ep, 0x24) = 3;
     id = cMatrix_GetUnit();
     MkXf(ep, id, dd);
     QueueMessage_cMessageR_cSystemP_int(ep, o, 1);
-    PP(&e, 0) = D_004D9DA0;
+    PP(&e, 0) = nMSGLIB_cMoveMsg_Template_vtable;
     cMessage_dtor(ep, 0);
 }
 static inline void SetThrow(char* s)
@@ -793,8 +793,8 @@ static inline unsigned char FaF(char* inv, int ammo) { return cWeapon_IsFullyAut
 static inline void MakeTI(char* ep, V4 tgt, float pw, int ex, int ref, unsigned char aim)
 {
     cCharActionMsg_ctor_int_eParamType(ep, 0x3B, 0xB);
-    PP(ep, 0) = D_004E0200;
-    cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : g_NoneWord, ex, aim, &tgt, pw);
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
+    cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId, ex, aim, &tgt, pw);
 }
 
 static inline void MakeTI3(char* ep, char* s, int aim)
@@ -804,8 +804,8 @@ static inline void MakeTI3(char* ep, char* s, int aim)
     int ex = SI(0xE4);
     int ref = cSafePtr_cGOBJ_opCast_cGOBJPtr(s + 0xC0);
     cCharActionMsg_ctor_int_eParamType(ep, 0x3B, 0xB);
-    PP(ep, 0) = D_004E0200;
-    { V4* tp = &tgt; cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : g_NoneWord, ex, aim, tp, pw); }
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
+    { V4* tp = &tgt; cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId, ex, aim, tp, pw); }
 }
 static inline void MakeTI4(char* ep, char* s, unsigned char aim)
 {
@@ -814,8 +814,8 @@ static inline void MakeTI4(char* ep, char* s, unsigned char aim)
     int ex = SI(0xE4);
     int ref = cSafePtr_cGOBJ_opCast_cGOBJPtr(s + 0xC0);
     cCharActionMsg_ctor_int_eParamType(ep, 0x3B, 0xB);
-    PP(ep, 0) = D_004E0200;
-    cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : g_NoneWord, ex, aim, &tgt, pw);
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
+    cTargetInfo_ctor_cObjectIdR_int_bool_cVectorR_etc(ep + 0x30, ref ? cSystem_GetObjectID_void_2(ref) : nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId, ex, aim, &tgt, pw);
 }
 static inline void SetX(V4* d, const V4& o) { long128* dst = (long128*)d; long128 q; const long128* src = (const long128*)&o; __asm__ volatile("paddub %0, $0, $0" : "=r"(q) : "r"(src), "r"(dst)); q = *src; *dst = q; }
 static inline void SetX2(V4* d, const V4& o) { const long128* src = (const long128*)&o; long128* dst = (long128*)d; long128 q; __asm__ volatile("paddub %0, $0, $0" : "=r"(q) : "r"(src), "r"(dst)); q = *src; *dst = q; }
@@ -874,7 +874,7 @@ extern "C" void PlayerInput_Update(char* s, float dt, char* c, char* o)
     isA = 1;
 skip:
     if (isA) a = o; else a = 0;
-    pd = D_0055A300;
+    pd = nDevices_mJoystick;
     float x0 = U2F(PU(pd, 0x36C));
     float x1 = U2F(PU(pd, 0x374));
     float x2 = U2F(PU(pd, 0x370));
@@ -1002,11 +1002,11 @@ skip:
     hudAct = PB(g_Hud, 0x6AA);
     hasSel = GuiGameScreen_IsChooseMenuActive(PP(g_Hud, 0x6A4));
     if (!menu && !pause && g_GameState == 0xF && D_004FFB98 && cJoystick_IsDormant(pd)) {
-        if (!g_IsMultiplayer || (g_IsMultiplayer && GateOk())) {
+        if (!cDME_m_bIsMultiplayer || (cDME_m_bIsMultiplayer && GateOk())) {
             SF(4) += dt;
             float lim = D_004FFB98;
             if (!(SF(4) <= lim)) {
-                cGameSystem_Restart(g_Game, 2);
+                cGameSystem_Restart(gGameSystem, 2);
             }
         }
     } else {
@@ -1022,7 +1022,7 @@ skip:
         b.f[2] = 0.0f;
         if (b.f[9] && !SB(0xAD) && pause) {
             cObjectiveMan_DeactivateObjectiveScreen(ObjMan_GetService());
-            cGameSystem_PauseGame(g_Game, 0);
+            cGameSystem_PauseGame(gGameSystem, 0);
         }
         b.f[9] = 0.0f;
         b.f[7] = 0.0f;
@@ -1114,13 +1114,13 @@ skip:
         if (SI(0x134) > 0 && cSafePtr_cHuman_opCast_cHumanPtr(a + 0x3478)) {
             Ev30 e;
             char* ep = e.c;
-            cMessage_ctor_cMessageNameR(ep, g_ActorActionMsgClass);
-            PP(ep, 0) = D_004E0840;
+            cMessage_ctor_cMessageNameR(ep, nMSGLIB_cCharActionMsg_mName);
+            PP(ep, 0) = nMSGLIB_cCharActionMsg_vtable;
             PI(ep, 0x24) = 0x2C;
             PB(ep, 0x28) = 0;
             PB(&e, 0x20) = 1;
             QueueMessage_cMessageR_cSystemP_int(ep, a, 1);
-            PP(&e, 0) = D_004E0840;
+            PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
             cMessage_dtor(ep, 0);
         }
         {
@@ -1140,7 +1140,7 @@ skip:
                     SB(0xAD) = 1;
                     cPlayerControls_KillPickup(s);
                     b.f[9] = 0.0f;
-                    cJoystick_Debounce(D_0055A300);
+                    cJoystick_Debounce(nDevices_mJoystick);
                     {
                         char* q = sd.c;
                         int none;
@@ -1233,7 +1233,7 @@ skip:
         if (SB(0xA4) && !b.f[0] && PI(PP(g_Hud, 0x6A4), 0xD4) != 1 && cPlayerControls_CanChangeWeapon(s, a)) {
             char* pk = SP(0x128);
             cWeapon_SelectNext(AP(0x3524), !(pk && Pk98(pk)));
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 cPlayerControls_NetSelectNextWeapon(s, a);
             }
         }
@@ -1243,7 +1243,7 @@ skip:
             }
             if (PB(g_Hud, 0x6A8)) {
                 cHud_DeactivateObjectiveMenu(g_Hud);
-                cGameSystem_PauseGame(g_Game, 0);
+                cGameSystem_PauseGame(gGameSystem, 0);
             } else {
                 cHud_ActivateObjectiveMenu(g_Hud);
             }
@@ -1573,8 +1573,8 @@ skip:
         }
         if (o && a) {
             float m;
-            SendCas(o, 3, 1, D_004D9320, &D_0048AE90);
-            SendCas(o, 4, 1, D_004D9320, &D_0048AE98);
+            SendCas(o, 3, 1, nMSGLIB_cCharActionMsg_Bool_vtable, &D_0048AE90);
+            SendCas(o, 4, 1, nMSGLIB_cCharActionMsg_Bool_vtable, &D_0048AE98);
             m = Remap(spd);
             SendMot(o, &mv, m, lookY * rate, quiet);
             cPlayerControls_UpdateCharacterZRotation(s, a, bigWalk, hgt);
@@ -1750,7 +1750,7 @@ skip:
                         }
                         QueueMessage_cMessageR_cSystemP_int(e.c, o, 0);
                         SF(0x120) = 0.0f;
-                        PP(&e, 0) = D_004E0200;
+                        PP(&e, 0) = nMSGLIB_cCharActionMsg_TargetInfo_vtable;
                         cCharActionMsg_dtor(&e, 0);
                     }
                 } else if (((unsigned char)cls) == 0 || ((unsigned char)cls) == 5) {

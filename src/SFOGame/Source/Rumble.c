@@ -11,24 +11,24 @@
 #pragma cplusplus on
 struct E26BC20 { unsigned char b0; int i4; float f8; int iC; float f10; int i14; unsigned char b18; };
 struct C26BC20 { char pad[0x1C0]; };
-extern int D_004FF020;
+extern int vibFrame;
 extern unsigned char D_004FF028;
-extern char D_004FEED0[];
-extern C26BC20 D_0055A300[2];
+extern char vibData[];
+extern C26BC20 nDevices_mJoystick[2];
 extern "C" int cJoyPad_SetVibration(void* p, int f, int n);
 extern "C" void nRumbleManager_NextFrame(float dt) {
     int k;
-    D_004FF020++;
+    vibFrame++;
     for (k = 0; k < 2; k++) {
         unsigned char flag = 0;
         int sum = 0;
         if (D_004FF028) {
             int j;
             for (j = 0; j < 6; j++) {
-                E26BC20* e = &((E26BC20 (*)[6])D_004FEED0)[k][j];
+                E26BC20* e = &((E26BC20 (*)[6])vibData)[k][j];
                 if (e->b18) {
                     e->f10 += dt;
-                    if (D_004FF020 % e->iC == 0) {
+                    if (vibFrame % e->iC == 0) {
                         flag = (flag | e->b0) != 0;
                         sum += e->i4;
                     }
@@ -38,7 +38,7 @@ extern "C" void nRumbleManager_NextFrame(float dt) {
                 }
             }
         }
-        cJoyPad_SetVibration((char*)&D_0055A300[k] + 0x40, flag, sum);
+        cJoyPad_SetVibration((char*)&nDevices_mJoystick[k] + 0x40, flag, sum);
     }
 }
 static inline void merge_flush_func_0026BC20(void) {} /* merge_units */
@@ -60,7 +60,7 @@ int nRumbleManager_StopAll(void) {
     int cond;
 
     a0 = 0;
-    v1 = (int)D_004FEED0;
+    v1 = (int)vibData;
 L0026BD78:;
     *(char*)((char*)v1 + REGION_KSEL(24, 0xa4)) = 0;
     *(char*)((char*)v1 + REGION_KSEL(52, 0x88)) = 0;
@@ -97,7 +97,7 @@ static unsigned int dat_0048B270[2] = { 0x1, 0x0 };
 int nRumbleManager_Start(int idx, unsigned char type, int a, int b, float f) {
     int i;
     for (i = 0; i < 6; i++) {
-        C4Slot26B* s = &((C4Slot26B (*)[6])D_004FEED0)[idx][i];
+        C4Slot26B* s = &((C4Slot26B (*)[6])vibData)[idx][i];
         if (!s->used) {
             int id;
             s->used = 1;

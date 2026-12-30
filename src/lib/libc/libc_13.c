@@ -34,13 +34,13 @@ int Newlib_SigtrampR(struct _reent128878 *ptr, int sig)
 /* merge_units: begin func_00128910 */
 #include "types.h"
 
-extern char D_00489738[];
+extern char _impure_ptr[];
 extern int Newlib_RaiseR(int, int);
 
 int Libc_Raise(int a0) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_RaiseR(tmp0, a0);
 }
 /* merge_units: end func_00128910 */
@@ -51,7 +51,7 @@ extern int Newlib_SignalR(int, int, int);
 int Libc_Signal(int a0, int a1) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_SignalR(tmp0, a0, a1);
 }
 /* merge_units: end func_00128930 */
@@ -66,7 +66,7 @@ extern int Newlib_InitSignalR(int);
 int Newlib_InitSignal(void) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_InitSignalR(tmp0);
 }
 #undef Newlib_InitSignalR /* merge_units */
@@ -82,7 +82,7 @@ extern int Newlib_SigtrampR(int, int);
 int Newlib_Sigtramp(int a0) {
     int tmp0;
 
-    tmp0 = *(int*)D_00489738;
+    tmp0 = *(int*)_impure_ptr;
     return Newlib_SigtrampR(tmp0, a0);
 }
 #undef Newlib_SigtrampR /* merge_units */

@@ -9,7 +9,7 @@ extern void cMoveMsg_Template_1_dtor();
 extern void cPlayerRespawnCB_Call();
 extern void cPlayerRespawnCB_dtor();
 
-void *D_004D9DA0[8] = {
+void *nMSGLIB_cMoveMsg_Template_vtable[8] = {
     0, 0, &cMoveMsg_Template_1_dtor, &cMoveMsg_Template_1_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
@@ -19,7 +19,7 @@ void *D_004D9DC0[8] = {
     &cPlayerRespawnCB_Call, 0, 0, 0,
 };
 
-void *D_004D9DE0[8] = {
+void *cCBData_vtable[8] = {
     0, 0, &cCBData_dtor, &cCBData_IsReferencing,
     0, 0, 0, 0,
 };

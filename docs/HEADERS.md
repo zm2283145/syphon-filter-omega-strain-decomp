@@ -60,8 +60,8 @@ Rules of thumb:
 
 | Header | Provides | Use | Users | Example |
 |---|---|---|---|---|
-| `anim_channel_base_dtor.h` | AnimChannelBase (vtable D_004DA380) deleting dtor | `DEFINE_ANIM_CHANNEL_BASE_DTOR` | 2 | src/SFOGame/Source/gameCamera_11.c |
-| `anim_channel_dtor.h` | AnimChannelBase-derived (vtable D_004DA840) deleting dtors | `DEFINE_ANIM_CHANNEL_DTOR, DEFINE_ANIM_CHANNEL_DTOR_DEEP` | 4 | src/SFOGame/Source/human_98.c |
+| `anim_channel_base_dtor.h` | AnimChannelBase (vtable cSplinedMotion_float_vtable) deleting dtor | `DEFINE_ANIM_CHANNEL_BASE_DTOR` | 2 | src/SFOGame/Source/gameCamera_11.c |
+| `anim_channel_dtor.h` | AnimChannelBase-derived (vtable cSplinedMotion_Scalar0To1_vtable) deleting dtors | `DEFINE_ANIM_CHANNEL_DTOR, DEFINE_ANIM_CHANNEL_DTOR_DEEP` | 4 | src/SFOGame/Source/human_98.c |
 | `base_dtor_chain.h` | Deleting dtor whose only work is the non-deleting base dtor | `DEFINE_BASE_DTOR_CHAIN` | 81 | src/main/game/game_13B2E0.c |
 | `buf_holder_dtor.h` | Buffer-holder dtor clones (free data at +8), deep/shallow | `BufHolder` | 75 | src/main/game/game_13A040.c |
 | `clear_buffer_dtor.h` | Deleting dtor of a vector of trivially destructible elements | `DEFINE_CLEAR_BUFFER_DTOR` | 10 | src/SFOGame/Source/Env_2.c |
@@ -86,7 +86,7 @@ Rules of thumb:
 | `release_buffer_call_dtor.h` | Deleting dtor: preFn(self) then release buffer at +8 | `DEFINE_RELEASE_BUFFER_CALL_DTOR` | 4 | src/main/GuiKeyboard/GuiKeyboard_32A0B0.c |
 | `self_call_dtor.h` | Deleting dtor whose body is one cleanupFn(self) call | `DEFINE_SELF_CALL_DTOR` | 2 | src/Libs/SFOLib/Source/lights_9.c |
 | `stream_string_dtor.h` | String-holder dtor clones (31 copies) | `StreamStringStorage` | 31 | src/SFOGame/Source/game_53.c |
-| `triple_member_dtor_de8a0.h` | Deleting dtor of the vtable D_004DE8A0 class (three members) | `DEFINE_TRIPLE_MEMBER_DTOR_DE8A0` | 3 | src/SFOGame/Source/GuiNetJoinMission_10.c |
+| `triple_member_dtor_de8a0.h` | Deleting dtor of the vtable GuiMissionLobbyScreen_vtable class (three members) | `DEFINE_TRIPLE_MEMBER_DTOR_DE8A0` | 3 | src/SFOGame/Source/GuiNetJoinMission_10.c |
 | `trivial_dtor.h` | Deleting dtor of a class with nothing to destroy | `DEFINE_TRIVIAL_DTOR` | 57 | src/SFOGame/Source/scene_6.c |
 | `two_member_dtor.h` | Deleting dtor destroying two members | `DEFINE_TWO_MEMBER_DTOR` | 2 | src/SFOGame/Source/GuiStartMenu_33.c |
 | `vector_array_member_dtor.h` | Deleting dtor of an object whose subobject +0x4C owns a vector | `DEFINE_VECTOR_ARRAY_MEMBER_DTOR` | 3 | src/SFOGame/Source/GuiEquipmentModify_8.c |
@@ -202,19 +202,19 @@ Rules of thumb:
 | `message_pack.h` | Message Pack() serialisers (MP_I/MP_S/MP_U/MP_H fields) | `DEFINE_MESSAGE_PACK, DEFINE_MESSAGE_PACK_NOTYPE, DEFINE_MESSAGE_PACK_PRE` | 38 | src/SFOGame/Source/game_msg_4.c |
 | `msg_clone.h` | Message clone (new T(*self)) with inlined copy ctors | `MSG_CLONE_BEGIN` | 36 | src/SFOGame/Source/weapon_35.c |
 | `msg_clone_inline28.h` | Clone() of a 0x28-byte message, ctor fully inlined | `DEFINE_MSG_CLONE_INLINE28` | 2 | src/SFOGame/Source/NetQuickChatMsg_2.c |
-| `net_local_id.h` | Inlined local-player net id helpers (D_00494178) | `NetLocalId, NetObjId` | 36 | src/Libs/SFOLib/Source/NetObj_2.c |
+| `net_local_id.h` | Inlined local-player net id helpers (cDME_m_nClientIndex) | `NetLocalId, NetObjId` | 36 | src/Libs/SFOLib/Source/NetObj_2.c |
 | `net_msg_clone.h` | Clone (slot 1) of network messages | `DEFINE_NET_MSG_CLONE` | 28 | src/SFOGame/Source/hud_netlobby_9.c |
 | `net_owner.h` | Session ownership test for 0x002D2xxx net handlers | `NetOwnerHdl` | 4 | src/SFOGame/Source/NetHuman_2.c |
-| `net_owner_map.h` | 0x0043Axxx owner-map updates (55-entry table D_00583888) | `DEFINE_NET_OWNER_MAP` | 5 | src/Libs/SFOLib/Source/GenInfoObject_4.c |
-| `net_recv_guard.h` | NetRecvGuard scoped 'inside receive' flag (D_005723C8) | `NetRecvGuard` | 24 | src/SFOGame/Source/game_msg_2.c |
+| `net_owner_map.h` | 0x0043Axxx owner-map updates (55-entry table cGenInfoObject_m_pGenInfo) | `DEFINE_NET_OWNER_MAP` | 5 | src/Libs/SFOLib/Source/GenInfoObject_4.c |
+| `net_recv_guard.h` | NetRecvGuard scoped 'inside receive' flag (cDME_m_bInCallback) | `NetRecvGuard` | 24 | src/SFOGame/Source/game_msg_2.c |
 | `net_register_type.h` | Net message type registration (NETREG_BEGIN/FIELD/END) | `NETREG_BEGIN, NETREG_BEGIN_KEEP, NETREG_FIELD` | 15 | src/SFOGame/Source/game_msg_3.c |
 | `net_transfer_types.h` | C++ TransferController virtual view (net object transfer) | `TransferController, TransferObjectMethods, TransferTimerNode` | 4 | src/main/NetObjectMgr/func_0042CF30.c |
 | `net_write_one_word.h` | Serialize slot 4: write word at +0x24 | `DEFINE_NET_WRITE_ONE_WORD` | 3 | src/SFOGame/Source/player_msg.c |
 | `net_write_two_words.h` | Serialize slot 4: write words at +0x24/+0x28 | `DEFINE_NET_WRITE_TWO_WORDS` | 3 | src/SFOGame/Source/human_130.c |
-| `network_admission.h` | C++ inline lobby admission checks over net globals (D_00572538, ...) + SoftwareDoubleBits | `retry_threshold, player_count, admission_available` | 4 | src/Libs/SFOLib/Source/DME_13.c |
+| `network_admission.h` | C++ inline lobby admission checks over net globals (cThreadMgr_m_MillisecondTimer, ...) + SoftwareDoubleBits | `retry_threshold, player_count, admission_available` | 4 | src/Libs/SFOLib/Source/DME_13.c |
 | `network_session_types.h` | NetworkThreadStatus / NetworkGameAddress / NetworkGameList | `NetworkThreadStatus, NetworkGameAddress, NetworkGameList` | 2 | src/Libs/SFOLib/Source/DME_8.c |
 | `network_value_event_types.h` | NetworkValueEvent / NetworkValuePacket / handler typedef | `NetworkValueEvent, NetworkValuePacket` | 1 | src/Libs/SFOLib/Source/ActivateMsg_3.c |
-| `npc_auth.h` | NpcAuth_IsLocal() + NetEvent_Send proto (net authority flags D_005721C0/C8) | `NpcAuth_IsLocal` | 36 | src/SFOGame/Source/NetNPC_2.c |
+| `npc_auth.h` | NpcAuth_IsLocal() + NetEvent_Send proto (net authority flags cDME_m_bIsHost/C8) | `NpcAuth_IsLocal` | 36 | src/SFOGame/Source/NetNPC_2.c |
 | `payload_message_clone.h` | Clone() of message with out-of-line payload copy | `DEFINE_PAYLOAD_MESSAGE_CLONE` | 4 | src/main/game/game_13B0C0.c |
 | `payload_message_clone_latevt_p.h` | payload_message_clone_p, vtable stored after payload | `DEFINE_PAYLOAD_MESSAGE_CLONE_LATEVT_P` | 1 | src/Libs/SFOLib/Source/character_3.c |
 | `payload_message_clone_p.h` | payload_message_clone with base copy-ctor param | `DEFINE_PAYLOAD_MESSAGE_CLONE_P` | 0 | - |
@@ -227,7 +227,7 @@ Rules of thumb:
 
 | Header | Provides | Use | Users | Example |
 |---|---|---|---|---|
-| `call_global_hook.h` | Call the function pointer in D_00485E80 (tail calls off) | `DEFINE_CALL_GLOBAL_HOOK` | 3 | src/main/func_00100A80.c |
+| `call_global_hook.h` | Call the function pointer in std_thandler (tail calls off) | `DEFINE_CALL_GLOBAL_HOOK` | 3 | src/main/func_00100A80.c |
 | `call_global_hook_p.h` | call_global_hook with the hook symbol as a parameter | `DEFINE_CALL_GLOBAL_HOOK_P` | 0 | - |
 | `call_with_global_arg.h` | gcc296 -G0: tail-call func_0010D1A0 with a global | `DEFINE_CALL_WITH_GLOBAL_ARG` | 2 | src/lib/func_002BC7C8.c |
 | `call_wrapper_o1.h` | Unoptimised one-call wrappers | `DEFINE_CALL_WRAPPER` | 6 | src/main/func_0020A610.c |
@@ -295,7 +295,7 @@ Rules of thumb:
 | `NetObjectMgr_types.h` | NetObjectUpdate, NetSessionEntry, RbTree | `NetObjectUpdate, NetSessionEntry, RbTree` | 9 | src/Libs/SFOLib/Source/HeadSet_2.c |
 | `Objective_types.h` | cObjective / cObjectiveMan, ScriptArg | `ScriptArg, cObjective, cObjectiveMan` | 10 | src/SFOGame/Source/Objective.c |
 | `SFOLobby_Account_types.h` | Lobby account fields | `LobbyAccount` | 1 | src/Libs/SFOLobby/SFOLobby/SFOLobby_Account.c |
-| `SFOLobby_Callback_types.h` | Lobby state (D_00585E60) and callback results | `LobbyState, LobbyCallbackInfo, LobbyStatusResult` | 6 | src/Libs/SFOLobby/SFOLobby/SFO_MGCL_5.c |
+| `SFOLobby_Callback_types.h` | Lobby state (SFOLobby_g_ThisLobby) and callback results | `LobbyState, LobbyCallbackInfo, LobbyStatusResult` | 6 | src/Libs/SFOLobby/SFOLobby/SFO_MGCL_5.c |
 | `SFOLobby_Cell_types.h` | Lobby cell object | `LobbyCell` | 5 | src/Libs/SFOLobby/SFOLobby/SFOLobby_Cell.c |
 | `SFOLobby_Lobby_types.h` | Lobby object (list at +0x38) | `LobbyLobby` | 1 | src/Libs/SFOLobby/SFOLobby/SFOLobby_Lobby.c |
 | `SFOLobby_Main_types.h` | Lobby main object | `LobbyMain` | 3 | src/Libs/SFOLobby/SFOLobby/SFOLobby_Main_4.c |

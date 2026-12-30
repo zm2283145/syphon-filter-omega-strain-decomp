@@ -32,8 +32,8 @@ void p2p_connect_cb(int port, unsigned short n, int x)
 typedef enum { TyEnum_0 } TyEnum;
 typedef struct Msg { TyEnum a, b, c, d, e; } Msg;
 typedef struct T { char pad[0x438]; int f438; } T;
-extern void (*D_0048C470)(Msg *);
-extern int D_0048C474;
+extern void (*NetLocalDisconnectCallback)(Msg *);
+extern int NetLocalDisconnectCallbackData;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, T **);
 #endif /* merge_units */
@@ -50,30 +50,30 @@ void p2p_disconnect_cb(int code)
     if (NetGetConnInfo(0, (T **)p)) return;
     if (p[0] == 0) return;
     NetIDisconnect(0);
-    if (D_0048C470 == 0) return;
+    if (NetLocalDisconnectCallback == 0) return;
     memset(&m, 0, sizeof(m));
     m.b = ((T *)p[0])->f438;
     m.a = 0;
     m.c = 1;
     if (code == 0xB) m.d = 0xE; else m.d = 0x25;
-    m.e = D_0048C474;
-    D_0048C470(&m);
+    m.e = NetLocalDisconnectCallbackData;
+    NetLocalDisconnectCallback(&m);
 }
 #undef NetGetConnInfo /* merge_units */
 /* merge_units: end func_002E6178 */
 
 /* merge_units: begin func_002E6230 */
 typedef struct E6230 { int type; int a; int b; } E6230;
-extern void (*D_0048C480)(E6230 *);
-extern int D_0048C484;
+extern void (*gpfHostChangeCallback)(E6230 *);
+extern int gpHostChangeCallbackData;
 void p2p_host_change_cb(int a)
 {
-    void (**pf)(E6230 *) = &D_0048C480;
+    void (**pf)(E6230 *) = &gpfHostChangeCallback;
     E6230 e;
     if (*pf == 0) return;
     memset(&e, 0, 0xC);
     e.a = a;
-    e.b = D_0048C484;
+    e.b = gpHostChangeCallbackData;
     e.type = 0;
     (*pf)(&e);
 }
@@ -96,7 +96,7 @@ typedef struct Q_002E6298 {
     char name[0x10];
     unsigned short port;
 } Q_002E6298;
-extern Info D_00588070;
+extern Info MyAddressInfo;
 extern G D_00520300;
 extern void (*D_00520338)(G *);
 extern char *strncpy(char *, const char *, unsigned int);
@@ -115,8 +115,8 @@ void p2p_resolve_cb(const char *name, unsigned short port, int err)
     Q_002E6298 *q = 0;
 
     if (err == 0) {
-        D_00588070.port = port;
-        strncpy(D_00588070.name, name, 0x10);
+        MyAddressInfo.port = port;
+        strncpy(MyAddressInfo.name, name, 0x10);
         if (NetGetConnInfo(0, &p) == 0 && p && NetGetClientInfo(0, F(p, unsigned int, 0x400), &q) == 0 && q) {
             strncpy(q->name, name, 0x10);
             q->port = port;
@@ -124,16 +124,16 @@ void p2p_resolve_cb(const char *name, unsigned short port, int err)
     }
     D_00520300.f0 = 1;
     D_00520300.f4 = err ? 0x25 : 0;
-    D_00520300.d = D_00588070;
+    D_00520300.d = MyAddressInfo;
     D_00520338(&D_00520300);
 }
 #undef NetGetClientInfo /* merge_units */
 /* merge_units: end func_002E6298 */
 
 /* merge_units: begin func_002E63F0 */
-extern unsigned int D_0048C4B0;
-extern char D_005880A0[];
-extern unsigned short D_0058D178;
+extern unsigned int gP2P;
+extern char UDPSourceIpString[];
+extern unsigned short UDPSourcePort;
 extern int rt_p2p_get_current_address_type(int, int, int*);
 extern int rt_p2p_get_peer_address(int, int, int, char*, unsigned short*);
 #if 0 /* merge_units */
@@ -153,12 +153,12 @@ void p2p_peer_update_cb(int a, unsigned int b)
     case 0:
         x = -1;
         p = 0;
-        r = rt_p2p_get_current_address_type(D_0048C4B0, a, &x);
+        r = rt_p2p_get_current_address_type(gP2P, a, &x);
         if (r) return;
-        r = rt_p2p_get_peer_address(D_0048C4B0, a, x, D_005880A0, &D_0058D178);
+        r = rt_p2p_get_peer_address(gP2P, a, x, UDPSourceIpString, &UDPSourcePort);
         if (r) return;
         if (NetGetConnInfo(0, &p) == 0 && p) (*(int *)(p + 0x440))++;
-        RemoteClientConnects(0, a, D_005880A0, D_0058D178);
+        RemoteClientConnects(0, a, UDPSourceIpString, UDPSourcePort);
         break;    case 1:
     case 2:
         RemoteClientDisconnectEvent(0, a);
@@ -170,9 +170,9 @@ void p2p_peer_update_cb(int a, unsigned int b)
 
 /* merge_units: begin func_002E64E0 */
 #if 0 /* merge_units */
-extern int D_0048C4B0;
+extern int gP2P;
 #endif /* merge_units */
-#define D_0048C4B0 (*(int*)&D_0048C4B0) /* merge_units */
+#define gP2P (*(int*)&gP2P) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -192,11 +192,11 @@ extern void ParseMessageList(int, int, int, int, unsigned short);
 void p2p_incoming_data_cb(int a, int b, unsigned short c)
 {
     int st = -1;
-    if (rt_p2p_get_current_address_type(D_0048C4B0, a, &st)) return;
-    if (rt_p2p_get_peer_address(D_0048C4B0, a, st, D_005880A0, &D_0058D178)) return;
+    if (rt_p2p_get_current_address_type(gP2P, a, &st)) return;
+    if (rt_p2p_get_peer_address(gP2P, a, st, UDPSourceIpString, &UDPSourcePort)) return;
     ParseMessageList(NetGetMyWorldID(), 0, (unsigned short)a, b, c);
 }
-#undef D_0048C4B0 /* merge_units */
+#undef gP2P /* merge_units */
 #undef rt_p2p_get_current_address_type /* merge_units */
 #undef rt_p2p_get_peer_address /* merge_units */
 /* merge_units: end func_002E64E0 */
@@ -204,31 +204,31 @@ void p2p_incoming_data_cb(int a, int b, unsigned short c)
 /* merge_units: begin func_002E6590 */
 void p2p_unconnected_data_cb(const char *name, unsigned short port, int c, unsigned short d)
 {
-    strncpy(D_005880A0, name, 0x10);
-    D_0058D178 = port;
+    strncpy(UDPSourceIpString, name, 0x10);
+    UDPSourcePort = port;
     ParseMessageList(NetGetMyWorldID(), 0xFFFF, 0x100, c, d);
 }
 /* merge_units: end func_002E6590 */
 
 /* merge_units: begin func_002E6600 */
-extern unsigned char D_0048C454;
+extern unsigned char gbMyClientAccepted;
 extern void NetISendMyClientUpdate(unsigned int a, int b);
 void p2p_broadcast_update_cb(int a, unsigned char flag)
 {
-    if (flag && D_0048C454)
+    if (flag && gbMyClientAccepted)
         NetISendMyClientUpdate(0, a);
 }
 /* merge_units: end func_002E6600 */
 
 /* merge_units: begin func_002E6640 */
 typedef struct M2E6640 { int h; unsigned char b; int c; int d; unsigned char e; unsigned short f; int g; int x; } M2E6640;
-extern void (*D_0048C490)(M2E6640 *);
-extern int D_0048C494;
+extern void (*gpfSystemMessageCallback)(M2E6640 *);
+extern int gpSystemMessageCallbackData;
 extern int RtMsgToDmeConnectionIndex(unsigned short);
 void MsgClientSystemMessageCallback(unsigned short a, unsigned char b, int c, int d, unsigned char e, unsigned short f, int g)
 {
     M2E6640 m;
-    void (*cb)(M2E6640 *) = D_0048C490;
+    void (*cb)(M2E6640 *) = gpfSystemMessageCallback;
     if (cb) {
         m.h = RtMsgToDmeConnectionIndex(a);
         m.c = c;
@@ -237,7 +237,7 @@ void MsgClientSystemMessageCallback(unsigned short a, unsigned char b, int c, in
         m.e = e;
         m.f = f;
         m.g = g;
-        m.x = D_0048C494;
+        m.x = gpSystemMessageCallbackData;
         cb(&m);
     }
 }
@@ -252,7 +252,7 @@ int NetISetDefaultStreamMediaParams(int a0) {
 /* merge_units: end medius_2E66F0 */
 
 /* merge_units: begin medius_2E6708 */
-extern unsigned int D_0048C450;
+extern unsigned int JoinConnectionIndex;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, char **);
 #endif /* merge_units */
@@ -267,7 +267,7 @@ int NetISetFieldChanged(unsigned int id, int bit)
     int r;
     if (id >= 0x1000) return 0x17;
     if ((unsigned int)bit >= 0x40) return 0x17;
-    r = NetGetConnInfo(D_0048C450, &p);
+    r = NetGetConnInfo(JoinConnectionIndex, &p);
     if (r) return r;
     if (p == 0) return r;
     r = NetIGetObject(&e, id);
@@ -295,39 +295,39 @@ int NetISendFieldUpdates(int a0) {
 
 /* merge_units: begin func_002E6808 */
 #if 0 /* merge_units */
-extern int D_0048C4B0;
+extern int gP2P;
 #endif /* merge_units */
-#define D_0048C4B0 (*(int*)&D_0048C4B0) /* merge_units */
+#define gP2P (*(int*)&gP2P) /* merge_units */
 
 extern int rt_p2p_get_peer_buffer_stats(int, int, int *, int *, int *, int *);
 int NetIGetClientBufferStatus(unsigned int a, int b, int *o0, int *o1, int *o2, int *o3)
 {
     int v[4];
     if (a != 0xFFFF && a != 0) return 0xF;
-    if (rt_p2p_get_peer_buffer_stats(D_0048C4B0, b, &v[0], &v[1], &v[2], &v[3])) return 0x25;
+    if (rt_p2p_get_peer_buffer_stats(gP2P, b, &v[0], &v[1], &v[2], &v[3])) return 0x25;
     if (o0) *o0 = v[0];
     if (o2) *o2 = v[2];
     if (o1) *o1 = v[1];
     if (o3) *o3 = v[3];
     return 0;
 }
-#undef D_0048C4B0 /* merge_units */
+#undef gP2P /* merge_units */
 /* merge_units: end func_002E6808 */
 
 /* merge_units: begin func_002E68C0 */
-extern char D_0058C178[];
+extern char NetObjectStatus[];
 int GetFreeNetObjectBlock(int n)
 {
     int i, j, k, ok;
     if ((unsigned)n >= 0x1000) return 0x100;
     for (i = 0; i < 0x1000 - n; i++) {
-        if (D_0058C178[i] == 0) {
+        if (NetObjectStatus[i] == 0) {
             ok = 1;
             for (j = i + 1; j < i + n; j++) {
-                if (D_0058C178[j] != 0) { ok = 0; break; }
+                if (NetObjectStatus[j] != 0) { ok = 0; break; }
             }
             if (ok) {
-                for (k = i; k < i + n; k++) D_0058C178[k] = 1;
+                for (k = i; k < i + n; k++) NetObjectStatus[k] = 1;
                 return i;
             }
         }
@@ -362,7 +362,7 @@ int FindFreeDataStreamBlock(int n)
 typedef struct Q_002E6AA8 { signed char f0; unsigned char f1; char name[6]; char f8[8]; } Q_002E6AA8;
 typedef struct Ctx { char pad[0x400]; int f400; } Ctx;
 extern char D_00588074[];
-extern unsigned short D_0058D178; extern unsigned short D_0058C0B0;
+extern unsigned short UDPSourcePort; extern unsigned short gUdpBindPort;
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, Ctx**);
 #endif /* merge_units */
@@ -392,7 +392,7 @@ int ClientConnectsPacketHandler(int h, int b, int c, Q_002E6AA8 *q)
         else if (h == 0) KM_SetPublicKey(0, q->f1, q->f8);
         else KM_SetPublicKey(DmeToRtMsgConnectionIndex(h), q->f1, q->f8);
     }
-    RemoteClientConnects(h2, q->f1, name, D_0058D178 == 0 ? D_0058C0B0 : D_0058D178);
+    RemoteClientConnects(h2, q->f1, name, UDPSourcePort == 0 ? gUdpBindPort : UDPSourcePort);
     return 0x48;
 }
 #undef NetGetConnInfo /* merge_units */
@@ -486,9 +486,9 @@ int ClientUpdatePacketHandler(unsigned int slot, int a1, int a2, Msg_002E6C78 *m
 /* merge_units: begin func_002E6DC8 */
 typedef struct IP4 { unsigned char b[4]; } IP4;
 typedef struct Addr { int port; IP4 ip; } Addr;
-extern int D_0058D17C; extern int D_0058D180; extern int D_005983D8;
-extern IP4 D_0058DF80;
-extern unsigned short D_0058C0B0;
+extern int gNetLocalServerPort; extern int DmeApplicationID; extern int PacketTypeServerResponse;
+extern IP4 NetLocalServerIpBinary;
+extern unsigned short gUdpBindPort;
 extern char D_0058808C[];
 extern int NetIsPeerToPeerHost(unsigned char *);
 extern int NetGetCurrentUDPSourceBinaryIP(char *);
@@ -506,21 +506,21 @@ int RequestServersPacketHandler(int a, int b, int c, int *id)
     if (NetIsPeerToPeerHost(flag)) return 4;
     NetGetCurrentUDPSourceBinaryIP(b2);
     NetIIpBinaryToString(b1, b2);
-    g = D_0058D17C;
+    g = gNetLocalServerPort;
     if (g != 0 || flag[0] != 0) {
-        if (*id != D_0058D180) return 4;
-        if (g) ad.ip = D_0058DF80;
+        if (*id != DmeApplicationID) return 4;
+        if (g) ad.ip = NetLocalServerIpBinary;
         else NetIIpStringToBinary(&ad.ip, D_0058808C);
-        if (flag[0] == 1) ad.port = D_0058C0B0;
-        else ad.port = D_0058D17C;
-        NetISendMessageByUDPToIP(0, b2, 0, D_005983D8, 8, &ad);
+        if (flag[0] == 1) ad.port = gUdpBindPort;
+        else ad.port = gNetLocalServerPort;
+        NetISendMessageByUDPToIP(0, b2, 0, PacketTypeServerResponse, 8, &ad);
     }
     return 4;
 }
 /* merge_units: end func_002E6DC8 */
 
 /* merge_units: begin func_002E6ED8 */
-extern void (*D_0058DF84)(char *, int);
+extern void (*ServerIpResponseCallback)(char *, int);
 #if 0 /* merge_units */
 extern void NetIIpBinaryToString(char *, int *);
 #endif /* merge_units */
@@ -532,7 +532,7 @@ int ServerResponsePacketHandler(int a, int b, int c, int *k)
     char buf[16];
     if (k == 0) return -1;
     {
-        void (**pf)(char *, int) = &D_0058DF84;
+        void (**pf)(char *, int) = &ServerIpResponseCallback;
         if (*pf != 0) {
             NetIIpBinaryToString(buf, k + 1);
             (*pf)(buf, k[0]);

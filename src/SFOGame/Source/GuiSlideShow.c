@@ -53,7 +53,7 @@ extern char D_004FFC04 []; /* merge_units */
 #define D_004FFC04 (*(G6DE0 **)&D_004FFC04) /* merge_units */
 
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004B8748[];
 extern char D_004B8758[];
 extern char D_004B8768[];
@@ -103,7 +103,7 @@ void GuiSlideShow_BuildZeusSlideShow(Menu6DE0* self, int cat, int selIdx, int se
     if (cat <= 0 || cat > 18) return;
     db = D_004FFC04->db;
     if (db == 0) return;
-    agent = cGameSystem_GetAgentData(g_Game, -1);
+    agent = cGameSystem_GetAgentData(gGameSystem, -1);
     for (i = 0; i < 5; i++) {
         sprintf(buf, D_004B8748, i);
         GuiSlideShow_AddSection(self, nGlobalization_GetString_charP(buf));
@@ -158,15 +158,15 @@ typedef struct ObjF4 {
 } ObjF4;
 
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 
 #if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_bool(EventMsg*, void*, int);
@@ -192,13 +192,13 @@ void GuiSlideShow_StopPlayback(ObjF4* o) { extern void cStopSoundMsg_ctor_cSndFx
     o->pending = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&msg, o->target, 0);
     msg.immediate = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 1);
-    msg.vtable = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 1);
+    msg.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
 }
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_00327020(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00327020 */
@@ -209,7 +209,7 @@ static inline void merge_flush_func_00327020(void) {} /* merge_units */
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_4, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_4, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_cStopSoundMsg_dtor_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopSoundMsg_dtor_4 */
@@ -224,7 +224,7 @@ typedef struct Self_327120 {
     char pad0[0x90]; char action[0x44]; unsigned char playing;
 } Self_327120;
 
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 #if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_327120* msg, void* action, int flags);
 #endif /* merge_units */
@@ -253,8 +253,8 @@ static inline void StopVoice_327120(Self_327120* self)
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
     stop.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -268,8 +268,8 @@ static inline void PlayVoice_327120(Self_327120* self, char* voice)
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -288,7 +288,7 @@ static inline void merge_flush_func_00327120(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_327220, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_327220, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_cPlaySoundMsg_dtor_327220(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_dtor_327220 */
@@ -448,8 +448,8 @@ static inline void PlayVoice_327530(Self_327530* self, char* voice)
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
     stop.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -457,8 +457,8 @@ static inline void PlayVoice_327530(Self_327530* self, char* voice)
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -488,7 +488,7 @@ void GuiSlideShow_SetCurrentSlide(Self_327530* self, int sel, int sub)
             GuiTextWidget_SetText(self->w64, buf, 0);
         }
         if (item->b1C) {
-            int a = cGameSystem_GetAgentData(g_Game, -1);
+            int a = cGameSystem_GetAgentData(gGameSystem, -1);
             if (!cAgentData_SeenZeusItem(a, item->f20, item->f24, item->f28)) {
                 if (self->w68) self->w68->flags |= 2;
                 cAgentData_SetZeusItemSeen(a, item->f20, item->f24, item->f28, 1);
@@ -551,14 +551,14 @@ public:
 };
 struct H27910 { char pad[0x44]; C27910* obj; };
 struct T27910 { char pad[0x5C]; H27910* h; };
-extern "C" char g_Video[];
+extern "C" char gXLib[];
 extern "C" void XLib_ClearZBuffer(char* p);
 extern "C" void GuiWidget_onRender(T27910* self);
 extern "C" void GuiSlideShow_onRender(T27910* self)
 {
     if (self->h) {
         self->h->obj->Slot10();
-        XLib_ClearZBuffer(g_Video);
+        XLib_ClearZBuffer(gXLib);
     }
     GuiWidget_onRender(self);
 }
@@ -786,8 +786,8 @@ void GuiSlideShow_onSleep(Screen* self)
     self->active = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&e, self->ev, 0);
     e.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&e, g_Game, 1);
-    e.vtable = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&e, gGameSystem, 1);
+    e.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&e.b, -1);
     cFileMan_dtor(&e.a, -1);
     cMessage_dtor(&e, 0);
@@ -1282,7 +1282,7 @@ typedef struct Obj_328660 {
     char pad84[0xC];
     SoundRequest req;
 } Obj_328660;
-extern char D_004DE710[];
+extern char GuiSlideShow_vtable[];
 extern void GuiWidget_ctor(void* self);
 #if 0 /* merge_units */
 extern void std_vector_Section_ctor(void* p);
@@ -1313,7 +1313,7 @@ Obj_328660* GuiSlideShow_ctor(Obj_328660* o)
     SoundRequest* p;
     char* pa;
     GuiWidget_ctor(o);
-    *(char**)o = D_004DE710;
+    *(char**)o = GuiSlideShow_vtable;
     pa = o->a;
     std_vector_Section_ctor(pa);
     pa[0xC] = 1;
@@ -1507,7 +1507,7 @@ void std_vector_imp_Slide_insert(V_3292C0* v, T* pos, unsigned int n, const T* v
     if (n == 0)
         return;
     if (n > 0x22E8BA || v->count > 0x22E8BA - n) {
-        Libc_Fprintf(D_00489738->stream, D_004B8810);
+        Libc_Fprintf(_impure_ptr->stream, D_004B8810);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

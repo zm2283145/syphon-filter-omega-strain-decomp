@@ -526,17 +526,17 @@ extern "C" void cNetBackpackMsg_Clone();
 extern "C" void cNetBackpackMsg_Pack();
 extern "C" void cNetBackpackMsg_GetMsgId();
 extern "C" void cNetMsg_Pack();
-void * const D_004DCEF0[8] = { (void*)0x0, (void*)0x0, (void*)cNetBackpackMsg_dtor, (void*)cNetBackpackMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetBackpackMsg_Pack, (void*)cNetBackpackMsg_GetMsgId };
+void * const cNetBackpackMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetBackpackMsg_dtor, (void*)cNetBackpackMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetBackpackMsg_Pack, (void*)cNetBackpackMsg_GetMsgId };
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-extern char D_004DCF10 []; /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+extern char cNetMsg_vtable []; /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 
 
-extern char D_005061B0;
+extern char cNetBackpackMsg_m_Name;
 }
 #pragma opt_common_subs off
 extern "C" void cHuman_SetupWeaponPickup(char * arg0) {
@@ -552,16 +552,16 @@ extern "C" void cHuman_SetupWeaponPickup(char * arg0) {
             if (x != 0) {
                 cBackpack_AddFlakJacket(F_(arg0, 0x3464, int), x, F_(arg0, 0x339C, int));
             }
-            unsigned char on = *(volatile unsigned char*)&g_IsMultiplayer; if (on != 0) { int h; int id; int a = D_005721A8; if (on) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); id = D_00494178; } else id = 0;
+            unsigned char on = *(volatile unsigned char*)&cDME_m_bIsMultiplayer; if (on != 0) { int h; int id; int a = cDME_m_nConnectionIndex; if (on) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); id = cDME_m_nClientIndex; } else id = 0;
                 h = F_(arg0, 0x3464, int);
-                cMessage_ctor_cMessageNameR(sp40, &D_005061B0);
-                sp40[0] = &(*(char*)D_004DCEF0);
+                cMessage_ctor_cMessageNameR(sp40, &cNetBackpackMsg_m_Name);
+                sp40[0] = &(*(char*)cNetBackpackMsg_vtable);
                 F_(sp40, 0x28, int) = h;
                 F_(sp40, 0x20, signed char) = 4;
                 F_(sp40, 0x2C, int) = id;
                 F_(sp40, 0x24, signed char) = 0;
                 QueueMessage_cMessageR_cSystemP_int(sp40, arg0, 0);
-                sp40[0] = &D_004DCF10;
+                sp40[0] = &cNetMsg_vtable;
                 cMessage_dtor(sp40, 0);
             }
         }
@@ -570,7 +570,7 @@ extern "C" void cHuman_SetupWeaponPickup(char * arg0) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cNetBackpackMsg_dtor /* merge_units */
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 static inline void merge_flush_func_001A3520(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001A3520 */
@@ -581,7 +581,7 @@ static inline void merge_flush_func_001A3520(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cNetBackpackMsg_dtor, D_004DCEF0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cNetBackpackMsg_dtor, cNetBackpackMsg_vtable, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_001A36C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001A36C0 */
@@ -635,7 +635,7 @@ extern V4_001A3780 D_004E1D90;
 #define D_004E1D90 (*(V4_001A3780*)&D_004E1D90) /* merge_units */
 
 extern char D_004DA950[];
-extern char g_CasEventMsgClass[];
+extern char nMSGLIB_cCharEventMsg_mName[];
 void AnimPriority_Helper0(void* p, int index, unsigned char on);
 void AnimPriority_Helper1(void* p);
 void AnimPriority_Helper2(void* p, int index, int v);
@@ -720,7 +720,7 @@ void Actor_EnterDeadState(char* a)
     {
         Ev30 e;
         char* p = e.c;
-        cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+        cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
         PP(p, 0) = D_004DA950;
         PI(p, 0x24) = 16;
         PI(p, 0x28) = -1;
@@ -838,17 +838,17 @@ typedef struct Act_L {
 typedef struct Msg4_L { MSG_HDR; int f24; int f28; void* f2C; } Msg4_L;
 
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern char D_0049E1C8[]; extern char D_0049D920[]; extern char D_0049E1D0[]; extern char D_0049E1E0[];
 extern char D_0049E1E8[]; extern char D_0049E1F8[];
 extern char D_004F24B0[]; extern char D_004F1E30[];
 extern char D_0049DD50[];
 extern int D_0049D040; extern int D_0049D048;
 extern signed char D_0049D023;
-extern float D_004A03E0; extern float g_NegFltMax;
-extern int g_NoneWord;
+extern float D_004A03E0; extern float cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
+extern int nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
 void cSndFx_ctor_int_charP_cGOBJP_int(Req_L* r, int a, char* b, int c, int d);
 void cPlaySoundMsg_ctor_cSndFxR(void* e, void* r, void* owner);
 void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_L* e, void* r, void* owner);
@@ -1019,7 +1019,7 @@ static inline void Prio_L(char* p, signed char k, int v)
         cSndFx_ctor_int_charP_cGOBJP_int(&req, T, NAME, 0, 0); \
         cPlaySoundMsg_ctor_cSndFxR(&ev, &req, a); \
         ev.flag = 1; \
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, IMM); \
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, IMM); \
         ev.vt = D_004DAE30; \
         cFileMan_dtor(&ev.s114, -1); \
         cFileMan_dtor(&ev.s78, -1); \
@@ -1033,7 +1033,7 @@ static inline void Prio_L(char* p, signed char k, int v)
         void* pr = PRESET; \
         cPlaySoundMsg_ctor_cSndFxR(&ev, pr, a); \
         ev.flag = 1; \
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0); \
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0); \
         ev.vt = D_004DAE30; \
         cFileMan_dtor(&ev.s114, -1); \
         cFileMan_dtor(&ev.s78, -1); \
@@ -1044,7 +1044,7 @@ static inline void SendC_L(Act_L* a, int kind)
 {
     Msg4_L m;
     Msg4_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     p->vtable = D_004DA950;
     p->f24 = kind;
     p->f28 = -1;
@@ -1057,7 +1057,7 @@ static inline void SendCI_L(Act_L* a, int kind)
 {
     Msg4_L m;
     Msg4_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     p->vtable = D_004DA950;
     p->f24 = kind;
     p->f28 = -1;
@@ -1070,7 +1070,7 @@ static inline void SendL_L(Act_L* a, int kind, Act_L* arg)
 {
     Msg4_L m;
     Msg4_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     p->vtable = D_004DA950;
     p->f24 = kind;
     p->f28 = -1;
@@ -1081,7 +1081,7 @@ static inline void SendL_L(Act_L* a, int kind, Act_L* arg)
 }
 struct MsgT_L {
     Msg4_L m;
-    MsgT_L(int kind, void* arg) { Msg4_L* p = &m; cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass); p->vtable = D_004DA950; p->f24 = kind; p->f28 = -1; p->f2C = arg; }
+    MsgT_L(int kind, void* arg) { Msg4_L* p = &m; cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName); p->vtable = D_004DA950; p->f24 = kind; p->f28 = -1; p->f2C = arg; }
     void SendLnk(Act_L* a) { int one = 1; m.f20 = one; QueueMessage_cMessageR_cSystemP_int(&m, a->f3474, one); }
     void SendCtl(Act_L* a) { int one = 1; m.f20 = one; QueueMessage_cMessageR_cSystemP_int(&m, a->ctl, one); }
     void SendCtlN(Act_L* a) { QueueMessage_cMessageR_cSystemP_int(&m, a->ctl, 1); }
@@ -1305,7 +1305,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
         if (a->phys) {
             if (PhysOn_L(a)) {
                 Phys_L* p = a->phys;
-                bool mv = p->fE4 != g_NegFltMax;
+                bool mv = p->fE4 != cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
                 cHumanCollisionRoutine_GetWaterDepth(a->phys);
                 if (!mv) {
                     SND(1, ((a->f3248 >> 2) & 1) == 0 ? D_0049E1C8 : D_0049D920, 0)
@@ -1368,7 +1368,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
         if (e->type != 0x97) break;
     case 0x96:
         { Phys_L* p = a->phys; p->b3D0 = 1; }
-        cGameSystem_PopWeaponCam(g_Game);
+        cGameSystem_PopWeaponCam(gGameSystem);
         a->b33E8 = 0;
         break;
     case 0x98: {
@@ -1605,7 +1605,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
         }
         if (a->b326B) {
             if (IsPlayer_L(a) && a->b14) {
-                cGameSystem_PopCamera(g_Game);
+                cGameSystem_PopCamera(gGameSystem);
                 a->b326B = 0;
             }
         }
@@ -1691,7 +1691,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
             break;
         }
         if (IsPlayer_L(a) && a->b14 && a->b326B) {
-            cGameSystem_PopCamera(g_Game);
+            cGameSystem_PopCamera(gGameSystem);
             a->b326B = 0;
         }
         cWeapon_DrawLastWeaponUsed(a->inv);
@@ -1775,8 +1775,8 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
             cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, D_0049E1E8, 0, 0);
             cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev, &req, a);
             ev.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
-            ev.vt = D_004DADF0;
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
+            ev.vt = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(&ev.s114, -1);
             cFileMan_dtor(&ev.s78, -1);
             cMessage_dtor(&ev, 0);
@@ -1984,7 +1984,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
     case 0xA0:
         a->f324C &= ~0x200;
         cWeapon_Throw(a->inv, a->f33E0, &a->id, a->f33D0);
-        a->id = g_NoneWord;
+        a->id = nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
         a->f33E4 = 2;
         break;
     case 0xA1:
@@ -1993,7 +1993,7 @@ extern "C" int AnimToken_Handle(Act_L* a, Ev_L* e)
         if ((*(volatile int*)&a->f324C >> 9) & 1) {
             a->f324C &= ~0x200;
             cWeapon_Throw(a->inv, a->f33E0, &a->id, a->f33D0);
-            a->id = g_NoneWord;
+            a->id = nMSGLIB_cCharActionMsg_TargetInfo_kNullObjectId;
             a->f33E4 = 2;
         }
         cWeapon_ReloadThrow(a->inv);

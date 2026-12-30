@@ -1,8 +1,8 @@
 /* same-unit callee stub: weak, in a section the link discards (the real function is defined elsewhere); restores retail delay-slot choices */
-extern int D_0048C458;
-extern int *D_0048C4A8;
-extern unsigned char D_0048C4AC;
-extern int D_0048C4B0;
+extern int DmeInitialized;
+extern int *gpStreamChannels;
+extern unsigned char gbUDPEnabled;
+extern int gP2P;
 extern int NetDisablePingIPs(void);
 extern int NetGetConnInfo(unsigned int, void**);
 extern int NetIDisconnect(int);
@@ -19,7 +19,7 @@ int NetIClose(void)
 {
     void *p = 0;
     int i, j, r;
-    if (D_0048C458 != 1) return 0x11;
+    if (DmeInitialized != 1) return 0x11;
     NetDisablePingIPs();
     for (j = 0; j < 4; j++) {
         r = NetGetConnInfo(j, &p);
@@ -30,22 +30,22 @@ int NetIClose(void)
     NetFreeAllClients();
     NetFreeClientPointers();
     rt_parse_shutdown();
-    if (D_0048C4A8) {
+    if (gpStreamChannels) {
         NetFreeAllDataStreams();
-        DmeFree(&D_0048C4A8);
-        D_0048C4A8 = 0;
+        DmeFree(&gpStreamChannels);
+        gpStreamChannels = 0;
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 0x100; j++) NetDestroyClientInfo(i, j);
         NetDestroyConnInfo(i);
     }
     NetCleanupClientPingInfoArray();
-    if (D_0048C4AC) {
-        rt_p2p_destroy(D_0048C4B0);
-        D_0048C4AC = 0;
+    if (gbUDPEnabled) {
+        rt_p2p_destroy(gP2P);
+        gbUDPEnabled = 0;
     }
     rt_msg_client_shutdown();
     NetStreamMediaShutdown();
-    D_0048C458 = 0;
+    DmeInitialized = 0;
     return 0;
 }

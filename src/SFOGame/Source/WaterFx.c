@@ -274,7 +274,7 @@ struct WRef_2330 { WObj_2330* obj; int serial; };
 struct WMgr_2330 { char pad[0x400]; WRef_2330* refs[20]; char pad450[4]; int count; };
 extern "C" {
 extern char D_004ABFB0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 void cSndFx_ctor_int_charP_cGOBJP_int(SoundRequest* req, int kind, char* name, WObj_2330* a, int b);
 #if 0 /* merge_units */
@@ -326,7 +326,7 @@ void cWaterFx_RemoveBody(WMgr_2330* m, WObj_2330* target)
         cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, D_004ABFB0, target, 0);
         EffectMsg_WrapRequest(&msg, &req);
         msg.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
         SetH_2330(m->refs[i], 0);
         m->count--;
         msg.vtbl = D_004DAE30;
@@ -564,7 +564,7 @@ extern "C" void cWaterFx_AddBody_cGOBJP_float(cWaterFx_002B24C0* self, cGOBJ_002
                 cMessage msg;
                 EffectMsg_WrapRequest(&msg, &sndFx);
                 msg.mLocal = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
                 self->numGobjBodies++;
                 msg.vtbl = D_004DAE30;
                 cFileMan_dtor(&msg.mLipFile, -1);

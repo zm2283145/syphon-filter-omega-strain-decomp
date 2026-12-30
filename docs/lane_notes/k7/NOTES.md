@@ -93,7 +93,7 @@ Worse: `int/void* where` hoisted (35, s0/s1 swap), no peephole off (38), asm-blo
   bool compares (andi 0xFF) -> retail has peephole ON. Sweeps with no gain: statement permutations (39),
   operator= forms, plain struct copy, L4/S4 inlines, GCC asm forms, Reset2/3/4 inlines.
 - cAgentData_ctor (0x336700): best 38 = work\ad_best38.c. Gain from Tbl `RowDef& operator[](int)` +
-  `D_00532A70[i][j].n` (table IV in s1 like retail). Unsigned operator[] stops j*24 strength reduction
+  `cAgentData_sAchievementRecords[i][j].n` (table IV in s1 like retail). Unsigned operator[] stops j*24 strength reduction
   (retail-like sll/addu/sll) but loses s7/s1 layout (50).
   Remaining: retail keeps &tmp in fp and &tmp.reqs in s6 computed per inner iteration (ctor+ResizeActual),
   separate from the hoisted s7 (&tmp.reqs for dtor). MW always folds/CSEs our addresses into s7.

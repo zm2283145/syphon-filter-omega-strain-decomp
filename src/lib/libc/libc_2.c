@@ -6,14 +6,14 @@
 
 /* merge_units: begin func_00124058 */
 typedef struct { unsigned int prev_size; unsigned int size; } *mchunkptr;
-extern char *D_00489748[];
+extern char *__malloc_av_[];
 struct mallinfo { int arena; int ordblks; };
-extern struct mallinfo D_00489B78;
-const unsigned int D_00489B60[2] = { 0xFFFFFFFF, 0x0 };
+extern struct mallinfo __malloc_current_mallinfo;
+const unsigned int __malloc_sbrk_base[2] = { 0xFFFFFFFF, 0x0 };
 extern void Newlib_MallocLock(void *);
 extern void Newlib_MallocUnlock(void *);
 extern char *Newlib_SbrkR(void *, int);
-#define top ((mchunkptr)(D_00489748[2]))
+#define top ((mchunkptr)(__malloc_av_[2]))
 int Newlib_MallocTrimR(void *ptr, unsigned int pad)
 {
     long top_size;
@@ -39,14 +39,14 @@ int Newlib_MallocTrimR(void *ptr, unsigned int pad)
                 current_brk = (char *)(Newlib_SbrkR(ptr, 0));
                 top_size = current_brk - (char *)top;
                 if (top_size >= (long)16) {
-                    D_00489B78.arena = current_brk - (*(char **)D_00489B60);
+                    __malloc_current_mallinfo.arena = current_brk - (*(char **)__malloc_sbrk_base);
                     top->size = top_size | 1;
                 }
                 Newlib_MallocUnlock(ptr);
                 return 0;
             } else {
                 top->size = (top_size - extra) | 1;
-                D_00489B78.arena -= extra;
+                __malloc_current_mallinfo.arena -= extra;
                 Newlib_MallocUnlock(ptr);
                 return 1;
             }
@@ -66,7 +66,7 @@ typedef struct FILE {
     SBUF _lb; int _blksize; int _offset; struct _reent *_data;
 } FILE;
 struct stat { int st_dev; unsigned int st_mode; int a, b; long st_size; char rest[0x50]; };
-extern struct _reent *D_00489738;
+extern struct _reent *_impure_ptr;
 #if 0 /* merge_units */
 extern void __sinit(struct _reent *);
 #endif /* merge_units */
@@ -89,7 +89,7 @@ extern void _free_r(struct _reent *, void *);
 extern int __srefill(FILE *);
 extern fpos_t Newlib_Sseek(void *, fpos_t, int);
 #define POS_ERR (-(fpos_t)1)
-#define CHECK_INIT(fp) do { if ((fp)->_data == 0) (fp)->_data = D_00489738; if (!(fp)->_data->__sdidinit) __sinit((fp)->_data); } while (0)
+#define CHECK_INIT(fp) do { if ((fp)->_data == 0) (fp)->_data = _impure_ptr; if (!(fp)->_data->__sdidinit) __sinit((fp)->_data); } while (0)
 #define HASUB(fp) ((fp)->_ub._base != 0)
 #define FREEUB(fp) { if ((fp)->_ub._base != (fp)->_ubuf) _free_r(fp->_data, (char *)(fp)->_ub._base); (fp)->_ub._base = 0; }
 int Libc_Fseek(register FILE *fp, long offset, int whence)
@@ -265,9 +265,9 @@ ret:
 typedef struct reent_X { int _errno; char pad[0x34]; int __sdidinit; void (*__cleanup)(void); } reent_X;
 typedef struct FILE_X { unsigned char* _p; int _r; int _w; short _flags; short _file; unsigned char* _bf_base; int _bf_size; int _lbfsize; void* _cookie; int (*_read)(void*, char*, int); void* _write; long (*_seek)(void*, long, int); int (*_close)(void*); unsigned char* _ub_base; int _ub_size; unsigned char* _up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; unsigned char* _lb_base; int _lb_size; int _blksize; int _offset; reent_X* _data; } FILE_X;
 #if 0 /* merge_units */
-extern reent_X* D_00489738;
+extern reent_X* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(reent_X **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(reent_X **)&_impure_ptr) /* merge_units */
 
 #if 0 /* merge_units */
 extern void __sinit(reent_X* r);
@@ -314,7 +314,7 @@ long Libc_Ftell(register FILE_X * fp)
 
   return pos;
 }
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 #undef __sinit /* merge_units */
 #undef fflush /* merge_units */
 /* merge_units: end func_001246D8 */

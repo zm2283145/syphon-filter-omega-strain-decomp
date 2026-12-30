@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_0052ACB0;
+extern char *cNetScoreMsg_m_Name;
 
 void StaticInit_NetScoreMsg(void) {
-    D_0052ACB0 = "NetScoreMsg";
+    cNetScoreMsg_m_Name = "NetScoreMsg";
 }

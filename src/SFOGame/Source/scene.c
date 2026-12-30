@@ -857,13 +857,13 @@ void cVisionFxMan_DrawLensFlares(cVisionFxMan*);
 void cVisionFxMan_DeactivateFx(cVisionFxMan*);
 void XLib_UpdateFogParms(XLib*);
 void XLib_ClearZBuffer(XLib*);
-extern XLib g_Video;
-extern char g_LightMgr[];
+extern XLib gXLib;
+extern char gLightMan[];
 extern cVisionFxMan* g_VisionFxMan;
 extern void* D_004FFC34;
 extern void* g_DecalMgr;
-extern char D_00542DC0[];
-extern char D_00543790[];
+extern char gBBoxMan[];
+extern char gShadowMan[];
 }
 
 static inline It BeginIt(void* l) { It t; It r; cArray_cGOBJPtr_Begin(&t, cObjList_cGOBJPtr_GetList(l)); cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(&r, &t); return r; }
@@ -927,7 +927,7 @@ extern "C" int cScene_Render(void* self)
     It end;
     It tb;
     It te;
-    cBBoxMan_InitSingleVisibilityTest(D_00542DC0);
+    cBBoxMan_InitSingleVisibilityTest(gBBoxMan);
     skyboxDrawList.size = 0;
     opvumDrawList.size = 0;
     skmDrawList.size = 0;
@@ -954,7 +954,7 @@ extern "C" int cScene_Render(void* self)
                 if (xform) {
                     mat = xform->GetLocalToWorld();
                 }
-                cBBoxMan_SingleVisibilityTest(D_00542DC0, box, mat, &dcode, &zval);
+                cBBoxMan_SingleVisibilityTest(gBBoxMan, box, mat, &dcode, &zval);
                 gobj->mDrawCode = dcode;
                 gobj->mSortKey = zval;
             }
@@ -1004,18 +1004,18 @@ extern "C" int cScene_Render(void* self)
     cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(&end, &te);
     if (Ne(gobjItr, end)) goto loop;
     {
-        g_Video.lookatVec = cMatrix_Copy_InvertRotTrans(&g_Video.viewStack[g_Video.viewNum]).GetTrans();
+        gXLib.lookatVec = cMatrix_Copy_InvertRotTrans(&gXLib.viewStack[gXLib.viewNum]).GetTrans();
     }
     cVisionFxMan_ActivateFx(g_VisionFxMan);
-    cLightMan_BuildVisibleLightSubset(g_LightMgr);
-    cShadowMan_ClearCasters(D_00543790);
-    cShadowMan_ClearReceivers(D_00543790);
+    cLightMan_BuildVisibleLightSubset(gLightMan);
+    cShadowMan_ClearCasters(gShadowMan);
+    cShadowMan_ClearReceivers(gShadowMan);
     ProcessShadows(&opvumDrawList);
     ProcessShadows(&skmDrawList);
     ProcessShadows(&stvumDrawList);
     ProcessShadows(&dtvumDrawList);
     ProcessShadows(&fgroundDrawList);
-    cShadowMan_ProcessShadows(D_00543790);
+    cShadowMan_ProcessShadows(gShadowMan);
     cDecalMan_PreRender(g_DecalMgr);
     BatchDraw(&skyboxDrawList, 0);
     if (opvumDrawList.size)
@@ -1026,7 +1026,7 @@ extern "C" int cScene_Render(void* self)
     if (ftvumDrawList.size)
         qsort(ftvumDrawList.array, ftvumDrawList.size - 1, 4, CompareVUMs);
     BatchDraw(&ftvumDrawList, 0);
-    XLib_FrameBuffToUserEnv(&g_Video, 0);
+    XLib_FrameBuffToUserEnv(&gXLib, 0);
     BatchDraw(&dtvumDrawList, 0);
     BatchDraw(&stvumDrawList, 1);
     cWaterFx_Render(D_004FFC34);
@@ -1037,12 +1037,12 @@ extern "C" int cScene_Render(void* self)
     cVisionFxMan_DrawLightGlows(g_VisionFxMan, &glowDynoDrawList, 0);
     if (g_VisionFxMan->mode != 2)
         BatchDraw(&fgroundDrawList, 0);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[0]);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[1]);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[2]);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[3]);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[4]);
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[5]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[0]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[1]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[2]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[3]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[4]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[5]);
     cVisionFxMan_DrawLensFlares(g_VisionFxMan);
     cVisionFxMan_DeactivateFx(g_VisionFxMan);
     if (g_VisionFxMan->mode == 2) {
@@ -1051,24 +1051,24 @@ extern "C" int cScene_Render(void* self)
         float fnear;
         float ffar;
         const float thermalFogNear = 0.95f;
-        resColF = g_Video.fog.colorf;
+        resColF = gXLib.fog.colorf;
         resColF.a = 0.0f;
         resColF.r *= kFogColScl;
         resColF.g *= kFogColScl;
         resColF.b *= kFogColScl;
-        fnear = g_Video.fog.fnear;
-        ffar = g_Video.fog.ffar;
-        SetFogRange(&g_Video, thermalFogNear * ffar, ffar);
-        SetFogColor(&g_Video, 0.0f, 0.0f, 1.0f);
-        XLib_UpdateFogParms(&g_Video);
-        XLib_ClearZBuffer(&g_Video);
+        fnear = gXLib.fog.fnear;
+        ffar = gXLib.fog.ffar;
+        SetFogRange(&gXLib, thermalFogNear * ffar, ffar);
+        SetFogColor(&gXLib, 0.0f, 0.0f, 1.0f);
+        XLib_UpdateFogParms(&gXLib);
+        XLib_ClearZBuffer(&gXLib);
         BatchDraw(&skmDrawList, 1);
         BatchDraw(&fgroundDrawList, 0);
-        SetFogRange(&g_Video, fnear, ffar);
-        SetFogColor(&g_Video, resColF.r, resColF.g, resColF.b);
-        XLib_UpdateFogParms(&g_Video);
+        SetFogRange(&gXLib, fnear, ffar);
+        SetFogColor(&gXLib, resColF.r, resColF.g, resColF.b);
+        XLib_UpdateFogParms(&gXLib);
     }
-    cUserFrameEnv_ReleaseVram(&g_Video.userFrameEnvs[5]);
+    cUserFrameEnv_ReleaseVram(&gXLib.userFrameEnvs[5]);
     BatchDraw(&interfaceList, 0);
 }
 #undef cArray_cGOBJPtr_Begin /* merge_units */
@@ -1448,7 +1448,7 @@ struct Ren_F1A0 { unsigned int f0; char pad4[0x20]; unsigned int f24; };
 struct Obj_F1A0 { char pad[0x49]; unsigned char kind; char pad4a[0xE]; R_F1A0* recv; char pad5c[0xC]; Ren_F1A0* ren; };
 struct List_F1A0 { int n; Obj_F1A0* items[1]; };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 void cShadowMan_AddReceiver(void* mgr, Obj_F1A0* o, int flag);
 void cShadowMan_AddCaster(void* mgr, Obj_F1A0* o, int mode);
 }
@@ -1460,20 +1460,20 @@ extern "C" void ProcessShadows(List_F1A0* list)
         if (o->kind == 1) {
             Ren_F1A0* r = o->ren;
             if (r->f24 & 0x60) { unsigned char v = r->f0 != 0; if (v)
-                cShadowMan_AddReceiver(D_00543790, o, 0); }
+                cShadowMan_AddReceiver(gShadowMan, o, 0); }
         } else if (o->kind == 2) {
             Obj_F1A0* c = o;
             unsigned char local = 0;
             R_F1A0* rc = c->recv;
             if (rc && rc->IsLocal())
                 local = 1;
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 if (local)
-                    cShadowMan_AddCaster(D_00543790, c, 2);
+                    cShadowMan_AddCaster(gShadowMan, c, 2);
             } else if (local) {
-                cShadowMan_AddCaster(D_00543790, c, 2);
+                cShadowMan_AddCaster(gShadowMan, c, 2);
             } else {
-                cShadowMan_AddCaster(D_00543790, c, 1);
+                cShadowMan_AddCaster(gShadowMan, c, 1);
             }
         }
     }

@@ -84,4 +84,4 @@ int D_00493DC4[145] __attribute__((aligned(4))) = {
 
 void *D_00494008[2] = { D_004BED00, 0 };
 
-void *D_00494010[REGION_PAL || REGION_KOR ? 2 : 4] = { D_004BED10, 0 };
+void *kDirName[REGION_PAL || REGION_KOR ? 2 : 4] = { D_004BED10, 0 };

@@ -83,8 +83,8 @@ static inline void merge_flush_func_003CC2A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg003CC2D0 { void* vtable; char pad4[0x18]; int flags; char pad20[4]; int target; char pad28[8]; } Msg003CC2D0;
 typedef struct Obj003CC2D0 { char pad[0x64]; unsigned char busy; } Obj003CC2D0;
-extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern char nMSGLIB_cDisableMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg003CC2D0* ev, void* desc);
 #endif /* merge_units */
@@ -103,12 +103,12 @@ void SubScript_Disable(Obj003CC2D0* obj)
 {
     Msg003CC2D0 ev;
     obj->busy = 0;
-    cMessage_ctor_cMessageNameR(&ev, g_cDisableMsgClass);
-    ev.vtable = D_004E0860;
+    cMessage_ctor_cMessageNameR(&ev, nMSGLIB_cDisableMsg_mName);
+    ev.vtable = nMSGLIB_cDisableMsg_vtable;
     ev.target = -1;
     ev.flags = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&ev, obj, 0);
-    ev.vtable = D_004E0860;
+    ev.vtable = nMSGLIB_cDisableMsg_vtable;
     cMessage_dtor(&ev, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -123,8 +123,8 @@ static inline void merge_flush_func_003CC2D0(void) {} /* merge_units */
 typedef struct Visitor { void* vtable; char data[0x18]; int size; char pad[4]; int index; char pad2[8]; } Visitor;
 typedef struct SubScript { char pad[0x64]; unsigned char flag; } SubScript;
 
-extern char g_cEnableMsgClass[];
-extern char D_004E0880[];
+extern char nMSGLIB_cEnableMsg_mName[];
+extern char nMSGLIB_cEnableMsg_vtable[];
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1)))
 
 #define QueueMessage_cMessageR_cSystemP_int(a0, a1, a2) (QueueMessage_cMessageR_cSystemP_int((void *)(a0), (a1), (a2)))
@@ -137,12 +137,12 @@ void SubScript_Enable(SubScript* self)
 {
     Visitor v;
     self->flag = 1;
-    cMessage_ctor_cMessageNameR(&v, g_cEnableMsgClass);
-    v.vtable = D_004E0880;
+    cMessage_ctor_cMessageNameR(&v, nMSGLIB_cEnableMsg_mName);
+    v.vtable = nMSGLIB_cEnableMsg_vtable;
     v.index = -1;
     v.size = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&v, self, 0);
-    v.vtable = D_004E0880;
+    v.vtable = nMSGLIB_cEnableMsg_vtable;
     cMessage_dtor(&v, 0);
 }
 #undef cMessage_ctor_cMessageNameR
@@ -161,24 +161,24 @@ static inline void merge_flush_func_003CC350(void) {} /* merge_units */
  */
 
 
-extern int D_005436B8;   /* cGOBJ script-type key */
-extern int D_00543720;   /* SubScript script-type value */
-extern int D_00543728;   /* SubScript script-type key */
-extern char D_00555070[];
+extern int cGOBJ_SOBJ_classId;   /* cGOBJ script-type key */
+extern int SubScript_SOBJ_classId;   /* SubScript script-type value */
+extern int SubScript_SOBJClassId;   /* SubScript script-type key */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern void cScriptBase_declareParent(int type, int base);
 
 /* Registers the SubScript script type under cGOBJ. */
 void SubScript_SOBJ_init(void) {
-    cScriptBase_declareParent(D_00543728, D_005436B8);
+    cScriptBase_declareParent(SubScript_SOBJClassId, cGOBJ_SOBJ_classId);
 }
 
 int SubScript_getSOBJClassId(void) {
-    return D_00543720;
+    return SubScript_SOBJ_classId;
 }
 
 int SubScript_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003CC3D0(void) {} /* merge_units */
@@ -366,8 +366,8 @@ static inline void merge_flush_func_003CC580(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg_3CC5C0 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; signed char b24; char pad25[3]; int id; int hp; } Msg_3CC5C0;
 typedef struct Obj_3CC5C0 { char pad[0xC]; int id; char pad10[0x30]; float hp; } Obj_3CC5C0;
-extern unsigned char g_IsMultiplayer;
-extern char D_00582750[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char cNetSetGobjMsg_m_Name[];
 extern void cMessage_getSOBJClassId();
 struct TC670;
 #if 0 /* merge_units */
@@ -384,7 +384,7 @@ struct TC670* cNetSetGobjMsg_dtor(struct TC670* self, short del); /* merge_units
 
 extern void cNetSetGobjMsg_Clone();
 extern void cNetSetGobjMsg_Pack();
-void * const D_004E0EE0[8] = { (void*)0x0, (void*)0x0, (void*)cNetSetGobjMsg_dtor, (void*)cNetSetGobjMsg_Clone, (void*)cNetSetGobjMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cNetSetGobjMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetSetGobjMsg_dtor, (void*)cNetSetGobjMsg_Clone, (void*)cNetSetGobjMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_3CC5C0* m, void* type);
 #endif /* merge_units */
@@ -411,16 +411,16 @@ int Script_cGOBJ_SetHitpoints(int* args) {
     v = hp;
     o = (Obj_3CC5C0*)args[0];
     o->hp = v;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_3CC5C0 m;
-        cMessage_ctor_cMessageNameR(&m, D_00582750);
+        cMessage_ctor_cMessageNameR(&m, cNetSetGobjMsg_m_Name);
         m.b24 = 0;
-        m.vt = ((char*)D_004E0EE0);
+        m.vt = ((char*)cNetSetGobjMsg_vtable);
         m.id = o->id;
         m.kind = 4;
         m.hp = v;
         QueueMessage_cMessageR_cSystemP_int(&m, o, 0);
-        m.vt = ((char*)D_004E0EE0);
+        m.vt = ((char*)cNetSetGobjMsg_vtable);
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -436,7 +436,7 @@ static inline void merge_flush_func_003CC5C0(void) {} /* merge_units */
 /* merge_units: begin func_003CC670 */
 #pragma push /* merge_units */
 typedef struct TC670 { void* vt; } TC670;
-extern void* const D_004E0EE0[];
+extern void* const cNetSetGobjMsg_vtable[];
 #define cMessage_dtor(a0, a1) (cMessage_dtor((a0), (a1)))
 
 #if 0 /* merge_units */
@@ -449,7 +449,7 @@ int operator_delete(...); /* merge_units */
 TC670* cNetSetGobjMsg_dtor(TC670* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004E0EE0);
+        self->vt = ((char*)cNetSetGobjMsg_vtable);
         cMessage_dtor(self, 0);
         if (del > 0)
             operator_delete(self);
@@ -575,7 +575,7 @@ static inline void merge_flush_func_003CC760(void) {} /* merge_units */
 
 
 
-extern int D_005436C0;   /* cGOBJ script-type value */
+extern int cGOBJ_SOBJClassId;   /* cGOBJ script-type value */
 extern int* cSystem_SOBJ_getClassId(void);
 extern int cScriptBase_declareMsgUse(int type, int iface);
 extern int* cDamageMsg_SOBJ_getClassId(void);
@@ -585,9 +585,9 @@ int cGOBJ_SOBJ_init(void) {
     int* key;
 
     key = cSystem_SOBJ_getClassId();
-    cScriptBase_declareParent(D_005436C0, *key);
+    cScriptBase_declareParent(cGOBJ_SOBJClassId, *key);
     key = cDamageMsg_SOBJ_getClassId();
-    return cScriptBase_declareMsgUse(D_005436C0, *key);
+    return cScriptBase_declareMsgUse(cGOBJ_SOBJClassId, *key);
 }
 
 /* Identity conversion of a GOBJ script value; the volatile mirrors the stack temporary. */
@@ -602,15 +602,15 @@ void* cGOBJ_SOBJ_convert(void* self) {
 
 /* Address of the cGOBJ script-type key. */
 int* cGOBJ_SOBJ_getClassId(void) {
-    return &D_005436B8;
+    return &cGOBJ_SOBJ_classId;
 }
 
 int cGOBJ_getSOBJClassId(void) {
-    return D_005436B8;
+    return cGOBJ_SOBJ_classId;
 }
 
 int cGOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003CC7B0(void) {} /* merge_units */
@@ -621,7 +621,7 @@ static inline void merge_flush_func_003CC7B0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct SubScript_003CC870 { void* vtable; char pad[0x5C]; int script; unsigned char flag; char pad2[3]; int owner; } SubScript_003CC870;
 
-extern char D_004DFE40[];
+extern char SubScript_vtable[];
 #if 0 /* merge_units */
 extern void cGOBJ_ctor(SubScript_003CC870* self, int* a, int b, int* c);
 #endif /* merge_units */
@@ -637,7 +637,7 @@ SubScript_003CC870* SubScript_ctor(SubScript_003CC870* self, int script, int own
     c = 0;
     a = 0;
     cGOBJ_ctor(self, &a, 0, &c);
-    self->vtable = D_004DFE40;
+    self->vtable = SubScript_vtable;
     self->script = script;
     self->owner = owner;
     self->flag = 0;
@@ -739,15 +739,15 @@ void* cMessage_dtor(void*, short);
 void cGOBJ_SetHitpoints(ValueObj* obj, int value, int silent) {
     ValueMsg msg;
     obj->value = (float)value;
-    if (g_IsMultiplayer && !silent) {
-        cMessage_ctor_cMessageNameR(&msg, D_00582750);
+    if (cDME_m_bIsMultiplayer && !silent) {
+        cMessage_ctor_cMessageNameR(&msg, cNetSetGobjMsg_m_Name);
         msg.flag = 0;
-        msg.vtbl = ((char*)D_004E0EE0);
+        msg.vtbl = ((char*)cNetSetGobjMsg_vtable);
         msg.id = obj->id;
         msg.kind = 4;
         msg.value = value;
         QueueMessage_cMessageR_cSystemP_int(&msg, obj, 0);
-        msg.vtbl = ((char*)D_004E0EE0);
+        msg.vtbl = ((char*)cNetSetGobjMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
 }
@@ -817,9 +817,9 @@ struct SelfV_3CCB00 { virtual void v0(); virtual void v1(); virtual void v2(); v
 struct Self_3CCB00 : SelfV_3CCB00 { char pad4[0x10]; unsigned char b14; char pad15[0x2B]; float health; char pad44[0x14]; Ctl_3CCB00* ctl; };
 typedef struct Msg_3CCB00 { void* vt; char base[0x1C]; unsigned char kind; char pad21[3]; int dmg; int attacker; char p3; char p2; char flag; char pad2F; } Msg_3CCB00;
 extern "C" {
-extern char D_004E08A0[];
-extern char g_MsgLibDamageRequestKey[];
-extern unsigned char D_005721C0;
+extern char nMSGLIB_cDamageMsg_vtable[];
+extern char nMSGLIB_cDamageMsg_m_Name[];
+extern unsigned char cDME_m_bIsHost;
 #define cMessage_ctor_cMessageNameR(a0, a1) (cMessage_ctor_cMessageNameR((void *)(a0), (a1)))
 
 
@@ -846,16 +846,16 @@ extern "C" int cGOBJ_ReceiveDamage(Self_3CCB00* self, int attacker, int p2, int 
     if (!(self->health <= 0.0f)) {
         int idmg;
         Msg_3CCB00 m;
-        if (!g_IsMultiplayer || !IsGod_3CCB00(self)) self->health = self->health - dmg;
-        cMessage_ctor_cMessageNameR(&m, g_MsgLibDamageRequestKey);
+        if (!cDME_m_bIsMultiplayer || !IsGod_3CCB00(self)) self->health = self->health - dmg;
+        cMessage_ctor_cMessageNameR(&m, nMSGLIB_cDamageMsg_m_Name);
         idmg = (int)dmg;
         m.attacker = attacker;
-        m.vt = D_004E08A0;
+        m.vt = nMSGLIB_cDamageMsg_vtable;
         m.p3 = p3;
         m.p2 = p2;
         m.dmg = idmg;
         m.flag = 1;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (self->ctl == 0 && flag == 0) {
                 m.kind = 2;
                 m.flag = 0;
@@ -873,15 +873,15 @@ extern "C" int cGOBJ_ReceiveDamage(Self_3CCB00* self, int attacker, int p2, int 
         } else if (self->ctl && attacker != (int)self) {
             self->ctl->OnHit(attacker, idmg);
         }
-        m.vt = D_004E08A0;
+        m.vt = nMSGLIB_cDamageMsg_vtable;
         cMessage_dtor(&m, 0);
-    } else if (g_IsMultiplayer) {
-        int v = g_IsMultiplayer ? D_005721C0 : 1;
+    } else if (cDME_m_bIsMultiplayer) {
+        int v = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
         if (!v && !self->ctl && !flag) {
             Msg_3CCB00 m2;
-            cMessage_ctor_cMessageNameR(&m2, g_MsgLibDamageRequestKey);
+            cMessage_ctor_cMessageNameR(&m2, nMSGLIB_cDamageMsg_m_Name);
             m2.attacker = attacker;
-            m2.vt = D_004E08A0;
+            m2.vt = nMSGLIB_cDamageMsg_vtable;
             m2.p3 = p3;
             m2.p2 = p2;
             m2.dmg = (int)dmg;
@@ -889,7 +889,7 @@ extern "C" int cGOBJ_ReceiveDamage(Self_3CCB00* self, int attacker, int p2, int 
             m2.kind = 2;
             m2.flag = 0;
             QueueMessage_cMessageR_cSystemP_int(&m2, self, 0);
-            m2.vt = D_004E08A0;
+            m2.vt = nMSGLIB_cDamageMsg_vtable;
             cMessage_dtor(&m2, 0);
         }
     }
@@ -973,10 +973,10 @@ static inline void merge_flush_func_003CCF30(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "node_world_q4.h"
-extern "C" MtxQ4 g_IdentityMatrix;
+extern "C" MtxQ4 cMatrix_sUnitMatrix;
 extern "C" MtxQ4 cGOBJ_GetTransform_ForFloorTravel(OwnerQ4* o)
 {
-    NODE_WORLD_Q4_BODY(o, g_IdentityMatrix)
+    NODE_WORLD_Q4_BODY(o, cMatrix_sUnitMatrix)
 }
 static inline void merge_flush_func_003CCFF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1021,7 +1021,7 @@ static inline void merge_flush_func_003CD090(void) {} /* merge_units */
 extern "C" MtxQ4 cGOBJ_GetTransform_ForCameraTracking(OwnerQ4* o, int* flag)
 {
     *flag = 0;
-    NODE_WORLD_Q4_BODY(o, g_IdentityMatrix)
+    NODE_WORLD_Q4_BODY(o, cMatrix_sUnitMatrix)
 }
 static inline void merge_flush_func_003CD110(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1033,7 +1033,7 @@ static inline void merge_flush_func_003CD110(void) {} /* merge_units */
 
 extern "C" MtxQ4 cGOBJ_GetTransform_ForTeleporting(OwnerQ4* o)
 {
-    NODE_WORLD_Q4_BODY(o, g_IdentityMatrix)
+    NODE_WORLD_Q4_BODY(o, cMatrix_sUnitMatrix)
 }
 static inline void merge_flush_func_003CD1C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1181,7 +1181,7 @@ static inline void merge_flush_func_003CD4A0(void) {} /* merge_units */
 
 extern "C" MtxQ4 cGOBJ_GetMatrix(OwnerQ4* o)
 {
-    NODE_WORLD_Q4_BODY(o, g_IdentityMatrix)
+    NODE_WORLD_Q4_BODY(o, cMatrix_sUnitMatrix)
 }
 static inline void merge_flush_func_003CD520(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1194,7 +1194,7 @@ static inline void merge_flush_func_003CD520(void) {} /* merge_units */
 
 typedef struct Node_3CD5C0 { void* vt; unsigned char pad[0xC]; unsigned char data[0x40]; unsigned char dirty; } Node_3CD5C0;
 typedef struct Obj_3CD5C0 { unsigned char pad0[0x50]; Node_3CD5C0* node; } Obj_3CD5C0;
-#define g_IdentityMatrix ((unsigned char*)&g_IdentityMatrix)
+#define cMatrix_sUnitMatrix ((unsigned char*)&cMatrix_sUnitMatrix)
 
 extern "C" void cGOBJ_CreateMovementInfo_cMatrixR(void* o, void* data);
 
@@ -1207,11 +1207,11 @@ extern "C" void cGOBJ_CreateMovementInfo_void(Obj_3CD5C0* o)
             ((VSlots67*)n)->slot20();
         d = n->data;
     } else {
-        d = g_IdentityMatrix;
+        d = cMatrix_sUnitMatrix;
     }
     cGOBJ_CreateMovementInfo_cMatrixR(o, d);
 }
-#undef g_IdentityMatrix
+#undef cMatrix_sUnitMatrix
 static inline void merge_flush_func_003CD5C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CD5C0 */
@@ -1701,7 +1701,7 @@ extern "C" {
 #define D_004BD228 (*(char*)&D_004BD228)
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 #pragma push
 #pragma opt_common_subs off
@@ -1757,7 +1757,7 @@ public:
 };
 typedef struct Xf2_3CDFF0 { void* vt; char pad4[0xC]; Mat_3CDFF0 m; unsigned char f50; } Xf2_3CDFF0;
 extern "C" {
-extern char D_004DF6A0[];
+extern char cXform_vtable[];
 #define cMemMan_Allocate(a0, a1, a2, a3) (cMemMan_Allocate((a0), (int)(a1), (a2), (a3)))
 
 Xf_3CDFF0* cXformNode_ctor_cMatrixR(void* p, Mat_3CDFF0* m);
@@ -1776,7 +1776,7 @@ extern "C" void cGOBJ_CreateXform(ObjV_3CDFF0* self, Mat_3CDFF0* m, int flag)
             Xf2_3CDFF0* y = (Xf2_3CDFF0*)Alloc_3CDFF0(0x60, 0x153);
             if (y) {
                 Mat_3CDFF0* d; __int128 qa; __int128 qb; char one;
-                y->vt = D_004DF6A0;
+                y->vt = cXform_vtable;
                 d = &y->m;
                 asm { .set reorder; lq qa, 0x0(m) }
                 one = 1;
@@ -2121,7 +2121,7 @@ struct KeyPair;
 extern "C" void cAssocMultiArray_int_cSafePtr_cGOBJ_Add(void* self, Key* key, KeyPair* pair);
 #define cAssocMultiArray_int_cSafePtr_cGOBJ_Add(a0, a1, a2) (cAssocMultiArray_int_cSafePtr_cGOBJ_Add((a0), (Key *)(a1), (KeyPair *)(a2)))
 
-extern "C" void* g_MotionManager;
+extern "C" void* cMotionManager_mUpdateList;
 extern "C" void cGOBJ_NextFrame(D2_ActorBase* a) {
     if (a->logic != 0) {
         a->logic->Update();
@@ -2130,7 +2130,7 @@ extern "C" void cGOBJ_NextFrame(D2_ActorBase* a) {
         D2_WeakRef ref;
         int id[1];
         id[0] = a->id;
-        cAssocMultiArray_int_cSafePtr_cGOBJ_Add(g_MotionManager, id, cSafePtr_cGOBJ_ctor_cGOBJP(&ref, a));
+        cAssocMultiArray_int_cSafePtr_cGOBJ_Add(cMotionManager_mUpdateList, id, cSafePtr_cGOBJ_ctor_cGOBJP(&ref, a));
     }
 }
 #pragma cplusplus reset
@@ -2487,19 +2487,19 @@ extern "C" MsgClass* cMessage_Name(Msg* m);
 
 #define D_004E1D90 (*(V_003CEA10*)&D_004E1D90)
 
-extern "C" MsgClass D_0055D4D8;
-extern "C" MsgClass g_TeleportMsgClass;
+extern "C" MsgClass nMSGLIB_cMoveMsg_Template_mName;
+extern "C" MsgClass nMSGLIB_cMoveMsg_Template_1_mName;
 #if 0 /* merge_units */
-extern "C" MsgClass g_cEnableMsgClass;
+extern "C" MsgClass nMSGLIB_cEnableMsg_mName;
 #endif /* merge_units */
-extern char g_cEnableMsgClass []; /* merge_units */
-#define g_cEnableMsgClass (*(MsgClass*)&g_cEnableMsgClass) /* merge_units */
+extern char nMSGLIB_cEnableMsg_mName []; /* merge_units */
+#define nMSGLIB_cEnableMsg_mName (*(MsgClass*)&nMSGLIB_cEnableMsg_mName) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" MsgClass g_cDisableMsgClass;
+extern "C" MsgClass nMSGLIB_cDisableMsg_mName;
 #endif /* merge_units */
-extern char g_cDisableMsgClass []; /* merge_units */
-#define g_cDisableMsgClass (*(MsgClass*)&g_cDisableMsgClass) /* merge_units */
+extern char nMSGLIB_cDisableMsg_mName []; /* merge_units */
+#define nMSGLIB_cDisableMsg_mName (*(MsgClass*)&nMSGLIB_cDisableMsg_mName) /* merge_units */
 
 struct Obj_003CEA10;
 extern "C" int cSystemContainer_HandleMessage(Obj_003CEA10* o, Msg* m);
@@ -2535,7 +2535,7 @@ extern "C" int cGOBJ_HandleMessage(Obj_003CEA10* obj, Msg* msg)
 {
     int t;
     t = cMessage_Name(msg)->id;
-    if (t == D_0055D4D8.id || (t = cMessage_Name(msg)->id, t == g_TeleportMsgClass.id)) {
+    if (t == nMSGLIB_cMoveMsg_Template_mName.id || (t = cMessage_Name(msg)->id, t == nMSGLIB_cMoveMsg_Template_1_mName.id)) {
         if (obj->xf) {
         if (!D_004E1D88) {
             D_004E1D90.x = 0;
@@ -2575,7 +2575,7 @@ extern "C" int cGOBJ_HandleMessage(Obj_003CEA10* obj, Msg* msg)
             break;
         }
         t = cMessage_Name(msg)->id;
-        if (t == g_TeleportMsgClass.id) {
+        if (t == nMSGLIB_cMoveMsg_Template_1_mName.id) {
             if (obj->NodeH) {
                 Xf_EA10* x = obj->xf;
                 if (x) {
@@ -2590,13 +2590,13 @@ extern "C" int cGOBJ_HandleMessage(Obj_003CEA10* obj, Msg* msg)
         return 0;
     }
     t = cMessage_Name(msg)->id;
-    if (t == g_cEnableMsgClass.id) {
+    if (t == nMSGLIB_cEnableMsg_mName.id) {
         if (!obj->Live()) obj->OnEnable(1);
         obj->b2C = 1;
         return 1;
     }
     t = cMessage_Name(msg)->id;
-    if (t == g_cDisableMsgClass.id) {
+    if (t == nMSGLIB_cDisableMsg_mName.id) {
         if (obj->Live()) obj->OnDisable(1);
         obj->b2C = 0;
         return 1;
@@ -2605,8 +2605,8 @@ extern "C" int cGOBJ_HandleMessage(Obj_003CEA10* obj, Msg* msg)
 }
 #undef D_004E1D88
 #undef D_004E1D90
-#undef g_cEnableMsgClass /* merge_units */
-#undef g_cDisableMsgClass /* merge_units */
+#undef nMSGLIB_cEnableMsg_mName /* merge_units */
+#undef nMSGLIB_cDisableMsg_mName /* merge_units */
 static inline void merge_flush_func_003CEA10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CEA10 */

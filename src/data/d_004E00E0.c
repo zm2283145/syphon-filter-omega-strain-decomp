@@ -17,7 +17,7 @@ extern void cGeneratorMessage_dtor();
 extern void cMessage_getSOBJClassId();
 extern void cCharActionMsg_DestinationParams_Pack();
 
-void *D_004E00E0[8] = {
+void *nMSGLIB_cCharActionMsg_InteractParams_vtable[8] = {
     0, 0, &cCharActionMsg_InteractParams_dtor, &cCharActionMsg_InteractParams_Clone,
     &cCharActionMsg_InteractParams_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
@@ -32,12 +32,12 @@ void *D_004E0120[8] = {
     &cCharActionMsg_MotionParams_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004E0140[8] = {
+void *nMSGLIB_cCharActionMsg_Vector_vtable[8] = {
     0, 0, &cCharActionMsg_Vector_dtor, &cCharActionMsg_Vector_Clone,
     &cCharActionMsg_Vector_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004E0160[8] = {
+void *nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[8] = {
     0, 0, &cCharActionMsg_ObjectId_Int_Scalar_Bool_dtor, &cCharActionMsg_ObjectId_Int_Scalar_Bool_Clone,
     &cCharActionMsg_ObjectId_Int_Scalar_Bool_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

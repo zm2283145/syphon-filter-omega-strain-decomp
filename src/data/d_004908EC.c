@@ -4,10 +4,10 @@ unsigned char D_004908EC[2] = { 0x00, 0x00 };
 
 short D_004908EE[1] __attribute__((aligned(2))) = { 0 };
 
-short D_004908F0[2] = { 0, 0 };
+short gnConnectionArraySize[2] = { 0, 0 };
 
-int D_004908F4[1] = { 0 };
+int gapConnections[1] = { 0 };
 
-int D_004908F8[1] = { 0 };
+int gpScratchBuffer[1] = { 0 };
 
-int D_004908FC[1] = { 0 };
+int gScratchBufferSize[1] = { 0 };

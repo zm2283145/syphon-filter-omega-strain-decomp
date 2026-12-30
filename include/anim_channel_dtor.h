@@ -2,22 +2,22 @@
 #define ANIM_CHANNEL_DTOR_H
 
 /*
- * Deleting destructors of a class (vtable D_004DA840) derived from
- * AnimChannelBase (vtable D_004DA380) with nothing to destroy: restore
+ * Deleting destructors of a class (vtable cSplinedMotion_Scalar0To1_vtable) derived from
+ * AnimChannelBase (vtable cSplinedMotion_float_vtable) with nothing to destroy: restore
  * each vtable in turn, then delete when deleteFlag > 0.
  *   DEFINE_ANIM_CHANNEL_DTOR(name)       one inlined null test on self
  *   DEFINE_ANIM_CHANNEL_DTOR_DEEP(name)  an extra inlined null test
  * Define ANIM_CHANNEL_VTABLE_PV first in units of the module that defines
- * D_004DA840 as `void* const []`.
+ * cSplinedMotion_Scalar0To1_vtable as `void* const []`.
  * C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
 #ifdef ANIM_CHANNEL_VTABLE_PV
-extern void* const D_004DA840[];
+extern void* const cSplinedMotion_Scalar0To1_vtable[];
 #else
-extern char D_004DA840[];
+extern char cSplinedMotion_Scalar0To1_vtable[];
 #endif
-extern char D_004DA380[];
+extern char cSplinedMotion_float_vtable[];
 void operator_delete(void* allocation);
 }
 
@@ -29,9 +29,9 @@ struct AnimChannelObj {
     extern "C" void* name(void* self, short deleteFlag)                       \
     {                                                                         \
         if (self) {                                                           \
-            ((AnimChannelObj*)self)->vtable = (void*)D_004DA840;              \
+            ((AnimChannelObj*)self)->vtable = (void*)cSplinedMotion_Scalar0To1_vtable;              \
             if (self)                                                         \
-                ((AnimChannelObj*)self)->vtable = D_004DA380;                 \
+                ((AnimChannelObj*)self)->vtable = cSplinedMotion_float_vtable;                 \
             if (deleteFlag > 0)                                               \
                 operator_delete(self);                                        \
         }                                                                     \
@@ -43,9 +43,9 @@ struct AnimChannelObj {
     {                                                                         \
         if (self) {                                                           \
             if (self) {                                                       \
-                ((AnimChannelObj*)self)->vtable = (void*)D_004DA840;          \
+                ((AnimChannelObj*)self)->vtable = (void*)cSplinedMotion_Scalar0To1_vtable;          \
                 if (self)                                                     \
-                    ((AnimChannelObj*)self)->vtable = D_004DA380;             \
+                    ((AnimChannelObj*)self)->vtable = cSplinedMotion_float_vtable;             \
             }                                                                 \
             if (deleteFlag > 0)                                               \
                 operator_delete(self);                                        \

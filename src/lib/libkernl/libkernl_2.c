@@ -16,17 +16,17 @@ int kprintf(const char* fmt, ...)
 
 /* merge_units: begin func_0010F388 */
 extern void deci2Putchar(void);
-extern void *D_004861A4;
+extern void *_putchar;
 int scePrintf(const char *fmt, ...)
 {
     char *ap;
     void *old;
     int r;
-    old = D_004861A4;
-    D_004861A4 = deci2Putchar;
+    old = _putchar;
+    _putchar = deci2Putchar;
     ap = (char *)__builtin_next_arg(fmt) - (__builtin_args_info(0) < 8 ? (8 - __builtin_args_info(0)) * 8 : 0);
     r = _printf(fmt, ap);
-    D_004861A4 = old;
+    _putchar = old;
     return r;
 }
 /* merge_units: end func_0010F388 */
@@ -95,7 +95,7 @@ Unk004E2D58* sceSifGetDataTable(void) {
 typedef struct SysH { void (*func)(void *, void *); void *data; int pad; } SysH;
 typedef struct CmdData { void *pkt; void *buf; int iop; SysH *sys; int nsys; void *usr; int nusr; int *sregs; } CmdData;
 typedef struct CmdPkt { int x0; int x4; int x8; int xC; void *x10; } CmdPkt;
-extern int D_004861A8;
+extern int _cmd_init_check;
 extern char D_004E2C80[];
 extern char D_004E2D00[];
 extern CmdPkt D_004E2D40;
@@ -137,11 +137,11 @@ void sceSifInitCmd(void)
     int i;
     unsigned int v;
     DIntr();
-    if (D_004861A8) {
+    if (_cmd_init_check) {
         EIntr();
         return;
     }
-    D_004861A8 = 1;
+    _cmd_init_check = 1;
     D_004E2D58.pkt = (void *)((unsigned int)D_004E2C80 | 0x20000000);
     D_004E2D58.buf = (void *)((unsigned int)D_004E2D00 | 0x20000000);
     D_004E2D58.iop = 0;
@@ -199,7 +199,7 @@ int sceSifExitCmd(void)
     int r;
     DisableDmac(5);
     r = RemoveDmacHandler(5, D_004E2D54);
-    D_004861A8 = 0;
+    _cmd_init_check = 0;
     return r;
 }
 /* merge_units: end func_0010F6E0 */

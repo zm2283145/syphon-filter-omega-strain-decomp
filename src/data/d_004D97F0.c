@@ -5,7 +5,7 @@ extern void cMessage_getSOBJClassId();
 extern void cPauseMusicMsg_Clone();
 extern void cPauseMusicMsg_dtor();
 
-void *D_004D97F0[8] = {
+void *nMSGGAME_cPauseMusicMsg_vtable[8] = {
     0, 0, &cPauseMusicMsg_dtor, &cPauseMusicMsg_Clone,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

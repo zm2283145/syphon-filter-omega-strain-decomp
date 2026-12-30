@@ -20,7 +20,7 @@ Outer* cSndFx_ctor_cSndFxR(Outer* d, const Outer* s); /* merge_units */
 #define cSndFx_ctor_cSndFxR(a0, a1) ((void)cSndFx_ctor_cSndFxR((Outer *)(a0), (const Outer *)(a1))) /* merge_units */
 
 
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 }
 struct Msg0E660 { void* vtable; char pad[0x2C]; char payload[0x190]; unsigned char b1C0; };
 extern "C" Msg0E660* cStopSoundMsg_Clone(Msg0E660* src)
@@ -32,7 +32,7 @@ extern "C" Msg0E660* cStopSoundMsg_Clone(Msg0E660* src)
     }
     if (p) {
         cMessage_ctor_cMessageR(p, src);
-        p->vtable = D_004DADF0;
+        p->vtable = nMSGGAME_cStopSoundMsg_vtable;
         cSndFx_ctor_cSndFxR(p->payload, src->payload);
         p->b1C0 = src->b1C0;
     }
@@ -108,13 +108,13 @@ static inline void merge_flush_func_0020E730(void) {} /* merge_units */
 
 #include "loose01_types.h"
 
-extern void* D_004D97F0;
+extern void* nMSGGAME_cPauseMusicMsg_vtable;
 extern char D_004F53E8[];
 extern void cMessage_ctor_cMessageNameR(void* msg, void* type); /* as in cmessage.h */
 
 ByteEvent* cPauseMusicMsg_ctor(ByteEvent* self, int value) {
     cMessage_ctor_cMessageNameR(self, D_004F53E8);
-    self->vtable = &D_004D97F0;
+    self->vtable = &nMSGGAME_cPauseMusicMsg_vtable;
     self->value = value;
     return self;
 }
@@ -129,7 +129,7 @@ static inline void merge_flush_func_0020E860(void) {} /* merge_units */
 struct SoundEvent;
 struct Src_EAB0;
 extern struct SoundEvent* cStopSoundMsg_ctor_netStopSoundMsgR(struct SoundEvent* ev, struct Src_EAB0* src);
-DEFINE_QUEUE_TWO_MEMBER_MSG(cStopSoundMsg_NetStopSoundMsgCallback, 0x1E0, cStopSoundMsg_ctor_netStopSoundMsgR, D_004DADF0)
+DEFINE_QUEUE_TWO_MEMBER_MSG(cStopSoundMsg_NetStopSoundMsgCallback, 0x1E0, cStopSoundMsg_ctor_netStopSoundMsgR, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_func_0020E8B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020E8B0 */
@@ -199,7 +199,7 @@ typedef struct Src_EAB0 { int pad0[2]; int type; int pad[1]; __int128 name; int 
 struct SoundEvent* cStopSoundMsg_ctor_netStopSoundMsgR(struct SoundEvent* ev, struct Src_EAB0* src) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53D8);
-    ev->vtable = D_004DADF0;
+    ev->vtable = nMSGGAME_cStopSoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -221,7 +221,7 @@ typedef struct Src_EBA0 { int type; int pad[3]; __int128 name; } Src_EBA0;
 SoundEvent* cStopSoundMsg_ctor_cSndFxR_cGOBJP(SoundEvent* ev, Src_EBA0* src, Voice_F190* voice) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53D8);
-    ev->vtable = D_004DADF0;
+    ev->vtable = nMSGGAME_cStopSoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -267,7 +267,7 @@ static inline void Req_Init_0020ECB0(SoundRequest* p, int type, __int128 name, V
 SoundEv_ECB0* cStopSoundMsg_ctor_cSndFxR_bool(SoundEv_ECB0* ev, Act_ECB0* act, unsigned char flags) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53D8);
-    ev->vtable = D_004DADF0;
+    ev->vtable = nMSGGAME_cStopSoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -289,7 +289,7 @@ static inline void merge_flush_func_0020ECB0(void) {} /* merge_units */
 struct SoundEvent;
 struct Preset_F060;
 extern struct SoundEvent* cPlaySoundMsg_ctor_cSndFxR_cVectorR_2(struct SoundEvent* ev, struct Preset_F060* pr);
-DEFINE_QUEUE_TWO_MEMBER_MSG(cPlaySoundMsg_NetPlaySoundMsgCallback, 0x1D0, cPlaySoundMsg_ctor_cSndFxR_cVectorR_2, D_004DAE10)
+DEFINE_QUEUE_TWO_MEMBER_MSG(cPlaySoundMsg_NetPlaySoundMsgCallback, 0x1D0, cPlaySoundMsg_ctor_cSndFxR_cVectorR_2, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_func_0020EDD0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0020EDD0 */
@@ -392,7 +392,7 @@ static inline void merge_flush_cPlaySoundMsg_Pack(void) {} /* merge_units */
 /* merge_units: begin cPlaySoundMsg_ctor_cSndFxR_cVectorR_2 */
 #pragma push /* merge_units */
 extern char D_004F53C8[];
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 typedef struct Preset_F060 { int pad[2]; int type; int pad0c; __int128 name; int x180; int id; unsigned char x186; } Preset_F060;
 extern Voice_F190* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 struct SoundEvent* cPlaySoundMsg_ctor_cSndFxR_cVectorR_2(struct SoundEvent* ev, struct Preset_F060* pr) {
@@ -400,7 +400,7 @@ struct SoundEvent* cPlaySoundMsg_ctor_cSndFxR_cVectorR_2(struct SoundEvent* ev, 
     Voice_F190* voice;
     int id;
     cMessage_ctor_cMessageNameR(ev, D_004F53C8);
-    ev->vtable = D_004DAE10;
+    ev->vtable = nMSGGAME_cPlaySoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -423,7 +423,7 @@ static inline void merge_flush_cPlaySoundMsg_ctor_cSndFxR_cVectorR_2(void) {} /*
 SoundEvent* cPlaySoundMsg_ctor_netPlaySoundMsgR(SoundEvent* ev, Src_F190* src, Voice_F190* voice) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53C8);
-    ev->vtable = D_004DAE10;
+    ev->vtable = nMSGGAME_cPlaySoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -478,7 +478,7 @@ static inline Voice_F190* HGet(Src_F2A0* h) { return HValid(h) ? h->voice : 0; }
 extern "C" SoundEventP* SoundMsg_WrapAction(SoundEventP* ev, Src_F2A0* src) {
     SoundRequest* p;
     cMessage_ctor_cMessageNameR(ev, D_004F53C8);
-    ev->vtable = D_004DAE10;
+    ev->vtable = nMSGGAME_cPlaySoundMsg_vtable;
     p = &ev->req;
     p->voiceId = -2;
     p->voice = 0;
@@ -720,7 +720,7 @@ static inline void merge_flush_func_0020FAA0(void) {} /* merge_units */
 struct Outer;
 extern "C" Outer* cSndFx_ctor_cSndFxR(Outer* d, const Outer* s);
 extern "C" { char D_004A4100[] = "gameSound_msg.hh"; }
-DEFINE_PAYLOAD_MESSAGE_CLONE_TYPED(cPlaySoundMsg_Clone, 0x1C0, D_004A4100, 0x57, D_004DAE10, cSndFx_ctor_cSndFxR, Outer)
+DEFINE_PAYLOAD_MESSAGE_CLONE_TYPED(cPlaySoundMsg_Clone, 0x1C0, D_004A4100, 0x57, nMSGGAME_cPlaySoundMsg_vtable, cSndFx_ctor_cSndFxR, Outer)
 static inline void merge_flush_cPlaySoundMsg_Clone(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_Clone */
@@ -746,17 +746,17 @@ extern "C" void cAtmosphericEffectMsg_Clone();
 extern "C" void cAtmosphericEffectMsg_Pack();
 extern "C" void cAtmosphericEffectMsg_GetMsgId();
 extern "C" void cNetMsg_Pack();
-extern void * const D_004DAE50[];
-extern char D_004DCF10[];
+extern void * const cAtmosphericEffectMsg_vtable[];
+extern char cNetMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 
 }
 extern "C" Vtable2Object* cAtmosphericEffectMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DAE50);
+        self->vtable = ((char*)cAtmosphericEffectMsg_vtable);
         if (self) {
-            self->vtable = D_004DCF10;
+            self->vtable = cNetMsg_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -764,7 +764,7 @@ extern "C" Vtable2Object* cAtmosphericEffectMsg_dtor(Vtable2Object* self, short 
     }
     return self;
 }
-void * const D_004DAE50[8] = { (void*)0x0, (void*)0x0, (void*)cAtmosphericEffectMsg_dtor, (void*)cAtmosphericEffectMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cAtmosphericEffectMsg_Pack, (void*)cAtmosphericEffectMsg_GetMsgId };
+void * const cAtmosphericEffectMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cAtmosphericEffectMsg_dtor, (void*)cAtmosphericEffectMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cAtmosphericEffectMsg_Pack, (void*)cAtmosphericEffectMsg_GetMsgId };
 static inline void merge_flush_GameGOBJ_20FE40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GameGOBJ_20FE40 */

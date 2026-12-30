@@ -274,7 +274,7 @@ Deferred:
 
 | Module | Reason |
 |---|---|
-| GenInfoObject | Retyping `D_00583888` changes the code of `cGenInfoObject_Add` |
+| GenInfoObject | Retyping `cGenInfoObject_m_pGenInfo` changes the code of `cGenInfoObject_Add` |
 | npc_16 / npc_3 | Use the return value of `cNPC_SetMoveMode`, which is defined as returning void |
 | hudTargets_4 / _10 | `cHudTargetInfo_Update` returns `unsigned char`, but the caller only matches with an `int` return |
 | gobj, materialProperties | Merging changes the code or its size |
@@ -289,7 +289,7 @@ Declaration-only rework merged 17 more units (4,071 → 4,054):
 | Module | Parts | Change |
 |---|---|---|
 | humanAnimData | 28 → 14 | Each clashing iterator, cString and vector helper now has one shared prototype (`void*` or `struct PtrCopyIter*` parameters, with casts). |
-| humanIk | 27 → 24 | One V4 typedef tag; `UpperBodyNodeTable` declared as `char[]` and read through a cast; a prototype moved into the function that calls it; `void` externs for the init statics; a forward-declared `cQuaternion`; a macro guard on a duplicate `inline V::operator*`. |
+| humanIk | 27 → 24 | One V4 typedef tag; `nHumanIk_cHumanIkRoutine_boneIkList` declared as `char[]` and read through a cast; a prototype moved into the function that calls it; `void` externs for the init statics; a forward-declared `cQuaternion`; a macro guard on a duplicate `inline V::operator*`. |
 
 Verification:
 - The US build is unchanged (SHA-256 `9924da91…dd31dc6`).
@@ -340,7 +340,7 @@ Declaration-only rework merged 4 more units (4,080 → 4,076):
 | Module | Units | Change |
 |---|---|---|
 | targetManager | 8 → 7 | `_2`'s local `union V4` renamed; helper prototypes copied from `_3`; `g_Hud` declared `extern struct World*`, with a cast at its two uses |
-| Libs/SFOLib/Source/GenInfoObject | 15 → 14 | `_14`/`_15` share one guarded `E43AA40` typedef and one `D_00583888` extern |
+| Libs/SFOLib/Source/GenInfoObject | 15 → 14 | `_14`/`_15` share one guarded `E43AA40` typedef and one `cGenInfoObject_m_pGenInfo` extern |
 | Libs/SFOLib/Source/NPCInfoObject | 14 → 12 | `Setup`/`GetPrivateCopy` now match `npc_info_rec.h`; old-style `SetOwner` declaration; `_6` prototypes normalised |
 
 Verification: the US SHA-256 is unchanged (`9924da91…dd31dc6`). PAL has 485
@@ -457,7 +457,7 @@ Verification:
 
 Remaining blockers need manual source work:
 - unify conflicting prototypes and extern types per module (SFOLib
-  GenInfoObject, the `std_list_*`/`cAssocArray_*` helpers, `g_AgentPartCache`);
+  GenInfoObject, the `std_list_*`/`cAssocArray_*` helpers, `monster`);
 - neighbouring units built with different compilers;
 - MW string-literal pooling.
 

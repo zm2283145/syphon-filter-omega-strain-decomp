@@ -28,7 +28,7 @@ typedef struct Render {
 typedef struct Widget { char pad[0x34]; float x, y, w, h; } Widget;
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -47,9 +47,9 @@ int* tIRGBA_opAssign_tRGBAR(void* out, V4* in);
 void XLib_DrawLines(char* r);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-#define EntAt(i) ((Ent*)(g_Video + 0xFB0 + (i) * 0x38))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+#define EntAt(i) ((Ent*)(gXLib + 0xFB0 + (i) * 0x38))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -57,7 +57,7 @@ static inline V4 Pt(float x, float y) { return V4(x, y, 1.0f, 0.0f); }
 
 static inline void Vertex(V4* p, V4* c) {
     Ent* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = EntAt(D_00539210);
     cVector_opAssign(e->pos + (D_00539224 - 1) * 16, p);
     tIRGBA_opAssign_tRGBAR(e->c30 + (D_00539224 - 1) * 16, c);
@@ -105,7 +105,7 @@ extern "C" void GuiWidget_RenderFrame(Widget* self, V4* colorp)
             e->c2C += D_00539224 * 16;
             e->c30 += D_00539224 * 16;
             e->c34 += D_00539224 * 16;
-            XLib_NewStrip(g_Video);
+            XLib_NewStrip(gXLib);
             D_00539224 = 0;
         }
         Vertex(&p[0], &color);
@@ -113,7 +113,7 @@ extern "C" void GuiWidget_RenderFrame(Widget* self, V4* colorp)
         Vertex(&p[2], &color);
         Vertex(&p[3], &color);
         Vertex(&p[0], &color);
-        XLib_DrawLines(g_Video);
+        XLib_DrawLines(gXLib);
     }
     g_DrawMode = save;
     D_00538C68 = 1;
@@ -540,8 +540,8 @@ struct GuiOwnedObject {
 
 extern "C" {
 extern char D_004E0B40[];
-extern char D_004E09B0[];
-extern int D_00572130;
+extern char GuiAbstractInterface_vtable[];
+extern int GuiAbstractInterface_smInstanceCount;
 #if 0 /* merge_units */
 ChildIterator std_list_deleter_voidPtr_begin_void(ChildList* list);
 #endif /* merge_units */
@@ -603,8 +603,8 @@ static inline void destroy_name(void* name)
 static inline void destroy_base(TraversalWidget* self)
 {
     if (self) {
-        *(void**)self = D_004E09B0;
-        D_00572130--;
+        *(void**)self = GuiAbstractInterface_vtable;
+        GuiAbstractInterface_smInstanceCount--;
     }
 }
 
@@ -715,8 +715,8 @@ extern int std_list_deleter_voidPtr_ctor_void(L4ScalarCollection*);
 
 /* GuiWidget constructor. */
 GuiWidget* GuiWidget_ctor(GuiWidget* self) {
-    self->vtable = D_004E09B0;
-    D_00572130 = D_00572130 + 1;
+    self->vtable = GuiAbstractInterface_vtable;
+    GuiAbstractInterface_smInstanceCount = GuiAbstractInterface_smInstanceCount + 1;
     self->vtable = D_004E0B40;
     self->unk04 = 0;
     self->unk08 = 0;
@@ -850,23 +850,23 @@ struct N41F960 { int id; N41F960 *next; virtual int v0(); };
 extern "C" {
 int String_CompareNoCase(int, int);
 #if 0 /* merge_units */
-extern N41F960 *D_00572118;
+extern N41F960 *AbstractWidgetClassRep_mClassList;
 #endif /* merge_units */
-extern char D_00572118 []; /* merge_units */
-#define D_00572118 (*(N41F960 **)&D_00572118) /* merge_units */
+extern char AbstractWidgetClassRep_mClassList []; /* merge_units */
+#define AbstractWidgetClassRep_mClassList (*(N41F960 **)&AbstractWidgetClassRep_mClassList) /* merge_units */
 
 
 }
 extern "C" int AbstractWidgetClassRep_Create(int arg0) {
     N41F960 *n;
-    for (n = D_00572118; n != 0; n = n->next) {
+    for (n = AbstractWidgetClassRep_mClassList; n != 0; n = n->next) {
         if (String_CompareNoCase(arg0, n->id) == 0) {
             return n->v0();
         }
     }
     return 0;
 }
-#undef D_00572118 /* merge_units */
+#undef AbstractWidgetClassRep_mClassList /* merge_units */
 static inline void merge_flush_func_0041F960(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F960 */
@@ -874,9 +874,9 @@ static inline void merge_flush_func_0041F960(void) {} /* merge_units */
 /* merge_units: begin func_0041F9E0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern L4FreeNode* D_00572118;    /* free-list head */
+extern L4FreeNode* AbstractWidgetClassRep_mClassList;    /* free-list head */
 #endif /* merge_units */
-#define D_00572118 (*(L4FreeNode **)&D_00572118) /* merge_units */
+#define AbstractWidgetClassRep_mClassList (*(L4FreeNode **)&AbstractWidgetClassRep_mClassList) /* merge_units */
 
 
 
@@ -885,10 +885,10 @@ extern L4FreeNode* D_00572118;    /* free-list head */
 
 /* Pushes node onto the free list. */
 void AbstractWidgetClassRep_AddClassRep(L4FreeNode* node) {
-    node->next = D_00572118;
-    D_00572118 = node;
+    node->next = AbstractWidgetClassRep_mClassList;
+    AbstractWidgetClassRep_mClassList = node;
 }
-#undef D_00572118 /* merge_units */
+#undef AbstractWidgetClassRep_mClassList /* merge_units */
 static inline void merge_flush_func_0041F9E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0041F9E0 */

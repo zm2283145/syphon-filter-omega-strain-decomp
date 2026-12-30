@@ -5,8 +5,8 @@
  */
 
 /* merge_units: begin func_002E2CE0 */
-extern unsigned int D_0048C450;
-extern int D_00598408;
+extern unsigned int JoinConnectionIndex;
+extern int PacketTypeReleaseOwnership;
 extern int NetGetConnInfo(unsigned int, char **);
 extern int NetIGetObject(unsigned char**, unsigned int);
 extern int RemoteObjectUpdate(int, unsigned int, int);
@@ -23,8 +23,8 @@ int NetIReleaseObjectPrivateOwnership(unsigned int id)
     q = 0;
     p = 0;
     if (id >= 0x1000) return 0x17;
-    if (D_0048C450 >= 4) return 8;
-    r = NetGetConnInfo(D_0048C450, &p);
+    if (JoinConnectionIndex >= 4) return 8;
+    r = NetGetConnInfo(JoinConnectionIndex, &p);
     if (r) return r;
     if (p == 0) return 0;
     NetIGetObject(&q, id);
@@ -34,7 +34,7 @@ int NetIReleaseObjectPrivateOwnership(unsigned int id)
         RemoteObjectUpdate(*(int *)(q + 4), id, -2);
         msg.id = id;
         SendGroupedFieldUpdate(id, 0x50, 1);
-        NetSendDmeMessage(0x50, D_0048C450, -1, D_00598408, 2, &msg);
+        NetSendDmeMessage(0x50, JoinConnectionIndex, -1, PacketTypeReleaseOwnership, 2, &msg);
         return 0;
     }
     return 8;
@@ -69,8 +69,8 @@ void NetGetFilteredObjectTargetClients(R *r, unsigned int id)
 
     if (r == 0) return;
     if (id >= 0x1000) return;
-    if (D_0048C450 >= 4) return;
-    if (NetGetConnInfo(D_0048C450, &s) != 0) return;
+    if (JoinConnectionIndex >= 4) return;
+    if (NetGetConnInfo(JoinConnectionIndex, &s) != 0) return;
     if (s == 0) return;
     NetIGetObject(&e, id);
     if (e == 0) return;
@@ -82,7 +82,7 @@ void NetGetFilteredObjectTargetClients(R *r, unsigned int id)
     for (; j >= 0; j--) *p-- = 0;
     for (i = 0; i < s->n; i++) {
         x = 0;
-        NetIGetClient(&x, D_0048C450, i);
+        NetIGetClient(&x, JoinConnectionIndex, i);
         if (x != 0 && i != s->self && cb(i, id) != 0) NetSetClientTargetActive(r, i);
     }
 }

@@ -188,9 +188,9 @@ int cArray_Record_PushBackActual(); /* merge_units */
 
 
 extern char D_0049B310[];
-extern char D_0048B2F8[];
-extern int D_004926E0;
-extern char g_UnlockRows[];
+extern char gDataPath[];
+extern int cAgentData_sBonusBitIndex;
+extern char cAgentData_sBonusWeaponRecords[];
 
 unsigned char cWeaponDB_LoadOnce(WeaponDb_147400* db)
 {
@@ -200,7 +200,7 @@ unsigned char cWeaponDB_LoadOnce(WeaponDb_147400* db)
     int i;
     unsigned char r;
 
-    sprintf(path, D_0049B310, D_0048B2F8);
+    sprintf(path, D_0049B310, gDataPath);
     cFileMan_ctor_charP_cFileIOP_bool(&e, path, 0, 0);
     db->loaded = cDB_LoadDB(db, &e);
     db->recs = (WeaponRec_147400*)(db->data + 0x10);
@@ -210,7 +210,7 @@ unsigned char cWeaponDB_LoadOnce(WeaponDb_147400* db)
     }
     if (db->loaded) {
         for (i = 0; i < db->hdr->count; i++) {
-            cArray_Record_PushBackActual(g_UnlockRows, cAgentData_Record_ctor_int_int(&tmp, i, D_004926E0++));
+            cArray_Record_PushBackActual(cAgentData_sBonusWeaponRecords, cAgentData_Record_ctor_int_int(&tmp, i, cAgentData_sBonusBitIndex++));
             db->recs[i].x138 = 0;
             db->recs[i].x130 = -1;
             db->recs[i].x134 = -1;
@@ -279,10 +279,10 @@ int sprintf();
 
 void* memcpy(void*, const void*, unsigned int);
 #if 0 /* merge_units */
-extern char D_0048B2F8;
+extern char gDataPath;
 #endif /* merge_units */
-extern char D_0048B2F8 []; /* merge_units */
-#define D_0048B2F8 (*(char*)&D_0048B2F8) /* merge_units */
+extern char gDataPath []; /* merge_units */
+#define gDataPath (*(char*)&gDataPath) /* merge_units */
 
 #if 0 /* merge_units */
 extern char D_0049B1D0;
@@ -296,7 +296,7 @@ extern char D_0049B310;
 extern char D_0049B310 []; /* merge_units */
 #define D_0049B310 (*(char*)&D_0049B310) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 typedef struct WEnt {
@@ -342,7 +342,7 @@ int cWeaponDB_Reload(WDb* db) { extern int Alloc_Lock(); extern int EnableIntc()
 
     old = db->data;
     src = (WEnt*)(old + 0x10);
-    sprintf(spE0, &D_0049B310, &D_0048B2F8);
+    sprintf(spE0, &D_0049B310, &gDataPath);
     cFileMan_ctor_charP_cFileIOP_bool(sp40, spE0, 0, 0);
     db->loaded = cDB_LoadDB(db, sp40);
     for (i = 0, dst = (WEnt*)(db->data + 0x10); i < db->hdr->count; i++, src++, dst++) {
@@ -361,12 +361,12 @@ int cWeaponDB_Reload(WDb* db) { extern int Alloc_Lock(); extern int EnableIntc()
     }
     memcpy(old, db->data, db->size);
     p = db->data;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     cMemMan_Deallocate(0, p, &D_0049B1D0, 0x10B);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -374,7 +374,7 @@ int cWeaponDB_Reload(WDb* db) { extern int Alloc_Lock(); extern int EnableIntc()
     db->hdr = (WHdr*)db->data;
     cFileMan_dtor(sp40, -1);
 }
-#undef D_0048B2F8 /* merge_units */
+#undef gDataPath /* merge_units */
 #undef D_0049B1D0 /* merge_units */
 #undef D_0049B310 /* merge_units */
 static inline void merge_flush_func_00147630(void) {} /* merge_units */
@@ -563,7 +563,7 @@ static inline void merge_flush_func_00147A00(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "msg_clone.h"
-extern "C" char D_004D92A0[];
+extern "C" char nMSGGAME_cAISoundSystemMessage_vtable[];
 extern "C" char D_004DFD80[];
 MSG_CLONE_BEGIN(cAISoundSystemMessage_Clone_void_2, 0x30, "ai.hh", 0x14C)
     p->vt = D_004DFD80;
@@ -575,7 +575,7 @@ MSG_CLONE_BEGIN(cAISoundSystemMessage_Clone_void_2, 0x30, "ai.hh", 0x14C)
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = D_004D92A0;
+    p->vt = nMSGGAME_cAISoundSystemMessage_vtable;
     F(char, 0x24) = S(char, 0x24);
     F(char, 0x25) = S(char, 0x25);
     F(float, 0x28) = S(float, 0x28);
@@ -590,7 +590,7 @@ static inline void merge_flush_func_00147A20(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cAISoundSystemMessage_dtor, D_004D92A0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cAISoundSystemMessage_dtor, nMSGGAME_cAISoundSystemMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_00147B40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00147B40 */

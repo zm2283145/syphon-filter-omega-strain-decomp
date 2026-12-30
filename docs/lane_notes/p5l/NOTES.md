@@ -31,7 +31,7 @@ Retail = prototype (human.cc 11899-12070) plus one extra copy in box Center (fra
 - Max: `float r = 0.0f; asm { max.s r, a, b }`, called as MaxElement(v) with `float x = v.x, y = v.y, z = v.z` locals
   (forces x to load before the first max.s, as retail).
 - destinationYAxis by member stores in order z, w, y, x (FPR colouring of the two zeros).
-- Subclass test `{ int id = D_004EE6B8; if (gobj->mSubclassId != id) return; }` for `bne v1,a0` (field in v1).
+- Subclass test `{ int id = cHotbox_mSubclassId; if (gobj->mSubclassId != id) return; }` for `bne v1,a0` (field in v1).
 - Message: P3L's MsgB/.dtors_drop idiom + QueueAction wrapper (mDestinationType = 1 sp-relative), queue flag 1.
 
 ## 003E8190 cInterfaceElement_DrawText (1592 B) - MATCH 13:47 -> build/pending/p5/mw38_003E8190.c (dt/final.c)
@@ -49,7 +49,7 @@ Retail = prototype + the same extra Center copy as 192800. Same cVector idioms; 
   3x3 rows first, then the w column (m03, m13, m23) - fixes the store/load interleave.
 - Translate: asm on `0x30(this)` with a dead `const void* xx = this;`.
 - AppendView: `M* t = &TOP(); MulMM(t, &m);` (TOP address before the scale-matrix zeros); PopView
-  `int n = depth; dirty = 1; depth = n - 1;`. gXLib = g_Video, depth D_00538C64, dirty D_00538C68.
+  `int n = depth; dirty = 1; depth = n - 1;`. gXLib = gXLib, depth D_00538C64, dirty D_00538C68.
 
 ## 00410E50 cSubtitleFont_Display - NOT matched, 88 gd lines (sb/s3.c + v/s3_d.c)
 - Fresh rebuild from the prototype (GIF_VERTEX macro: line 623/627 is one macro per glyph corner). Structure,
@@ -170,7 +170,7 @@ gravity, angle, D_004F7FE0, 0)` (returns cVector; g_ThrowGravity is g_GameGravit
 
 ## Techniques that paid off this session (summary)
 - Rebuild from the prototype listing + the DrawText/RunningJump idioms; check the dossier type layouts and named
-  globals in symbol_addrs (Flash* tunables, g_NegFltMax, g_GameGravity...).
+  globals in symbol_addrs (Flash* tunables, cHumanCollisionRoutine_kWaterSurfaceZNotDetected, g_GameGravity...).
 - Inline depth controls stack slots: wrap a body N extra levels to push its temps below others (1E9980, 25CDC0).
 - Colouring/arg order is driven by inline structure, not statement order: by-value helper params
   (`GetNormalized() { return NormalizedV(*this); }`), separate per-site helpers (MulB, AddB), tagged copy ctors with a

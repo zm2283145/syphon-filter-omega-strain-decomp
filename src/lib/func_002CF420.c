@@ -1,6 +1,6 @@
-extern short D_0048C414;
-extern int D_0048C404;
-extern int D_0048C3D8;
+extern short MGCLGlobalInitFlag;
+extern int G_MGCL_uiMaxClients;
+extern int MediusReportConnectionIndex;
 extern char D_004AD2B8[];
 extern int printf(const char *, ...);
 extern void NetSetDefaultConnectParams(void *msg);
@@ -43,10 +43,10 @@ int Medius_ConnectServer(ConnReq *req, int *status)
     ConnResp resp;
     int r;
 
-    if (D_0048C414 != 1) return -0xC;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
     NetSetDefaultConnectParams(&msg);
     msg.info = req->info;
-    msg.f4 = D_0048C404;
+    msg.f4 = G_MGCL_uiMaxClients;
     if (req->cb) {
         MGCLSetClientConnectCallback(req->cb);
         msg.cb = MGCLLocalConnectCallback;
@@ -60,7 +60,7 @@ int Medius_ConnectServer(ConnReq *req, int *status)
         return -2;
     }
     if (req->cb == 0) {
-        D_0048C3D8 = resp.f8;
+        MediusReportConnectionIndex = resp.f8;
         *status = 0;
     }
     return 0;

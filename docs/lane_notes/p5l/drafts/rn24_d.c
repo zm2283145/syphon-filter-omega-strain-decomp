@@ -72,13 +72,13 @@ struct cInterfaceModel {
     V* mCascadePosition;
 };
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int g_TextureMgr;
 extern int g_DrawMode;
 extern int D_00538C60;
 extern int D_00538C64;
 extern unsigned char D_00538C68;
-extern char D_0055C0C0[];
+extern char cInterfaceModel_mPerspectiveMatrix[];
 extern unsigned char D_0055C100;
 void cTexMan_SetActive(int mgr, int tex);
 void XLib_PushView(char* x);
@@ -98,24 +98,24 @@ void cInterfaceModel_SetFrame(cInterfaceModel* self, float t);
 void cInterfaceModel_ActuallyDraw(cInterfaceModel* self, const tRGBA* c);
 unsigned char cInterfaceModel_Render(cInterfaceModel* self);
 }
-#define TOP() (*(M*)(g_Video + 0xA80 + D_00538C64 * 0x40))
-#define SLOT(i) (g_Video + 0x1F0 + (i) * 0x110)
+#define TOP() (*(M*)(gXLib + 0xA80 + D_00538C64 * 0x40))
+#define SLOT(i) (gXLib + 0x1F0 + (i) * 0x110)
 
 static inline cLListIterator Begin(cInterfaceModel* self) { RawIt r; std_list_cInterfaceElementPtr_begin(&r, &self->mInstances); return cLListIterator(r); }
 static inline cLListIterator End(cInterfaceModel* self) { RawIt r; std_list_cInterfaceElementPtr_end(&r, &self->mInstances); return cLListIterator(r); }
 
 static inline void PushModelView(cInterfaceModel* self)
 {
-    XLib_PushView(g_Video);
+    XLib_PushView(gXLib);
     if (self->mPerspective) {
-        XLib_SetView(g_Video, D_0055C0C0);
-        cXViewport_SetPersp(XLib_EditViewport(g_Video));
+        XLib_SetView(gXLib, cInterfaceModel_mPerspectiveMatrix);
+        cXViewport_SetPersp(XLib_EditViewport(gXLib));
     }
     if (!self->mPerspective || !D_0055C100)
-        XLib_AppendView(g_Video, &self->mView);
+        XLib_AppendView(gXLib, &self->mView);
     if (!cEulerAngle_T_1_2_IsZero(&self->mRotation)) {
         M r;
-        XLib_AppendView(g_Video, cMatrix_ctor_cEulerAngleTR_2(&r, &self->mRotation));
+        XLib_AppendView(gXLib, cMatrix_ctor_cEulerAngleTR_2(&r, &self->mRotation));
     }
 }
 static inline void PopModelView(cInterfaceModel* self)

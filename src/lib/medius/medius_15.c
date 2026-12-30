@@ -78,9 +78,9 @@ int NetSetSessionMasterClientIndex(unsigned int a, int v)
 /* merge_units: begin func_002E55A0 */
 typedef struct E2E55A0 { int a; unsigned short id; short p; int type; void (*cb)(int, void *, int, int, int, int); int time; int x; int y; } E2E55A0;
 typedef struct T2E55A0 { int t[4]; } T2E55A0;
-extern E2E55A0 D_0058D188[];
-extern char D_005880A0[];
-extern short D_0058D178;
+extern E2E55A0 PingInfo[];
+extern char UDPSourceIpString[];
+extern short UDPSourcePort;
 extern int rt_time_get_local(int *);
 extern void NetIIpBinaryToString(void *, E2E55A0 *);
 int NetCheckForPingTimeouts(void)
@@ -90,23 +90,23 @@ int NetCheckForPingTimeouts(void)
     unsigned int i;
     rt_time_get_local(&now);
     for (i = 0; i < 127; i++) {
-        if (D_0058D188[i].cb == 0) continue;
-        if (now - D_0058D188[i].time - 30000 <= 0) continue;
-        NetIIpBinaryToString(&tmp, &D_0058D188[i]);
-        NetIIpBinaryToString(D_005880A0, &D_0058D188[i]);
-        D_0058D178 = D_0058D188[i].id;
-        if (D_0058D188[i].type == 1)
-            D_0058D188[i].cb(0xE, &tmp, 0, 0, D_0058D188[i].x, D_0058D188[i].y);
+        if (PingInfo[i].cb == 0) continue;
+        if (now - PingInfo[i].time - 30000 <= 0) continue;
+        NetIIpBinaryToString(&tmp, &PingInfo[i]);
+        NetIIpBinaryToString(UDPSourceIpString, &PingInfo[i]);
+        UDPSourcePort = PingInfo[i].id;
+        if (PingInfo[i].type == 1)
+            PingInfo[i].cb(0xE, &tmp, 0, 0, PingInfo[i].x, PingInfo[i].y);
         else
-            ((void (*)(int, void *, int, int))D_0058D188[i].cb)(0xE, &tmp, 0, 0);
-        D_0058D188[i].cb = 0;
+            ((void (*)(int, void *, int, int))PingInfo[i].cb)(0xE, &tmp, 0, 0);
+        PingInfo[i].cb = 0;
     }
     return 0;
 }
 /* merge_units: end func_002E55A0 */
 
 /* merge_units: begin func_002E56D0 */
-extern int D_0048C4B0;
+extern int gP2P;
 #define NetGetConnInfo NetGetConnInfo__mu_func_002E56D0 /* merge_units */
 extern int NetGetConnInfo(unsigned int, char **) __asm__("NetGetConnInfo");
 
@@ -121,7 +121,7 @@ int NetIsPeerToPeerHost(unsigned char *out)
     r = NetGetConnInfo(0, &p);
     if (r) return r;
     if (p == 0) return 0;
-    if (rt_p2p_get_host_index(D_0048C4B0, &st)) return 0x25;
+    if (rt_p2p_get_host_index(gP2P, &st)) return 0x25;
     if (*(int *)(p + 0x400) != 0x100 && st == *(int *)(p + 0x400)) *out = 1;
     return 0;
 }
@@ -158,7 +158,7 @@ typedef struct E2E5860 {
 } E2E5860;
 #define D_00520358 D_00520358__mu_medius_2E5860 /* merge_units */
 extern E2E5860 D_00520358[] __asm__("D_00520358");
-extern unsigned char D_0048C4A4;
+extern unsigned char gbEchoRequestsEnabled;
 extern int rt_msg_client_echo_update(void);
 extern int NetMapMsgClientError(int, int);
 extern int rt_msg_client_send_echo(unsigned char *, char *, unsigned short);
@@ -173,7 +173,7 @@ int NetProcessEchoRequests(unsigned char mode)
     unsigned int i;
     int r;
 
-    if (D_0048C4A4 != 1)
+    if (gbEchoRequestsEnabled != 1)
         return 0;
     r = NetMapMsgClientError(rt_msg_client_echo_update(), 0x18);
     if (r != 0)
@@ -291,11 +291,11 @@ int NetDisablePingIPs(void)
             D_00520358[i].state = 0;
         }
     }
-    if (D_0048C4A4 == 1) {
+    if (gbEchoRequestsEnabled == 1) {
         r = NetMapMsgClientError(rt_msg_client_echo_shutdown(), 0x18);
         if (r != 0)
             return r;
-        D_0048C4A4 = 0;
+        gbEchoRequestsEnabled = 0;
     }
     memset(D_00520358, 0, 0x2400);
     return 0;

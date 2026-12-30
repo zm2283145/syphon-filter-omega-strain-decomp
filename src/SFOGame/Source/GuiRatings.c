@@ -90,15 +90,15 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DECC0[];
-extern char D_004DF0B0[];
+extern void * const GuiRatings_vtable[];
+extern char GuiPersonnelScreen_vtable[];
 void* std_vector_deleter_tAchievementInfo_dtor(void* self, short deleteFlag);
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* GuiRatings_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DECC0);
+        self->vtable = ((char*)GuiRatings_vtable);
         char* member = (char*)self + (0xCC);
         if (member) {
             if (member) {
@@ -107,7 +107,7 @@ extern "C" Vtable2Object* GuiRatings_dtor(Vtable2Object* self, short deleteFlag)
             }
         }
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -115,7 +115,7 @@ extern "C" Vtable2Object* GuiRatings_dtor(Vtable2Object* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DECC0[28] = { (void*)0x0, (void*)0x0, (void*)GuiRatings_dtor, (void*)GuiRatings_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiRatings_onWake, (void*)GuiRatings_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiRatings_onInput, (void*)GuiRatings_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiRatings_onMessage, (void*)GuiWidget_Load, (void*)GuiRatings_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiRatings_GetClassName, (void*)GuiRatings_IsClass, (void*)GuiPersonnelScreen_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
+void * const GuiRatings_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiRatings_dtor, (void*)GuiRatings_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiRatings_onWake, (void*)GuiRatings_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiRatings_onInput, (void*)GuiRatings_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiRatings_onMessage, (void*)GuiWidget_Load, (void*)GuiRatings_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiRatings_GetClassName, (void*)GuiRatings_IsClass, (void*)GuiPersonnelScreen_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiPersonnelScreen_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
 #undef GuiRatings_onInput /* merge_units */
 #undef GuiRatings_onMessage /* merge_units */
 #undef GuiRatings_onRender /* merge_units */
@@ -409,7 +409,7 @@ typedef struct W_4D8C0 { char pad[0x34]; float f34; float f38; float f3C; float 
 typedef struct TO_4D8C0 { int x0; int x4; int x8; int xC; } TO_4D8C0;
 typedef struct S_4D8C0 { char pad[0x6C]; W_4D8C0* w6C[0x19]; int countD0; Rec_4D8C0* recsD4; char padD8[4]; TO_4D8C0* textDC; } S_4D8C0;
 extern "C" {
-extern MStack_4D8C0 g_Video;
+extern MStack_4D8C0 gXLib;
 extern int D_00538C64;
 extern char D_00538C68;
 extern char D_004BA870[];
@@ -435,9 +435,9 @@ void GuiRatings_onRender(S_4D8C0* s)
     int i;
     GuiWidget_onRender(s);
     if (!s->textDC) return;
-    GQR(&g_Video.m[D_00538C64 + 1], &g_Video.m[D_00538C64]);
+    GQR(&gXLib.m[D_00538C64 + 1], &gXLib.m[D_00538C64]);
     D_00538C64++;
-    UM(&g_Video.m[D_00538C64]);
+    UM(&gXLib.m[D_00538C64]);
     D_00538C68 = 1;
     for (i = 0; i < 6; i++) {
         int j;
@@ -600,7 +600,7 @@ struct G { char pad[0x25C]; int f25C; };
 extern "C" {
 extern char *D_00492BB8;
 extern char D_004B88F0[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern G *D_004FFC04;
 #endif /* merge_units */
@@ -626,7 +626,7 @@ extern "C" void GuiRatings_onAdd(Self_0034DD20 *self)
 
     GuiPersonnelScreen_onAdd(self);
     std_vector_deleter_tAchievementInfo_clear(&self->list);
-    cAgentData_GetRatings(cGameSystem_GetAgentData(g_Game, -1), &self->list);
+    cAgentData_GetRatings(cGameSystem_GetAgentData(gGameSystem, -1), &self->list);
     grp = GuiWidget_FindChild_charP(self, D_00492BB8);
     if (grp == 0)
         return;
@@ -663,7 +663,7 @@ void* GuiRatings_ctor(void* raw)
     int i;
     M34DF40* m;
     GuiPersonnelScreen_ctor(self);
-    self->vtable = ((char*)D_004DECC0);
+    self->vtable = ((char*)GuiRatings_vtable);
     m = &self->mCC;
     std_vector_tAchievementInfo_ctor_void(m);
     m->aC = 1;
@@ -706,7 +706,7 @@ static inline void merge_flush_std_vector_tAchievementInfo_dtor_void_4(void) {} 
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34E0A0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34E0A0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_0034E0A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034E0A0 */

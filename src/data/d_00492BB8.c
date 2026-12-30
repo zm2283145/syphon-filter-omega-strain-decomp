@@ -8,4 +8,4 @@ void *D_00492BB8[2] = { D_004BA808, 0 };
 
 void *D_00492BC0[2] = { D_004BA9A0, 0 };
 
-void *D_00492BC8[2] = { D_004BAA70, 0 };
+void *kElementNotAvailable[2] = { D_004BAA70, 0 };

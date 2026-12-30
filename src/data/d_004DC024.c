@@ -83,7 +83,7 @@ int D_004DC024[1] = { 0 };
 
 void *D_004DC028[4] __attribute__((aligned(8))) = { 0, 0, &cBlastFXKey_Execute, 0 };
 
-void *D_004DC038[6] __attribute__((aligned(8))) = {
+void *cFXKey_vtable[6] __attribute__((aligned(8))) = {
     0, 0, &cFXKey_Execute, 0,
     0, 0,
 };

@@ -19,18 +19,18 @@ extern "C" void std_exception_what();
 extern "C" int std_exception_what(void); /* merge_units */
 #define std_exception_what() ((void)std_exception_what()) /* merge_units */
 
-extern void * const D_004D9040[];
+extern void * const std_exception_vtable[];
 extern "C" VtableChainObject* std_exception_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004D9040);
+        self->vtable = ((char*)std_exception_vtable);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004D9040[4] = { (void*)D_00497F50, (void*)0x0, (void*)std_exception_dtor, (void*)std_exception_what };
+void * const std_exception_vtable[4] = { (void*)D_00497F50, (void*)0x0, (void*)std_exception_dtor, (void*)std_exception_what };
 #undef std_exception_what /* merge_units */
 static inline void merge_flush_func_001007A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -137,7 +137,7 @@ static inline void merge_flush_func_00100800(void) {} /* merge_units */
 
 /* merge_units: begin func_00100A80 */
 #pragma push /* merge_units */
-#define D_00485E80 D_00485E88
+#define std_thandler D_00485E88
 #include "call_global_hook.h"
 
 extern void std_duhandler(void);
@@ -147,7 +147,7 @@ void (*D_00485E88)(void) = std_duhandler;
 #pragma tailcall off
 DEFINE_CALL_GLOBAL_HOOK(std_unexpected)
 #pragma tailcall reset
-#undef D_00485E80 /* merge_units */
+#undef std_thandler /* merge_units */
 static inline void merge_flush_func_00100A80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00100A80 */
@@ -155,7 +155,7 @@ static inline void merge_flush_func_00100A80(void) {} /* merge_units */
 /* merge_units: begin func_00100AB0 */
 #pragma push /* merge_units */
 extern void std_dthandler(void);
-void (*D_00485E80)(void) = std_dthandler;
+void (*std_thandler)(void) = std_dthandler;
 
 /* Call the installed hook. */
 #pragma tailcall off

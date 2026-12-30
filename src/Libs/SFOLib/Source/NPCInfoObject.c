@@ -13,36 +13,36 @@
 
 #include "npc_types.h"
 
-extern int D_005827F0;
-extern int D_005827F8;
-extern int D_00582800;
-extern int D_00582808;
-extern int D_00582810;
+extern int cNPCInfoObject_m_NpcInfo1;
+extern int cNPCInfoObject_m_NpcInfo2;
+extern int cNPCInfoObject_m_NpcInfo3;
+extern int cNPCInfoObject_m_NpcInfo4;
+extern int cNPCInfoObject_m_NpcInfo5;
 #if 0 /* merge_units */
-extern char D_00582778;
+extern char cNPCInfoObject_m_bCreated;
 #endif /* merge_units */
-extern char D_00582778 []; /* merge_units */
-#define D_00582778 (*(char*)&D_00582778) /* merge_units */
+extern char cNPCInfoObject_m_bCreated []; /* merge_units */
+#define cNPCInfoObject_m_bCreated (*(char*)&cNPCInfoObject_m_bCreated) /* merge_units */
 
-extern char D_00582780;
+extern char cNPCInfoObject_m_bCreateNetVersion;
 extern char D_00582788;
 extern char D_00582790;
 extern char D_00582798;
 
 /* Resets the five NPC info slots (word and flag of each). */
 void cNPCInfoObject_NPCInfoDeleteCallback(void) {
-    D_005827F0 = 0;
-    D_005827F8 = 0;
-    D_00582800 = 0;
-    D_00582808 = 0;
-    D_00582810 = 0;
-    D_00582778 = 0;
-    D_00582780 = 0;
+    cNPCInfoObject_m_NpcInfo1 = 0;
+    cNPCInfoObject_m_NpcInfo2 = 0;
+    cNPCInfoObject_m_NpcInfo3 = 0;
+    cNPCInfoObject_m_NpcInfo4 = 0;
+    cNPCInfoObject_m_NpcInfo5 = 0;
+    cNPCInfoObject_m_bCreated = 0;
+    cNPCInfoObject_m_bCreateNetVersion = 0;
     D_00582788 = 0;
     D_00582790 = 0;
     D_00582798 = 0;
 }
-#undef D_00582778 /* merge_units */
+#undef cNPCInfoObject_m_bCreated /* merge_units */
 static inline void merge_flush_func_004321D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_004321D0 */
@@ -77,13 +77,13 @@ typedef struct P_432230 { int f0; int f4; char pad8[0x14]; T_432230* f1C; } P_43
 typedef struct L_432230 { int x; } L_432230;
 extern "C" {
 #if 0 /* merge_units */
-extern unsigned char D_00582778;
+extern unsigned char cNPCInfoObject_m_bCreated;
 #endif /* merge_units */
-#define D_00582778 (*(unsigned char*)&D_00582778) /* merge_units */
+#define cNPCInfoObject_m_bCreated (*(unsigned char*)&cNPCInfoObject_m_bCreated) /* merge_units */
 
 
-extern int D_00582A68;
-extern int D_00582A78; extern int D_00582A80; extern int D_00582A88; extern int D_00582A90; extern int D_00582A98;
+extern int cNPCInfoObject_m_nRefCount;
+extern int cNPCInfoObject_DMEInstanceID1; extern int cNPCInfoObject_DMEInstanceID2; extern int cNPCInfoObject_DMEInstanceID3; extern int cNPCInfoObject_DMEInstanceID4; extern int cNPCInfoObject_DMEInstanceID5;
 extern unsigned char D_005827A0; extern unsigned char D_005827A8; extern unsigned char D_005827B0; extern unsigned char D_005827B8; extern unsigned char D_005827C0;
 int NetGetObject(P_432230** out, int key);
 void cNPCInfoObject_Setup(L_432230* l);
@@ -117,13 +117,13 @@ void cNPCInfoObject_NPCInfoUpdateCallback(int unused, int key, int code)
 {
     P_432230* p = 0;
     int r = NetGetObject(&p, key);
-    if (D_005827F8 && p && !r) {
+    if (cNPCInfoObject_m_NpcInfo2 && p && !r) {
         T_432230* t = p->f1C;
         if (code == -2 && p->f4 == NetLocalId()) {
             L_432230 lk;
             int i;
-            if (!D_00582778) cNPCInfoObject_Setup(&lk);
-            D_00582A68++;
+            if (!cNPCInfoObject_m_bCreated) cNPCInfoObject_Setup(&lk);
+            cNPCInfoObject_m_nRefCount++;
             cNPCInfoObject_DoPendingAdds(&lk, t);
             cNPCInfoObject_DoPendingActivates(&lk, t, key);
             cNPCInfoObject_DoPendingDeactivates(&lk, t, key);
@@ -150,17 +150,17 @@ void cNPCInfoObject_NPCInfoUpdateCallback(int unused, int key, int code)
                     }
                 }
             }
-            if (key == D_00582A78) D_005827A0 = 1;
-            if (key == D_00582A80) D_005827A8 = 1;
-            if (key == D_00582A88) D_005827B0 = 1;
-            if (key == D_00582A90) D_005827B8 = 1;
-            if (key == D_00582A98) D_005827C0 = 1;
-            D_00582A68--;
+            if (key == cNPCInfoObject_DMEInstanceID1) D_005827A0 = 1;
+            if (key == cNPCInfoObject_DMEInstanceID2) D_005827A8 = 1;
+            if (key == cNPCInfoObject_DMEInstanceID3) D_005827B0 = 1;
+            if (key == cNPCInfoObject_DMEInstanceID4) D_005827B8 = 1;
+            if (key == cNPCInfoObject_DMEInstanceID5) D_005827C0 = 1;
+            cNPCInfoObject_m_nRefCount--;
         }
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00582778 /* merge_units */
+#undef cNPCInfoObject_m_bCreated /* merge_units */
 #undef cNPCInfoObject_DoPendingOwnership /* merge_units */
 #undef cNPCInfoObject_DoPendingDisconnects /* merge_units */
 static inline void merge_flush_func_00432230(void) {} /* merge_units */
@@ -199,12 +199,12 @@ namespace mu_cNPCInfoObject_DoPendingDisconnects { extern "C" void cLListIterato
 
 void std_list_deleter_voidPtr_generic_iterator_ctor_listdeleterR(int*, char**);
 extern char D_00582B30;
-extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bIsMultiplayer;
 }
 #define Begin_2750(o) std_list_tNPCInfoPtr_generic_iterator_ctor(o, std_list_deleter_voidPtr_begin_void(&D_00582B30))
 #define End_2750(o) cLListIterator_tNPCInfoPtr_ctor(o, std_list_tNPCInfoPtr_end(&D_00582B30))
-static inline unsigned char IsHost_2510() { if (g_IsMultiplayer) return D_005721C0; return 1; }
+static inline unsigned char IsHost_2510() { if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost; return 1; }
 extern "C" void cNPCInfoObject_DoPendingDisconnects(int d0, Ent_2750* tbl, int key) {
   if (IsHost_2510() && *(int*)&D_00582B30) {
     char* end;

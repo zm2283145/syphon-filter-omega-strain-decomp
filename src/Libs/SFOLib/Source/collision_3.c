@@ -323,10 +323,10 @@ struct CtOut;
 
 extern "C" {
 #if 0 /* merge_units */
-extern int D_00542D10;
+extern int gVU0Man;
 #endif /* merge_units */
-extern char D_00542D10 []; /* merge_units */
-#define D_00542D10 (*(int*)&D_00542D10) /* merge_units */
+extern char gVU0Man []; /* merge_units */
+#define gVU0Man (*(int*)&gVU0Man) /* merge_units */
 
 int cCollisionModel_Data_IsTreeLeaf(CtMesh* m, const H& h);
 CtNode* cCollisionModel_Data_GetTreeNode(CtMesh* m, const H& h);
@@ -457,7 +457,7 @@ extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cColl
                         unsigned int n;
                         int* ip;
                         unsigned int k;
-                        SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 4));
+                        SetMpg(cVU0Man_GetProgAddr(&gVU0Man, 4));
                         n = l->count;
                         {
                             HO h;
@@ -473,14 +473,14 @@ extern "C" void cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cColl
                             V4* c = cCollisionModel_Data_GetVertex(m, tr->v[2]);
                             if (cCollisionModel_Data_TestFace(m, a, b, c)) cCollisionFaceCollector_AddFace(out, m, tr, t);
                         }
-                        SetMpg(cVU0Man_GetProgAddr(&D_00542D10, 3));
+                        SetMpg(cVU0Man_GetProgAddr(&gVU0Man, 3));
                     }
                 }
             }
         }
     }
 }
-#undef D_00542D10 /* merge_units */
+#undef gVU0Man /* merge_units */
 #undef cCollisionModel_Data_TestBox /* merge_units */
 #undef cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeLeafR_cRayMatrixR /* merge_units */
 #undef cCollisionModel_Address_int_ctor /* merge_units */
@@ -574,9 +574,9 @@ typedef struct F1Shape6330 { char pad0[2]; signed char kind; char pad3; int coun
 typedef struct F1Holder6330 { F1Shape6330* shape; } F1Holder6330;
 typedef struct F1Obj6330 { int pad0; F1Holder6330* holder; } F1Obj6330;
 #if 0 /* merge_units */
-extern char D_00542D10[];
+extern char gVU0Man[];
 #endif /* merge_units */
-#define D_00542D10 (*(char (*)[])&D_00542D10) /* merge_units */
+#define gVU0Man (*(char (*)[])&gVU0Man) /* merge_units */
 
 #if 0 /* merge_units */
 extern void* cVU0Man_GetWritableMemory(void* tab, int n);
@@ -607,7 +607,7 @@ void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(F1Obj6330*
     *(F1Obj6330**)&v.y = obj;
     s = obj->holder->shape;
     if (s->kind == 0x46) {
-        cRayMatrix_opAssign(cVU0Man_GetWritableMemory(D_00542D10, 0), arg);
+        cRayMatrix_opAssign(cVU0Man_GetWritableMemory(gVU0Man, 0), arg);
         nCollision_SyncAfterTransferDataToVu0();
         if (s->count > 0) {
             cCollisionModel_Data_GetNearFaces_cCollisionFaceCollectorR_cCollisionModelTreeNodeR_cRayMatrixR(s, &v, cCollisionModel_Data_GetTreeRootNode(s), arg);
@@ -616,7 +616,7 @@ void cCollisionModel_GetNearFaces_cCollisionFaceCollector_cRayMatrixR(F1Obj6330*
         }
     }
 }
-#undef D_00542D10 /* merge_units */
+#undef gVU0Man /* merge_units */
 #undef cVU0Man_GetWritableMemory /* merge_units */
 static inline void merge_flush_func_003C6330(void) {} /* merge_units */
 #pragma pop /* merge_units */

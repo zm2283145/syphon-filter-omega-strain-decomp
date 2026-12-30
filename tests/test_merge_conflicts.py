@@ -186,14 +186,14 @@ class PinnedPrototypeTests(unittest.TestCase):
         self.assertIn("#define f(a0, a1) ((void)f((void *)(a0), (short)(a1)))", text)
 
     def test_cplusplus_only_header_declaration_pins_an_object(self):
-        # alloc_guard.h declares g_ProfileLockEnabled unsigned, inside #ifdef __cplusplus
-        a = chunk("func_00100000", "extern signed char g_ProfileLockEnabled;\n"
-                  "void g(void) { g_ProfileLockEnabled = 1; }\n")
+        # alloc_guard.h declares cTimerDisable_m_bEnable unsigned, inside #ifdef __cplusplus
+        a = chunk("func_00100000", "extern signed char cTimerDisable_m_bEnable;\n"
+                  "void g(void) { cTimerDisable_m_bEnable = 1; }\n")
         b = chunk("func_00100010", "#pragma cplusplus on\n#include \"alloc_guard.h\"\n"
-                  "extern \"C\" int k(void) { return g_ProfileLockEnabled; }\n", True)
+                  "extern \"C\" int k(void) { return cTimerDisable_m_bEnable; }\n", True)
         text = self.synth([a, b])
-        self.assertIn("extern unsigned char g_ProfileLockEnabled; /* merge_units */", text)
-        self.assertIn("#define g_ProfileLockEnabled (*(signed char*)&g_ProfileLockEnabled)", text)
+        self.assertIn("extern unsigned char cTimerDisable_m_bEnable; /* merge_units */", text)
+        self.assertIn("#define cTimerDisable_m_bEnable (*(signed char*)&cTimerDisable_m_bEnable)", text)
 
     def test_unprototyped_redeclaration_is_dropped(self):
         a = chunk("func_00100000", "void f(int a, void* b);\nvoid g(void) { f(1, 0); }\n")

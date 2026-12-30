@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * cXform_GetNode_void_2 and cXform_SetParent are Obj370000 virtuals (vtable D_004DF6A0
+ * cXform_GetNode_void_2 and cXform_SetParent are Obj370000 virtuals (vtable cXform_vtable
  * slots 14 and 16).
  */
 
@@ -81,14 +81,14 @@ extern char D_00481030[];
 extern char D_00482110[];
 extern char D_00482BC0[];
 extern char D_00485E50[];
-void * const D_004932C0[8] = { (void*)D_00477AF0, (void*)D_0047BA70, (void*)D_0047DBA0, (void*)D_00482110, (void*)D_00482BC0, (void*)0x0, (void*)0x0, (void*)0x0 };
-void * const D_004932E0[8] = { (void*)D_0047BA70, (void*)D_0047DB00, (void*)D_00481030, (void*)D_00482BC0, (void*)D_00485E50, (void*)0x0, (void*)0x0, (void*)0x0 };
-extern char D_00537F80[];
+void * const cVU1Man_uCodeStartEEAddrs[8] = { (void*)D_00477AF0, (void*)D_0047BA70, (void*)D_0047DBA0, (void*)D_00482110, (void*)D_00482BC0, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cVU1Man_uCodeEndEEAddrs[8] = { (void*)D_0047BA70, (void*)D_0047DB00, (void*)D_00481030, (void*)D_00482BC0, (void*)D_00485E50, (void*)0x0, (void*)0x0, (void*)0x0 };
+extern char gDmaMan[];
 extern void cDmaMan_InsertChain(void* dma, int n, int start, int end);
 void cVU1Man_RequestProg(D2_Vu1Ctx* c, int slot) {
     int p = c->prog[slot];
     if (p != c->cur) {
-        cDmaMan_InsertChain(D_00537F80, 1, ((int*)D_004932C0)[p], ((int*)D_004932E0)[p]);
+        cDmaMan_InsertChain(gDmaMan, 1, ((int*)cVU1Man_uCodeStartEEAddrs)[p], ((int*)cVU1Man_uCodeEndEEAddrs)[p]);
         c->cur = p;
     }
     c->uploads++;
@@ -123,7 +123,7 @@ void XLib_ApplyContext(void*, unsigned int); /* merge_units */
 
 
 
-extern char D_00538080[];
+extern char gVU1Man[];
 extern int D_00492F70;
 struct D2_Vu1Ctx;
 #if 0 /* merge_units */
@@ -183,11 +183,11 @@ void XLib_DrawLines(S* o)
         if (o->base == 0) return;
         {
         E* ep; int i;
-        cVU1Man_NewProgBatch(D_00538080);
-        cVU1Man_RequestProg((struct D2_Vu1Ctx*)D_00538080, 1);
+        cVU1Man_NewProgBatch(gVU1Man);
+        cVU1Man_RequestProg((struct D2_Vu1Ctx*)gVU1Man, 1);
         ep = (E*)((char*)o + o->cur * 56 + 0xFB0);
-        cDmaMan_RegisterModel(D_00537F80, D_00492F70);
-        p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, o->base * 4);
+        cDmaMan_RegisterModel(gDmaMan, D_00492F70);
+        p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, o->base * 4);
         for (i = 0; i < o->base; i++) {
             int k = i + (o->n - o->base);
             m = o->arr[k];
@@ -227,11 +227,11 @@ void XLib_DrawLines(S* o)
                     f += m * 16;
                 }
                 p->a = 0x10000000;
-                p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)D_00538080, 1) << 32;
+                p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)gVU1Man, 1) << 32;
                 p++;
             }
         }
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p);
         }
     }
 }
@@ -282,16 +282,16 @@ extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
             p++;
 #endif
 #define EMIT_BODY(TAG, REGS, MC, NQ)                                                   \
-    cVU1Man_NewProgBatch(D_00538080);                                                        \
-    cVU1Man_RequestProg((struct D2_Vu1Ctx*)D_00538080, MC);                                              \
+    cVU1Man_NewProgBatch(gVU1Man);                                                        \
+    cVU1Man_RequestProg((struct D2_Vu1Ctx*)gVU1Man, MC);                                              \
     ep = (E_00370550*)((char*)o + o->cur * 56 + 0xFB0);                                        \
     for (j = 1; j < o->base; j++) {                                                   \
         int k = j + (o->n - o->base);                                                 \
         ep->pk[k].f80 = o->n1048 + o->n1048 - 1;                                      \
         ep->pk[k].f84 = o->n1048 - 1;                                                 \
     }                                                                                 \
-    cDmaMan_RegisterModel(D_00537F80, D_00492F70);                                            \
-    p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, o->base * NQ);                              \
+    cDmaMan_RegisterModel(gDmaMan, D_00492F70);                                            \
+    p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, o->base * NQ);                              \
     for (i = 0; i < o->base; i++) {                                                   \
         int k = i + (o->n - o->base);                                                 \
         m = o->arr[k];                                                                \
@@ -315,11 +315,11 @@ extern void XLib_ApplyContext(S_00370550* o, unsigned int flags);
                 f += m * 16;                                                          \
             }                                                                         \
             p->a = 0x10000000;                                                        \
-            p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)D_00538080, MC) << 32;          \
+            p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)gVU1Man, MC) << 32;          \
             p++;                                                                      \
         }                                                                             \
     }                                                                                 \
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p);
 
 static inline void Draw3_0550(S_00370550* o, E_00370550* e)
 {
@@ -410,10 +410,10 @@ struct XLib {
     int f1048;
 };
 #if 0 /* merge_units */
-extern "C" unsigned int D_00538080[];
+extern "C" unsigned int gVU1Man[];
 #endif /* merge_units */
-extern char D_00538080 []; /* merge_units */
-#define D_00538080 (*(unsigned int (*)[])&D_00538080) /* merge_units */
+extern char gVU1Man []; /* merge_units */
+#define gVU1Man (*(unsigned int (*)[])&gVU1Man) /* merge_units */
 
 
 
@@ -421,21 +421,21 @@ extern "C" int D_005380F8[];
 extern "C" int D_00538170;
 extern "C" int D_005381C4;
 #if 0 /* merge_units */
-extern "C" char D_00537F80[];
+extern "C" char gDmaMan[];
 #endif /* merge_units */
-#define D_00537F80 (*(char (*)[])&D_00537F80) /* merge_units */
+#define gDmaMan (*(char (*)[])&gDmaMan) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern "C" int D_004932C0[];
+extern "C" int cVU1Man_uCodeStartEEAddrs[];
 #endif /* merge_units */
-#define D_004932C0 (*(int (*)[])&D_004932C0) /* merge_units */
+#define cVU1Man_uCodeStartEEAddrs (*(int (*)[])&cVU1Man_uCodeStartEEAddrs) /* merge_units */
 
 #if 0 /* merge_units */
-extern "C" int D_004932E0[];
+extern "C" int cVU1Man_uCodeEndEEAddrs[];
 #endif /* merge_units */
-#define D_004932E0 (*(int (*)[])&D_004932E0) /* merge_units */
+#define cVU1Man_uCodeEndEEAddrs (*(int (*)[])&cVU1Man_uCodeEndEEAddrs) /* merge_units */
 
 #if 0 /* merge_units */
 extern "C" void cDmaMan_InsertChain(void* dma, int ch, int start, int end);
@@ -472,7 +472,7 @@ inline unsigned long DrawDmaTag(int qwcnt, eDmaTagIDs tagid, int nxtaddr)
 
 inline unsigned int GetMSCAL(int prog)
 {
-    return D_00538080[prog] | 0x14000000;
+    return gVU1Man[prog] | 0x14000000;
 }
 
 inline void NewProgBatch()
@@ -484,7 +484,7 @@ inline void RequestProg(int prog)
 {
     int p = D_005380F8[prog];
     if (p != D_00538170) {
-        cDmaMan_InsertChain(D_00537F80, 1, D_004932C0[p], D_004932E0[p]);
+        cDmaMan_InsertChain(gDmaMan, 1, cVU1Man_uCodeStartEEAddrs[p], cVU1Man_uCodeEndEEAddrs[p]);
         D_00538170 = p;
     }
     D_005381C4++;
@@ -511,7 +511,7 @@ extern "C" void XLib_DrawDma(XLib* self, const cVector* verts, const tIRGBA* col
         }
         long preg = prim;
         int maxDmaQwc = (elemSize + 2) * self->f1038;
-        unsigned long* vif2 = cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, maxDmaQwc);
+        unsigned long* vif2 = cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, maxDmaQwc);
         for (int s = 0; s < self->f1038; s++) {
             unsigned int sidx = s + (self->f1030 - self->f1038);
             int nverts = self->f103C[sidx];
@@ -547,13 +547,13 @@ extern "C" void XLib_DrawDma(XLib* self, const cVector* verts, const tIRGBA* col
                 *vif2++ = (unsigned long)GetMSCAL(ucode) << 32;
             }
         }
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, vif2);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, vif2);
     }
 }
-#undef D_00538080 /* merge_units */
-#undef D_00537F80 /* merge_units */
-#undef D_004932C0 /* merge_units */
-#undef D_004932E0 /* merge_units */
+#undef gVU1Man /* merge_units */
+#undef gDmaMan /* merge_units */
+#undef cVU1Man_uCodeStartEEAddrs /* merge_units */
+#undef cVU1Man_uCodeEndEEAddrs /* merge_units */
 #undef cDmaMan_InsertChain /* merge_units */
 #undef cDmaMan_BeginChain_eDmaChannel_int /* merge_units */
 #undef cDmaMan_EndChain_int_ulongP /* merge_units */
@@ -627,11 +627,11 @@ extern void XLib_ApplyContext(S* o, unsigned int flags);
 
 #undef EMIT_BODY /* merge_units */
 #define EMIT_BODY(TAG, REGS, MC, NQ)                                                   \
-    cVU1Man_NewProgBatch(D_00538080);                                                        \
-    cVU1Man_RequestProg((struct D2_Vu1Ctx*)D_00538080, MC);                                              \
+    cVU1Man_NewProgBatch(gVU1Man);                                                        \
+    cVU1Man_RequestProg((struct D2_Vu1Ctx*)gVU1Man, MC);                                              \
     ep = (E*)((char*)o + o->cur * 56 + 0xFB0);                                        \
-    cDmaMan_RegisterModel(D_00537F80, D_00492F70);                                            \
-    p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, o->base * NQ);                              \
+    cDmaMan_RegisterModel(gDmaMan, D_00492F70);                                            \
+    p = (QW*)cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, o->base * NQ);                              \
     for (i = 0; i < o->base; i++) {                                                   \
         int k = i + (o->n - o->base);                                                 \
         m = o->arr[k];                                                                \
@@ -655,11 +655,11 @@ extern void XLib_ApplyContext(S* o, unsigned int flags);
                 f += m * 16;                                                          \
             }                                                                         \
             p->a = 0x10000000;                                                        \
-            p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)D_00538080, MC) << 32;          \
+            p->b = (u64_t)(unsigned int)cVU1Man_GetMSCAL((int*)gVU1Man, MC) << 32;          \
             p++;                                                                      \
         }                                                                             \
     }                                                                                 \
-    cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+    cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p);
 
 static inline void Draw3_1200(S* o, E* e)
 {

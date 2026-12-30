@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #include "types.h"
 typedef struct G9B20 { void* vt; char pad[0x5C]; void* m60; } G9B20;
-extern char D_004E0240[];
+extern char cPROJECTED_GOBJ_vtable[];
 extern void cGOBJ_ReceiveDamage();
 extern void cGOBJ_CriticalNextFrame();
 extern void cGOBJ_UpdateMotion();
@@ -103,16 +103,16 @@ struct G9940* cIE_GOBJ_dtor(struct G9940* self, short del); /* merge_units */
 
 
 
-void * const D_004E05A0[72] = { (void*)0x0, (void*)0x0, (void*)cIE_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)HudTracker_Draw, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cIE_GOBJ_vtable[72] = { (void*)0x0, (void*)0x0, (void*)cIE_GOBJ_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGOBJ_getSOBJClassId, (void*)cGOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cGOBJ_Init, (void*)cGOBJ_Load, (void*)cIE_GOBJ_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cIE_GOBJ_Render, (void*)cGOBJ_Activate, (void*)cGOBJ_Deactivate, (void*)cGOBJ_Enable, (void*)cGOBJ_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cGOBJ_GetBBox, (void*)cGOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die, (void*)HudTracker_Draw, (void*)0x0, (void*)0x0, (void*)0x0 };
 extern void cInterfaceElement_Destroy(void* p);
 extern void* cGOBJ_dtor(void* self, short del);
 extern void operator_delete(void* p);
 G9B20* cPROJECTED_GOBJ_dtor(G9B20* self, short del)
 {
     if (self) {
-        self->vt = D_004E0240;
+        self->vt = cPROJECTED_GOBJ_vtable;
         if (self) {
-            self->vt = ((char*)D_004E05A0);
+            self->vt = ((char*)cIE_GOBJ_vtable);
             cInterfaceElement_Destroy(self->m60);
             cGOBJ_dtor(self, 0);
         }
@@ -151,14 +151,14 @@ void cInterfaceElement_SetLocation(int, void*); /* merge_units */
 
 
 #if 0 /* merge_units */
-extern W3E9460 g_Video;
+extern W3E9460 gXLib;
 #endif /* merge_units */
-extern char g_Video []; /* merge_units */
-#define g_Video (*(W3E9460*)&g_Video) /* merge_units */
+extern char gXLib []; /* merge_units */
+#define gXLib (*(W3E9460*)&gXLib) /* merge_units */
 
 
 extern int D_00538C60;
-extern char D_0055A290[];
+extern char cPROJECTED_GOBJ_mMatrix[];
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -167,7 +167,7 @@ void cPROJECTED_GOBJ_UpdatePosition(S3E9460* s)
 {
     V3E9460 v;
     V3E9460 t;
-    { V3E9460* d; __int128 w; V3E9460* q; V3E9460* o; char* m; V3E9460* p; d = &v;q = &s->dir; w = VLoadF(q); m = D_0055A290;o = &v;p = &v; VStoreF(d, w);
+    { V3E9460* d; __int128 w; V3E9460* q; V3E9460* o; char* m; V3E9460* p; d = &v;q = &s->dir; w = VLoadF(q); m = cPROJECTED_GOBJ_mMatrix;o = &v;p = &v; VStoreF(d, w);
         asm {
             lqc2 vf8, 0x0(p)
             lqc2 vf4, 0x0(m)
@@ -181,7 +181,7 @@ void cPROJECTED_GOBJ_UpdatePosition(S3E9460* s)
             sqc2 vf12, 0x0(o)
         }
     }
-    cXViewport_GetScreenVert(&t, g_Video.cams[D_00538C60].mtx, &v);
+    cXViewport_GetScreenVert(&t, gXLib.cams[D_00538C60].mtx, &v);
     { V3E9460* x = &v; V3E9460* d = &v; V3E9460* q = &t; VCopyF(d, q); }
     { float z = v.z; if (z < 0.0f) v.z = -z; }
     cInterfaceElement_SetLocation(s->h, &v);
@@ -189,7 +189,7 @@ void cPROJECTED_GOBJ_UpdatePosition(S3E9460* s)
 #pragma pop
 #undef cXViewport_GetScreenVert /* merge_units */
 #undef cInterfaceElement_SetLocation /* merge_units */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 static inline void merge_flush_cPROJECTED_GOBJ_UpdatePosition(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPROJECTED_GOBJ_UpdatePosition */
@@ -204,10 +204,10 @@ static inline void merge_flush_cPROJECTED_GOBJ_UpdatePosition(void) {} /* merge_
 
 #include "loose04_types.h"
 
-unsigned int D_00493980[2] = { 0x3F800000, 0x0 };
+unsigned int cMAP_GOBJ_mScale[2] = { 0x3F800000, 0x0 };
 
 void cMAP_GOBJ_SetScale(float value) {
-    (*(float*)D_00493980) = value;
+    (*(float*)cMAP_GOBJ_mScale) = value;
 }
 static inline void merge_flush_callback_3E9540(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -241,9 +241,9 @@ float cVector_Z_void(V4_9550* v);
 void cMatrix_SetWithAxisAngle(M4_9550* m, float x, float y, float z, float a);
 void cInterfaceElement_SetView(int t, M4_9550* m);
 #if 0 /* merge_units */
-extern float D_00493980;
+extern float cMAP_GOBJ_mScale;
 #endif /* merge_units */
-#define D_00493980 (*(float*)&D_00493980) /* merge_units */
+#define cMAP_GOBJ_mScale (*(float*)&cMAP_GOBJ_mScale) /* merge_units */
 
 
 
@@ -297,7 +297,7 @@ extern "C" void HudMapSprite_Place(S_9550* self)
         axis.w = 0.0f;
         cMatrix_SetWithAxisAngle(&rot, cVector_X_void(&axis), cVector_Y_void(&axis), cVector_Z_void(&axis), -1.5707964f);
         { M4_9550* t = &m; M4_9550* b = &rot; Mul_9550(t, b); }
-        k = D_00493980;
+        k = cMAP_GOBJ_mScale;
         m.r[0].x *= k;
         m.r[0].y *= k;
         m.r[0].z *= k;
@@ -311,7 +311,7 @@ extern "C" void HudMapSprite_Place(S_9550* self)
     }
 }
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
-#undef D_00493980 /* merge_units */
+#undef cMAP_GOBJ_mScale /* merge_units */
 static inline void merge_flush_func_003E9550(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E9550 */
@@ -380,9 +380,9 @@ extern void cInterfaceElement_SetLocation(int h, V3E97D0* v);
 
 
 #if 0 /* merge_units */
-extern W3E97D0 g_Video;
+extern W3E97D0 gXLib;
 #endif /* merge_units */
-#define g_Video (*(W3E97D0*)&g_Video) /* merge_units */
+#define gXLib (*(W3E97D0*)&gXLib) /* merge_units */
 
 
 
@@ -395,7 +395,7 @@ void HudTracker_Draw(S3E97D0* s)
     unsigned char neg;
     cIE_GOBJ_TransformPointIntoCamera(&s->dir);
     neg = s->dir.y < 0.0f;
-    cXViewport_GetScreenVert(&t, g_Video.cams[D_00538C60].mtx, &s->dir);
+    cXViewport_GetScreenVert(&t, gXLib.cams[D_00538C60].mtx, &s->dir);
     {
         V3E97D0* d = &s->dir;
         V3E97D0* q = &t;
@@ -408,7 +408,7 @@ void HudTracker_Draw(S3E97D0* s)
 #undef cIE_GOBJ_TransformPointIntoCamera /* merge_units */
 #undef cXViewport_GetScreenVert /* merge_units */
 #undef cInterfaceElement_SetLocation /* merge_units */
-#undef g_Video /* merge_units */
+#undef gXLib /* merge_units */
 static inline void merge_flush_func_003E97D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003E97D0 */
@@ -479,11 +479,11 @@ static inline void merge_flush_func_003E9880(void) {} /* merge_units */
 /* merge_units: begin func_003E9940 */
 #pragma push /* merge_units */
 typedef struct G9940 { void* vt; char pad[0x5C]; void* m60; } G9940;
-extern void* const D_004E05A0[];
+extern void* const cIE_GOBJ_vtable[];
 G9940* cIE_GOBJ_dtor(G9940* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004E05A0);
+        self->vt = ((char*)cIE_GOBJ_vtable);
         cInterfaceElement_Destroy(self->m60);
         cGOBJ_dtor(self, 0);
         if (del > 0)
@@ -519,7 +519,7 @@ extern "C" void nGobjManager_GetNextId(int* name, int id);
 extern "C" void cGOBJ_ctor(Obj* self, int* name, int type, int* extra);
 extern "C" void nGobjManager_AddGOBJ(Obj* self);
 
-/* Constructor: base construct (cGOBJ_ctor, type 0xD with name 0xF3), vtable ((char*)D_004E05A0), stores owner/value fields, then nGobjManager_AddGOBJ and virtual +0x5C(0). */
+/* Constructor: base construct (cGOBJ_ctor, type 0xD with name 0xF3), vtable ((char*)cIE_GOBJ_vtable), stores owner/value fields, then nGobjManager_AddGOBJ and virtual +0x5C(0). */
 extern "C" Obj* cIE_GOBJ_ctor(Obj* self, void* owner, int* value)
 {
     int name;
@@ -527,7 +527,7 @@ extern "C" Obj* cIE_GOBJ_ctor(Obj* self, void* owner, int* value)
     extra = 0;
     nGobjManager_GetNextId(&name, 0xF3);
     cGOBJ_ctor(self, &name, 0xD, &extra);
-    *(void**)self = ((char*)D_004E05A0);
+    *(void**)self = ((char*)cIE_GOBJ_vtable);
     self->owner = owner;
     self->unk64 = 1;
     self->value = *value;
@@ -550,7 +550,7 @@ typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V9A60;
 struct O9A60 { char pad[0xC]; int serial; };
 struct H9A60 { O9A60* p; int serial; };
 extern "C" {
-extern H9A60 D_00583878;
+extern H9A60 cCAMERA_GOBJ_smActiveCamera;
 void* cGOBJ_GetXform_void(O9A60* o);
 void cXform_GetInverseMatrix(M9A60* out, void* t);
 }
@@ -571,7 +571,7 @@ static inline O9A60* Get9A60(H9A60* h)
 }
 extern "C" void cIE_GOBJ_TransformPointIntoCamera(void* v)
 {
-    O9A60* o = Get9A60(&D_00583878);
+    O9A60* o = Get9A60(&cCAMERA_GOBJ_smActiveCamera);
     if (o) {
         M9A60 m;
         M9A60* pm;
@@ -603,7 +603,7 @@ G9B20* cMAP_GOBJ_dtor(G9B20* self, short del)
     if (self) {
         self->vt = D_004E0360;
         if (self) {
-            self->vt = ((char*)D_004E05A0);
+            self->vt = ((char*)cIE_GOBJ_vtable);
             cInterfaceElement_Destroy(self->m60);
             cGOBJ_dtor(self, 0);
         }
@@ -625,7 +625,7 @@ G9BA0* cPIE_GOBJ_dtor(G9BA0* self, short del)
     if (self) {
         self->vt = D_004E0480;
         if (self) {
-            self->vt = ((char*)D_004E05A0);
+            self->vt = ((char*)cIE_GOBJ_vtable);
             cInterfaceElement_Destroy(self->m60);
             cGOBJ_dtor(self, 0);
         }
@@ -648,10 +648,10 @@ static inline void merge_flush_func_003E9BA0(void) {} /* merge_units */
 #pragma inline_depth(12)
 #include "eventQueue.h"
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern unsigned char g_EventQueueClosed;            /* queue closed */
 extern int g_ProfileLockDepth;
-extern char g_EventQueue[];                   /* queued events */
+extern char nCallback_sCallbackList[];                   /* queued events */
 extern EQEvent* g_EventQueueRunning;                 /* event currently running */
 #if 0 /* merge_units */
 void Alloc_Lock(int);
@@ -669,9 +669,9 @@ void EQPos_CopyConst(EQPos*,const EQPos*);void EQPos_Copy(EQPos*,const EQPos*);
 }
 struct Begin:EQPos { Begin(const EQPos& r) {EQPos_CopyConst(this,&r);} };
 struct EQIter:EQPos { EQIter(const EQPos& r) {EQPos_Copy(this,&r);} };
-static inline void BeginQ(EQPos*p){EQPos r;std_list_deleter_voidPtr_begin_void(&r,g_EventQueue);EQPos_CopyConst(p,&r);}
-static inline void EndQ(EQPos*p){EQPos r;std_list_cCBDataPtr_end(&r,g_EventQueue);EQPos_Copy(p,&r);}
-static inline void Restart(EQPos*p){EQPos r;std_list_cCBDataPtr_begin(&r,g_EventQueue);EQPos_Copy(p,&r);}
+static inline void BeginQ(EQPos*p){EQPos r;std_list_deleter_voidPtr_begin_void(&r,nCallback_sCallbackList);EQPos_CopyConst(p,&r);}
+static inline void EndQ(EQPos*p){EQPos r;std_list_cCBDataPtr_end(&r,nCallback_sCallbackList);EQPos_Copy(p,&r);}
+static inline void Restart(EQPos*p){EQPos r;std_list_cCBDataPtr_begin(&r,nCallback_sCallbackList);EQPos_Copy(p,&r);}
 static inline int Neq(const EQPos&a,const EQPos&b){return a.p!=b.p;}
 static inline void Delete(EQEvent*e){
  AllocGuard guard;
@@ -680,7 +680,7 @@ static inline void Delete(EQEvent*e){
 }
 static inline EQPred MakePred(EQEvent**ev){EQCmp c;return EQPred(c,ev);}
 static inline void Remove(EQEvent*ev){
- if(g_EventQueueRunning!=ev){std_list_imp_voidPtr_remove_if(g_EventQueue,MakePred(&ev));{EQEvent*p=ev;AllocGuard guard;p->~EQEvent();cMemMan_Deallocate(0,p,"callback.cc",0x36);}}
+ if(g_EventQueueRunning!=ev){std_list_imp_voidPtr_remove_if(nCallback_sCallbackList,MakePred(&ev));{EQEvent*p=ev;AllocGuard guard;p->~EQEvent();cMemMan_Deallocate(0,p,"callback.cc",0x36);}}
 }
 static inline void Run(EQEvent* e){e->run();}
 

@@ -11,7 +11,7 @@ unsigned char D_00493520[16] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-int D_00493530[164] = {
+int cVU0Man_uCodePages[164] = {
     0x5, 0, 0, 0x1,
     0x408, 0x2, 0x408, 0x3,
     0x408, 0x4, 0x6c0, 0,
@@ -56,13 +56,13 @@ int D_00493530[164] = {
 };
 
 #if REGION_PAL || REGION_KOR
-void *D_004937C0[4] = { D_00481030, D_00481030 + 0x7E0, D_00481030 + 0xF00, 0 };
+void *cVU0Man_uCodeStartEEAddrs[4] = { D_00481030, D_00481030 + 0x7E0, D_00481030 + 0xF00, 0 };
 
-void *D_004937D0[4] = { D_00481030 + 0x7E0, D_00481030 + 0xF00, D_00482110, 0 };
+void *cVU0Man_uCodeEndEEAddrs[4] = { D_00481030 + 0x7E0, D_00481030 + 0xF00, D_00482110, 0 };
 #else
-void *D_004937C0[4] = { D_00481030, (void *)0x481810, (void *)0x481f30, 0 };
+void *cVU0Man_uCodeStartEEAddrs[4] = { D_00481030, (void *)0x481810, (void *)0x481f30, 0 };
 
-void *D_004937D0[4] = { (void *)0x481810, (void *)0x481f30, D_00482110, 0 };
+void *cVU0Man_uCodeEndEEAddrs[4] = { (void *)0x481810, (void *)0x481f30, D_00482110, 0 };
 #endif
 
 int D_004937E0[4] = { 0x7d0, 0x6e8, 0x1a8, 0 };

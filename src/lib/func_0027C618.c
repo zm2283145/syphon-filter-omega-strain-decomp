@@ -6,9 +6,9 @@
 
 #include "types.h"
 
-unsigned int D_0048B370[1] = { 0x0 };
+unsigned int _f_no_decode[1] = { 0x0 };
 
 int sceNetcnfifSetFNoDecode(int a0) {
-    *(int*)((char*)D_0048B370) = a0;
+    *(int*)((char*)_f_no_decode) = a0;
     return 0;
 }

@@ -21,7 +21,7 @@ struct Mc_288510 { char pad[0x59D]; unsigned char a; unsigned char b; unsigned c
 #endif
 struct Wrap_288510 { Mc_288510* p; };
 extern "C" {
-extern Wrap_288510 g_MemCard;
+extern Wrap_288510 nDevices_mMemCard;
 extern char D_00499C70[];
 #if 0 /* merge_units */
 Vec_288510* std_vector_charPtr_ctor_void_2(Vec_288510* v);
@@ -46,7 +46,7 @@ int AgentFile_DecodeName(const unsigned char* in, char* out, int* digit, int max
 /* Returns whether the memory card holds at least one valid saved agent file. */
 extern "C" unsigned char GuiTitleScreen_SavedAgentExists(void)
 {
-    Wrap_288510* w = &g_MemCard;
+    Wrap_288510* w = &nDevices_mMemCard;
     unsigned char ok = (w->p->a && w->p->b) && REGION_KSEL(REGION_SEL(w->p->c, cMemCard_IconExists(w)), cMemCard_IconExists(w));
 #if REGION_KOR
     /* Korean: the answer is cached per card slot id */
@@ -128,7 +128,7 @@ static inline void merge_flush_func_002887C0(void) {} /* merge_units */
 
 #include "loose01_types.h"
 
-extern void* g_Game;
+extern void* gGameSystem;
 extern int Game_CountAttractMovies(void*);
 extern int GuiWidget_onAdd(Unk288A80*);
 
@@ -151,7 +151,7 @@ int GuiTitleScreen_onAdd(Unk288A80* self) {
 #if REGION_KOR
     self->unk48 = 0;
 #else
-    selected = Game_CountAttractMovies(&g_Game);
+    selected = Game_CountAttractMovies(&gGameSystem);
     self->unk48 = selected != 0;
     return selected;
 #endif
@@ -221,10 +221,10 @@ static inline void merge_flush_func_00288A40(void) {} /* merge_units */
 /* merge_units: begin func_00288A80 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern void* D_004DD0A0;
+extern void* GuiTitleScreen_vtable;
 #endif /* merge_units */
-extern char D_004DD0A0 []; /* merge_units */
-#define D_004DD0A0 (*(void **)&D_004DD0A0) /* merge_units */
+extern char GuiTitleScreen_vtable []; /* merge_units */
+#define GuiTitleScreen_vtable (*(void **)&GuiTitleScreen_vtable) /* merge_units */
 
 #if 0 /* merge_units */
 extern void GuiWidget_ctor(Unk288A80*);
@@ -235,13 +235,13 @@ void GuiWidget_ctor(void* self); /* merge_units */
 
 Unk288A80* GuiTitleScreen_ctor(Unk288A80* self) {
     GuiWidget_ctor(self);
-    self->vtable = &D_004DD0A0;
+    self->vtable = &GuiTitleScreen_vtable;
     self->unk48 = 0;
     self->unk4C = 0;
     self->unk50 = -2;
     return self;
 }
-#undef D_004DD0A0 /* merge_units */
+#undef GuiTitleScreen_vtable /* merge_units */
 #undef GuiWidget_ctor /* merge_units */
 static inline void merge_flush_func_00288A80(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -293,7 +293,7 @@ static inline void merge_flush_func_00288B40(void) {} /* merge_units */
 
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004A9660[] = "guiWidget.hh"; }
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiTitleScreen_Create, 0x54, D_004A9660, GuiWidget_ctor, D_004DD0A0,
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiTitleScreen_Create, 0x54, D_004A9660, GuiWidget_ctor, GuiTitleScreen_vtable,
                            GN_B(0x48, 0); GN_W(0x4C, 0); GN_W(0x50, -2))
 static inline void merge_flush_func_00288C70(void) {} /* merge_units */
 #pragma pop /* merge_units */

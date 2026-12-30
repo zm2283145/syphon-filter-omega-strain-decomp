@@ -18,7 +18,7 @@ struct Shm_00212220 { int f0; int f4; int f8; unsigned char bC; char padD; unsig
 struct Seg_00212220 { char pad[0x1C]; Shm_00212220* p1C; };
 struct Self_00212220 { char pad0[0xC]; unsigned int fC; int f10; char pad14[0xCC - 0x14]; int fCC; Shm_00212220* pD0; char padD4[8]; unsigned char bDC; };
 extern "C" {
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 extern char D_004A4550[];
 extern int D_004F5480;
 void* cMemMan_Allocate(int heap, int size, char* file, int line);
@@ -56,11 +56,11 @@ static inline void* New_00212220(int size, int line)
 extern "C" void cPathedGOBJ_CreatePathedGobjInfo(Self_00212220* self)
 {
     int ok;
-    if (g_IsMultiplayer)
-        ok = D_005721C0;
+    if (cDME_m_bIsMultiplayer)
+        ok = cDME_m_bIsHost;
     else
         ok = 1;
-    if (!ok || !D_005721D0) {
+    if (!ok || !cDME_m_bNetSync) {
         if (!self->pD0) {
             Shm_00212220* p = (Shm_00212220*)New_00212220(0x20, REGION_KSEL(REGION_SEL(0xB37, 0xb3b), 0xb3b));
             if (p) {
@@ -124,10 +124,10 @@ typedef struct Obj_00212540 {
 typedef struct Req_00212540 { char pad[8]; int idx; char padC[2]; unsigned short hi; unsigned short lo; } Req_00212540;
 typedef struct Src_00212540 { char pad[0x1C]; Req_00212540* req; } Src_00212540;
 extern "C" {
-extern char D_004F5450[];
-extern void* const D_004DAE90[];
-extern int D_004F5488;
-extern unsigned char D_005723C8;
+extern char cPathedNotice_mName[];
+extern void* const cPathedNotice_vtable[];
+extern int _pathedGobjInfo_mStopAtFieldIndex;
+extern unsigned char cDME_m_bInCallback;
 extern void cMessage_ctor_cMessageNameR(void* m, void* type);
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
@@ -152,7 +152,7 @@ extern int NetGetObject(Src_00212540** out);
 }
 #pragma define_section GUARD_212540_DTOR ".dtors_drop" far_absolute RX
 /* scoped busy flag; out-of-line dtor copy is weak and discarded like AllocGuard's */
-struct Guard_212540 { Guard_212540() { if (!D_005723C8) D_005723C8 = 1; } __declspec(weak) __declspec(GUARD_212540_DTOR) ~Guard_212540() { D_005723C8 = 0; } };
+struct Guard_212540 { Guard_212540() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; } __declspec(weak) __declspec(GUARD_212540_DTOR) ~Guard_212540() { cDME_m_bInCallback = 0; } };
 extern "C" void cPathedGOBJ_PathedGobjUpdateCallback(void* a0, void* a1, int type)
 {
     Guard_212540 g;
@@ -160,7 +160,7 @@ extern "C" void cPathedGOBJ_PathedGobjUpdateCallback(void* a0, void* a1, int typ
     Notice_00212540 m;
     Src_00212540* src;
     int id;
-    if (D_004F5488 == type) {
+    if (_pathedGobjInfo_mStopAtFieldIndex == type) {
         if (NetGetObject(&src) == 0) {
             Req_00212540* r = src->req;
             if (r->idx > -1) {
@@ -178,16 +178,16 @@ extern "C" void cPathedGOBJ_PathedGobjUpdateCallback(void* a0, void* a1, int typ
                         o->lift->target = idx;
                         o->fCC = idx;
                         { o->bDC = 0;
-                            cMessage_ctor_cMessageNameR(&m, D_004F5450); m.vtable = ((char*)D_004DAE90); m.kind = 1; m.arg = idx;
-                            QueueMessage_cMessageR_cSystemP_int(&m, o, 0); m.vtable = ((char*)D_004DAE90); cMessage_dtor(&m, 0); }
+                            cMessage_ctor_cMessageNameR(&m, cPathedNotice_mName); m.vtable = ((char*)cPathedNotice_vtable); m.kind = 1; m.arg = idx;
+                            QueueMessage_cMessageR_cSystemP_int(&m, o, 0); m.vtable = ((char*)cPathedNotice_vtable); cMessage_dtor(&m, 0); }
                     }
                     { o->bDC = 0;
-                        cMessage_ctor_cMessageNameR(&n, D_004F5450);
-                        n.vtable = ((char*)D_004DAE90);
+                        cMessage_ctor_cMessageNameR(&n, cPathedNotice_mName);
+                        n.vtable = ((char*)cPathedNotice_vtable);
                         n.kind = 1;
                         n.arg = 0;
                         QueueMessage_cMessageR_cSystemP_int(&n, o, 0);
-                        n.vtable = ((char*)D_004DAE90);
+                        n.vtable = ((char*)cPathedNotice_vtable);
                         cMessage_dtor(&n, 0);
                     }
                 }
@@ -242,7 +242,7 @@ extern char D_004A4550 []; /* merge_units */
 #define D_004A4550 (*(char*)&D_004A4550) /* merge_units */
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 #pragma push
@@ -255,8 +255,8 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
     char * temp_v0;
     char * temp_v1;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject(sl.f58, arg1) == 0) {
         temp_s1 = (char *)(F_(sl.f58[0], 0x1C, int));
@@ -272,12 +272,12 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
                     if (F_(temp_s3, 0xC, unsigned char) != 0) {
                         NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
                     } else {
-                        if (g_ProfileLockEnabled != 0) {
+                        if (cTimerDisable_m_bEnable != 0) {
                             Alloc_Lock(9);
                         }
                         g_ProfileLockDepth += 1;
                         cMemMan_Deallocate(0, temp_s3, &D_004A4550, REGION_KSEL(REGION_SEL(0xB83, 0xb87), 0xb87));
-                        if (g_ProfileLockEnabled != 0) {
+                        if (cTimerDisable_m_bEnable != 0) {
                             EnableIntc(9);
                         }
                         g_ProfileLockDepth -= 1;
@@ -292,7 +292,7 @@ void cPathedGOBJ_PathedGobjCreationCallback(int d0, int arg1) {
             F_(temp_s1, 0xC, unsigned char) = one; }
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 #undef Alloc_Lock /* merge_units */
@@ -327,8 +327,8 @@ void cPathedGOBJ_PathedGobjDeleteCallback(void) {
     int temp_v0;
     int temp_v0_2;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject(sl.f18) == 0) {
         temp_v0 = F_(sl.f18[0], 0x1C, int);
@@ -338,7 +338,7 @@ void cPathedGOBJ_PathedGobjDeleteCallback(void) {
             (void)*(volatile int*)((char*)temp_v0_2 + 0xD0); F_(temp_v0_2, 0xD0, int) = 0;
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
@@ -425,7 +425,7 @@ unsigned char cPathedGOBJ_RegisterPathedGobj(Rec_002129A0* r)
         (e = NetObjectField(&db, (char*)&r->x10 - (char*)r, 2, 3, 1, &prm)) == 0) {
         if (!e) {
             e = NetObjectField(&db, (char*)&r->x8 - (char*)r, 4, 4, 1, &prm);
-            D_004F5488 = db;
+            _pathedGobjInfo_mStopAtFieldIndex = db;
             if (!e)
                 ok = 1;
         }
@@ -469,8 +469,8 @@ typedef struct SndObj_00212AE0 {
     char pad0[0x60]; char preset[0x1F0 - 0x60]; unsigned char playing; unsigned char active; unsigned char local;
 } SndObj_00212AE0;
 extern int g_LocalPlayer;
-extern char g_Game[];
-extern char D_004DADF0[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern int QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
 #if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_cGOBJP(Snd2_00212AE0* e, void* preset, void* owner);
@@ -492,8 +492,8 @@ void cSoundGOBJ_Deactivate(SndObj_00212AE0* self, int arg)
         else
             owner = self;
         cStopSoundMsg_ctor_cSndFxR_cGOBJP(&c, self->preset, owner);
-        QueueMessage_cMessageR_cSystemP_int(&c, g_Game, 1);
-        c.vt = D_004DADF0;
+        QueueMessage_cMessageR_cSystemP_int(&c, gGameSystem, 1);
+        c.vt = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(&c.s114, -1);
         cFileMan_dtor(&c.s78, -1);
         cMessage_dtor(&c, 0);
@@ -540,10 +540,10 @@ extern char D_004DAE30 []; /* merge_units */
 #define D_004DAE30 (*(char*)&D_004DAE30) /* merge_units */
 
 #if 0 /* merge_units */
-extern char g_Game;
+extern char gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(char*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(char*)&gGameSystem) /* merge_units */
 
 
 
@@ -565,7 +565,7 @@ void cSoundGOBJ_Activate(char * arg0, int arg1) {
             if (&gameSound_MultiplayerFlag_1C6700 == NULL) {
                 sl.f50[0] = 1;
             }
-            QueueMessage_cMessageR_cSystemP_int(sl.f30, &g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(sl.f30, &gGameSystem, 1);
             sl.f30[0] = &D_004DAE30;
             cFileMan_dtor(sl.f144, -1);
             cFileMan_dtor(sl.fA8, -1);
@@ -579,7 +579,7 @@ void cSoundGOBJ_Activate(char * arg0, int arg1) {
 #undef cMessage_dtor /* merge_units */
 #undef cFileMan_dtor /* merge_units */
 #undef D_004DAE30 /* merge_units */
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 static inline void merge_flush_func_00212BB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00212BB0 */
@@ -608,9 +608,9 @@ typedef struct {
 typedef struct SndObj_00212C80 {
     char pad0[0x60]; char preset[0x1F0 - 0x60]; unsigned char playing; char pad1F1; unsigned char local;
 } SndObj_00212C80;
-extern int g_TriggerMsgKey;
-extern int g_cEnableMsgClass;
-extern int g_cDisableMsgClass;
+extern int cGOBJTriggerEventMsg_mName;
+extern int nMSGLIB_cEnableMsg_mName;
+extern int nMSGLIB_cDisableMsg_mName;
 #if 0 /* merge_units */
 extern char D_004DAE30[];
 #endif /* merge_units */
@@ -644,7 +644,7 @@ static inline void Play_00212C80(SndObj_00212C80* self, Snd_00212C80* s)
         cPlaySoundMsg_ctor_cSndFxR(s, self->preset, owner);
         if (!gameSound_MultiplayerFlag_1C6700)
             s->flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(s, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(s, gGameSystem, 1);
         s->vt = D_004DAE30;
         cFileMan_dtor(&s->s114, -1);
         cFileMan_dtor(&s->s78, -1);
@@ -657,19 +657,19 @@ int cSoundGOBJ_HandleMessage(SndObj_00212C80* self, void* ev)
     Snd_00212C80 b;
     Snd2_00212C80 c;
     int t = *cMessage_Name(ev);
-    if (t == g_TriggerMsgKey) {
+    if (t == cGOBJTriggerEventMsg_mName) {
         Play_00212C80(self, &a);
         return 1;
     }
     t = *cMessage_Name(ev);
-    if (t == g_cEnableMsgClass) {
+    if (t == nMSGLIB_cEnableMsg_mName) {
         if (!self->local) {
             Play_00212C80(self, &b);
             return 1;
         }
     } else {
         t = *cMessage_Name(ev);
-        if (t == g_cDisableMsgClass && !self->local) {
+        if (t == nMSGLIB_cDisableMsg_mName && !self->local) {
             SndObj_00212C80* owner;
             if (self->local)
                 owner = self;
@@ -678,8 +678,8 @@ int cSoundGOBJ_HandleMessage(SndObj_00212C80* self, void* ev)
             else
                 owner = self;
             cStopSoundMsg_ctor_cSndFxR_cGOBJP(&c, self->preset, owner);
-            QueueMessage_cMessageR_cSystemP_int(&c, g_Game, 1);
-            c.vt = D_004DADF0;
+            QueueMessage_cMessageR_cSystemP_int(&c, gGameSystem, 1);
+            c.vt = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(&c.s114, -1);
             cFileMan_dtor(&c.s78, -1);
             cMessage_dtor(&c, 0);
@@ -905,14 +905,14 @@ struct Lift {
     LuShm* shm;
 };
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
 extern int D_004F54A0;
 extern int D_0048AAE8;
 extern char D_004A44D0[];
 extern char D_004A44F0[];
-extern char D_004F5448[];
-extern char D_004DAED0[];
+extern char cElevatorNotice_mName[];
+extern char cElevatorNotice_vtable[];
 #if 0 /* merge_units */
 extern char D_004DAE30[];
 #endif /* merge_units */
@@ -985,13 +985,13 @@ void* cFileMan_dtor(void* s, short flag);
 
 
 }
-static inline bool LuIsHost(void) { unsigned char r; if (g_IsMultiplayer) r = D_005721C0; else r = true; return r; }
+static inline bool LuIsHost(void) { unsigned char r; if (cDME_m_bIsMultiplayer) r = cDME_m_bIsHost; else r = true; return r; }
 static inline LuShm* LuCreate(void)
 {
     int h;
     LuSeg* seg;
     LuShm* r = 0;
-    if (!LuIsHost() || !D_005721D0) return 0;
+    if (!LuIsHost() || !cDME_m_bNetSync) return 0;
     {
         if (!NetCreateObject(&h, 2, 3, 0, 0, 0, 0, 0, D_004A44D0, D_0048AAE8)) {
             if (!NetGetObject(&seg, h)) {
@@ -1007,7 +1007,7 @@ static inline void LuGetEnd(LuIt* o, LuVec* v) { LuIt te; cArray_cGOBJPtr_End(&t
 extern "C" void cElevatorGOBJ_NextFrame(Lift* l, float dt)
 {
     LuIt it;
-    if (g_IsMultiplayer && LuIsHost()) {
+    if (cDME_m_bIsMultiplayer && LuIsHost()) {
         if (!l->shm && D_004F54A0 < cDME_GetTime(1)) {
             l->shm = LuCreate();
             if (l->shm) {
@@ -1044,8 +1044,8 @@ extern "C" void cElevatorGOBJ_NextFrame(Lift* l, float dt)
                 ev1.flag = 1;
                 cPlaySoundMsg_ctor_cSndFxR(&ev2, l->preset2, l);
                 ev2.flag = 1;
-                QueueMessage_cMessageR_cSystemP_int(&ev1, g_Game, 1);
-                QueueMessage_cMessageR_cSystemP_int(&ev2, g_Game, 1);
+                QueueMessage_cMessageR_cSystemP_int(&ev1, gGameSystem, 1);
+                QueueMessage_cMessageR_cSystemP_int(&ev2, gGameSystem, 1);
                 l->fDC = 0;
                 l->fE0 = 0;
                 ev2.vt = D_004DAE30;
@@ -1061,15 +1061,15 @@ extern "C" void cElevatorGOBJ_NextFrame(Lift* l, float dt)
         }
         if (l->f70 <= 0) cElevatorGOBJ_DoorlessArrive(l);
         if (l->f70 > 0 && cElevatorGOBJ_DoorsAreClosed(l)) {
-            if (!g_IsMultiplayer || LuIsHost()) {
+            if (!cDME_m_bIsMultiplayer || LuIsHost()) {
                 LuMsg msg;
                 LuMsg* m = &msg;
-                cMessage_ctor_cMessageNameR(m, D_004F5448);
-                m->vtable = D_004DAED0;
+                cMessage_ctor_cMessageNameR(m, cElevatorNotice_mName);
+                m->vtable = cElevatorNotice_vtable;
                 m->kind = 0;
                 m->arg = 0;
                 QueueMessage_cMessageR_cSystemP_int(m, l, 0);
-                msg.vtable = D_004DAED0;
+                msg.vtable = cElevatorNotice_vtable;
                 cMessage_dtor(m, 0);
             }
             cElevatorGOBJ_OpenDoors(l);
@@ -1108,7 +1108,7 @@ static inline void merge_flush_func_002135C0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR(cElevatorNotice_dtor, D_004DAED0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cElevatorNotice_dtor, cElevatorNotice_vtable, cMessage_dtor)
 static inline void merge_flush_func_00213A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00213A60 */
@@ -1219,21 +1219,21 @@ void cElevatorGOBJ_DoorlessArrive(Lift_00213B20* l)
     LdSnd2_00213B20 ev1;
     LdMsg_00213B20 msg;
     cStopSoundMsg_ctor_cSndFxR_cGOBJP(&ev1, l->action, l);
-    QueueMessage_cMessageR_cSystemP_int(&ev1, g_Game, 1);
-    ev1.vt = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&ev1, gGameSystem, 1);
+    ev1.vt = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&ev1.s114, -1);
     cFileMan_dtor(&ev1.s78, -1);
     cMessage_dtor(&ev1, 0);
     cPlaySoundMsg_ctor_cSndFxR(&ev, l->preset, l);
     ev.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
-    if (!g_IsMultiplayer || (g_IsMultiplayer ? D_005721C0 : 1)) {
-        cMessage_ctor_cMessageNameR(&msg, D_004F5448);
-        msg.vtable = D_004DAED0;
+    QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
+    if (!cDME_m_bIsMultiplayer || (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) {
+        cMessage_ctor_cMessageNameR(&msg, cElevatorNotice_mName);
+        msg.vtable = cElevatorNotice_vtable;
         msg.kind = 0;
         msg.arg = 0;
         QueueMessage_cMessageR_cSystemP_int(&msg, l, 0);
-        msg.vtable = D_004DAED0;
+        msg.vtable = cElevatorNotice_vtable;
         cMessage_dtor(&msg, 0);
     }
     cElevatorGOBJ_EnableCallboxes(l);
@@ -1257,7 +1257,7 @@ static inline void merge_flush_func_00213B20(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct LiftMsg_f4 { void* vt; char base[0x1C]; unsigned char action; char pad21[3]; int floor; unsigned char locked; char pad29[3]; } LiftMsg_f4;
 typedef struct Lift_f4 { char pad[0x10]; int transport; char pad14[0xF8]; int nfloors; int* locks; } Lift_f4;
-extern char D_004F54C8[];
+extern char cNetLockElevatorMsg_mName[];
 extern void cMessage_getSOBJClassId();
 extern void cNetLockElevatorMsg_Pack();
 #if 0 /* merge_units */
@@ -1267,7 +1267,7 @@ void* cNetLockElevatorMsg_dtor(void* self, short deleteFlag); /* merge_units */
 
 
 extern void cNetLockElevatorMsg_Clone();
-void * const D_004DAEF0[8] = { (void*)0x0, (void*)0x0, (void*)cNetLockElevatorMsg_dtor, (void*)cNetLockElevatorMsg_Clone, (void*)cNetLockElevatorMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const cNetLockElevatorMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetLockElevatorMsg_dtor, (void*)cNetLockElevatorMsg_Clone, (void*)cNetLockElevatorMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(LiftMsg_f4*, void*);
 #endif /* merge_units */
@@ -1300,13 +1300,13 @@ int cElevatorGOBJ_SendCreated(Lift_f4* self, void* dest)
     for (i = 0; i != self->nfloors; i++) {
         if (self->locks[i] != 0) {
 #endif
-            cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
-            msg.vt = ((char*)D_004DAEF0);
+            cMessage_ctor_cMessageNameR(&msg, cNetLockElevatorMsg_mName);
+            msg.vt = ((char*)cNetLockElevatorMsg_vtable);
             msg.floor = i;
             msg.locked = 1;
             msg.action = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->transport, &msg, 0, (int)(void*)dest);
-            msg.vt = ((char*)D_004DAEF0);
+            msg.vt = ((char*)cNetLockElevatorMsg_vtable);
             cMessage_dtor(&msg, 0);
         }
 #if REGION_KOR
@@ -1329,7 +1329,7 @@ static inline void merge_flush_func_00213C70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR_PV(cNetLockElevatorMsg_dtor, D_004DAEF0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cNetLockElevatorMsg_dtor, cNetLockElevatorMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00213D60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00213D60 */
@@ -1390,17 +1390,17 @@ unsigned char cElevatorGOBJ_OpenDoors(Lift_f3* l)
     if (cElevatorGOBJ_InsideDoorsAreClosed(l)) {
         r = cElevatorGOBJ_ToggleInsideDoors(l);
         if (r) {
-            cMessage_ctor_cMessageNameR(&msg, D_004F5448);
-            msg.vtable = D_004DAED0;
+            cMessage_ctor_cMessageNameR(&msg, cElevatorNotice_mName);
+            msg.vtable = cElevatorNotice_vtable;
             msg.kind = 2;
             msg.arg = 0;
             QueueMessage_cMessageR_cSystemP_int(&msg, l, 0);
-            msg.vtable = D_004DAED0;
+            msg.vtable = cElevatorNotice_vtable;
             cMessage_dtor(&msg, 0);
         }
         cPlaySoundMsg_ctor_cSndFxR(&ev, l->preset, l);
         ev.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
         ev.vt = D_004DAE30;
         cFileMan_dtor(&ev.s114, -1);
         cFileMan_dtor(&ev.s78, -1);
@@ -1476,12 +1476,12 @@ unsigned char cElevatorGOBJ_CloseDoors(void* lift)
         r = cElevatorGOBJ_ToggleInsideDoors(lift);
         if (r) {
             MsgLC msg;
-            cMessage_ctor_cMessageNameR(&msg, D_004F5448);
-            msg.vtable = D_004DAED0;
+            cMessage_ctor_cMessageNameR(&msg, cElevatorNotice_mName);
+            msg.vtable = cElevatorNotice_vtable;
             msg.f24 = 3;
             msg.f28 = 0;
             QueueMessage_cMessageR_cSystemP_int(&msg, lift, 0);
-            msg.vtable = D_004DAED0;
+            msg.vtable = cElevatorNotice_vtable;
             cMessage_dtor(&msg, 0);
         }
     }

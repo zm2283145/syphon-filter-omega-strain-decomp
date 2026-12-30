@@ -23,8 +23,8 @@ typedef struct GobjVec {
  * cBaseObjList_dtor). Lookups walk an object's scope chain through `parent` and
  * accept it only when the chain reaches the requested scope. Every scope is
  * also kept in the global list returned by GetPurgeList.
- * nGobjManager_InitIDs creates the root scope g_GobjRootScope (4500 slots) and the world
- * scope g_GobjWorldScope (2500 slots, parent = root).
+ * nGobjManager_InitIDs creates the root scope nGobjManager_mGobjAndNodeList (4500 slots) and the world
+ * scope nGobjManager_mGobjList (2500 slots, parent = root).
  */
 typedef struct GobjScope {
     struct GobjScope* parent;   /* 0x00 */

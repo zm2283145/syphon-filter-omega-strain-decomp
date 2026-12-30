@@ -4,11 +4,11 @@ extern void cInsertList_cParticleBase_cStartNode_dtor();
 extern void cInsertList_cParticleBase_dtor();
 extern void cParticleListItem_cParticleBase_dtor();
 
-void *D_004DFAB8[4] __attribute__((aligned(8))) = { 0, 0, &cInsertList_cParticleBase_cStartNode_dtor, 0 };
+void *cInsertList_cParticleBase_cStartNode_vtable[4] __attribute__((aligned(8))) = { 0, 0, &cInsertList_cParticleBase_cStartNode_dtor, 0 };
 
 void *D_004DFAC8[4] __attribute__((aligned(8))) = { 0, 0, &cInsertList_cParticleBase_dtor, 0 };
 
-void *D_004DFAD8[6] __attribute__((aligned(8))) = {
+void *cParticleListItem_cParticleBase_vtable[6] __attribute__((aligned(8))) = {
     0, 0, &cParticleListItem_cParticleBase_dtor, 0,
     0, 0,
 };

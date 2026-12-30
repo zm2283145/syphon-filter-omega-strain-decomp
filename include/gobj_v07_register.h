@@ -4,7 +4,7 @@
 /*
  * Virtual method 7 shared by pathed GOBJ classes: notify the attached
  * object at +0x64 (its int slot 22 with 1), run cGOBJ_NetDeactivate on self,
- * then register self with cTargetManager_RemoveGobj(g_TargetVisMgr, self).
+ * then register self with cTargetManager_RemoveGobj(gTargetManager, self).
  * C++ only (#pragma cplusplus on before including).
  */
 class VSlotsInt23 {
@@ -26,7 +26,7 @@ struct GobjV07 {
 };
 
 extern "C" {
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 void cGOBJ_NetDeactivate(GobjV07* self);
 void cTargetManager_RemoveGobj(void* list, GobjV07* self);
 }
@@ -38,7 +38,7 @@ void cTargetManager_RemoveGobj(void* list, GobjV07* self);
         if (a)                                                                \
             a->slot22(1);                                                     \
         cGOBJ_NetDeactivate(self);                                                  \
-        cTargetManager_RemoveGobj(g_TargetVisMgr, self);                                      \
+        cTargetManager_RemoveGobj(gTargetManager, self);                                      \
     }
 
 #endif /* GOBJ_V07_REGISTER_H */

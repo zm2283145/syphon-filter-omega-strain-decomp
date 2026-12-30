@@ -92,7 +92,7 @@ extern "C" int std_vector_imp_tRecord_reserve(Vec_471C20* v0, unsigned int n0)
     unsigned int n = n0;
     if (v0->cap < n) {
         if (n > 0x22E8BA) {
-            Libc_Fprintf(D_00489738->stream, "vector::reserve length error\n");
+            Libc_Fprintf(_impure_ptr->stream, "vector::reserve length error\n");
             Libc_Abort();
         }
         {

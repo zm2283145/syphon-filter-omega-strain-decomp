@@ -7,7 +7,7 @@ extern void* cMemMan_Allocate(int, int, char*, int);
 extern void cMessage_ctor_cMessageR(M2D0*, M2D0*);
 extern void cVector_ctor_cVectorR(void*, void*);
 extern void cEulerAngle_T_1_2_ctor_cEulerAngleTR(void*, void*);
-extern char D_004DE240[];
+extern char nMSGGAME_cNetGeneratorCreateMsg_vtable[];
 }
 extern "C" M2D0* cNetGeneratorCreateMsg_Clone(M2D0* src) {
     M2D0* m;
@@ -17,7 +17,7 @@ extern "C" M2D0* cNetGeneratorCreateMsg_Clone(M2D0* src) {
     }
     if (m) {
         cMessage_ctor_cMessageR(m, src);
-        m->vt = D_004DE240;
+        m->vt = nMSGGAME_cNetGeneratorCreateMsg_vtable;
         cVector_ctor_cVectorR(m->f30, src->f30);
         cEulerAngle_T_1_2_ctor_cEulerAngleTR(m->f40, src->f40);
         m->f50 = src->f50;

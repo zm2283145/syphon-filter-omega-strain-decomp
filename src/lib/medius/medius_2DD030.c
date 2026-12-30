@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002DD030 */
-extern int D_0048C4B0;
+extern int gP2P;
 extern int rt_p2p_set_send_aggregation(int, int, int);
 extern int DmeToRtMsgConnectionIndex(unsigned int);
 extern int rt_msg_client_set_send_aggregation_time(int, int);
@@ -15,7 +15,7 @@ int NetISetSendAggregationInterval(unsigned int a, int b, int c)
 {
     int r;
     if (a == 0xFFFF || a == 0) {
-        if (rt_p2p_set_send_aggregation(D_0048C4B0, b, c)) return 0x25;
+        if (rt_p2p_set_send_aggregation(gP2P, b, c)) return 0x25;
     } else {
         r = NetMapMsgClientError(rt_msg_client_set_send_aggregation_time(DmeToRtMsgConnectionIndex(a), b), 0x18);
         if (r) return r;
@@ -48,7 +48,7 @@ int NetIGetBandwidthInfo(float *out)
 /* merge_units: end func_002DD0F0 */
 
 /* merge_units: begin func_002DD178 */
-unsigned int D_0048C458[1] = { 0x0 };
+unsigned int DmeInitialized[1] = { 0x0 };
 extern int NetGetConnInfo(unsigned int, char **);
 int NetIGetMyClientIndex(int *out, unsigned int idx)
 {
@@ -56,7 +56,7 @@ int NetIGetMyClientIndex(int *out, unsigned int idx)
     int r;
     if (out == 0) return 0x17;
     *out = 0x100;
-    if ((*(int*)D_0048C458) == 0) return 0x11;
+    if ((*(int*)DmeInitialized) == 0) return 0x11;
     if (idx >= 4) return 0x17;
     r = NetGetConnInfo(idx, &p);
     if (r) return r;
@@ -74,7 +74,7 @@ int NetIGetPeerToPeerHostClientIndex(int a, int *out)
     if (a != 0) return 0x17;
     if (out == 0) return 0x17;
     *out = 0x100;
-    if (rt_p2p_get_host_index(D_0048C4B0, &v) != 0) return 0x25;
+    if (rt_p2p_get_host_index(gP2P, &v) != 0) return 0x25;
     if (v == -2) return 1;
     *out = v;
     return 0;

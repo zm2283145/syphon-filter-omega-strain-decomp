@@ -39,7 +39,7 @@ static inline const unsigned int& SCR_Min(const unsigned int& a, const unsigned 
             sz = self->u.l.length;                                            \
         }                                                                     \
         if (sz < pos) {                                                       \
-            Libc_Fprintf(D_00489738->stream, msgSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, msgSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         rem = sz - pos;                                                       \

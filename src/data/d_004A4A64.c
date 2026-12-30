@@ -4,4 +4,4 @@ int D_004A4A64[1] = { 0 };
 
 int D_004A4A68[2] = { 0, 0 };
 
-int D_004A4A70[2] = { 0, 0 };
+int nMSGGAME_cGeneratorMessageBase_name[2] = { 0, 0 };

@@ -44,7 +44,7 @@ struct PlyCtlLevelObj {
     PlyCtlLevelData* data;
 };
 
-extern "C" unsigned char g_IsMultiplayer;
+extern "C" unsigned char cDME_m_bIsMultiplayer;
 
 static inline bool PlyCtlLevel_Has(PlyCtlLevelData* d)
 {
@@ -56,7 +56,7 @@ static inline bool PlyCtlLevel_Has(PlyCtlLevelData* d)
     {                                                                         \
         PlyCtlLevelData* d = self->data;                                      \
         int r;                                                                \
-        if (g_IsMultiplayer) {                                                     \
+        if (cDME_m_bIsMultiplayer) {                                                     \
             if (PlyCtlLevel_Has(d))                                           \
                 r = ((d->flags & 0x7F000000) >> 24) - 1;                      \
             else                                                              \

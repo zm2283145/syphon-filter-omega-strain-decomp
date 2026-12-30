@@ -22,9 +22,9 @@ typedef struct ObjLabelObjective {
     int id;
 } ObjLabelObjective;
 
-extern unsigned char g_IsMultiplayer;
-extern char D_0051F0B0[];
-extern char D_004DE4F0[];
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char nMSGGAME_cNetObjectiveMsg_m_Name[];
+extern char nMSGGAME_cNetObjectiveMsg_vtable[];
 extern void* nGlobalization_GetString_charP(char* key);
 extern int cObjective_CopyStr(ObjLabelObjective* self, void* text);
 extern void cMessage_ctor_cMessageNameR(ObjLabelMsg* msg, void* name);
@@ -39,18 +39,18 @@ extern char* strncpy(char* dst, const char* src, unsigned int n);
         ObjLabelMsg* m;                                                       \
         *(int*)((char*)self + (labelOffset)) =                                \
             cObjective_CopyStr(self, nGlobalization_GetString_charP(key));                         \
-        if (g_IsMultiplayer && !quiet) {                                           \
+        if (cDME_m_bIsMultiplayer && !quiet) {                                           \
             int id = self->id;                                                \
             m = &msg;                                                         \
-            cMessage_ctor_cMessageNameR(m, D_0051F0B0);                                   \
-            m->vtable = D_004DE4F0;                                           \
+            cMessage_ctor_cMessageNameR(m, nMSGGAME_cNetObjectiveMsg_m_Name);                                   \
+            m->vtable = nMSGGAME_cNetObjectiveMsg_vtable;                                           \
             m->objectiveId = id;                                              \
             m->kind = (msgKind);                                              \
             if (key)                                                          \
                 strncpy(m->key, key, 16);                                     \
             m->flags = 0x40;                                                  \
             cNetObj_SendMessage_int_cMessageR_int_int(self->id, &msg, -1, -1);                           \
-            msg.vtable = D_004DE4F0;                                          \
+            msg.vtable = nMSGGAME_cNetObjectiveMsg_vtable;                                          \
             cMessage_dtor(&msg, 0);                                           \
         }                                                                     \
     }

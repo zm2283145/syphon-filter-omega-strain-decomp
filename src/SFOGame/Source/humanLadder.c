@@ -103,7 +103,7 @@ struct Ctrl {
 };
 struct Msg;
 extern "C" {
-extern char D_004E00E0[], D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_InteractParams_vtable[], nMSGLIB_cCharActionMsg_vtable[];
 void cCharActionMsg_ctor_cCharActionMsgR(Msg* d, const Msg* s);
 void cInteractParams_ctor_cInteractParamsR(void* d, const void* s);
 void* cMessage_dtor(void* msg, short flags);
@@ -119,7 +119,7 @@ struct Msg {
     char sub[0x30];        /* 0x30 */
     Msg(signed char action, int obj, Pl* pl);
     Msg(const Msg& o);
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg() { vt = D_004E0840; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Msg() { vt = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 };
 struct Lad {
     char pad0[0x14];
@@ -137,7 +137,7 @@ struct Lad {
     int obj;               /* 0x3514 */
     signed char side;      /* 0x3518 */
 };
-extern float D_004A03C0; extern float D_004A0410; extern float D_004A0418;
+extern float D_004A03C0; extern float cHumanCollisionRoutine_kFeetToLadderAnchorDist; extern float D_004A0418;
 extern "C" {
 }
 struct Msg;
@@ -179,8 +179,8 @@ static inline bool Ctrl_Test(Ctrl* c) { return c && c->v54(); }
 static inline bool Flag25(Lad* a) { return (a->flags >> 25) & 1; }
 static inline bool Flag26(Lad* a) { return (a->flags >> 26) & 1; }
 static inline float AnimCur(Lad* a) { char* an = a->anim; return cSkaParams_GetSliderValue(an + 0x10, 0x15); }
-inline Msg::Msg(signed char action, int obj, Pl* pl) { Msg* s = this; cCharActionMsg_ctor_int_eParamType(s, action, 0xE); cInteractParams_ctor_int_cQuatVecR_cGOBJP(s->sub, obj, pl, 0); s->vt = D_004E00E0; }
-inline Msg::Msg(const Msg& o) { Msg* s = this; cCharActionMsg_ctor_cCharActionMsgR(s, &o); cInteractParams_ctor_cInteractParamsR(s->sub, o.sub); s->vt = D_004E00E0; }
+inline Msg::Msg(signed char action, int obj, Pl* pl) { Msg* s = this; cCharActionMsg_ctor_int_eParamType(s, action, 0xE); cInteractParams_ctor_int_cQuatVecR_cGOBJP(s->sub, obj, pl, 0); s->vt = nMSGLIB_cCharActionMsg_InteractParams_vtable; }
+inline Msg::Msg(const Msg& o) { Msg* s = this; cCharActionMsg_ctor_cCharActionMsgR(s, &o); cInteractParams_ctor_cInteractParamsR(s->sub, o.sub); s->vt = nMSGLIB_cCharActionMsg_InteractParams_vtable; }
 static inline void Send(const Msg& m, Lad* t) { QueueMessage_cMessageR_cSystemP_int((void*)&m, t, 1); }
 static inline unsigned char Open(Rung* r, int s) { return r->block[s]; }
 static inline V WithZ(const V& p, float z) { V t; QPW(&t, &p); return t.SetZ(z); }
@@ -195,7 +195,7 @@ void cHuman_DismountFromLadder(Lad* a)
             Rung* r = a->rung;
             float y = pos->z;
             float bot = r->f990;
-            float top = r->f998 + D_004A0410;
+            float top = r->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
             float k = D_004A0418;
             float tol = D_004A03C0 * k;
             if (fab(y - top) <= tol) atTop = 1;
@@ -209,7 +209,7 @@ void cHuman_DismountFromLadder(Lad* a)
                 int action = 0x1E;
                 V target;
                 if (exitTop) {
-                    float z = a->rung->f998 + D_004A0410;
+                    float z = a->rung->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
                     if ((a->flags >> 25) & 1)
                         z -= 1.0f;
                     target = WithZ(*cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(a->root)), z);
@@ -299,7 +299,7 @@ typedef struct Msg_L { MSG_HDR; int act; unsigned char type; char pad29[7]; int 
 typedef struct Ev2_L { MSG_HDR; int f24; unsigned char f28; char pad29[3]; } Ev2_L;
 
 extern "C" {
-extern char D_004E0840[]; extern char g_ActorActionMsgClass[];
+extern char nMSGLIB_cCharActionMsg_vtable[]; extern char nMSGLIB_cCharActionMsg_mName[];
 extern char D_004C3470[]; extern char D_004C3490[]; extern char D_004C34B0[]; extern char D_004C34D0[];
 extern char D_004C34F0[]; extern char D_004C3510[]; extern char D_004C3530[]; extern char D_004C3550[];
 extern char D_004C3570[]; extern char D_004C3590[];
@@ -568,12 +568,12 @@ static inline void BlkC_L(Act_L* actor)
 static inline void Send24_L(Act_L* actor) {
     Ev2_L m;
     Ev2_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-    p->vtable = D_004E0840;
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+    p->vtable = nMSGLIB_cCharActionMsg_vtable;
     p->f24 = 0x24;
     p->f28 = 0;
     QueueMessage_cMessageR_cSystemP_int(p, actor, 1);
-    m.vtable = D_004E0840;
+    m.vtable = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(p, 0);
 }
 static inline bool Busy_L(Act_L* a) { bool b; unsigned char s = a->GetState(); b = true; if (s != 3 && s != 2) b = false; return b; }
@@ -871,12 +871,12 @@ static inline void BlkC_L_gThrottle_474050(Act_L_gThrottle_474050* actor)
 static inline void Send24_L_gThrottle_474050(Act_L_gThrottle_474050* actor) {
     Ev2_L m;
     Ev2_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-    p->vtable = D_004E0840;
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+    p->vtable = nMSGLIB_cCharActionMsg_vtable;
     p->f24 = 0x24;
     p->f28 = 0;
     QueueMessage_cMessageR_cSystemP_int(p, actor, 1);
-    m.vtable = D_004E0840;
+    m.vtable = nMSGLIB_cCharActionMsg_vtable;
     cMessage_dtor(p, 0);
 }
 
@@ -1103,7 +1103,7 @@ extern "C" void cHuman_LadderMotion_NextFrame(Act_L_gThrottle_474050* actor, flo
     if (actor->s3310 && Valid_L(actor->s3310)) {
         float y = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(actor->r3298))[2];
         Rung_L_gThrottle_474050* r = actor->s3310;
-        float bot = r->f998 + D_004A0410;
+        float bot = r->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
         float top = r->f990;
         float dd = D_004A0418;
         float lim = 1.5f * dd;
@@ -1407,7 +1407,7 @@ extern "C" void cHuman_LadderSetOneRungOff(Ladder* l, int top)
         root = l->root;
         pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(root));
         if (top) {
-            float y = l->rung->f998 + D_004A0410;
+            float y = l->rung->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
             V_00475C00& r = p1.Set(*pos).SetZ(y - 1.0f); t1 = r;
             cSkaAnimAnchor_TreeNode_SetTransformPosition_WorldSpace(root, &t1);
             l->flags |= 0x02000000;
@@ -1493,7 +1493,7 @@ void cHuman_InterpolateLadderAnchorPositionTowardNearestRung_And_TriggerGettingO
     p = tp.Set(l0).Pt();
     if (l->rung && Rung_Valid(l->rung)) {
         float v = 0.0f;
-        float lo = l->rung->f998 + D_004A0410;
+        float lo = l->rung->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
         float hi = l->rung->f990;
         float y = p.z;
         asm { max.s v, y, lo; min.s v, v, hi }
@@ -1551,7 +1551,7 @@ float Libc_Floorf(float x);
 float Libc_Ceilf(float x);
 }
 /* the accessor inlines (and the inner pos assignment) give retail's float register colouring */
-static inline float Rung_Lo(Rung_00475EE0* r) { return r->f998 + D_004A0410; }
+static inline float Rung_Lo(Rung_00475EE0* r) { return r->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist; }
 static inline float Rung_Hi(Rung_00475EE0* r) { return r->f990; }
 static inline float Pitch() { return D_004A0418; }
 static inline bool Rung_Valid_00475EE0(Rung_00475EE0* r) { return r->f990 > -3.4028235e38f && r->f998 < 3.4028235e38f; }
@@ -1757,13 +1757,13 @@ int cHuman_TriggerGetOffLadderRequest(void* actor, float* dir)
     }
     if (action != -1) {
         NavDirMsg_h5 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_ActorActionMsgClass);
-        msg.vtable = D_004E0840;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cCharActionMsg_mName);
+        msg.vtable = nMSGLIB_cCharActionMsg_vtable;
         msg.action = action;
         msg.b20 = 1;
         msg.b28 = 0;
         QueueMessage_cMessageR_cSystemP_int(&msg, actor, 1);
-        msg.vtable = D_004E0840;
+        msg.vtable = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&msg, 0);
         return 1;
     }
@@ -1794,7 +1794,7 @@ namespace mu_NetMsgThrottle_4765B0 { extern "C" void cActivateBodyTossMsg_v04();
 extern "C" int cActivateBodyTossMsg_v05(void);
 extern "C" void cNetMsg_Pack();
 extern void * const D_004E1AE0[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* cActivateBodyTossMsg_dtor(Vtable2Object* self, short deleteFlag)
@@ -1802,7 +1802,7 @@ extern "C" Vtable2Object* cActivateBodyTossMsg_dtor(Vtable2Object* self, short d
     if (self) {
         self->vtable = ((char*)D_004E1AE0);
         if (self) {
-            self->vtable = D_004DCF10;
+            self->vtable = cNetMsg_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -1886,9 +1886,9 @@ Msg476740 m;
     m.vtable = (void*)D_004E1AE0;
     m.b24 = on;
     QueueMessage_cMessageR_cSystemP_int(&m, target, 0);
-    m.vtable = D_004DCF10;
+    m.vtable = cNetMsg_vtable;
     cMessage_dtor(&m, 0);
-    t.vtable = D_004DCF10;
+    t.vtable = cNetMsg_vtable;
     cMessage_dtor(&t, 0);
     return 0;
 }
@@ -1945,9 +1945,9 @@ int Script_ActivateBodyToss(ScriptArgs1* args) { extern int cGOBJ_SOBJ_convert(i
     sent.vtable = ((char*)D_004E1AE0);
     sent.enable = 1;
     QueueMessage_cMessageR_cSystemP_int(&sent, (void*)target, 0);
-    sent.vtable = D_004DCF10;
+    sent.vtable = cNetMsg_vtable;
     cMessage_dtor(&sent, 0);
-    unused.vtable = D_004DCF10;
+    unused.vtable = cNetMsg_vtable;
     cMessage_dtor(&unused, 0);
     return 0;
 }
@@ -1965,10 +1965,10 @@ int QueueMessage_cMessageR_cSystemP_int(char **, int, int);
 void* cMessage_dtor(void*, short);
                            
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-extern char D_004DCF10 []; /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+extern char cNetMsg_vtable []; /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1978,10 +1978,10 @@ extern char D_004E1AE0;
 
 
 #if 0 /* merge_units */
-extern signed char *D_005061D0;
+extern signed char *cNetMsg_sBuffPtr;
 #endif /* merge_units */
-extern char D_005061D0 []; /* merge_units */
-#define D_005061D0 (*(signed char **)&D_005061D0) /* merge_units */
+extern char cNetMsg_sBuffPtr []; /* merge_units */
+#define cNetMsg_sBuffPtr (*(signed char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1998,19 +1998,19 @@ void cActivateBodyTossMsg_NetReceive(int arg0) {
 
     cMessage_ctor_cMessageNameR(sl.f20, &D_00588038);
     sl.f20[0] = &D_004E1AE0;
-    temp_v1 = *D_005061D0;
-    D_005061D0 += 1;
+    temp_v1 = *cNetMsg_sBuffPtr;
+    cNetMsg_sBuffPtr += 1;
     sl.f44[0] = temp_v1 != 0;
     if (arg0 != 0) {
         sl.f40[0] = 1;
         QueueMessage_cMessageR_cSystemP_int(sl.f20, arg0, 1);
     }
-    sl.f20[0] = &D_004DCF10;
+    sl.f20[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f20, 0);
 }
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004E1AE0 /* merge_units */
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 #undef D_00588038 /* merge_units */
 static inline void merge_flush_cActivateBodyTossMsg_NetReceive(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2019,9 +2019,9 @@ static inline void merge_flush_cActivateBodyTossMsg_NetReceive(void) {} /* merge
 /* merge_units: begin func_00476970 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern unsigned char* D_005061D0; /* write cursor of a byte stream */
+extern unsigned char* cNetMsg_sBuffPtr; /* write cursor of a byte stream */
 #endif /* merge_units */
-#define D_005061D0 (*(unsigned char **)&D_005061D0) /* merge_units */
+#define cNetMsg_sBuffPtr (*(unsigned char **)&cNetMsg_sBuffPtr) /* merge_units */
 
 
 
@@ -2031,10 +2031,10 @@ void cActivateBodyTossMsg_v04(BodyTossMsg* self) {
     unsigned char value;
 
     value = self->unk24;
-    *D_005061D0 = value;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = value;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
-#undef D_005061D0 /* merge_units */
+#undef cNetMsg_sBuffPtr /* merge_units */
 static inline void merge_flush_func_00476970(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00476970 */

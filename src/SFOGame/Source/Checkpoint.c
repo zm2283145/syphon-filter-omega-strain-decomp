@@ -143,7 +143,7 @@ static inline void merge_flush_func_0022DBB0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "message_clone.h"
 
-extern "C" char D_004DB890[];
+extern "C" char cRespawnMsg_vtable[];
 
 struct Msg_0022DBE0 : ClonedMessageBase {
     int a24;
@@ -167,7 +167,7 @@ extern "C" Msg_0022DBE0* cRespawnMsg_Clone(Msg_0022DBE0* self)
         p->w18 = self->w18;
         p->w1C = self->w1C;
         p->b20 = self->b20;
-        p->vtable = D_004DB890;
+        p->vtable = cRespawnMsg_vtable;
         p->a24 = self->a24;
     }
     p->w0C = self->w0C;
@@ -188,13 +188,13 @@ static inline void merge_flush_func_0022DBE0(void) {} /* merge_units */
 
 /* Script type keys: each class has a key cell and a type id cell. */
 extern int D_004F79A0; /* cAddCheckpointMsg key */
-extern int D_004F79A8; /* cAddCheckpointMsg type id */
+extern int cAddCheckpointMsg_SOBJClassId; /* cAddCheckpointMsg type id */
 extern int D_004F79B0; /* cNotifyCheckpointMsg key */
-extern int D_004F79B8; /* cNotifyCheckpointMsg type id */
+extern int cNotifyCheckpointMsg_SOBJClassId; /* cNotifyCheckpointMsg type id */
 extern int D_004F79C0; /* cRespawnMsg key */
-extern int D_004F79C8; /* cRespawnMsg type id */
+extern int cRespawnMsg_SOBJClassId; /* cRespawnMsg type id */
 extern int D_004F79D0; /* cCheckpoint key */
-extern int D_004F79D8; /* cCheckpoint type id */
+extern int cCheckpoint_SOBJClassId; /* cCheckpoint type id */
 #if 0 /* merge_units */
 extern int Global_SetPlayersCheckpoint(int player, int checkpoint);
 #endif /* merge_units */
@@ -208,7 +208,7 @@ extern int* cAddCheckpointMsg_SOBJ_getClassId(void);
 /* cCheckpoint derives from cGObj. */
 void cCheckpoint_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F79D8, *parent);
+    cScriptBase_declareParent(cCheckpoint_SOBJClassId, *parent);
 }
 
 /* Returns a pointer to the cCheckpoint script class id. */
@@ -223,13 +223,13 @@ int cCheckpoint_getSOBJClassId(void) {
 
 /* Forwards a script message to the script interpreter as an event. */
 int cCheckpoint_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /* cRespawnMsg derives from the message base type. */
 void cRespawnMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F79C8, *parent);
+    cScriptBase_declareParent(cRespawnMsg_SOBJClassId, *parent);
 }
 
 /* Returns a pointer to the cRespawnMsg script class id. */
@@ -245,7 +245,7 @@ int cRespawnMsg_getSOBJClassId(void) {
 /* Declares cNotifyCheckpointMsg's script parent class. */
 void cNotifyCheckpointMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F79B8, *parent);
+    cScriptBase_declareParent(cNotifyCheckpointMsg_SOBJClassId, *parent);
 }
 
 /* Returns a pointer to the cNotifyCheckpointMsg script class id. */
@@ -261,7 +261,7 @@ int cNotifyCheckpointMsg_getSOBJClassId(void) {
 /* Declares cAddCheckpointMsg's script parent class. */
 void cAddCheckpointMsg_SOBJ_init(void) {
     int* parent = cMessage_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004F79A8, *parent);
+    cScriptBase_declareParent(cAddCheckpointMsg_SOBJClassId, *parent);
 }
 
 /* Returns a pointer to the cAddCheckpointMsg script class id. */
@@ -310,9 +310,9 @@ void* cMessage_dtor(void*, short);
 int strlen(const char*);
 int cNetObj_GetPlayer(int);
 extern char D_004A6698[];
-extern char D_004DB8D0[];
+extern char cAddCheckpointMsg_vtable[];
 extern char D_004F7930;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 /* Script command: sends an add checkpoint message with a copy of the name to every player. */
@@ -326,11 +326,11 @@ void Global_SetPlayersCheckpoint(int arg1, int arg2) {
         p = cNetObj_GetPlayer(i);
         if (p != 0) {
             cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
-            sl.f50[0] = D_004DB8D0;
+            sl.f50[0] = cAddCheckpointMsg_vtable;
             sl.f74 = arg1;
             sl.f78[0] = 0;
             QueueMessage_cMessageR_cSystemP_int(sl.f50, p, 0);
-            sl.f50[0] = D_004DB8D0;
+            sl.f50[0] = cAddCheckpointMsg_vtable;
             cMessage_dtor(sl.f50, 0);
         }
     }
@@ -345,22 +345,22 @@ void Global_SetPlayersCheckpoint(int arg1, int arg2) {
         p = cNetObj_GetPlayer(i);
         if (p != 0) {
             len = strlen((const char*)arg2) + 1;
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             buf = (int)cMemMan_Allocate(0, len, D_004A6698, 0x1E6);
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;
             Libc_Strcpy(buf, arg2);
             cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
-            sl.f50[0] = D_004DB8D0;
+            sl.f50[0] = cAddCheckpointMsg_vtable;
             sl.f74 = arg1;
             sl.f78[0] = buf;
             QueueMessage_cMessageR_cSystemP_int(sl.f50, p, 0);
-            sl.f50[0] = D_004DB8D0;
+            sl.f50[0] = cAddCheckpointMsg_vtable;
             cMessage_dtor(sl.f50, 0);
         }
     }
@@ -413,9 +413,9 @@ void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
     cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
     sl.f74 = arg1;
     sl.f78[0] = 0;
-    sl.f50[0] = D_004DB8D0;
+    sl.f50[0] = cAddCheckpointMsg_vtable;
     QueueMessage_cMessageR_cSystemP_int(sl.f50, F_(arg0, 0x30, int), 0);
-    sl.f50[0] = D_004DB8D0;
+    sl.f50[0] = cAddCheckpointMsg_vtable;
     cMessage_dtor(sl.f50, 0);
 #else
     struct { char * f50[9]; int f74; int f78[2]; } sl;
@@ -423,12 +423,12 @@ void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
     int temp_s0_2;
 
     temp_s0 = strlen((const char*)arg2) + 1;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0_2 = (int)cMemMan_Allocate(0, temp_s0, D_004A6698, 0x1D6);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -436,9 +436,9 @@ void Global_SetCheckpoint(char * arg0, int arg1, int arg2) {
     cMessage_ctor_cMessageNameR(sl.f50, &D_004F7930);
     sl.f74 = arg1;
     sl.f78[0] = temp_s0_2;
-    sl.f50[0] = D_004DB8D0;
+    sl.f50[0] = cAddCheckpointMsg_vtable;
     QueueMessage_cMessageR_cSystemP_int(sl.f50, F_(arg0, 0x30, int), 0);
-    sl.f50[0] = D_004DB8D0;
+    sl.f50[0] = cAddCheckpointMsg_vtable;
     cMessage_dtor(sl.f50, 0);
 #endif
 }
@@ -482,11 +482,11 @@ static inline void merge_flush_func_0022E1A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg { void* vtable; char pad[0x18]; int flags; char pad2[4]; int value; char pad3[8]; } Msg;
 
-extern char D_004F7940[];
+extern char cRespawnMsg_mName[];
 #if 0 /* merge_units */
-extern char D_004DB890[];
+extern char cRespawnMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB890 ((char*)&D_004DB890) /* merge_units */
+#define cRespawnMsg_vtable ((char*)&cRespawnMsg_vtable) /* merge_units */
 
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg* m, void* type);
@@ -510,16 +510,16 @@ extern void* cMessage_dtor(void* m, short flags);
 void Global_ReSpawn(S* s)
 {
     Msg msg;
-    cMessage_ctor_cMessageNameR(&msg, D_004F7940);
+    cMessage_ctor_cMessageNameR(&msg, cRespawnMsg_mName);
     msg.value = 0;
-    msg.vtable = D_004DB890;
+    msg.vtable = cRespawnMsg_vtable;
     msg.flags = 0x40;
     QueueMessage_cMessageR_cSystemP_int(&msg, s->target, 0);
-    msg.vtable = D_004DB890;
+    msg.vtable = cRespawnMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DB890 /* merge_units */
+#undef cRespawnMsg_vtable /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -532,7 +532,7 @@ static inline void merge_flush_func_0022E1D0(void) {} /* merge_units */
 #include "net_register_type.h"
 
 typedef struct Proto_0022E240 { int a; } Proto_0022E240;
-extern int D_004F7958;
+extern int cRespawnMsg_m_uiMsgID;
 #pragma push
 #pragma cplusplus on
 struct Arg22E320;
@@ -548,7 +548,7 @@ extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320*
 /* Registers the cRespawnMsg net message fields and its receive callback. */
 NETREG_BEGIN(cRespawnMsg_InitNet, Proto_0022E240)
 NETREG_FIELD(a, 4, 1)
-NETREG_END(&D_004F7958, cRespawnMsg_RespawnMsgCallback)
+NETREG_END(&cRespawnMsg_m_uiMsgID, cRespawnMsg_RespawnMsgCallback)
 #undef cRespawnMsg_RespawnMsgCallback /* merge_units */
 static inline void merge_flush_func_0022E240(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -565,7 +565,7 @@ static inline void merge_flush_func_0022E240(void) {} /* merge_units */
 #define PACK_BODY(e, b) 
 
 /* Serializes a cRespawnMsg message into the network buffer. */
-DEFINE_MESSAGE_PACK(cRespawnMsg_Pack, 12, D_004F7958, PACK_BODY)
+DEFINE_MESSAGE_PACK(cRespawnMsg_Pack, 12, cRespawnMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_0022E2C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022E2C0 */
@@ -593,7 +593,7 @@ extern void* cMessage_dtor(void* e, short f);
 #endif /* merge_units */
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((char * *)(a0), (a1))) /* merge_units */
 
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 #if 0 /* merge_units */
 extern void std_tree_pair_int_value_compare_find_intR(Node22E320** out, void* map, int* key);
 #endif /* merge_units */
@@ -608,11 +608,11 @@ void cAssocArray_int_netSystemField_Iterator_ctor(void*, void*); /* merge_units 
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004DB890[];
+extern char cRespawnMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB890 ((char*)&D_004DB890) /* merge_units */
+#define cRespawnMsg_vtable ((char*)&cRespawnMsg_vtable) /* merge_units */
 
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq22E320(Node22E320* a, Node22E320* b) { return a == b; }
@@ -622,7 +622,7 @@ static inline int Eq22E320(Node22E320* a, Node22E320* b) { return a == b; }
 /* Network receive handler: rebuilds the respawn message and queues it to the target net object. */
 extern "C" int cRespawnMsg_RespawnMsgCallback(int a0, int a1, int a2, Arg22E320* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt22E320 e;
         int k[1];
 Node22E320* end[1];
@@ -630,16 +630,16 @@ Node22E320* it[1];
 int tmp[1];
         Node22E320* n;
         Arg22E320* a = arg;
-        cMessage_ctor_cMessageNameR(&e, D_004F7940);
-        e.vt = D_004DB890;
+        cMessage_ctor_cMessageNameR(&e, cRespawnMsg_mName);
+        e.vt = cRespawnMsg_vtable;
         e.f24 = a->id2;
         k[0] = a->id;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq22E320(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DB890;
+        e.vt = cRespawnMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0xC;
@@ -651,7 +651,7 @@ int tmp[1];
 #undef cMessage_dtor /* merge_units */
 #undef std_tree_pair_int_value_compare_find_intR /* merge_units */
 #undef cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
-#undef D_004DB890 /* merge_units */
+#undef cRespawnMsg_vtable /* merge_units */
 static inline void merge_flush_func_0022E320(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022E320 */
@@ -661,7 +661,7 @@ static inline void merge_flush_func_0022E320(void) {} /* merge_units */
 extern int NetRegisterMessageStart(void* reg);
 extern int cMessage_RegisterFields(void* desc);
 extern int NetRegisterMessage(void* type, int version, void* factory);
-extern int D_004F7950;
+extern int cNotifyCheckpointMsg_m_uiMsgID;
 #pragma push
 #pragma cplusplus on
 struct Arg0022E4F0;
@@ -679,7 +679,7 @@ unsigned char cNotifyCheckpointMsg_InitNet(void* reg)
     long long file;
     unsigned char ok = 0;
     if (NetRegisterMessageStart(reg) == 0 && cMessage_RegisterFields(&file) != 0 &&
-        NetRegisterMessage(&D_004F7950, 2, cNotifyCheckpointMsg_NotifyCheckpointMsgCallback) == 0)
+        NetRegisterMessage(&cNotifyCheckpointMsg_m_uiMsgID, 2, cNotifyCheckpointMsg_NotifyCheckpointMsgCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -696,7 +696,7 @@ static inline void merge_flush_func_0022E420(void) {} /* merge_units */
 #pragma pop
 
 /* Serializes a cNotifyCheckpointMsg message into the network buffer. */
-DEFINE_MESSAGE_PACK(cNotifyCheckpointMsg_Pack, 8, D_004F7950, PACK_BODY)
+DEFINE_MESSAGE_PACK(cNotifyCheckpointMsg_Pack, 8, cNotifyCheckpointMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_0022E490(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022E490 */
@@ -733,8 +733,8 @@ extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0022E4F0** out, voi
 #endif /* merge_units */
 #define cAssocArray_int_netSystemField_Iterator_ctor(a0, a1) (cAssocArray_int_netSystemField_Iterator_ctor((void *)(a0), (a1))) /* merge_units */
 
-extern char D_004DB8B0[];
-extern char g_NotifyCheckpointMsgClass[];
+extern char cNotifyCheckpointMsg_vtable[];
+extern char cNotifyCheckpointMsg_mName[];
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq0022E4F0(Node0022E4F0* a, Node0022E4F0* b) { return a == b; }
@@ -745,22 +745,22 @@ static inline int Eq0022E4F0(Node0022E4F0* a, Node0022E4F0* b) { return a == b; 
 extern "C" int cNotifyCheckpointMsg_NotifyCheckpointMsgCallback(int a0, int a1, int a2, Arg0022E4F0* arg) {
     Arg0022E4F0* a = arg;
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0022E4F0 e;
         int k[1];
         Node0022E4F0* end[1];
         Node0022E4F0* it[1];
         int tmp[1];
         Node0022E4F0* n;
-        cMessage_ctor_cMessageNameR(&e, g_NotifyCheckpointMsgClass);
-        e.vt = D_004DB8B0;
+        cMessage_ctor_cMessageNameR(&e, cNotifyCheckpointMsg_mName);
+        e.vt = cNotifyCheckpointMsg_vtable;
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0022E4F0(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DB8B0;
+        e.vt = cNotifyCheckpointMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x8;
@@ -789,7 +789,7 @@ extern int NetMessageField(void* d, void* field, int size, int count);
 #endif /* merge_units */
 #define NetMessageField(a0, a1, a2, a3) (NetMessageField((a0), (a1), (a2), (a3))) /* merge_units */
 
-extern int D_004F7948;
+extern int cAddCheckpointMsg_m_uiMsgID;
 #pragma push
 #pragma cplusplus on
 struct Arg0022E710;
@@ -809,7 +809,7 @@ unsigned char cAddCheckpointMsg_InitNet(void* reg)
     if (NetRegisterMessageStart(reg) == 0 && cMessage_RegisterFields(&L.file) != 0 &&
         NetMessageField(&L.file, &L.p.a, 4, 1) == 0 &&
         NetMessageField(&L.file, L.p.name, 0x40, 0x40) == 0 &&
-        NetRegisterMessage(&D_004F7948, 2, cAddCheckpointMsg_AddCheckpointCallback) == 0)
+        NetRegisterMessage(&cAddCheckpointMsg_m_uiMsgID, 2, cAddCheckpointMsg_AddCheckpointCallback) == 0)
         ok = 1;
     return ok;
 }
@@ -835,7 +835,7 @@ char *strncpy(void *, const void *, int);
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(MP_P(e, 0x24), 0xC); strncpy(b + 0xC, REGION_KSEL(REGION_SEL(MP_P(e, 0x28), (char*)(e) + 0x28), (char*)(e) + 0x28), 0x40);
 
 /* Serializes a cAddCheckpointMsg message into the network buffer. */
-DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, D_004F7948, PACK_BODY)
+DEFINE_MESSAGE_PACK(cAddCheckpointMsg_Pack, 76, cAddCheckpointMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_0022E680(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022E680 */
@@ -895,7 +895,7 @@ static inline int Eq0022E710(Node0022E710* a, Node0022E710* b) { return a == b; 
 extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, Arg0022E710* arg) {
     NetRecvGuard g;
     Arg0022E710* a; a = arg;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0022E710 e;
         int k[1];
         Node0022E710* end[1];
@@ -905,12 +905,12 @@ extern "C" int cAddCheckpointMsg_AddCheckpointCallback(int a0, int a1, int a2, A
         
         cAddCheckpointMsg_ctor(&e, a);
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0022E710(n, end[0]) ^ 1) QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-        e.vt = D_004DB8D0;
+        e.vt = cAddCheckpointMsg_vtable;
         cMessage_dtor(&e, 0);
     }
     return 0x4C;
@@ -954,10 +954,10 @@ extern void EnableIntc(int);
 static inline void* AllocL_f4(int size, char* file, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, size, file, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -967,7 +967,7 @@ CkMsg_f4* cAddCheckpointMsg_ctor(CkMsg_f4* self, CkSrc_f4* src)
     int id[1];
     int n;
     cMessage_ctor_cMessageNameR(self, D_004F7930);
-    self->vt = D_004DB8D0;
+    self->vt = cAddCheckpointMsg_vtable;
     id[0] = src->id;
     self->node = nGobjManager_LookupGOBJ_cObjectIdR(id);
 #if REGION_KOR
@@ -1192,7 +1192,7 @@ typedef struct cCheckpoint {
     int unk70;
 } cCheckpoint;
 
-extern char D_004F7980[];
+extern char cCheckpoint_mSubclassId[];
 #if 0 /* merge_units */
 extern void* const D_004DB8F0[68]; /* cCheckpoint vtable */
 #endif /* merge_units */
@@ -1205,7 +1205,7 @@ extern void cGOBJ_ctor(cCheckpoint* self, int* handle, int flags, const char* na
 /* cCheckpoint constructor. */
 cCheckpoint* cCheckpoint_ctor(cCheckpoint* self) {
     int handle = -1;
-    cGOBJ_ctor(self, &handle, 0, D_004F7980);
+    cGOBJ_ctor(self, &handle, 0, cCheckpoint_mSubclassId);
     self->vtable = (void*)D_004DB8F0;
     self->unk60 = 100;
     self->unk64 = 100;
@@ -1257,15 +1257,15 @@ static inline void merge_flush_func_0022ED00(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DB8B0[];
+extern "C" char cNotifyCheckpointMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB8B0 ((char*)&D_004DB8B0) /* merge_units */
+#define cNotifyCheckpointMsg_vtable ((char*)&cNotifyCheckpointMsg_vtable) /* merge_units */
 
 
 struct Msg_0022ED30 : ClonedMessageBase {
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004DB8B0;
+#define CLONE_BODY(p, s) p->vtable = cNotifyCheckpointMsg_vtable;
 
 extern "C" {
 char D_004A67D8[] = "Checkpoint.hh";
@@ -1273,7 +1273,7 @@ char D_004A67D8[] = "Checkpoint.hh";
 /* Clones a cNotifyCheckpointMsg message. */
 DEFINE_MESSAGE_CLONE(cNotifyCheckpointMsg_Clone, Msg_0022ED30, 36, D_004A67D8, 73, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DB8B0 /* merge_units */
+#undef cNotifyCheckpointMsg_vtable /* merge_units */
 static inline void merge_flush_func_0022ED30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022ED30 */
@@ -1283,9 +1283,9 @@ static inline void merge_flush_func_0022ED30(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DB8D0[];
+extern "C" char cAddCheckpointMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB8D0 ((char*)&D_004DB8D0) /* merge_units */
+#define cAddCheckpointMsg_vtable ((char*)&cAddCheckpointMsg_vtable) /* merge_units */
 
 
 #if REGION_PAL
@@ -1309,7 +1309,7 @@ struct Msg_0022EE30 : ClonedMessageBase {
 #endif
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DB8D0; p->a24 = s->a24; p->a28 = s->a28;
+#define CLONE_BODY(p, s) p->vtable = cAddCheckpointMsg_vtable; p->a24 = s->a24; p->a28 = s->a28;
 
 extern "C" {
 char D_004A67E8[] = "Checkpoint.hh";
@@ -1317,7 +1317,7 @@ char D_004A67E8[] = "Checkpoint.hh";
 /* Clones a cAddCheckpointMsg message. */
 DEFINE_MESSAGE_CLONE(cAddCheckpointMsg_Clone, Msg_0022EE30, REGION_KSEL(REGION_SEL(44, 0x68), 0x68), D_004A67E8, 35, CLONE_BODY)
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DB8D0 /* merge_units */
+#undef cAddCheckpointMsg_vtable /* merge_units */
 static inline void merge_flush_func_0022EE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022EE30 */

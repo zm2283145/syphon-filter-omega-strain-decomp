@@ -96,7 +96,7 @@ static inline void merge_flush_func_00170C10(void) {}
 typedef struct Container { int unk0; int unk4; int unk8; } Container;
 typedef struct Obj170 { char pad[0x28]; Container list; } Obj170;
 
-extern Container g_HotboxList;
+extern Container cHotboxMan_mHotboxList;
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int* out, Container* self, int* value, int** where);
 
 /* Calls std_list_deleter_voidPtr_erase_listdeleter_listdeleter for the global container and for the object's container at +0x28. */
@@ -108,9 +108,9 @@ void cHotboxMan_ClearLists(Obj170* self)
     int* where;
     int value;
     int result;
-    where = &g_HotboxList.unk4;
-    value = g_HotboxList.unk8;
-    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&result, &g_HotboxList, &value, &where);
+    where = &cHotboxMan_mHotboxList.unk4;
+    value = cHotboxMan_mHotboxList.unk8;
+    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&result, &cHotboxMan_mHotboxList, &value, &where);
     where2 = &self->list.unk4;
     value2 = self->list.unk8;
     std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&result2, &self->list, &value2, &where2);

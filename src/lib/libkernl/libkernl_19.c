@@ -5,12 +5,12 @@
  */
 
 /* merge_units: begin libkernl_116300 */
-unsigned int D_004868B8[2] = { 0x0, 0x0 };
+unsigned int _SyscallEntry[2] = { 0x0, 0x0 };
 extern void Copy_void_2(void* dst, void* src, int n);
 int GetSystemCallEntry(int i)
 {
     int v;
-    Copy_void_2(&v, (*(char**)D_004868B8) + i * 4, 4);
+    Copy_void_2(&v, (*(char**)_SyscallEntry) + i * 4, 4);
     return v;
 }
 /* merge_units: end libkernl_116300 */
@@ -19,9 +19,9 @@ int GetSystemCallEntry(int i)
 typedef struct Pair6338 { int a; int b; } Pair6338;
 extern void * const D_004868C0[];
 #if 0 /* merge_units */
-extern unsigned int D_004868B8;
+extern unsigned int _SyscallEntry;
 #endif /* merge_units */
-#define D_004868B8 (*(unsigned int*)&D_004868B8) /* merge_units */
+#define _SyscallEntry (*(unsigned int*)&_SyscallEntry) /* merge_units */
 
 extern void setup_void_2(int, int);
 extern unsigned int FindAddress(unsigned int, unsigned int, void *);
@@ -46,8 +46,8 @@ void InitSystemCallTableAddress(void)
             pb = b - 0x168;
         }
     }
-    D_004868B8 = pa;
+    _SyscallEntry = pa;
 }
 void * const D_004868C0[4] = { (void*)0x83, (void*)kFindAddress, (void*)0x5A, (void*)kCopy_void_2 };
-#undef D_004868B8 /* merge_units */
+#undef _SyscallEntry /* merge_units */
 /* merge_units: end libkernl_116338 */

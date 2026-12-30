@@ -98,7 +98,7 @@ void cNPCInfoObject_SetOwnerState(int self, int key, int v)
     int h;
     NpcInfoMsg m;
     NpcInfoRec* r;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         cNPCInfoObject_Setup(self);
         if (NpcAuth_IsLocal()) {
             r = cNPCInfoObject_Find(key, &h);
@@ -129,7 +129,7 @@ void cNPCInfoObject_SetOwner_cObjectIdR_int(int self, int key, int v)
     int h;
     NpcInfoMsg m;
     NpcInfoRec* r;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         cNPCInfoObject_Setup(self);
         if (NpcAuth_IsLocal()) {
             r = cNPCInfoObject_Find(key, &h);
@@ -167,14 +167,14 @@ extern unsigned char D_005827D0;
 extern unsigned char D_005827D8;
 extern unsigned char D_005827E0;
 extern unsigned char D_005827E8;
-extern void* D_00582A78;
-extern void* D_00582A80;
-extern void* D_00582A88;
-extern void* D_00582A90;
-extern void* D_00582A98;
-extern int D_005721A8;
-extern unsigned char g_IsMultiplayer;
-extern int D_00494178;
+extern void* cNPCInfoObject_DMEInstanceID1;
+extern void* cNPCInfoObject_DMEInstanceID2;
+extern void* cNPCInfoObject_DMEInstanceID3;
+extern void* cNPCInfoObject_DMEInstanceID4;
+extern void* cNPCInfoObject_DMEInstanceID5;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cDME_m_nClientIndex;
 
 extern unsigned int cDME_GetTime(int clock);
 extern int NetRequestObjectPrivateOwnership(void* key);
@@ -195,11 +195,11 @@ static inline void service_slot(unsigned int* deadline, unsigned char* pending,
 
 static inline int current_peer(void)
 {
-    int session = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, session);
-        return D_00494178;
+    int session = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -207,11 +207,11 @@ static inline int current_peer(void)
 /* Service five pending NPC requests on their independent polling intervals. */
 void cNPCInfoObject_CheckForScheduledRequest(int unused)
 {
-    service_slot(&D_00582B60, &D_005827C8, &D_00582A78, 120);
-    service_slot(&D_00582B68, &D_005827D0, &D_00582A80, 150);
-    service_slot(&D_00582B70, &D_005827D8, &D_00582A88, 180);
-    service_slot(&D_00582B78, &D_005827E0, &D_00582A90, 210);
-    service_slot(&D_00582B80, &D_005827E8, &D_00582A98, 240);
+    service_slot(&D_00582B60, &D_005827C8, &cNPCInfoObject_DMEInstanceID1, 120);
+    service_slot(&D_00582B68, &D_005827D0, &cNPCInfoObject_DMEInstanceID2, 150);
+    service_slot(&D_00582B70, &D_005827D8, &cNPCInfoObject_DMEInstanceID3, 180);
+    service_slot(&D_00582B78, &D_005827E0, &cNPCInfoObject_DMEInstanceID4, 210);
+    service_slot(&D_00582B80, &D_005827E8, &cNPCInfoObject_DMEInstanceID5, 240);
 }
 
 /* Queue a remote-peer request by key, or process a local/missing entry directly. */
@@ -220,15 +220,15 @@ void cNPCInfoObject_GetPrivateCopy(int unused, int key)
     NetSessionEntry* entry;
     NetGetObject(&entry, (void*)key);
     if (entry && entry->id != current_peer()) {
-        if ((void*)key == D_00582A78)
+        if ((void*)key == cNPCInfoObject_DMEInstanceID1)
             D_005827C8 = 1;
-        else if ((void*)key == D_00582A80)
+        else if ((void*)key == cNPCInfoObject_DMEInstanceID2)
             D_005827D0 = 1;
-        else if ((void*)key == D_00582A88)
+        else if ((void*)key == cNPCInfoObject_DMEInstanceID3)
             D_005827D8 = 1;
-        else if ((void*)key == D_00582A90)
+        else if ((void*)key == cNPCInfoObject_DMEInstanceID4)
             D_005827E0 = 1;
-        else if ((void*)key == D_00582A98)
+        else if ((void*)key == cNPCInfoObject_DMEInstanceID5)
             D_005827E8 = 1;
     } else {
         cNPCInfoObject_NPCInfoUpdateCallback(current_peer(), (void*)key, -2);
@@ -252,7 +252,7 @@ Iter * std_list_tNPCInfoPtr_push_back(); /* merge_units */
 
                       
 extern char D_004BFCA0;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_00582AF0;
 
@@ -260,12 +260,12 @@ void cNPCInfoObject_AddPendingAdd(int d0, char * arg1) {
     char * sp3C;
     char * temp_s0;
 
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     temp_s0 = cMemMan_Allocate(0, 0x14, &D_004BFCA0, 0x30B);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;

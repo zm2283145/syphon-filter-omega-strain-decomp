@@ -31,9 +31,9 @@ typedef struct ElevE6 {
 } ElevE6;
 
 
-extern "C" char g_Game[];
-extern "C" char D_004DADF0[];
-extern "C" char g_TargetVisMgr[];
+extern "C" char gGameSystem[];
+extern "C" char nMSGGAME_cStopSoundMsg_vtable[];
+extern "C" char gTargetManager[];
 extern "C" void cStopSoundMsg_ctor_cSndFxR_cGOBJP(ElevE6Msg* msg, void* key, ElevE6* self);
 extern "C" void QueueMessage_cMessageR_cSystemP_int(ElevE6Msg*, void*, int);
 extern "C" void* cFileMan_dtor(void*, short);
@@ -46,8 +46,8 @@ extern "C" void cElevatorGOBJ_Deactivate(ElevE6* self, void* arg)
 {
     ElevE6Msg msg;
     cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, self->key, self);
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 1);
-    msg.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 1);
+    msg.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.b, -1);
     cFileMan_dtor(msg.a, -1);
     cMessage_dtor(&msg, 0);
@@ -55,7 +55,7 @@ extern "C" void cElevatorGOBJ_Deactivate(ElevE6* self, void* arg)
         self->child->Fn(arg);
     }
     cGOBJ_Deactivate(self, arg);
-    cTargetManager_RemoveGobj(g_TargetVisMgr, self);
+    cTargetManager_RemoveGobj(gTargetManager, self);
 }
 static inline void merge_flush_func_00215310(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -194,9 +194,9 @@ typedef struct cElevatorGOBJ_00215530 {
     int* floorLocks;
 } cElevatorGOBJ_00215530;
 
-extern unsigned char g_IsMultiplayer;
-extern char D_004F54C8[];
-extern void* const D_004DAEF0[]; /* floor message vtable */
+extern unsigned char cDME_m_bIsMultiplayer;
+extern char cNetLockElevatorMsg_mName[];
+extern void* const cNetLockElevatorMsg_vtable[]; /* floor message vtable */
 extern void cMessage_ctor_cMessageNameR(FloorMsg* msg, void* name);
 extern void cNetObj_SendMessage_int_cMessageR_int_int(int target, FloorMsg* msg, int a, int b);
 #if 0 /* merge_units */
@@ -205,19 +205,19 @@ extern void* cMessage_dtor(void* msg, short flags);
 #define cMessage_dtor(a0, a1) ((void)cMessage_dtor((ElevE6Msg *)(a0), (a1))) /* merge_units */
 
 
-/* Unlocks a floor and, when g_IsMultiplayer is set and not silent, broadcasts the change. */
+/* Unlocks a floor and, when cDME_m_bIsMultiplayer is set and not silent, broadcasts the change. */
 void cElevatorGOBJ_UnlockFloor(cElevatorGOBJ_00215530* self, int floor, int silent) {
     FloorMsg msg;
     if (floor >= 0 && floor < self->floorCount) {
         self->floorLocks[floor] = 0;
-        if (g_IsMultiplayer && !silent) {
-            cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
+        if (cDME_m_bIsMultiplayer && !silent) {
+            cMessage_ctor_cMessageNameR(&msg, cNetLockElevatorMsg_mName);
             msg.floor = floor;
-            msg.vtable = ((char*)D_004DAEF0);
+            msg.vtable = ((char*)cNetLockElevatorMsg_vtable);
             msg.locked = 0;
             msg.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->handle, &msg, -1, -1);
-            msg.vtable = ((char*)D_004DAEF0);
+            msg.vtable = ((char*)cNetLockElevatorMsg_vtable);
             cMessage_dtor(&msg, 0);
         }
     }
@@ -264,15 +264,15 @@ void cElevatorGOBJ_LockFloor(cElevatorGOBJ_002155F0* self, int floor, int silent
 {
     if (floor >= 0 && floor < self->floorCount) {
         self->floorLocked[floor] = 1;
-        if (g_IsMultiplayer && !silent) {
+        if (cDME_m_bIsMultiplayer && !silent) {
             ElevatorMsg msg;
-            cMessage_ctor_cMessageNameR(&msg, D_004F54C8);
+            cMessage_ctor_cMessageNameR(&msg, cNetLockElevatorMsg_mName);
             msg.floor = floor;
-            msg.vtable = ((char*)D_004DAEF0);
+            msg.vtable = ((char*)cNetLockElevatorMsg_vtable);
             msg.locked = 1;
             msg.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->transport, &msg, -1, -1);
-            msg.vtable = ((char*)D_004DAEF0);
+            msg.vtable = ((char*)cNetLockElevatorMsg_vtable);
             cMessage_dtor(&msg, 0);
         }
     }
@@ -459,7 +459,7 @@ extern "C" Lift_215700* cElevatorGOBJ_ctor(Lift_215700* self, int a, Reader_2157
     self->f790 = 0;
     D_004F54A0 = 0;
     self->f68 = 3;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         cElevatorGOBJ_CreateElevatorInfo(self);
     } else {
         State_215700* p;

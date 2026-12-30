@@ -5,7 +5,7 @@
  * Clone (virtual slot 1) of cMessage-derived network messages:
  * "new T(*this)" under the allocator guard, with the copy constructors of
  * cMessage (vtable D_004DFD80, header words 4..1C and byte 20), the
- * middle class (vtable D_004DCF10) and the message itself inlined.
+ * middle class (vtable cNetMsg_vtable) and the message itself inlined.
  *   DEFINE_NET_MSG_CLONE(name, size, fileSym, line, vtableSym, copy)
  * Use DEFINE_NET_MSG_CLONE_DECLARED_VTABLE with an already declared typed vtable.
  * copy is a statement list using NMC_B(off) / NMC_W(off) to copy payload.
@@ -22,7 +22,7 @@ struct NetMsgHeader {
 
 extern "C" {
 extern char D_004DFD80[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 }
 
 #define NMC_B(off) (*(char*)((char*)p + (off)) = *(char*)((char*)self + (off)))
@@ -49,7 +49,7 @@ extern char D_004DCF10[];
             p->w18 = self->w18;                                               \
             p->w1C = self->w1C;                                               \
             p->b20 = self->b20;                                               \
-            p->vtable = D_004DCF10;                                           \
+            p->vtable = cNetMsg_vtable;                                           \
             p->vtable = (void*)vtableSym;                                     \
             copy;                                                             \
         }                                                                     \

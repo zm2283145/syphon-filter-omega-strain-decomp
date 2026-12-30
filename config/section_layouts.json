@@ -20,12 +20,12 @@
       "@588"
     ],
     "merge_data/d_004D9CF0": [
-      "D_004D9CF0"
+      "cPlayer_vtable"
     ]
   },
   "SFOGame/Source/human_9": {
     "merge_data/d_0048A208": [
-      "D_0048A208",
+      "MaxRecoil",
       "dat_0048A210"
     ],
     "merge_data/d_0049E8C0": [
@@ -70,7 +70,7 @@
       "D_004A93C0"
     ],
     "merge_data/d_004DCF50": [
-      "D_004DCF50"
+      "cNetUpdateTankMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiChatWindow": {
@@ -109,10 +109,10 @@
   },
   "lib/medius/medius_7": {
     "merge_data/d_0048C49C": [
-      "D_0048C49C"
+      "gMesgLayerSendBufferSize"
     ],
     "merge_data/d_0048C4B0": [
-      "D_0048C4B0"
+      "gP2P"
     ]
   },
   "lib/medius/medius_19": {
@@ -133,7 +133,7 @@
   },
   "lib/medius/medius_24": {
     "merge_data/d_00497D98": [
-      "D_00497D98"
+      "VersionServerCallbackFunctionPtr"
     ],
     "merge_data/d_00497E30": [
       "dat_00497E30"
@@ -179,7 +179,7 @@
       "@35"
     ],
     "merge_data/d_004DFE40": [
-      "D_004DFE40"
+      "SubScript_vtable"
     ]
   },
   "Libs/SFOLib/Source/USBKeybd": {
@@ -188,8 +188,8 @@
       "D_00493840"
     ],
     "merge_data/d_004E0060": [
-      "D_004E0060",
-      "D_004E0080"
+      "cCellAnimTexture_vtable",
+      "cAnimTexture_vtable"
     ]
   },
   "Libs/SFOLib/Source/scriptManager_10": {
@@ -215,7 +215,7 @@
       "@552"
     ],
     "merge_data/d_004938D0": [
-      "D_004938D0"
+      "cScriptInterpreter_enabled"
     ],
     "merge_data/d_004BD868": [
       "D_004BD868",
@@ -288,12 +288,12 @@
       "@35"
     ],
     "merge_data/d_004E06C0": [
-      "D_004E06C0"
+      "cGobjController_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiArrayWidget_3": {
     "merge_data/d_004BF6D0": [
-      "D_004BF6D0"
+      "kRowColumnColor"
     ],
     "merge_data/d_004BF768": [
       "@5"
@@ -332,7 +332,7 @@
       "@669"
     ],
     "merge_data/d_004E15E0": [
-      "D_004E15E0"
+      "cDazzleLight_vtable"
     ],
     "merge_data/d_004E1620": [
       "D_004E1620"
@@ -393,7 +393,7 @@
   },
   "lib/libkernl/libkernl_23": {
     "merge_data/d_00486248": [
-      "D_00486248"
+      "_fs_iob_semid"
     ],
     "merge_data/d_00498B00": [
       "section:7:.rodata"
@@ -409,7 +409,7 @@
   },
   "lib/libc/libc_3": {
     "merge_data/d_00489440": [
-      "D_00489440"
+      "p_environ"
     ],
     "merge_data/d_00499E20": [
       "section:9:.rodata"
@@ -417,7 +417,7 @@
   },
   "lib/medius/medius_84": {
     "merge_data/d_00497DA8": [
-      "D_00497DA8"
+      "GetLocationsCallbackFunctionPtr"
     ],
     "merge_data/d_004C2C98": [
       "section:8:.rodata"
@@ -425,7 +425,7 @@
   },
   "lib/medius/medius_114": {
     "merge_data/d_00497DC8": [
-      "D_00497DC8"
+      "MediusGetTotalGamesCallbackFunctionPtr"
     ],
     "merge_data/d_004C32E0": [
       "section:8:.rodata"
@@ -536,7 +536,7 @@
       "D_004DBA00"
     ],
     "merge_data/d_004DBA20": [
-      "D_004DBA20"
+      "cGameGobjController_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiDecorator": {
@@ -549,8 +549,8 @@
       "@176"
     ],
     "merge_data/d_004E0960": [
-      "D_004E0960",
-      "D_004E09B0"
+      "GuiDecorator_vtable",
+      "GuiAbstractInterface_vtable"
     ]
   },
   "SFOGame/Source/GuiCharacterDisplay": {
@@ -562,10 +562,10 @@
       "@27"
     ],
     "merge_data/d_004DE670": [
-      "D_004DE670"
+      "GuiCharacterDisplay_vtable"
     ],
     "merge_data/d_004DE6F0": [
-      "D_004DE6F0"
+      "cEnableSuperJumpMsg_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiButtonWidget": {
@@ -696,7 +696,7 @@
       "@29"
     ],
     "merge_data/d_004DED50": [
-      "D_004DED50"
+      "GuiRanks_vtable"
     ]
   },
   "SFOGame/Source/GuiOmegaStrain": {
@@ -711,7 +711,7 @@
       "@29"
     ],
     "merge_data/d_004DEDE0": [
-      "D_004DEDE0"
+      "GuiOmegaStrain_vtable"
     ]
   },
   "Libs/SFOLib/Source/message": {
@@ -727,13 +727,13 @@
   },
   "Libs/SFOLib/Source/interface_gobj": {
     "merge_data/d_00493980": [
-      "D_00493980"
+      "cMAP_GOBJ_mScale"
     ],
     "merge_data/d_004BDFC8": [
       "@503"
     ],
     "merge_data/d_004E05A0": [
-      "D_004E05A0"
+      "cIE_GOBJ_vtable"
     ]
   },
   "Libs/SFOLib/Source/DisableMsg": {
@@ -758,10 +758,10 @@
       "@134"
     ],
     "merge_data/d_004E0F40": [
-      "D_004E0F40"
+      "GuiScrollBarWidget_vtable"
     ],
     "merge_data/d_004E0FC0": [
-      "D_004E0FC0"
+      "GuiBitmapWidget_vtable"
     ]
   },
   "SFOGame/Source/gameOptions": {
@@ -797,7 +797,7 @@
   },
   "lib/libkernl/libkernl_10": {
     "merge_data/d_0048623C": [
-      "D_0048623C"
+      "_fs_init"
     ],
     "merge_data/d_00486250": [
       "dat_00486250"
@@ -805,7 +805,7 @@
   },
   "lib/medius/medius_111": {
     "merge_data/d_00497D60": [
-      "D_00497D60"
+      "ChatFwdMessageCallbackFunctionPtr"
     ],
     "merge_data/d_004C2C28": [
       "months_init"
@@ -840,8 +840,8 @@
   },
   "Libs/SFOLib/Source/HeadSet": {
     "merge_data/d_00497550": [
-      "D_00497550",
-      "D_00497558"
+      "cHeadSet_m_ConnectionIndex",
+      "cHeadSet_m_CurrentChannel"
     ],
     "merge_data/d_004BFD20": [
       "@276"
@@ -888,7 +888,7 @@
   },
   "Libs/SFOLib/Source/interface": {
     "merge_data/d_00493948": [
-      "D_00493948"
+      "lDisplayInterface"
     ],
     "merge_data/d_004BDE08": [
       "D_004BDE08"
@@ -940,11 +940,11 @@
       "@756"
     ],
     "merge_data/d_004DC930": [
-      "D_004DC930",
-      "D_004DC950"
+      "cHudTargetsObserver_vtable",
+      "cHudRadar_vtable"
     ],
     "merge_data/d_004DC970": [
-      "D_004DC970"
+      "cFireObj_vtable"
     ]
   },
   "SFOGame/Source/gameSound_msg": {
@@ -958,7 +958,7 @@
       "D_004A4120"
     ],
     "merge_data/d_004DAE50": [
-      "D_004DAE50"
+      "cAtmosphericEffectMsg_vtable"
     ]
   },
   "SFOGame/Source/game_5": {
@@ -996,10 +996,10 @@
       "@27"
     ],
     "merge_data/d_004DDDE0": [
-      "D_004DDDE0"
+      "GuiZeusShell_vtable"
     ],
     "merge_data/d_004DDE60": [
-      "D_004DDE60"
+      "GuiQuickChat_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiSliderWidget": {
@@ -1159,10 +1159,10 @@
       "@77"
     ],
     "merge_data/d_004E0090": [
-      "D_004E0090"
+      "cScrollAnimTexture_vtable"
     ],
     "merge_data/d_004E00A8": [
-      "D_004E00A8"
+      "cAnimTexMan_vtable"
     ]
   },
   "SFOGame/Source/game_9": {
@@ -1173,7 +1173,7 @@
       "D_0049AF00"
     ],
     "merge_data/d_004D9140": [
-      "D_004D9140"
+      "cCollisionModelList_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiTextEditWidget_3": {
@@ -1204,7 +1204,7 @@
       "D_004B86D0"
     ],
     "merge_data/d_004DE710": [
-      "D_004DE710"
+      "GuiSlideShow_vtable"
     ]
   },
   "Libs/SFOLib/Source/gobj": {
@@ -1215,7 +1215,7 @@
       "D_004DFF50"
     ],
     "merge_data/d_004E0EE0": [
-      "D_004E0EE0"
+      "cNetSetGobjMsg_vtable"
     ]
   },
   "SFOGame/Source/NetQuickChatMsg": {
@@ -1231,10 +1231,10 @@
       "@2385"
     ],
     "merge_data/d_004DCBF0": [
-      "D_004DCBF0"
+      "nMSGGAME_cAIWeaponFiredMsg_vtable"
     ],
     "merge_data/d_004DCD70": [
-      "D_004DCD70"
+      "nMSGGAME_cAIGOBJMsg_vtable"
     ]
   },
   "SFOGame/Source/humanAnimData_5": {
@@ -1352,7 +1352,7 @@
       "@137"
     ],
     "merge_data/d_004DAE90": [
-      "D_004DAE90"
+      "cPathedNotice_vtable"
     ]
   },
   "Libs/SFOLib/Source/GenInfoObject": {
@@ -1396,7 +1396,7 @@
   },
   "lib/medius/medius_2": {
     "merge_data/d_0048C440": [
-      "D_0048C440"
+      "gbMyClientIsJoined"
     ],
     "merge_data/d_004AD880": [
       "section:8:.rodata"
@@ -1431,10 +1431,10 @@
       "@108"
     ],
     "merge_data/d_004E0860": [
-      "D_004E0860"
+      "nMSGLIB_cDisableMsg_vtable"
     ],
     "merge_data/d_004E0880": [
-      "D_004E0880"
+      "nMSGLIB_cEnableMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiScoresEquip_2": {
@@ -1457,7 +1457,7 @@
   },
   "SFOGame/Source/game": {
     "merge_data/d_00494178": [
-      "D_00494178"
+      "cDME_m_nClientIndex"
     ],
     "merge_data/d_0049A890": [
       "@319"
@@ -1475,7 +1475,7 @@
       "@277"
     ],
     "merge_data/d_004DAA10": [
-      "D_004DAA10"
+      "cGameParticle_vtable"
     ]
   },
   "SFOGame/Source/humanAnimData": {
@@ -1553,13 +1553,13 @@
       "@472"
     ],
     "merge_data/d_004DFBB0": [
-      "D_004DFBB0"
+      "cSkaSwitch_vtable"
     ],
     "merge_data/d_004DFC10": [
-      "D_004DFC10"
+      "cSkaRotatableAnim_vtable"
     ],
     "merge_data/d_004DFC50": [
-      "D_004DFC50"
+      "cSkaNode_vtable"
     ]
   },
   "SFOGame/Source/GuiQuickChat": {
@@ -1610,7 +1610,7 @@
       "D_004DC5B0"
     ],
     "merge_data/d_004DC6C0": [
-      "D_004DC6C0"
+      "cGrenade_vtable"
     ]
   },
   "SFOGame/Source/GuiRatings": {
@@ -1638,7 +1638,7 @@
       "@37"
     ],
     "merge_data/d_004DECC0": [
-      "D_004DECC0"
+      "GuiRatings_vtable"
     ]
   },
   "SFOGame/Source/GuiEndGameObjectives": {
@@ -1704,7 +1704,7 @@
       "@653"
     ],
     "merge_data/d_004DEE70": [
-      "D_004DEE70"
+      "GuiMissionStatistics_vtable"
     ],
     "merge_data/d_004DEEE0": [
       "D_004DEEE0"
@@ -1909,7 +1909,7 @@
       "@1022"
     ],
     "merge_data/d_004DD580": [
-      "D_004DD580"
+      "GuiGameOptions_vtable"
     ]
   },
   "SFOGame/Source/GuiAgentModify": {
@@ -1993,7 +1993,7 @@
       "D_004AAF70"
     ],
     "merge_data/d_004DD6B0": [
-      "D_004DD6B0"
+      "GuiOnlineOfflineSelect_vtable"
     ]
   },
   "SFOGame/Source/GuiSaveAgentWidget": {
@@ -2006,7 +2006,7 @@
   },
   "SFOGame/Source/npc": {
     "merge_data/d_00489DD0": [
-      "D_00489DD0"
+      "cNPC_animPureSpeed"
     ],
     "merge_data/d_0049B330": [
       "D_0049B330"
@@ -2021,7 +2021,7 @@
       "@609"
     ],
     "merge_data/d_004D92E0": [
-      "D_004D92E0"
+      "nMSGGAME_cAIModeChangeMsg_vtable"
     ]
   },
   "SFOGame/Source/npc_2": {
@@ -2029,15 +2029,15 @@
       "@306"
     ],
     "merge_data/d_004D9340": [
-      "D_004D9340"
+      "nMSGGAME_cAIMessage_vtable"
     ]
   },
   "SFOGame/Source/npc_3": {
     "merge_data/d_004D9380": [
-      "D_004D9380"
+      "cNPC_vtable"
     ],
     "merge_data/d_004DE110": [
-      "D_004DE110"
+      "cNetCopyMsg_vtable"
     ]
   },
   "SFOGame/Source/path": {
@@ -2045,10 +2045,10 @@
       "D_0049C150"
     ],
     "merge_data/d_004D96C0": [
-      "D_004D96C0"
+      "cPathSystem_vtable"
     ],
     "merge_data/d_004D9760": [
-      "D_004D9760"
+      "nMSGGAME_cPathMessage_vtable"
     ]
   },
   "SFOGame/Source/human_3": {
@@ -2064,7 +2064,7 @@
       "@2444"
     ],
     "merge_data/d_004DCEF0": [
-      "D_004DCEF0"
+      "cNetBackpackMsg_vtable"
     ]
   },
   "SFOGame/Source/human_14": {
@@ -2073,7 +2073,7 @@
     ],
     "merge_data/d_004DA800": [
       "D_004DA800",
-      "D_004DA810",
+      "cSkaAnimAnchor_cDeltaPosModificationFunction_vtable",
       "D_004DA820"
     ],
     "merge_data/d_004DA830": [
@@ -2086,7 +2086,7 @@
       "dat_0048A1C0"
     ],
     "merge_data/d_004DA7D0": [
-      "D_004DA7D0"
+      "cSplinedMotion_Angle_vtable"
     ]
   },
   "SFOGame/Source/GameGOBJ_3": {
@@ -2095,7 +2095,7 @@
       "@250"
     ],
     "merge_data/d_004DAEF0": [
-      "D_004DAEF0"
+      "cNetLockElevatorMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiGameScreen": {
@@ -2179,11 +2179,11 @@
       "@1158"
     ],
     "merge_data/d_004DAE70": [
-      "D_004DAE70"
+      "cMaxActiveNpcCountMsg_vtable"
     ],
     "merge_data/d_004DC7D0": [
-      "D_004DC7D0",
-      "D_004DC7F0"
+      "nMSGGAME_cRestoreBodyMsg_vtable",
+      "nMSGGAME_cSwitchBodiesMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiObjectives": {
@@ -2221,7 +2221,7 @@
       "@97"
     ],
     "merge_data/d_004DD9D0": [
-      "D_004DD9D0"
+      "GuiMessageBox_vtable"
     ]
   },
   "SFOGame/Source/GuiAccountLogin": {
@@ -2261,7 +2261,7 @@
       "@28"
     ],
     "merge_data/d_004DD0A0": [
-      "D_004DD0A0"
+      "GuiTitleScreen_vtable"
     ]
   },
   "SFOGame/Source/Generator": {
@@ -2269,7 +2269,7 @@
       "D_004A4650"
     ],
     "merge_data/d_004A4A78": [
-      "D_004A4A78"
+      "nMSGGAME_cGeneratorDataMessage_name"
     ],
     "merge_data/d_004A4C68": [
       "@4865"
@@ -2281,7 +2281,7 @@
       "D_004A4CB8"
     ],
     "merge_data/d_004DB5E0": [
-      "D_004DB5E0"
+      "nMSGGAME_cGeneratorDataMessage_vtable"
     ],
     "merge_data/d_004DB680": [
       "D_004DB680"
@@ -2298,7 +2298,7 @@
       "D_004C0420"
     ],
     "merge_data/d_004E11A0": [
-      "D_004E11A0"
+      "GuiWeaponDisplay_vtable"
     ]
   },
   "SFOGame/Source/gameSound": {
@@ -2327,7 +2327,7 @@
       "D_004DAC50"
     ],
     "merge_data/d_004DACB0": [
-      "D_004DACB0"
+      "cGameSound_vtable"
     ]
   },
   "SFOGame/Source/GuiStartMenu": {
@@ -2358,7 +2358,7 @@
       "@27"
     ],
     "merge_data/d_004DDAF0": [
-      "D_004DDAF0"
+      "GuiOnlineOptions_vtable"
     ]
   },
   "SFOGame/Source/inventory": {
@@ -2562,7 +2562,7 @@
       "@133"
     ],
     "merge_data/d_004E0A40": [
-      "D_004E0A40"
+      "GuiTextEditWidget_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiTextListWidget": {
@@ -2591,13 +2591,13 @@
       "@7"
     ],
     "merge_data/d_004E1040": [
-      "D_004E1040"
+      "GuiMLTextWidget_vtable"
     ],
     "merge_data/d_004C0140": [
       "D_004C0140"
     ],
     "merge_data/d_004E10C0": [
-      "D_004E10C0"
+      "GuiSliderWidget_vtable"
     ]
   },
   "SFOGame/Source/GuiMissionStatistics_2": {
@@ -2618,10 +2618,10 @@
       "dat_0048BBC0"
     ],
     "merge_data/d_0048BBD8": [
-      "D_0048BBD8"
+      "kShowGames"
     ],
     "merge_data/d_0048BBE0": [
-      "D_0048BBE0"
+      "kShowPlayers"
     ],
     "merge_data/d_004AB5C8": [
       "D_004AB5C8"
@@ -2636,7 +2636,7 @@
       "@72"
     ],
     "merge_data/d_004DDA50": [
-      "D_004DDA50"
+      "GuiNetJoinMission_vtable"
     ]
   },
   "Libs/SFOLib/Source/specfx": {
@@ -2647,7 +2647,7 @@
       "D_004E0760"
     ],
     "merge_data/d_004E0780": [
-      "D_004E0780"
+      "cSfxScheduler_vtable"
     ]
   },
   "Libs/SFOLib/Source/guiInterfaceDecorator": {
@@ -2655,7 +2655,7 @@
       "@500"
     ],
     "merge_data/d_004E09F0": [
-      "D_004E09F0"
+      "GuiInterfaceDecorator_vtable"
     ]
   },
   "Libs/SFOLib/Source/scriptBase": {
@@ -2686,7 +2686,7 @@
       "dat_004A7C78"
     ],
     "merge_data/d_004DC350": [
-      "D_004DC350"
+      "cBackpack_vtable"
     ]
   },
   "SFOGame/Source/GuiAgentLoad": {
@@ -2798,7 +2798,7 @@
       "D_004B99B8"
     ],
     "merge_data/d_004DE810": [
-      "D_004DE810"
+      "cNetAddObjectiveMsg_vtable"
     ]
   },
   "SFOGame/Source/GuiAgentInfo": {
@@ -2886,7 +2886,7 @@
   },
   "SFOGame/Source/GuiCommandCenter": {
     "merge_data/d_0048B7A0": [
-      "D_0048B7A0",
+      "GuiCommandCenter_mGuiState",
       "D_0048B7A4",
       "D_0048B7A8",
       "D_0048B7C8",
@@ -2942,7 +2942,7 @@
       "@77"
     ],
     "merge_data/d_004DD4F0": [
-      "D_004DD4F0"
+      "GuiCommandCenter_vtable"
     ]
   },
   "SFOGame/Source/GuiNetAgencyCell": {
@@ -3014,7 +3014,7 @@
       "D_0049CEC8"
     ],
     "merge_data/d_004DA380": [
-      "D_004DA380",
+      "cSplinedMotion_float_vtable",
       "D_004DA3B0"
     ]
   },
@@ -3036,10 +3036,10 @@
       "D_004DC018"
     ],
     "merge_data/d_004DC190": [
-      "D_004DC190"
+      "cNIEventBase_vtable"
     ],
     "merge_data/d_004DC2D0": [
-      "D_004DC2D0"
+      "cNICameraMsg_vtable"
     ]
   },
   "SFOGame/Source/targetManager": {
@@ -3102,7 +3102,7 @@
       "D_004A7530"
     ],
     "merge_data/d_004E0240": [
-      "D_004E0240"
+      "cPROJECTED_GOBJ_vtable"
     ],
     "merge_data/d_004E0480": [
       "D_004E0480"
@@ -3198,13 +3198,13 @@
       "@3246"
     ],
     "merge_data/d_004DA990": [
-      "D_004DA990"
+      "cNetUpdateStatsMsg___vt"
     ],
     "merge_data/d_004E0180": [
       "D_004E0180"
     ],
     "merge_data/d_004E01C0": [
-      "D_004E01C0"
+      "nMSGLIB_cCharActionMsg_Scalar_vtable"
     ]
   },
   "SFOGame/Source/NIEvent_4": {
@@ -3517,7 +3517,7 @@
       "@2728"
     ],
     "merge_data/d_004DFBF0": [
-      "D_004DFBF0"
+      "cSkaSlider_vtable"
     ]
   },
   "SFOGame/Source/gameFrontEnd_4": {
@@ -3572,7 +3572,7 @@
       "@60"
     ],
     "merge_data/d_004DDB80": [
-      "D_004DDB80"
+      "GuiMissionList_vtable"
     ]
   },
   "SFOGame/Source/GuiKeyboard": {
@@ -3655,7 +3655,7 @@
       "@1821"
     ],
     "merge_data/d_004C1FC8": [
-      "D_004C1FC8"
+      "cGameOptions_kMaxGammaValue"
     ],
     "merge_data/d_004D97B0": [
       "D_004D97B0"
@@ -3880,10 +3880,10 @@
       "@102"
     ],
     "merge_data/d_004D92C0": [
-      "D_004D92C0"
+      "nMSGGAME_cAISoundSystemGOBJMessage_vtable"
     ],
     "merge_data/d_004DE610": [
-      "D_004DE610"
+      "nMSGGAME_cNetWeaponMsg_vtable"
     ]
   },
   "SFOGame/Source/humanLadder": {
@@ -4018,7 +4018,7 @@
       "@509"
     ],
     "merge_data/d_004D9960": [
-      "D_004D9960"
+      "cHotboxMan_vtable"
     ]
   },
   "SFOGame/Source/hotbox_2": {
@@ -4029,10 +4029,10 @@
       "@1300"
     ],
     "merge_data/d_004D99A0": [
-      "D_004D99A0"
+      "cBuddyHotbox_vtable"
     ],
     "merge_data/d_004D9AC0": [
-      "D_004D9AC0"
+      "cHotbox_vtable"
     ]
   },
   "SFOGame/Source/humanCollision_2": {
@@ -4057,7 +4057,7 @@
   },
   "Libs/989snd/ee/989snd": {
     "merge_data/d_00493500": [
-      "D_00493500"
+      "gSFStructPtr"
     ],
     "merge_data/d_004BC9A0": [
       "@26",
@@ -4141,7 +4141,7 @@
       "@43"
     ],
     "merge_data/d_004DC330": [
-      "D_004DC330"
+      "cMenuChoiceMsg_vtable"
     ]
   },
   "SFOGame/Source/GameGOBJ_6": {
@@ -4219,7 +4219,7 @@
       "@501"
     ],
     "merge_data/d_004E0EC0": [
-      "D_004E0EC0"
+      "cNetPlayGameMsg_vtable"
     ]
   },
   "Libs/SFOLib/Source/materialProperties": {
@@ -4246,7 +4246,7 @@
   },
   "Libs/SFOLib/Source/particle_2": {
     "merge_data/d_004DFAA0": [
-      "D_004DFAA0"
+      "cParticleDefinition_vtable"
     ],
     "merge_data/d_004DFB10": [
       "D_004DFB10"
@@ -4320,7 +4320,7 @@
       "@1450"
     ],
     "merge_data/d_004DE650": [
-      "D_004DE650"
+      "cNetRemoveHudObjectiveMsg_vtable"
     ]
   },
   "SFOGame/Source/SpecFxDefs": {
@@ -4328,7 +4328,7 @@
       "D_004A6E38"
     ],
     "merge_data/d_004DBAC0": [
-      "D_004DBAC0"
+      "cNetSpawnLightMsg___vt"
     ]
   },
   "SFOGame/Source/GuiNetAgencyCell_2": {
@@ -4426,7 +4426,7 @@
       "@51"
     ],
     "merge_data/d_004E0EA0": [
-      "D_004E0EA0"
+      "nMSGLIB_cNetActivateAndControlMsg_vtable"
     ],
     "merge_data/d_004E1160": [
       "D_004E1160"
@@ -4454,7 +4454,7 @@
   },
   "CW_PS2Support/Runtime/Sources/CPP_Support/mwUtils_PS2_2": {
     "merge_data/d_00485E80": [
-      "D_00485E80"
+      "std_thandler"
     ],
     "merge_data/d_00485E88": [
       "D_00485E88"
@@ -4463,12 +4463,12 @@
       "@18"
     ],
     "merge_data/d_004D9040": [
-      "D_004D9040"
+      "std_exception_vtable"
     ]
   },
   "lib/libgraph/libgraph_3": {
     "merge_data/d_00485EE0": [
-      "D_00485EE0"
+      "dch"
     ],
     "merge_data/d_00498320": [
       "D_00498320"
@@ -4521,28 +4521,28 @@
       "@4582"
     ],
     "merge_data/d_004D9850": [
-      "D_004D9850"
+      "nMSGGAME_cAISoundSystemGOBJPositionMessage_vtable"
     ],
     "merge_data/d_004D9870": [
       "D_004D9870"
     ],
     "merge_data/d_004D9890": [
-      "D_004D9890"
+      "cAI_vtable"
     ],
     "merge_data/d_004DCC10": [
-      "D_004DCC10"
+      "nMSGGAME_cAITimeElapsedMsg_vtable"
     ],
     "merge_data/d_004DCD10": [
-      "D_004DCD10"
+      "nMSGGAME_cAIDeactivatedMsg_vtable"
     ],
     "merge_data/d_004DCD30": [
-      "D_004DCD30"
+      "nMSGGAME_cAIActivatedMsg_vtable"
     ]
   },
   "Libs/SFOLib/Source/character": {
     "merge_data/d_00493938": [
-      "D_00493938",
-      "D_00493940"
+      "nCAS_PerformActionOnceThrough",
+      "nCAS_PerformActionForever"
     ],
     "merge_data/d_004BDA80": [
       "D_004BDA80"
@@ -4590,14 +4590,14 @@
       "@4136"
     ],
     "merge_data/d_004D9700": [
-      "D_004D9700",
-      "D_004D9710"
+      "cPriorityQueueItem_cNodeIndex_vtable",
+      "cNodeIndex_vtable"
     ],
     "merge_data/d_004D9720": [
-      "D_004D9720",
-      "D_004D9730",
-      "D_004D9740",
-      "D_004D9750"
+      "cParticleListItem_cNodeIndex_vtable",
+      "cInsertList_cNodeIndex_cStartNode_vtable",
+      "cInsertList_cNodeIndex_vtable",
+      "cPriorityQueue_cNodeIndex_vtable"
     ]
   },
   "SFOGame/Source/GuiNetContacts": {
@@ -4625,7 +4625,7 @@
       "@116"
     ],
     "merge_data/d_004DDC20": [
-      "D_004DDC20"
+      "GuiNetContacts_vtable"
     ]
   },
   "SFOGame/Source/GuiLobbyScreen": {
@@ -4689,7 +4689,7 @@
       "@3414"
     ],
     "merge_data/d_004DFC30": [
-      "D_004DFC30"
+      "cSkaAnim_vtable"
     ]
   },
   "Libs/SFOLib/Source/xlib_3": {

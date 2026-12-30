@@ -8,7 +8,7 @@
 #pragma push /* merge_units */
 #pragma cplusplus on
 #include "types.h"
-#define D_004DA840 D_004DA3E0
+#define cSplinedMotion_Scalar0To1_vtable cSplinedMotion_Scalar_vtable
 #include "anim_channel_dtor.h"
 
 DEFINE_ANIM_CHANNEL_DTOR_DEEP(cCameraShake_cPulsedShakeMagnitude_dtor)
@@ -30,7 +30,7 @@ static inline void merge_flush_func_0017EC00(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cSplinedMotion_Scalar_dtor_void, D_004DA3E0, D_004DA380)
+DEFINE_VTABLE_CHAIN_DTOR2(cSplinedMotion_Scalar_dtor_void, cSplinedMotion_Scalar_vtable, cSplinedMotion_float_vtable)
 static inline void merge_flush_func_0017EC70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017EC70 */
@@ -454,7 +454,7 @@ static inline void merge_flush_func_0017F1F0(void) {} /* merge_units */
 
 extern char D_0048A158[];
 extern char D_0048A160[];
-extern char D_004DA3E0[]; /* vtable */
+extern char cSplinedMotion_Scalar_vtable[]; /* vtable */
 #if 0 /* merge_units */
 extern int cSplinedMotion_float_ctor_floatR_floatR(char* self, char*, char*);
 #endif /* merge_units */
@@ -471,7 +471,7 @@ struct Phys_F480* cSplinedMotion_float_ctor_floatR_floatR(struct Phys_F480* p, f
 /* Constructor: base construct, set vtable, clear words +0x38 and +0x3C. */
 char* cCameraShake_cPulsedShakeMagnitude_ctor(char* self) { extern int cSplinedMotion_float_ctor_floatR_floatR(char* self, char*, char*); /* merge_units */
     cSplinedMotion_float_ctor_floatR_floatR(self, D_0048A158, D_0048A160);
-    *(char**)self = D_004DA3E0;
+    *(char**)self = cSplinedMotion_Scalar_vtable;
     *(int*)(self + 0x38) = 0;
     *(int*)(self + 0x3C) = 0;
     return self;
@@ -496,9 +496,9 @@ typedef struct Obj17F {
     CurveBinding binding;
 } Obj17F;
 #if 0 /* merge_units */
-extern void* const D_004DA380[];
+extern void* const cSplinedMotion_float_vtable[];
 #endif /* merge_units */
-#define D_004DA380 (*(void * const (*)[])&D_004DA380) /* merge_units */
+#define cSplinedMotion_float_vtable (*(void * const (*)[])&cSplinedMotion_float_vtable) /* merge_units */
 
 
 
@@ -535,7 +535,7 @@ extern "C" void cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDurat
 /* Constructor: default range values, a constant curve and its binding. */
 extern "C" Obj17F* cSplinedMotion_Scalar_ctor(Obj17F* self)
 {
-    self->vtable = ((char*)D_004DA380);
+    self->vtable = ((char*)cSplinedMotion_float_vtable);
     self->min = D_0048A158;
     self->cur = D_0048A158;
     self->max = D_0048A160;
@@ -543,13 +543,13 @@ extern "C" Obj17F* cSplinedMotion_Scalar_ctor(Obj17F* self)
     self->unk14 = 0;
     cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float(&self->curve, &D_0048A158, &D_0048A160, 0.0f);
     cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor(&self->binding, &self->curve);
-    self->vtable = D_004DA3E0;
+    self->vtable = cSplinedMotion_Scalar_vtable;
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cHermiteSplineWithScaledDuration_float_ctor_floatR_floatR_float
 #undef cSplineWithScaledDuration_Iterator_cHermiteSplineWithScaledDuration_float_float_ctor
-#undef D_004DA380 /* merge_units */
+#undef cSplinedMotion_float_vtable /* merge_units */
 #undef D_0048A158 /* merge_units */
 #undef D_0048A160 /* merge_units */
 static inline void merge_flush_func_0017F330(void) {} /* merge_units */
@@ -629,9 +629,9 @@ static inline Crv_F480* Init_F480(Crv_F480* c, float* a, float* b, float dur)
 }
 struct Phys_F480 { void* vt; float a; float b; float c; float d; int x14; Crv_F480 crv; Crv_F480* cur; int x34; };
 #if 0 /* merge_units */
-extern "C" void* const D_004DA380[];
+extern "C" void* const cSplinedMotion_float_vtable[];
 #endif /* merge_units */
-#define D_004DA380 (*(void * const (*)[])&D_004DA380) /* merge_units */
+#define cSplinedMotion_float_vtable (*(void * const (*)[])&cSplinedMotion_float_vtable) /* merge_units */
 
 
 
@@ -641,7 +641,7 @@ extern "C" void* const D_004DA380[];
 #pragma opt_unroll_loops off
 extern "C" Phys_F480* cSplinedMotion_float_ctor_floatR_floatR(Phys_F480* p, float* a, float* b)
 {
-    p->vt = ((char*)D_004DA380);
+    p->vt = ((char*)cSplinedMotion_float_vtable);
     p->a = *a;
     p->b = *a;
     p->c = *b;
@@ -656,7 +656,7 @@ extern "C" Phys_F480* cSplinedMotion_float_ctor_floatR_floatR(Phys_F480* p, floa
     return p;
 }
 #pragma pop
-#undef D_004DA380 /* merge_units */
+#undef cSplinedMotion_float_vtable /* merge_units */
 static inline void merge_flush_func_0017F480(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0017F480 */
@@ -1126,7 +1126,7 @@ extern char D_004DA440[];
 #endif /* merge_units */
 #define D_004DA440 (*(char (*)[])&D_004DA440) /* merge_units */
 extern char D_004DA2F0[];
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 #if 0 /* merge_units */
 extern float D_0048A158;
 #endif /* merge_units */
@@ -1329,7 +1329,7 @@ static inline void Phys_Init(char* m0)
 { extern void cSplinedMotion_float_ctor_floatR_floatR(void*, float*, float*); /* merge_units */
     char* m = m0;
     cSplinedMotion_float_ctor_floatR_floatR(m, &D_0048A158, &D_0048A160);
-    F(void*, m, 0) = D_004DA3E0;
+    F(void*, m, 0) = cSplinedMotion_Scalar_vtable;
 }
 
 static inline void Track_Init(char* m0)
@@ -1377,7 +1377,7 @@ void* Camera_ConstructFov(char* self, int a1, float fov, int a2)
     F(void*, self, 0) = D_004DA470;
     F(float, self, 0x60) = 0.5f * fov;
     F(int, self, 0x64) = 0;
-    cGOBJ_CreateXform(self, g_IdentityMatrix, 0);
+    cGOBJ_CreateXform(self, cMatrix_sUnitMatrix, 0);
     F(int, self, 0x30) = 0;
     F(void*, self, 0) = D_004DA580;
     Rig_Init(self + 0x70);
@@ -1891,9 +1891,9 @@ static inline void merge_flush_func_001807A0(void) {} /* merge_units */
  * each inline member dtor stores the derived then base vtable, guarded by its address. */
 typedef struct VO { void* vt; } VO;
 #if 0 /* merge_units */
-extern char D_004DA380[];
+extern char cSplinedMotion_float_vtable[];
 #endif /* merge_units */
-#define D_004DA380 (*(char (*)[])&D_004DA380) /* merge_units */
+#define cSplinedMotion_float_vtable (*(char (*)[])&cSplinedMotion_float_vtable) /* merge_units */
 #if 0 /* merge_units */
 extern char D_004DA3B0[];
 #endif /* merge_units */
@@ -1952,7 +1952,7 @@ void* cGameCamera_dtor(char* self, short flag)
             cCameraShake_cPulsedShakeMagnitude_dtor(self + 0xB58, -1);
             cSplinedMotion_Scalar_dtor_void(self + 0xB20, -1);
         }
-        CrvD((VO*)(self + 0xA90), D_004DA3E0, D_004DA380);
+        CrvD((VO*)(self + 0xA90), cSplinedMotion_Scalar_vtable, cSplinedMotion_float_vtable);
         CrvD((VO*)(self + 0x9D0), D_004DA410, D_004DA3B0);
         CrvD((VO*)(self + 0x910), D_004DA410, D_004DA3B0);
         CrvD((VO*)(self + 0x850), D_004DA410, D_004DA3B0);
@@ -1981,7 +1981,7 @@ void* cGameCamera_dtor(char* self, short flag)
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DAD70 /* merge_units */
 #undef D_004DA440 /* merge_units */
-#undef D_004DA380 /* merge_units */
+#undef cSplinedMotion_float_vtable /* merge_units */
 #undef D_004DA3B0 /* merge_units */
 #undef D_004DA350 /* merge_units */
 #undef D_004DA330 /* merge_units */
@@ -2101,14 +2101,14 @@ static inline void merge_flush_func_001810D0(void) {} /* merge_units */
 #pragma cplusplus on
 struct IntegPG { virtual void v00(); virtual void Gather(void* st); virtual void Integrate(float dt, void* a, int b, int c); };
 struct PhysPG { int body; char pad[0xC]; char state[0x20]; int f30; IntegPG* integ; };
-extern "C" int D_004EA0C0;
+extern "C" int cCollisionSystem_cBox_mFaceCollectionBin;
 extern "C" void cCollisionModelList_CollectFaces_cArrayR_cBoxR_int(int body, int b, void* st, int c);
 extern "C" void cCollisionSystem_cBox_NextFrame(PhysPG* p, void* a, float dt)
 {
     if (p->body && p->integ) {
         p->integ->Gather(p->state);
-        cCollisionModelList_CollectFaces_cArrayR_cBoxR_int(p->body, D_004EA0C0, p->state, p->f30);
-        p->integ->Integrate(dt, a, D_004EA0C0, p->body);
+        cCollisionModelList_CollectFaces_cArrayR_cBoxR_int(p->body, cCollisionSystem_cBox_mFaceCollectionBin, p->state, p->f30);
+        p->integ->Integrate(dt, a, cCollisionSystem_cBox_mFaceCollectionBin, p->body);
     }
 }
 static inline void merge_flush_func_001811C0(void) {} /* merge_units */

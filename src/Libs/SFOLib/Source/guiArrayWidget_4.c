@@ -81,7 +81,7 @@ typedef struct Render {
 typedef struct Rect { float x, y, w, h; } Rect;
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -101,9 +101,9 @@ void XLib_DrawLines(char* r);
 void XLib_DrawStrip(char* r);
 }
 
-#define SlotAt(i) ((Slot*)(g_Video + 0x1F0 + (i) * 0x110))
-#define EntAt(i) ((Ent*)(g_Video + 0xFB0 + (i) * 0x38))
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+#define SlotAt(i) ((Slot*)(gXLib + 0x1F0 + (i) * 0x110))
+#define EntAt(i) ((Ent*)(gXLib + 0xFB0 + (i) * 0x38))
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -111,7 +111,7 @@ static inline V4 Pt(const float& x, const float& y) { return V4(x, y, 1.0f, 0.0f
 
 static inline void Vertex(V4* p, V4* c) {
     Ent* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = EntAt(D_00539210);
     cVector_opAssign(e->pos + (D_00539224 - 1) * 16, p);
     tIRGBA_opAssign_tRGBAR(e->c30 + (D_00539224 - 1) * 16, c);
@@ -163,7 +163,7 @@ extern "C" void RenderOutline(Rect* rect, V4* colorp, int alt)
             e->c2C += D_00539224 * 16;
             e->c30 += D_00539224 * 16;
             e->c34 += D_00539224 * 16;
-            XLib_NewStrip(g_Video);
+            XLib_NewStrip(gXLib);
             D_00539224 = 0;
         }
         Vertex(&p[0], colorp);
@@ -171,8 +171,8 @@ extern "C" void RenderOutline(Rect* rect, V4* colorp, int alt)
         Vertex(&p[2], colorp);
         Vertex(&p[3], colorp);
         Vertex(&p[0], colorp);
-        if (alt) XLib_DrawStrip(g_Video);
-        else XLib_DrawLines(g_Video);
+        if (alt) XLib_DrawStrip(gXLib);
+        else XLib_DrawLines(gXLib);
     }
     g_DrawMode = save;
     D_00538C64--;

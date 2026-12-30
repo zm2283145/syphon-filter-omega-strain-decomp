@@ -30,8 +30,8 @@
 #define EZNETCNF_FNO_GET_COMBINATION_LIST 1
 #define EZNETCNF_FNO_GET_PROPERTIES       2
 
-#define ezNetCnf_modId     D_004928E8 /* module id from sceSifSearchModuleByName */
-#define ezNetCnf_rpcBound  D_004928EC /* 1 between ezNetCnfInit and ezNetCnfExit */
+#define ezNetCnf_modId     m_modId /* module id from sceSifSearchModuleByName */
+#define ezNetCnf_rpcBound  m_rpcRunning /* 1 between ezNetCnfInit and ezNetCnfExit */
 #define ezNetCnf_cd        D_00533040 /* SifRpcClientData */
 #define ezNetCnf_rpcBuf    D_00533080 /* EZNET_RPC_BUF_SIZE send/receive buffer */
 

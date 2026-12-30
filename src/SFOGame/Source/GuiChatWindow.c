@@ -13,7 +13,7 @@
 /* Factory: allocate, run the base constructor, set the vtable and members. */
 extern "C" { char D_004ABBA8[] = "guiWidget.hh"; }
 /* Widget factory for GuiNetContacts. */
-DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiNetContacts_Create, 0x168, D_004ABBA8, GuiMissionLobbyScreen_ctor, D_004DDC20,
+DEFINE_GUARDED_NEW_VT_INIT(ConcreteWidgetClassRep_GuiNetContacts_Create, 0x168, D_004ABBA8, GuiMissionLobbyScreen_ctor, GuiNetContacts_vtable,
                            GN_W(0x84, 4); GN_W(0x160, 0); GN_W(0x164, 0))
 static inline void merge_flush_func_002AEB90(void) {} /* merge_units */
 #pragma pop /* merge_units */

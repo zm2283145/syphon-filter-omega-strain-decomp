@@ -49,9 +49,9 @@ struct cMessageX { void* vt; char p4[0x1C]; unsigned char immediate; char p21[0x
 
 extern "C" {
 extern unsigned char g_GameState;
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004F53C8[];
-extern char D_004DAE10[], D_004DAE30[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[], D_004DAE30[];
 extern char D_0049F520[], D_0049F528[];
 cSndFx* cGameSound_AddToPlaylist(cGameSound* self, const cSndFx* fx, unsigned char flag);
 void cGameSound_StopVAG(cGameSound* self, int bank, cSndFx* fx, int f);
@@ -79,7 +79,7 @@ void cGameSound_CalcVolPan(cGameSound* self, cSndFx* fx, int* vol, int* pan);
 
 struct cPlaySoundMsg : cMessageX {
     cPlaySoundMsg(const cSndFx& f) { SoundMsg_WrapAction(this, &f); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cPlaySoundMsg() { vt = D_004DAE10; cFileMan_dtor(&fx.mLipFile, -1); cFileMan_dtor(&fx.mSndFile, -1); cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cPlaySoundMsg() { vt = nMSGGAME_cPlaySoundMsg_vtable; cFileMan_dtor(&fx.mLipFile, -1); cFileMan_dtor(&fx.mSndFile, -1); cMessage_dtor(this, 0); }
 };
 struct cEffectMsg : cMessageX {
     cEffectMsg(const cSndFx& f) { EffectMsg_WrapRequest(this, &f); }
@@ -145,7 +145,7 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
             {
                 cPlaySoundMsg msg(sndFx);
                 msg.immediate = 1;
-                QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+                QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
             }
         } else {
             char vagName[64];
@@ -202,6 +202,6 @@ extern "C" void cGameSound_PlaySound(cGameSound* self, const cSndFx& sndFx)
     } else {
         cEffectMsg msg(sndFx);
         msg.immediate = 1;
-        QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
     }
 }

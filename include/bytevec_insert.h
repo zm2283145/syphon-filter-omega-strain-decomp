@@ -36,7 +36,7 @@ extern "C" void* memset(void* d, int c, unsigned int n);
         if (n == 0)                                                           \
             return;                                                           \
         if (n > (maxN) || v->count > (maxN) - n) {                            \
-            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         unsigned int need = v->count + n;                                     \

@@ -70,7 +70,7 @@ struct Msg {
 struct Obj { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char ready; };
 struct Net { Obj* obj; unsigned char busy; };
 extern "C" {
-extern Net g_MemCard;
+extern Net nDevices_mMemCard;
 extern int D_004979A0;
 #if 0 /* merge_units */
 extern Msg* cGameOptions_ctor(Msg*);
@@ -103,7 +103,7 @@ int cGameOptions_Load(Msg* s);
 /* Loads game options from the memory card, then stores and applies them, applying only the groups that changed. */
 int cGameOptions_Load(Msg* s)
 {
-    Net* n = &g_MemCard;
+    Net* n = &nDevices_mMemCard;
     Msg m;
     cGameOptions_ctor(&m);
     if (((n->busy != 0) ^ 1) && n->obj->ready) {
@@ -144,7 +144,7 @@ Msg* func_pal_00378880(Msg* src);
 /* Saves game options to the memory card. */
 int cGameOptions_Save(Msg* src)
 {
-    Net* n = &g_MemCard;
+    Net* n = &nDevices_mMemCard;
     if (((n->busy != 0) ^ 1) && n->obj->ready) {
 #if REGION_PAL || REGION_KOR
         return cMemCard_SaveFile(n, D_004979A0, func_pal_00378880(src), sizeof(Msg), 1) != 0;
@@ -187,8 +187,8 @@ typedef struct LightState_h5 {
     unsigned char c176;
 } LightState_h5;
 extern LightState_h5* g_LocalPlayer;
-extern char g_Game[];
-extern char D_004F2CC0[];
+extern char gGameSystem[];
+extern char cGameSound_mSystemName[];
 extern int D_005383C0;
 extern void nRumbleManager_SetEnabled(int v);
 extern void* cSystemContainer_GetSystem(char* a, char* b);
@@ -221,25 +221,25 @@ void cGameOptions_Apply(LightCfg_h5* cfg, unsigned int mask)
         }
     }
     if (mask & 0x10) {
-        svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         if (svc) {
             cGameSound_SetMasterVolume(svc, 0, (int)(1024.0f * cfg->vol0));
         }
     }
     if (mask & 0x20) {
-        svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         if (svc) {
             cGameSound_SetMasterVolume(svc, 2, (int)(1024.0f * cfg->vol2));
         }
     }
     if (mask & 0x40) {
-        svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         if (svc) {
             cGameSound_SetMasterVolume(svc, 1, (int)(1024.0f * cfg->vol1));
         }
     }
     if (mask & 0x80) {
-        svc = cSystemContainer_GetSystem(g_Game, D_004F2CC0);
+        svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_mSystemName);
         if (svc) {
             cGameSound_SetPlaybackMode(svc, cfg->mode14);
         }

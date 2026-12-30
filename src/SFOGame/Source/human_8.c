@@ -429,14 +429,14 @@ typedef struct Human_00198F90 {
 } Human_00198F90;
 
 #if 0 /* merge_units */
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-extern char g_IsMultiplayer []; /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+extern char cDME_m_bIsMultiplayer []; /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 extern char D_004EEE98[];
 extern char D_004DA9D0[]; /* message vtable */
-extern char D_004DCF10[]; /* base message vtable */
+extern char cNetMsg_vtable[]; /* base message vtable */
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(HumanMsg_00198F90* msg, void* name);
 #endif /* merge_units */
@@ -449,11 +449,11 @@ void QueueMessage_cMessageR_cSystemP_int(void*, void*, int); /* merge_units */
 
 extern void* cMessage_dtor(void* msg, short flags);
 
-/* Stores the byte at +0x346C and, when g_IsMultiplayer is set and not silent, broadcasts it. */
+/* Stores the byte at +0x346C and, when cDME_m_bIsMultiplayer is set and not silent, broadcasts it. */
 void Actor_SetStunImmune(Human_00198F90* self, unsigned char value, int silent) { extern void cMessage_ctor_cMessageNameR(HumanMsg_00198F90* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg_00198F90* msg, void* target, int flags); /* merge_units */
     HumanMsg_00198F90 msg;
     self->value = value;
-    if (g_IsMultiplayer && !silent) {
+    if (cDME_m_bIsMultiplayer && !silent) {
         cMessage_ctor_cMessageNameR(&msg, D_004EEE98);
         msg.vtable = D_004DA9D0;
         msg.extra = 2;
@@ -461,19 +461,19 @@ void Actor_SetStunImmune(Human_00198F90* self, unsigned char value, int silent) 
         msg.size = 0x40;
         msg.value = value;
         QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_00198F90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00198F90 */
 
 /* merge_units: begin func_00199040 */
 #pragma push /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 /* Message object (vtable, base data, parameters). */
 typedef struct HumanMsg_00199040 {
     void* vtable;
@@ -503,11 +503,11 @@ extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg_00199040* msg, void* ta
 
 
 
-/* Stores the byte at +0x346C and, when g_IsMultiplayer is set and not silent, broadcasts it. */
+/* Stores the byte at +0x346C and, when cDME_m_bIsMultiplayer is set and not silent, broadcasts it. */
 void Actor_SetNotGasable(Human_00199040* self, unsigned char value, int silent) { extern void cMessage_ctor_cMessageNameR(HumanMsg_00199040* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg_00199040* msg, void* target, int flags); /* merge_units */
     HumanMsg_00199040 msg;
     self->value = value;
-    if (g_IsMultiplayer && !silent) {
+    if (cDME_m_bIsMultiplayer && !silent) {
         cMessage_ctor_cMessageNameR(&msg, D_004EEE98);
         msg.vtable = D_004DA9D0;
         msg.extra = 1;
@@ -515,19 +515,19 @@ void Actor_SetNotGasable(Human_00199040* self, unsigned char value, int silent) 
         msg.size = 0x40;
         msg.value = value;
         QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_00199040(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00199040 */
 
 /* merge_units: begin func_001990F0 */
 #pragma push /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 /* Message object (vtable, base data, parameters). */
 typedef struct HumanMsg {
     void* vtable;
@@ -555,11 +555,11 @@ extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg* msg, void* target, int
 
 
 
-/* Stores the byte at +0x346C and, when g_IsMultiplayer is set and not silent, broadcasts it. */
+/* Stores the byte at +0x346C and, when cDME_m_bIsMultiplayer is set and not silent, broadcasts it. */
 void cNetSetFlagMsg_Send(Human346C* self, unsigned char value, int silent) { extern void cMessage_ctor_cMessageNameR(HumanMsg* msg, void* name); extern void QueueMessage_cMessageR_cSystemP_int(HumanMsg* msg, void* target, int flags); /* merge_units */
     HumanMsg msg;
     self->value = value;
-    if (g_IsMultiplayer && !silent) {
+    if (cDME_m_bIsMultiplayer && !silent) {
         cMessage_ctor_cMessageNameR(&msg, D_004EEE98);
         msg.vtable = D_004DA9D0;
         msg.value = value;
@@ -567,11 +567,11 @@ void cNetSetFlagMsg_Send(Human346C* self, unsigned char value, int silent) { ext
         msg.size = 0x40;
         msg.extra = 0;
         QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-        msg.vtable = D_004DCF10;
+        msg.vtable = cNetMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_001990F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001990F0 */
@@ -623,7 +623,7 @@ void Actor_HandleNetSetFlag(void* self)
         else if (w == 2) Actor_SetStunImmune(self, *vp != 0, 1);
         else if (w == 1) Actor_SetNotGasable(self, *vp != 0, 1);
     }
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 #undef NetStream_ReadS8 /* merge_units */
@@ -634,14 +634,14 @@ static inline void merge_flush_func_00199190(void) {} /* merge_units */
 /* merge_units: begin func_00199290 */
 #pragma push /* merge_units */
 /* Network stream cursor shared by message (de)serializers. */
-extern signed char* D_005061D0;
+extern signed char* cNetMsg_sBuffPtr;
 
 /* Read one signed byte from the network stream and advance. */
 int NetStream_ReadS8(void) {
     signed char* p;
 
-    p = D_005061D0;
-    D_005061D0 = p + 1;
+    p = cNetMsg_sBuffPtr;
+    cNetMsg_sBuffPtr = p + 1;
     return *p;
 }
 static inline void merge_flush_func_00199290(void) {} /* merge_units */
@@ -657,8 +657,8 @@ typedef struct O_1992B0 {
     char pad[0x3314]; int target; char pad3318[0x33E5 - 0x3318];
     unsigned char b33E5; unsigned char b33E6; char pad33E7[0x3524 - 0x33E7]; void* weapons;
 } O_1992B0;
-extern void* const D_004DA930[];
-extern char D_00542B60[];
+extern void* const cSkaAnimEndedMessage_vtable[];
+extern char cSkaAnimEndedMessage_mName[];
 extern char D_0049E070[];
 extern char D_004EEE80[];
 extern void cMessage_getSOBJClassId();
@@ -675,9 +675,9 @@ extern void cEquipGogglesMsg_v05();
 extern void cNetMsg_Pack();
 void * const D_004DA8B0[8] = { (void*)0x0, (void*)0x0, (void*)cEquipGogglesMsg_dtor, (void*)cEquipGogglesMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cEquipGogglesMsg_Pack, (void*)cEquipGogglesMsg_v05 };
 #if 0 /* merge_units */
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(unsigned char*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(unsigned char*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 #if 0 /* merge_units */
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
@@ -706,8 +706,8 @@ void cHuman_RequestEquipGoggles(O_1992B0* o, unsigned char on, int f)
             AnimEvent ev;
             unsigned char r;
             AnimEvent* pe = &ev;
-            cMessage_ctor_cMessageNameR(&pe->base, D_00542B60);
-            pe->base.vtable = ((char*)((char*)D_004DA930));
+            cMessage_ctor_cMessageNameR(&pe->base, cSkaAnimEndedMessage_mName);
+            pe->base.vtable = ((char*)((char*)cSkaAnimEndedMessage_vtable));
             pe->unk24 = 3;
             pe->unk28 = 0;
             pe->unk2C = (int)o;
@@ -715,20 +715,20 @@ void cHuman_RequestEquipGoggles(O_1992B0* o, unsigned char on, int f)
             pe->unk34 = 0.0f;
             CKC_COPY_S(key.c, D_0049E070)
             r = Secondary_RequestOneShot(o->target, &key, 1, &ev);
-            ev.base.vtable = ((char*)((char*)D_004DA930));
+            ev.base.vtable = ((char*)((char*)cSkaAnimEndedMessage_vtable));
             cMessage_dtor(&ev, 0);
             if (r) {
                 o->b33E5 = 1;
-                if (g_IsMultiplayer && !f) {
+                if (cDME_m_bIsMultiplayer && !f) {
                     Msg3_1992B0* pm = &m;
                     cMessage_ctor_cMessageNameR(&pm->base, D_004EEE80);
-                    pm->base.vtable = D_004DCF10;
+                    pm->base.vtable = cNetMsg_vtable;
                     pm->base.vtable = ((char*)D_004DA8B0);
                     pm->on = on;
                     m.base.unk20 = 4;
                     m.base.unk1C = 0x40;
                     QueueMessage_cMessageR_cSystemP_int(pm, o, 0);
-                    m.base.vtable = D_004DCF10;
+                    m.base.vtable = cNetMsg_vtable;
                     cMessage_dtor(pm, 0);
                 }
             }
@@ -737,7 +737,7 @@ void cHuman_RequestEquipGoggles(O_1992B0* o, unsigned char on, int f)
     o->b33E6 = on;
 }
 #pragma pop
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 static inline void merge_flush_func_001992B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001992B0 */
@@ -748,7 +748,7 @@ static inline void merge_flush_func_001992B0(void) {} /* merge_units */
 #include "vtable2_base_dtor.h"
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR_PV(cEquipGogglesMsg_dtor, D_004DA8B0, D_004DCF10, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR_PV(cEquipGogglesMsg_dtor, D_004DA8B0, cNetMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00199490(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00199490 */
@@ -768,9 +768,9 @@ void* cMessage_dtor(void*, short);
 
 
 #if 0 /* merge_units */
-extern char D_004DCF10;
+extern char cNetMsg_vtable;
 #endif /* merge_units */
-#define D_004DCF10 (*(char*)&D_004DCF10) /* merge_units */
+#define cNetMsg_vtable (*(char*)&cNetMsg_vtable) /* merge_units */
 
 
 
@@ -797,14 +797,14 @@ void cEquipGogglesMsg_NetReceive(int arg0) { extern void cHuman_RequestEquipGogg
 
     cMessage_ctor_cMessageNameR(sl.f20, &D_004EEE80);
     sl.f20[0] = &D_004DA8B0;
-    { signed char t = *D_005061D0; D_005061D0 += 1; p = &sl.f44[0]; *p = t; }
+    { signed char t = *cNetMsg_sBuffPtr; cNetMsg_sBuffPtr += 1; p = &sl.f44[0]; *p = t; }
     if (arg0 != 0) {
         cHuman_RequestEquipGoggles(arg0, *p != 0, 1);
     }
-    sl.f20[0] = &D_004DCF10;
+    sl.f20[0] = &cNetMsg_vtable;
     cMessage_dtor(sl.f20, 0);
 }
-#undef D_004DCF10 /* merge_units */
+#undef cNetMsg_vtable /* merge_units */
 #undef D_004DA8B0 /* merge_units */
 #undef D_004EEE80 /* merge_units */
 static inline void merge_flush_func_00199500(void) {} /* merge_units */
@@ -857,7 +857,7 @@ void* cMessage_dtor(void* e, short f);
 
 extern void* g_Hud;
 extern char D_004F0DF0[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 }
 static inline unsigned char Has_199590(O_199590* o)
@@ -883,7 +883,7 @@ extern "C" void cHuman_EquipGoggles(O_199590* o, unsigned char on)
         F2Ev_199590 ev;
         cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&ev, D_004F0DF0, &pos);
         ev.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 0);
         ev.vt = D_004DAE30;
         cFileMan_dtor(&ev.s114, -1);
         cFileMan_dtor(&ev.s78, -1);
@@ -1158,8 +1158,8 @@ static inline void Prio_L(char* p, signed char k, int v)
 }
 static inline void AEvInit_L(AEv_L* e)
 {
-    cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(e, cSkaAnimEndedMessage_mName);
+    e->vtable = ((char*)cSkaAnimEndedMessage_vtable);
     e->f24 = 0;
     e->f28 = 0;
     e->f2C = 0;
@@ -1260,9 +1260,9 @@ extern "C" void cHuman_Choke_NextFrame(Stun_L* a, float dt)
                 p2 = &e2;
                 AEvInit_L(p2);
                 cSkaRequestStream_AddRequest(&sys->anim, (void*)*s2, 0, &r, YOf_L(s2), p1, p2, &x, -1.0f, 0.0f);
-                e2.vtable = ((char*)D_004DA930);
+                e2.vtable = ((char*)cSkaAnimEndedMessage_vtable);
                 cMessage_dtor(p2, 0);
-                e1.vtable = ((char*)D_004DA930);
+                e1.vtable = ((char*)cSkaAnimEndedMessage_vtable);
                 cMessage_dtor(p1, 0);
                 XDtor_L(&x);
             }
@@ -1358,20 +1358,20 @@ typedef struct Actor_00199F30 {
 typedef struct Msg { char* vt; char pad4[0x20]; int i24; int i28; int i2C; } Msg;
 extern "C" {
 #if 0 /* merge_units */
-extern u8 g_IsMultiplayer;
+extern u8 cDME_m_bIsMultiplayer;
 #endif /* merge_units */
-#define g_IsMultiplayer (*(u8*)&g_IsMultiplayer) /* merge_units */
+#define cDME_m_bIsMultiplayer (*(u8*)&cDME_m_bIsMultiplayer) /* merge_units */
 
 
 
 extern int g_VideoFrameCounter;
 extern float D_0049CED8, D_0049CF48, D_0049CF50, D_0049CF58, D_0049CF60, D_0049CF68, D_0049CF70, D_0049CF78, D_0049CF80, D_0049CF88;
 extern float D_0049CF90, D_0049CF98, D_0049CFA0, D_0049CFA8, D_0049CFB8, D_0049CFC0, D_0049CFC8, D_0049CFD0, D_0049CFD8, D_0049CFE0, D_0049CFE8;
-extern float g_NegFltMax;
-extern char D_004D92A0[];
+extern float cHumanCollisionRoutine_kWaterSurfaceZNotDetected;
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
 extern char D_004DA950[];
-extern char D_004EE5C0[];
-extern char g_CasEventMsgClass[];
+extern char cAISoundSystem_name[];
+extern char nMSGLIB_cCharEventMsg_mName[];
 #if 0 /* merge_units */
 void Actor_SetPendingFlag(void* f, u8 bit, int on);
 #endif /* merge_units */
@@ -1717,7 +1717,7 @@ static inline void SendMsg(Actor_00199F30* a, int id)
 {
     Msg m;
     Msg* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     p->vt = D_004DA950;
     p->i24 = id;
     p->i28 = -1;
@@ -1869,10 +1869,10 @@ typedef struct NMsg { Msg m; int x[4]; } NMsg;
 static inline void FireNoise(Actor_00199F30* a)
 {
     NMsg m;
-    void* svc = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+    void* svc = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
     { int* p = (int*)a->c0C; cAISoundSystemGOBJMessage_ctor_cObjectIdR_eCauseForAwareness_float_float((Msg*)&m, p, 3, 1.0f, a->f31F8); }
     QueueMessage_cMessageR_cSystemP_int((Msg*)&m, svc, 0);
-    m.m.vt = D_004D92A0;
+    m.m.vt = nMSGGAME_cAISoundSystemMessage_vtable;
     cMessage_dtor((Msg*)&m, 0);
 }
 static inline void EdgeHeading(Actor_00199F30* a)
@@ -1935,7 +1935,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
     if (a->st.mode == 2) {
         Actor_SetPendingFlag(&a->i3200, 5, 1);
     }
-    if ((g_IsMultiplayer && !a->b14) || !Vt54(a)) {
+    if ((cDME_m_bIsMultiplayer && !a->b14) || !Vt54(a)) {
         cHuman_DeriveMotionParamsFromDestinationParams(a, dt);
     }
     busy = C6(a);
@@ -2004,7 +2004,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
     } else {
         Actor_SetPendingFlag(&a->i3200, 4, ((a->i3248 >> 1) & 1) != 0);
     }
-    if (g_IsMultiplayer && a->p3584 && a->b14) {
+    if (cDME_m_bIsMultiplayer && a->p3584 && a->b14) {
         int b4 = ((a->i3204 >> 4) & 1) != 0;
         if (b4) {
             a->p3584->b50 |= 2;
@@ -2227,7 +2227,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
                     f20 = 0.0f;
                 } else {
                     if (aim) { float x = a->ctl->f2C8; float h = 0.5f; f20 = h * (1.0f - x); }
-                    if (a->ctl && a->ctl->fE4 != g_NegFltMax) {
+                    if (a->ctl && a->ctl->fE4 != cHumanCollisionRoutine_kWaterSurfaceZNotDetected) {
                         float r;
                         f21 = 2.25f;
                         r = cHumanCollisionRoutine_GetWaterDepth(a->ctl);
@@ -2318,7 +2318,7 @@ extern "C" void Actor_UpdateAnimationState(Actor_00199F30* a, float dt)
     }
     a->b303C = (a->i3204 & 1) != 0;
 }
-#undef g_IsMultiplayer /* merge_units */
+#undef cDME_m_bIsMultiplayer /* merge_units */
 #undef Actor_SetPendingFlag /* merge_units */
 #undef cSkaParams_SetSliderValue_UsingSplineForInterpolation /* merge_units */
 #undef cSkaParams_SetSliderValue_int_float_float_bool /* merge_units */

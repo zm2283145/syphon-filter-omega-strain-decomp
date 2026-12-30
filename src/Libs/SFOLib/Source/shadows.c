@@ -181,7 +181,7 @@ struct Shadow {
 struct ShadowTail { int ids[5]; int w175C; int pad1760; Cnt* c1764; char pad1768[4]; int* list; int base; };
 
 extern "C" {
-extern RendBufs g_Video;
+extern RendBufs gXLib;
 extern TexList* g_TextureMgr;
 extern int D_00539254, D_00538C60, D_00538C64, g_DrawMode, D_005382E4;
 extern unsigned char D_00538C68, D_00535D60, D_00535D61;
@@ -223,8 +223,8 @@ void cShadowMan_BuildShadowMap(char* self, int idx);
 }
 
 #define TAIL(s) ((ShadowTail*)((s) + 0x11748))
-#define REND ((Rend*)&g_Video)
-#define MTX (((RendM*)&g_Video)->mtx)
+#define REND ((Rend*)&gXLib)
+#define MTX (((RendM*)&gXLib)->mtx)
 
 static inline void Q16x(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
 static inline void MCopy(ShadowMapMatrix* d, const ShadowMapMatrix* s) { __int128 qa; __int128 qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
@@ -298,32 +298,32 @@ void cShadowMan_BuildShadowMap(char* self, int idx)
     for (int i = 0; i < 5; i++) {
         if (t->ids[i] == id) { slot = i; break; }
     }
-    if (slot != -1 && !cUserFrameEnv_IsVram(&g_Video.bufs[slot])) slot = -1;
+    if (slot != -1 && !cUserFrameEnv_IsVram(&gXLib.bufs[slot])) slot = -1;
     if (slot == -1) {
         float fog = 1.0f;
         { S1760* sp = &t->s1760; slot = sp->Get()->n; }
         if (lv->kind == 1) {
             Shp* s = lv->mdl->shp;
             if (s->b50) s->Upd();
-            float ff = XLib_GetFogVal((struct Renderer*)&g_Video, (const struct V*)&s->pos40);
+            float ff = XLib_GetFogVal((struct Renderer*)&gXLib, (const struct V*)&s->pos40);
             ff *= 0.0039215689f;
             fog = ff;
         }
-        RT* rt = &g_Video.bufs[slot];
+        RT* rt = &gXLib.bufs[slot];
         D_00539254 = slot;
         cUserFrameEnv_Activate(rt);
-        XLib_SetFrameEnv(&g_Video, cUserFrameEnv_GetWidth(rt), cUserFrameEnv_GetHeight(rt), cUserFrameEnv_GetPSM((struct Unk3D36D0*)rt), cUserFrameEnv_GetVramAddr(rt), 0, cUserFrameEnv_GetZPSM((struct Unk3D36D0*)rt), cUserFrameEnv_GetVramZAddr(rt), !cUserFrameEnv_HasZBuffer((struct Unk3D36D0*)rt), 0);
-        if (!cUserFrameEnv_HasZBuffer((struct Unk3D36D0*)rt)) XLib_SetDepthTest((struct Unk3D3670*)&g_Video, 1, 1);
-        XLib_PushViewport((int)&g_Video);
-        void* cam = XLib_EditViewport((struct Unk3D3670*)&g_Video);
+        XLib_SetFrameEnv(&gXLib, cUserFrameEnv_GetWidth(rt), cUserFrameEnv_GetHeight(rt), cUserFrameEnv_GetPSM((struct Unk3D36D0*)rt), cUserFrameEnv_GetVramAddr(rt), 0, cUserFrameEnv_GetZPSM((struct Unk3D36D0*)rt), cUserFrameEnv_GetVramZAddr(rt), !cUserFrameEnv_HasZBuffer((struct Unk3D36D0*)rt), 0);
+        if (!cUserFrameEnv_HasZBuffer((struct Unk3D36D0*)rt)) XLib_SetDepthTest((struct Unk3D3670*)&gXLib, 1, 1);
+        XLib_PushViewport((int)&gXLib);
+        void* cam = XLib_EditViewport((struct Unk3D3670*)&gXLib);
         SetVp(cam, rt);
-        XLib_SetAspectRatio((struct Unk3D3670*)&g_Video, 1.0f);
+        XLib_SetAspectRatio((struct Unk3D3670*)&gXLib, 1.0f);
         if (lv->kind == 1) {
             int c[4]; c[3] = 0x80; c[0] = 0; c[1] = 0; c[2] = 0;
-            cUserFrameEnv_Clear(&g_Video.bufs[D_00539254], c);
+            cUserFrameEnv_Clear(&gXLib.bufs[D_00539254], c);
         } else {
             int c[4]; c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0;
-            cUserFrameEnv_Clear(&g_Video.bufs[D_00539254], c);
+            cUserFrameEnv_Clear(&gXLib.bufs[D_00539254], c);
         }
         {
             Cam* c = &REND->cams[D_00538C60];
@@ -359,15 +359,15 @@ void cShadowMan_BuildShadowMap(char* self, int idx)
         }
         D_00538C64--;
         D_00538C68 = 1;
-        cUserFrameEnv_Deactivate(&g_Video.bufs[D_00539254], 1);
+        cUserFrameEnv_Deactivate(&gXLib.bufs[D_00539254], 1);
         D_00539254 = -1;
-        XLib_RestoreFrameEnv(&g_Video);
+        XLib_RestoreFrameEnv(&gXLib);
         D_005382E4 = 2;
         D_00538C60--;
         { Cam* c = &REND->cams[D_00538C60]; c->b12 = 1; }
         D_00539184 = D_00539180;
         t->ids[slot] = id;
-        lv->tex = ((RendBufs*)&g_Video)->bufs[slot].id;
+        lv->tex = ((RendBufs*)&gXLib)->bufs[slot].id;
         SetTex(lv);
     }
     UseTex(&t->w175C, slot);
@@ -562,7 +562,7 @@ struct ShadowProjectionManager {
 };
 extern "C" {
 extern int g_DrawMode;
-extern char g_LightMgr[];
+extern char gLightMan[];
 void cLightMan_AquireShadowSources(void* mgr, V_003D37E0* pos);
 #if 0 /* merge_units */
 void cShadowMan_AddReflectionSource(ShadowProjectionManager* s, V_003D37E0* pos, V_003D37E0* v, float dist);
@@ -615,7 +615,7 @@ extern "C" void cShadowMan_ProcessShadows(ShadowProjectionManager* sh)
                 x = gobj->x50;
                 if (x->dirty) ((XV*)x)->Refresh();
                 { M_003D37E0* m = &x->world; PosOf(m, &cpos); }
-                cLightMan_AquireShadowSources(g_LightMgr, &cpos);
+                cLightMan_AquireShadowSources(gLightMan, &cpos);
             }
             if (reflectionsExist && (g_DrawMode & 0x40)) {
                 V_003D37E0 refPlane;
@@ -666,7 +666,7 @@ typedef struct C5Shadow {
     char pad[0x104E0]; int drawn;
     char pad2[0x1176C - 0x104E4]; C5Recv* recv; int first; int n;
 } C5Shadow;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern long long D_005392D8;
 extern void cShadowMan_BuildShadowMap(char* s, int i);
 void cShadowMan_BeginShadowBatch(C5Shadow* s) {
@@ -678,7 +678,7 @@ void cShadowMan_BeginShadowBatch(C5Shadow* s) {
         s->drawn = s->n;
         save = g_DrawMode;
         g_DrawMode = 5;
-        D_005392D8 = D_004BC1B0;
+        D_005392D8 = XLib_alphaBlendModes;
         for (i = 0; i < s->n; i++)
             cShadowMan_BuildShadowMap((char*)s, i);
         g_DrawMode = save;
@@ -806,7 +806,7 @@ extern "C" void cShadowMan_AssignShadow(Shadow_003D3D50* sh, int idx, V_003D3D50
                         mn = XformPt(mn, WorldX(x));
                         mx = XformPt(mx, World(rc->obj));
                     }
-                    bool hit = XLib_TestBBox_cMatrixR_cVectorR_cVectorR((Obj_003D3D50*)((char*)&g_Video), &p->x50, &mn, &mx) != 0x80;
+                    bool hit = XLib_TestBBox_cMatrixR_cVectorR_cVectorR((Obj_003D3D50*)((char*)&gXLib), &p->x50, &mn, &mx) != 0x80;
                     if (hit) {
                         int n = rc->nProj;
                         if (n < 24) {
@@ -1021,7 +1021,7 @@ extern "C" int cShadowMan_AddProjTex(Shadow_003D4350* sh, Obj* o, V_003D4350* po
                 far = dist + back;
                 fov = Libc_Atanf(size / dist);
                 {
-                    float fog = XLib_GetFogVal((Renderer*)((char*)&g_Video), pos);
+                    float fog = XLib_GetFogVal((Renderer*)((char*)&gXLib), pos);
                     p = &sh->proj[sh->nProj];
                     p->actor = 0;
                     p->fov = fov;
@@ -1246,7 +1246,7 @@ extern "C" void cShadowMan_ProcessCaster(Shadow_003D4810* sh, int idx)
             type = PT1;
             extra = 0.0f;
         } else {
-            Cp_(&camPos, Inverse(*(M_003D4810*)(((char*)&g_Video) + D_00538C64 * 0x40 + 0xA80)));
+            Cp_(&camPos, Inverse(*(M_003D4810*)(((char*)&gXLib) + D_00538C64 * 0x40 + 0xA80)));
             dist = (camPos - l->pos).Length();
             fov = Libc_Atanf(radius / dist);
             n = dist - 3.0f * radius - 6.0f;

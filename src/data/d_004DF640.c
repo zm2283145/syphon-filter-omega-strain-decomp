@@ -55,7 +55,7 @@ extern void cLightSrc_GetAttenDist();
 extern void cSpecFx_SfxUpdate();
 extern void cSpecFx_SfxRender();
 
-void *D_004DF640[24] = {
+void *cXformNode_vtable[24] = {
     0, 0, &cXformNode_dtor, &cXformNode_SetMatrix,
     &cXformNode_SetRotationMatrix, &cXformNode_SetTranslation, &cXformNode_Transform, &cXformNode_Rotate_cMatrixR,
     &cXformNode_Rotate_cQuaternionR, &cXformNode_Translate, &cXformNode_GetMatrix_ParentRelative, &cXformNode_GetRotationMatrix_ParentRelative,
@@ -64,7 +64,7 @@ void *D_004DF640[24] = {
     &cXformNode_AddChild, &cXformNode_RemoveChild, &cXformNode_UpdateTreeNode, 0,
 };
 
-void *D_004DF6A0[24] = {
+void *cXform_vtable[24] = {
     0, 0, &cXform_dtor, &cXform_SetMatrix,
     &cXform_SetRotationMatrix, &cXform_SetTranslation, &cXform_Transform, &cXform_Rotate_cMatrixR,
     &cXform_Rotate_cQuaternionR, &cXform_Translate, &cXform_GetMatrix_ParentRelative, &cXform_GetRotationMatrix_ParentRelative,

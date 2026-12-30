@@ -7,7 +7,7 @@
 /* merge_units: begin libkernl_116210 */
 typedef struct SemaParam_00116210 { int count; int max_count; int init_count; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam_00116210;
 extern int CreateSema(SemaParam_00116210* p);
-int D_004868D0 = 0;
+int __sce_sema_id = 0;
 int D_004868D4 = 0;
 void supplement_crt0(void)
 {
@@ -17,7 +17,7 @@ void supplement_crt0(void)
     a.init_count = 1;
     b.max_count = 1;
     b.init_count = 1;
-    D_004868D0 = CreateSema(&a);
+    __sce_sema_id = CreateSema(&a);
     D_004868D4 = CreateSema(&b);
 }
 /* merge_units: end libkernl_116210 */

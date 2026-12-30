@@ -10,7 +10,7 @@ extern void conv_addr_to_inet(void *, const char *);
 extern void Libc_Bcopy(const void *, void *, int);
 extern HE D_00533700;
 extern char *D_00492CF0[];
-extern char *D_00492CF8[];
+extern char *static_h_addr_list[];
 extern char D_005335F8[];
 extern char D_00533600[];
 
@@ -67,8 +67,8 @@ HE *sceInsockGethostbyaddr(const char *addr, int len, int type)
     h->h_length = len;
     Libc_Bcopy(addr, D_005335F8, 4);
     s->herr = 0;
-    D_00492CF8[0] = D_005335F8;
-    h->h_addr_list = D_00492CF8;
+    static_h_addr_list[0] = D_005335F8;
+    h->h_addr_list = static_h_addr_list;
     thread_leave(s, 0);
     return h;
 }

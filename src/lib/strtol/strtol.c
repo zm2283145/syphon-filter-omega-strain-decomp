@@ -1,7 +1,7 @@
 /* newlib strtol.c: _strtol_r and strtol.  Compiler: EE-GCC 2.96 -O2 -G0. */
 struct _reent { int _errno; };
-extern struct _reent *D_00489738;   /* _impure_ptr */
-#define _REENT D_00489738
+extern struct _reent *_impure_ptr;   /* _impure_ptr */
+#define _REENT _impure_ptr
 extern const char D_00499C70[];
 #define _U 01
 #define _L 02

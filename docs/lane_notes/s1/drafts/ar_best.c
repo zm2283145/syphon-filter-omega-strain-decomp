@@ -59,7 +59,7 @@ VV cPointMass_GetDisplacement(void*);
 unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithOtherHumans(Phys_L*, V4*, V4*, float);
 VV opMul(float, V4*);
 }
-extern char D_004A03C8[], D_004A03D0[], D_004A03D8[];
+extern char cHumanCollisionRoutine_kFloorAnchorName[], cHumanCollisionRoutine_kLedgeAnchorName[], cHumanCollisionRoutine_kLadderAnchorName[];
 extern V4 D_004A03F0;
 extern float D_004A0348, D_004A0350;
 typedef struct { int x, y, z, w; } __attribute__((aligned(16))) V4I;
@@ -550,9 +550,9 @@ static inline V4* CP_L(const C4c& c) { return (V4*)&c.v; }extern "C" void ActorP
     float sc;
     float s;
 
-    r0 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03C8);
-    r1 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03D0);
-    r2 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03D8);
+    r0 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kFloorAnchorName);
+    r1 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kLedgeAnchorName);
+    r2 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kLadderAnchorName);
     oldE0 = p->fE0;
     if (HasB0_L(r0)) h = 0.0f; else h = p->f394;
     { void* d = &old380; int m = 0xFF7FFFFF; p->iE0 = m; p->iE4 = m;

@@ -12,8 +12,8 @@
 #pragma mpwc_relax on
 int Global_Shatter(int, int, int);                      
 int nGobjManager_LookupGOBJ_cObjectIdR(int *);                       
-extern unsigned char D_005721D0;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bInCallback;
 
 #pragma push
 #pragma opt_common_subs off
@@ -22,10 +22,10 @@ int cNetShatterMsg_NetShatterMsgCallback(int d0, int d1, int d2, char * arg3) {
     int temp_v0;
     int temp_s0;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
-    if (D_005721D0 != 0) {
+    if (cDME_m_bNetSync != 0) {
         sl.f28[0] = F_(arg3, 0x8, int);
         sl.f24 = F_(arg3, 0xC, int);
         temp_s0 = nGobjManager_LookupGOBJ_cObjectIdR(sl.f28);
@@ -34,7 +34,7 @@ int cNetShatterMsg_NetShatterMsgCallback(int d0, int d1, int d2, char * arg3) {
             Global_Shatter(temp_s0, temp_v0, 1);
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x10;
 }
 #pragma pop
@@ -47,13 +47,13 @@ static inline void merge_flush_func_003167C0(void) {} /* merge_units */
 #include "net_register_type.h"
 
 typedef struct Proto_0020E420 { int a; int b; } Proto_0020E420;
-extern int D_0052ACB8;
+extern int cNetShatterMsg_m_uiMsgID;
 extern int cNetShatterMsg_NetShatterMsgCallback(int, int, int, char*);
 
 NETREG_BEGIN(cNetShatterMsg_InitNet, Proto_0020E420)
 NETREG_FIELD(a, 4, 1)
 NETREG_FIELD(b, 4, 1)
-NETREG_END(&D_0052ACB8, cNetShatterMsg_NetShatterMsgCallback)
+NETREG_END(&cNetShatterMsg_m_uiMsgID, cNetShatterMsg_NetShatterMsgCallback)
 static inline void merge_flush_func_00316860(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00316860 */
@@ -74,7 +74,7 @@ int cNetShatterMsg_Pack(Msg* m, int p1, int* type, int p3, int p4, unsigned int 
         out->b = m->b;
         if (type) {
             result = 16;
-            *type = D_0052ACB8;
+            *type = cNetShatterMsg_m_uiMsgID;
         }
     }
     return result;

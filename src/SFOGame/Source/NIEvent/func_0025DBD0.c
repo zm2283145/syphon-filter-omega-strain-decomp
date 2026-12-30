@@ -20,7 +20,7 @@ extern "C" void std_vector_imp_cVector_reserve(V25DBD0* v, unsigned int n)
     if (v->cap < n) {
         unsigned int max = 0x600000;
         if (n > max) {
-            Libc_Fprintf(D_00489738->stream, D_004A7D10);
+            Libc_Fprintf(_impure_ptr->stream, D_004A7D10);
             Libc_Abort();
         }
         V25DBD0 tmp;

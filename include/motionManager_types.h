@@ -3,7 +3,7 @@
 
 /*
  * Motion manager (motionManager.cc): a single heap-allocated tree/map
- * object (0x10 bytes) held in g_MotionManager.
+ * object (0x10 bytes) held in cMotionManager_mUpdateList.
  */
 
 typedef struct MotionManager {

@@ -275,13 +275,13 @@ struct Self {
 struct Fog { char pad[0x150]; float fogNear, fogFar, zNear, zFar; int ci[4]; float cf[4]; };
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int D_00538C64;
 extern char D_00538C68;
 extern int g_DrawMode;
 extern long long D_005392D8;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern float D_00539170[4];
 extern char D_004AB158[];
 void XLib_ClearZBuffer(char* p);
@@ -324,11 +324,11 @@ extern char g_GameState;
 extern char g_GameState []; /* merge_units */
 #define g_GameState (*(char*)&g_GameState) /* merge_units */
 
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 }
 
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
-#define STK(i) ((M*)(g_Video + 0xA80 + (i) * 0x40))
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
+#define STK(i) ((M*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void UnitM(M* m) { M* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void Apply33(V* out, const V* v, const M* m) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(out), "r"(m), "r"(v) : "memory"); }
@@ -505,13 +505,13 @@ extern "C" int GuiScoresEquip_ManRender(Self* self0)
     int j;
     Self* self = self0;
     int saved;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     saved = g_DrawMode;
     e.x = 0.0f; e.y = 5.0f; e.z = 1.5f; e.w = 1.0f;
     *STK(D_00538C64 + 1) = *STK(D_00538C64);
     g_DrawMode = 0x15;
     D_00538C64++;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     {
         float ka; ka = 0.5235988f; Cam* c = &SLOT(D_00538C60)->cam; c->fov = ka; c->f2E4 = 1.0000001f; c->f2EC = 40.0f;
         c->b2F6 = 1;
@@ -581,7 +581,7 @@ extern "C" int GuiScoresEquip_ManRender(Self* self0)
             }
         }
         if (last != -1) {
-            bool ph = !g_IsMultiplayer || self->b22C;
+            bool ph = !cDME_m_bIsMultiplayer || self->b22C;
             self->b22C = 0;
             if (ph) cMotionManager_NextFrame(t);
             for (j = 0; j < 4; j++) {
@@ -592,7 +592,7 @@ extern "C" int GuiScoresEquip_ManRender(Self* self0)
             }
         }
     }
-    XLib_Restore(g_Video);
+    XLib_Restore(gXLib);
     {
         Slot* s = SLOT(D_00538C60);
         s->cam.f2E0 = 0;
@@ -630,12 +630,12 @@ static inline void merge_flush_func_0035B390(void) {} /* merge_units */
  */
 
 
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern int cLightMan_BuildVisibleLightSubset(void* p);
 extern int GuiWidget_onRender(void* self);
 
 int GuiScoresEquip_onRender(void* self) {
-    cLightMan_BuildVisibleLightSubset(g_LightMgr);
+    cLightMan_BuildVisibleLightSubset(gLightMan);
     return GuiWidget_onRender(self);
 }
 static inline void merge_flush_func_0035BF70(void) {} /* merge_units */
@@ -888,7 +888,7 @@ extern "C" void GuiScoresEquip_onAdvanceTime(Screen_35BFB0* s, float dt)
                     } else {
                         int idx;
                         s->f48[m]->flags |= 2;
-                        if (g_IsMultiplayer) {
+                        if (cDME_m_bIsMultiplayer) {
                             bool ok = false;
                             if (p->f58 && p->f58->IsActive()) ok = true;
                             if (ok) idx = Slot_35BFB0(p);
@@ -1125,7 +1125,7 @@ void GuiScoresEquip_onAdd(Screen* s)
             s->tab[i] = GuiWidget_FindChild_charP(s, buf);
             if (s->tab[i]) s->tab[i]->flags &= ~2;
         }
-        if (g_IsMultiplayer && s->tab[0]) {
+        if (cDME_m_bIsMultiplayer && s->tab[0]) {
             Stats* r = 0;
             GuiWidget_SendMessage(s, s->tab[0], 4, (int)D_004BB5B8, (int)&r);
             if (r) {
@@ -1255,9 +1255,9 @@ struct V0035D1F0 { virtual void v0(int f); virtual int v1(); virtual int v2(); v
 struct O0035D1F0 { void* vt; char pad[0x1A0]; V0035D1F0* items[4]; V0035D1F0* p1B4; };
 extern "C" {
 
-extern char g_AgentPartCache[];
+extern char monster[];
 extern char D_004DF140[];
-extern char D_004E1220[];
+extern char GuiSaveAgentWidget_vtable[];
 extern int D_00506500;
 void cMemMan_Deallocate(int pool, void* p, char* file, int line);
 void Monster_RestoreLockedPartsTex(void* p);
@@ -1401,7 +1401,7 @@ struct Rate_D430 { char d[0x10]; };
 
 extern "C" {
 extern char D_004DA470[];
-extern signed char D_00493A60;
+extern signed char savedPlayerSex;
 extern char D_004BB600[];
 extern char D_004BB618[];
 extern char D_004BB628[];
@@ -1409,8 +1409,8 @@ extern char D_004BB4B8[];
 extern char D_004BB4C8[];
 extern char D_004BB640[];
 extern char D_004FFBC0[];
-extern char g_IdentityMatrix[];
-extern Blk_D430 D_0055D510[];
+extern char cMatrix_sUnitMatrix[];
+extern Blk_D430 savedPlayerSKLs[];
 extern V4_D430 D_00492EA0;
 #if 0 /* merge_units */
 extern unsigned char g_GameState;
@@ -1418,7 +1418,7 @@ extern unsigned char g_GameState;
 #define g_GameState (*(unsigned char*)&g_GameState) /* merge_units */
 
 extern void* D_004FFC04;
-extern void* D_004F77A0;
+extern void* gAnimationSet;
 void FrontEnd_GetCharacterData(void* p);
 void GuiWidget_ctor(Self_D430* self);
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
@@ -1634,7 +1634,7 @@ extern "C" Self_D430* GuiScoresEquip_ctor(Self_D430* p0)
             *(char**)p = D_004DA470;
             ((int*)p)[0x60 / 4] = 0;
             ((int*)p)[0x64 / 4] = 0;
-            cGOBJ_CreateXform(p, g_IdentityMatrix, 0);
+            cGOBJ_CreateXform(p, cMatrix_sUnitMatrix, 0);
             ((int*)p)[0x30 / 4] = 0;
         }
         self->gobj = p;
@@ -1658,7 +1658,7 @@ extern "C" Self_D430* GuiScoresEquip_ctor(Self_D430* p0)
             V4C_D430 r;
             Q3D_D430(&self->f1C0, &r1, &self->f1D0, r, pb);
         }
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             V4C_D430 v(-3.2f, 8.0f, -2.0f, 1.0f);
             QAsgB_D430(&self->pos[0], &v);
         } else {
@@ -1690,7 +1690,7 @@ extern "C" Self_D430* GuiScoresEquip_ctor(Self_D430* p0)
                 { M4_D430* pr = &rot; float z = 0.0f; cMatrix_Set_ColumnMajorForm(pr, c, -s, z, s, c, z, z, z, 1.0f); }
                 { M4_D430* pr = &rot; xf->SetMtx(pr); }
             }
-            { int n = 0x44; int j = D_00493A60; Model_D430* m = self->models[i]; Man_D430* mn = MAN(m); QCopy_D430(APP_D430(mn), (Blk_D430*)((int)D_0055D510 + j * 0x440), n); }
+            { int n = 0x44; int j = savedPlayerSex; Model_D430* m = self->models[i]; Man_D430* mn = MAN(m); QCopy_D430(APP_D430(mn), (Blk_D430*)((int)savedPlayerSKLs + j * 0x440), n); }
             cMan_SortParts(MAN(self->models[i]));
             kind = SKL_FindSex(APP_D430(MAN(self->models[i])));
             {
@@ -1700,7 +1700,7 @@ extern "C" Self_D430* GuiScoresEquip_ctor(Self_D430* p0)
             }
             self->models[i]->Init(1);
             if (g_GameState == 2) {
-                void* a = D_004F77A0;
+                void* a = gAnimationSet;
                 void** an = (void**)((char*)self->models[i] + 0x2EC0);
                 cSkaParams_HandleNewAnimationSet(an + 4, a);
                 *an = a;
@@ -1779,20 +1779,20 @@ static inline void merge_flush_func_0035DF30(void) {} /* merge_units */
 typedef struct FlagByte { unsigned char flag : 1; unsigned char rest : 7; } FlagByte;
 typedef struct FlagRow { FlagByte b[16]; } FlagRow;
 #if 0 /* merge_units */
-extern FlagRow* D_004EE620;
+extern FlagRow* cTeam_team;
 #endif /* merge_units */
-extern unsigned char* D_004EE620; /* merge_units */
-#define D_004EE620 (*(FlagRow **)&D_004EE620) /* merge_units */
+extern unsigned char* cTeam_team; /* merge_units */
+#define cTeam_team (*(FlagRow **)&cTeam_team) /* merge_units */
 
 
 
 /* Clears flag bit 0 of byte [col] in row [row] of the global flag table. */
 void TeamDelEnemy_int_int_2(int row, int col)
 {
-    D_004EE620[row].b[col].flag = 0;
+    cTeam_team[row].b[col].flag = 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_0035DF40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035DF40 */
@@ -1805,21 +1805,21 @@ typedef struct SlotFlags {
 } SlotFlags;
 
 #if 0 /* merge_units */
-extern char* D_004EE620; /* table of 16-byte rows of flag bytes */
+extern char* cTeam_team; /* table of 16-byte rows of flag bytes */
 #endif /* merge_units */
-#define D_004EE620 (*(char **)&D_004EE620) /* merge_units */
+#define cTeam_team (*(char **)&cTeam_team) /* merge_units */
 
 
 
 
 
-/* Sets flag bit 0 of byte `col` in row `row` of the D_004EE620 table. */
+/* Sets flag bit 0 of byte `col` in row `row` of the cTeam_team table. */
 void TeamSetEnemy_int_int_2(int row, int col) {
-    SlotFlags* flags = (SlotFlags*)(D_004EE620 + row * 16 + col);
+    SlotFlags* flags = (SlotFlags*)(cTeam_team + row * 16 + col);
     flags->set = 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_0035DF70(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035DF70 */
@@ -1828,7 +1828,7 @@ static inline void merge_flush_func_0035DF70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "grid16_flag_test.h"
 
-DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_2, D_004EE620)
+DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_2, cTeam_team)
 static inline void merge_flush_func_0035DFA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0035DFA0 */

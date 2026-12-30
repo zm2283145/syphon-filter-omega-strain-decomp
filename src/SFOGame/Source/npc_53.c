@@ -29,10 +29,10 @@ static inline void merge_flush_func_00158980(void) {}
 /* merge_units: begin func_001589D0 */
 #pragma push /* merge_units */
 extern void std_list_deleter_voidPtr_erase_listdeleter_listdeleter(int* out, int* key, int* value, int** ref);
-extern int g_NpcThinkList;
+extern int cNPC_activeList;
 extern int D_004EA194;
 extern int D_004EA198;
-extern int g_NpcDeadList;
+extern int cNPC_deadActiveNpcs;
 extern int D_004EA374;
 extern int D_004EA378;
 extern int D_004EA1B0;
@@ -53,10 +53,10 @@ void cNPC_SystemClear(void) {
 
     ref1 = &D_004EA194;
     value1 = D_004EA198;
-    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&out1, &g_NpcThinkList, &value1, &ref1);
+    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&out1, &cNPC_activeList, &value1, &ref1);
     ref2 = &D_004EA374;
     value2 = D_004EA378;
-    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&out2, &g_NpcDeadList, &value2, &ref2);
+    std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&out2, &cNPC_deadActiveNpcs, &value2, &ref2);
     ref3 = &D_004EA1B4;
     value3 = D_004EA1B8;
     std_list_deleter_voidPtr_erase_listdeleter_listdeleter(&out3, &D_004EA1B0, &value3, &ref3);

@@ -14,7 +14,7 @@ typedef struct NsConn {
 } NsConn;
 typedef struct NsAddr { int x0; int x4; unsigned char b8; char pad[3]; } NsAddr;
 extern unsigned char D_004908EC;
-extern unsigned short D_004908F0;
+extern unsigned short gnConnectionArraySize;
 extern unsigned char D_004AF4E8;
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -47,7 +47,7 @@ int rt_msg_client_iconnect(unsigned short *out, NsCfg *cfg)
     if (!cfg->port) return 2;
     if (!cfg->x38) return 2;
     if (cfg->mode >= 2u) return 2;
-    *out = D_004908F0 + 1;
+    *out = gnConnectionArraySize + 1;
     if ((r = rt_msg_client_create_new_connection_index(&id, cfg->mode, cfg->x28, cfg->x2C)) != 0) return r;
     *out = id;
     KM_Destroy(id);

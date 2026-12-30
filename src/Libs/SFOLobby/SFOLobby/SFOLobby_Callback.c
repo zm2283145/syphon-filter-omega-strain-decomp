@@ -21,7 +21,7 @@ extern "C" int D_00584540;
 extern "C" char* D_00584530;
 extern "C" char* D_00584534;
 extern "C" char* D_00584538;
-extern "C" char* D_00585E60;
+extern "C" char* SFOLobby_g_ThisLobby;
 
 extern "C" void SFOLobby_Callback_SystemMessage(LMsg* m) {
     char buf[0x200];
@@ -52,7 +52,7 @@ extern "C" void SFOLobby_Callback_SystemMessage(LMsg* m) {
         } else {
             memcpy(big.data, m->data, big.len);
         }
-        SFOLobbyList_Append(D_00585E60 + 0x38, &big);
+        SFOLobbyList_Append(SFOLobby_g_ThisLobby + 0x38, &big);
         return;
     }
     if (m->len >= 0x80) return;
@@ -118,7 +118,7 @@ extern "C" void SFOLobby_Callback_SystemMessage(LMsg* m) {
         break;
     }
     if (send)
-        SFOLobbyList_Append(D_00585E60 + 0x1C, &sm);
+        SFOLobbyList_Append(SFOLobby_g_ThisLobby + 0x1C, &sm);
 }
 static inline void merge_flush_func_00445F90(void) {} /* merge_units */
 #pragma pop /* merge_units */

@@ -283,10 +283,10 @@ union ItU_40B510 { int* p; };
 struct It_40B510 { int* p; It_40B510() {} };
 extern "C" {
 #if 0 /* merge_units */
-extern GobjMap D_00571C10;
+extern GobjMap cBaseObjList_sObjMap;
 #endif /* merge_units */
-extern char D_00571C10 []; /* merge_units */
-#define D_00571C10 (*(GobjMap*)&D_00571C10) /* merge_units */
+extern char cBaseObjList_sObjMap []; /* merge_units */
+#define cBaseObjList_sObjMap (*(GobjMap*)&cBaseObjList_sObjMap) /* merge_units */
 
 extern GobjMapNode D_00571C14;
 #if 0 /* merge_units */
@@ -362,7 +362,7 @@ void cBaseObjList_Purge(GobjScope* self)
     while ((std_vector_cObjectId_pointer2iterator(&e, &self->ids, std_vector_imp_cObjectId_end(&self->ids)), Ne_40B510(it.p, e.p))) {
         GobjMapNode* nd;
         id.word = *it.p;
-        std_tree_pair_cObjectId_value_compare_find(&node, &D_00571C10, &id);
+        std_tree_pair_cObjectId_value_compare_find(&node, &cBaseObjList_sObjMap, &id);
 #if REGION_KOR
         if (Ne_40B510((int*)(nd = node), (int*)&D_00571C14)) {
 #else
@@ -372,7 +372,7 @@ void cBaseObjList_Purge(GobjScope* self)
             Remove_40B510(&self->objects, (int)nd->object, &fill);
             if (!self->parent) {
                 n = nd;
-                std_tree_pair_cObjectId_value_compare_erase(&D_00571C10, &n);
+                std_tree_pair_cObjectId_value_compare_erase(&cBaseObjList_sObjMap, &n);
             }
         }
         it.p++;
@@ -380,7 +380,7 @@ void cBaseObjList_Purge(GobjScope* self)
     std_vector_deleter_cObjectId_clear(&self->ids);
 }
 #pragma pop
-#undef D_00571C10 /* merge_units */
+#undef cBaseObjList_sObjMap /* merge_units */
 #undef std_vector_imp_cObjectId_begin /* merge_units */
 #undef std_vector_pod_int_resize /* merge_units */
 static inline void merge_flush_func_0040B510(void) {} /* merge_units */
@@ -398,19 +398,19 @@ static inline void merge_flush_func_0040B6C0(void) {} /* merge_units */
 
 /* merge_units: begin func_0040B6D0 */
 #pragma push /* merge_units */
-#define D_00571C10 (*(GobjMap*)&D_00571C10) /* merge_units */
+#define cBaseObjList_sObjMap (*(GobjMap*)&cBaseObjList_sObjMap) /* merge_units */
 extern void std_tree_pair_cObjectId_value_compare_find(GobjMapNode** result, GobjMap* map, const GobjId* id);
 
 /* Find the object associated with an ID in the global registry map. */
 GobjEntry* cBaseObjList_LookupObj(GobjScope* unused, const GobjId* id)
 {
     GobjMapNode* node;
-    std_tree_pair_cObjectId_value_compare_find(&node, &D_00571C10, id);
+    std_tree_pair_cObjectId_value_compare_find(&node, &cBaseObjList_sObjMap, id);
     if (node == &D_00571C14)
         return 0;
     return node->object;
 }
-#undef D_00571C10 /* merge_units */
+#undef cBaseObjList_sObjMap /* merge_units */
 static inline void merge_flush_func_0040B6D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040B6D0 */
@@ -451,9 +451,9 @@ int std_vector_cSystemPtr_push_back(); /* merge_units */
 
 extern void std_tree_pair_cObjectId_value_compare_insert_one(Res40B790* out, void* map, Pair40B790* p);
 #if 0 /* merge_units */
-extern char D_00571C10[];
+extern char cBaseObjList_sObjMap[];
 #endif /* merge_units */
-#define D_00571C10 (*(char (*)[])&D_00571C10) /* merge_units */
+#define cBaseObjList_sObjMap (*(char (*)[])&cBaseObjList_sObjMap) /* merge_units */
 
 
 
@@ -470,11 +470,11 @@ Pair40B790 p;
     if (n->parent) return cBaseObjList_Add(n->parent, o);
     p.key = o->key;
     p.val = o;
-    std_tree_pair_cObjectId_value_compare_insert_one(&r, D_00571C10, &p);
+    std_tree_pair_cObjectId_value_compare_insert_one(&r, cBaseObjList_sObjMap, &p);
     return r.ok;
 }
 #pragma pop
-#undef D_00571C10 /* merge_units */
+#undef cBaseObjList_sObjMap /* merge_units */
 static inline void merge_flush_func_0040B790(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0040B790 */

@@ -26,21 +26,21 @@ int cNetActivateAndControlMsg_Pack(void* e, int a1, int* type, int a3, int a4, u
 #define cNetActivateAndControlMsg_Pack(a0, a1, a2, a3, a4, a5, a6) ((void)cNetActivateAndControlMsg_Pack((void *)(a0), (int)(a1), (int *)(a2), (int)(a3), (int)(a4), (unsigned int)(a5), (void *)(a6))) /* merge_units */
 
 
-extern void * const D_004E0EA0[];
+extern void * const nMSGLIB_cNetActivateAndControlMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for cNetActivateAndControlMsg: runs the cMessage destructor, optionally frees. */
 extern "C" VtableObject* cNetActivateAndControlMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004E0EA0));
+        self->vtable = ((char*)((char*)nMSGLIB_cNetActivateAndControlMsg_vtable));
         cMessage_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004E0EA0[8] = { (void*)0x0, (void*)0x0, (void*)cNetActivateAndControlMsg_dtor, (void*)cNetActivateAndControlMsg_Clone, (void*)cNetActivateAndControlMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGLIB_cNetActivateAndControlMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetActivateAndControlMsg_dtor, (void*)cNetActivateAndControlMsg_Clone, (void*)cNetActivateAndControlMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 #undef cNetActivateAndControlMsg_Clone /* merge_units */
 #undef cNetActivateAndControlMsg_Pack /* merge_units */
 static inline void merge_flush_func_0042CA40(void) {} /* merge_units */
@@ -54,9 +54,9 @@ static inline void merge_flush_func_0042CA40(void) {} /* merge_units */
 struct V2CAA0 { union { struct { unsigned int a, b; char* c; } l; struct { unsigned char f : 1; unsigned char n : 7; char buf[11]; } s; } u; };
 extern "C" char D_004DFD80[];
 #if 0 /* merge_units */
-extern "C" void* const D_004E0EA0[];
+extern "C" void* const nMSGLIB_cNetActivateAndControlMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0EA0 (*(void * const (*)[])&D_004E0EA0) /* merge_units */
+#define nMSGLIB_cNetActivateAndControlMsg_vtable (*(void * const (*)[])&nMSGLIB_cNetActivateAndControlMsg_vtable) /* merge_units */
 
 
 /* Clones an activate-and-control message. */
@@ -70,10 +70,10 @@ MSG_CLONE_BEGIN(cNetActivateAndControlMsg_Clone, 0x30, "NetActivateAndControlMsg
     F(int, 0x18) = S(int, 0x18);
     F(int, 0x1C) = S(int, 0x1C);
     F(char, 0x20) = S(char, 0x20);
-    p->vt = ((char*)D_004E0EA0);
+    p->vt = ((char*)nMSGLIB_cNetActivateAndControlMsg_vtable);
     F(V2CAA0, 0x24) = S(V2CAA0, 0x24);
 MSG_CLONE_END
-#undef D_004E0EA0 /* merge_units */
+#undef nMSGLIB_cNetActivateAndControlMsg_vtable /* merge_units */
 static inline void merge_flush_func_0042CAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042CAA0 */
@@ -85,7 +85,7 @@ extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(void* p);
 extern int NetMessageField(void* a, void* b, int c, int d);
 extern int NetRegisterMessage(void* t, int id, void* fn);
-extern int D_00582688;
+extern int nMSGLIB_cNetActivateAndControlMsg_m_uiMsgID;
 extern int cNetActivateAndControlMsg_ActivateAndControlCallback(int, int, int, void*);
 /* Registers the activate-and-control net message fields and its receive callback. */
 unsigned char cNetActivateAndControlMsg_InitNet(void) {
@@ -94,7 +94,7 @@ unsigned char cNetActivateAndControlMsg_InitNet(void) {
     int busy;
     unsigned char r = 0;
     busy = NetRegisterMessageStart();
-    if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 && NetRegisterMessage(&D_00582688, 2, cNetActivateAndControlMsg_ActivateAndControlCallback) == 0) {
+    if (!busy && cMessage_RegisterFields(buf) && !busy && NetMessageField(buf, a, 4, 1) == 0 && NetRegisterMessage(&nMSGLIB_cNetActivateAndControlMsg_m_uiMsgID, 2, cNetActivateAndControlMsg_ActivateAndControlCallback) == 0) {
         r = 1;
     }
     return r;
@@ -111,7 +111,7 @@ static inline void merge_flush_func_0042CBB0(void) {} /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x2C);
 
 /* Serializes an activate-and-control message into the network buffer. */
-DEFINE_MESSAGE_PACK_PRE(cNetActivateAndControlMsg_Pack, 12, D_00582688, PACK_PRE, PACK_BODY)
+DEFINE_MESSAGE_PACK_PRE(cNetActivateAndControlMsg_Pack, 12, nMSGLIB_cNetActivateAndControlMsg_m_uiMsgID, PACK_PRE, PACK_BODY)
 static inline void merge_flush_func_0042CC40(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0042CC40 */
@@ -140,14 +140,14 @@ extern void* cMessage_dtor(void* e, short f);
 
 
 
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node0042CCC0** out, void* map, int* key);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node0042CCC0** out, void* in);
 
 
-extern char D_00582680[];
-extern unsigned char D_005721D0;
+extern char nMSGLIB_cNetActivateAndControlMsg_m_Name[];
+extern unsigned char cDME_m_bNetSync;
 }
 /* Returns whether two tree nodes are the same. */
 static inline int Eq0042CCC0(Node0042CCC0* a, Node0042CCC0* b) { return a == b; }
@@ -158,7 +158,7 @@ static inline int Eq0042CCC0(Node0042CCC0* a, Node0042CCC0* b) { return a == b; 
 extern "C" int cNetActivateAndControlMsg_ActivateAndControlCallback(int a0, int a1, int a2, void* packet) {
     Arg0042CCC0* arg = (Arg0042CCC0*)packet;
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Evt0042CCC0 e;
         int k[1];
         Node0042CCC0* end[1];
@@ -166,29 +166,29 @@ extern "C" int cNetActivateAndControlMsg_ActivateAndControlCallback(int a0, int 
         int tmp[1];
         Node0042CCC0* n;
         Arg0042CCC0* a = arg;
-        cMessage_ctor_cMessageNameR(&e, D_00582680);
-        e.vt = ((char*)D_004E0EA0);
+        cMessage_ctor_cMessageNameR(&e, nMSGLIB_cNetActivateAndControlMsg_m_Name);
+        e.vt = ((char*)nMSGLIB_cNetActivateAndControlMsg_vtable);
         e.f2C = a->a8;
         k[0] = a->a4;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq0042CCC0(n, end[0]) ^ 1) {
             Obj0042CCC0* o = n->val;
             if (o) {
                 Ev2_0042CCC0 e2;
                 int v = o->fC;
-                cMessage_ctor_cMessageNameR((Evt0042CCC0*)&e2, D_00582680);
-                e2.vt = ((char*)D_004E0EA0);
+                cMessage_ctor_cMessageNameR((Evt0042CCC0*)&e2, nMSGLIB_cNetActivateAndControlMsg_m_Name);
+                e2.vt = ((char*)nMSGLIB_cNetActivateAndControlMsg_vtable);
                 e2.f1C = 0x40;
                 e2.f2C = v;
                 QueueMessage_cMessageR_cSystemP_int_int((Evt0042CCC0*)&e2, o, 0, 0);
-                e2.vt = ((char*)D_004E0EA0);
+                e2.vt = ((char*)nMSGLIB_cNetActivateAndControlMsg_vtable);
                 cMessage_dtor((Evt0042CCC0*)&e2, 0);
             }
         }
-        e.vt = ((char*)D_004E0EA0);
+        e.vt = ((char*)nMSGLIB_cNetActivateAndControlMsg_vtable);
         cMessage_dtor(&e, 0);
     }
     return 0xC;
@@ -218,16 +218,16 @@ extern void cNetTransferRecvMsg_dtor();
 extern void cNetTransferRecvMsg_v01();
 extern void cNetTransferRecvMsg_v02();
 void * const D_004E1160[8] = { (void*)0x0, (void*)0x0, (void*)cNetTransferRecvMsg_dtor, (void*)cNetTransferRecvMsg_v01, (void*)cNetTransferRecvMsg_v02, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
-extern unsigned char D_005721C0;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsHost;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_00583990;
 
 void NetObjectMgr_RequestRemoveTransferTimer(int *arg0) {
     struct { char * f20[7]; int f3C; signed char f40[4]; int f44[3]; } sl;
     int var_v0;
 
-    if (g_IsMultiplayer != 0) {
-        var_v0 = D_005721C0;
+    if (cDME_m_bIsMultiplayer != 0) {
+        var_v0 = cDME_m_bIsHost;
     } else {
         var_v0 = 1;
     }

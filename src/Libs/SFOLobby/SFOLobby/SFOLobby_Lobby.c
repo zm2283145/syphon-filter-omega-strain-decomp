@@ -33,7 +33,7 @@ void SFOLobby_RefreshAgentData(SFOLobby *, int, char *, int, LobbyPlayerInfo *);
 #define strlen(a0) ((unsigned int)strlen((a0))) /* merge_units */
 extern char D_004C0F38[];
 extern char D_004C0F50[];
-extern SFOLobby *D_00585E60;
+extern SFOLobby *SFOLobby_g_ThisLobby;
 extern int D_00497938;
 }
 
@@ -76,22 +76,22 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
     int i;
     char *p;
 
-    if (D_00585E60 != 0) {
-        list = &D_00585E60->listA8;
+    if (SFOLobby_g_ThisLobby != 0) {
+        list = &SFOLobby_g_ThisLobby->listA8;
         if (list != 0) {
             if (Libc_Sscanf(arg3, D_004C0F38, &idx, &key, &third) != 3)
                 return;
             idx--;
-            if (idx >= D_00585E60->array00.count)
+            if (idx >= SFOLobby_g_ThisLobby->array00.count)
                 return;
-            g = (Game *)SFOLobbyList_GetSlot(&D_00585E60->array00, idx);
+            g = (Game *)SFOLobbyList_GetSlot(&SFOLobby_g_ThisLobby->array00, idx);
             if (g == 0)
                 return;
             if (key != g->id || g->f8 == 0)
                 return;
             if (*(int *)(arg3 + 0x18) == 0) {
                 slot = g->f10 + idx * D_00497938;
-                lobby = D_00585E60;
+                lobby = SFOLobby_g_ThisLobby;
                 Grow(lobby, slot + 1);
                 e = (LobbyBuddyEntry *)SFOLobbyList_GetSlot(list, slot);
                 memset(e, 0, 0x50);
@@ -125,19 +125,19 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
                     ok = false;
                 if (n1 < 1 || n1 > 4)
                     ok = false;
-                if (n2 < 0 || n2 >= D_00585E60->array54.count)
+                if (n2 < 0 || n2 >= SFOLobby_g_ThisLobby->array54.count)
                     ok = false;
                 if (n3 < 0 || (unsigned int)n3 >= 6)
                     ok = false;
                 if (ok) {
-                    SFOLobby_RefreshAgentData(D_00585E60, n4, name, 0, 0);
+                    SFOLobby_RefreshAgentData(SFOLobby_g_ThisLobby, n4, name, 0, 0);
                     {
                         SFOLobby *lb;
                         int wid;
                         int acc;
                         int j;
                         acc = n4;
-                        lb = D_00585E60;
+                        lb = SFOLobby_g_ThisLobby;
                         wid = *(int *)(arg3 + 0x1C);
                         for (j = 0; j < lb->listA8.count; j++) {
                             LobbyBuddyEntry *r = (LobbyBuddyEntry *)SFOLobbyList_GetSlot(&lb->listA8, j);
@@ -161,7 +161,7 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
                 if (g->f10 != D_00497938) {
                     slot = g->f10 + D_00497938 * idx;
                     if (g->f10 != 0) {
-                        lobby = D_00585E60;
+                        lobby = SFOLobby_g_ThisLobby;
                         Grow(lobby, slot);
                         if (slot != -1) {
                             if (slot == 0)
@@ -171,7 +171,7 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
                                     SFOLobbyList_DeleteSlot(&lobby->listA8, lobby->listA8.count - 1);
                         }
                     } else {
-                        lobby = D_00585E60;
+                        lobby = SFOLobby_g_ThisLobby;
                         if (slot != -1) {
                             if (slot == 0)
                                 SFOLobbyList_ClearList(&lobby->listA8);
@@ -180,8 +180,8 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
                                     SFOLobbyList_DeleteSlot(&lobby->listA8, lobby->listA8.count - 1);
                         }
                     }
-                    for (; idx < (*(SFOLobby *volatile *)&D_00585E60)->array00.count; idx++) {
-                        Game *o = (Game *)SFOLobbyList_GetSlot(&D_00585E60->array00, idx);
+                    for (; idx < (*(SFOLobby *volatile *)&SFOLobby_g_ThisLobby)->array00.count; idx++) {
+                        Game *o = (Game *)SFOLobbyList_GetSlot(&SFOLobby_g_ThisLobby->array00, idx);
                         if (o->f10 == 0) {
                             o->id = 0;
                             o->f4 = 0;
@@ -195,8 +195,8 @@ extern "C" void SFOLobby_Callback_GetGames_44FA70(int d0, int d1, int d2, char *
                 g->f8 = 0;
                 g->fC = SFOLobby_GetMillisecs();
                 SFOLobbyList_SetBusy(list, 0);
-                if (D_00585E60->outList23F0 != 0)
-                    SFOLobbyList_CopyListFrom(D_00585E60->outList23F0, list);
+                if (SFOLobby_g_ThisLobby->outList23F0 != 0)
+                    SFOLobbyList_CopyListFrom(SFOLobby_g_ThisLobby->outList23F0, list);
             }
         }
     }
@@ -424,7 +424,7 @@ static inline void merge_flush_func_00450590(void) {}
 /* True when no lobby instance exists; every reply callback checks this first. */
 int SFOLobby_IgnoreCallbacks(void)
 {
-    return D_00585E60 == 0;
+    return SFOLobby_g_ThisLobby == 0;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_004505C0(void) {}

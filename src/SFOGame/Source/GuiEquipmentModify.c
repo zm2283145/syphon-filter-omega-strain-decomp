@@ -75,10 +75,10 @@ int cWeapon_GetWeaponSlot(short);
 void* GuiManager_OpenGui(void*,char*,char*);
 void GuiWidget_SendMessage(void*,void*,int,int,int=0);
 extern signed char D_00489D62[];
-extern char D_004A9870[],D_004AC2B0[],D_004AC2C8[],D_004AC2D0[],D_004AC2E0[],D_004AC2F0[],D_004AC300[],D_004AC310[],D_004AC320[],D_004AC330[],D_004AC340[],D_004AC350[],D_004AC360[],g_Game[],D_0055A300[];
+extern char D_004A9870[],D_004AC2B0[],D_004AC2C8[],D_004AC2D0[],D_004AC2E0[],D_004AC2F0[],D_004AC300[],D_004AC310[],D_004AC320[],D_004AC330[],D_004AC340[],D_004AC350[],D_004AC360[],gGameSystem[],nDevices_mJoystick[];
 extern void* D_004FFC04;
 extern signed char g_LoadoutPending;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 }
 // Return an integer short-circuit result without a final byte conversion.
 #pragma push
@@ -177,22 +177,22 @@ extern "C" int GuiEquipmentModify_onInput(Screen* arg0, GuiGridInput* arg1) {
             }
         }
         var_s0_2 = 0;
-        if (g_IsMultiplayer != 0) {
+        if (cDME_m_bIsMultiplayer != 0) {
             var_s0_2 = GuiManager_OpenGui(Gui_Manager(), D_004AC2B0, D_004AC2C8);
         } else {
             g_LoadoutPending = 0;
-            cJoystick_Poll(D_0055A300);
+            cJoystick_Poll(nDevices_mJoystick);
         }
         GuiCanvas_Transition(Gui_Canvas(), arg0, var_s0_2);
-        cGameSystem_SendAgentData(g_Game, 0, 0);
+        cGameSystem_SendAgentData(gGameSystem, 0, 0);
         return 1;
     }
     var_v0 = Press(arg1,0x10);
     if (var_v0 != 0) {
-        if (g_IsMultiplayer != 0) {
+        if (cDME_m_bIsMultiplayer != 0) {
             temp_s0 = GuiManager_OpenGui(Gui_Manager(), D_004AC2B0, D_004AC2C8);
             GuiCanvas_Transition(Gui_Canvas(), arg0, temp_s0);
-            cGameSystem_SendAgentData(g_Game, 0, 0);
+            cGameSystem_SendAgentData(gGameSystem, 0, 0);
             return 1;
         }
         temp_s0_2 = nGlobalization_GetString_charP(D_004AC2D0);
@@ -327,7 +327,7 @@ typedef struct Self_D560 {
 } Self_D560;
 
 extern void* g_WeaponDatabase;
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004AC2F0[]; extern char D_004AC300[]; extern char D_004AC310[]; extern char D_004AC320[]; extern char D_004AC330[]; extern char D_004AC340[]; extern char D_004AC350[]; extern char D_004AC360[];
 
 extern char* std_basic_string_char_char_traits_char_c_str(void* str);
@@ -407,7 +407,7 @@ int GuiEquipmentModify_onMessage(Self_D560* self, Wid_D560* w, unsigned short ms
             if (val)
                 self->dst->eq.slots[self->curSlot] = 0;
         }
-        if (cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(g_Game, -1), 1)) {
+        if (cAgentData_HasSpecialBonus(cGameSystem_GetAgentData(gGameSystem, -1), 1)) {
             if (self->curSlot == 3)
                 self->dst->eq.slots[1] = self->dst->eq.slots[0];
             else
@@ -494,7 +494,7 @@ int GuiEquipmentModify_onMessage(Self_D560* self, Wid_D560* w, unsigned short ms
     }
     if (msg == 0x1A && a3 == 0) {
         GuiCanvas_Transition(Gui_Canvas(), self, 0);
-        cGameSystem_Restart(g_Game, 3);
+        cGameSystem_Restart(gGameSystem, 3);
         return 1;
     }
     return GuiWidget_onMessage(self, w, msg, a3, param);
@@ -1053,7 +1053,7 @@ void GuiEquipmentModify_UpdateSelectionList(Self_F090* self)
     int first;
     self->count = 0;
     if (!D_0051EE38) {
-        void* a = cGameSystem_GetAgentData(g_Game, -1);
+        void* a = cGameSystem_GetAgentData(gGameSystem, -1);
         IntVec_F090 list;
         int n;
         int j;
@@ -1296,15 +1296,15 @@ struct GunDisplayBounds {
 struct GuiEquipmentModify;
 
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern unsigned char D_00538C68;
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 void XLib_ClearZBuffer(char*);
 void gunList_GunRender(gunList*, int, void*, int);
 }
-#define TOP() (*(M*)(g_Video + 0xA80 + D_00538C64 * 0x40))
-#define STACK(i) (*(M*)(g_Video + 0xA80 + (i) * 0x40))
+#define TOP() (*(M*)(gXLib + 0xA80 + D_00538C64 * 0x40))
+#define STACK(i) (*(M*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void PushView() { STACK(D_00538C64 + 1) = TOP(); D_00538C64++; }
 static inline void SetView(const M& m) { TOP() = m; D_00538C68 = 1; }
@@ -1319,7 +1319,7 @@ extern "C" void GuiEquipmentModify_DrawGun(void* screen, void* selectedGun, void
     if (gun->hidden) return;
     cBox* box = &gun->box;
     if (!box->IsValid()) return;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     V boxCenter = box->Center();
     boxCenter.w = 1.0f;
     PushView();
@@ -1346,9 +1346,9 @@ extern "C" void GuiEquipmentModify_DrawGun(void* screen, void* selectedGun, void
     view.Translate(Scaled(boxCenter, -minScale));
     SetView(view);
     AppendView(M(minScale, 0.0f, 0.0f, 0.0f, 0.0f, minScale, 0.0f, 0.0f, 0.0f, 0.0f, minScale, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f));
-    gunList_GunRender(gun, 2, g_IdentityMatrix, 1);
+    gunList_GunRender(gun, 2, cMatrix_sUnitMatrix, 1);
     PopView();
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
 }
 static inline void merge_flush_func_002BF4B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1435,7 +1435,7 @@ extern char D_00538C68;
 
 extern int g_DrawMode;
 extern long long D_005392D8;
-extern long long D_004BC1B0;
+extern long long XLib_alphaBlendModes;
 extern float D_00539170[4];
 extern char D_004AC498[];
 void XLib_ClearZBuffer(char* p);
@@ -1464,8 +1464,8 @@ void cMotionManager_NextFrame(float t);
 void GuiEquipmentModify_ManRender(Self* self);
 }
 
-#define SLOT(i) ((Slot*)(g_Video + (i) * 0x110))
-#define STK(i) ((M_002BFA90*)(g_Video + 0xA80 + (i) * 0x40))
+#define SLOT(i) ((Slot*)(gXLib + (i) * 0x110))
+#define STK(i) ((M_002BFA90*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void UnitM(M_002BFA90* m) { M_002BFA90* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 static inline void Apply33(V_002BFA90* out, const V_002BFA90* v, const M_002BFA90* m) { __asm__ volatile("lqc2 vf8, 0x0(%2); lqc2 vf4, 0x0(%1); lqc2 vf5, 0x10(%1); lqc2 vf6, 0x20(%1); vmulax.xyz ACC, vf4, vf8x; vmadday.xyz ACC, vf5, vf8y; vmaddz.xyz vf8, vf6, vf8z; sqc2 vf8, 0x0(%0)" : : "r"(out), "r"(m), "r"(v) : "memory"); }
@@ -1638,13 +1638,13 @@ extern "C" void GuiEquipmentModify_ManRender(Self* self)
     M_002BFA90 cm;
     M_002BFA90 mm;
     int saved;
-    XLib_ClearZBuffer(g_Video);
+    XLib_ClearZBuffer(gXLib);
     saved = g_DrawMode;
     e.x = 0.0f; e.y = 5.0f; e.z = 1.5f; e.w = 1.0f;
     *STK(D_00538C64 + 1) = *STK(D_00538C64);
     g_DrawMode = 0x15;
     D_00538C64++;
-    D_005392D8 = D_004BC1B0;
+    D_005392D8 = XLib_alphaBlendModes;
     {
         float ka; ka = 0.5235988f; Cam* c = &SLOT(D_00538C60)->cam; c->fov = ka; c->f2E4 = 1.0000001f; c->f2EC = 40.0f;
         c->b2F6 = 1;
@@ -1696,7 +1696,7 @@ extern "C" void GuiEquipmentModify_ManRender(Self* self)
         { Mdl* m = self->mdl; m->x38 = 2.0f; }
         self->mdl->Draw();
     }
-    XLib_Restore(g_Video);
+    XLib_Restore(gXLib);
     {
         Slot* s = SLOT(D_00538C60);
         s->cam.f2E0 = 0;
@@ -1732,12 +1732,12 @@ static inline void merge_flush_func_002BFA90(void) {} /* merge_units */
  */
 
 
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern int cLightMan_BuildVisibleLightSubset(void* p);
 extern int GuiWidget_onRender(void* self);
 
 int GuiEquipmentModify_onRender(void* self) {
-    cLightMan_BuildVisibleLightSubset(g_LightMgr);
+    cLightMan_BuildVisibleLightSubset(gLightMan);
     return GuiWidget_onRender(self);
 }
 static inline void merge_flush_func_002C0380(void) {} /* merge_units */
@@ -1781,14 +1781,14 @@ extern "C" {
 typedef struct Hud { char pad[0x14]; unsigned short flags; } Hud;
 typedef struct Self_002C03C0 { char pad[0x80]; int x80; char pad84[0x8D4]; Hud* hud; char* fmt; } Self_002C03C0;
 typedef struct Tbl { char pad[0xF8]; int t[1][4]; } Tbl;
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 extern unsigned char D_005723F8;
 extern unsigned char D_00506518[];
 extern int D_00506508;
 extern float D_00506510;
 extern char D_0048BAA0[][8];
-extern Tbl g_AgentPartCache;
-extern char D_004DAE10[];
+extern Tbl monster;
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern void GuiWidget_onAdvanceTime(Self_002C03C0*, float);
 extern Ent* cNetObj_GetPlayer(int);
 extern void cHuman_CheckForDisconnectedNetworkedPlayer(Ent*);
@@ -1824,7 +1824,7 @@ extern "C" void GuiEquipmentModify_onAdvanceTime(Self_002C03C0* self, float dt) 
     Ent* e;
     int i;
     GuiWidget_onAdvanceTime(self, dt);
-    if (!g_IsMultiplayer) return;
+    if (!cDME_m_bIsMultiplayer) return;
     for (i = 0; i < 4; i++) {
         e = cNetObj_GetPlayer(i);
         if (!e) continue;
@@ -1842,15 +1842,15 @@ extern "C" void GuiEquipmentModify_onAdvanceTime(Self_002C03C0* self, float dt) 
         if (D_00506518[i]) continue;
         D_00506518[i] = 1;
         if (self->x80) {
-            int a = g_AgentPartCache.t[SKL_FindSex(e->xA0)][i];
+            int a = monster.t[SKL_FindSex(e->xA0)][i];
             if (a) cMan_AddDisguise(e->x60, a);
         }
         if (i != 0) {
             cSndFx_ctor_int_charP_cGOBJP_int(&req, 4, D_0048BAA0[i], 0, 0);
             cPlaySoundMsg_ctor_netPlaySoundMsgR(&msg, &req, e);
             msg.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
-            msg.vtbl = D_004DAE10;
+            QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
+            msg.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
             SoundMsg* m = &msg;
             if (m->payload) {
                 cFileMan_dtor(msg.partB, -1);
@@ -1860,13 +1860,13 @@ extern "C" void GuiEquipmentModify_onAdvanceTime(Self_002C03C0* self, float dt) 
             cFileMan_dtor(req.partB, -1);
             cFileMan_dtor(req.partA, -1);
         }
-        cGameSystem_SendAgentData(g_Game, 0, 0);
+        cGameSystem_SendAgentData(gGameSystem, 0, 0);
     }
     if (D_00506508) {
         D_00506510 += dt;
         sprintf(buf, self->fmt, 10 - (int)(D_00506510 / 30.0f));
         if (self->hud) GuiTextWidget_SetText(self->hud, buf, 0);
-        if ((g_IsMultiplayer ? D_005721C0 : 1) && !(D_00506510 <= 300.0f)) cDME_SendPlayGame();
+        if ((cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) && !(D_00506510 <= 300.0f)) cDME_SendPlayGame();
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1880,7 +1880,7 @@ static inline void merge_flush_func_002C03C0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_2C06F0, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_2C06F0, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_cPlaySoundMsg_dtor_2C06F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_dtor_2C06F0 */
@@ -2078,7 +2078,7 @@ extern "C" void GuiEquipmentModify_onAdd(Screen_002C0790* arg0) {
     if (arg0->unk95C == 0) {
         arg0->unk95C = D_0048BA80;
     }
-    if ((D_00506508 == 0) || (g_IsMultiplayer == 0)) {
+    if ((D_00506508 == 0) || (cDME_m_bIsMultiplayer == 0)) {
         temp_v1_8 = arg0->unk958;
         if (temp_v1_8 != 0) {
             temp_v1_8->unk14 = (unsigned short) (temp_v1_8->unk14 & 0xFFFD);
@@ -2086,7 +2086,7 @@ extern "C" void GuiEquipmentModify_onAdd(Screen_002C0790* arg0) {
     }
     var_s0 = (Widget_002C0790*)GuiFindAs(arg0, D_004AC590, D_004A7520);
     if (var_s0 != 0) {
-        if (g_IsMultiplayer != 0) {
+        if (cDME_m_bIsMultiplayer != 0) {
             var_a0 = D_004AC5A0;
         } else {
             var_a0 = D_004AC5B0;
@@ -2112,15 +2112,15 @@ struct O002C0F00 { void* vt; char pad[0x48]; V002C0F00* p4C; V002C0F00* p50; };
 extern "C" {
 
 #if 0 /* merge_units */
-extern char g_AgentPartCache[];
+extern char monster[];
 #endif /* merge_units */
-#define g_AgentPartCache (*(char (*)[])&g_AgentPartCache) /* merge_units */
+#define monster (*(char (*)[])&monster) /* merge_units */
 
 
 
 
 extern char D_004DDEE0[];
-extern char D_004E1220[];
+extern char GuiSaveAgentWidget_vtable[];
 extern int D_00506500;
 void Monster_RestoreLockedPartsTex(void* p);
 void cMotionManager_FlushUpdateList(void);
@@ -2159,7 +2159,7 @@ extern "C" O002C0F00* GuiEquipmentModify_dtor(O002C0F00* self, short del)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_AgentPartCache /* merge_units */
+#undef monster /* merge_units */
 #undef GuiEquipmentModify_EmptyQue /* merge_units */
 static inline void merge_flush_func_002C0F00(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2316,7 +2316,7 @@ extern "C" {
 extern char D_004DA470[];
 extern int D_0055DE94;
 extern Tab_1100 D_0055DE98[];
-extern signed char D_00493A60;
+extern signed char savedPlayerSex;
 extern char D_004AC5C0[];
 extern char D_004AC5D8[];
 extern char D_004AC5E8[];
@@ -2324,7 +2324,7 @@ extern char D_004AC288[];
 extern char D_004AC298[];
 extern char D_004AC600[];
 extern char D_004FFBC0[];
-extern Blk_1100 D_0055D510[];
+extern Blk_1100 savedPlayerSKLs[];
 #if 0 /* merge_units */
 extern void* D_00506500;
 #endif /* merge_units */
@@ -2572,14 +2572,14 @@ static inline void F_1100(Self_1100* self, M4_1100* mtx, Req_1100* req)
                 int n = cWeaponDB_GetEntry(g_WeaponDatabase, w->id)->b30;
                 if (n > 0 && n < 10) self->fFC = n;
             }
-            if (!g_IsMultiplayer && D_0055DE94) {
+            if (!cDME_m_bIsMultiplayer && D_0055DE94) {
                 void* a = D_0055DE98[SKL_FindSex(APP_1100(MAN(self->plr)))].p;
                 if (a) cMan_AddDisguise(MAN(self->plr), a);
             }
             cSKM_GOBJ_CloneMan(self->model, MAN(self->plr));
         } else {
-            { int n = 0x44; int i = D_00493A60; Model_1100* m = self->model; QCopy_1100(APP_1100(MAN(m)), &D_0055D510[i], n); }
-            if (!g_IsMultiplayer && D_0055DE94) {
+            { int n = 0x44; int i = savedPlayerSex; Model_1100* m = self->model; QCopy_1100(APP_1100(MAN(m)), &savedPlayerSKLs[i], n); }
+            if (!cDME_m_bIsMultiplayer && D_0055DE94) {
                 void* a = D_0055DE98[SKL_FindSex(APP_1100(MAN(self->model)))].p;
                 if (a) cMan_AddDisguise(MAN(self->model), a);
             }
@@ -2669,7 +2669,7 @@ extern "C" Self_1100* GuiEquipmentModify_ctor(Self_1100* p0)
             *(char**)p = D_004DA470;
             ((int*)p)[0x60 / 4] = 0;
             ((int*)p)[0x64 / 4] = 0;
-            cGOBJ_CreateXform(p, g_IdentityMatrix, 0);
+            cGOBJ_CreateXform(p, cMatrix_sUnitMatrix, 0);
             ((int*)p)[0x30 / 4] = 0;
         }
         self->gobj = p;
@@ -3260,12 +3260,12 @@ static inline void merge_flush_std_copy_backward_cSkaSliderValue_copy_backward_5
 /* merge_units: begin func_002C3910 */
 #pragma push /* merge_units */
 extern AnimChannel* cSplinedMotion_float_ctor_cSplinedMotionR(AnimChannel* self, AnimChannel* src);
-extern char D_004DA840[];   /* AnimChannel vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[];   /* AnimChannel vtable */
 
 /* AnimChannel copy constructor (inline copy emitted in this unit). */
 AnimChannel* AnimChannel_CopyCtor_2C3910(AnimChannel* self, AnimChannel* src) {
     cSplinedMotion_float_ctor_cSplinedMotionR(self, src);
-    self->base.vtable = D_004DA840;
+    self->base.vtable = cSplinedMotion_Scalar0To1_vtable;
     self->wrap = src->wrap;
     return self;
 }
@@ -3279,7 +3279,7 @@ static inline void merge_flush_func_002C3910(void) {} /* merge_units */
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-extern int D_004DA380;
+extern int cSplinedMotion_float_vtable;
 
 int cSplinedMotion_float_ctor_cSplinedMotionR_4(int arg0, int arg1) {
     int temp_a2;
@@ -3287,7 +3287,7 @@ int cSplinedMotion_float_ctor_cSplinedMotionR_4(int arg0, int arg1) {
 
     temp_a2 = arg0 + 0x18;
     var_v1 = temp_a2;
-    F_(arg0, 0x0, int) = (int)(&D_004DA380);
+    F_(arg0, 0x0, int) = (int)(&cSplinedMotion_float_vtable);
     F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
     F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
     F_(arg0, 0xC, float) = F_(arg1, 0xC, float);

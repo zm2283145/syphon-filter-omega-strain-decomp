@@ -15,8 +15,8 @@ extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004AC980[];
 extern char D_004DE148[];
 extern char D_004DE168[];
-extern unsigned char D_005721D0;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bInCallback;
 extern void netCreatePlayer_HandleNetPlayerCreate(void* msg, int target);
 extern void cNetObj_AddHumanToQueue(int target, int id, void* msg, int flag);
 }
@@ -47,17 +47,17 @@ struct Msg7810 : MsgMid {
 /* Network receive handler: copies a create-player message and queues the human for creation. */
 extern "C" int netCreatePlayer_netCreatePlayerCallback(void* self, int unused, int target, Msg7810* src)
 {
-    if (!D_005723C8) {
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback) {
+        cDME_m_bInCallback = 1;
     }
     Msg7810* s = src;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         netCreatePlayer_HandleNetPlayerCreate(s, target);
     } else {
         Msg7810* p = new Msg7810(*s);
         cNetObj_AddHumanToQueue(target, s->id, p, 1);
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x430;
 }
 static inline void merge_flush_func_002C7810(void) {} /* merge_units */
@@ -148,11 +148,11 @@ static inline void merge_flush_func_002C7B20(void) {} /* merge_units */
 
 /* merge_units: begin func_002C7B30 */
 #pragma push /* merge_units */
-extern char D_0051EE88[];
+extern char cNetGenerator_m_pGeneratorList[];
 #if 0 /* merge_units */
-extern char D_005723C8[];
+extern char cDME_m_bInCallback[];
 #endif /* merge_units */
-#define D_005723C8 ((char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback ((char*)&cDME_m_bInCallback) /* merge_units */
 
 
 extern int NetGetObject(int, int);
@@ -163,13 +163,13 @@ void tNetGenerator_NetGeneratorUpdateCallback(void) {
     int a0, a1, v0, v1;
     int cond;
 
-    v1 = *(unsigned char*)(char*)D_005723C8;
+    v1 = *(unsigned char*)(char*)cDME_m_bInCallback;
     cond = v1 != 0;
     v1 = 0 + 1;
     if (cond) goto L002C7B50;
-    *(char*)(char*)D_005723C8 = v1;
+    *(char*)(char*)cDME_m_bInCallback = v1;
 L002C7B50:;
-    v1 = *(int*)(char*)D_0051EE88;
+    v1 = *(int*)(char*)cNetGenerator_m_pGeneratorList;
     cond = v1 != 0;
     a0 = (int)loc;
     if (cond) goto L002C7B80;
@@ -178,13 +178,13 @@ L002C7B50:;
     if (cond) goto L002C7B80;
     v1 = *(int*)(char*)loc;
     v1 = *(int*)((char*)v1 + 28);
-    *(int*)(char*)D_0051EE88 = v1;
+    *(int*)(char*)cNetGenerator_m_pGeneratorList = v1;
 L002C7B80:;
-    *(char*)(char*)D_005723C8 = 0;
+    *(char*)(char*)cDME_m_bInCallback = 0;
     goto ret;
 ret:;
 }
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 static inline void merge_flush_func_002C7B30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002C7B30 */
@@ -192,9 +192,9 @@ static inline void merge_flush_func_002C7B30(void) {} /* merge_units */
 /* merge_units: begin gameFrontEnd_2C7BA0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_005723C8[];
+extern char cDME_m_bInCallback[];
 #endif /* merge_units */
-#define D_005723C8 ((char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback ((char*)&cDME_m_bInCallback) /* merge_units */
 
 
 /* Remote generator creation callback: records the generator id from the net object. */
@@ -203,11 +203,11 @@ int tNetGenerator_NetGeneratorCreationCallback(void) {
     int a0, a1, v0, v1;
     int cond;
 
-    v0 = *(unsigned char*)(char*)D_005723C8;
+    v0 = *(unsigned char*)(char*)cDME_m_bInCallback;
     cond = v0 != 0;
     v0 = 0 + 1;
     if (cond) goto L002C7BC0;
-    *(char*)(char*)D_005723C8 = v0;
+    *(char*)(char*)cDME_m_bInCallback = v0;
 L002C7BC0:;
     a0 = (int)loc;
     v0 = NetGetObject(a0, a1);
@@ -215,14 +215,14 @@ L002C7BC0:;
     if (cond) goto L002C7BE0;
     v1 = *(int*)(char*)loc;
     v1 = *(int*)((char*)v1 + 28);
-    *(int*)(char*)D_0051EE88 = v1;
+    *(int*)(char*)cNetGenerator_m_pGeneratorList = v1;
 L002C7BE0:;
-    *(char*)(char*)D_005723C8 = 0;
+    *(char*)(char*)cDME_m_bInCallback = 0;
     goto ret;
 ret:
     return v0;
 }
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 static inline void merge_flush_gameFrontEnd_2C7BA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end gameFrontEnd_2C7BA0 */

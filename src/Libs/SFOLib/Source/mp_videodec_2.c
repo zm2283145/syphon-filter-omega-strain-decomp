@@ -26,9 +26,9 @@ void cMovieSubtitles_Render(char*);
 void cMovieSubtitles_FirstFrame(char*);
 }
 extern char D_004BE1C0[];
-extern MovieBufs D_0055C460;
-extern int D_0055C5A8;
-extern char D_00571CF0[];
+extern MovieBufs cMoviePlayer_voBuf;
+extern int cMoviePlayer_vsyncCount;
+extern char gSubtitles[];
 
 extern "C" int decBs0(MovieCtx* self)
 {
@@ -41,24 +41,24 @@ extern "C" int decBs0(MovieCtx* self)
             printf(D_004BE1C0);
             break;
         }
-        while (!(buf = voBufGetData(&D_0055C460)))
+        while (!(buf = voBufGetData(&cMoviePlayer_voBuf)))
             cMoviePlayer_SwitchThread();
         sceMpegGetPicture(self, buf, 0x654);
         if (self->stopped == 0) {
             int a = self->a;
             int b = self->b;
             int i;
-            for (i = 0; i < D_0055C460.count; i++) {
-                f[i].y = setImageTag(D_0055C460.y + i * 0x4CE40 + 0x40, D_0055C460.base + i * 0x195000, 0, a, b);
-                f[i].uv = setImageTag(D_0055C460.y + i * 0x4CE40 + 0x26740, D_0055C460.base + i * 0x195000, 1, a, b);
+            for (i = 0; i < cMoviePlayer_voBuf.count; i++) {
+                f[i].y = setImageTag(cMoviePlayer_voBuf.y + i * 0x4CE40 + 0x40, cMoviePlayer_voBuf.base + i * 0x195000, 0, a, b);
+                f[i].uv = setImageTag(cMoviePlayer_voBuf.y + i * 0x4CE40 + 0x26740, cMoviePlayer_voBuf.base + i * 0x195000, 1, a, b);
             }
             cMoviePlayer_SetMovieDims(a, b);
-            D_0055C5A8 = 0;
-            cMovieSubtitles_GraftDma(D_00571CF0, f[0].y, f[0].uv, f[1].y, f[1].uv);
-            cMovieSubtitles_FirstFrame(D_00571CF0);
+            cMoviePlayer_vsyncCount = 0;
+            cMovieSubtitles_GraftDma(gSubtitles, f[0].y, f[0].uv, f[1].y, f[1].uv);
+            cMovieSubtitles_FirstFrame(gSubtitles);
         }
-        cMovieSubtitles_Render(D_00571CF0);
-        voBufIncCount(&D_0055C460);
+        cMovieSubtitles_Render(gSubtitles);
+        voBufIncCount(&cMoviePlayer_voBuf);
         cMoviePlayer_SwitchThread();
     }
     sceMpegReset(self);
@@ -79,21 +79,21 @@ extern void decBs0(G3S_003F5A10* s);
 #define decBs0(a0) ((void)decBs0((MovieCtx *)(a0))) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_0055C460[];
+extern char cMoviePlayer_voBuf[];
 #endif /* merge_units */
-#define D_0055C460 ((char*)&D_0055C460) /* merge_units */
+#define cMoviePlayer_voBuf ((char*)&cMoviePlayer_voBuf) /* merge_units */
 
 extern volatile int D_0055C46C;
 void videoDecMain(G3S_003F5A10* s) {
     viBufReset(s->x48);
-    voBufReset(D_0055C460);
+    voBufReset(cMoviePlayer_voBuf);
     decBs0(s);
     while (D_0055C46C) {
     }
     s->xA8 = 3;
 }
 #undef decBs0 /* merge_units */
-#undef D_0055C460 /* merge_units */
+#undef cMoviePlayer_voBuf /* merge_units */
 static inline void merge_flush_func_003F5A10(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003F5A10 */

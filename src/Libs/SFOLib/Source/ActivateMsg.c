@@ -124,7 +124,7 @@ extern "C" void std_vector_imp_tTextElement_insert(CellVec* v, T* pos, unsigned 
     if (n == 0)
         return;
     if (n > 0x200000 || v->count > 0x200000 - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BF830);
+        Libc_Fprintf(_impure_ptr->stream, D_004BF830);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {
@@ -305,8 +305,8 @@ static inline void merge_flush_func_00428C20(void) {} /* merge_units */
 
 extern "C" {
 extern char D_004DFD80[];
-extern char D_004E0E60[];
-extern int D_00572190;
+extern char cActivateMsg_vtable[];
+extern int cActivateMsg_m_uiMsgID;
 void* cMemMan_Allocate(int pool, unsigned int size, char* file, int line);
 int NetRegisterMessageStart(void);
 #if 0 /* merge_units */
@@ -366,7 +366,7 @@ extern "C" NetworkValueEvent* cActivateMsg_Clone(const NetworkValueEvent* source
     }
     if (result) {
         copy_event_base(result, source);
-        result->vtable = D_004E0E60;
+        result->vtable = cActivateMsg_vtable;
         result->value = source->value;
         result->state = source->state;
     }
@@ -381,7 +381,7 @@ extern "C" bool cActivateMsg_InitNet(void)
     if (!NetRegisterMessageStart() && cMessage_RegisterFields(&packet) &&
         !NetMessageField(&packet, &packet.value, 4, 1) &&
         !NetMessageField(&packet, &packet.state, 1, 1) &&
-        !NetRegisterApplicationMessage(&D_00572190, cActivateMsg_ActivateCallback))
+        !NetRegisterApplicationMessage(&cActivateMsg_m_uiMsgID, cActivateMsg_ActivateCallback))
         success = true;
     return success;
 }
@@ -396,7 +396,7 @@ extern "C" int cActivateMsg_Pack(NetworkValueEvent* self, int first, int* type, 
         packet->value = self->value;
         packet->state = self->state;
         if (type) {
-            *type = D_00572190;
+            *type = cActivateMsg_m_uiMsgID;
             result = 16;
         }
     }
@@ -418,7 +418,7 @@ static inline void merge_flush_guiTextArrayWidget_428CD0(void) {} /* merge_units
 struct Obj428EF0 { VPAD4(a) VPAD2(b) virtual void Reset(); char pad[0xC]; void* f10; unsigned char f14; };
 typedef struct Pk428EF0 { int kind; int id; int val; } Pk428EF0;
 extern "C" {
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 Obj428EF0** cNetObj_GetNetSystem(int);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void cNetObj_SetOwner(void*, int);
@@ -428,7 +428,7 @@ void cNetObj_SetOwner(void*, int);
 /* Network receive handler: resets the target object and, if an owner is given, assigns it. */
 extern "C" int cActivateMsg_ActivateCallback(int a0, int a1, int a2, Pk428EF0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Pk428EF0* p = arg;
         Obj428EF0** e = cNetObj_GetNetSystem(p->id);
         Obj428EF0* o;
@@ -463,12 +463,12 @@ static inline void merge_flush_func_00428FD0(void) {} /* merge_units */
 #pragma cplusplus on
 #include "message_clone.h"
 
-extern "C" char D_004E0E80[];
+extern "C" char cDeactivateMsg_vtable[];
 
 struct Msg_0022ED30 : ClonedMessageBase {
 };
 
-#define CLONE_BODY(p, s) p->vtable = D_004E0E80;
+#define CLONE_BODY(p, s) p->vtable = cDeactivateMsg_vtable;
 
 extern "C" { char D_004BF970[] = "DeactivateMsg.hh"; }
 /* Clones a cDeactivateMsg message. */
@@ -479,7 +479,7 @@ static inline void merge_flush_func_00428FF0(void) {} /* merge_units */
 
 /* merge_units: begin func_004290F0 */
 #pragma push /* merge_units */
-extern int D_005721A0;
+extern int cDeactivateMsg_m_uiMsgID;
 extern int NetRegisterMessageStart(void);
 extern int cMessage_RegisterFields(int*);
 extern int NetRegisterApplicationMessage(void*, void*);
@@ -490,7 +490,7 @@ unsigned char cDeactivateMsg_InitNet(void) {
     unsigned char ok = 0;
     int tmp[2];
     if (NetRegisterMessageStart() == 0 && cMessage_RegisterFields(tmp) != 0 &&
-        NetRegisterApplicationMessage(&D_005721A0, cDeactivateMsg_DeactivateCallback) == 0) {
+        NetRegisterApplicationMessage(&cDeactivateMsg_m_uiMsgID, cDeactivateMsg_DeactivateCallback) == 0) {
         ok = 1;
     }
     return ok;
@@ -511,7 +511,7 @@ extern int Event_PackHeader(void* msg, int a1, int* outType, int a3, int a4, int
 /* Serializer for a message with no payload: header plus type id, 8 bytes. */
 int cDeactivateMsg_Pack(void* msg, int a1, int* outType, int a3, int a4, int a5, L4EventBuf* buf) {
     Event_PackHeader(msg, a1, outType, a3, a4, a5, buf);
-    *outType = D_005721A0;
+    *outType = cDeactivateMsg_m_uiMsgID;
     return 8;
 }
 #undef Event_PackHeader /* merge_units */

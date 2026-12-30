@@ -102,9 +102,9 @@ extern unsigned char D_004EA140;
 extern float D_00489CA8;
 extern float D_00489CB0;
 extern char D_004F2170[];
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 #if 0 /* merge_units */
 Db_2F20* cWeaponDB_GetEntry(int db, int id);
 #endif /* merge_units */
@@ -192,7 +192,7 @@ float cWeapon_GetFOV(W_2F20* self, unsigned char zoom, int dir, float cur, float
             Snd_2F20 snd;
             cPlaySoundMsg_ctor_cSndFxR(&snd, D_004F2170, self->owner);
             snd.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
             self->fF0 = 1;
             snd.vt = D_004DAE30;
             cFileMan_dtor(&snd.s114, -1);
@@ -203,9 +203,9 @@ float cWeapon_GetFOV(W_2F20* self, unsigned char zoom, int dir, float cur, float
         Snd2_2F20 snd;
         cStopSoundMsg_ctor_cSndFxR_cGOBJP(&snd, D_004F2170, self->owner);
         snd.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&snd, g_Game, 0);
+        QueueMessage_cMessageR_cSystemP_int(&snd, gGameSystem, 0);
         self->fF0 = 0;
-        snd.vt = D_004DADF0;
+        snd.vt = nMSGGAME_cStopSoundMsg_vtable;
         cFileMan_dtor(&snd.s114, -1);
         cFileMan_dtor(&snd.s78, -1);
         cMessage_dtor(&snd, 0);
@@ -223,7 +223,7 @@ static inline void merge_flush_func_00142F20(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_func_001432E0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001432E0 */
@@ -783,13 +783,13 @@ static inline void merge_flush_func_00143CF0(void) {} /* merge_units */
 
 /* merge_units: begin func_00143D20 */
 #pragma push /* merge_units */
-extern signed char WeaponClassToSlot[];
+extern signed char cWeapon_hardPointToSlot[];
 
-/* Maps a weapon id through definition byte +0x30 and the WeaponClassToSlot table. */
+/* Maps a weapon id through definition byte +0x30 and the cWeapon_hardPointToSlot table. */
 int cWeapon_GetWeaponSlot(int id) {
     WeaponDef* def = cWeaponDB_GetEntry(g_WeaponDatabase, id);
 
-    return WeaponClassToSlot[def->unk30];
+    return cWeapon_hardPointToSlot[def->unk30];
 }
 static inline void merge_flush_func_00143D20(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -847,17 +847,17 @@ typedef struct E_INV_00143DF0 { int a; int b; int c; int d; } E_INV_00143DF0;
 typedef struct Actor_INV { char pad[0x60]; char equip[0x24A2 - 0x60]; char flags[1]; } Actor_INV;
 typedef struct INV_00143DF0 { void** held; E_INV_00143DF0 e[7]; char pad2[0x84 - 0x74]; unsigned char cur; char pad85[3]; Actor_INV* owner; } INV_00143DF0;
 typedef struct WDB { char pad[0x30]; unsigned char type; char pad31[0x70 - 0x31]; int clip; int ammoType; char pad78[0xF0 - 0x78]; unsigned char kind; char padF1[0x13C - 0xF1]; int equip; } WDB;
-extern char D_0052ACC8[];
-extern void* const D_004DE610[];
-extern unsigned char g_IsMultiplayer;
+extern char nMSGGAME_cNetWeaponMsg_m_Name[];
+extern void* const nMSGGAME_cNetWeaponMsg_vtable[];
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 extern int g_WeaponDatabase;
 #endif /* merge_units */
 #define g_WeaponDatabase (*(int*)&g_WeaponDatabase) /* merge_units */
 
 
-extern signed char WeaponHolsterAttachPoints[];
-extern signed char WeaponHandAttachPoints[];
+extern signed char cWeapon_slotToHardPoint[];
+extern signed char cWeapon_slotToHand[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg_INV* msg, void* name);
 #endif /* merge_units */
@@ -894,7 +894,7 @@ void cWeapon_Add(INV_00143DF0* self, int id, unsigned char ammo, int unused, uns
     int v;
     db = g_WeaponDatabase;
     w = cWeaponDB_GetEntry(db, id);
-    slot = WeaponClassToSlot[w->type];
+    slot = cWeapon_hardPointToSlot[w->type];
     idx = slot & 0xFF;
     e = &self->e[idx];
     if (preload)
@@ -915,10 +915,10 @@ void cWeapon_Add(INV_00143DF0* self, int id, unsigned char ammo, int unused, uns
     }
     s = slot;
     if (s == self->cur) {
-        idx = WeaponHandAttachPoints[idx];
+        idx = cWeapon_slotToHand[idx];
     } else {
         asm { .set reorder } /* barrier: retail fills the bne delay slot from the fall-through lui */
-        idx = WeaponHolsterAttachPoints[idx];
+        idx = cWeapon_slotToHardPoint[idx];
     }
     if (s == 1 && self->cur == 0)
         idx = 1;
@@ -929,17 +929,17 @@ void cWeapon_Add(INV_00143DF0* self, int id, unsigned char ammo, int unused, uns
         self->owner->pad[(unsigned char)idx + 0x24A2] = 0;
     if (w->kind == 5 && self->held)
         *self->held = w;
-    if (g_IsMultiplayer && !quiet) {
+    if (cDME_m_bIsMultiplayer && !quiet) {
         Msg_INV msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0052ACC8);
-        msg.vtable = ((char*)D_004DE610);
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cNetWeaponMsg_m_Name);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         msg.op = 5;
         msg.value = ammo | (preload << 1);
         msg.slot = id;
         msg.x1C = 0x40;
         msg.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, self->owner, 0);
-        msg.vtable = ((char*)D_004DE610);
+        msg.vtable = ((char*)nMSGGAME_cNetWeaponMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
 }
@@ -1066,15 +1066,15 @@ extern float D_00489C98;
 extern float D_00489CA0;
 extern float g_VideoFrameRate;
 extern char D_0049B1D0[];
-extern char D_004D9200[];
-extern char D_004D9240[];
-extern char D_004D9280[];
-extern char D_004DF860[];
+extern char cPointLight_vtable[];
+extern char cLightSrc_vtable[];
+extern char cSpecFx_vtable[];
+extern char cPARTICLE_GOBJ_vtable[];
 extern char D_004E1140[];
-extern char g_LightMgr[];
+extern char gLightMan[];
 extern unsigned char g_LevelLightsDirty;
 extern char D_00583968[];
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 void cWeapon_FireIfReady(WiInv* self, WiObj* target, int sub, unsigned char view, int a);
 #if 0 /* merge_units */
 unsigned char cWeapon_GetEquipmentType(WiInv* self);
@@ -1139,7 +1139,7 @@ static inline void WiFxCtor(WiFxObj* o, int def, int& id) {
     nGobjManager_GetNextId(&id, 0xE7);
     z = 0;
     cGOBJ_ctor(o, &id, 4, &z);
-    *(void**)o = D_004DF860;
+    *(void**)o = cPARTICLE_GOBJ_vtable;
     o->def = def;
     o->emitter = 0;
     o->f68 = 0;
@@ -1196,12 +1196,12 @@ extern "C" void cWeapon_NextFrame(WiInv* self, float dt)
         cAirTaser_NextFrame(self->held, dt);
     if (cWeapon_GetEquipmentType(self) == 10 && self->actor->GetState() != 3) {
         if (!self->light) {
-            WiLight* l = cLightMan_AddLight(g_LightMgr, 4);
+            WiLight* l = cLightMan_AddLight(gLightMan, 4);
             if (l) {
-                *(void**)((char*)l + 4) = D_004D9280;
+                *(void**)((char*)l + 4) = cSpecFx_vtable;
                 l->kind = D_00489C08;
                 l->flag1 = 0;
-                *(void**)((char*)l + 4) = D_004D9240;
+                *(void**)((char*)l + 4) = cLightSrc_vtable;
                 l->intensity = 0.0f;
                 l->enabled = 0;
                 l->aux = 3;
@@ -1216,7 +1216,7 @@ extern "C" void cWeapon_NextFrame(WiInv* self, float dt)
                 l->dir.w = 1.0f;
                 g_LevelLightsDirty = 1;
                 l->id = 0.0f;
-                *(void**)((char*)l + 4) = D_004D9200;
+                *(void**)((char*)l + 4) = cPointLight_vtable;
             }
             self->light = l;
             if (self->light) {
@@ -1235,7 +1235,7 @@ extern "C" void cWeapon_NextFrame(WiInv* self, float dt)
             if (o) WiFxCtor(o, def, id);
 
             self->fx = o;
-            self->fx->Attach(g_IdentityMatrix, 0);
+            self->fx->Attach(cMatrix_sUnitMatrix, 0);
             nGobjManager_AddGOBJ(self->fx);
         }
         {
@@ -1339,7 +1339,7 @@ int cSpecFx_dtor(int a0, int a1) {
     s0 = a0;
     cond = s0 == 0;
     if (cond) goto L001449E8;
-    v1 = (int)D_004D9280;
+    v1 = (int)cSpecFx_vtable;
     v0 = (short)a1;
     cond = v0 <= 0;
     *(int*)((char*)s0 + 4) = v1;
@@ -1379,60 +1379,60 @@ public:
 struct E7Light { int pad0; void* vt; int id; };
 extern "C" {
 #if 0 /* merge_units */
-extern void* D_004D9200[];
+extern void* cPointLight_vtable[];
 #endif /* merge_units */
-extern char D_004D9200 []; /* merge_units */
-#define D_004D9200 (*(void * (*)[])&D_004D9200) /* merge_units */
+extern char cPointLight_vtable []; /* merge_units */
+#define cPointLight_vtable (*(void * (*)[])&cPointLight_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void* D_004D9240[];
+extern void* cLightSrc_vtable[];
 #endif /* merge_units */
-extern char D_004D9240 []; /* merge_units */
-#define D_004D9240 (*(void * (*)[])&D_004D9240) /* merge_units */
+extern char cLightSrc_vtable []; /* merge_units */
+#define cLightSrc_vtable (*(void * (*)[])&cLightSrc_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern void* D_004D9280[];
+extern void* cSpecFx_vtable[];
 #endif /* merge_units */
-extern char D_004D9280 []; /* merge_units */
-#define D_004D9280 (*(void * (*)[])&D_004D9280) /* merge_units */
+extern char cSpecFx_vtable []; /* merge_units */
+#define cSpecFx_vtable (*(void * (*)[])&cSpecFx_vtable) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int g_LightMgr;
+extern int gLightMan;
 #endif /* merge_units */
-extern char g_LightMgr []; /* merge_units */
-#define g_LightMgr (*(int*)&g_LightMgr) /* merge_units */
+extern char gLightMan []; /* merge_units */
+#define gLightMan (*(int*)&gLightMan) /* merge_units */
 
 
 extern void cLightMan_RemoveLight(void* pool, void* p);
 E7Light* cPointLight_dtor(E7Light* p, short flag) {
     if (p) {
-        p->vt = D_004D9200;
+        p->vt = cPointLight_vtable;
         if (p) {
-            p->vt = D_004D9240;
+            p->vt = cLightSrc_vtable;
             p->id = -1;
             ((E7VC*)p)->Disable();
             g_LevelLightsDirty = 1;
             if (p) {
-                p->vt = D_004D9280;
+                p->vt = cSpecFx_vtable;
             }
         }
         if (flag > 0) {
-            cLightMan_RemoveLight(&g_LightMgr, p);
+            cLightMan_RemoveLight(&gLightMan, p);
         }
     }
     return p;
 }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004D9200 /* merge_units */
-#undef D_004D9240 /* merge_units */
-#undef D_004D9280 /* merge_units */
-#undef g_LightMgr /* merge_units */
+#undef cPointLight_vtable /* merge_units */
+#undef cLightSrc_vtable /* merge_units */
+#undef cSpecFx_vtable /* merge_units */
+#undef gLightMan /* merge_units */
 static inline void merge_flush_func_00144A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00144A60 */

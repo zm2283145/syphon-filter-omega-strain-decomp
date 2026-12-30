@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern char D_00497D44[];
+extern char GameListCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGameListRequestHandler(void) {
     return 48;
@@ -16,7 +16,7 @@ int MediusUniqueCallbackGameListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D44;
+    v0 = *(int*)(char*)GameListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046CD0C;
     v0 = ((int (*)(void))v0)();

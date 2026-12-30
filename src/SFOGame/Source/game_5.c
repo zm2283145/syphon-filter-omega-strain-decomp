@@ -58,7 +58,7 @@ extern "C" void std_vector_imp_cLosRequest_cCollisionModelList_Game_init(V139BD0
 {
     if (n) {
         if (n > 0x6DB6D) {
-            Libc_Fprintf(D_00489738->stream, D_0049ABB0);
+            Libc_Fprintf(_impure_ptr->stream, D_0049ABB0);
             Libc_Abort();
         }
         E139BD0** pdata = &v->data;

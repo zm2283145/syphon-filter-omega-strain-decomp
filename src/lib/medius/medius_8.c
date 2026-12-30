@@ -7,14 +7,14 @@
 /* merge_units: begin medius_2D8678 */
 #include "types.h"
 
-extern char D_0048C438[];
+extern char gTimeStart[];
 extern int GetCurrentTimeMs(void);
 
 void StartTime(void) {
     int tmp0;
 
     tmp0 = GetCurrentTimeMs();
-    *(int*)D_0048C438 = tmp0;
+    *(int*)gTimeStart = tmp0;
 }
 /* merge_units: end medius_2D8678 */
 
@@ -32,7 +32,7 @@ int MeasureTime(void) {
     int tmp2;
 
     tmp0 = GetCurrentTimeMs();
-    tmp2 = *(int*)D_0048C438;
+    tmp2 = *(int*)gTimeStart;
     return (tmp0 - tmp2);
 }
 

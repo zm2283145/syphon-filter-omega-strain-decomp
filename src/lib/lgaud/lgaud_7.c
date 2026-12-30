@@ -22,13 +22,13 @@ extern void GetOsdConfigParam(void *);
 #endif /* merge_units */
 #define GetOsdConfigParam(a0) (GetOsdConfigParam((unsigned int *)(a0))) /* merge_units */
 
-extern short D_004914A0;
+extern short gConfig;
 int sceScfGetTimeZone(void)
 {
     int c;
     int r;
     if (IsT10K()) {
-        r = D_004914A0;
+        r = gConfig;
     } else {
         GetOsdConfigParam(&c);
         r = c >> 21; if (!(((unsigned int)c >> 13) & 7)) r = 0x21C;

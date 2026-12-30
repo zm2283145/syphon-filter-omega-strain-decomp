@@ -5,7 +5,7 @@ extern void cCharActionMsg_ObjectId_Pack();
 extern void cCharActionMsg_ObjectId_dtor();
 extern void cMessage_getSOBJClassId();
 
-void *D_004E01A0[8] = {
+void *nMSGLIB_cCharActionMsg_ObjectId_vtable[8] = {
     0, 0, &cCharActionMsg_ObjectId_dtor, &cCharActionMsg_ObjectId_Clone,
     &cCharActionMsg_ObjectId_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

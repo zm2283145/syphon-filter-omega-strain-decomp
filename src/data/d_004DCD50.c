@@ -4,7 +4,7 @@ extern void cAINodeMsg_Pack();
 extern void cAINodeMsg_dtor();
 extern void cAINodeMsg_getSOBJClassId();
 
-void *D_004DCD50[8] = {
+void *nMSGGAME_cAINodeMsg_vtable[8] = {
     0, 0, &cAINodeMsg_dtor, 0,
     &cAINodeMsg_Pack, &cAINodeMsg_getSOBJClassId, 0, 0,
 };

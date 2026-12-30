@@ -87,11 +87,11 @@ void MGCLResolveAddrCallback(int arg0) {
 
 /* merge_units: begin func_002CE908 */
 typedef struct BlkE908 { unsigned char b[76]; } BlkE908;
-extern int D_0048C408;
+extern int geQueuedRequestType;
 extern BlkE908 D_0051F008;
 void MGCLSetQueuedRequest(int mode, BlkE908 *src)
 {
-    D_0048C408 = mode;
+    geQueuedRequestType = mode;
     if (mode == 0) D_0051F008 = *src;
 }
 /* merge_units: end func_002CE908 */
@@ -99,7 +99,7 @@ void MGCLSetQueuedRequest(int mode, BlkE908 *src)
 /* merge_units: begin func_002CE9E8 */
 void MGCLGetQueuedRequest(BlkE908 *dst)
 {
-    if (D_0048C408 == 0) *dst = D_0051F008;
+    if (geQueuedRequestType == 0) *dst = D_0051F008;
 }
 /* merge_units: end func_002CE9E8 */
 
@@ -111,13 +111,13 @@ void MGCLGetQueuedRequest(BlkE908 *dst)
 /* Copies a global word into *out. */
 void MGCLGetQueuedRequestType(int* out)
 {
-    *out = D_0048C408;
+    *out = geQueuedRequestType;
 }
 /* merge_units: end medius_2CEAC8 */
 
 /* merge_units: begin medius_2CEAD8 */
-extern int D_0048C3D8;
-extern int D_0048C384;
+extern int MediusReportConnectionIndex;
+extern int PacketTypeServerAuthenticationRequest;
 extern int MGCLGetProcessingState(void);
 extern void MGCLSetProcessingState(int);
 
@@ -140,7 +140,7 @@ int MGCLCheckRequestQueue(void)
         if (st == 0) {
             MGCLGetQueuedRequest(buf);
             MGCLGetClientAddrList(buf + 0x1C);
-            r = NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C384, 0x4C, buf);
+            r = NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerAuthenticationRequest, 0x4C, buf);
         }
         if (r != 0) return -5;
     } else if (MGCLGetProcessingState() == 3) return -0xE;

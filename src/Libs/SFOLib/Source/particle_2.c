@@ -487,10 +487,10 @@ extern char D_004BC5D0 []; /* merge_units */
 #define D_004BC5D0 (*(char*)&D_004BC5D0) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004DFAD8;
+extern char cParticleListItem_cParticleBase_vtable;
 #endif /* merge_units */
-extern char D_004DFAD8 []; /* merge_units */
-#define D_004DFAD8 (*(char*)&D_004DFAD8) /* merge_units */
+extern char cParticleListItem_cParticleBase_vtable []; /* merge_units */
+#define cParticleListItem_cParticleBase_vtable (*(char*)&cParticleListItem_cParticleBase_vtable) /* merge_units */
 
 extern "C" void cParticleShatter_Render();
 extern "C" void cParticleShatter_NextFrame();
@@ -519,12 +519,12 @@ namespace mu_func_0039F740 { extern "C" void cParticleShatter_Definition(); } /*
 
 extern void * const D_004DFB10[];
 #if 0 /* merge_units */
-extern char D_004DFB50;
+extern char cParticleBase_vtable;
 #endif /* merge_units */
-extern char D_004DFB50 []; /* merge_units */
-#define D_004DFB50 (*(char*)&D_004DFB50) /* merge_units */
+extern char cParticleBase_vtable []; /* merge_units */
+#define cParticleBase_vtable (*(char*)&cParticleBase_vtable) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 #pragma opt_common_subs off
 extern "C" char * cParticleShatter_dtor(char * arg0, long long arg1) {
@@ -546,9 +546,9 @@ extern "C" char * cParticleShatter_dtor(char * arg0, long long arg1) {
             F_(arg0, 0x124, int) = 0;
         }
         if (arg0 != NULL) {
-            F_(arg0, 0x0, int) = (int)(&D_004DFB50);
+            F_(arg0, 0x0, int) = (int)(&cParticleBase_vtable);
             if (arg0 != NULL) {
-                F_(arg0, 0x0, int) = (int)(&D_004DFAD8);
+                F_(arg0, 0x0, int) = (int)(&cParticleListItem_cParticleBase_vtable);
             }
         }
         if (((long long) (arg1 << 0x30) >> 0x30) > 0) {
@@ -561,11 +561,11 @@ void * const D_004DFB10[8] = { (void*)0x0, (void*)0x0, (void*)cParticleShatter_d
 #undef g_TextureMgr /* merge_units */
 #undef operator_delete /* merge_units */
 #undef D_004BC5D0 /* merge_units */
-#undef D_004DFAD8 /* merge_units */
+#undef cParticleListItem_cParticleBase_vtable /* merge_units */
 #undef cParticleShatter_Done /* merge_units */
 #undef cParticleBase_GetRenderMatrix /* merge_units */
 #undef cParticleShatter_Definition /* merge_units */
-#undef D_004DFB50 /* merge_units */
+#undef cParticleBase_vtable /* merge_units */
 static inline void merge_flush_func_0039F740(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0039F740 */
@@ -923,15 +923,15 @@ struct Q_0050 { __int128 q; };
 
 
 extern "C" {
-extern char D_00537F80[];
-extern char g_Video[];
-extern char D_00538080[];
-extern char D_0053B6A0[];
+extern char gDmaMan[];
+extern char gXLib[];
+extern char gVU1Man[];
+extern char randomVector[];
 #if 0 /* merge_units */
-extern unsigned char D_0053B540;
+extern unsigned char gParticleSystem;
 #endif /* merge_units */
-extern char D_0053B540 []; /* merge_units */
-#define D_0053B540 (*(unsigned char*)&D_0053B540) /* merge_units */
+extern char gParticleSystem []; /* merge_units */
+#define gParticleSystem (*(unsigned char*)&gParticleSystem) /* merge_units */
 
 extern unsigned int* D_005381C8;
 unsigned int* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(void* q, int a, int b, int c, int d);
@@ -1028,7 +1028,7 @@ extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float
     if (F_(F_(e, 0x100, char*), 0x8F0, int)) {
         V3Copy_0050((V4_0050*)(F_(e, 0x100, char*) + 0x900), (V4_0050*)(e + 0x50));
     }
-    if (!D_0053B540 || !F_(F_(e, 0x100, char*), 0x58, int)) {
+    if (!gParticleSystem || !F_(F_(e, 0x100, char*), 0x58, int)) {
         F_(F_(e, 0x100, char*), 0x90C, float) = F_(F_(e, 0x100, char*), 0x50, float) * c;
     } else {
         F_(F_(e, 0x100, char*), 0x90C, float) = F_(F_(e, 0x100, char*), 0x54, float) * c;
@@ -1040,7 +1040,7 @@ extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float
         int lim;
         u64_t* p;
         *(V4_0050*)(e + 0xC0) = V4_0050(x, y, z, w);
-        D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
+        D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 0);
         Vif_PutV(0x11000000);
         Vif_Put(0);
         Vif_PadTo(0xC);
@@ -1055,15 +1055,15 @@ extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float
         }
         D_005381C8 += 0x2C;
         Vif_PadTo(0);
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, D_005381C8);
         s3 = F_(e, 0x100, char*);
         s7 = F_(e, 0x70, char*);
         left = F_(e, 0x6C, int);
         x -= F_(s3, 0x40, float);
         z += F_(s3, 0x44, float);
         w += F_(s3, 0x48, float);
-        F_(s3, 0xB0, u64_t) = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), F_(s3, 0x74, int)));
-        F_(s3, 0xC0, u64_t) = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), F_(s3, 0x74, int)));
+        F_(s3, 0xB0, u64_t) = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), F_(s3, 0x74, int)));
+        F_(s3, 0xC0, u64_t) = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), F_(s3, 0x74, int)));
         lim = 0x21;
         if (F_(s3, 0x64, unsigned char)) {
             F_(s3, 0xB8, u64_t) = 0x15;
@@ -1072,7 +1072,7 @@ extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float
             F_(s3, 0xD0, u64_t) = 1 | ((u64_t)0x612F4000 << 32);
             F_(s3, 0xD8, u64_t) = 1 | ((u64_t)0x602F4000 << 32);
         }
-        p = (u64_t*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 1);
+        p = (u64_t*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 1);
         *p = 0;
         p++;
         while (left > 0) {
@@ -1084,18 +1084,18 @@ extern "C" void cParticleSpline_Render(char* e, float t, float a, float b, float
             p++;
             MEMCPY16(p, s3 + 0x80, 0xC);
             p += 0x18;
-            *(Q_0050*)p = *cRandomVector_Vector(D_0053B6A0, (int)(s7 + left));
+            *(Q_0050*)p = *cRandomVector_Vector(randomVector, (int)(s7 + left));
             p += 2;
-            *p = cVU1Man_GetMSCAL(D_00538080, 0x18);
+            *p = cVU1Man_GetMSCAL(gVU1Man, 0x18);
             p++;
             *p = 0;
             p++;
             left -= n;
         }
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p);
     }
 }
-#undef D_0053B540 /* merge_units */
+#undef gParticleSystem /* merge_units */
 static inline void merge_flush_func_003A0050(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A0050 */
@@ -1652,9 +1652,9 @@ struct Self {
 };
 
 #if 0 /* merge_units */
-extern char D_0053B540[];
+extern char gParticleSystem[];
 #endif /* merge_units */
-#define D_0053B540 (*(char (*)[])&D_0053B540) /* merge_units */
+#define gParticleSystem (*(char (*)[])&gParticleSystem) /* merge_units */
 
 extern "C" {
 #if 0 /* merge_units */
@@ -1688,7 +1688,7 @@ extern "C" void cParticleBase_ActivateChildren(Self* self, float t, int arg)
             float tm = self->GetDef()->entries[i].times[self->idx[i]];
             if (tm >= 0.0f) {
                 while (t >= tm) {
-                    int r = GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->GetDef()->entries[i]);
+                    int r = GetEffectID__15cParticleSystemCFRC1(gParticleSystem, &self->GetDef()->entries[i]);
                     Self* o = cParticle_AddChild(tm + self->f64, arg, self, r, self->GetDef()->entries[i].extra);
                     if (o && self->GetDef() == o->GetDef()) {
                         int j;
@@ -1709,7 +1709,7 @@ extern "C" void cParticleBase_ActivateChildren(Self* self, float t, int arg)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_0053B540 /* merge_units */
+#undef gParticleSystem /* merge_units */
 #undef GetEffectID__15cParticleSystemCFRC1 /* merge_units */
 #undef cParticle_AddChild /* merge_units */
 static inline void merge_flush_func_003A1450(void) {} /* merge_units */
@@ -1749,7 +1749,7 @@ struct Src_003A1760 { char pad[0x30]; V4_003A1760 pos; };
 extern "C" V4_003A1760 D_00535D40;
 extern "C" unsigned char D_00535D60;
 extern "C" unsigned char D_00535D61;
-extern "C" char g_LightMgr[];
+extern "C" char gLightMan[];
 extern "C" V4_003A1760 D_00537D80;
 #if 0 /* merge_units */
 extern "C" void cParticleBase_ActivateChildren(Self_003A1760* self, float t, int arg);
@@ -1798,7 +1798,7 @@ extern "C" void cParticleBase_NextFrame(Self_003A1760* self, float t, int arg, S
             D_00535D60 = 1;
             D_00535D61 = 1;
         }
-        cLightMan_Update(g_LightMgr, 0x16, 1, 0);
+        cLightMan_Update(gLightMan, 0x16, 1, 0);
         void* xx = &self->col; /* dead on purpose: retail keeps this addiu */
         SQ(&self->col, LQ(&D_00537D80)); /* split lq/sq: retail interleaves the address setup */
         self->col.x = 0.0078125f * (self->col.x * self->GetDef()->s[0]);
@@ -1823,7 +1823,7 @@ static inline void merge_flush_func_003A1760(void) {} /* merge_units */
 #define operator_delete(a0) ((void)operator_delete((a0))) /* merge_units */
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cParticleBase_dtor, D_004DFB50, D_004DFAD8)
+DEFINE_VTABLE_CHAIN_DTOR2(cParticleBase_dtor, cParticleBase_vtable, cParticleListItem_cParticleBase_vtable)
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_003A1930(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1832,21 +1832,21 @@ static inline void merge_flush_func_003A1930(void) {} /* merge_units */
 /* merge_units: begin func_003A1990 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_004DFAD8[];
+extern char cParticleListItem_cParticleBase_vtable[];
 #endif /* merge_units */
-#define D_004DFAD8 (*(char (*)[])&D_004DFAD8) /* merge_units */
+#define cParticleListItem_cParticleBase_vtable (*(char (*)[])&cParticleListItem_cParticleBase_vtable) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004DFB50[];
+extern char cParticleBase_vtable[];
 #endif /* merge_units */
-#define D_004DFB50 (*(char (*)[])&D_004DFB50) /* merge_units */
+#define cParticleBase_vtable (*(char (*)[])&cParticleBase_vtable) /* merge_units */
 
 typedef struct RandTbl_3A1990 { int n; float v[0x103]; } RandTbl_3A1990;
 #if 0 /* merge_units */
-extern RandTbl_3A1990 D_0053B6A0;
+extern RandTbl_3A1990 randomVector;
 #endif /* merge_units */
-extern char D_0053B6A0 []; /* merge_units */
-#define D_0053B6A0 (*(RandTbl_3A1990*)&D_0053B6A0) /* merge_units */
+extern char randomVector []; /* merge_units */
+#define randomVector (*(RandTbl_3A1990*)&randomVector) /* merge_units */
 
 
 typedef struct Info3A1990 {
@@ -1876,8 +1876,8 @@ typedef struct Self3A1990 {
 Self3A1990* cParticleBase_ctor(Self3A1990* self, int a, Info3A1990* info, float f)
 {
     int i;
-    self->vt = D_004DFAD8;
-    self->vt = D_004DFB50;
+    self->vt = cParticleListItem_cParticleBase_vtable;
+    self->vt = cParticleBase_vtable;
     self->xC = 0;
     self->x60 = 0;
     self->x64 = f;
@@ -1887,15 +1887,15 @@ Self3A1990* cParticleBase_ctor(Self3A1990* self, int a, Info3A1990* info, float 
     for (i = 0; i < info->x180; i++) {
         self->x78[i] = 0;
     }
-    self->x70 = ++D_0053B6A0.n;
-    self->x6C = info->xC + (int)(0.5f + info->x10 * ((float*)&D_0053B6A0)[(unsigned char)self->x70 + 4]);
+    self->x70 = ++randomVector.n;
+    self->x6C = info->xC + (int)(0.5f + info->x10 * ((float*)&randomVector)[(unsigned char)self->x70 + 4]);
     self->x68 = f - 0.25f - 1.0f;
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004DFAD8 /* merge_units */
-#undef D_004DFB50 /* merge_units */
-#undef D_0053B6A0 /* merge_units */
+#undef cParticleListItem_cParticleBase_vtable /* merge_units */
+#undef cParticleBase_vtable /* merge_units */
+#undef randomVector /* merge_units */
 static inline void merge_flush_func_003A1990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A1990 */
@@ -1905,7 +1905,7 @@ static inline void merge_flush_func_003A1990(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR1(cParticleListItem_cParticleBase_dtor, D_004DFAD8)
+DEFINE_VTABLE_CHAIN_DTOR1(cParticleListItem_cParticleBase_dtor, cParticleListItem_cParticleBase_vtable)
 static inline void merge_flush_func_003A1A80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A1A80 */
@@ -1956,8 +1956,8 @@ extern char D_00538C68;
 extern int D_005381C4;
 extern int D_00538144;
 extern int D_00538170;
-extern int D_004932C0[];
-extern int D_004932E0[];
+extern int cVU1Man_uCodeStartEEAddrs[];
+extern int cVU1Man_uCodeEndEEAddrs[];
 extern float D_00538258[];
 extern float D_00538268[];
 extern int D_00538278;
@@ -1979,8 +1979,8 @@ void XLib_UpdateCompMat(void* r);
 void XLib_SetModelContext(void* r, M_003A1AD0* m, int a, int f);
 void cTexMan_EndBatch(Ids* p);
 }
-#define RS ((Rs*)g_Video)
-#define SLOT(i) ((SlotX*)((Slot*)g_Video + (i)))
+#define RS ((Rs*)gXLib)
+#define SLOT(i) ((SlotX*)((Slot*)gXLib + (i)))
 static inline void AddId(Ids* l, int id)
 {
     if (l->cnt < 0x200 && (l->cnt == 0 || l->ids[l->cnt - 1] != id))
@@ -2016,7 +2016,7 @@ extern "C" void cParticle_Render(Obj2* o, int flags, M_003A1AD0* mtx)
     D_005381C4 = 0;
     int s = D_00538144;
     if (s != D_00538170) {
-        cDmaMan_InsertChain(D_00537F80, 1, D_004932C0[s], D_004932E0[s]);
+        cDmaMan_InsertChain(gDmaMan, 1, cVU1Man_uCodeStartEEAddrs[s], cVU1Man_uCodeEndEEAddrs[s]);
         D_00538170 = s;
     }
     D_005381C4++;
@@ -2031,7 +2031,7 @@ extern "C" void cParticle_Render(Obj2* o, int flags, M_003A1AD0* mtx)
             D_0053BAC0 = 1;
             D_0053BAD0.x = 0.0f; D_0053BAD0.y = 0.0f; D_0053BAD0.z = 0.0f; D_0053BAD0.w = 1.0f;
         }
-        XLib_UpdateCompMat(g_Video);
+        XLib_UpdateCompMat(gXLib);
         V_003A1AD0 q;
         V_003A1AD0 p = D_0053BAD0;
         M_003A1AD0* mm = &D_005390F0;
@@ -2059,7 +2059,7 @@ extern "C" void cParticle_Render(Obj2* o, int flags, M_003A1AD0* mtx)
     D_005381D0 = D_0053BAF0;
     int st = 0x100005;
     if (n->GetDef()->b64) st |= 0x2000;
-    XLib_SetModelContext(g_Video, mtx, 2, st);
+    XLib_SetModelContext(gXLib, mtx, 2, st);
     M_003A1AD0* cur = 0;
     while (n != &self->end) {
         if (!n->b84 || !n->f6C) { n = n->next; continue; }
@@ -2091,9 +2091,9 @@ extern "C" void cParticle_Render(Obj2* o, int flags, M_003A1AD0* mtx)
         }
         if (dirty) {
             if (cur)
-                XLib_SetModelContext(g_Video, cur, 2, st);
+                XLib_SetModelContext(gXLib, cur, 2, st);
             else
-                XLib_SetModelContext(g_Video, mtx, 2, st);
+                XLib_SetModelContext(gXLib, mtx, 2, st);
         }
         n->Draw(o->f50, a, o->f54, 2, o->f5C);
         n = n->next;
@@ -2505,7 +2505,7 @@ struct Box_003A2A90 {
 } __attribute__((aligned(16)));
 struct Data { char pad[0x890]; Box_003A2A90 box; };
 struct Obj_003A2A90 { char pad[0x24]; Data* d; char pad28[0x18]; V_003A2A90 pos; char pad50[0x19]; unsigned char f69; Box_003A2A90* Get() { return &d->box; } };
-extern "C" Box_003A2A90 D_0053B660;
+extern "C" Box_003A2A90 cParticle_bbox;
 extern "C" Box_003A2A90* cParticle_GetBBox(Obj_003A2A90* o);
 Box_003A2A90* cParticle_GetBBox(Obj_003A2A90* o)
 {
@@ -2513,7 +2513,7 @@ Box_003A2A90* cParticle_GetBBox(Obj_003A2A90* o)
     {
         /* 32-byte box copy: both lq before both sq, as four GCC-style lq/sq statements */
         __int128 t0, t1;
-        Box_003A2A90* d = &D_0053B660;
+        Box_003A2A90* d = &cParticle_bbox;
         const Box_003A2A90* s = &o->d->box;
         __asm__ volatile("lq %0, 0x0(%1)" : "=r"(t0) : "r"(s) : "memory");
         __asm__ volatile("lq %0, 0x10(%1)" : "=r"(t1) : "r"(s) : "memory");
@@ -2521,10 +2521,10 @@ Box_003A2A90* cParticle_GetBBox(Obj_003A2A90* o)
         __asm__ volatile("sq %0, 0x10(%1)" : : "r"(t1), "r"(d) : "memory");
     }
     V_003A2A90 a = o->pos + *(V_003A2A90*)&o->d->box.q[0];
-    D_0053B660.Add(a);
+    cParticle_bbox.Add(a);
     V_003A2A90 b = o->pos + *(V_003A2A90*)&o->d->box.q[1];
-    D_0053B660.Add(b);
-    return &D_0053B660;
+    cParticle_bbox.Add(b);
+    return &cParticle_bbox;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003A2A90(void) {} /* merge_units */
@@ -2543,11 +2543,11 @@ namespace mu_func_003A2BA0 { extern "C" int cMemMan_Deallocate(...); } /* merge_
 
 extern "C" {
 extern char D_004DFAC8[];
-extern char D_004DFAB8[];
+extern char cInsertList_cParticleBase_cStartNode_vtable[];
 #if 0 /* merge_units */
-extern char D_004DFAD8[];
+extern char cParticleListItem_cParticleBase_vtable[];
 #endif /* merge_units */
-#define D_004DFAD8 (*(char (*)[])&D_004DFAD8) /* merge_units */
+#define cParticleListItem_cParticleBase_vtable (*(char (*)[])&cParticleListItem_cParticleBase_vtable) /* merge_units */
 
 #if 0 /* merge_units */
 void operator_delete(void* allocation);
@@ -2578,9 +2578,9 @@ struct Self_3A2BA0 {
 static inline void NodeDtor_3A2BA0(Node_3A2BA0* m)
 {
     if (m) {
-        m->vtable = D_004DFAB8;
+        m->vtable = cInsertList_cParticleBase_cStartNode_vtable;
         if (m)
-            m->vtable = D_004DFAD8;
+            m->vtable = cParticleListItem_cParticleBase_vtable;
     }
 }
 
@@ -2627,7 +2627,7 @@ extern "C" Self_3A2BA0* cParticle_dtor(Self_3A2BA0* self, short deleteFlag)
 /* merge_units: generate this block's code under its own pragmas */
 #undef cMemMan_Deallocate /* merge_units */
 #undef D_004BC5D0 /* merge_units */
-#undef D_004DFAD8 /* merge_units */
+#undef cParticleListItem_cParticleBase_vtable /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_003A2BA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2636,7 +2636,7 @@ static inline void merge_flush_func_003A2BA0(void) {} /* merge_units */
 /* merge_units: begin func_003A2DD0 */
 #pragma push /* merge_units */
 #define D_004BC5D0 (*(char (*)[])&D_004BC5D0) /* merge_units */
-#define D_004DFAD8 (*(char (*)[])&D_004DFAD8) /* merge_units */
+#define cParticleListItem_cParticleBase_vtable (*(char (*)[])&cParticleListItem_cParticleBase_vtable) /* merge_units */
 #pragma cplusplus on
 #pragma inline_depth(8)
 
@@ -2651,9 +2651,9 @@ extern int D_0053B5A8;
 extern int D_0053B5B0;
 extern int D_0053B5B8;
 #if 0 /* merge_units */
-extern TblTC D_0053B6A0;
+extern TblTC randomVector;
 #endif /* merge_units */
-#define D_0053B6A0 (*(TblTC*)&D_0053B6A0) /* merge_units */
+#define randomVector (*(TblTC*)&randomVector) /* merge_units */
 
 
 }
@@ -2794,8 +2794,8 @@ extern "C" TracerTC* cParticle_ctor(TracerTC* self, int name, int a3, float f)
 
     HeadTC* hd = &self->head;
     HeadTC* tl = &self->tail;
-    void* a = D_004DFAD8;
-    void* b = D_004DFAB8;
+    void* a = cParticleListItem_cParticleBase_vtable;
+    void* b = cInsertList_cParticleBase_cStartNode_vtable;
     self->vt = D_004DFAC8;
     self->head.vt = a;
     self->head.vt = b;
@@ -2827,7 +2827,7 @@ extern "C" TracerTC* cParticle_ctor(TracerTC* self, int name, int a3, float f)
     } else {
         t = New4TC(self, a3);
     }
-    self->x58 = self->desc->x4C * (2.0f * (((float*)&D_0053B6A0)[t->b70 + 3] - 0.5f));
+    self->x58 = self->desc->x4C * (2.0f * (((float*)&randomVector)[t->b70 + 3] - 0.5f));
     self->x54 = f + f * self->x58;
     p = self->tail.prev;
     t->next = (NodeTC*)&self->tail;
@@ -2839,8 +2839,8 @@ extern "C" TracerTC* cParticle_ctor(TracerTC* self, int name, int a3, float f)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004BC5D0 /* merge_units */
-#undef D_004DFAD8 /* merge_units */
-#undef D_0053B6A0 /* merge_units */
+#undef cParticleListItem_cParticleBase_vtable /* merge_units */
+#undef randomVector /* merge_units */
 #undef cParticleSpline_ctor /* merge_units */
 #undef cParticleSpray_ctor /* merge_units */
 #undef cParticleShatter_ctor /* merge_units */
@@ -2855,7 +2855,7 @@ static inline void merge_flush_func_003A2DD0(void) {} /* merge_units */
 namespace mu_func_003A3210 { extern "C" void operator_delete(void* allocation); } /* merge_units */
 #pragma pop /* merge_units */
 #define operator_delete mu_func_003A3210::operator_delete /* merge_units */
-#define D_004DFAD8 (*(char (*)[])&D_004DFAD8) /* merge_units */
+#define cParticleListItem_cParticleBase_vtable (*(char (*)[])&cParticleListItem_cParticleBase_vtable) /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor with two inlined member destructors (vtable chains). */
@@ -2873,9 +2873,9 @@ struct Obj_3A3210 {
 static inline void MemberDtor_3A3210(Member_3A3210* m)
 {
     if (m) {
-        m->vtable = D_004DFAB8;
+        m->vtable = cInsertList_cParticleBase_cStartNode_vtable;
         if (m)
-            m->vtable = D_004DFAD8;
+            m->vtable = cParticleListItem_cParticleBase_vtable;
     }
 }
 
@@ -2892,7 +2892,7 @@ extern "C" Obj_3A3210* cInsertList_cParticleBase_dtor(Obj_3A3210* self, short de
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef operator_delete /* merge_units */
-#undef D_004DFAD8 /* merge_units */
+#undef cParticleListItem_cParticleBase_vtable /* merge_units */
 static inline void merge_flush_func_003A3210(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A3210 */
@@ -2902,7 +2902,7 @@ static inline void merge_flush_func_003A3210(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cInsertList_cParticleBase_cStartNode_dtor, D_004DFAB8, D_004DFAD8)
+DEFINE_VTABLE_CHAIN_DTOR2(cInsertList_cParticleBase_cStartNode_dtor, cInsertList_cParticleBase_cStartNode_vtable, cParticleListItem_cParticleBase_vtable)
 static inline void merge_flush_func_003A32B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A32B0 */
@@ -3347,18 +3347,18 @@ namespace mu_func_003A38A0 { extern "C" void operator_delete(void* allocation); 
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-extern void * const D_004DFAA0[];
+extern void * const cParticleDefinition_vtable[];
 extern "C" VtableChainObject* cParticleDefinition_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DFAA0);
+        self->vtable = ((char*)cParticleDefinition_vtable);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DFAA0[6] = { (void*)0x0, (void*)0x0, (void*)cParticleDefinition_dtor, (void*)0x0, (void*)0x0, (void*)0x0 };
+void * const cParticleDefinition_vtable[6] = { (void*)0x0, (void*)0x0, (void*)cParticleDefinition_dtor, (void*)0x0, (void*)0x0, (void*)0x0 };
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_003A38A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -3411,10 +3411,10 @@ extern int D_0053B584;
 extern int D_0053B590;
 extern int D_0053B594;
 #if 0 /* merge_units */
-extern unsigned long long D_0053B680;
+extern unsigned long long gAlphaBlendModes;
 #endif /* merge_units */
-extern char D_0053B680 []; /* merge_units */
-#define D_0053B680 (*(unsigned long long*)&D_0053B680) /* merge_units */
+extern char gAlphaBlendModes []; /* merge_units */
+#define gAlphaBlendModes (*(unsigned long long*)&gAlphaBlendModes) /* merge_units */
 
 
 extern unsigned long long D_0053B688;
@@ -3428,7 +3428,7 @@ void cParticleSystem_Init(Obj3A39* obj, int target) {
     obj->unk1C = 0;
     D_0053B564 = 0;
     D_0053B560 = 0;
-    D_0053B680 = 0x44 | ((unsigned long long)0x80 << 32);
+    gAlphaBlendModes = 0x44 | ((unsigned long long)0x80 << 32);
     D_0053B574 = 0;
     D_0053B688 = 0x68 | ((unsigned long long)0x80 << 32);
     D_0053B570 = 0;
@@ -3441,7 +3441,7 @@ void cParticleSystem_Init(Obj3A39* obj, int target) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_0053B560 /* merge_units */
-#undef D_0053B680 /* merge_units */
+#undef gAlphaBlendModes /* merge_units */
 static inline void merge_flush_func_003A3910(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A3910 */
@@ -4243,7 +4243,7 @@ typedef struct BoundsObj { void* vt; char pad[0x88C]; float mn[4]; float mx[4]; 
 /* Constructor: sets vtable and empty bounds. */
 BoundsObj* cParticleDefinition_ctor(BoundsObj* o)
 {
-    o->vt = ((char*)D_004DFAA0);
+    o->vt = ((char*)cParticleDefinition_vtable);
     o->mn[0] = FLT_MAX; o->mn[1] = FLT_MAX; o->mn[2] = FLT_MAX; o->mn[3] = 1.0f;
     o->mx[0] = -FLT_MAX; o->mx[1] = -FLT_MAX; o->mx[2] = -FLT_MAX; o->mx[3] = 1.0f;
     return o;
@@ -4304,9 +4304,9 @@ extern void* g_TextureMgr;
 
 
 #if 0 /* merge_units */
-extern u64_t_003A58E0 D_0053B680[];
+extern u64_t_003A58E0 gAlphaBlendModes[];
 #endif /* merge_units */
-#define D_0053B680 (*(u64_t_003A58E0 (*)[])&D_0053B680) /* merge_units */
+#define gAlphaBlendModes (*(u64_t_003A58E0 (*)[])&gAlphaBlendModes) /* merge_units */
 
 
 extern char D_004BC640[];
@@ -4384,7 +4384,7 @@ extern "C" bool cParticleSystem_Load_cFileManR(Lib* lib, Res* res)
                 def->r0id = 20;
                 def->r1 = 0;
                 def->r1id = 6;
-                def->r2 = D_0053B680[def->blend];
+                def->r2 = gAlphaBlendModes[def->blend];
                 def->r2id = 66;
                 def->qE0 = V4_003A58E0(0.0f, 0.0f, 0.0f, 0.0f);
                 def->qF0 = V4_003A58E0(0.0f, 0.0f, 0.0f, 0.0f);
@@ -4414,7 +4414,7 @@ extern "C" bool cParticleSystem_Load_cFileManR(Lib* lib, Res* res)
     return ok;
 }
 #undef g_TextureMgr /* merge_units */
-#undef D_0053B680 /* merge_units */
+#undef gAlphaBlendModes /* merge_units */
 #undef cParticleSystem_GetEffectID /* merge_units */
 #undef cParticleSystem_Load_charP_charP_cParticleDefinitionP /* merge_units */
 #undef std_list_cParticleDefinitionPtr_push_back /* merge_units */
@@ -4663,9 +4663,9 @@ struct cRandomVector {
     cVector_003A5F20& Vector(int index) const { return *(cVector_003A5F20*)&seedList[index & 0xff]; }
 };
 #if 0 /* merge_units */
-extern cRandomVector D_0053B6A0;
+extern cRandomVector randomVector;
 #endif /* merge_units */
-#define D_0053B6A0 (*(cRandomVector*)&D_0053B6A0) /* merge_units */
+#define randomVector (*(cRandomVector*)&randomVector) /* merge_units */
 
 
 struct cWind {
@@ -4686,13 +4686,13 @@ void cWind_Set(cWind* self, float minX, float minY, float maxVelocity, float per
     self->periodMask = periodMask;
     self->frameLastUpdated = -1;
     for (i = 0; i < 4; i++) {
-        randVector = D_0053B6A0.Vector(++D_0053B6A0.index);
+        randVector = randomVector.Vector(++randomVector.index);
         randVector -= cVector_003A5F20(0.5f, 0.5f, 0.5f, 0.0f);
         self->periodRand[i] = cVector_003A5F20(period, period, period, 0.0f) + randVector * (2.0f * periodMask);
     }
     self->time = 0.0f;
 }
-#undef D_0053B6A0 /* merge_units */
+#undef randomVector /* merge_units */
 static inline void merge_flush_func_003A5F20(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A5F20 */
@@ -4725,7 +4725,7 @@ static inline void merge_flush_func_003A6070(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR3(cParticleSpline_dtor, D_004DFB30, D_004DFB50, D_004DFAD8)
+DEFINE_VTABLE_CHAIN_DTOR3(cParticleSpline_dtor, D_004DFB30, cParticleBase_vtable, cParticleListItem_cParticleBase_vtable)
 static inline void merge_flush_func_003A60A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A60A0 */

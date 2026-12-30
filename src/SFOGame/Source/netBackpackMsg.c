@@ -32,7 +32,7 @@ static inline void merge_flush_func_002814F0(void) {} /* merge_units */
 
 /* Clone a network message. */
 extern "C" { char D_004A9380[] = "netBackpackMsg.hh"; }
-DEFINE_NET_MSG_CLONE(cNetBackpackMsg_Clone, 0x30, D_004A9380, 0x1C, D_004DCEF0,
+DEFINE_NET_MSG_CLONE(cNetBackpackMsg_Clone, 0x30, D_004A9380, 0x1C, cNetBackpackMsg_vtable,
                      NMC_B(0x24); NMC_W(0x28); NMC_W(0x2C))
 static inline void merge_flush_func_00281500(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -42,9 +42,9 @@ static inline void merge_flush_func_00281500(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor;
 
-extern char D_005061B0[];
-extern char D_004DCEF0[];
-extern char D_004DCF10[];
+extern char cNetBackpackMsg_m_Name[];
+extern char cNetBackpackMsg_vtable[];
+extern char cNetMsg_vtable[];
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 #endif /* merge_units */
@@ -73,10 +73,10 @@ extern void* cMessage_dtor(void* v, short flags);
 void cNetBackpackMsg_NetReceive(void* self)
 {
     Visitor v;
-    cMessage_ctor_cMessageNameR(&v, D_005061B0);
-    v.vtable = D_004DCEF0;
+    cMessage_ctor_cMessageNameR(&v, cNetBackpackMsg_m_Name);
+    v.vtable = cNetBackpackMsg_vtable;
     cNetBackpackMsg_UnpackAndProcess(&v, self);
-    v.vtable = D_004DCF10;
+    v.vtable = cNetMsg_vtable;
     cMessage_dtor(&v, 0);
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
@@ -91,10 +91,10 @@ static inline void merge_flush_func_00281620(void) {} /* merge_units */
 typedef struct O_00281680 { char pad[0x2F1]; unsigned char b2F1; unsigned char b2F2; char pad2f3[0x15]; int owner; } O_00281680;
 typedef struct M_00281680 { void* vtable; char pad4[0x1C]; unsigned char cls; char pad21[3]; unsigned char sub; char pad25[3]; O_00281680* obj; int val; } M_00281680;
 extern "C" {
-extern unsigned char* D_005061D0;
-extern unsigned char g_IsMultiplayer;
-extern int D_005721A8;
-extern int D_00494178;
+extern unsigned char* cNetMsg_sBuffPtr;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
 extern int g_LocalPlayer;
 extern int g_Hud;
 #if REGION_PAL || REGION_KOR
@@ -126,19 +126,19 @@ void* cMessage_dtor(void* m, short flags);
 struct C_00281680 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual bool v19(); };
 typedef struct T_00281680 { char pad[0x58]; C_00281680* c58; char pad5c[0x3464 - 0x5C]; O_00281680* p3464; } T_00281680;
 typedef struct S_00281680 { char pad[0x24]; unsigned char type; char pad25[3]; O_00281680* obj; int owner; } S_00281680;
-static inline char R8_00281680(void) { return *(char*)D_005061D0++; }
+static inline char R8_00281680(void) { return *(char*)cNetMsg_sBuffPtr++; }
 static inline int LocalId_00281680(void) {
-    int session = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1)
-            NetGetMyClientIndex(&D_00494178, session);
-        return D_00494178;
+    int session = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1)
+            NetGetMyClientIndex(&cDME_m_nClientIndex, session);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
 static inline void Init_00281680(M_00281680* m, O_00281680* o, int v, int sub) {
-    cMessage_ctor_cMessageNameR(m, D_005061B0);
-    m->vtable = D_004DCEF0;
+    cMessage_ctor_cMessageNameR(m, cNetBackpackMsg_m_Name);
+    m->vtable = cNetBackpackMsg_vtable;
     m->obj = o; m->sub = sub; m->val = v; m->cls = 4;
 }
 extern "C" void cNetBackpackMsg_UnpackAndProcess(S_00281680* p, T_00281680* t) {
@@ -174,16 +174,16 @@ extern "C" void cNetBackpackMsg_UnpackAndProcess(S_00281680* p, T_00281680* t) {
                 if (t) QueueMessage_cMessageR_cSystemP_int(&m1, t, 0);
                 Init_00281680(&m2, p->obj, -1, 3);
                 cNetObj_SendMessage_int_cMessageR_int_int(id, &m2, -1, p->owner);
-                m2.vtable = D_004DCF10;
+                m2.vtable = cNetMsg_vtable;
                 cMessage_dtor(&m2, 0);
-                m1.vtable = D_004DCF10;
+                m1.vtable = cNetMsg_vtable;
                 cMessage_dtor(&m1, 0);
             }
         } else {
             M_00281680 m3;
             Init_00281680(&m3, p->obj, p->obj->owner, 5);
             cNetObj_SendMessage_int_cMessageR_int_int(id, &m3, -1, p->owner);
-            m3.vtable = D_004DCF10;
+            m3.vtable = cNetMsg_vtable;
             cMessage_dtor(&m3, 0);
         }
     } else if (ty == 4) {
@@ -211,18 +211,18 @@ static inline void merge_flush_tank_281680(void) {} /* merge_units */
 
 /* merge_units: begin tank_281B40 */
 #pragma push /* merge_units */
-static inline void W16_00281B40(int v) { short s = v; *D_005061D0++ = s; *D_005061D0++ = s >> 8; }
+static inline void W16_00281B40(int v) { short s = v; *cNetMsg_sBuffPtr++ = s; *cNetMsg_sBuffPtr++ = s >> 8; }
 static inline void W32_00281B40(int v) { W16_00281B40((unsigned short)v); W16_00281B40(v >> 16); }
 static inline void WF_00281B40(float f) { W32_00281B40(*(int*)&f); }
-static inline short R16_00281B40(void) { unsigned char lo = *D_005061D0++; unsigned char hi = *D_005061D0++; return lo + (hi << 8); }
+static inline short R16_00281B40(void) { unsigned char lo = *cNetMsg_sBuffPtr++; unsigned char hi = *cNetMsg_sBuffPtr++; return lo + (hi << 8); }
 static inline int R32_00281B40(void) { unsigned short lo = R16_00281B40(); return lo + ((unsigned short)R16_00281B40() << 16); }
 static inline float RF_00281B40(void) { int i = R32_00281B40(); return *(float*)&i; }
 typedef struct O_00281B40 { char pad[0xC]; int id; } O_00281B40;
 typedef struct M_00281B40 { char pad[0x1C]; int flags; char p20[4]; unsigned char type; char p25[3]; O_00281B40* obj; int owner; } M_00281B40;
 extern void cBackpack_Pack(O_00281B40* o);
 void cNetBackpackMsg_Pack(M_00281B40* m) {
-    *D_005061D0++ = m->type;
-    *D_005061D0++ = m->owner;
+    *cNetMsg_sBuffPtr++ = m->type;
+    *cNetMsg_sBuffPtr++ = m->owner;
     W32_00281B40(m->obj->id);
     if (m->type == 3 || m->type == 0) cBackpack_Pack(m->obj);
     m->flags = 0x40;

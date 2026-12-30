@@ -5,7 +5,7 @@ extern void cDamageMsg_Pack();
 extern void cDamageMsg_dtor();
 extern void cDamageMsg_getSOBJClassId();
 
-void *D_004E08A0[6] = {
+void *nMSGLIB_cDamageMsg_vtable[6] = {
     0, 0, &cDamageMsg_dtor, &cDamageMsg_Clone,
     &cDamageMsg_Pack, &cDamageMsg_getSOBJClassId,
 };

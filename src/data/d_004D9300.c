@@ -13,7 +13,7 @@ void *D_004D9300[8] = {
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004D9320[8] = {
+void *nMSGLIB_cCharActionMsg_Bool_vtable[8] = {
     0, 0, &cCharActionMsg_Bool_dtor, &cCharActionMsg_Bool_Clone,
     &cCharActionMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

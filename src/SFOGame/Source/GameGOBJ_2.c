@@ -17,7 +17,7 @@
 #pragma cplusplus on
 typedef struct Pk2115E0 { int kind; int id; int floor; unsigned char lock; } Pk2115E0;
 extern "C" {
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 void** cNetObj_GetNetSystem(int);
 void cElevatorGOBJ_LockFloor(void*, int, int);
 void cElevatorGOBJ_UnlockFloor(void*, int, int);
@@ -26,7 +26,7 @@ void cElevatorGOBJ_UnlockFloor(void*, int, int);
 #pragma opt_propagation off
 extern "C" int cNetLockElevatorMsg_NetLockElevatorMsgCallback(int a0, int a1, int a2, Pk2115E0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Pk2115E0* p = arg;
         void** obj = cNetObj_GetNetSystem(p->id);
         if (obj) {
@@ -46,7 +46,7 @@ static inline void merge_flush_func_002115E0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 8) = MP_I(e, 0x24); MP_U(b, 0xC) = MP_U(e, 0x28);
 
-DEFINE_MESSAGE_PACK_NOTYPE(cNetLockElevatorMsg_Pack, 16, D_004F54C0, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cNetLockElevatorMsg_Pack, 16, cNetLockElevatorMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_00211680(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00211680 */
@@ -58,7 +58,7 @@ typedef struct Pk211700 { int kind; int id; unsigned short h8; short pA; int fC;
 typedef struct Msg211700 { void* vt; char p4[0x14]; int f18; char p1C[8]; int f24; int f28; int f2C; int f30; char p34[4]; } Msg211700;
 struct Obj211700 { VPAD8(a) VPAD2(b) virtual int Accept(Msg211700* m); };
 extern "C" {
-extern char g_TriggerMsgKey[], D_004DAF10[];
+extern char cGOBJTriggerEventMsg_mName[], cGOBJTriggerEventMsg_vtable[];
 void cMessage_ctor_cMessageNameR_messagebaseR(Msg211700*, void*, Pk211700*);
 void* nGobjManager_LookupGOBJ_cObjectIdR(int*);
 void QueueMessage_cMessageR_cSystemP_int_int(Msg211700*, void*, int, int);
@@ -71,11 +71,11 @@ extern "C" int cGOBJTriggerEventMsg_NetGOBJTriggerEventCallback(int a0, int a1, 
     NetRecvGuard g;
     Pk211700* p;
     p = arg;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         Msg211700 msg;
         void** obj;
-        cMessage_ctor_cMessageNameR_messagebaseR(&msg, g_TriggerMsgKey, p);
-        msg.vt = D_004DAF10;
+        cMessage_ctor_cMessageNameR_messagebaseR(&msg, cGOBJTriggerEventMsg_mName, p);
+        msg.vt = cGOBJTriggerEventMsg_vtable;
         msg.f24 = p->h8;
         msg.f28 = p->fC;
         msg.f2C = p->f14;
@@ -86,7 +86,7 @@ extern "C" int cGOBJTriggerEventMsg_NetGOBJTriggerEventCallback(int a0, int a1, 
             Obj211700* o = (Obj211700*)nGobjManager_LookupGOBJ_cObjectIdR(&id);
             if (o == 0 || (o != 0 && o->Accept(&msg))) QueueMessage_cMessageR_cSystemP_int_int(&msg, *obj, msg.f18, 0);
         }
-        msg.vt = D_004DAF10;
+        msg.vt = cGOBJTriggerEventMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     return 0x18;
@@ -103,10 +103,10 @@ static inline void merge_flush_func_00211700(void) {} /* merge_units */
 
 typedef struct Proto_00211820 { short a; int b; int c; } Proto_00211820;
 #if 0 /* merge_units */
-extern char D_004F5470[];
+extern char cGOBJTriggerEventMsg_m_uiMsgID[];
 #endif /* merge_units */
-extern int D_004F5470; /* merge_units */
-#define D_004F5470 (*(char (*)[])&D_004F5470) /* merge_units */
+extern int cGOBJTriggerEventMsg_m_uiMsgID; /* merge_units */
+#define cGOBJTriggerEventMsg_m_uiMsgID (*(char (*)[])&cGOBJTriggerEventMsg_m_uiMsgID) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -119,8 +119,8 @@ NETREG_BEGIN(cGOBJTriggerEventMsg_InitNet, Proto_00211820)
 NETREG_FIELD(a, 2, 1)
 NETREG_FIELD(b, 4, 1)
 NETREG_FIELD(c, 4, 1)
-NETREG_END(D_004F5470, cGOBJTriggerEventMsg_NetGOBJTriggerEventCallback)
-#undef D_004F5470 /* merge_units */
+NETREG_END(cGOBJTriggerEventMsg_m_uiMsgID, cGOBJTriggerEventMsg_NetGOBJTriggerEventCallback)
+#undef cGOBJTriggerEventMsg_m_uiMsgID /* merge_units */
 static inline void merge_flush_func_00211820(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00211820 */
@@ -130,7 +130,7 @@ static inline void merge_flush_func_00211820(void) {} /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_H(b, 8) = MP_I(e, 0x24); MP_I(b, 0xC) = MP_I(e, 0x28); MP_I(b, 0x10) = MP_I(e, 0x30); MP_I(b, 0x14) = MP_I(e, 0x2C); MP_I(e, 0x1C) = 0x40;
 
-DEFINE_MESSAGE_PACK_NOTYPE(cGOBJTriggerEventMsg_Pack, 24, D_004F5470, PACK_BODY)
+DEFINE_MESSAGE_PACK_NOTYPE(cGOBJTriggerEventMsg_Pack, 24, cGOBJTriggerEventMsg_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_002118D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002118D0 */
@@ -198,7 +198,7 @@ void cNetObj_AddSystem(int a, int b, void* c);
 }
 static inline int IsHost_00211980(void)
 {
-    return g_IsMultiplayer ? D_005721C0 : 1;
+    return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
 }
 static inline void* New_00211980(int size, int line)
 {
@@ -224,7 +224,7 @@ extern "C" void cElevatorGOBJ_CreateElevatorInfo(Self_00211980* self)
     Seg_00211980* seg;
     if (!IsHost_00211980() && self->p128)
         return;
-    if (!self->p128 && (!IsHost_00211980() || !D_005721D0)) {
+    if (!self->p128 && (!IsHost_00211980() || !cDME_m_bNetSync)) {
         Shm_00211980* p = (Shm_00211980*)New_00211980(0x30, REGION_KSEL(REGION_SEL(0xC64, 0xc68), 0xc68));
         if (p) {
             p->f0 = 0;
@@ -304,27 +304,27 @@ int cMemMan_Deallocate();
 
 
 #if 0 /* merge_units */
-extern char D_005723C8[];
+extern char cDME_m_bInCallback[];
 #endif /* merge_units */
-#define D_005723C8 (*(char (*)[])&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(char (*)[])&cDME_m_bInCallback) /* merge_units */
 
 
 void cElevatorGOBJ_ElevatorUpdateCallback(void) {
     int v1;
     int cond;
 
-    v1 = *(unsigned char*)(char*)D_005723C8;
+    v1 = *(unsigned char*)(char*)cDME_m_bInCallback;
     cond = v1 != 0;
     v1 = 0 + 1;
     if (cond) goto L00211DC8;
-    *(char*)(char*)D_005723C8 = v1;
+    *(char*)(char*)cDME_m_bInCallback = v1;
 L00211DC8:;
-    *(char*)(char*)D_005723C8 = 0;
+    *(char*)(char*)cDME_m_bInCallback = 0;
     goto ret;
 ret:;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 static inline void merge_flush_func_00211DB0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00211DB0 */
@@ -337,9 +337,9 @@ struct Seg_00211DE0 { char pad[0x1C]; Shm_00211DE0* p1C; };
 struct Self_00211DE0 { char pad0[0x10]; int f10; unsigned char b14; char pad15[0xD0 - 0x15]; Shm_00211DE0* pD0; char padD4[0x128 - 0xD4]; Shm_00211DE0* p128; };
 extern "C" {
 #if 0 /* merge_units */
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 #endif /* merge_units */
-#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(unsigned char*)&cDME_m_bInCallback) /* merge_units */
 
 
 
@@ -364,8 +364,8 @@ void cPathedGOBJ_TeleportToPathPoint(Self_00211DE0* o, int v);
 }
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct Busy_00211DE0 {
-    Busy_00211DE0() { if (!D_005723C8) D_005723C8 = 1; }
-    __declspec(weak) __declspec(DROPDTOR) ~Busy_00211DE0() { D_005723C8 = 0; }
+    Busy_00211DE0() { if (!cDME_m_bInCallback) cDME_m_bInCallback = 1; }
+    __declspec(weak) __declspec(DROPDTOR) ~Busy_00211DE0() { cDME_m_bInCallback = 0; }
 };
 static inline void ReleaseD0_00211DE0(Self_00211DE0* self)
 {
@@ -417,7 +417,7 @@ extern "C" void cElevatorGOBJ_ElevatorCreationCallback(void* unused, int h)
     }
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 #undef NetGetObject /* merge_units */
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
 static inline void merge_flush_func_00211DE0(void) {} /* merge_units */
@@ -437,9 +437,9 @@ int NetGetObject(void **);
 
 
 #if 0 /* merge_units */
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 #endif /* merge_units */
-#define D_005723C8 (*(unsigned char*)&D_005723C8) /* merge_units */
+#define cDME_m_bInCallback (*(unsigned char*)&cDME_m_bInCallback) /* merge_units */
 
 
 #define CLR_(b, o) { (void)*(volatile int*)((char*)(b) + (o)); F_(b, o, int) = 0; }
@@ -450,8 +450,8 @@ void cElevatorGOBJ_ElevatorDeleteCallback(void) { extern int nGobjManager_Lookup
     int temp_v0;
     int temp_v0_2;
 
-    if (D_005723C8 == 0) {
-        D_005723C8 = 1;
+    if (cDME_m_bInCallback == 0) {
+        cDME_m_bInCallback = 1;
     }
     if (NetGetObject((void**)sl.buf) == 0) {
         temp_v0 = F_(sl.buf[0], 0x1C, int);
@@ -462,12 +462,12 @@ void cElevatorGOBJ_ElevatorDeleteCallback(void) { extern int nGobjManager_Lookup
             CLR_(temp_v0_2, 0x128);
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00212040(void) {}
-#undef D_005723C8 /* merge_units */
+#undef cDME_m_bInCallback /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cElevatorGOBJ_ElevatorDeleteCallback */
 

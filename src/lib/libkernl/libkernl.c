@@ -6,10 +6,10 @@
 
 /* merge_units: begin libkernl_10D5E0 */
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
-unsigned int D_00486190[1] = { 0x0 };
+unsigned int ttyinit[1] = { 0x0 };
 
 void sceResetttyinit(void) {
-    (*(int*)D_00486190) = 0;
+    (*(int*)ttyinit) = 0;
 }
 /* merge_units: end libkernl_10D5E0 */
 
@@ -57,9 +57,9 @@ long VSync2(void)
 
 /* merge_units: begin func_0010D728 */
 #if 0 /* merge_units */
-extern int D_00486190;
+extern int ttyinit;
 #endif /* merge_units */
-#define D_00486190 (*(int*)&D_00486190) /* merge_units */
+#define ttyinit (*(int*)&ttyinit) /* merge_units */
 
 
 extern int sceTtyInit(void);
@@ -67,34 +67,34 @@ extern int sceTtyWrite(int, int);
 int Libc_Write(int mode, int a, int b)
 {
     if (mode == 1 || mode == 2) {
-        if (!D_00486190) {
+        if (!ttyinit) {
             if (!sceTtyInit())
                 return -1;
-            D_00486190 = 1;
+            ttyinit = 1;
         }
         return sceTtyWrite(a, b);
     }
     return -1;
 }
-#undef D_00486190 /* merge_units */
+#undef ttyinit /* merge_units */
 /* merge_units: end func_0010D728 */
 
 /* merge_units: begin func_0010D7A8 */
-#define D_00486190 (*(int*)&D_00486190) /* merge_units */
+#define ttyinit (*(int*)&ttyinit) /* merge_units */
 extern int sceTtyRead(int, int);
 int Libc_Read(int mode, int a, int b)
 {
     if (mode == 0) {
-        if (!D_00486190) {
+        if (!ttyinit) {
             if (!sceTtyInit())
                 return -1;
-            D_00486190 = 1;
+            ttyinit = 1;
         }
         return sceTtyRead(a, b);
     }
     return -1;
 }
-#undef D_00486190 /* merge_units */
+#undef ttyinit /* merge_units */
 /* merge_units: end func_0010D7A8 */
 
 /* merge_units: begin libkernl_10D820 */
@@ -134,7 +134,7 @@ int Libc_Lseek(void) {
 /* merge_units: end libkernl_10D858 */
 
 /* merge_units: begin libkernl_10D860 */
-extern unsigned int D_00486194;
+extern unsigned int heap_ptr_39;
 extern unsigned int EndOfHeap(void);
 #if 0 /* merge_units */
 extern int *Newlib_Errno(void);
@@ -154,14 +154,14 @@ unsigned int Libc_Sbrk(int incr)
             __asm__ volatile("mfc0 %0, $12" : "=r"(v));
         } while (v & 0x10000);
     }
-    n = D_00486194 + incr;
+    n = heap_ptr_39 + incr;
     if (EndOfHeap() < n) {
         *Newlib_Errno() = 12;
         if (s) __asm__ volatile("ei");
         return -1;
     }
-    old = D_00486194;
-    D_00486194 = n;
+    old = heap_ptr_39;
+    heap_ptr_39 = n;
     if (s) __asm__ volatile("ei");
     return old;
 }

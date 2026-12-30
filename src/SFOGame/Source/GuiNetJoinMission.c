@@ -103,8 +103,8 @@ extern void GuiWidget_onDeactivate();
 extern void GuiWidget_onActivate();
 extern void GuiWidget_onRemove();
 extern void GuiWidget_Load();
-extern void * const D_004DDA50[];
-extern char D_004DE8A0[];
+extern void * const GuiNetJoinMission_vtable[];
+extern char GuiMissionLobbyScreen_vtable[];
 extern void* String_Dtor(void* p, short f);
 extern void* SFOLobbyList_dtor(void* p, short f);
 extern void* GuiLobbyScreen_dtor(void* p, short f);
@@ -112,7 +112,7 @@ extern void operator_delete(void* p);
 static inline void Base2A8A60(O2A8A60* p)
 {
     if (p) {
-        p->vt = D_004DE8A0;
+        p->vt = GuiMissionLobbyScreen_vtable;
         if (p->m104)
             String_Dtor(p->m104, 0);
         SFOLobbyList_dtor(p->mE4, -1);
@@ -124,14 +124,14 @@ static inline void Base2A8A60(O2A8A60* p)
 O2A8A60* GuiNetJoinMission_dtor(O2A8A60* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004DDA50);
+        self->vt = ((char*)GuiNetJoinMission_vtable);
         Base2A8A60(self);
         if (del > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DDA50[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetJoinMission_dtor, (void*)GuiNetJoinMission_Init, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetJoinMission_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetJoinMission_GetClassName, (void*)GuiNetJoinMission_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetJoinMission_Activate, (void*)GuiNetJoinMission_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiMissionLobbyScreen_SelectAgentRemove, (void*)0x0 };
+void * const GuiNetJoinMission_vtable[32] = { (void*)0x0, (void*)0x0, (void*)GuiNetJoinMission_dtor, (void*)GuiNetJoinMission_Init, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionLobbyScreen_onWake, (void*)GuiMissionLobbyScreen_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionLobbyScreen_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiMissionLobbyScreen_onAdvanceTime, (void*)GuiNetJoinMission_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiNetJoinMission_GetClassName, (void*)GuiNetJoinMission_IsClass, (void*)GuiSaveAgentWidget_SaveDone, (void*)GuiScreen_PollLobby, (void*)GuiNetJoinMission_Activate, (void*)GuiNetJoinMission_Deactivate, (void*)GuiMissionLobbyScreen_SelectAgentChat, (void*)GuiMissionLobbyScreen_SelectAgentInfo, (void*)GuiMenuScreen_JoinGame, (void*)GuiMissionLobbyScreen_SelectAgentRemove, (void*)0x0 };
 static inline void merge_flush_func_002A8A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_002A8A60 */
@@ -197,7 +197,7 @@ void* cDME_GetLobby(void);
 
 void SFOLobby_LobbySetDisplay(void*, int);
 extern char D_004AB6A8[];
-void * const D_0048BBE0[2] = { (void*)D_004AB6A8, (void*)0x0 };
+void * const kShowPlayers[2] = { (void*)D_004AB6A8, (void*)0x0 };
 
 void GuiNetJoinMission_DisplayAgentList(int arg0) {
     int temp_a0;
@@ -207,7 +207,7 @@ void GuiNetJoinMission_DisplayAgentList(int arg0) {
     if (cDME_GetLobby() != 0) {
         SFOLobby_LobbySetDisplay(cDME_GetLobby(), 0);
     }
-    temp_v0 = nGlobalization_GetString_charP((*(int*)D_0048BBE0));
+    temp_v0 = nGlobalization_GetString_charP((*(int*)kShowPlayers));
     if (temp_v0 != 0) {
         temp_a0 = F_(arg0, 0x160, int);
         if (temp_a0 != 0) {
@@ -224,7 +224,7 @@ static inline void merge_flush_GuiNetJoinMission_2A8B60(void) {} /* merge_units 
 #pragma mpwc_relax on
 
 extern char D_004AB698[];
-void * const D_0048BBD8[2] = { (void*)D_004AB698, (void*)0x0 };
+void * const kShowGames[2] = { (void*)D_004AB698, (void*)0x0 };
 
 void GuiNetJoinMission_DisplayGameList(int arg0) {
     int temp_a0;
@@ -234,7 +234,7 @@ void GuiNetJoinMission_DisplayGameList(int arg0) {
     if (cDME_GetLobby() != 0) {
         SFOLobby_LobbySetDisplay(cDME_GetLobby(), 1);
     }
-    temp_v0 = nGlobalization_GetString_charP((*(int*)D_0048BBD8));
+    temp_v0 = nGlobalization_GetString_charP((*(int*)kShowGames));
     if (temp_v0 != 0) {
         temp_a0 = F_(arg0, 0x160, int);
         if (temp_a0 != 0) {
@@ -259,17 +259,17 @@ int GuiMissionLobbyScreen_SetDisplayMode(char * , int);
 
 
 #if 0 /* merge_units */
-extern int D_0048BBD8;
+extern int kShowGames;
 #endif /* merge_units */
-#define D_0048BBD8 (*(int*)&D_0048BBD8) /* merge_units */
+#define kShowGames (*(int*)&kShowGames) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int D_0048BBE0;
+extern int kShowPlayers;
 #endif /* merge_units */
-#define D_0048BBE0 (*(int*)&D_0048BBE0) /* merge_units */
+#define kShowPlayers (*(int*)&kShowPlayers) /* merge_units */
 
 
 
@@ -285,7 +285,7 @@ void GuiNetJoinMission_ToggleListDisplay(char * arg0) { extern int GuiMissionLob
         if (cDME_GetLobby() != 0) {
             SFOLobby_LobbySetDisplay(cDME_GetLobby(), 1);
         }
-        temp_v0 = nGlobalization_GetString_charP(D_0048BBD8);
+        temp_v0 = nGlobalization_GetString_charP(kShowGames);
         if (temp_v0 != 0) {
             temp_a0 = F_(arg0, 0x160, int);
             if (temp_a0 != 0) {
@@ -297,7 +297,7 @@ void GuiNetJoinMission_ToggleListDisplay(char * arg0) { extern int GuiMissionLob
         if (cDME_GetLobby() != 0) {
             SFOLobby_LobbySetDisplay(cDME_GetLobby(), 0);
         }
-        temp_v0_2 = nGlobalization_GetString_charP(D_0048BBE0);
+        temp_v0_2 = nGlobalization_GetString_charP(kShowPlayers);
         if (temp_v0_2 != 0) {
             temp_a0_2 = F_(arg0, 0x160, int);
             if (temp_a0_2 != 0) {
@@ -306,8 +306,8 @@ void GuiNetJoinMission_ToggleListDisplay(char * arg0) { extern int GuiMissionLob
         }
     }
 }
-#undef D_0048BBD8 /* merge_units */
-#undef D_0048BBE0 /* merge_units */
+#undef kShowGames /* merge_units */
+#undef kShowPlayers /* merge_units */
 static inline void merge_flush_GuiNetJoinMission_2A8C60(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiNetJoinMission_2A8C60 */
@@ -326,15 +326,15 @@ extern char D_004FFC04 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char* D_0048BBD8;
+extern char* kShowGames;
 #endif /* merge_units */
-#define D_0048BBD8 (*(char **)&D_0048BBD8) /* merge_units */
+#define kShowGames (*(char **)&kShowGames) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char* D_0048BBE0;
+extern char* kShowPlayers;
 #endif /* merge_units */
-#define D_0048BBE0 (*(char **)&D_0048BBE0) /* merge_units */
+#define kShowPlayers (*(char **)&kShowPlayers) /* merge_units */
 
 
 void GuiLobbyScreen_PushLobbyScreen(S_002A8D60* self, int a);
@@ -389,7 +389,7 @@ extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, i
                 GuiMissionLobbyScreen_SetDisplayMode(self, 0);
                 if (cDME_GetLobby())
                     SFOLobby_LobbySetDisplay(cDME_GetLobby(), 1);
-                t = nGlobalization_GetString_charP(D_0048BBD8);
+                t = nGlobalization_GetString_charP(kShowGames);
                 if (t && self->p160)
                     GuiTextWidget_SetText(self->p160, t, 0);
             } else {
@@ -397,7 +397,7 @@ extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, i
                 GuiMissionLobbyScreen_SetDisplayMode(self, 2);
                 if (cDME_GetLobby())
                     SFOLobby_LobbySetDisplay(cDME_GetLobby(), 0);
-                t = nGlobalization_GetString_charP(D_0048BBE0);
+                t = nGlobalization_GetString_charP(kShowPlayers);
                 if (t && self->p160)
                     GuiTextWidget_SetText(self->p160, t, 0);
             }
@@ -423,8 +423,8 @@ extern "C" int GuiNetJoinMission_onMessage(S_002A8D60* self, void* w, int msg, i
     return GuiMissionLobbyScreen_onMessage(self, w, msg, sub, text);
 }
 #undef D_004FFC04 /* merge_units */
-#undef D_0048BBD8 /* merge_units */
-#undef D_0048BBE0 /* merge_units */
+#undef kShowGames /* merge_units */
+#undef kShowPlayers /* merge_units */
 #undef GuiMissionLobbyScreen_GetDisplayMode /* merge_units */
 #undef GuiMissionLobbyScreen_SetDisplayMode /* merge_units */
 #undef nGlobalization_GetString_charP /* merge_units */
@@ -445,7 +445,7 @@ static inline void merge_flush_func_002A8FD0(void) {} /* merge_units */
 
 /* merge_units: begin func_002A9030 */
 #pragma push /* merge_units */
-#define D_0048BBD8 (*(char **)&D_0048BBD8) /* merge_units */
+#define kShowGames (*(char **)&kShowGames) /* merge_units */
 #pragma cplusplus on
 struct VObj2A { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(void*); };
 struct Lobby2A { char p[0x255C]; int state; };
@@ -456,7 +456,7 @@ extern char* D_0048BBC8;
 extern char* D_0048BBD0;
 extern char D_004A7520[];
 extern char D_004AB6B8[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern char* D_004FFC04;
 #endif /* merge_units */
@@ -538,16 +538,16 @@ extern "C" void GuiNetJoinMission_Activate(W2A9030* self)
         if (o) GuiTextWidget_SetText(o, D_004FFC04 + 0x1C8, 0);
         o = GuiWidget_FindChild_charP(self, D_0048BBC8);
         o = (o != 0 && o->v20(D_004A7520) != 0) ? o : 0;
-        if (o) GuiTextWidget_SetText(o, cGameSystem_GetAgentData(g_Game, -1) + 0x95C, 0);
+        if (o) GuiTextWidget_SetText(o, cGameSystem_GetAgentData(gGameSystem, -1) + 0x95C, 0);
         GuiMissionLobbyScreen_SetDisplayMode(self, 0);
         if (cDME_GetLobby()) SFOLobby_LobbySetDisplay(cDME_GetLobby(), 1);
-        s = nGlobalization_GetString_charP(D_0048BBD8);
+        s = nGlobalization_GetString_charP(kShowGames);
         if (s && self->label) GuiTextWidget_SetText(self->label, s, 0);
         if (self->sub) self->sub->flag = 0;
         self->done = 1;
     }
 }
-#undef D_0048BBD8 /* merge_units */
+#undef kShowGames /* merge_units */
 #undef D_004FFC04 /* merge_units */
 #undef cDME_GetLobby /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
@@ -644,7 +644,7 @@ void* GuiMissionLobbyScreen_ctor(void* self); /* merge_units */
 /* GuiNetJoinMission constructor. */
 GuiNetListScreen* GuiNetJoinMission_ctor(GuiNetListScreen* self) { extern GuiMenuScreen* GuiMissionLobbyScreen_ctor(GuiMenuScreen* self); /* merge_units */
     GuiMissionLobbyScreen_ctor(&self->base);
-    self->base.base.base.base.vtable = ((char*)D_004DDA50);
+    self->base.base.base.base.vtable = ((char*)GuiNetJoinMission_vtable);
     self->base.base.screenId = 2;
     self->unk160 = 0;
     self->unk164 = 0;
@@ -702,7 +702,7 @@ extern "C" GuardedNewObject* ConcreteWidgetClassRep_GuiNetAgencyCell_Create(void
     }
     if (p) {
         GuiMissionLobbyScreen_ctor(p);
-        p->vtable = (char*)D_004DDA50;
+        p->vtable = (char*)GuiNetJoinMission_vtable;
         *(int*)((char*)p + 0x84) = 2;
         *(int*)((char*)p + 0x160) = 0;
         *(int*)((char*)p + 0x164) = 0;

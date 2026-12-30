@@ -8,8 +8,8 @@
 typedef struct Ent { int f0; int f4; int f8; } Ent;
 typedef struct Ctx { char pad[0x400]; int f400; } Ctx;
 typedef struct Pk { unsigned char a; char pad; unsigned short b; } Pk;
-extern unsigned int D_0048C450;
-extern int D_005983E0;
+extern unsigned int JoinConnectionIndex;
+extern int PacketTypeGrantOwnership;
 extern int NetIGetObject(unsigned int *, unsigned short);
 extern int NetGetConnInfo(unsigned int, Ctx **);
 extern int RemoteObjectUpdate(int, unsigned short, int);
@@ -24,18 +24,18 @@ int RequestOwnershipPacketHandler(int a, int b, int c, unsigned short *idp)
     ctx[0] = 0;
     e[0] = 0;
     if (idp == 0) return -1;
-    if (D_0048C450 >= 4) return -1;
+    if (JoinConnectionIndex >= 4) return -1;
     id = *idp;
     if (id >= 0x1000) return -1;
     NetIGetObject(e, id);
     if (e[0] == 0) return -1;
-    if (NetGetConnInfo(D_0048C450, ctx) || ctx[0] == 0) return -1;
+    if (NetGetConnInfo(JoinConnectionIndex, ctx) || ctx[0] == 0) return -1;
     if (((Ent *)e[0])->f8 != ctx[0]->f400 || ((Ent *)e[0])->f4 != -1) return 2;
     ((Ent *)e[0])->f4 = c;
     RemoteObjectUpdate(((Ent *)e[0])->f4, id, -2);
     pk.a = NetClientIndexToClientIndexPacket(c);
     pk.b = id;
-    NetSendDmeMessage(0x50, a, -1, D_005983E0, 4, &pk);
+    NetSendDmeMessage(0x50, a, -1, PacketTypeGrantOwnership, 4, &pk);
     return 2;
 }
 /* merge_units: end func_002E74E8 */

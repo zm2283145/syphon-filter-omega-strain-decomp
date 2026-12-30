@@ -202,7 +202,7 @@ extern "C" void cGobjController_WantsToBeActive();
 extern "C" void cGobjController_ScriptGetObjectId();
 #endif /* merge_units */
 
-extern void * const D_004E06C0[];
+extern void * const cGobjController_vtable[];
 void* cSystem_dtor(void* p, short f);
 #if 0 /* merge_units */
 void operator_delete(void* p);
@@ -216,7 +216,7 @@ struct O3EA5B0 { void* vt; char pad[0x2C]; L3EA5B0* link; };
 extern "C" O3EA5B0* cGobjController_dtor(O3EA5B0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)((char*)D_004E06C0));
+        self->vt = ((char*)((char*)cGobjController_vtable));
         {
             L3EA5B0* l = self->link;
             if (l) {
@@ -229,7 +229,7 @@ extern "C" O3EA5B0* cGobjController_dtor(O3EA5B0* self, short del)
     }
     return self;
 }
-void * const D_004E06C0[40] = { (void*)0x0, (void*)0x0, (void*)cGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)0x0, (void*)0x0, (void*)cGobjController_Team, (void*)cGobjController_Enemy_int, (void*)cGobjController_Enemy_cGOBJP, (void*)cGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cGobjController_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
+void * const cGobjController_vtable[40] = { (void*)0x0, (void*)0x0, (void*)cGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cSystem_getSOBJClassId, (void*)cSystem_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)0x0, (void*)0x0, (void*)cGobjController_Team, (void*)cGobjController_Enemy_int, (void*)cGobjController_Enemy_cGOBJP, (void*)cGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cGobjController_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
 #undef cGobjController_Enemy_cGOBJP /* merge_units */
 #undef operator_delete /* merge_units */
 static inline void merge_flush_func_003EA5B0(void) {} /* merge_units */
@@ -244,14 +244,14 @@ struct R3EA630 { void* vt; char p4[0x1C]; int f20; int f24; int f28; H3EA630 h; 
 extern "C" {
 void cSystem_ctor(R3EA630*, void*);
 #if 0 /* merge_units */
-extern void* const D_004E06C0[];
+extern void* const cGobjController_vtable[];
 #endif /* merge_units */
-#define D_004E06C0 ((char*)&D_004E06C0) /* merge_units */
+#define cGobjController_vtable ((char*)&cGobjController_vtable) /* merge_units */
 
 
 
 
-extern char D_0055A840[];
+extern char cGobjController_mSystemName[];
 }
 /* Identity helper used by the constructor. */
 static inline H3EA630* Id3EA630(H3EA630* p) { return p; }
@@ -259,8 +259,8 @@ static inline H3EA630* Id3EA630(H3EA630* p) { return p; }
 #pragma opt_propagation off
 /* Constructor for cGobjController: cSystem base plus an empty object handle. */
 extern "C" R3EA630* cGobjController_ctor(R3EA630* r) {
-    cSystem_ctor(r, D_0055A840);
-    r->vt = ((char*)D_004E06C0);
+    cSystem_ctor(r, cGobjController_mSystemName);
+    r->vt = ((char*)cGobjController_vtable);
     r->h.id = -2;
     r->f28 = 0;
     r->f30 = 0;
@@ -272,7 +272,7 @@ extern "C" R3EA630* cGobjController_ctor(R3EA630* r) {
     return r;
 }
 #pragma pop
-#undef D_004E06C0 /* merge_units */
+#undef cGobjController_vtable /* merge_units */
 static inline void merge_flush_func_003EA630(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003EA630 */

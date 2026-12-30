@@ -94,7 +94,7 @@ DEFINE_HOOK_FREE_PTR(NellyFreePreProc)
 /* merge_units: begin func_0031C8D8 */
 /* asm("" : "+r"(c) : "r"(spec)) emits no code; the extra use of the spec base
  * address tips global-alloc priority so it gets $s4 (retail) instead of $s5. */
-extern float D_004B3968[];
+extern float CpfPitchTable[];
 extern float D_004E1C80;
 extern float DotProd(float* a, float* b, int n);
 extern float CalcCostFunc(float* h, int m, float f, float* a, int n, float g);
@@ -123,7 +123,7 @@ int SelectPitchCandidates(float* a, int n, float* h, int m, float x, float y, fl
     scale = DotProd(a, a, n) + D_004E1C80;
     scale = 10.0f / scale;
     for (i = 0; i < 74; i += 2)
-        spec[i] = CalcCostFunc(h, m, D_004B3968[i], a, n, scale);
+        spec[i] = CalcCostFunc(h, m, CpfPitchTable[i], a, n, scale);
     for (i = 1; i < 74; i += 2)
         spec[i] = spec[i - 1];
     pk = BackWard_Check(x, spec, &t, y);
@@ -171,7 +171,7 @@ int BackWard_Check(float f, float *spec, float *out, float thr)
     int i = 0;
     int best;
     float m;
-    while (D_004B3968[i] < lo) i++;
+    while (CpfPitchTable[i] < lo) i++;
     m = spec[i];
     best = i;
     do {
@@ -180,7 +180,7 @@ int BackWard_Check(float f, float *spec, float *out, float thr)
             best = i;
         }
         i++;
-    } while (i < 74 && D_004B3968[i] <= hi);
+    } while (i < 74 && CpfPitchTable[i] <= hi);
     if (m < thr)
         *out = (thr + m) * 0.5f;
     else
@@ -219,10 +219,10 @@ int HarmThreshold(float *x, int *out, int *best)
         out++;
         n++;
         prev = val;
-        thr = D_004B3968[lag] * D_004E1C94;
-        if (thr < D_004B3968[0])
+        thr = CpfPitchTable[lag] * D_004E1C94;
+        if (thr < CpfPitchTable[0])
             break;
-        while (thr < D_004B3968[lag])
+        while (thr < CpfPitchTable[lag])
             lag--;
         while (lag >= 0 && x[lag] < x[lag + 1])
             lag--;

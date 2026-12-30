@@ -30,7 +30,7 @@ extern int rt_circ_buf_store(void *, char *, unsigned int);
 extern int rt_circ_buf_normalize(void *, int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void (*D_00598358[])(int, unsigned char, char *, unsigned short);
-extern int D_0058806C;
+extern int CurrentNetTime;
 int DataStreamUpdatePacketHandler(int a, int b, int c, H2E7DC8 *h)
 {
     O2E7DC8 *o = 0;
@@ -99,7 +99,7 @@ int DataStreamUpdatePacketHandler(int a, int b, int c, H2E7DC8 *h)
     }
     cb = D_00598358[h->cb];
     if (cb) cb(c, h->type, p, h->len);
-    o->f28 = D_0058806C;
+    o->f28 = CurrentNetTime;
     return h->len + 0xC;
 }
 #undef NetGetStreamChannel /* merge_units */
@@ -113,7 +113,7 @@ typedef struct Src80D0 { unsigned char id; } Src80D0;
 typedef void (*Cb80D0)(int, unsigned int);
 extern Cb80D0 D_00598398[];
 extern int D_00590318[];
-extern int D_0048C450;
+extern int JoinConnectionIndex;
 #if 0 /* merge_units */
 extern int NetGetStreamChannel(unsigned int, Ent80D0 **);
 #endif /* merge_units */
@@ -142,7 +142,7 @@ int DataStreamEndPacketHandler(int a0, int a1, int a2, Src80D0 *src)
     if (NetGetStreamChannel(src->id, &p) == 0 && p != 0 && p->state == 2) {
         cb = D_00598398[p->slot];
         if (cb != 0) cb(a2, src->id);
-        if (NetGetConnInfo(D_0048C450, &tab) == 0 && tab != 0) {
+        if (NetGetConnInfo(JoinConnectionIndex, &tab) == 0 && tab != 0) {
             NetIGetSessionMasterClientIndex(&n, a0);
             if (tab->cur == n && p->ready != 0 && D_00590318[p->slot] != 0) {
                 p->flag = 1;

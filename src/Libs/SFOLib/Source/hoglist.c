@@ -376,7 +376,7 @@ void* cHogFile_dtor(void* self, short deleteFlag);
 #define cHogFile_dtor(a0, a1) (cHogFile_dtor((a0), (a1))) /* merge_units */
                          
 extern char D_0049AE60;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 /* Unlinks and frees a hog file node from the list. */
 extern "C" void std_list_deleter_cHogFile_erase_listdeleter(void ***arg0, int *arg1, void ***arg2) {

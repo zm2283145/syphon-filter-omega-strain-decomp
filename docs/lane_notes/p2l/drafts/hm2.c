@@ -37,12 +37,12 @@ extern "C" void cMatrix_GetRotation(M44* d, const M34* s);
 struct M44 { float m[4][4]; const V& Row(int i) const { return *(const V*)m[i]; } M44() {} M44(const M34& s) { cMatrix_GetRotation(this, &s); } M44(const Q& q) { QuatToMtx(this, &q); } } __attribute__((aligned(16)));
 
 extern "C" { void Event_Construct(void* m, void* t); void Event_Send(void* m, void* t, int f); void cMessage_dtor(void* m, int f); }
-extern char D_0055D480[], D_004E0840[];
+extern char D_0055D480[], nMSGLIB_cCharActionMsg_vtable[];
 #pragma define_section DROPDTOR ".dtors_drop" far_absolute RX
 struct ActMsg {
     void* vtable; char pad4[0x1C]; unsigned char kind; char pad21[3]; int action; unsigned char on; char pad29[7];
-    ActMsg(int a) { ActMsg* m = this; Event_Construct(m, D_0055D480); m->vtable = D_004E0840; m->action = a; m->on = 0; kind = 1; }
-    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = D_004E0840; cMessage_dtor(this, 0); }
+    ActMsg(int a) { ActMsg* m = this; Event_Construct(m, D_0055D480); m->vtable = nMSGLIB_cCharActionMsg_vtable; m->action = a; m->on = 0; kind = 1; }
+    __declspec(weak) __declspec(DROPDTOR) ~ActMsg() { vtable = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 } __attribute__((aligned(16)));
 static inline void Send(const ActMsg& m, void* t) { Event_Send((void*)&m, t, 1); }
 struct Root { char pad0[0xB0]; void* parent; char padB4[0xD0 - 0xB4]; float weight; };

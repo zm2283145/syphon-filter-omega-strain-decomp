@@ -15,7 +15,7 @@
 
 #include "loose03_types.h"
 
-extern FlaggedRel D_00532A70[5];
+extern FlaggedRel cAgentData_sAchievementRecords[5];
 /* Runtime array constructor without destructor: (array, ctor, element size, count). */
 extern void __destroy_array(void* array, void* ctor, int size, int count);
 #if 0 /* merge_units */
@@ -37,9 +37,9 @@ Rel* std_vector_RatingRecord_ctor(Rel* r) {
     return r;
 }
 
-/* Static initializer: construct the five entries of D_00532A70. */
+/* Static initializer: construct the five entries of cAgentData_sAchievementRecords. */
 void __arraydtor_cArray_Record(void) { extern int cArray_Record_dtor(int, int); /* merge_units */
-    __destroy_array(D_00532A70, cArray_Record_dtor, 16, 5);
+    __destroy_array(cAgentData_sAchievementRecords, cArray_Record_dtor, 16, 5);
 }
 
 FlaggedRel* cArray_Record_ctor(FlaggedRel* self) {
@@ -533,10 +533,10 @@ static inline void merge_flush_func_0033CCA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #if 0 /* merge_units */
-extern void* D_00532FE0;
+extern void* GuiLobbyScreen_smTextBuffer;
 #endif /* merge_units */
-extern char D_00532FE0 []; /* merge_units */
-#define D_00532FE0 (*(void **)&D_00532FE0) /* merge_units */
+extern char GuiLobbyScreen_smTextBuffer []; /* merge_units */
+#define GuiLobbyScreen_smTextBuffer (*(void **)&GuiLobbyScreen_smTextBuffer) /* merge_units */
 
 
 extern int sprintf(char*, const char*, ...);
@@ -551,14 +551,14 @@ extern char* std_basic_string_char_char_traits_char_c_str(void*);
 char* GuiLobbyScreen_GetLobbyString(void* self, unsigned char id, char* a, char* b, int c, int d) { extern void FormatString(void*, char*, char*, char*, int, int); /* merge_units */
     char buf[16];
     char* t;
-    if (!D_00532FE0) return D_004B99D8;
+    if (!GuiLobbyScreen_smTextBuffer) return D_004B99D8;
     sprintf(buf, "LOBBY_STR%d", id);
     t = nGlobalization_GetString_charP(buf);
     if (!t) return D_004B99D8;
-    FormatString(D_00532FE0, t, a, b, c, d);
-    return std_basic_string_char_char_traits_char_c_str(D_00532FE0);
+    FormatString(GuiLobbyScreen_smTextBuffer, t, a, b, c, d);
+    return std_basic_string_char_char_traits_char_c_str(GuiLobbyScreen_smTextBuffer);
 }
-#undef D_00532FE0 /* merge_units */
+#undef GuiLobbyScreen_smTextBuffer /* merge_units */
 static inline void merge_flush_GuiLobbyScreen_33CE30(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end GuiLobbyScreen_33CE30 */
@@ -936,12 +936,12 @@ int cMemMan_Deallocate();
 struct O33D430 { void* vt; };
 extern "C" {
 extern char D_004DE830[];
-extern char D_004E1220[];
+extern char GuiSaveAgentWidget_vtable[];
 extern int D_00532FD8;
 #if 0 /* merge_units */
-extern void* D_00532FE0;
+extern void* GuiLobbyScreen_smTextBuffer;
 #endif /* merge_units */
-#define D_00532FE0 (*(void **)&D_00532FE0) /* merge_units */
+#define GuiLobbyScreen_smTextBuffer (*(void **)&GuiLobbyScreen_smTextBuffer) /* merge_units */
 
 
 void* String_Dtor(void* p, short f);
@@ -956,18 +956,18 @@ extern "C" O33D430* GuiLobbyScreen_dtor(O33D430* self, short del)
         if (D_00532FD8) {
             D_00532FD8--;
             if (D_00532FD8 == 0) {
-                void* p = D_00532FE0;
+                void* p = GuiLobbyScreen_smTextBuffer;
                 if (p) {
                     AllocGuard g;
                     if (p)
                         String_Dtor(p, 0);
                     cMemMan_Deallocate(0, p, "GuiLobbyScreen.cc", 0x6F);
                 }
-                D_00532FE0 = 0;
+                GuiLobbyScreen_smTextBuffer = 0;
             }
         }
         if (self) {
-            self->vt = D_004E1220;
+            self->vt = GuiSaveAgentWidget_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (del > 0)
@@ -976,7 +976,7 @@ extern "C" O33D430* GuiLobbyScreen_dtor(O33D430* self, short del)
     return self;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00532FE0 /* merge_units */
+#undef GuiLobbyScreen_smTextBuffer /* merge_units */
 static inline void merge_flush_func_0033D430(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033D430 */
@@ -1004,34 +1004,34 @@ extern char D_004DE830 []; /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004E1220;
+extern char GuiSaveAgentWidget_vtable;
 #endif /* merge_units */
-extern char D_004E1220 []; /* merge_units */
-#define D_004E1220 (*(char*)&D_004E1220) /* merge_units */
+extern char GuiSaveAgentWidget_vtable []; /* merge_units */
+#define GuiSaveAgentWidget_vtable (*(char*)&GuiSaveAgentWidget_vtable) /* merge_units */
 
 
 
 
 
 #if 0 /* merge_units */
-extern char * D_00532FE0;
+extern char * GuiLobbyScreen_smTextBuffer;
 #endif /* merge_units */
-#define D_00532FE0 (*(char **)&D_00532FE0) /* merge_units */
+#define GuiLobbyScreen_smTextBuffer (*(char **)&GuiLobbyScreen_smTextBuffer) /* merge_units */
 
 
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" char * GuiLobbyScreen_ctor(char * arg0) {
     char * temp_s1;
 
     GuiWidget_ctor();
-    F_(arg0, 0x0, int) = (int)(&D_004E1220);
+    F_(arg0, 0x0, int) = (int)(&GuiSaveAgentWidget_vtable);
     F_(arg0, 0x48, int) = -2;
     F_(arg0, 0x0, int) = (int)(&D_004DE830);
-    if ((D_00532FD8 == 0) && (D_00532FE0 == NULL)) {
+    if ((D_00532FD8 == 0) && (GuiLobbyScreen_smTextBuffer == NULL)) {
         {
             AllocGuard g;
         temp_s1 = cMemMan_Allocate(0, 0xC, &D_004B9BB0, 0x5B);
@@ -1041,7 +1041,7 @@ extern "C" char * GuiLobbyScreen_ctor(char * arg0) {
             F_(temp_s1, 0x4, int) = 0;
             F_(temp_s1, 0x8, int) = 0;
         }
-        D_00532FE0 = temp_s1;
+        GuiLobbyScreen_smTextBuffer = temp_s1;
     }
     D_00532FD8 += 1;
     F_(arg0, 0x78, signed char) = 0;
@@ -1050,8 +1050,8 @@ extern "C" char * GuiLobbyScreen_ctor(char * arg0) {
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef D_004DE830 /* merge_units */
-#undef D_004E1220 /* merge_units */
-#undef D_00532FE0 /* merge_units */
+#undef GuiSaveAgentWidget_vtable /* merge_units */
+#undef GuiLobbyScreen_smTextBuffer /* merge_units */
 static inline void merge_flush_func_0033D580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0033D580 */

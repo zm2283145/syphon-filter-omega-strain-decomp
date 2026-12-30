@@ -2,13 +2,13 @@ typedef struct RpcCd { char pad[0x24]; int serve; char pad2[0x18]; } RpcCd;
 typedef struct McArg { int x0; int x4; int x8; int xC; char name[0x100]; char name2[0x100]; char name3[0x100]; } McArg;
 extern RpcCd D_00504080;
 extern McArg D_005040C0;
-extern int D_0048B370;
+extern int _f_no_decode;
 extern int sceNetcnfifInit(void);
 extern int sce_call_rpc(RpcCd *, McArg *, int);
 int sceNetcnfifSetEnv(int x)
 {
     sceNetcnfifInit();
     D_005040C0.x8 = x;
-    D_005040C0.x4 = D_0048B370;
+    D_005040C0.x4 = _f_no_decode;
     return sce_call_rpc(&D_00504080, &D_005040C0, 0x67);
 }

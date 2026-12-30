@@ -99,10 +99,10 @@ static inline void merge_flush_func_00423540(void) {} /* merge_units */
 /* merge_units: begin func_00423610 */
 #pragma push /* merge_units */
 typedef struct Ent { char pad[0x14]; unsigned short flags; char pad2[0x3E]; int id; } Ent;
-unsigned int D_004BF6D0[1] = { 0x0 };
+unsigned int kRowColumnColor[1] = { 0x0 };
 extern void RenderOutline(void* t, char* name, int z);
 /* Notifies the target if the entity is flagged and has the given id. */
-void GuiArrayWidget_onRowRender(Ent* e, int id, void* target) { if ((e->flags & 0x100) && id == e->id) RenderOutline(target, ((char*)D_004BF6D0), 0); }
+void GuiArrayWidget_onRowRender(Ent* e, int id, void* target) { if ((e->flags & 0x100) && id == e->id) RenderOutline(target, ((char*)kRowColumnColor), 0); }
 static inline void merge_flush_func_00423610(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00423610 */

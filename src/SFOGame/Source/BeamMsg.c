@@ -46,7 +46,7 @@ static inline void merge_flush_func_00282710(void) {} /* merge_units */
 /* Clone a network message. */
 extern "C" { char D_004A93C0[] = "BeamMsg.hh"; }
 /* Clones a beam message. */
-DEFINE_NET_MSG_CLONE(cBeamMsg_Clone, 0x28, D_004A93C0, 0x19, D_004DCF30,
+DEFINE_NET_MSG_CLONE(cBeamMsg_Clone, 0x28, D_004A93C0, 0x19, cBeamMsg_vtable,
                      NMC_W(0x24))
 static inline void merge_flush_func_00282740(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -56,7 +56,7 @@ static inline void merge_flush_func_00282740(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "loose01_types.h"
 
-extern int D_00506228;
+extern int cBeamMsg_SOBJ_classId;
 extern int cGOBJ_SOBJ_toInt(void*);
 
 /* Script accessor: returns the message's "who" object as a script value. */
@@ -70,7 +70,7 @@ void cBeamMsg_SOBJ_init(void) {
 
 /* Returns the cBeamMsg script class id. */
 int cBeamMsg_getSOBJClassId(void) {
-    return D_00506228;
+    return cBeamMsg_SOBJ_classId;
 }
 static inline void merge_flush_func_00282850(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -79,9 +79,9 @@ static inline void merge_flush_func_00282850(void) {} /* merge_units */
 /* merge_units: begin func_00282880 */
 #pragma push /* merge_units */
 typedef struct Ev_A080 { void* vt; char pad[0x1C]; unsigned char flag; char pad21[3]; char m24[0xC]; } Ev_A080;
-extern char D_00506210[];
-extern char D_004DCF30[];
-extern char D_004DCF10[];
+extern char cBeamMsg_m_Name[];
+extern char cBeamMsg_vtable[];
+extern char cNetMsg_vtable[];
 void cMessage_ctor_cMessageNameR(Ev_A080* e, void* type);
 void cNetMsg_GetGOBJ(void* p);
 void QueueMessage_cMessageR_cSystemP_int(Ev_A080* e, void* target, int a);
@@ -95,13 +95,13 @@ void* cMessage_dtor(void* self, short deleteFlag); /* merge_units */
 void cBeamMsg_NetReceive(void* target)
 {
     Ev_A080 e;
-    cMessage_ctor_cMessageNameR(&e, D_00506210);
-    e.vt = D_004DCF30;
+    cMessage_ctor_cMessageNameR(&e, cBeamMsg_m_Name);
+    e.vt = cBeamMsg_vtable;
     cNetMsg_GetGOBJ(e.m24);
     e.flag = 1;
     if (target)
         QueueMessage_cMessageR_cSystemP_int(&e, target, 0);
-    e.vt = D_004DCF10;
+    e.vt = cNetMsg_vtable;
     cMessage_dtor(&e, 0);
 }
 #undef cMessage_dtor /* merge_units */
@@ -139,16 +139,16 @@ int cNetUpdateTankMsg_GetMsgId(void); /* merge_units */
 
 
 extern "C" void cNetMsg_Pack();
-extern void * const D_004DCF50[];
+extern void * const cNetUpdateTankMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for cNetUpdateTankMsg: restores the vtables, runs the cMessage destructor, optionally frees. */
 extern "C" Vtable2Object* cNetUpdateTankMsg_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DCF50);
+        self->vtable = ((char*)cNetUpdateTankMsg_vtable);
         if (self) {
-            self->vtable = D_004DCF10;
+            self->vtable = cNetMsg_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -156,7 +156,7 @@ extern "C" Vtable2Object* cNetUpdateTankMsg_dtor(Vtable2Object* self, short dele
     }
     return self;
 }
-void * const D_004DCF50[8] = { (void*)0x0, (void*)0x0, (void*)cNetUpdateTankMsg_dtor, (void*)cNetUpdateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetUpdateTankMsg_Pack, (void*)cNetUpdateTankMsg_GetMsgId };
+void * const cNetUpdateTankMsg_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cNetUpdateTankMsg_dtor, (void*)cNetUpdateTankMsg_Clone, (void*)cNetMsg_Pack, (void*)cMessage_getSOBJClassId, (void*)cNetUpdateTankMsg_Pack, (void*)cNetUpdateTankMsg_GetMsgId };
 #undef cNetUpdateTankMsg_GetMsgId /* merge_units */
 static inline void merge_flush_func_00282910(void) {} /* merge_units */
 #pragma pop /* merge_units */

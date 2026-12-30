@@ -48,7 +48,7 @@ typedef struct cMessage {
     char pad21[3];
 } cMessage;
 
-/* Action message (vtables D_004D92A0 -> D_004D92C0 -> D_004D9870). */
+/* Action message (vtables nMSGGAME_cAISoundSystemMessage_vtable -> nMSGGAME_cAISoundSystemGOBJMessage_vtable -> D_004D9870). */
 typedef struct cActionMsg {
     cMessage base;             /* 0x00 */
     signed char event;         /* 0x24 */

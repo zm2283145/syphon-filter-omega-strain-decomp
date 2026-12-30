@@ -69,8 +69,8 @@ union FI { unsigned int i; float f; };
 extern "C" {
 extern Msg* D_0055A228;             /* prevDestMsg */
 extern unsigned int D_0055A210;     /* m_uiMsgID */
-extern char g_ActorActionMsgClass[];
-extern char D_004E0840[], D_004E0100[];
+extern char nMSGLIB_cCharActionMsg_mName[];
+extern char nMSGLIB_cCharActionMsg_vtable[], D_004E0100[];
 void* cMemMan_Allocate(int pool, int size, const char* file, int line);
 void cMemMan_Deallocate(int pool, void* p, const char* file, int line);
 void cMessage_ctor_cMessageNameR(void* m, void* name);
@@ -97,7 +97,7 @@ inline Dest::Dest(const V& pos) {
     p->mSpeedOfMotion = Min(1.0f, 0.0f);
     p->mObjRef = 0;
 }
-inline CharMsg::CharMsg() { cMessage_ctor_cMessageNameR(this, g_ActorActionMsgClass); vt = (char**)D_004E0840; f24 = 0; f28 = 13; }
+inline CharMsg::CharMsg() { cMessage_ctor_cMessageNameR(this, nMSGLIB_cCharActionMsg_mName); vt = (char**)nMSGLIB_cCharActionMsg_vtable; f24 = 0; f28 = 13; }
 inline Msg::Msg(const V& pos) : d(pos) { vt = (char**)D_004E0100; }
 static inline void* operator new(unsigned int size, const char* file, int line) {
     void* p;

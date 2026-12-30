@@ -440,8 +440,8 @@ typedef struct Self_463390 {
     char lines[0xC];        /* 0x260 */
 } Self_463390;
 
-extern char g_Game[];
-extern unsigned char g_IsMultiplayer;
+extern char gGameSystem[];
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char D_004C27A0[];
 extern char D_004C27A8[];
 extern char D_004C2610[];
@@ -494,17 +494,17 @@ int GuiEndGameStatistics_PlayQuips(Self_463390* self)
     char name[32];
     int n;
 
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int bestA = 0;
         int bestB = 0;
         int idxA = -1;
         int idxB = -1;
         int i;
         for (i = 0; i < 4; i++) {
-            Agent_463390* a = cGameSystem_GetAgentData(g_Game, i);
+            Agent_463390* a = cGameSystem_GetAgentData(gGameSystem, i);
             if (a->bB70 && a->bB74) {
-                int pa = Pct_463390(cGameSystem_GetAgentData(g_Game, i), 0x1D, 0x1E);
-                int pb = Pct_463390(cGameSystem_GetAgentData(g_Game, i), 0x1B, 0x1C);
+                int pa = Pct_463390(cGameSystem_GetAgentData(gGameSystem, i), 0x1D, 0x1E);
+                int pb = Pct_463390(cGameSystem_GetAgentData(gGameSystem, i), 0x1B, 0x1C);
                 if (bestA < pa) {
                     bestA = pa;
                     idxA = i;
@@ -536,15 +536,15 @@ int GuiEndGameStatistics_PlayQuips(Self_463390* self)
     }
     std_vector_int_ctor_void(&list);
     list.owned = 1;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int i;
         for (i = 0; i < 4; i++) {
-            Agent_463390* a = cGameSystem_GetAgentData(g_Game, i);
-            if (a->bB70 && a->bB74 && !cAgentData_GetStat(cGameSystem_GetAgentData(g_Game, i), 0x1A))
+            Agent_463390* a = cGameSystem_GetAgentData(gGameSystem, i);
+            if (a->bB70 && a->bB74 && !cAgentData_GetStat(cGameSystem_GetAgentData(gGameSystem, i), 0x1A))
                 std_vector_int_push_back(&list, &i);
         }
     } else {
-        if (cGameSystem_GetAgentData(g_Game, -1)->bB74 && !cAgentData_GetStat(cGameSystem_GetAgentData(g_Game, -1), 0x1A))
+        if (cGameSystem_GetAgentData(gGameSystem, -1)->bB74 && !cAgentData_GetStat(cGameSystem_GetAgentData(gGameSystem, -1), 0x1A))
             std_vector_int_push_back(&list, D_00497BD8);
     }
     n = cArray_int_Size(&list);
@@ -616,7 +616,7 @@ extern int cAgentData_GetStat(void* data, int stat);
 
 /* Returns stat `part` as a percentage of stat `total` for the agent (0 when total is 0). */
 int StatPercent(int agent, int part, int total) {
-    void* data = cGameSystem_GetAgentData(g_Game, agent);
+    void* data = cGameSystem_GetAgentData(gGameSystem, agent);
     int percent = 0;
     int totalValue = cAgentData_GetStat(data, total);
     int partValue = cAgentData_GetStat(data, part);

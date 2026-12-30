@@ -52,7 +52,7 @@ int cMemMan_Deallocate();
 extern "C" {
 extern char D_004DB040[];
 extern char D_004A4550[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 void NetFreeObject(int a);
 void** std_vector_charPtr_opIndex_uint(void* v, int i);
 void* cFileMan_dtor(void* p, short flag);
@@ -109,7 +109,7 @@ extern "C" cElevatorGOBJ_00215F50* cElevatorGOBJ_dtor(cElevatorGOBJ_00215F50* se
     if (self) {
         int i;
         self->vt = D_004DB040;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             ElevHandle* d = self->p128;
             if (d) {
                 if (d->c) NetFreeObject(d->h);
@@ -331,15 +331,15 @@ struct In2_216580 {
 };
 struct LiftMsg_216580 { void* vtable; char base[0x1C]; unsigned char b20; char pad21[3]; int kind; int floor; int from; int to; char pad34[0xC]; };
 extern "C" {
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
-extern int g_TriggerMsgKey;
+extern int cGOBJTriggerEventMsg_mName;
 #endif /* merge_units */
-extern char g_TriggerMsgKey []; /* merge_units */
-#define g_TriggerMsgKey (*(int*)&g_TriggerMsgKey) /* merge_units */
+extern char cGOBJTriggerEventMsg_mName []; /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(int*)&cGOBJTriggerEventMsg_mName) /* merge_units */
 
-extern int g_CasEventMsgClass;
-extern char D_004DAF10[];
+extern int nMSGLIB_cCharEventMsg_mName;
+extern char cGOBJTriggerEventMsg_vtable[];
 int* cMessage_Name(void* ev);
 void cMessage_ctor_cMessageNameR(void* m, void* type);
 void QueueMessage_cMessageR_cSystemP_int(void* m, void* target, int immediate);
@@ -384,7 +384,7 @@ static inline void* At_216580(Rel_216580* r, unsigned int i) { return Data_21658
 #else
 static inline void* At_216580(Rel_216580* r, unsigned int i) { return r->c[i]; }
 #endif
-static inline int IsAuth_216580(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth_216580(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline int ObjId_216580(Obj_216580* o) { return o ? o->id : 0; }
 static inline void Free_216580(Msg_216580* p, int line)
 {
@@ -395,7 +395,7 @@ static inline void Free_216580(Msg_216580* p, int line)
 extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580* m)
 {
     int t = *cMessage_Name(m);
-    if (t == g_TriggerMsgKey) {
+    if (t == cGOBJTriggerEventMsg_mName) {
         if (!self->xBC) {
             int id = m->id;
             Obj_216580* o = nGobjManager_LookupGOBJ_cObjectIdR(&id);
@@ -418,7 +418,7 @@ extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580
         return 1;
     }
     t = *cMessage_Name(m);
-    if (t == g_CasEventMsgClass) {
+    if (t == nMSGLIB_cCharEventMsg_mName) {
         In2_216580* m2 = (In2_216580*)m;
         switch (m2->kind) {
         case 14:
@@ -449,15 +449,15 @@ extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580
                 LiftMsg_216580 msg;
                 Obj_216580* w = m2->who;
                 LiftMsg_216580* p = &msg;
-                cMessage_ctor_cMessageNameR(p, &g_TriggerMsgKey);
+                cMessage_ctor_cMessageNameR(p, &cGOBJTriggerEventMsg_mName);
                 msg.floor = 0;
-                msg.vtable = D_004DAF10;
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 msg.kind = 3;
                 p->to = ObjId_216580(w);
                 p->from = ObjId_216580(0);
                 msg.b20 = 1;
                 QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-                msg.vtable = D_004DAF10;
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&msg, 0);
             }
             break;
@@ -485,15 +485,15 @@ extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580
                 LiftMsg_216580 msg;
                 Obj_216580* w = m2->who;
                 LiftMsg_216580* p = &msg;
-                cMessage_ctor_cMessageNameR(p, &g_TriggerMsgKey);
+                cMessage_ctor_cMessageNameR(p, &cGOBJTriggerEventMsg_mName);
                 msg.floor = 0;
-                msg.vtable = D_004DAF10;
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 msg.kind = 2;
                 p->to = ObjId_216580(w);
                 p->from = ObjId_216580(0);
                 msg.b20 = 1;
                 QueueMessage_cMessageR_cSystemP_int(&msg, self, 0);
-                msg.vtable = D_004DAF10;
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&msg, 0);
             }
             break;
@@ -504,7 +504,7 @@ extern "C" int cInteractGOBJ_HandleMessage(cInteractGOBJ_216580* self, In_216580
     return cGOBJ_HandleMessage(self, m);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
 #undef nCAS_PerformAction_WithObject_cSystemP_eAction_cGOBJP_float_etc /* merge_units */
 #undef cInteractGOBJ_HandleBuddyClimb /* merge_units */
@@ -577,14 +577,14 @@ void std_vector_pod_int_resize(void*, int, void*); /* merge_units */
 namespace mu_func_00216AE0 { extern "C" void std_vector_pod_int_resize(Rel_00216AE0* v, int n, int* fill); } /* merge_units */
 #define std_vector_pod_int_resize mu_func_00216AE0::std_vector_pod_int_resize /* merge_units */
 
-extern char D_004DB160[];
+extern char cInteractGOBJ_vtable[];
 cInteractGOBJ_00216AE0* cInteractGOBJ_ctor(cInteractGOBJ_00216AE0* self, void* a1, void* a2);
 }
 cInteractGOBJ_00216AE0* cInteractGOBJ_ctor(cInteractGOBJ_00216AE0* self, void* a1, void* a2)
 {
     int i;
     cGameGOBJ_ctor(self, a1, a2, 5);
-    self->vtable = D_004DB160;
+    self->vtable = cInteractGOBJ_vtable;
     {
         RelFlag_00216AE0* rf = &self->x98;
         std_vector_cGameGOBJPtr_ctor(&rf->rel);
@@ -734,17 +734,17 @@ struct PathObj {
 };
 
 extern "C" {
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 #if 0 /* merge_units */
-extern char g_TriggerMsgKey[];
+extern char cGOBJTriggerEventMsg_mName[];
 #endif /* merge_units */
-#define g_TriggerMsgKey (*(char (*)[])&g_TriggerMsgKey) /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(char (*)[])&cGOBJTriggerEventMsg_mName) /* merge_units */
 
 
 
-extern char D_004F5450[];
-extern void* const D_004DAE90[];
+extern char cPathedNotice_mName[];
+extern void* const cPathedNotice_vtable[];
 #if 0 /* merge_units */
 void cGOBJ_NextFrame(PathObj* o, float dt);
 #endif /* merge_units */
@@ -828,15 +828,15 @@ struct LiftMsg {
     LiftMsg(int k, int f)
     {
         LiftMsg* p = this;
-        cMessage_ctor_cMessageNameR(p, g_TriggerMsgKey);
-        p->vtable = D_004DAF10;
+        cMessage_ctor_cMessageNameR(p, cGOBJTriggerEventMsg_mName);
+        p->vtable = cGOBJTriggerEventMsg_vtable;
         p->mkind = k;
         p->floor = f;
         p->to = ObjId(0);
         p->from = ObjId(0);
     }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~LiftMsg() { vtable = D_004DAF10; cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~LiftMsg() { vtable = cGOBJTriggerEventMsg_vtable; cMessage_dtor(this, 0); }
 };
 
 struct Notice_00216C60 {
@@ -844,10 +844,10 @@ struct Notice_00216C60 {
     int nkind;
     int arg;
     char pad2C[4];
-    Notice_00216C60(int k, int a) { Notice_00216C60* p = this; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = k; p->arg = a; }
-    Notice_00216C60(Cursor* c) { Notice_00216C60* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = 0; p->arg = a; }
+    Notice_00216C60(int k, int a) { Notice_00216C60* p = this; cMessage_ctor_cMessageNameR(p, cPathedNotice_mName); p->vtable = ((char*)cPathedNotice_vtable); p->nkind = k; p->arg = a; }
+    Notice_00216C60(Cursor* c) { Notice_00216C60* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, cPathedNotice_mName); p->vtable = ((char*)cPathedNotice_vtable); p->nkind = 0; p->arg = a; }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_00216C60() { vtable = ((char*)D_004DAE90); cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_00216C60() { vtable = ((char*)cPathedNotice_vtable); cMessage_dtor(this, 0); }
 };
 
 static inline void Notify(PathObj* o, int kind, int arg) { Notice_00216C60 n(o->cur); n.Send(o); }
@@ -883,7 +883,7 @@ extern "C" void cPathedGOBJ_NextFrame(PathObj* self, float dt)
             SoundEventP ev;
             cPlaySoundMsg_ctor_cSndFxR(&ev, self->snd, self);
             ev.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
             ev.vtable = D_004DAE30;
             cFileMan_dtor(&ev.req.b, -1);
             cFileMan_dtor(&ev.req.a, -1);
@@ -1020,7 +1020,7 @@ extern "C" void cPathedGOBJ_NextFrame(PathObj* self, float dt)
     }
     cGOBJ_NextFrame(self, dt);
 }
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef cGOBJ_NextFrame /* merge_units */
 #undef PathObj_GetPoint /* merge_units */
 #undef cMatrix_Copy_InvertRotTrans /* merge_units */
@@ -1108,8 +1108,8 @@ struct PTeleMsg {
     M_00218200 matrix;
 };
 extern "C" {
-extern char g_TeleportMsgClass[];
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 void* cMatrix_GetUnit();
 void* cMatrix_ctor_cMatrixR_cVectorR(void* d, void* r, void* t);
 V_00218200 cVector_Copy_WSet0(const V_00218200& v);
@@ -1180,14 +1180,14 @@ void cPathedGOBJ_TransformAttached(PathObj_00218200* self, M_00218200 m, int msg
                 PTeleMsg t;
                 PTeleMsg* tp = &t;
                 V_00218200* pos = &m.r3;
-                cMessage_ctor_cMessageNameR(tp, g_TeleportMsgClass);
-                tp->vtable = D_004D9360;
+                cMessage_ctor_cMessageNameR(tp, nMSGLIB_cMoveMsg_Template_1_mName);
+                tp->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                 tp->mode = 3;
                 void* id = cMatrix_GetUnit();
                 SetPose1(&tp->matrix, id, *pos);
                 t.kind = 1;
                 QueueMessage_cMessageR_cSystemP_int(&t, WGet(&self->hv.data[i]), 1);
-                t.vtable = D_004D9360;
+                t.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                 cMessage_dtor(&t, 0);
             } else {
                 V_00218200* pos = &m.r3;
@@ -1207,13 +1207,13 @@ void cPathedGOBJ_TransformAttached(PathObj_00218200* self, M_00218200 m, int msg
         if (msg) {
             PTeleMsg t;
             PTeleMsg* tp = &t;
-            cMessage_ctor_cMessageNameR(tp, g_TeleportMsgClass);
-            tp->vtable = D_004D9360;
+            cMessage_ctor_cMessageNameR(tp, nMSGLIB_cMoveMsg_Template_1_mName);
+            tp->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
             tp->mode = 2;
             CopyM(&tp->matrix, &w);
             t.kind = 1;
             QueueMessage_cMessageR_cSystemP_int(&t, KidAt(&self->kidv, i), 1);
-            t.vtable = D_004D9360;
+            t.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
             cMessage_dtor(&t, 0);
         } else {
             ((PMover**)self->kidv.data)[i]->SetPlacement(&w);
@@ -1341,9 +1341,9 @@ struct PathObj_002186F0 {
 
 extern "C" {
 #if 0 /* merge_units */
-extern char g_TriggerMsgKey[];
+extern char cGOBJTriggerEventMsg_mName[];
 #endif /* merge_units */
-#define g_TriggerMsgKey (*(char (*)[])&g_TriggerMsgKey) /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(char (*)[])&cGOBJTriggerEventMsg_mName) /* merge_units */
 
 #if 0 /* merge_units */
 void cGOBJ_NextFrame(PathObj_002186F0* o, float dt);
@@ -1427,10 +1427,10 @@ struct Notice_002186F0 {
     int nkind;
     int arg;
     char pad2C[4];
-    Notice_002186F0(int k, int a) { Notice_002186F0* p = this; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = k; p->arg = a; }
-    Notice_002186F0(Cursor* c) { Notice_002186F0* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, D_004F5450); p->vtable = ((char*)D_004DAE90); p->nkind = 0; p->arg = a; }
+    Notice_002186F0(int k, int a) { Notice_002186F0* p = this; cMessage_ctor_cMessageNameR(p, cPathedNotice_mName); p->vtable = ((char*)cPathedNotice_vtable); p->nkind = k; p->arg = a; }
+    Notice_002186F0(Cursor* c) { Notice_002186F0* p = this; int a = c->cur; cMessage_ctor_cMessageNameR(p, cPathedNotice_mName); p->vtable = ((char*)cPathedNotice_vtable); p->nkind = 0; p->arg = a; }
     void Send(void* to) { QueueMessage_cMessageR_cSystemP_int(this, to, 0); }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_002186F0() { vtable = ((char*)D_004DAE90); cMessage_dtor(this, 0); }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~Notice_002186F0() { vtable = ((char*)cPathedNotice_vtable); cMessage_dtor(this, 0); }
 };
 
 static inline void Notify_002186F0(PathObj_002186F0* o, int kind, int arg) { Notice_002186F0 n(o->cur); n.Send(o); }
@@ -1475,7 +1475,7 @@ extern "C" void cPathedGOBJ_ResetAndTrigger(PathObj_002186F0* self)
     self->t = 0.0f;
     Trigger(self);
 }
-#undef g_TriggerMsgKey /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
 #undef cGOBJ_NextFrame /* merge_units */
 #undef PathObj_GetPoint /* merge_units */
 #undef cMatrix_Copy_InvertRotTrans /* merge_units */
@@ -1924,18 +1924,18 @@ typedef struct Path_00219070 {
     char pad80[0xDC - 0x80]; unsigned char bDC; char padDD[3]; int fE0; void* preset;
 } Path_00219070;
 #if 0 /* merge_units */
-extern int g_TriggerMsgKey;
+extern int cGOBJTriggerEventMsg_mName;
 #endif /* merge_units */
-#define g_TriggerMsgKey (*(int*)&g_TriggerMsgKey) /* merge_units */
+#define cGOBJTriggerEventMsg_mName (*(int*)&cGOBJTriggerEventMsg_mName) /* merge_units */
 
 
 extern "C" {
-extern int D_0055D4D8;
+extern int nMSGLIB_cMoveMsg_Template_mName;
 #if 0 /* merge_units */
-extern int g_TeleportMsgClass;
+extern int nMSGLIB_cMoveMsg_Template_1_mName;
 #endif /* merge_units */
-extern char g_TeleportMsgClass []; /* merge_units */
-#define g_TeleportMsgClass (*(int*)&g_TeleportMsgClass) /* merge_units */
+extern char nMSGLIB_cMoveMsg_Template_1_mName []; /* merge_units */
+#define nMSGLIB_cMoveMsg_Template_1_mName (*(int*)&nMSGLIB_cMoveMsg_Template_1_mName) /* merge_units */
 
 
 extern int* cMessage_Name(void* ev);
@@ -1973,26 +1973,26 @@ static inline int ObjId_00219070(Obj_00219070* o) { return o ? o->id : 0; }
 extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
 {
     int t = *cMessage_Name(ev);
-    if (t == g_TriggerMsgKey) {
+    if (t == cGOBJTriggerEventMsg_mName) {
         int i;
         Snd_00219070 s;
         LiftMsg_00219070 msg;
         Notice_00219070 n;
         {
             self->bDC = 0;
-            cMessage_ctor_cMessageNameR(&n, D_004F5450);
-            n.vtable = ((char*)D_004DAE90);
+            cMessage_ctor_cMessageNameR(&n, cPathedNotice_mName);
+            n.vtable = ((char*)cPathedNotice_vtable);
             n.kind = 1;
             n.arg = -1;
             QueueMessage_cMessageR_cSystemP_int(&n, self, 0);
-            n.vtable = ((char*)D_004DAE90);
+            n.vtable = ((char*)cPathedNotice_vtable);
             cMessage_dtor(&n, 0);
         }
         self->fE0 = 0;
         if (self->preset) {
             cPlaySoundMsg_ctor_cSndFxR(&s, self->preset, self);
             s.flag = 1;
-            QueueMessage_cMessageR_cSystemP_int(&s, g_Game, 1);
+            QueueMessage_cMessageR_cSystemP_int(&s, gGameSystem, 1);
             s.vt = D_004DAE30;
             cFileMan_dtor(&s.s114, -1);
             cFileMan_dtor(&s.s78, -1);
@@ -2001,21 +2001,21 @@ extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
         for (i = 0; i < self->count; i++) {
             if (NODES_00219070(self)[i]->type == 0xB) {
                 LiftMsg_00219070* m = &msg;
-                cMessage_ctor_cMessageNameR(m, &g_TriggerMsgKey);
-                msg.vtable = D_004DAF10;
+                cMessage_ctor_cMessageNameR(m, &cGOBJTriggerEventMsg_mName);
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 msg.kind = 0;
                 msg.floor = 0;
                 m->to = ObjId_00219070(0);
                 m->from = ObjId_00219070(0);
                 QueueMessage_cMessageR_cSystemP_int(&msg, NODES_00219070(self)[i], 0);
-                msg.vtable = D_004DAF10;
+                msg.vtable = cGOBJTriggerEventMsg_vtable;
                 cMessage_dtor(&msg, 0);
             }
         }
         return 1;
     }
     t = *cMessage_Name(ev);
-    if (t == D_0055D4D8 || (t = *cMessage_Name(ev), t == g_TeleportMsgClass)) {
+    if (t == nMSGLIB_cMoveMsg_Template_mName || (t = *cMessage_Name(ev), t == nMSGLIB_cMoveMsg_Template_1_mName)) {
         Handler_00219070* h = self->handler;
         if (h)
             h->Receive(ev);
@@ -2024,8 +2024,8 @@ extern "C" int cPathedGOBJ_HandleMessage(Path_00219070* self, void* ev)
     return cGOBJ_HandleMessage(self, ev);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef g_TriggerMsgKey /* merge_units */
-#undef g_TeleportMsgClass /* merge_units */
+#undef cGOBJTriggerEventMsg_mName /* merge_units */
+#undef nMSGLIB_cMoveMsg_Template_1_mName /* merge_units */
 #undef cPlaySoundMsg_ctor_cSndFxR /* merge_units */
 #undef cGOBJ_HandleMessage /* merge_units */
 static inline void merge_flush_func_00219070(void) {} /* merge_units */
@@ -2069,7 +2069,7 @@ struct Path {
 typedef struct cPathedGOBJ_002193B0 { char pad[0x64]; Path* path; /* +0x64 */ } cPathedGOBJ_002193B0;
 
 
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 extern "C" void cGOBJ_Deactivate(cPathedGOBJ_002193B0* self, void* arg);
 #if 0 /* merge_units */
 extern "C" void cTargetManager_RemoveGobj(void* list, cPathedGOBJ_002193B0* obj);
@@ -2082,13 +2082,13 @@ namespace mu_func_002193B0 { extern "C" void cTargetManager_RemoveGobj(void* lis
 
 
 
-/* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(g_TargetVisMgr, self). */
+/* Notifies the path (virtual +0x60), runs the base handler, then cTargetManager_RemoveGobj(gTargetManager, self). */
 extern "C" void cPathedGOBJ_Deactivate(cPathedGOBJ_002193B0* self, void* arg)
 {
     if (self->path)
         self->path->Method60();
     cGOBJ_Deactivate(self, arg);
-    cTargetManager_RemoveGobj(g_TargetVisMgr, self);
+    cTargetManager_RemoveGobj(gTargetManager, self);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef cTargetManager_RemoveGobj /* merge_units */
@@ -2301,7 +2301,7 @@ extern "C" S_00219470* cPathedGOBJ_dtor(S_00219470* self, short flag)
             }
             cMemMan_Deallocate(0, e, D_004A4550, 0x266);
         }
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             d = self->pD0;
             if (d) {
                 if (d->c) NetFreeObject(GameGOBJ_GetNetGlobal_211DA0());
@@ -2404,7 +2404,7 @@ struct PathObj_00219820 {
  * float-to-double conversion below avoid a1. Compiled alone, cPathedGOBJ_ctor differs in 22 words. */
 extern "C" {
 extern float D_0048A9B8[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
 void cGameGOBJ_ctor(PathObj_00219820* self, void* a1, Stream* s, int kind);
@@ -2489,15 +2489,15 @@ PathObj_00219820* cPathedGOBJ_ctor(PathObj_00219820* self, void* a1, Stream* s)
         ReadF(s, &self->v2.data[i].z);
         ReadF(s, &self->v2.data[i].w);
     }
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         self->link = 0;
         cPathedGOBJ_CreatePathedGobjInfo(self);
     } else {
         Link* p;
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = (Link*)cMemMan_Allocate(0, 0x20, D_004A4550, 0x247);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (p) {
             p->f0 = 0;

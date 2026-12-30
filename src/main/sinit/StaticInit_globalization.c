@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct Obj_4D6B50 { char pad[0xC]; unsigned char ready; } Obj_4D6B50;
 extern char D_0055CA40[]; extern char D_0055CA30[]; extern char D_0055CA70[]; extern char D_0055CA58[]; extern char D_0055CA90[];
-extern char D_00493898[]; extern char D_004938A0[];
+extern char string_SOBJ_classId[]; extern char D_004938A0[];
 extern char cArray_1_dtor[]; extern char cArray_charPtr_dtor_void_2[]; extern char Script_GetString[];
 extern int D_0055D478;
 extern void std_vector_1_ctor(void* p);
@@ -44,5 +44,5 @@ void StaticInit_globalization(void)
 #else
     CharMap_ctor(D_0055CA90);
 #endif
-    D_0055D478 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_GetString, D_00493898, "GetString", 1, D_004938A0);
+    D_0055D478 = cScriptBase_registerFunc_intPintPint_intP_charP_int_etc(Script_GetString, string_SOBJ_classId, "GetString", 1, D_004938A0);
 }

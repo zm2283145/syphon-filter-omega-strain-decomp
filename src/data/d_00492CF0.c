@@ -6,7 +6,7 @@ extern char D_004BB4A8[];
 
 int D_00492CF0[2] = { 0, 0 };
 
-void *D_00492CF8[6] __attribute__((aligned(8))) = {
+void *static_h_addr_list[6] __attribute__((aligned(8))) = {
     0, 0, 0, 0,
     D_004BB4A8, 0,
 };

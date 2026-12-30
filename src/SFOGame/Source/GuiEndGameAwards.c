@@ -76,7 +76,7 @@ namespace mu_GuiGameScreen_45F250 { extern "C" void GuiAutoSaver_Wake(); } /* me
 
 
 extern void * const D_004E16D0[];
-extern char D_004E1220[];
+extern char GuiSaveAgentWidget_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* GuiAutoSaver_dtor(Vtable2Object* self, short deleteFlag)
@@ -84,7 +84,7 @@ extern "C" Vtable2Object* GuiAutoSaver_dtor(Vtable2Object* self, short deleteFla
     if (self) {
         self->vtable = ((char*)D_004E16D0);
         if (self) {
-            self->vtable = D_004E1220;
+            self->vtable = GuiSaveAgentWidget_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -293,9 +293,9 @@ typedef struct Self_45F4D0 {
 
 extern "C" {
 extern char D_004A7520[];
-extern char g_Game[];
-extern char D_004DADF0[];
-extern char D_004DAE10[];
+extern char gGameSystem[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 #if 0 /* merge_units */
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEventMsg_45F4D0* msg, void* action, int flags);
 #endif /* merge_units */
@@ -331,8 +331,8 @@ static inline void StopVoice_45F4D0(Self_45F4D0* self)
     SoundEventMsg_45F4D0 stop;
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -346,8 +346,8 @@ static inline void PlayVoice_45F4D0(Self_45F4D0* self, char* voice)
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -397,18 +397,18 @@ typedef struct EventMsg {
 } EventMsg;
 typedef struct S { char pad[0x1C0]; char cmd[0x44]; unsigned char pending; } S;
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_004DADF0;
+extern int nMSGGAME_cStopSoundMsg_vtable;
 #endif /* merge_units */
-extern char D_004DADF0 []; /* merge_units */
-#define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
+extern char nMSGGAME_cStopSoundMsg_vtable []; /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(int*)&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 
 
@@ -436,14 +436,14 @@ void GuiEndGameAwards_StopPlayback(S* s)
     EventMsg msg;
     s->pending = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&msg, s->cmd, 0);
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 1);
-    msg.vtable = &D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 1);
+    msg.vtable = &nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
 }
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_0045F6F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0045F6F0 */
@@ -492,8 +492,8 @@ void GuiEndGameAwards_StartPlayback(VoiceOwner* self, int voice) { extern void c
     SoundEventMsg stop;
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -501,8 +501,8 @@ void GuiEndGameAwards_StartPlayback(VoiceOwner* self, int voice) { extern void c
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -537,7 +537,7 @@ typedef struct F860 {
     int layout;
 } F860;
 
-extern int D_00497B20[][3];
+extern int GuiEndGameAwards_mLayout[][3];
 #if 0 /* merge_units */
 extern void GuiWidget_SendMessage(F860* self, F860W* w, int a, int b, int c);
 #endif /* merge_units */
@@ -574,14 +574,14 @@ void GuiEndGameAwards_PositionAwards(F860* self) { extern void GuiWidget_SendMes
     ax = a->x;
     ay = a->y;
     for (j = 0; j < 3; j++) {
-        if (D_00497B20[self->layout - 1][j])
+        if (GuiEndGameAwards_mLayout[self->layout - 1][j])
             rows++;
     }
     y = -120.0f;
     y = ((3 - rows) * y) / 2.0f;
     k = 0;
     for (r = 0; r < rows; r++) {
-        n = D_00497B20[self->layout - 1][r];
+        n = GuiEndGameAwards_mLayout[self->layout - 1][r];
         x = 120.0f;
         x = ((5 - n) * x) / 2.0f;
         for (c = 0; c < n; c++) {
@@ -739,7 +739,7 @@ void GuiEndGameAwards_PopulateAwards(ObjFAB0 *o)
     int x = D_004FFC04->f25C;
     o->n = 0;
     if (x != 0) {
-        AgentFAB0 *agent = cGameSystem_GetAgentData(g_Game, -1);
+        AgentFAB0 *agent = cGameSystem_GetAgentData(gGameSystem, -1);
         ListFAB0 list;
         char *key;
         std_vector_tAchievementInfo_ctor_void(&list);
@@ -1007,7 +1007,7 @@ extern "C" {
 extern char D_004C25F8[];
 extern char D_004C2608[];
 extern char D_004C2610[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 Agent0450 *cGameSystem_GetAgentData(void *a, int i);
 #endif /* merge_units */
@@ -1125,9 +1125,9 @@ void GuiEndGameAwards_PlayQuips(Obj0450 *o)
     v8.owns = 1;
     std_vector_int_ctor_void(&v7);
     v7.owns = 1;
-    n = g_IsMultiplayer ? 4 : 1;
+    n = cDME_m_bIsMultiplayer ? 4 : 1;
     for (idx = 0; idx < n; idx++) {
-        Agent0450 *agent = cGameSystem_GetAgentData(g_Game, idx);
+        Agent0450 *agent = cGameSystem_GetAgentData(gGameSystem, idx);
         List0450 list;
         std_vector_tAchievementInfo_ctor_void(&list);
         list.flag = 1;

@@ -59,9 +59,9 @@ typedef struct Render6250 {
     Mtx6250 mtx[1];
 } Render6250;
 
-extern char g_Video[];
-extern char D_00537F80[];
-extern char D_00543790[];
+extern char gXLib[];
+extern char gDmaMan[];
+extern char gShadowMan[];
 extern Q6250 D_005381D0;
 extern int D_00538C64;
 extern char D_00538C68;
@@ -74,9 +74,9 @@ extern char g_TextureMgr []; /* merge_units */
 extern int D_005381C4;
 extern int D_005380F8;
 extern int D_00538170;
-extern int D_004932C0[];
-extern int D_004932E0[];
-extern u64_t D_004BC1B0;
+extern int cVU1Man_uCodeStartEEAddrs[];
+extern int cVU1Man_uCodeEndEEAddrs[];
+extern u64_t XLib_alphaBlendModes;
 extern u64_t D_005392D8;
 extern int D_00554EFC;
 extern void cTexMan_EndBatch(TexMgr6250*);
@@ -89,7 +89,7 @@ extern void cShadowMan_NextShadowBatch(void*);
 
 /* quadword copy through a register (lq/sq) */
 static inline void QC(const void* s0, void* d0) { void* d = d0; __int128 q; const void* s = s0; __asm__ volatile("lq %0, 0x0(%2); sq %0, 0x0(%1)" : "=&r"(q) : "r"(d), "r"(s) : "memory"); }
-static inline Mtx6250* MtxAt(int i) { return &((Render6250*)g_Video)->mtx[i]; }
+static inline Mtx6250* MtxAt(int i) { return &((Render6250*)gXLib)->mtx[i]; }
 /* 4-quadword copy alternating two registers */
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 /* VU0 4x4 matrix multiply */
@@ -137,7 +137,7 @@ static inline void SetTexEnv(void)
 {
     int e = D_005380F8;
     if (e != D_00538170) {
-        cDmaMan_InsertChain(D_00537F80, 1, D_004932C0[e], D_004932E0[e]);
+        cDmaMan_InsertChain(gDmaMan, 1, cVU1Man_uCodeStartEEAddrs[e], cVU1Man_uCodeEndEEAddrs[e]);
         D_00538170 = e;
     }
 }
@@ -191,8 +191,8 @@ void cVU1Model_Render(Model6250* m, unsigned int flags, Mtx6250* xf)
     { void* xx = &D_005381D0; } /* dead on purpose: retail computes the color address here */
     D_005381C4++;
     QC(&m->data->color, &D_005381D0);
-    D_005392D8 = D_004BC1B0;
-    XLib_SetModelContext(g_Video, xf, flags, m->extra);
+    D_005392D8 = XLib_alphaBlendModes;
+    XLib_SetModelContext(gXLib, xf, flags, m->extra);
     if (m->qwc <= 0x300) {
         FASTDMA_ToSPR(spr, (int)m->data->packet, m->qwc);
         FASTDMA_Wait_ToSPR();
@@ -210,25 +210,25 @@ void cVU1Model_Render(Model6250* m, unsigned int flags, Mtx6250* xf)
         }
     }
     {
-        Q6250* p = cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, m->qwc);
+        Q6250* p = cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, m->qwc);
         if (m->qwc <= 0x300) {
             Dma_StartFromSpr(spr, (unsigned int)p & 0x0FFFFFFF, m->qwc);
         } else {
             QCopy6250(m->data->packet, m->qwc, p);
         }
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p + m->qwc);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p + m->qwc);
     }
     while (D_00554EFC) {
         Q6250* p;
-        cShadowMan_BeginShadowBatch(D_00543790);
+        cShadowMan_BeginShadowBatch(gShadowMan);
         D_005381C4 = 0;
         SetTexEnv();
         D_005381C4++;
-        XLib_SetModelContext(g_Video, xf, flags, m->extra);
-        p = cDmaMan_BeginChain_eDmaChannel_int(D_00537F80, 1, m->qwc);
+        XLib_SetModelContext(gXLib, xf, flags, m->extra);
+        p = cDmaMan_BeginChain_eDmaChannel_int(gDmaMan, 1, m->qwc);
         QCopy6250(m->data->packet, m->qwc, p);
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p + m->qwc);
-        cShadowMan_NextShadowBatch(D_00543790);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p + m->qwc);
+        cShadowMan_NextShadowBatch(gShadowMan);
     }
     if (xf) {
         D_00538C64--;
@@ -664,7 +664,7 @@ extern TMU g_TextureMgr;
 
 
 
-extern unsigned int D_00538080[];
+extern unsigned int gVU1Man[];
 
 #define FIX(f, T) ((f) = (T)((int)self->memHead + (int)(f)))
 
@@ -713,12 +713,12 @@ extern "C" void cVU1Model_PatchMeshes(cVU1Model* self)
                 ((tMultiPass*)mpc)->ctxt0.tex0Reg = 6;
                 ((tMultiPass*)mpc)->ctxt1.tex0 = g_TextureMgr.p->textures[self->txtrIDs[mat.tids[(unsigned)p]]]->tex0;
                 ((tMultiPass*)mpc)->ctxt1.tex0Reg = 6;
-                ((tMultiPass*)mpc)->mscal1 = ((tMultiPass*)mpc)->mscal0 = D_00538080[mat.rids[p]] | 0x14000000;
+                ((tMultiPass*)mpc)->mscal1 = ((tMultiPass*)mpc)->mscal0 = gVU1Man[mat.rids[p]] | 0x14000000;
                 mpc += sizeof(tMultiPass);
             }
             FIX(sp.mscal0, unsigned int*);
             FIX(sp.mscal1, unsigned int*);
-            SetM(sp.mscal0, sp.mscal1, D_00538080[mat.rids[0]] | 0x14000000);
+            SetM(sp.mscal0, sp.mscal1, gVU1Man[mat.rids[0]] | 0x14000000);
         }
     }
 }
@@ -752,7 +752,7 @@ int sprintf();
 int strlen(const char*);
 extern char D_004BC180;
 extern char D_004BC190;
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 #if 0 /* merge_units */
 extern int g_TextureMgr;
@@ -787,12 +787,12 @@ void cVU1Model_LoadTextures(Mdl* self, int arg1) {
     int i;
 
     size = self->desc->count * 2;
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         Alloc_Lock(9);
     }
     g_ProfileLockDepth += 1;
     ids = cMemMan_Allocate(0, size, &D_004BC170, 0x131);
-    if (g_ProfileLockEnabled != 0) {
+    if (cTimerDisable_m_bEnable != 0) {
         EnableIntc(9);
     }
     g_ProfileLockDepth -= 1;
@@ -839,7 +839,7 @@ extern char D_004BC170[];
 #define D_004BC170 ((char*)&D_004BC170) /* merge_units */
 
 
-extern char g_LightMgr[];
+extern char gLightMan[];
 #if 0 /* merge_units */
 extern void* g_TextureMgr;
 #endif /* merge_units */
@@ -876,7 +876,7 @@ extern "C" void cVU1Model_Unload(M377780* m)
         return;
     }
     for (i = 0; i < m->h->nLights; i++)
-        cLightMan_RemoveSceneLightRef(g_LightMgr, m->h->lights[i].light, m);
+        cLightMan_RemoveSceneLightRef(gLightMan, m->h->lights[i].light, m);
     {
         int j;
         for (j = 0; j < m->h->nIds; j++)
@@ -992,7 +992,7 @@ extern "C" void cVU1Model_Load(ModelL* m, void* f, void* tex) {
         cVU1Model_PatchLights(m);
     }
     for (int j = 0; j < m->hdr->nLight; j++) {
-        cLightMan_AddSceneLightRef(g_LightMgr, m->hdr->lights[j].id, m, j);
+        cLightMan_AddSceneLightRef(gLightMan, m->hdr->lights[j].id, m, j);
     }
     m->cnt = 0;
     for (int i = 0; i < m->hdr->nMesh; i++) {

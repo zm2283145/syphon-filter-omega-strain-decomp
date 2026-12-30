@@ -8423,7 +8423,7 @@
   {
    "us_address": "0x0048C3A0",
    "region_address": "0x0049F4F8",
-   "symbol": "D_0048C3A0",
+   "symbol": "PacketTypeServerCreateGameResponse",
    "size": 4
   },
   {
@@ -8435,7 +8435,7 @@
   {
    "us_address": "0x0048C3A8",
    "region_address": "0x0049F500",
-   "symbol": "D_0048C3A8",
+   "symbol": "PacketTypeServerJoinGameResponse",
    "size": 4
   },
   {
@@ -8453,19 +8453,19 @@
   {
    "us_address": "0x0048C400",
    "region_address": "0x0049F558",
-   "symbol": "D_0048C400",
+   "symbol": "LocalServerMoveGameWorldOnMeCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x0048C404",
    "region_address": "0x0049F55C",
-   "symbol": "D_0048C404",
+   "symbol": "G_MGCL_uiMaxClients",
    "size": 4
   },
   {
    "us_address": "0x0048C408",
    "region_address": "0x0049F560",
-   "symbol": "D_0048C408",
+   "symbol": "geQueuedRequestType",
    "size": 4
   },
   {
@@ -8483,7 +8483,7 @@
   {
    "us_address": "0x0048C414",
    "region_address": "0x0049F56C",
-   "symbol": "D_0048C414",
+   "symbol": "MGCLGlobalInitFlag",
    "size": 4
   },
   {
@@ -8537,7 +8537,7 @@
   {
    "us_address": "0x004928EC",
    "region_address": "0x0049F1AC",
-   "symbol": "D_004928EC",
+   "symbol": "m_rpcRunning",
    "size": 20,
    "region_size": 4
   },
@@ -8562,7 +8562,7 @@
   {
    "us_address": "0x00492BC8",
    "region_address": "0x0049F470",
-   "symbol": "D_00492BC8",
+   "symbol": "kElementNotAvailable",
    "size": 8
   },
   {
@@ -8623,7 +8623,7 @@
   {
    "us_address": "0x00492F68",
    "region_address": "0x004A0060",
-   "symbol": "D_00492F68",
+   "symbol": "allowConsolidate",
    "size": 8
   },
   {
@@ -8642,13 +8642,13 @@
   {
    "us_address": "0x004937C0",
    "region_address": "0x004A08B0",
-   "symbol": "D_004937C0",
+   "symbol": "cVU0Man_uCodeStartEEAddrs",
    "size": 16
   },
   {
    "us_address": "0x004937D0",
    "region_address": "0x004A08C0",
-   "symbol": "D_004937D0",
+   "symbol": "cVU0Man_uCodeEndEEAddrs",
    "size": 16
   },
   {
@@ -8666,7 +8666,7 @@
   {
    "us_address": "0x00494010",
    "region_address": "0x004A1108",
-   "symbol": "D_00494010",
+   "symbol": "kDirName",
    "size": 16,
    "region_size": 8
   },
@@ -9202,85 +9202,85 @@
   {
    "us_address": "0x00497CC8",
    "region_address": "0x0049F638",
-   "symbol": "D_00497CC8",
+   "symbol": "KeepAliveInterval",
    "size": 4
   },
   {
    "us_address": "0x00497CCC",
    "region_address": "0x0049F63C",
-   "symbol": "D_00497CCC",
+   "symbol": "KeepAliveTimestamp",
    "size": 4
   },
   {
    "us_address": "0x00497CF0",
    "region_address": "0x0049F660",
-   "symbol": "D_00497CF0",
+   "symbol": "LastDMENetError",
    "size": 4
   },
   {
    "us_address": "0x00497CF4",
    "region_address": "0x0049F664",
-   "symbol": "D_00497CF4",
+   "symbol": "ErrorMessageCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D00",
    "region_address": "0x0049F670",
-   "symbol": "D_00497D00",
+   "symbol": "AccountGetIDCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D04",
    "region_address": "0x0049F674",
-   "symbol": "D_00497D04",
+   "symbol": "AccountLoginCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D08",
    "region_address": "0x0049F678",
-   "symbol": "D_00497D08",
+   "symbol": "AccountLogoutCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D0C",
    "region_address": "0x0049F67C",
-   "symbol": "D_00497D0C",
+   "symbol": "AccountRegistrationCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D10",
    "region_address": "0x0049F680",
-   "symbol": "D_00497D10",
+   "symbol": "AccountUpdateProfileCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D14",
    "region_address": "0x0049F684",
-   "symbol": "D_00497D14",
+   "symbol": "AccountUpdatePasswordCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D18",
    "region_address": "0x0049F688",
-   "symbol": "D_00497D18",
+   "symbol": "AccountUpdateStatsCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D1C",
    "region_address": "0x0049F68C",
-   "symbol": "D_00497D1C",
+   "symbol": "AccountGetProfileCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D30",
    "region_address": "0x0049F6A0",
-   "symbol": "D_00497D30",
+   "symbol": "CreateGameCallbackFunctionPtr",
    "size": 4
   },
   {
    "us_address": "0x00497D34",
    "region_address": "0x0049F6A4",
-   "symbol": "D_00497D34",
+   "symbol": "CreateGameOnSelfCallbackFunctionPtr",
    "size": 4
   },
   {
@@ -9551,7 +9551,7 @@
   {
    "us_address": "0x004A9340",
    "region_address": "0x004B5FC0",
-   "symbol": "D_004A9340",
+   "symbol": "playerCamera_PartOfSequence_1_isForward",
    "size": 16,
    "region_size": 8
   },
@@ -9728,13 +9728,13 @@
   {
    "us_address": "0x004B4980",
    "region_address": "0x004C17C0",
-   "symbol": "D_004B4980",
+   "symbol": "ASK2_3_mblk",
    "size": 32
   },
   {
    "us_address": "0x004B4EE8",
    "region_address": "0x004C1D28",
-   "symbol": "D_004B4EE8",
+   "symbol": "ASK6_7_mblk",
    "size": 544
   },
   {
@@ -9955,7 +9955,7 @@
   {
    "us_address": "0x004D9050",
    "region_address": "0x004E6B00",
-   "symbol": "D_004D9050",
+   "symbol": "std_bad_exception_vtable",
    "size": 16
   },
   {

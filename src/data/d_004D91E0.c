@@ -26,26 +26,26 @@ void *D_004D91E0[8] = {
     &Event_PackHeader, &cOutOfAmmoMsg_v03, 0, 0,
 };
 
-void *D_004D9200[16] = {
+void *cPointLight_vtable[16] = {
     0, 0, &cPointLight_dtor, &PointLightComp_Start,
     &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
     &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
-void *D_004D9240[16] = {
+void *cLightSrc_vtable[16] = {
     0, 0, 0, &PointLightComp_Start,
     &cLightSrc_SfxStop, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, &cLightSrc_Update,
     &Light_GetCoronaSize, &Light_GetCoronaFlag, &cLightSrc_SetPosition, &cLightSrc_Activate,
     &cLightSrc_Deactivate, &cLightSrc_GetAttenDist, 0, 0,
 };
 
-void *D_004D9280[8] = {
+void *cSpecFx_vtable[8] = {
     0, 0, &cSpecFx_dtor, 0,
     0, &cSpecFx_SfxUpdate, &cSpecFx_SfxRender, 0,
 };
 
-void *D_004D92A0[8] = {
+void *nMSGGAME_cAISoundSystemMessage_vtable[8] = {
     0, 0, &cAISoundSystemMessage_dtor, &cAISoundSystemMessage_Clone_void_2,
     &Event_PackHeader, &cMessage_getSOBJClassId, 0, 0,
 };

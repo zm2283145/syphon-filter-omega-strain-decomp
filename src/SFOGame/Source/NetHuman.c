@@ -101,20 +101,20 @@ static inline void merge_flush_func_002D1940(void) {} /* merge_units */
 
 /* merge_units: begin func_002D1D50 */
 #pragma push /* merge_units */
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bInCallback;
 
 /* Network delete callback: briefly sets and then clears the callback-in-progress flag. */
 void cNetHuman_NetHumanDeleteCallback(void) {
     int v1;
     int cond;
 
-    v1 = *(unsigned char*)(char*)&D_005723C8;
+    v1 = *(unsigned char*)(char*)&cDME_m_bInCallback;
     cond = v1 != 0;
     v1 = 0 + 1;
     if (cond) goto L002D1D68;
-    *(char*)(char*)&D_005723C8 = v1;
+    *(char*)(char*)&cDME_m_bInCallback = v1;
 L002D1D68:;
-    *(char*)(char*)&D_005723C8 = 0;
+    *(char*)(char*)&cDME_m_bInCallback = 0;
     goto ret;
 ret:;
 }
@@ -148,7 +148,7 @@ static inline void merge_flush_func_002D1D80(void) {} /* merge_units */
 typedef struct Obj1DC0 { char pad[0x3584]; void* link; } Obj1DC0;
 typedef struct Sess1DC0 { char pad[0x1C]; char ref[8]; int owner; unsigned char b28; unsigned char b29; char pad2[2]; int netId; } Sess1DC0;
 typedef struct Hdl1DC0 { char pad[4]; int owner; char pad2[0x14]; Sess1DC0* sess; } Hdl1DC0;
-extern unsigned char D_0051F080;
+extern unsigned char bCreated;
 extern Obj1DC0* nGobjManager_LookupGOBJ_cObjectIdR(int* id);
 extern void cAimWeapon_Creation(void* ref, Obj1DC0* o);
 extern void cTargetInfo_Creation(Sess1DC0* s, Obj1DC0* o);
@@ -158,11 +158,11 @@ extern void cTargetInfo_Creation(Sess1DC0* s, Obj1DC0* o);
 void cNetHuman_NetHumanUpdateCallback(void* recv, int id, int kind)
 {
     struct { int pad; int oid; Hdl1DC0* h; } sl;
-    if (!D_005723C8)
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback)
+        cDME_m_bInCallback = 1;
     if (NetGetObject((NetOwnerHdl**)&sl.h, id) == 0) {
         Sess1DC0* s = sl.h->sess;
-        if (kind == -2 && sl.h->owner == NetOwner_LocalId(D_005721A8) && D_0051F080) {
+        if (kind == -2 && sl.h->owner == NetOwner_LocalId(cDME_m_nConnectionIndex) && bCreated) {
             s->owner = id;
             s->b28 = 1;
             if (s->b29) {
@@ -174,12 +174,12 @@ void cNetHuman_NetHumanUpdateCallback(void* recv, int id, int kind)
                     cTargetInfo_Creation(s, o);
                     o->link = s;
                 }
-                D_0051F080 = 0;
+                bCreated = 0;
                 s->b29 = 0;
             }
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 static inline void merge_flush_func_002D1DC0(void) {} /* merge_units */
@@ -219,8 +219,8 @@ extern Ent1F00* cNetObj_AddSystem(int, void*, int);
 void cNetHuman_NetHumanCreationCallback(void* recv, int id)
 {
     struct { int pad; int oid; Hdl1F00* h; } sl;
-    if (!D_005723C8)
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback)
+        cDME_m_bInCallback = 1;
     if (NetGetObject((NetOwnerHdl**)&sl.h, id) == 0) {
         Obj1F00* r;
         Sess1F00* s = sl.h->sess;
@@ -242,7 +242,7 @@ void cNetHuman_NetHumanCreationCallback(void* recv, int id)
                 cNetObj_AddSystem(s->netId, recv, 0)->val = s;
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
 }
 #pragma pop
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
@@ -272,7 +272,7 @@ typedef struct NetHuman1FF0 {
     char p44[0xC];
     unsigned char f50; char p51[0xB];
 } NetHuman1FF0;
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 extern int D_0051F088;
 extern int NetCreateObject(int* key, int a, int b, int c, int d, int e, int f, NetHuman1FF0* g, char* h, int i);
 #if 0 /* merge_units */
@@ -293,7 +293,7 @@ extern void cTargetInfo_dtor(NetHuman1FF0*, int);
 /* Creates the cNetHuman net object and requests private ownership of it. */
 void cNetHuman_CreateNetHuman(void* recv, int id)
 {
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         NetHuman1FF0 o;
         int h;
         o.f00 = 0;
@@ -320,7 +320,7 @@ void cNetHuman_CreateNetHuman(void* recv, int id)
         o.f2C = id;
         o.f29 = 1;
         if (NetCreateObject(&h, 2, 4, 0, 0, 0, 0, &o, "cNetHuman", D_0051F078) == 0) {
-            D_0051F080 = 1;
+            bCreated = 1;
             NetRequestObjectPrivateOwnership(h);
             D_0051F088++;
         }

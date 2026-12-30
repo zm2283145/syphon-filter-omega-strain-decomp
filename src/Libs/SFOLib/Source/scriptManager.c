@@ -366,7 +366,7 @@ static inline void merge_flush_group_3D9CC0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #include "scriptManager_types.h"
 
-extern ScriptManager D_00555070;
+extern ScriptManager gScriptInterpreter;
 extern int strlen(const char* obj);
 #if 0 /* merge_units */
 extern void cScriptVars_extend(ScriptBound* self, int binding);
@@ -386,13 +386,13 @@ int* cScriptVars_getExtVar(int** table, int i) {
     return *table + i;
 }
 
-/* Looks up obj's script binding in the script manager (D_00555070) and hands it to cScriptVars_extend. */
+/* Looks up obj's script binding in the script manager (gScriptInterpreter) and hands it to cScriptVars_extend. */
 void cScriptVars_initScriptlet(ScriptBound* self, void* obj) {
     int binding;
 
     if (obj != 0 && strlen((const char*)obj) != 0) {
         binding = 0;
-        cScriptInterpreter_FindScriptObj(&D_00555070, obj, &self->key, &binding);
+        cScriptInterpreter_FindScriptObj(&gScriptInterpreter, obj, &self->key, &binding);
         cScriptVars_extend(self, binding);
     }
 }
@@ -535,9 +535,9 @@ typedef struct SrvCtx { int x0; int* args; char pad[0x44]; } SrvCtx;
 typedef struct SrvVar { char pad[0x14]; void* init; unsigned char pending; char pad19[3]; void* owner; } SrvVar;
 typedef struct SrvScript { int x0; int count; SrvVar** vars; } SrvScript;
 #if 0 /* merge_units */
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 #endif /* merge_units */
-#define D_00555070 ((char*)&D_00555070) /* merge_units */
+#define gScriptInterpreter ((char*)&gScriptInterpreter) /* merge_units */
 
 
 extern void* FuncDef_ctor_charP_voidP_intP(void*, char*, void*, int);
@@ -561,8 +561,8 @@ void cScriptInterpreter_SymbolTable_executeInitCode(SrvScript* s)
                 FuncDef_ctor_charP_voidP_intP(&ctx, "bogusfoobar", s, (int)init);
                 arg[0] = 4;
                 ctx.args = arg;
-                cScriptInterpreter_setInstructionPtr(D_00555070, init);
-                cScriptInterpreter_execute(D_00555070, &ctx);
+                cScriptInterpreter_setInstructionPtr(gScriptInterpreter, init);
+                cScriptInterpreter_execute(gScriptInterpreter, &ctx);
                 FuncDef_dtor(&ctx, -1);
             }
         }
@@ -570,7 +570,7 @@ void cScriptInterpreter_SymbolTable_executeInitCode(SrvScript* s)
 }
 #pragma opt_strength_reduction reset
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00555070 /* merge_units */
+#undef gScriptInterpreter /* merge_units */
 static inline void merge_flush_func_003DA010(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003DA010 */
@@ -1096,7 +1096,7 @@ int* cArray_EnumDefPtr_opIndex(PtrVec* v, int i); /* gsynth: defined below */
  */
 
 
-extern PtrVec* D_00554F30;  /* global enum table (ScriptEnum* entries, ids start at 10) */
+extern PtrVec* ScriptPriv_cScriptBase_sEnums;  /* global enum table (ScriptEnum* entries, ids start at 10) */
 #if 0 /* merge_units */
 extern ScriptEnum** cArray_EnumDefPtr_opIndex(PtrVec* v, int i);
 #endif /* merge_units */
@@ -1108,7 +1108,7 @@ extern int cScriptInterpreter_SymbolTable_remapEnum(Script* script, int localId)
 /* First word of member 'index' of the script-local enum 'localId'. */
 int cScriptInterpreter_SymbolTable_remapEnumVal(Script* script, int localId, int index) {
     int id = cScriptInterpreter_SymbolTable_remapEnum(script, localId);
-    ScriptEnum* e = *cArray_EnumDefPtr_opIndex(D_00554F30, id - 10);
+    ScriptEnum* e = *cArray_EnumDefPtr_opIndex(ScriptPriv_cScriptBase_sEnums, id - 10);
     return e->members[index].unk0;
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -1149,7 +1149,7 @@ static inline void merge_flush_func_003DC4F0(void) {} /* merge_units */
 
 /* merge_units: begin func_003DC540 */
 #pragma push /* merge_units */
-extern ScriptManager D_00555070;
+extern ScriptManager gScriptInterpreter;
 #pragma cplusplus on
 struct Def_CF70; struct E_CF70;
 extern "C" struct Def_CF70* cScriptInterpreter_considerEnum(int, char*, struct E_CF70*, int);
@@ -1158,7 +1158,7 @@ extern "C" struct Def_CF70* cScriptInterpreter_considerEnum(int, char*, struct E
 /* Resolves an enum through the script manager and stores its global id in script->enumMap[slot]. */
 ScriptEnumEntry* cScriptInterpreter_SymbolTable_addEnum(void* table, char* a1, int slot, void* a3, int t0) {
     Script* script = (Script*)table;
-    ScriptEnumEntry* entry = (ScriptEnumEntry*)cScriptInterpreter_considerEnum((int)&D_00555070, (char*)a1, (struct E_CF70*)a3, t0);
+    ScriptEnumEntry* entry = (ScriptEnumEntry*)cScriptInterpreter_considerEnum((int)&gScriptInterpreter, (char*)a1, (struct E_CF70*)a3, t0);
     script->enumMap[slot] = entry->id;
     return entry;
 }
@@ -1195,7 +1195,7 @@ int ClassDef_findField(...);
 struct Scr3DD;
 Scr3DD* cScriptInterpreter_considerClass(int, char*, int, char*, int, int, int);
 extern char D_004BD4C0[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 extern "C" void cScriptInterpreter_SymbolTable_addClass(void* arg0, char* arg1, int arg2, char* arg3, int arg4, char** arg5, int* arg6, int arg7) {
 int *var_s4;
@@ -1209,7 +1209,7 @@ int temp_s5;
 
     temp_s5 = arg4;
     var_s4 = (int *)(arg5);
-    temp_s3 = (int)cScriptInterpreter_considerClass((int)&D_00555070, (char*)arg1, arg2, (char*)arg3, arg4, (int)arg5, (int)arg6);
+    temp_s3 = (int)cScriptInterpreter_considerClass((int)&gScriptInterpreter, (char*)arg1, arg2, (char*)arg3, arg4, (int)arg5, (int)arg6);
     if (temp_s5 != 0) {
         {
             AllocGuard g;
@@ -1239,9 +1239,9 @@ static inline void merge_flush_func_003DC5A0(void) {} /* merge_units */
 /* merge_units: begin func_003DC720 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 #endif /* merge_units */
-#define D_00555070 ((char*)&D_00555070) /* merge_units */
+#define gScriptInterpreter ((char*)&gScriptInterpreter) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1277,13 +1277,13 @@ int cScriptInterpreter_SymbolTable_addFunc(F1Ctx3DC* ctx, F1Def3DC* def, int idx
     }
     r = 0;
     if (def->type >= 0) {
-        r = cScriptInterpreter_considerFunc(D_00555070, def, def->linked ? ctx : 0);
+        r = cScriptInterpreter_considerFunc(gScriptInterpreter, def, def->linked ? ctx : 0);
     }
     ctx->defs[idx] = r;
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00555070 /* merge_units */
+#undef gScriptInterpreter /* merge_units */
 #undef cScriptInterpreter_SymbolTable_remapType /* merge_units */
 #undef cScriptInterpreter_considerFunc /* merge_units */
 static inline void merge_flush_func_003DC720(void) {} /* merge_units */
@@ -1293,9 +1293,9 @@ static inline void merge_flush_func_003DC720(void) {} /* merge_units */
 /* merge_units: begin func_003DC7F0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_00555070[];
+extern char gScriptInterpreter[];
 #endif /* merge_units */
-#define D_00555070 ((char*)&D_00555070) /* merge_units */
+#define gScriptInterpreter ((char*)&gScriptInterpreter) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -1314,12 +1314,12 @@ void cScriptInterpreter_SymbolTable_addVar(Ctx3DC7* ctx, char* a, int type, int*
     int t = cScriptInterpreter_SymbolTable_remapType(ctx, type);
     r = 0;
     if (t >= 0) {
-        r = (int)cScriptInterpreter_considerVar((struct Mgr3DD790*)D_00555070, (char*)a, t, b, (int)c, (int)ctx, d);
+        r = (int)cScriptInterpreter_considerVar((struct Mgr3DD790*)gScriptInterpreter, (char*)a, t, b, (int)c, (int)ctx, d);
     }
     ctx->defs[idx] = r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00555070 /* merge_units */
+#undef gScriptInterpreter /* merge_units */
 #undef cScriptInterpreter_SymbolTable_remapType /* merge_units */
 static inline void merge_flush_func_003DC7F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -1514,8 +1514,8 @@ extern "C" Def_CF70* cScriptInterpreter_considerEnum(int ctx, char* name, E_CF70
     int i;
     Def_CF70* d = cScriptInterpreter_findEnum(ctx, name);
     if (!d) {
-        d = NewDef_CF70(name, count, D_00554F30->count + 10);
-        std_vector_EnumDefPtr_push_back((Mgr_CF70*)D_00554F30, &d);
+        d = NewDef_CF70(name, count, ScriptPriv_cScriptBase_sEnums->count + 10);
+        std_vector_EnumDefPtr_push_back((Mgr_CF70*)ScriptPriv_cScriptBase_sEnums, &d);
     } else if (!d->v.x4 && count) {
         d->v.resize(count, E_CF70());
     }
@@ -1559,7 +1559,7 @@ struct Cmp_D2D0 { int x; Cmp_D2D0() {} };
 struct Al_D2D0 { int x; Al_D2D0() {} };
 
 extern "C" {
-extern void* D_00554F20;
+extern void* ScriptPriv_cScriptBase_sFuncs;
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int, int, char*, int);
 #endif /* merge_units */
@@ -1635,7 +1635,7 @@ extern "C" Scr_D2D0* cScriptInterpreter_considerFunc(Mgr_D2D0* tab, Def_D2D0* de
             int** p = &s->vec.data[(unsigned int)i];
             *p = Tab_Push(tab, def->args[i]);
         }
-        std_vector_FuncDefPtr_push_back(D_00554F20, &s);
+        std_vector_FuncDefPtr_push_back(ScriptPriv_cScriptBase_sFuncs, &s);
         if (s->b41) {
             key = **cArray_intPtr_opIndex_int(&s->vec, 1);
             if (!tab->map) {
@@ -1747,7 +1747,7 @@ Var3DD790* VarDef_ctor(void*, char*, int*, int*, int);
 void std_vector_VarDefPtr_push_back(int, Var3DD790**);
 extern char D_004BD4C0[];
 extern char D_004BD4F0[];
-extern int D_00554F18;
+extern int ScriptPriv_cScriptBase_sVars;
 }
 
 extern "C" Var3DD790* cScriptInterpreter_considerVar(Mgr3DD790* m, char* name, int id, int* out, int t0, int t1, u8 t2)
@@ -1788,7 +1788,7 @@ extern "C" Var3DD790* cScriptInterpreter_considerVar(Mgr3DD790* m, char* name, i
         r = p;
         p->v14 = t0;
         r->b18 = t0 != 0;
-        std_vector_VarDefPtr_push_back(D_00554F18, &r);
+        std_vector_VarDefPtr_push_back(ScriptPriv_cScriptBase_sVars, &r);
     }
     if (has)
         r->v1C = t1;
@@ -1823,7 +1823,7 @@ struct Scr3DD {
 struct Info3DD { char pad0[8]; int x8; char padc[0x38 - 0xC]; int id; unsigned char on; };
 struct Mgr3DD { int pad0; int count; };
 extern "C" {
-extern Mgr3DD* D_00554F28;
+extern Mgr3DD* ScriptPriv_cScriptBase_sClasses;
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
@@ -1872,8 +1872,8 @@ extern "C" Scr3DD* cScriptInterpreter_considerClass(int ctx, char* name, int noI
         s = n;
         if (!noInit)
             ClassDef_init(s, a, b, c, id, d);
-        s->x38 = D_00554F28->count + 100;
-        std_vector_ClassDefPtr_push_back(D_00554F28, &s);
+        s->x38 = ScriptPriv_cScriptBase_sClasses->count + 100;
+        std_vector_ClassDefPtr_push_back(ScriptPriv_cScriptBase_sClasses, &s);
     } else if (!noInit) {
         ClassDef_init(s, a, b, c, id, d);
     }
@@ -1892,16 +1892,16 @@ typedef struct KeyRef { void* key; } KeyRef;
 typedef struct ScrEntry { char* name; KeyRef* ref; int pad8; int count; KeyRef** args; } ScrEntry;
 typedef struct PtrList { int x0; int count; void** data; } PtrList;
 #if 0 /* merge_units */
-extern PtrList* D_00554F28;
+extern PtrList* ScriptPriv_cScriptBase_sClasses;
 #endif /* merge_units */
-#define D_00554F28 (*(PtrList **)&D_00554F28) /* merge_units */
+#define ScriptPriv_cScriptBase_sClasses (*(PtrList **)&ScriptPriv_cScriptBase_sClasses) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern PtrList* D_00554F18;
+extern PtrList* ScriptPriv_cScriptBase_sVars;
 #endif /* merge_units */
-#define D_00554F18 (*(PtrList **)&D_00554F18) /* merge_units */
+#define ScriptPriv_cScriptBase_sVars (*(PtrList **)&ScriptPriv_cScriptBase_sVars) /* merge_units */
 
 
 
@@ -1933,25 +1933,25 @@ void cScriptInterpreter_exportData(void* self, Writer* w)
 {
     int n;
     int i;
-    n = D_00554F30->count;
+    n = ScriptPriv_cScriptBase_sEnums->count;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++)
-        EnumDef_exportData(At((PtrList*)D_00554F30, i), w);
-    n = D_00554F28->count;
+        EnumDef_exportData(At((PtrList*)ScriptPriv_cScriptBase_sEnums, i), w);
+    n = ScriptPriv_cScriptBase_sClasses->count;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++)
-        ClassDef_exportNames(At(D_00554F28, i), w);
+        ClassDef_exportNames(At(ScriptPriv_cScriptBase_sClasses, i), w);
     for (i = 0; i < n; i++)
-        ClassDef_exportFields(At(D_00554F28, i), w);
-    n = D_00554F18->count;
+        ClassDef_exportFields(At(ScriptPriv_cScriptBase_sClasses, i), w);
+    n = ScriptPriv_cScriptBase_sVars->count;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++)
-        VarDef_exportData(At(D_00554F18, i), w);
-    n = ((PtrList*)D_00554F20)->count;
+        VarDef_exportData(At(ScriptPriv_cScriptBase_sVars, i), w);
+    n = ((PtrList*)ScriptPriv_cScriptBase_sFuncs)->count;
     Writer_PutInt(w, n);
     for (i = 0; i < n; i++) {
         ScrEntry* e; int na; int j;
-        e = (ScrEntry*)At((PtrList*)D_00554F20, i);
+        e = (ScrEntry*)At((PtrList*)ScriptPriv_cScriptBase_sFuncs, i);
         Writer_PutString(w, e->name);
         na = e->count;
         Writer_PutString(w, cScriptBase_getClassName(e->ref->key));
@@ -1967,8 +1967,8 @@ void cScriptInterpreter_exportData(void* self, Writer* w)
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003DDC30(void) {}
-#undef D_00554F28 /* merge_units */
-#undef D_00554F18 /* merge_units */
+#undef ScriptPriv_cScriptBase_sClasses /* merge_units */
+#undef ScriptPriv_cScriptBase_sVars /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003DDC30 */
 

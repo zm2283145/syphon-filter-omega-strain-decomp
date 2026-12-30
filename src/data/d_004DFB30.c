@@ -20,7 +20,7 @@ void *D_004DFB30[8] = {
     &cParticleSpline_NextFrame, &cParticleSpline_Definition, &cParticleBase_Done, &cParticleBase_GetRenderMatrix,
 };
 
-void *D_004DFB50[8] = {
+void *cParticleBase_vtable[8] = {
     0, 0, &cParticleBase_dtor, 0,
     &cParticleBase_NextFrame, 0, &cParticleBase_Done, &cParticleBase_GetRenderMatrix,
 };

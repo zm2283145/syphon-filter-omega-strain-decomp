@@ -88,7 +88,7 @@ void *D_004DC480[8] = {
     &cNetMsg_Pack, &cCrateInteractMsg_v03, &cCrateInteractMsg_Pack, &cCrateInteractMsg_v05,
 };
 
-void *D_004DC4A0[68] = {
+void *cHudWeapon_vtable[68] = {
     0, 0, &cHudWeapon_dtor, &cGOBJ_HandleMessage,
     &cSystem_ScriptGetObjectId, &cGOBJ_ScriptGetRealObj, &cGOBJ_IsNetworked, &cSystem_SendCreated,
     &cGOBJ_NetActivate, &cGOBJ_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

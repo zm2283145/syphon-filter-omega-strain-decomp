@@ -30,7 +30,7 @@ typedef struct SifRpcPkt {
     char body[48];
 } SifRpcPkt;
 
-extern int D_004861B0;
+extern int _sceSifInitCheck;
 extern SifRpcPkt D_004E2F80[32];
 extern int D_004E3780[512];
 extern int D_004E3F80[512];
@@ -54,11 +54,11 @@ void sceSifInitRpc(int mode)
     SifCmdHeader *hdr;
 
     DIntr();
-    if (D_004861B0 != 0) {
+    if (_sceSifInitCheck != 0) {
         EIntr();
         return;
     }
-    D_004861B0 = 1;
+    _sceSifInitCheck = 1;
     EIntr();
     sceSifInitCmd();
     DIntr();
@@ -93,7 +93,7 @@ extern void sceSifExitCmd(void);
 void sceSifExitRpc(void)
 {
     sceSifExitCmd();
-    D_004861B0 = 0;
+    _sceSifInitCheck = 0;
 }
 /* merge_units: end libkernl_10FD60 */
 

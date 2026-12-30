@@ -425,8 +425,8 @@ void cArray_cGOBJPtr_End(It_A5D0* out, Vec_A5D0* v);
 void cArray_cGOBJPtr_ConstIterator_ctor_IteratorR(It_A5D0* out, It_A5D0* in);
 void printf(char* fmt, int i);
 extern char D_004BE240[];
-extern unsigned char D_0055C780[];
-extern unsigned char D_005724B0;
+extern unsigned char cNetObj_m_nRemoteClients[];
+extern unsigned char cDME_m_CurrState;
 }
 /* Returns whether the object's net component is ready. */
 static inline bool Ok_A5D0(O_A5D0* o) { bool r = false; C_A5D0* c = o->c58; if (c) { if (c->F54()) r = true; } return r; }
@@ -438,8 +438,8 @@ extern "C" void cNetObj_LoadNetworkData(void)
     int i;
     void* arr;
     unsigned char* s;
-    if (D_005724B0 != 7) {
-        for (i = 0, s = D_0055C780; i < 4; i++, s++) {
+    if (cDME_m_CurrState != 7) {
+        for (i = 0, s = cNetObj_m_nRemoteClients; i < 4; i++, s++) {
             if (*s == 1) {
                 It_A5D0 it;
                 It_A5D0 end;
@@ -473,7 +473,7 @@ static inline void merge_flush_func_003FA5D0(void) {} /* merge_units */
 #pragma cplusplus on
 typedef struct Node3FA780 { char pad[0x14]; int a; unsigned char flag; char pad19[3]; int b; } Node3FA780;
 extern "C" {
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_begin_void_2(Node3FA780** out, void* map);
 extern void std_map_int_netSystemField_end(void* out, void* map);
 extern void cAssocArray_int_netSystemField_Iterator_ctor(Node3FA780** out, void* in);
@@ -489,14 +489,14 @@ static inline int Has3FA780(Node3FA780* n) { return n->b != 0; }
 extern "C" bool cNetObj_GetDelayedMsgs(int* outA, unsigned char* outFlag, int* outB)
 {
     bool found = false;
-    if (D_005724B0 != 7) {
+    if (cDME_m_CurrState != 7) {
         Node3FA780* it[1];
         Node3FA780* end[1];
         Node3FA780* b[1];
         int tmp[1];
-        std_tree_pair_int_value_compare_begin_void_2(b, D_0055C7A0);
+        std_tree_pair_int_value_compare_begin_void_2(b, cNetObj_m_MapOfNetObjs);
         it[0] = b[0];
-        for (std_map_int_netSystemField_end(tmp, D_0055C7A0), cAssocArray_int_netSystemField_Iterator_ctor(end, tmp); Eq3FA780(it[0], end[0]) ^ 1; std_map_int_netSystemField_end(tmp, D_0055C7A0), cAssocArray_int_netSystemField_Iterator_ctor(end, tmp)) {
+        for (std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs), cAssocArray_int_netSystemField_Iterator_ctor(end, tmp); Eq3FA780(it[0], end[0]) ^ 1; std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs), cAssocArray_int_netSystemField_Iterator_ctor(end, tmp)) {
             if (!(Has3FA780(it[0]) ^ 1)) {
                 found = true;
                 *outFlag = it[0]->flag;

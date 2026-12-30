@@ -676,8 +676,8 @@ extern "C" void cObjectiveMan_DestroyObjectives(ObjMan_227C60* m);
 
 
 extern char D_004F7668[];
-extern char D_004F7670[];
-extern char D_00555070[];
+extern char cObjective_SOBJClassId[];
+extern char gScriptInterpreter[];
 #if 0 /* merge_units */
 extern int cObjectiveMan_DestroyObjectives(cObjectiveMan*);
 #endif /* merge_units */
@@ -701,7 +701,7 @@ extern void cScriptBase_declareParent(int, int);
 /* Registers the cObjective script type with its parent type. */
 void cObjective_SOBJ_init(void) {
     int* parent = cSystem_SOBJ_getClassId();
-    cScriptBase_declareParent(*(int*)D_004F7670, *parent);
+    cScriptBase_declareParent(*(int*)cObjective_SOBJClassId, *parent);
 }
 
 /* Script value conversion; the volatile mirrors the original stack temporary. */
@@ -727,7 +727,7 @@ int cObjective_getSOBJClassId(void) {
 
 /* Forwards a script message to the script interpreter as an event. */
 int cObjective_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent((int)D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent((int)gScriptInterpreter, a0, a1);
 }
 
 /* Script command: destroys all objectives. */
@@ -982,10 +982,10 @@ static inline void merge_flush_func_00225BB0(void) {}
  */
 
 
-extern char D_004F7578[];
+extern char cObjectiveMan_name[];
 extern char D_004F75E8[];
-extern char D_004F75F0[];
-extern char g_Game[];
+extern char cObjectiveMan_SOBJClassId[];
+extern char gGameSystem[];
 extern cObjectiveMan* cSystemContainer_GetSystem(int, int);
 extern cObjectiveMan* cObjectiveMan_SOBJ_toInt(cObjectiveMan*);
 extern int* cObjectiveMan_SOBJ_getClassId(void);
@@ -994,7 +994,7 @@ extern cObjectiveMan* ObjMan_GetService();
 /* Registers the cObjectiveMan script type with its parent type. */
 void cObjectiveMan_SOBJ_init(void) {
     int* parent = cSystem_SOBJ_getClassId();
-    cScriptBase_declareParent(*(int*)D_004F75F0, *parent);
+    cScriptBase_declareParent(*(int*)cObjectiveMan_SOBJClassId, *parent);
 }
 
 /* Script value conversion; the volatile mirrors the original stack temporary. */
@@ -1020,7 +1020,7 @@ int cObjectiveMan_getSOBJClassId(void) {
 
 /* Forwards a script message to the script interpreter as an event. */
 int cObjectiveMan_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent((int)D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent((int)gScriptInterpreter, a0, a1);
 }
 
 /* Script command: returns the objective manager. */
@@ -1030,7 +1030,7 @@ cObjectiveMan* Script_GetObjectiveManager(void) {
 
 /* Looks up the objective manager in the global service registry. */
 cObjectiveMan* ObjMan_GetService() {
-    return cSystemContainer_GetSystem((int)g_Game, (int)D_004F7578);
+    return cSystemContainer_GetSystem((int)gGameSystem, (int)cObjectiveMan_name);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00225BF0(void) {}
@@ -1056,7 +1056,7 @@ extern "C" void cObjectiveMan_RemoveObjective(ObjMan_227450* m, ObjBase_227450* 
 #pragma pop
 typedef struct Man225CF0 { char p[0xAC]; unsigned char bAC; } Man225CF0;
 typedef struct Ev225CF0 { char p[0x2C]; unsigned char kind; char p2D[3]; int stage; int id; } Ev225CF0;
-extern int D_005436B0;
+extern int nMSGLIB_cNextFrameMsg_mName;
 int* cMessage_Name(void* ev);
 void cObjectiveMan_DisplayObjectiveScreen();
 #if 0 /* merge_units */
@@ -1070,12 +1070,12 @@ unsigned char cObjectiveMan_HandleMessage(Man225CF0* self, Ev225CF0* ev)
 {
     unsigned char r = 0;
     int t = *cMessage_Name(ev);
-    if (t == D_005436B0) {
+    if (t == nMSGLIB_cNextFrameMsg_mName) {
         if (self->bAC) cObjectiveMan_DisplayObjectiveScreen(self, 0);
         r = 1;
     } else {
         t = *cMessage_Name(ev);
-        if (t == *(int*)D_0051F0B0) {
+        if (t == *(int*)nMSGGAME_cNetObjectiveMsg_m_Name) {
         switch (ev->kind) {
         case 4:
             cObjectiveMan_StartStage(self, ev->stage, 1);
@@ -1126,28 +1126,28 @@ int cObjective_SetPartialSuccess(int, int);
 extern void cMessage_getSOBJClassId();
 extern void cNetObjectiveMsg_Clone();
 extern void cNetObjectiveMsg_Pack();
-extern char D_004DE4F0[];
+extern char nMSGGAME_cNetObjectiveMsg_vtable[];
 #if 0 /* merge_units */
-extern char D_0051F0B0;
+extern char nMSGGAME_cNetObjectiveMsg_m_Name;
 #endif /* merge_units */
-#define D_0051F0B0 (*(char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name (*(char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 
 /* Sets an objective's partial success count, sending it to other players. */
 void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2) {
     struct { char * f30[7]; int f4C; signed char f50[12]; signed char f5C[4]; int f60[8]; } sl;
 
-    if (g_IsMultiplayer != 0) {
-        cMessage_ctor_cMessageNameR(sl.f30, &D_0051F0B0);
+    if (cDME_m_bIsMultiplayer != 0) {
+        cMessage_ctor_cMessageNameR(sl.f30, &nMSGGAME_cNetObjectiveMsg_m_Name);
         sl.f60[0] = arg2;
-        sl.f30[0] = &(*(char*)D_004DE4F0);
+        sl.f30[0] = &(*(char*)nMSGGAME_cNetObjectiveMsg_vtable);
         sl.f5C[0] = 3;
         sl.f4C = 0x40;
         sl.f50[0] = 4;
         sl.f4C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(sl.f30, arg1, 0);
-        sl.f30[0] = &(*(char*)D_004DE4F0);
+        sl.f30[0] = &(*(char*)nMSGGAME_cNetObjectiveMsg_vtable);
         cMessage_dtor(sl.f30, 0);
     }
     cObjective_SetPartialSuccess(arg1, arg2);
@@ -1155,7 +1155,7 @@ void cObjectiveMan_SetPartialSuccess(int d0, int arg1, int arg2) {
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cMessage_dtor /* merge_units */
 #undef cObjective_SetPartialSuccess /* merge_units */
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00225DF0(void) {}
 #pragma pop /* merge_units */
@@ -1163,7 +1163,7 @@ static inline void merge_flush_func_00225DF0(void) {}
 
 /* merge_units: begin func_00225EA0 */
 #pragma push /* merge_units */
-extern char D_004DE4F0[];
+extern char nMSGGAME_cNetObjectiveMsg_vtable[];
 #if 0 /* merge_units */
 extern void* cMessage_dtor(void*, short);
 #endif /* merge_units */
@@ -1177,7 +1177,7 @@ extern void operator_delete(void*);
 /* Deleting destructor for cNetObjectiveMsg: runs the cMessage destructor, optionally frees. */
 ObjEv225EA0* cNetObjectiveMsg_dtor(ObjEv225EA0* self, short flag) {
     if (self) {
-        self->vt = D_004DE4F0;
+        self->vt = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(self, 0);
         if (flag > 0) operator_delete(self);
     }
@@ -1204,9 +1204,9 @@ extern "C" void cObjective_SucceedPart(Obj8C30* self);
 #pragma pop
 typedef struct Msg225F00 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225F00;
 #if 0 /* merge_units */
-extern char D_0051F0B0[];
+extern char nMSGGAME_cNetObjectiveMsg_m_Name[];
 #endif /* merge_units */
-#define D_0051F0B0 ((char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name ((char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(void* m, void* type);
@@ -1236,23 +1236,23 @@ static inline void SetF225F00(int* p, int v) { *p = v; }
 /* Succeeds one part of an objective, sending it to other players. */
 void cObjectiveMan_SucceedPart(void* self, void* obj)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg225F00 m;
-        cMessage_ctor_cMessageNameR(&m, D_0051F0B0);
-        m.vtable = D_004DE4F0;
+        cMessage_ctor_cMessageNameR(&m, nMSGGAME_cNetObjectiveMsg_m_Name);
+        m.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
 m.f30 = -1;
 m.b2C = 2;
 SetF225F00(&m.f1C, 0x40);
 m.b20 = 4;
         SetF225F00(&m.f1C, 0x40);
         QueueMessage_cMessageR_cSystemP_int(&m, obj, 0);
-        m.vtable = D_004DE4F0;
+        m.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     cObjective_SucceedPart(obj);
 }
 #pragma pop
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -1269,9 +1269,9 @@ typedef struct ObjManD4 { char pad0[0xA4]; int cur; char pad1[0x1130-0xA8]; int 
 int cObjectiveMan_GetObjectiveCount(ObjManD4* m);
 typedef struct Msg225FA0 { void* vtable; char base[0x18]; int f1C; unsigned char b20; char p21[0xB]; unsigned char b2C; char p2D[3]; int f30; char p34[0x1C]; } Msg225FA0;
 #if 0 /* merge_units */
-extern char D_0051F0B0[];
+extern char nMSGGAME_cNetObjectiveMsg_m_Name[];
 #endif /* merge_units */
-#define D_0051F0B0 ((char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name ((char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 #if 0 /* merge_units */
 int cMessage_ctor_cMessageNameR(void* m, void* type);
@@ -1306,7 +1306,7 @@ int cObjectiveMan_GetSucceededObjectives(void* s, int* buf, int n, int f);
 
 void PlayCommanderQuip(int id, int f);
 void cHuman_PlayQuip(void* a, int v);
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 
 /* Stores an int. */
 static inline void SetF225FA0(int* p, int v) { *p = v; }
@@ -1321,16 +1321,16 @@ void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor)
     int n;
     Msg225FA0 m;
     int buf[20];
-    if (g_IsMultiplayer) {
-        cMessage_ctor_cMessageNameR(&m, D_0051F0B0);
-        m.vtable = D_004DE4F0;
+    if (cDME_m_bIsMultiplayer) {
+        cMessage_ctor_cMessageNameR(&m, nMSGGAME_cNetObjectiveMsg_m_Name);
+        m.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
         m.f30 = -1;
         m.b2C = 1;
         SetF225FA0(&m.f1C, 0x40);
         m.b20 = 4;
         SetF225FA0(&m.f1C, 0x40);
         QueueMessage_cMessageR_cSystemP_int(&m, obj, 0);
-        m.vtable = D_004DE4F0;
+        m.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&m, 0);
     }
     cObjective_Succeed(obj);
@@ -1339,10 +1339,10 @@ void cObjectiveMan_Succeed(void* self, void* obj, Act225FA0* actor)
     n = cObjectiveMan_GetSucceededObjectives(ObjMan_GetService(), buf, 0x14, 1);
     if (n == total) PlayCommanderQuip(0x17, 1);
     else if (n >= half && n - 1 < half) PlayCommanderQuip(0x16, 1);
-    if (actor && actor->kind == g_HumanActorClassKey) cHuman_PlayQuip(actor, 0xD);
+    if (actor && actor->kind == cHuman_mSubclassId) cHuman_PlayQuip(actor, 0xD);
 }
 #pragma pop
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -1370,9 +1370,9 @@ typedef struct E7FMsg {
     char pad34[0x10];
 } E7FMsg;
 #if 0 /* merge_units */
-extern char D_0051F0B0[];
+extern char nMSGGAME_cNetObjectiveMsg_m_Name[];
 #endif /* merge_units */
-#define D_0051F0B0 ((char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name ((char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(E7FMsg* msg, void* name);
@@ -1402,24 +1402,24 @@ extern void cHuman_PlayQuip(E7FActor* a, int n);
 /* Fails an objective, sending it to other players and playing a quip. */
 void cObjectiveMan_Fail(void* self, void* obj, E7FActor* actor)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         E7FMsg msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0051F0B0);
-        msg.vtable = D_004DE4F0;
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cNetObjectiveMsg_m_Name);
+        msg.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
         msg.b2C = 0;
         msg.f30 = -1;
         msg.f1C = 0x40;
         msg.b20 = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, obj, 0);
-        msg.vtable = D_004DE4F0;
+        msg.vtable = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     cObjective_Fail(obj);
-    if (actor && actor->type == g_HumanActorClassKey) {
+    if (actor && actor->type == cHuman_mSubclassId) {
         cHuman_PlayQuip(actor, 11);
     }
 }
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -1483,12 +1483,12 @@ typedef struct ObjMgr {
     int n;
 } ObjMgr;
 
-extern signed char D_004F7560;
-extern signed char D_0048AB20;
+extern signed char objectivesHeaderFont;
+extern signed char objectivesFont;
 extern char D_004A5D08[];
 extern char D_004A5D30[];
-extern char D_004F7580[];
-extern char D_004F75A0[];
+extern char objectiveColor[];
+extern char succeededObjectiveColor[];
 extern FontMgr* GetMachine(void);
 extern int cFont_GetCharH(int font);
 extern void* GetTextSystem(void);
@@ -1513,7 +1513,7 @@ void cObjectiveMan_DisplayObjectiveScreen(ObjMgr* self, char* color)
     int step;
     int font;
 
-    font = GetFont(D_0048AB20);
+    font = GetFont(objectivesFont);
     step = cFont_GetCharH(font) + 2;
     cObjectiveMan_DisplayCurrentObjectives(self, &x, &y, &count, color);
     y -= step;
@@ -1552,7 +1552,7 @@ typedef struct ObjMgr_002262F0 {
     int n;
 } ObjMgr_002262F0;
 extern char D_004A5D10[];
-extern char D_004F75B0[];
+extern char failedObjectiveColor[];
 
 /* Draws the list of failed objectives. */
 void cObjectiveMan_DisplayFailedObjectives(ObjMgr_002262F0* self, int* x, int* y, int* count, char* color)
@@ -1564,11 +1564,11 @@ void cObjectiveMan_DisplayFailedObjectives(ObjMgr_002262F0* self, int* x, int* y
     int i;
     char* c;
 
-    titleFont = GetFont(D_004F7560);
-    font = GetFont(D_0048AB20);
+    titleFont = GetFont(objectivesHeaderFont);
+    font = GetFont(objectivesFont);
     step = cFont_GetCharH(font) + 2;
     none = D_004A5D08;
-    c = color ? color : D_004F7580;
+    c = color ? color : objectiveColor;
     cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), D_004A5D10, titleFont, c, *x, *y);
     *y -= step;
     *count = 0;
@@ -1576,7 +1576,7 @@ void cObjectiveMan_DisplayFailedObjectives(ObjMgr_002262F0* self, int* x, int* y
         ObjEnt_002262F0* e = self->ents[i];
         if (e->active && e->state == 2) {
             char* name = e->name;
-            c = color ? color : D_004F75B0;
+            c = color ? color : failedObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
@@ -1586,14 +1586,14 @@ void cObjectiveMan_DisplayFailedObjectives(ObjMgr_002262F0* self, int* x, int* y
         ObjEnt_002262F0* e = ((ObjMgrHdr_002262F0*)((char*)self + self->cur * 128))->lists[i];
         if (e->active && e->state == 2) {
             char* name = e->name;
-            c = color ? color : D_004F75B0;
+            c = color ? color : failedObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
         }
     }
     if (*count == 0) {
-        color = color ? color : D_004F75B0;
+        color = color ? color : failedObjectiveColor;
         cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), none, font, color, *x + 15, *y);
         *y -= step;
     }
@@ -1615,11 +1615,11 @@ void cObjectiveMan_DisplaySucceededObjectives(ObjMgr* self, int* x, int* y, int*
     int i;
     char* c;
 
-    titleFont = GetFont(D_004F7560);
-    font = GetFont(D_0048AB20);
+    titleFont = GetFont(objectivesHeaderFont);
+    font = GetFont(objectivesFont);
     step = cFont_GetCharH(font) + 2;
     none = D_004A5D08;
-    c = color ? color : D_004F7580;
+    c = color ? color : objectiveColor;
     cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), D_004A5D30, titleFont, c, *x, *y);
     *y -= step;
     *count = 0;
@@ -1627,7 +1627,7 @@ void cObjectiveMan_DisplaySucceededObjectives(ObjMgr* self, int* x, int* y, int*
         ObjEnt* e = self->ents[i];
         if (e->active && e->state == 1 && e->kind != 5) {
             char* name = e->name;
-            c = color ? color : D_004F75A0;
+            c = color ? color : succeededObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
@@ -1637,14 +1637,14 @@ void cObjectiveMan_DisplaySucceededObjectives(ObjMgr* self, int* x, int* y, int*
         ObjEnt* e = ((ObjMgrHdr*)((char*)self + self->cur * 128))->lists[i];
         if (e->active && e->state == 1 && e->kind != 5) {
             char* name = e->name;
-            c = color ? color : D_004F75A0;
+            c = color ? color : succeededObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
         }
     }
     if (*count == 0) {
-        color = color ? color : D_004F75A0;
+        color = color ? color : succeededObjectiveColor;
         cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), none, font, color, *x + 15, *y);
         *y -= step;
     }
@@ -1661,7 +1661,7 @@ static inline void merge_flush_func_002265F0(void) {}
 
 extern "C" {
 extern char D_004A5D50[];
-extern char D_004F7590[];
+extern char currentObjectiveColor[];
 }
 
 /* Returns whether the objective has succeeded or failed. */
@@ -1691,20 +1691,20 @@ extern "C" void cObjectiveMan_DisplayParameters(ObjMgr* self, int* x, int* y, in
     int i;
     char* c;
 
-    titleFont = GetFont(D_004F7560);
-    font = GetFont(D_0048AB20);
+    titleFont = GetFont(objectivesHeaderFont);
+    font = GetFont(objectivesFont);
     step = cFont_GetCharH(font) + 2;
     none = D_004A5D08;
     if (CountKind5(self) == 0)
         return;
-    c = color ? color : D_004F7580;
+    c = color ? color : objectiveColor;
     cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), D_004A5D50, titleFont, c, *x, *y);
     *y -= step;
     for (i = 0; i < self->n; i++) {
         ObjEnt* e = self->ents[i];
         if (e->active && !Finished(e) && e->kind == 5) {
             char* name = e->name;
-            c = color ? color : D_004F7590;
+            c = color ? color : currentObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
@@ -1714,14 +1714,14 @@ extern "C" void cObjectiveMan_DisplayParameters(ObjMgr* self, int* x, int* y, in
         ObjEnt* e = ((ObjMgrHdr*)((char*)self + self->cur * 128))->lists[i];
         if (e->active && !Finished(e) && e->kind == 5) {
             char* name = e->name;
-            c = color ? color : D_004F7590;
+            c = color ? color : currentObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
         }
     }
     if (*count == 0) {
-        color = color ? color : D_004F7590;
+        color = color ? color : currentObjectiveColor;
         cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), none, font, color, *x + 15, *y);
         *y -= step;
     }
@@ -1750,18 +1750,18 @@ extern "C" void cObjectiveMan_DisplayCurrentObjectives(ObjMgr* self, int* x, int
     int i;
     char* c;
 
-    titleFont = GetFont(D_004F7560);
-    font = GetFont(D_0048AB20);
+    titleFont = GetFont(objectivesHeaderFont);
+    font = GetFont(objectivesFont);
     step = cFont_GetCharH(font) + 2;
     none = D_004A5D08;
-    c = color ? color : D_004F7580;
+    c = color ? color : objectiveColor;
     cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), D_004A5D70, titleFont, c, *x, *y);
     *y -= step;
     for (i = 0; i < self->n; i++) {
         ObjEnt* e = self->ents[i];
         if (e->active && !Finished(e) && e->kind != 5) {
             char* name = e->name;
-            c = color ? color : D_004F7590;
+            c = color ? color : currentObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
@@ -1771,14 +1771,14 @@ extern "C" void cObjectiveMan_DisplayCurrentObjectives(ObjMgr* self, int* x, int
         ObjEnt* e = ((ObjMgrHdr*)((char*)self + self->cur * 128))->lists[i];
         if (e->active && !Finished(e) && e->kind != 5) {
             char* name = e->name;
-            c = color ? color : D_004F7590;
+            c = color ? color : currentObjectiveColor;
             cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), name, font, c, *x + 15, *y);
             *y -= step;
             (*count)++;
         }
     }
     if (*count == 0) {
-        color = color ? color : D_004F7590;
+        color = color ? color : currentObjectiveColor;
         cTextSystem_Print_charP_cFontR_tRGBAR_int_etc(GetTextSystem(), none, font, color, *x + 15, *y);
         *y -= step;
     }
@@ -1947,9 +1947,9 @@ typedef struct C1Msg_2273 {
     char pad34[0x1C];
 } C1Msg_2273;
 #if 0 /* merge_units */
-extern char D_0051F0B0[];
+extern char nMSGGAME_cNetObjectiveMsg_m_Name[];
 #endif /* merge_units */
-#define D_0051F0B0 ((char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name ((char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(C1Msg_2273* m, void* type);
@@ -1971,16 +1971,16 @@ void cObjective_Deactivate();
 void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet)
 {
     int i;
-    if (g_IsMultiplayer && !quiet) {
+    if (cDME_m_bIsMultiplayer && !quiet) {
         C1Msg_2273 msg;
-        cMessage_ctor_cMessageNameR(&msg, D_0051F0B0);
-        msg.vtbl = D_004DE4F0;
+        cMessage_ctor_cMessageNameR(&msg, nMSGGAME_cNetObjectiveMsg_m_Name);
+        msg.vtbl = nMSGGAME_cNetObjectiveMsg_vtable;
         msg.id = -1;
         msg.type = 4;
         msg.size = 0x40;
         msg.len = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, m, 0);
-        msg.vtbl = D_004DE4F0;
+        msg.vtbl = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     if (stage != m->cur) {
@@ -1989,7 +1989,7 @@ void cObjectiveMan_StartStage(C1Man_2273* m, int stage, int quiet)
         m->cur = stage;
     }
 }
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
@@ -2190,7 +2190,7 @@ typedef struct ColorF { float r, g, b, a; } ColorF;
 void ObjectiveColor_SetRgba(ColorF* out, int r, int g, int b, float a);
 /*
  * Script global: sets the failed objective text colour (16-byte colour record
- * at D_004F75B0) through the shared colour setter ObjectiveColor_SetRgba.
+ * at failedObjectiveColor) through the shared colour setter ObjectiveColor_SetRgba.
  */
 
 
@@ -2202,7 +2202,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 
 /* Script command: sets the failed objective colour. */
 void Global_SetObjectiveFailColor(int r, int g, int b, float a) {
-    ObjectiveColor_SetRgba((int)D_004F75B0, r, g, b, a);
+    ObjectiveColor_SetRgba((int)failedObjectiveColor, r, g, b, a);
 }
 #undef ObjectiveColor_SetRgba /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
@@ -2242,7 +2242,7 @@ static inline void merge_flush_func_002278F0(void) {}
 #pragma push /* merge_units */
 /*
  * Script global: sets the completed objective text colour (16-byte colour record
- * at D_004F75A0) through the shared colour setter ObjectiveColor_SetRgba.
+ * at succeededObjectiveColor) through the shared colour setter ObjectiveColor_SetRgba.
  */
 
 
@@ -2254,7 +2254,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 
 /* Script command: sets the succeeded objective colour. */
 void Global_SetObjectiveSuccColor(int r, int g, int b, float a) {
-    ObjectiveColor_SetRgba((int)D_004F75A0, r, g, b, a);
+    ObjectiveColor_SetRgba((int)succeededObjectiveColor, r, g, b, a);
 }
 #undef ObjectiveColor_SetRgba /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
@@ -2303,7 +2303,7 @@ static inline void merge_flush_func_00227960(void) {}
 #pragma push /* merge_units */
 /*
  * Script global: sets the current objective text colour (16-byte colour record
- * at D_004F7590) through the shared colour setter ObjectiveColor_SetRgba.
+ * at currentObjectiveColor) through the shared colour setter ObjectiveColor_SetRgba.
  */
 
 
@@ -2315,7 +2315,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 
 /* Script command: sets the current objective colour. */
 void Global_SetObjectiveCurrColor(int r, int g, int b, float a) {
-    ObjectiveColor_SetRgba((int)D_004F7590, r, g, b, a);
+    ObjectiveColor_SetRgba((int)currentObjectiveColor, r, g, b, a);
 }
 #undef ObjectiveColor_SetRgba /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
@@ -2358,7 +2358,7 @@ static inline void merge_flush_func_002279D0(void) {}
 #pragma push /* merge_units */
 /*
  * Script global: sets the default objective text colour (16-byte colour record
- * at D_004F7580) through the shared colour setter ObjectiveColor_SetRgba.
+ * at objectiveColor) through the shared colour setter ObjectiveColor_SetRgba.
  */
 
 
@@ -2370,7 +2370,7 @@ extern float ObjectiveColor_SetRgba(int, int, int, int, float);
 
 /* Script command: sets the objective colour. */
 void Global_SetObjectiveColor(int r, int g, int b, float a) {
-    ObjectiveColor_SetRgba((int)D_004F7580, r, g, b, a);
+    ObjectiveColor_SetRgba((int)objectiveColor, r, g, b, a);
 }
 #undef ObjectiveColor_SetRgba /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
@@ -2396,15 +2396,15 @@ static inline void merge_flush_func_00227A40(void) {}
 /* merge_units: begin func_00227A90 */
 #pragma push /* merge_units */
 typedef struct Msg_227A90 { void* vt; char pad04[0x1C]; signed char kind; char pad21[3]; int w24; signed char b28; char pad29[3]; int key0; int key1; char pad34[4]; } Msg_227A90;
-extern int D_005721A8;
-extern int D_00494178;
+extern int cDME_m_nConnectionIndex;
+extern int cDME_m_nClientIndex;
 #if 0 /* merge_units */
 extern void* g_Hud;
 #endif /* merge_units */
 #define g_Hud (*(void **)&g_Hud) /* merge_units */
 
-extern char D_0051F098[];
-extern char D_004DE280[];
+extern char cNetLabelMsg_m_Name[];
+extern char cNetLabelMsg_vtable[];
 extern void* nGlobalization_GetString_charP(char* key);
 extern void cHud_Message(void* hud, void* text);
 #if 0 /* merge_units */
@@ -2429,7 +2429,7 @@ extern void NetGetMyClientIndex(int*, int);
 #endif /* merge_units */
 #define NetGetMyClientIndex(a0, a1) ((void)NetGetMyClientIndex((a0), (a1))) /* merge_units */
 
-#define LOCALID_(X) { int ld_a = D_005721A8; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, ld_a); X = D_00494178; } else X = 0; }
+#define LOCALID_(X) { int ld_a = cDME_m_nConnectionIndex; if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, ld_a); X = cDME_m_nClientIndex; } else X = 0; }
 /* Returns the localized string index for a key, or -1. */
 static inline int KeyOf_227A90(char* s) { return s ? nGlobalization_GetStringIndex(s) : -1; }
 /* Returns this machine's network id. */
@@ -2442,7 +2442,7 @@ static inline int IsMine2_227A90(Obj_227A90* o) { int owner = o->owner; int me =
 void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int quiet)
 {
     void* text = nGlobalization_GetString_charP(key);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (obj) {
             int owner = obj->owner;
             int me;
@@ -2456,10 +2456,10 @@ void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int qu
         if (!quiet) {
             Msg_227A90 m;
             Msg_227A90* p = &m;
-            cMessage_ctor_cMessageNameR(p, D_0051F098);
+            cMessage_ctor_cMessageNameR(p, cNetLabelMsg_m_Name);
             m.b28 = 0;
             m.w24 = 0;
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             p->key0 = KeyOf_227A90(key);
             p->key1 = KeyOf_227A90(0);
             if (!obj) {
@@ -2468,7 +2468,7 @@ void cObjectiveMan_SetDisplayLabel(void* mgr, char* key, Obj_227A90* obj, int qu
             } else {
                 cNetObj_SendMessage_int_cMessageR_int_int(0, &m, 0, cNetObj_GetOwner(obj->owner));
             }
-            m.vt = D_004DE280;
+            m.vt = cNetLabelMsg_vtable;
             cMessage_dtor(&m, 0);
         }
     } else {
@@ -2577,7 +2577,7 @@ extern void cSystem_NetEnable();
 extern void cSystem_NetDisable();
 extern void cSystem_IsDeliverable();
 extern void cSystem_IsNetworked();
-extern char D_004DB790[];
+extern char cObjectiveMan_vtable[];
 #if 0 /* merge_units */
 extern void cObjectiveMan_DestroyObjectives(ObjMan00227E60* self);
 #endif /* merge_units */
@@ -2593,7 +2593,7 @@ extern void operator_delete(void* p);
 ObjMan00227E60* cObjectiveMan_dtor(ObjMan00227E60* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DB790);
+        self->vtable = ((char*)cObjectiveMan_vtable);
         cObjectiveMan_DestroyObjectives(self);
         cSystem_dtor(self, 0);
         if (deleteFlag > 0)
@@ -2601,7 +2601,7 @@ ObjMan00227E60* cObjectiveMan_dtor(ObjMan00227E60* self, short deleteFlag)
     }
     return self;
 }
-extern char D_004DB790[];
+extern char cObjectiveMan_vtable[];
 #undef cObjectiveMan_getSOBJClassId /* merge_units */
 #undef cObjectiveMan_DestroyObjectives /* merge_units */
 #undef operator_delete /* merge_units */
@@ -2618,9 +2618,9 @@ typedef struct ObjMan_7ED0 {
     int fA4; int fA8; unsigned char bAC; char padAD[0x1130 - 0xAD]; int arr[0x20]; int f11B0;
 } ObjMan_7ED0;
 #if 0 /* merge_units */
-extern char D_004DB790[];
+extern char cObjectiveMan_vtable[];
 #endif /* merge_units */
-#define D_004DB790 ((char*)&D_004DB790) /* merge_units */
+#define cObjectiveMan_vtable ((char*)&cObjectiveMan_vtable) /* merge_units */
 
 void cSystem_ctor(ObjMan_7ED0* o, void* type);
 void nGobjManager_GetNextId(int* out, int kind);
@@ -2629,15 +2629,15 @@ int cNetObj_AddSystem(int id, int owner, ObjMan_7ED0* o);
 ObjMan_7ED0* cObjectiveMan_ctor(ObjMan_7ED0* o)
 {
     int i;
-    cSystem_ctor(o, D_004F7578);
-    o->vt = D_004DB790;
+    cSystem_ctor(o, cObjectiveMan_name);
+    o->vt = cObjectiveMan_vtable;
     o->fA4 = 0;
     o->fA8 = 1;
     o->f11B0 = 0;
     for (i = 0; i < 0x20; i++) o->arr[i] = 0;
     o->b24 = 0;
     o->bAC = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int id[1];
         nGobjManager_GetNextId(id, 0xF6);
         o->idC = id[0];
@@ -2646,11 +2646,11 @@ ObjMan_7ED0* cObjectiveMan_ctor(ObjMan_7ED0* o)
             int t = o->id10;
             cNetObj_AddSystem(t, NetObjId(), o);
         }
-        if (!(g_IsMultiplayer ? D_005721C0 : 1)) o->b14 = 0;
+        if (!(cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1)) o->b14 = 0;
     }
     return o;
 }
-#undef D_004DB790 /* merge_units */
+#undef cObjectiveMan_vtable /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00227ED0(void) {}
 #pragma pop /* merge_units */
@@ -2681,9 +2681,9 @@ void* cMessage_dtor(void*, short);
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ObjLabelMsg *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_0051F0B0;
+extern char nMSGGAME_cNetObjectiveMsg_m_Name;
 #endif /* merge_units */
-#define D_0051F0B0 (*(char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name (*(char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 }
 
@@ -2732,23 +2732,23 @@ extern "C" void cObjective_ClearMapObject(Obj228* self, int quiet)
     }
     self->ref.obj = 0;
     self->ref.serial = IdOf(0);
-    if (!quiet && g_IsMultiplayer) {
+    if (!quiet && cDME_m_bIsMultiplayer) {
         Ev228 ev;
-        cMessage_ctor_cMessageNameR(&ev, &D_0051F0B0);
-        ev.vt = D_004DE4F0;
+        cMessage_ctor_cMessageNameR(&ev, &nMSGGAME_cNetObjectiveMsg_m_Name);
+        ev.vt = nMSGGAME_cNetObjectiveMsg_vtable;
         ev.f30 = -1;
         ev.f2C = 7;
         ev.f1C = 0x40;
         ev.f20 = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, self, 0);
-        ev.vt = D_004DE4F0;
+        ev.vt = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef g_Hud /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00228050(void) {}
@@ -2779,9 +2779,9 @@ void* cMessage_dtor(void*, short);
 #define cMessage_dtor(a0, a1) (cMessage_dtor((ObjLabelMsg *)(a0), (a1))) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_0051F0B0;
+extern char nMSGGAME_cNetObjectiveMsg_m_Name;
 #endif /* merge_units */
-#define D_0051F0B0 (*(char*)&D_0051F0B0) /* merge_units */
+#define nMSGGAME_cNetObjectiveMsg_m_Name (*(char*)&nMSGGAME_cNetObjectiveMsg_m_Name) /* merge_units */
 
 }
 
@@ -2828,27 +2828,27 @@ extern "C" void cObjective_SetMapObject(Obj228* self, Tracked* obj, char* name, 
         Mgr228_00228190* g = g_Hud;
         g->map.Add(&Get2_00228190(&self->ref)->serial, self, name);
     }
-    if (!quiet && g_IsMultiplayer && Get1(&self->ref)) {
+    if (!quiet && cDME_m_bIsMultiplayer && Get1(&self->ref)) {
         int id = cSafePtr_cGOBJ_GetPtr_void(&self->ref)->serial;
         Ev228_00228190 ev;
         Ev228_00228190* e = &ev;
-        cMessage_ctor_cMessageNameR(e, &D_0051F0B0);
+        cMessage_ctor_cMessageNameR(e, &nMSGGAME_cNetObjectiveMsg_m_Name);
         ev.f34 = id;
-        ev.vt = D_004DE4F0;
+        ev.vt = nMSGGAME_cNetObjectiveMsg_vtable;
         ev.f2C = 6;
         if (name)
             strncpy(e->name, name, 0x10);
         e->f1C = 0x40;
         ev.f20 = 4;
         QueueMessage_cMessageR_cSystemP_int(&ev, self, 0);
-        ev.vt = D_004DE4F0;
+        ev.vt = nMSGGAME_cNetObjectiveMsg_vtable;
         cMessage_dtor(&ev, 0);
     }
 }
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
-#undef D_0051F0B0 /* merge_units */
+#undef nMSGGAME_cNetObjectiveMsg_m_Name /* merge_units */
 #undef g_Hud /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00228190(void) {}
@@ -2929,7 +2929,7 @@ extern char D_004A5D88;
 #endif /* merge_units */
 #define D_004A5D88 (*(char*)&D_004A5D88) /* merge_units */
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 }
 /* Returns a newly allocated copy of a string. */
 extern "C" int cObjective_CopyStr(ObjLabelObjective* d0, void* arg1) {
@@ -3183,7 +3183,7 @@ extern int cObjective_SetPluralLabel(void*, char*, int);
 unsigned char cObjective_HandleMessage(void* o, Ev228E10* e) {
     unsigned char r = 0;
     int* t = cMessage_Name(e);
-    if (*t == *(int*)D_0051F0B0) {
+    if (*t == *(int*)nMSGGAME_cNetObjectiveMsg_m_Name) {
         switch (e->kind) {
         case 0: cObjective_Fail(o); r = 1; break;
         case 1: cObjective_Succeed(o); r = 1; break;
@@ -3258,11 +3258,11 @@ typedef struct ObjActMsg_e8 {
     int target;     /* 0x24 */
     unsigned char b28;
 } ObjActMsg_e8;
-extern unsigned char D_005721D0;
-extern char D_00572188[];
+extern unsigned char cDME_m_bNetSync;
+extern char cActivateMsg_mName[];
 extern void cActivateMsg_Clone();
 extern void cActivateMsg_Pack();
-extern char D_004E0E60[];
+extern char cActivateMsg_vtable[];
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(ObjActMsg_e8* msg, void* name);
 #endif /* merge_units */
@@ -3278,15 +3278,15 @@ extern void* cMessage_dtor(void* msg, short flags);
 void cObjective_Activate(ObjAct_e8* self)
 {
     self->active = 1;
-    if (g_IsMultiplayer && D_005721D0) {
+    if (cDME_m_bIsMultiplayer && cDME_m_bNetSync) {
         ObjActMsg_e8 msg;
-        cMessage_ctor_cMessageNameR(&msg, D_00572188);
-        msg.vtable = ((char*)D_004E0E60);
+        cMessage_ctor_cMessageNameR(&msg, cActivateMsg_mName);
+        msg.vtable = ((char*)cActivateMsg_vtable);
         msg.b28 = 0;
         msg.target = -1;
         msg.flags = 0x40;
         cActivateMsg_SendActivated(&msg, self->id);
-        msg.vtable = ((char*)D_004E0E60);
+        msg.vtable = ((char*)cActivateMsg_vtable);
         cMessage_dtor(&msg, 0);
     }
 }
@@ -3305,7 +3305,7 @@ static inline void merge_flush_func_00229000(void) {}
 extern "C" VtableObject* cActivateMsg_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004E0E60;
+        self->vtable = cActivateMsg_vtable;
         cMessage_dtor((ObjLabelMsg*)self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
@@ -3319,8 +3319,8 @@ extern "C" VtableObject* cActivateMsg_dtor(VtableObject* self, short deleteFlag)
 #pragma push /* merge_units */
 typedef struct Visitor { void* vtable; char data[0x2C]; } Visitor;
 typedef struct Objective_00229100 { char pad[0x10]; void* target; char pad2[0x11]; unsigned char active; } Objective_00229100;
-extern char D_00572198[];
-extern char D_004E0E80[];
+extern char cDeactivateMsg_mName[];
+extern char cDeactivateMsg_vtable[];
 #if 0 /* merge_units */
 extern int cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 #endif /* merge_units */
@@ -3337,12 +3337,12 @@ extern void* cMessage_dtor(void* v, short flags);
 void cObjective_Deactivate(Objective_00229100* self)
 {
     self->active = 0;
-    if (g_IsMultiplayer && D_005721D0) {
+    if (cDME_m_bIsMultiplayer && cDME_m_bNetSync) {
         Visitor v;
-        cMessage_ctor_cMessageNameR(&v, D_00572198);
-        v.vtable = D_004E0E80;
+        cMessage_ctor_cMessageNameR(&v, cDeactivateMsg_mName);
+        v.vtable = cDeactivateMsg_vtable;
         cDeactivateMsg_SendDeactivated(&v, self->target, -1);
-        v.vtable = D_004E0E80;
+        v.vtable = cDeactivateMsg_vtable;
         cMessage_dtor(&v, 0);
     }
 }
@@ -3425,7 +3425,7 @@ static inline void merge_flush_func_00229180(void) {}
 extern "C" {}
 
 extern "C" {
-extern char D_004F7570[];
+extern char cObjective_name[];
 #if 0 /* merge_units */
 extern char D_004DB7D0[];
 #endif /* merge_units */
@@ -3456,11 +3456,11 @@ int cNetObj_AddSystem(int a, int b, void* c);
 static inline int ObjId_229900(int& tmp)
 {
     int id;
-    int ok = g_IsMultiplayer ? D_005721C0 : 1;
+    int ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         id = NetLocalId();
     } else {
-        NetGetPeerToPeerHostClientIndex(D_005721A8, &tmp);
+        NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &tmp);
         id = tmp;
     }
     return id;
@@ -3485,7 +3485,7 @@ extern "C" Obj_229900* cObjective_ctor(Obj_229900* self, int arg)
     int id;
     int tmp;
     int t;
-    cSystem_ctor(self, D_004F7570);
+    cSystem_ctor(self, cObjective_name);
     self->vtable = D_004DB7D0;
     self->x38 = -2;
     self->x34 = 0;
@@ -3519,13 +3519,13 @@ extern "C" Obj_229900* cObjective_ctor(Obj_229900* self, int arg)
     self->x80 = 0;
     self->x84 = 0;
     self->x88 = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         nGobjManager_GetNextId(&id, 0xF6);
         self->id = id;
         self->netid = self->id;
         int nid = self->netid;
         cNetObj_AddSystem(nid, ObjId_229900(tmp), self);
-        if (!(g_IsMultiplayer ? D_005721C0 : 1))
+        if (!(cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1))
             self->active = 0;
     }
     return self;
@@ -3548,14 +3548,14 @@ static inline void merge_flush_func_00229900(void) {}
 
 
 #if 0 /* merge_units */
-extern char D_0048AB20[]; /* objectives body font id */
+extern char objectivesFont[]; /* objectives body font id */
 #endif /* merge_units */
-#define D_0048AB20 ((char*)&D_0048AB20) /* merge_units */
+#define objectivesFont ((char*)&objectivesFont) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_004F7560[]; /* objectives header font id */
+extern char objectivesHeaderFont[]; /* objectives header font id */
 #endif /* merge_units */
-#define D_004F7560 ((char*)&D_004F7560) /* merge_units */
+#define objectivesHeaderFont ((char*)&objectivesHeaderFont) /* merge_units */
 
 extern void Objectives_SetHeaderFont(int);
 extern void Objectives_SetFont(int);
@@ -3568,7 +3568,7 @@ int Script_SetObjectivesHeaderFont(ScriptArg* args) {
 
 /* Sets the objectives header font. */
 void Objectives_SetHeaderFont(int font) {
-    *(char*)D_004F7560 = font;
+    *(char*)objectivesHeaderFont = font;
 }
 
 /* Script command: sets the objectives font. */
@@ -3579,15 +3579,15 @@ int Script_SetObjectivesFont(ScriptArg* args) {
 
 /* Sets the objectives body font. */
 void Objectives_SetFont(int font) {
-    *(char*)D_0048AB20 = font;
+    *(char*)objectivesFont = font;
 }
 
 /* Returns that objectives are networked. */
 int cObjective_IsNetworked(void) {
     return 1;
 }
-#undef D_0048AB20 /* merge_units */
-#undef D_004F7560 /* merge_units */
+#undef objectivesFont /* merge_units */
+#undef objectivesHeaderFont /* merge_units */
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_00229AD0(void) {}
 #pragma pop /* merge_units */

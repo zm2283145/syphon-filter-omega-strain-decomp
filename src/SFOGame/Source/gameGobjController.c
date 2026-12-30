@@ -64,7 +64,7 @@ int cTimerExpiredMsg_v05(void); /* merge_units */
 
 extern "C" void cNetMsg_Pack();
 extern void * const D_004DBA00[];
-extern char D_004DCF10[];
+extern char cNetMsg_vtable[];
 void* cMessage_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* cTimerExpiredMsg_dtor(Vtable2Object* self, short deleteFlag)
@@ -72,7 +72,7 @@ extern "C" Vtable2Object* cTimerExpiredMsg_dtor(Vtable2Object* self, short delet
     if (self) {
         self->vtable = ((char*)D_004DBA00);
         if (self) {
-            self->vtable = D_004DCF10;
+            self->vtable = cNetMsg_vtable;
             cMessage_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -132,7 +132,7 @@ extern int D_004F7A20;      /* script type key */
 extern int D_004F7A28;      /* cTimerExpiredMsg script type id */
 extern int D_004F7A38;      /* script type key */
 extern int D_004F7A40;      /* cGameGobjController script type id */
-extern char D_00555070[];   /* global script filter */
+extern char gScriptInterpreter[];   /* global script filter */
 extern int cGOBJ_SOBJ_toInt(int gobj);
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 extern int* cMessage_SOBJ_getClassId(void);
@@ -162,7 +162,7 @@ int cGameGobjController_v0B(void) {
 }
 
 int cGameGobjController_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 /* IsPersonal(msg) */
@@ -200,7 +200,7 @@ typedef struct Msg {
     char pad2[8];
 } Msg;
 
-extern char* D_005061D0; /* read cursor */
+extern char* cNetMsg_sBuffPtr; /* read cursor */
 extern char D_004F7A08[];
 extern void cMessage_ctor_cMessageNameR(Msg* msg, void* name);
 extern void QueueMessage_cMessageR_cSystemP_int(Msg* msg, void* target, int flags);
@@ -211,15 +211,15 @@ extern void* cMessage_dtor(void* msg, short flags);
 
 
 
-/* Sends target a message carrying the next byte read from the D_005061D0 cursor. */
+/* Sends target a message carrying the next byte read from the cNetMsg_sBuffPtr cursor. */
 void cTimerExpiredMsg_NetReceive(void* target) {
     Msg msg;
     cMessage_ctor_cMessageNameR(&msg, D_004F7A08);
     msg.vtable = ((char*)D_004DBA00);
-    msg.value = *D_005061D0++;
+    msg.value = *cNetMsg_sBuffPtr++;
     msg.flag = 1;
     QueueMessage_cMessageR_cSystemP_int(&msg, target, 0);
-    msg.vtable = D_004DCF10;
+    msg.vtable = cNetMsg_vtable;
     cMessage_dtor(&msg, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -246,8 +246,8 @@ static inline void merge_flush_func_0022F210(void) {} /* merge_units */
 void cTimerExpiredMsg_v04(int msg) {
     /* reusing the parameter for the value keeps the original full-word load */
     msg = ((cTimerExpiredMsg*)msg)->timerId;
-    *D_005061D0 = msg;
-    D_005061D0 = D_005061D0 + 1;
+    *cNetMsg_sBuffPtr = msg;
+    cNetMsg_sBuffPtr = cNetMsg_sBuffPtr + 1;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0022F2A0(void) {} /* merge_units */
@@ -263,7 +263,7 @@ typedef struct Npc0022F2D0 { char pad[0x30]; void* net; char pad34[4]; float ski
 void cGameGobjController_SetSkill_float_2(Npc0022F2D0* self, float skill)
 {
     self->skill = skill;
-    if (g_IsMultiplayer && NpcAuth_IsLocal())
+    if (cDME_m_bIsMultiplayer && NpcAuth_IsLocal())
         cNetNPCMsgs_SendMessage(self->net, 0x37, 4, *(volatile int*)&skill, 0, 0, 0);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -281,16 +281,16 @@ struct IsEnCtrl {
     virtual int GetTeam();
 };
 #if 0 /* merge_units */
-extern "C" IsEnRel (*D_004EE620)[16];
+extern "C" IsEnRel (*cTeam_team)[16];
 #endif /* merge_units */
-extern char D_004EE620 []; /* merge_units */
-#define D_004EE620 (*(IsEnRel (**)[16])&D_004EE620) /* merge_units */
+extern char cTeam_team []; /* merge_units */
+#define cTeam_team (*(IsEnRel (**)[16])&cTeam_team) /* merge_units */
 
 extern "C" int cGOBJ_Team(void* other);
 static inline int IsEn_IsEnemy(int a, int b)
 {
-    if (D_004EE620 && a > -1 && a < 16 && b > -1 && b < 16)
-        return D_004EE620[a][b].enemy;
+    if (cTeam_team && a > -1 && a < 16 && b > -1 && b < 16)
+        return cTeam_team[a][b].enemy;
     return 0;
 }
 extern "C" unsigned char cGameGobjController_Enemy_cGOBJP(IsEnCtrl* c, void* other)
@@ -303,7 +303,7 @@ extern "C" unsigned char cGameGobjController_Enemy_cGOBJP(IsEnCtrl* c, void* oth
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_0022F340(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022F340 */
@@ -334,14 +334,14 @@ struct Pt1EtCtrl {
     virtual int GetTeam();
 };
 #if 0 /* merge_units */
-extern "C" Pt1EtRel (*D_004EE620)[16];
+extern "C" Pt1EtRel (*cTeam_team)[16];
 #endif /* merge_units */
-#define D_004EE620 (*(Pt1EtRel (**)[16])&D_004EE620) /* merge_units */
+#define cTeam_team (*(Pt1EtRel (**)[16])&cTeam_team) /* merge_units */
 
 static inline int Pt1Et_IsEnemy(int a, int b)
 {
-    if (D_004EE620 && a > -1 && a < 16 && b > -1 && b < 16)
-        return D_004EE620[a][b].enemy;
+    if (cTeam_team && a > -1 && a < 16 && b > -1 && b < 16)
+        return cTeam_team[a][b].enemy;
     return 0;
 }
 extern "C" unsigned char cGameGobjController_Enemy_int(Pt1EtCtrl* c, int other)
@@ -352,7 +352,7 @@ extern "C" unsigned char cGameGobjController_Enemy_int(Pt1EtCtrl* c, int other)
     return r;
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_0022F440(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0022F440 */
@@ -363,7 +363,7 @@ static inline void merge_flush_func_0022F440(void) {} /* merge_units */
 typedef struct Pt1SmComp { char pad[0x310]; int motion[4]; } Pt1SmComp;
 typedef struct Pt1SmActor { char pad0[0x4C]; int kind; char pad50[0x3310 - 0x50]; Pt1SmComp* comp; } Pt1SmActor;
 typedef struct Pt1SmCtrl { char pad0[0x30]; Pt1SmActor* actor; } Pt1SmCtrl;
-extern int g_HumanActorClassKey;
+extern int cHuman_mSubclassId;
 extern signed char D_004E1D88;
 extern int D_004E1D90;
 extern int D_004E1D94;
@@ -382,7 +382,7 @@ static inline int* Pt1Sm_Default(void)
 }int* cGameGobjController_GetVelocity(Pt1SmCtrl* c)
 {
     Pt1SmActor* a = c->actor;
-    a = (a && a->kind == g_HumanActorClassKey) ? a : 0;
+    a = (a && a->kind == cHuman_mSubclassId) ? a : 0;
     if (a)
         return a->comp ? a->comp->motion : Pt1Sm_Default();
     return 0;
@@ -491,7 +491,7 @@ extern float D_0048ACC8;
 extern int g_WeaponDatabase;
 extern int g_TimerAccum;
 extern long g_TickCounter64;
-extern char g_TargetVisMgr[];
+extern char gTargetManager[];
 bool cTargetManager_IsLosBlocked(void* m, Obj* a, Obj* b, int c, int d);
 Weap* cWeaponDB_GetEntry(int db, int id);
 float cHuman_GetRecoilAimAdjust(Obj* a);
@@ -539,7 +539,7 @@ static inline int Div64(int sh, long q, long v) {
     }
     return res;
 }
-static inline bool NotVis(Obj* c, Obj* t) { return !cTargetManager_IsLosBlocked(g_TargetVisMgr, c->x30, t, 0, 0); }
+static inline bool NotVis(Obj* c, Obj* t) { return !cTargetManager_IsLosBlocked(gTargetManager, c->x30, t, 0, 0); }
 static inline bool IsNpc(Obj* c) { return !c->IsPlayer(); }
 static inline bool HValid(Obj* c) { return !c->x28 || (c->x28->id == c->x2C) != 0; }
 static inline Obj* HGet(Obj* c) { return HValid(c) ? c->x28 : 0; }
@@ -574,7 +574,7 @@ extern "C" void cGameGobjController_UpdateToHitProbability(Obj* c, Obj* t, int w
         Obj* me = c->x30;
         int noScale = 0;
         bool ok, ok2;
-        int* pp = &g_HumanActorClassKey;
+        int* pp = &cHuman_mSubclassId;
         int key = *pp;
         if (me->x4C == key) {
             if (!(me->x33A8 <= 0.0f)) vis = 0;
@@ -740,7 +740,7 @@ struct CaComp { char p[0x18]; CaNode* node; char p1c[0x14]; CaBase* owner; };
 extern "C" void cGameGobjController_SetGobj(CaComp* c, CaBase* o)
 {
     c->owner = o;
-    if (o && o->type == g_HumanActorClassKey) {
+    if (o && o->type == cHuman_mSubclassId) {
         CaOwner* p = (CaOwner*)o;
         if (p->link) {
             if (p->link) {
@@ -844,20 +844,20 @@ extern "C" void cGobjController_Team();
 
 extern "C" void cGobjController_WantsToBeActive();
 extern "C" void cGobjController_ScriptGetObjectId();
-extern void * const D_004DBA20[];
+extern void * const cGameGobjController_vtable[];
 void* cGobjController_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* cGameGobjController_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)((char*)D_004DBA20));
+        self->vtable = ((char*)((char*)cGameGobjController_vtable));
         cGobjController_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DBA20[40] = { (void*)0x0, (void*)0x0, (void*)cGameGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)0x0, (void*)cGobjController_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cGobjController_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGameGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
+void * const cGameGobjController_vtable[40] = { (void*)0x0, (void*)0x0, (void*)cGameGobjController_dtor, (void*)cSystem_HandleMessage, (void*)cGobjController_ScriptGetObjectId, (void*)cSystem_ScriptGetRealObj, (void*)cSystem_IsNetworked, (void*)cSystem_SendCreated, (void*)cSystem_NetActivate, (void*)cSystem_NetDeactivate, (void*)cSystem_NetEnable, (void*)cSystem_NetDisable, (void*)cSystem_IsDeliverable, (void*)cGameGobjController_v0B, (void*)cGameGobjController_ScriptHandleMessage, (void*)cGobjController_CriticalNextFrame, (void*)0x0, (void*)cGobjController_WantsToBeActive, (void*)Actor_VirtualNop1753D0, (void*)Actor_VirtualNop1753E0, (void*)cGobjController_UpdateMotion, (void*)cGobjController_IsPlayer, (void*)cGobjController_IsNPC, (void*)cGobjController_IsNetNPC, (void*)cGameGobjController_UpdateToHitProbability, (void*)0x0, (void*)cGobjController_Team, (void*)cGameGobjController_Enemy_int, (void*)cGameGobjController_Enemy_cGOBJP, (void*)cGameGobjController_GetVelocity, (void*)PlayerComp_OnHitNop, (void*)cGobjController_NoticeDeath, (void*)cGobjController_CleanUpAfterTeleportationOfGobj, (void*)PlayerComp_GetDeathCode, (void*)cGobjController_DetermineDeathType_int, (void*)cGameGobjController_SetGobj, (void*)cGobjController_CreateXform, (void*)cGobjController_GetCopyMsg, (void*)cGobjController_SetRotation, (void*)cGobjController_NoticeEnvironmentalDanger };
 #undef cGameGobjController_SetGobj /* merge_units */
 #undef cGameGobjController_GetVelocity /* merge_units */
 #undef cGameGobjController_Enemy_cGOBJP /* merge_units */
@@ -885,7 +885,7 @@ extern int cGobjController_ctor(Component* self);
 
 Component* cGameGobjController_ctor(Component* self) {
     cGobjController_ctor(self);
-    self->vtable = ((char*)D_004DBA20);
+    self->vtable = ((char*)cGameGobjController_vtable);
     self->unk38 = 1.0f;
     self->unk3C = -1;
     self->unk40 = 0;
@@ -901,24 +901,24 @@ static inline void merge_flush_func_00230240(void) {} /* merge_units */
 #define NULL 0
 #pragma mpwc_relax on
 int cScriptBase_registerField(int, char *, int, int);                
-extern int D_00493890;
-extern int D_004F79E8;
+extern int float_SOBJ_classId;
+extern int ToHitSettings_SOBJClassId;
 
 void ToHitSettings_SOBJ_init(int arg0) {
-    cScriptBase_registerField(D_004F79E8, "runAccFactor", arg0, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "runAimFactor", arg0 + 4, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "kneelAccFactor", arg0 + 8, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "kneelAimFactor", arg0 + 0xC, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "movingTargAccFactor", arg0 + 0x10, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "crouchTargAccFactor", arg0 + 0x14, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "rollTargAccFactor", arg0 + 0x18, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "maxVelocity", arg0 + 0x1C, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "npcExtraAimTime", arg0 + 0x20, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "npcMovingTargVal", arg0 + 0x24, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "npcRollingTargVal", arg0 + 0x28, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "reloadAimLoss", arg0 + 0x2C, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "npcNearDist", arg0 + 0x30, D_00493890);
-    cScriptBase_registerField(D_004F79E8, "npcNearMul", arg0 + 0x34, D_00493890);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "runAccFactor", arg0, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "runAimFactor", arg0 + 4, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "kneelAccFactor", arg0 + 8, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "kneelAimFactor", arg0 + 0xC, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "movingTargAccFactor", arg0 + 0x10, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "crouchTargAccFactor", arg0 + 0x14, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "rollTargAccFactor", arg0 + 0x18, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "maxVelocity", arg0 + 0x1C, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "npcExtraAimTime", arg0 + 0x20, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "npcMovingTargVal", arg0 + 0x24, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "npcRollingTargVal", arg0 + 0x28, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "reloadAimLoss", arg0 + 0x2C, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "npcNearDist", arg0 + 0x30, float_SOBJ_classId);
+    cScriptBase_registerField(ToHitSettings_SOBJClassId, "npcNearMul", arg0 + 0x34, float_SOBJ_classId);
 }
 static inline void merge_flush_func_00230290(void) {} /* merge_units */
 #pragma pop /* merge_units */

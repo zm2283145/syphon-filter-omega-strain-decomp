@@ -6,14 +6,14 @@
 
 #include "types.h"
 
-extern char D_00497DA8[];
-extern char D_00497DAC[];
+extern char GetLocationsCallbackFunctionPtr[];
+extern char PickLocationCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetLocationsResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DA8;
+    v0 = *(int*)(char*)GetLocationsCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D914;
     v0 = ((int (*)(void))v0)();
@@ -32,7 +32,7 @@ int MediusUniqueCallbackPickLocationResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497DAC;
+    v0 = *(int*)(char*)PickLocationCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D94C;
     v0 = ((int (*)(void))v0)();

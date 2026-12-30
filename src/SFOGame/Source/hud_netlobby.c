@@ -56,13 +56,13 @@ static inline void merge_flush_func_0027A740(void) {} /* merge_units */
 
 #include "loose01_types.h"
 
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C60;
 extern int cInterface_Render(int*);
 
 /* Resets the current slot record (index D_00538C60) and calls cInterface_Render on the handle. */
 int cHudNetLobby_Render(HandleHolder* self) {
-    Slot110View* slot = (Slot110View*)(g_Video + D_00538C60 * 272);
+    Slot110View* slot = (Slot110View*)(gXLib + D_00538C60 * 272);
 
     slot->unk2E0 = 0;
     slot->unk2E8 = 100.0f;
@@ -87,14 +87,14 @@ struct cHudNetLobby; /* merge_units */
 #pragma pop /* merge_units */
 void cHudNetLobby_UpdateGameInfo(struct cHudNetLobby* self); /* merge_units */
 
-extern float D_00504048;
+extern float elapsedTime;
 void cHudNetLobby_NextFrame(B8S_27A830* p, float dt) { extern void cHudNetLobby_UpdateGameInfo(B8S_27A830*); /* merge_units */
     cInterface_NextFrame(p->a);
     if (p->b56 == 0) {
-        D_00504048 += dt;
-        if (D_00504048 > 5.0f) {
+        elapsedTime += dt;
+        if (elapsedTime > 5.0f) {
             cHudNetLobby_UpdateGameInfo(p);
-            D_00504048 = 0.0f;
+            elapsedTime = 0.0f;
         }
     }
 }
@@ -113,10 +113,10 @@ typedef struct Menu27A8 {
     Name27A8 name; int x50; unsigned char b54; unsigned char b55;
 } Menu27A8;
 #if 0 /* merge_units */
-extern unsigned char D_00504040;
+extern unsigned char e3Build;
 #endif /* merge_units */
-extern char D_00504040 []; /* merge_units */
-#define D_00504040 (*(unsigned char*)&D_00504040) /* merge_units */
+extern char e3Build []; /* merge_units */
+#define e3Build (*(unsigned char*)&e3Build) /* merge_units */
 
 #if 0 /* merge_units */
 extern void std_list_deleter_voidPtr_begin_void(It27A8 *r, void *l);
@@ -150,7 +150,7 @@ void cHudNetLobby_ButtonPressed(Menu27A8 *s)
 { extern void std_list_deleter_voidPtr_begin_void(It27A8 *r, void *l); /* merge_units */
     if (s->mode == 0) {
         if (s->sel == 1) {
-            if (D_00504040 == 0) {
+            if (e3Build == 0) {
                 s->mode = 1;
                 cHudNetLobby_InitCurrentScreen(s);
             } else if (s->count != 0) {
@@ -183,7 +183,7 @@ void cHudNetLobby_ButtonPressed(Menu27A8 *s)
         }
     }
 }
-#undef D_00504040 /* merge_units */
+#undef e3Build /* merge_units */
 static inline void merge_flush_func_0027A8B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027A8B0 */
@@ -205,13 +205,13 @@ static inline void merge_flush_func_0027AA80(void) {} /* merge_units */
 
 /* merge_units: begin func_0027AAA0 */
 #pragma push /* merge_units */
-#define D_00504040 (*(unsigned char*)&D_00504040) /* merge_units */
+#define e3Build (*(unsigned char*)&e3Build) /* merge_units */
 typedef struct Menu27AA { char pad[0x2C]; int count; char pad2[8]; int sel; int mode; } Menu27AA;
 void cHudNetLobby_SetActive(void* self);
 void cHudNetLobby_NextButton(Menu27AA* s, int dir) {
     int n = 0;
     if (s->mode == 0) {
-        if (D_00504040 || !s->count) return;
+        if (e3Build || !s->count) return;
         n = 2;
     } else if (s->mode == 1) {
         n = s->count;
@@ -227,7 +227,7 @@ void cHudNetLobby_NextButton(Menu27AA* s, int dir) {
     }
     cHudNetLobby_SetActive(s);
 }
-#undef D_00504040 /* merge_units */
+#undef e3Build /* merge_units */
 static inline void merge_flush_func_0027AAA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027AAA0 */
@@ -411,16 +411,16 @@ static inline void merge_flush_func_0027AC90(void) {} /* merge_units */
 typedef struct Col27AD { float r, g, b, a; } Col27AD;
 typedef struct Menu27AD { char pad0[4]; void* p4; char pad8[4]; void* pC; char pad10[0x1C]; int count; char pad30[8]; int sel; int mode; } Menu27AD;
 #if 0 /* merge_units */
-extern unsigned char D_00504040;
+extern unsigned char e3Build;
 #endif /* merge_units */
-#define D_00504040 (*(unsigned char*)&D_00504040) /* merge_units */
+#define e3Build (*(unsigned char*)&e3Build) /* merge_units */
 
 
 extern void cInterfaceElement_SetFilterColor(void* o, Col27AD* c);
 
 void cHudNetLobby_UpdateGameAvailable(Menu27AD* s)
 {
-    if (s->mode == 0 && s->count && D_00504040 && s->sel == 0) {
+    if (s->mode == 0 && s->count && e3Build && s->sel == 0) {
         s->sel = 1;
         cHudNetLobby_SetActive(s);
     }
@@ -432,7 +432,7 @@ void cHudNetLobby_UpdateGameAvailable(Menu27AD* s)
         cInterfaceElement_SetFilterColor(s->pC, &b);
     } else {
         Col27AD c, d;
-        if (D_00504040) {
+        if (e3Build) {
             c.r = 0.5f; c.g = 0.5f; c.b = 0.5f; c.a = 1.0f;
             cInterfaceElement_SetFilterColor(s->p4, &c);
         }
@@ -440,7 +440,7 @@ void cHudNetLobby_UpdateGameAvailable(Menu27AD* s)
         cInterfaceElement_SetFilterColor(s->pC, &d);
     }
 }
-#undef D_00504040 /* merge_units */
+#undef e3Build /* merge_units */
 static inline void merge_flush_func_0027ADA0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027ADA0 */
@@ -609,8 +609,8 @@ extern char D_004A9288[];
 extern int D_0048B358;
 }
 
-inline void ALock() { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; }
-inline void AUnlock() { if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+inline void ALock() { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; }
+inline void AUnlock() { if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
 inline void* operator new(__typeof__(sizeof(0)) sz, const char* f, int l) { ALock(); void* p = cMemMan_Allocate(0, sz, f, l); AUnlock(); return p; }
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -965,9 +965,9 @@ static inline void merge_flush_func_0027B880(void) {} /* merge_units */
 /* merge_units: begin func_0027B900 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_00504040;
+extern char e3Build;
 #endif /* merge_units */
-#define D_00504040 (*(char*)&D_00504040) /* merge_units */
+#define e3Build (*(char*)&e3Build) /* merge_units */
 
 extern int D_00504058;
 extern void std_list_deleter_voidPtr_ctor_void(ScalarCollection*);
@@ -992,14 +992,14 @@ Unk27B900* cHudNetLobby_ctor(Unk27B900* self, int a1, int a2) {
     self->unk54 = 0;
     self->unk55 = 0;
     self->unk56 = 0;
-    D_00504040 = 0;
+    e3Build = 0;
     return self;
 }
 
 int cNetTaserMsg_GetMsgId(void) {
     return D_00504058;
 }
-#undef D_00504040 /* merge_units */
+#undef e3Build /* merge_units */
 static inline void merge_flush_func_0027B900(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0027B900 */
@@ -1013,7 +1013,7 @@ static inline void merge_flush_func_0027B900(void) {} /* merge_units */
 /* Clone a network message (payload ends with a 16-byte vector at 0x40). */
 #define NMC_UB(off) (*(unsigned char*)((char*)p + (off)) = *(unsigned char*)((char*)self + (off)))
 extern "C" { char D_004A92A8[] = "netTaserMsg.hh"; }
-DEFINE_NET_MSG_CLONE(cNetTaserMsg_Clone, 0x50, D_004A92A8, 0x22, D_004DCDA0,
+DEFINE_NET_MSG_CLONE(cNetTaserMsg_Clone, 0x50, D_004A92A8, 0x22, cNetTaserMsg_vtable,
                      NMC_B(0x24); NMC_W(0x28); NMC_W(0x2C); NMC_UB(0x30); NMC_W(0x34);
                      { char* d = (char*)p + 0x40; char* s = (char*)self + 0x40; V4Copy(d, s); })
 static inline void merge_flush_func_0027B9C0(void) {} /* merge_units */

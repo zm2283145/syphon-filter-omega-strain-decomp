@@ -70,9 +70,9 @@ struct Act {
     Slot* slots[3]; char p329C[0x3310 - 0x329C]; Phys* phys;
 };
 extern "C" {
-extern char g_Game[];
-extern char g_LosCheckService[];
-extern char g_TeleportMsgClass[], D_004D9360[];
+extern char gGameSystem[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[], nMSGLIB_cMoveMsg_Template_1_vtable[];
 void* cSystemContainer_GetSystem(void* a, void* b);
 void* Actor_GetRegionTrackedRef(Act* a);
 void* Word_GetValue(void* a);
@@ -123,12 +123,12 @@ static inline void Teleport(Act* self, V* pos)
 {
     Msg msg;
     Msg* m = &msg;
-    cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-    m->vtable = D_004D9360;
+    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+    m->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     m->b24 = 0;
     SetPos(m, pos);
     QueueMessage_cMessageR_cSystemP_int(m, self, 1);
-    msg.vtable = D_004D9360;
+    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
     cMessage_dtor(&msg, 0);
 }
 
@@ -143,7 +143,7 @@ void NpcAi_GroundActor(Act* self, int snap, int above, float z)
             if (life != 3 && life != 2) dead = false;
             if (dead) {
                 if (!((F3034(self) >> 1) & 1)) {
-                    void* los = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                    void* los = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                     void* reg = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(self)));
                     if (reg) LosProvider_SeedRegion(LosProvider_Get_1AE360(los), reg);
                     Hit hit;
@@ -530,7 +530,7 @@ struct cHuman {
 class cGOBJ;
 extern "C" {
 extern signed char g_HeadNodeCode;
-extern cMatrix g_IdentityMatrix;
+extern cMatrix cMatrix_sUnitMatrix;
 cQuatVec* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(const cSkaAnimAnchor_TreeNode*);
 cQuaternion* cQuatVec_Rotation(const cQuatVec*);
 cVector_001B0F30* cQuatVec_Translation(const cQuatVec*);
@@ -617,7 +617,7 @@ cMatrix cHuman_GetTransform_ForCameraTracking(const cHuman* self, int& cameraTra
     if (((state == 4 || state == 5) && ((self->f3248 >> 10) & 1)) || (((self->f3210 >> 21) & 1) && ((self->f324C >> 1) & 1))) {
         if (!cGOBJ_IsOnMovingElevator(self)) {
             cameraTrackingModeId = -1;
-            return g_IdentityMatrix;
+            return cMatrix_sUnitMatrix;
         }
         return cMatrix(cMatrix(rot), pos);
     } else {
@@ -780,7 +780,7 @@ inline int FxHdl::IsValid() { unsigned char ok = 1; if (!((obj != 0) ^ 1)) { int
 inline Hdl::Hdl(H* a) { obj = a; serial = -1; int m; serial = *(a ? &a->serial : (m = -1, &m)); }
 
 #pragma define_section MSG_DTOR ".dtors_drop" far_absolute RX
-extern "C" { extern char g_ActorActionMsgClass[]; extern char D_004E0840[], D_004D9320[], D_004E01E0[]; extern int D_0048A230;
+extern "C" { extern char nMSGLIB_cCharActionMsg_mName[]; extern char nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[], D_004E01E0[]; extern int D_0048A230;
 void cMessage_ctor_cMessageNameR(void*, void*); void* cMessage_dtor(void*, short); }
 struct MsgB {
     void* vtable; void* type; int pad8[6]; unsigned char kind; char pad21[3];
@@ -789,12 +789,12 @@ struct MsgB {
 };
 struct MsgI : MsgB {
     int id; unsigned char sub; char pad29[3];
-    MsgI(int i, unsigned char s) : MsgB(g_ActorActionMsgClass) { vtable = D_004E0840; id = i; sub = s; }
-    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = D_004E0840; }
+    MsgI(int i, unsigned char s) : MsgB(nMSGLIB_cCharActionMsg_mName) { vtable = nMSGLIB_cCharActionMsg_vtable; id = i; sub = s; }
+    __declspec(weak) __declspec(MSG_DTOR) ~MsgI() { vtable = nMSGLIB_cCharActionMsg_vtable; }
 };
 struct MsgBool : MsgI {
     unsigned char val;
-    MsgBool(int i, bool v) : MsgI(i, 1) { vtable = D_004D9320; val = v; }
+    MsgBool(int i, bool v) : MsgI(i, 1) { vtable = nMSGLIB_cCharActionMsg_Bool_vtable; val = v; }
     __declspec(weak) __declspec(MSG_DTOR) ~MsgBool() {}
 };
 struct MsgInt : MsgI {
@@ -806,13 +806,13 @@ static inline void Post(const MsgB& m, void* to, int p) { ((MsgB&)m).kind = 1; Q
 struct StopMsg { void* vtable; char pad4[0x1C]; unsigned char kind; char pad21[0x57]; char s78[0x9C]; char s114[0x9C]; char pad1B0[0x20]; } __attribute__((aligned(16)));
 
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern float OnFireDmgPerSecond;
 extern float D_0048A1D8, D_0048A1E8, D_0048A200;
 extern char D_0049E850[], D_0049E880[];
-extern char g_ActorActionMsgClass[], g_Game[];
-extern char D_004E0840[], D_004D9320[], D_004E01E0[], D_004DADF0[];
-extern char D_004F12D0[];
+extern char nMSGLIB_cCharActionMsg_mName[], gGameSystem[];
+extern char nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_Bool_vtable[], D_004E01E0[], nMSGGAME_cStopSoundMsg_vtable[];
+extern char nGameSndFx_SND_G_TASER_BUZZ[];
 extern signed char D_004E1D88;
 extern V_001B1710 D_004E1D90;
 void cGOBJ_SetHitpoints(H*, int, int);
@@ -954,7 +954,7 @@ __declspec(weak) __declspec(HUMAN_CTX) int human_softdouble_context(double a, do
 extern "C" void cHuman_NextFrame(H* self, float timeStep)
 {
     if (self->b3269) return;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (self->net) {
             if (!self->remote) {
                 int nhp = (int)self->net->hp; if ((int)self->health != nhp) {
@@ -1100,12 +1100,12 @@ extern "C" void cHuman_NextFrame(H* self, float timeStep)
             MsgInt msg2(7, D_0048A230);
             Post(msg2, self, 1);
             StopMsg msg;
-            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, D_004F12D0, self);
+            cStopSoundMsg_ctor_cSndFxR_cGOBJP(&msg, nGameSndFx_SND_G_TASER_BUZZ, self);
             msg.kind = 1;
-            QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+            QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
             if (self->b33C8) self->Damage(10000.0f, self, 1, 4, 0, 0, 0);
             else self->Damage(0.0f, self, 1, 7, 0, 0, 0);
-            msg.vtable = D_004DADF0;
+            msg.vtable = nMSGGAME_cStopSoundMsg_vtable;
             cFileMan_dtor(msg.s114, -1);
             cFileMan_dtor(msg.s78, -1);
             cMessage_dtor(&msg, 0);
@@ -1515,8 +1515,8 @@ void Npc_PreUpdate(Npc* self, float dt)
             {
                 if (AllFree_001B2A80(self)) {
                     m = &msg;
-                    cMessage_ctor_cMessageNameR(m, g_TeleportMsgClass);
-                    m->vtable = D_004D9360;
+                    cMessage_ctor_cMessageNameR(m, nMSGLIB_cMoveMsg_Template_1_mName);
+                    m->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                     m->b24 = 2;
                     if (cMoveMsg_Template_1_HasDeltaPosition(m)) {
                         cVector_Copy_WSet0(&a2, cMatrix_GetTranslation(&mtx));
@@ -1528,7 +1528,7 @@ void Npc_PreUpdate(Npc* self, float dt)
                     cMatrix_ctor_cMatrixR_cVectorR(m->data, &mtx, v);
                     msg.kind = 1;
                     QueueMessage_cMessageR_cSystemP_int(&msg, self, 1);
-                    msg.vtable = D_004D9360;
+                    msg.vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
                     cMessage_dtor(&msg, 0);
                 }
             }
@@ -1626,9 +1626,9 @@ struct Agent { char pad[0xB70]; unsigned char bB70; char padB71[3]; unsigned cha
 struct Color { float r, g, b, a; };
 extern "C" {
 extern unsigned char D_00572418[];
-extern unsigned char D_0055C780[];
-extern char D_0055C7A0[];
-extern unsigned char D_005721C0;
+extern unsigned char cNetObj_m_nRemoteClients[];
+extern char cNetObj_m_MapOfNetObjs[];
+extern unsigned char cDME_m_bIsHost;
 extern char D_0049E8B0[];
 extern char* g_Hud;
 extern void* g_ActorList;
@@ -1649,7 +1649,7 @@ void NetFreeObject(int);
 void cBackpack_ClearOwnerIdAll(int);
 #if REGION_PAL || REGION_KOR
 extern unsigned char D_pal_0057D440;
-extern int D_005721A8;
+extern int cDME_m_nConnectionIndex;
 extern int D_pal_00490F54[];
 int NetGetPeerToPeerHostClientIndex(int, int*);
 #endif
@@ -1666,7 +1666,7 @@ static inline int PIdx(Act_001B2E90* a)
 }
 static inline int NetIdx(Act_001B2E90* a)
 {
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (IsOn(a)) return PIdx(a);
         return -1;
     }
@@ -1674,7 +1674,7 @@ static inline int NetIdx(Act_001B2E90* a)
 }
 static inline unsigned char Mp()
 {
-    if (g_IsMultiplayer) return D_005721C0;
+    if (cDME_m_bIsMultiplayer) return cDME_m_bIsHost;
     return 1;
 }
 namespace mu_func_001B2E90 { extern "C" /* merge_units */
@@ -1689,22 +1689,22 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
         int host2;
         if (D_00572418[idx]) {
             if (!D_pal_0057D440) {
-                NetGetPeerToPeerHostClientIndex(D_005721A8, &host);
+                NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &host);
                 if (idx != host)
                     D_pal_00490F54[idx] = cDME_GetTime(1) + 3000;
             }
-            D_0055C780[idx] = 0;
-            cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;
+            cNetObj_m_nRemoteClients[idx] = 0;
+            cGameSystem_GetAgentData(gGameSystem, idx)->bB70 = 0;
             cNetObj_RemovePlayer_int(idx);
             {
                 int key = a->wC;
                 Iter e, f;
-                cAssocArray_int_netSystemField_End(&e, D_0055C7A0);
-                cAssocArray_int_netSystemField_Find(&f, D_0055C7A0, &key);
+                cAssocArray_int_netSystemField_End(&e, cNetObj_m_MapOfNetObjs);
+                cAssocArray_int_netSystemField_Find(&f, cNetObj_m_MapOfNetObjs, &key);
                 if (cAssocArray_int_netSystemField_Iterator_opNe(&e, &f)) {
                     Iter g;
-                    cAssocArray_int_netSystemField_Find(&g, D_0055C7A0, &key);
-                    cAssocArray_int_netSystemField_Erase(D_0055C7A0, &g);
+                    cAssocArray_int_netSystemField_Find(&g, cNetObj_m_MapOfNetObjs, &key);
+                    cAssocArray_int_netSystemField_Erase(cNetObj_m_MapOfNetObjs, &g);
                 }
             }
             cBaseObjList_Remove(g_ActorList, a);
@@ -1717,7 +1717,7 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
             }
             cBackpack_ClearOwnerIdAll(idx);
         } else {
-            NetGetPeerToPeerHostClientIndex(D_005721A8, &host2);
+            NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &host2);
             if (idx != host2) {
                 int* t = &D_pal_00490F54[idx];
                 int tm = *t;
@@ -1726,7 +1726,7 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
                     Color c;
                     int pl = NetIdx(a);
                     char* fmt = nGlobalization_GetString_charP(D_0049E8B0);
-                    sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));
+                    sprintf(buf, fmt, cGameSystem_GetClientPlayerName(gGameSystem, pl));
                     c.r = 1.0f;
                     c.g = 0.0f;
                     c.b = 0.0f;
@@ -1740,7 +1740,7 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
 #else
 #if REGION_KOR
         /* Korean: nothing to do while the agent slot is flagged (byte 0xB74) */
-        if (cGameSystem_GetAgentData(g_Game, idx)->bB74) return 0;
+        if (cGameSystem_GetAgentData(gGameSystem, idx)->bB74) return 0;
 #endif
         if (D_00572418[idx]) {
             char buf[0x100];
@@ -1752,12 +1752,12 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
 #if REGION_KOR
             /* Korean: the "player left" message is skipped while leaving the game and for the host */
             if (!D_pal_0057D440) {
-            NetGetPeerToPeerHostClientIndex(D_005721A8, &host);
+            NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &host);
             if (idx != host) {
 #endif
             int pl = NetIdx(a);
             char* fmt = nGlobalization_GetString_charP(D_0049E8B0);
-            sprintf(buf, fmt, cGameSystem_GetClientPlayerName(g_Game, pl));
+            sprintf(buf, fmt, cGameSystem_GetClientPlayerName(gGameSystem, pl));
             c.r = 1.0f;
             c.g = 0.0f;
             c.b = 0.0f;
@@ -1768,18 +1768,18 @@ bool cHuman_CheckForDisconnectedNetworkedPlayer(Act_001B2E90* a)
             }
             }
 #endif
-            D_0055C780[idx] = 0;
-            cGameSystem_GetAgentData(g_Game, idx)->bB70 = 0;
+            cNetObj_m_nRemoteClients[idx] = 0;
+            cGameSystem_GetAgentData(gGameSystem, idx)->bB70 = 0;
             cNetObj_RemovePlayer_int(idx);
             key = a->wC;
             {
                 Iter e, f;
-                cAssocArray_int_netSystemField_End(&e, D_0055C7A0);
-                cAssocArray_int_netSystemField_Find(&f, D_0055C7A0, &key);
+                cAssocArray_int_netSystemField_End(&e, cNetObj_m_MapOfNetObjs);
+                cAssocArray_int_netSystemField_Find(&f, cNetObj_m_MapOfNetObjs, &key);
                 if (cAssocArray_int_netSystemField_Iterator_opNe(&e, &f)) {
                     Iter g;
-                    cAssocArray_int_netSystemField_Find(&g, D_0055C7A0, &key);
-                    cAssocArray_int_netSystemField_Erase(D_0055C7A0, &g);
+                    cAssocArray_int_netSystemField_Find(&g, cNetObj_m_MapOfNetObjs, &key);
+                    cAssocArray_int_netSystemField_Erase(cNetObj_m_MapOfNetObjs, &g);
                 }
             }
             cBaseObjList_Remove(g_ActorList, a);

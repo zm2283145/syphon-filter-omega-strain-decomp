@@ -832,7 +832,7 @@ static inline void merge_flush_func_003AA130(void) {} /* merge_units */
 /* cSkeletonDataBank_GetSkeletonData */
 typedef struct Pt2_SkelEnt { char* name; void* skel; } Pt2_SkelEnt;
 typedef struct Pt2_SkelNode { int pad; struct Pt2_SkelNode* next; Pt2_SkelEnt* e; } Pt2_SkelNode;
-extern char D_005429B0[];
+extern char cSkeletonDataBank_DATA_NOT_FOUND[];
 extern void std_list_deleter_voidPtr_begin_void_2(void*, void*);
 #if 0 /* merge_units */
 extern void std_list_cSkeletonDataBankEntryPtr_generic_iterator_1_ctor(void*, void*);
@@ -879,7 +879,7 @@ void* cSkeletonDataBank_GetSkeletonData(void* list, char* name) { extern void st
     for (n = it[0]; std_list_cSkeletonDataBankEntryPtr_end_void(t, list), cConstLListIterator_cSkeletonDataBankEntryPtr_ctor(end, t), n != end[0]; n = n->next) {
         if (strcmp(n->e->name, name) == 0) return n->e->skel;
     }
-    return D_005429B0;
+    return cSkeletonDataBank_DATA_NOT_FOUND;
 }
 static inline void merge_flush_func_003AA160(void) {} /* merge_units */
 #pragma pop /* merge_units */

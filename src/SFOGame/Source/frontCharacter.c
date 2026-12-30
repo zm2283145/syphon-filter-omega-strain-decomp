@@ -27,10 +27,10 @@ int cHuman_UnInitStatics(...);
 int cHogFile_CloseHog(...);                            
 int cSkaAnimationSet_dtor(...);                            
 int Monster_dtor(...);                            
-extern char* D_004F77A0;
-extern unsigned char g_ProfileLockEnabled;
-extern char g_AgentPartCache;
-extern int D_005712F0;
+extern char* gAnimationSet;
+extern unsigned char cTimerDisable_m_bEnable;
+extern char monster;
+extern int morfFaceCount;
 extern int D_005712F4;
 }
 #pragma opt_common_subs off
@@ -42,8 +42,8 @@ extern "C" void CCI_Screen_ScreenCleanup(char * arg0) {
     char * temp_a0_4;
     char * temp_a0_5;
 
-    Monster_dtor(&g_AgentPartCache, -1);
-    D_005712F0 = 0;
+    Monster_dtor(&monster, -1);
+    morfFaceCount = 0;
     D_005712F4 = 0;
     temp_a0 = (char *)(F_(arg0, 0x4, int));
     if ((temp_a0 != NULL) && (F_(temp_a0, 0x14C, unsigned char) != 0)) {
@@ -70,13 +70,13 @@ extern "C" void CCI_Screen_ScreenCleanup(char * arg0) {
     F_(arg0, 0xC, int) = NULL;
     F_(arg0, 0x10, int) = NULL;
     F_(arg0, 0x14, int) = NULL;
-    temp_s0 = D_004F77A0;
+    temp_s0 = gAnimationSet;
     {
         AllocGuard g;
     cSkaAnimationSet_dtor(temp_s0, -1);
     cMemMan_Deallocate(0, temp_s0, "frontCharacter.cc", 0x8F);
     }
-    D_004F77A0 = 0;
+    gAnimationSet = 0;
     cHuman_UnInitStatics();
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -142,7 +142,7 @@ extern "C" void CCI_Screen_ScreenInit(int arg0, int arg1) {
         F_(temp_s2, 0x54, int) = 0;
         F_(temp_s2, 0x58, int) = 0;
     }
-    D_004F77A0 = temp_s2;
+    gAnimationSet = temp_s2;
     LoadIdleAnim();
     CCI_Screen_myTexWads(arg0, arg1);
 }
@@ -180,7 +180,7 @@ int LoadIdleAnim(void)
     cHuman_InitStatics();
     cFileMan_ctor_void(&e);
     cFileMan_EncodeFilename_charP_cFileIOP_bool(&e, D_004A6340, 0, 0);
-    cSkaAnimationSet_AddAnimation_cFileManR(D_004F77A0, &e);
+    cSkaAnimationSet_AddAnimation_cFileManR(gAnimationSet, &e);
     done = 0;
     for (i = 0, s = D_004A6360; i < 4; i++) {
         char c = *s;
@@ -189,7 +189,7 @@ int LoadIdleAnim(void)
         tag[i] = done ? 0 : c;
         s++;
     }
-    cArray_cString4_PushBackActual(D_004F77A0 + 4, tag);
+    cArray_cString4_PushBackActual(gAnimationSet + 4, tag);
     cFileMan_dtor(&e, -1);
 }
 /* merge_units: generate this block's code under its own pragmas */
@@ -253,21 +253,21 @@ int CCI_Screen_myTexWads(PS0_0022A220 *arg0, int arg1) {
     arg0->fC = NULL;
     arg0->f10 = 0;
     arg0->f14 = NULL;
-    Monster_LoadSwapRules(&g_AgentPartCache, "GAMEDATA\\FRONTEND\\SWAPIT.TBL");
+    Monster_LoadSwapRules(&monster, "GAMEDATA\\FRONTEND\\SWAPIT.TBL");
     arg0->f14 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MANTEX.HOG", 0, 0));
     temp_a1 = (char *)(arg0->f14);
     if (F_(temp_a1, 0x14C, unsigned char) != 0) {
-        Monster_LoadTexHog(&g_AgentPartCache, temp_a1);
+        Monster_LoadTexHog(&monster, temp_a1);
     }
     arg0->f4 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MORPH.HOG", 0, 0));
     temp_a1_2 = (char *)(arg0->f4);
     if (F_(temp_a1_2, 0x14C, unsigned char) != 0) {
-        Monster_LoadFaceHog(&g_AgentPartCache, temp_a1_2);
+        Monster_LoadFaceHog(&monster, temp_a1_2);
     }
     arg0->f8 = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\MANSKM.HOG", 0, 0));
     temp_a1_3 = (char *)(arg0->f8);
     if (F_(temp_a1_3, 0x14C, unsigned char) != 0) {
-        Monster_LoadParts(&g_AgentPartCache, temp_a1_3);
+        Monster_LoadParts(&monster, temp_a1_3);
     }
     cMan_ManInit();
     arg0->fC = (int)(cHogList_Open(arg1, "GAMEDATA\\FRONTEND\\LIPS.HOG", 0, 0));

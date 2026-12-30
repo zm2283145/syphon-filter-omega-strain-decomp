@@ -1,13 +1,13 @@
-extern short D_0048C414;
-extern int D_0048C3D8;
+extern short MGCLGlobalInitFlag;
+extern int MediusReportConnectionIndex;
 extern int NetDisconnect(int);
 extern void printf(char *, int);
 int MGCLDisconnect(void)
 {
     int r;
-    if (D_0048C414 != 1) return -0xC;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
     {
-        int *pc = &D_0048C3D8;
+        int *pc = &MediusReportConnectionIndex;
         r = NetDisconnect(*pc);
         *pc = -1;
     }

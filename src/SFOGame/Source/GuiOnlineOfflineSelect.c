@@ -91,20 +91,20 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DD6B0[];
+extern void * const GuiOnlineOfflineSelect_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" VtableObject* GuiOnlineOfflineSelect_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DD6B0);
+        self->vtable = ((char*)GuiOnlineOfflineSelect_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004DD6B0[24] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineOfflineSelect_dtor, (void*)GuiOnlineOfflineSelect_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiOnlineOfflineSelect_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineOfflineSelect_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiOnlineOfflineSelect_onAdvanceTime, (void*)GuiOnlineOfflineSelect_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineOfflineSelect_GetClassName, (void*)GuiOnlineOfflineSelect_IsClass, (void*)0x0 };
+void * const GuiOnlineOfflineSelect_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiOnlineOfflineSelect_dtor, (void*)GuiOnlineOfflineSelect_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiOnlineOfflineSelect_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiOnlineOfflineSelect_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiOnlineOfflineSelect_onAdvanceTime, (void*)GuiOnlineOfflineSelect_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiOnlineOfflineSelect_GetClassName, (void*)GuiOnlineOfflineSelect_IsClass, (void*)0x0 };
 #undef GuiOnlineOfflineSelect_IsClass /* merge_units */
 #undef GuiOnlineOfflineSelect_GetClassName /* merge_units */
 #undef GuiOnlineOfflineSelect_onMessage /* merge_units */
@@ -553,10 +553,10 @@ extern Mgr_002A05B0* D_004FFC04;
 
 extern unsigned char D_0051EEA0;
 #if 0 /* merge_units */
-extern G_002A05B0* g_MemCard;
+extern G_002A05B0* nDevices_mMemCard;
 #endif /* merge_units */
-extern char g_MemCard []; /* merge_units */
-#define g_MemCard (*(G_002A05B0 **)&g_MemCard) /* merge_units */
+extern char nDevices_mMemCard []; /* merge_units */
+#define nDevices_mMemCard (*(G_002A05B0 **)&nDevices_mMemCard) /* merge_units */
 
 #if 0 /* merge_units */
 void GuiWidget_onAdvanceTime(Self_002A05B0* self);
@@ -596,7 +596,7 @@ static inline void SetHidden_002A05B0(Ctl_002A05B0* w, bool h)
 }
 #if REGION_PAL || REGION_KOR
 struct G_pal_002A05B0 { char pad[REGION_KSEL(0x59D, 0x5A1)]; unsigned char b59D; unsigned char b59E; };
-static inline G_pal_002A05B0* const& Card_pal_OOS() { return *(G_pal_002A05B0**)&g_MemCard; }
+static inline G_pal_002A05B0* const& Card_pal_OOS() { return *(G_pal_002A05B0**)&nDevices_mMemCard; }
 static inline bool CardReady_pal_OOS() { return Card_pal_OOS()->b59E && Card_pal_OOS()->b59D; }
 static inline bool CardReady2_pal_OOS()
 {
@@ -619,8 +619,8 @@ static inline void Refresh_pal_OOS(Self_pal_OOS* self)
             return;
         }
         {
-            G_pal_002A05B0** pc = (G_pal_002A05B0**)&g_MemCard;
-            hide = ((G_pal_002A05B0*)g_MemCard)->b59E && (*pc)->b59D && !D_0051EEA0;
+            G_pal_002A05B0** pc = (G_pal_002A05B0**)&nDevices_mMemCard;
+            hide = ((G_pal_002A05B0*)nDevices_mMemCard)->b59E && (*pc)->b59D && !D_0051EEA0;
         }
         if (!hide) {
             Ui_002A05B0* c = Gui_Canvas();
@@ -663,7 +663,7 @@ extern "C" void GuiOnlineOfflineSelect_onAdvanceTime(Self_002A05B0* self)
             w->flags &= ~4;
             return;
         }
-        hide = g_MemCard->b59D && !D_0051EEA0;
+        hide = nDevices_mMemCard->b59D && !D_0051EEA0;
         if (!hide && Gui_Canvas()->p20 == w) {
             GuiCanvas_SetFocus(Gui_Canvas(), w->h->Make(w, 1));
         }
@@ -675,7 +675,7 @@ extern "C" void GuiOnlineOfflineSelect_onAdvanceTime(Self_002A05B0* self)
 #undef GuiCanvas_Transition /* merge_units */
 #undef FrontEnd_SetOnlineMode /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef GuiWidget_onAdvanceTime /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef Gui_Canvas /* merge_units */
@@ -722,9 +722,9 @@ extern Mgr_002A06C0* D_004FFC04;
 
 extern unsigned char D_0051EEA8;
 #if 0 /* merge_units */
-extern G_002A06C0* g_MemCard;
+extern G_002A06C0* nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(G_002A06C0 **)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(G_002A06C0 **)&nDevices_mMemCard) /* merge_units */
 
 
 void GuiWidget_onWake(Self_002A06C0* self);
@@ -764,7 +764,7 @@ static inline void SetHidden_002A06C0(Ctl_002A06C0* w, bool h)
 /* Korean: after a lost connection (state 1) the screen asks whether to reconnect and pumps the front end until answered */
 extern "C" {
 extern unsigned char KOR_005446D8;
-extern char D_0055A300[];
+extern char nDevices_mJoystick[];
 int KOR_002A8DF0(void* fe);
 void cJoystick_Poll(void* p);
 void cGameFrontEnd_NextFrame(void* p);
@@ -790,7 +790,7 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
         s->b5E = 1;
         s->b5F = 0;
         while (KOR_002A8DF0(D_004FFC04)) {
-            cJoystick_Poll(D_0055A300);
+            cJoystick_Poll(nDevices_mJoystick);
             cGameFrontEnd_NextFrame(D_004FFC04);
             cGameFrontEnd_Render(D_004FFC04);
         }
@@ -802,7 +802,7 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
             cGameFrontEnd_PushMessageBox(ui, 4, t, nGlobalization_GetString_charP("NET_RECONNECT"), self, 0x15B3, 0);
         }
         while (s->b5E) {
-            cJoystick_Poll(D_0055A300);
+            cJoystick_Poll(nDevices_mJoystick);
             cGameFrontEnd_NextFrame(D_004FFC04);
             cGameFrontEnd_Render(D_004FFC04);
         }
@@ -831,7 +831,7 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
             w->flags &= ~4;
             return;
         }
-        hide = g_MemCard->b59D && !D_0051EEA0;
+        hide = nDevices_mMemCard->b59D && !D_0051EEA0;
         if (!hide && Gui_Canvas()->p20 == w) {
             GuiCanvas_SetFocus(Gui_Canvas(), w->h->Make(w, 1));
         }
@@ -842,7 +842,7 @@ extern "C" void GuiOnlineOfflineSelect_onWake(Self_002A06C0* self)
 #undef D_0048BA30 /* merge_units */
 #undef D_0048BA38 /* merge_units */
 #undef D_004FFC04 /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef Gui_Canvas /* merge_units */
 #undef GuiCanvas_SetFocus /* merge_units */
@@ -873,9 +873,9 @@ extern Mgr_002A0860* D_004FFC04;
 
 
 #if 0 /* merge_units */
-extern G_002A0860* g_MemCard;
+extern G_002A0860* nDevices_mMemCard;
 #endif /* merge_units */
-#define g_MemCard (*(G_002A0860 **)&g_MemCard) /* merge_units */
+#define nDevices_mMemCard (*(G_002A0860 **)&nDevices_mMemCard) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -929,7 +929,7 @@ extern "C" void GuiOnlineOfflineSelect_SetOnlineState(Self_002A0860* self)
             w->flags &= ~4;
             return;
         }
-        hide = g_MemCard->b59D && !D_0051EEA0;
+        hide = nDevices_mMemCard->b59D && !D_0051EEA0;
         if (!hide && Gui_Canvas()->p20 == w) {
             GuiCanvas_SetFocus(Gui_Canvas(), w->h->Make(w, 1));
         }
@@ -990,7 +990,7 @@ extern "C" void GuiOnlineOfflineSelect_SetMode(Self_pal_OOS* self, int mode)
 }
 #endif
 #undef D_004FFC04 /* merge_units */
-#undef g_MemCard /* merge_units */
+#undef nDevices_mMemCard /* merge_units */
 #undef GuiWidget_onAdvanceTime /* merge_units */
 #undef GuiWidget_FindChild_charP /* merge_units */
 #undef Gui_Canvas /* merge_units */
@@ -1130,7 +1130,7 @@ extern void GuiWidget_ctor(GuiWidget* self);
 /* GuiOnlineOfflineSelect constructor. */
 GuiOnlineOfflineSelect* GuiOnlineOfflineSelect_ctor(GuiOnlineOfflineSelect* self) {
     GuiWidget_ctor(&self->base);
-    self->base.vtable = ((char*)D_004DD6B0);
+    self->base.vtable = ((char*)GuiOnlineOfflineSelect_vtable);
 #if REGION_PAL
     {
         typedef struct { GuiWidget base; void* w48; void* w4C; void* w50; void* w54; int state58; unsigned char b5C; unsigned char b5D; } Pal;

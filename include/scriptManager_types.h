@@ -18,7 +18,7 @@ typedef union ScriptArg {
 } ScriptArg;
 #endif
 
-/* Script manager / interpreter state; the global instance is D_00555070.
+/* Script manager / interpreter state; the global instance is gScriptInterpreter.
  * Only the fields used here. The evaluation stack grows downwards and sp points
  * at the top word. */
 typedef struct ScriptManager {

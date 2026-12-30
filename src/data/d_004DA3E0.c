@@ -145,7 +145,7 @@ extern void cSystem_SendCreated();
 extern void cGOBJ_GetMovementState_140E90();
 extern void cSplinedMotion_cVector_dtor();
 
-void *D_004DA3E0[12] = {
+void *cSplinedMotion_Scalar_vtable[12] = {
     0, 0, &cSplinedMotion_Scalar_dtor_void, &cSplinedMotion_float_TeleportByDelta,
     &cSplinedMotion_Scalar_InitPos, &cSplinedMotion_Scalar_ZeroVel, &cSplinedMotion_float_UpdateSplinePoints, &cSplinedMotion_float_FixUpResultOfSplineEvaluation,
     &cSplinedMotion_float_UpdateVelocity, 0, 0, 0,

@@ -71,12 +71,12 @@ struct Actor {
 };
 extern "C" {
 extern char D_004AC940[];
-extern char g_ActorActionMsgClass[];
-extern char g_TeleportMsgClass[];
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_mName[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 extern char D_004E01E0[];
 extern char D_004E0120[];
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 float COS(float);
 float SIN(float);
 void* cMatrix_Set_ColumnMajorForm(M4u* m, float a, float b, float c, float d, float e, float f,
@@ -164,8 +164,8 @@ static inline void SetEulerPos(M4u* m, const Fv& p, const Ang& r)
 /* Initialises an actor action message. */
 static inline void EvInit(Ev30* e, int id, unsigned char b)
 {
-    cMessage_ctor_cMessageNameR(e, g_ActorActionMsgClass);
-    e->vt = D_004E0840;
+    cMessage_ctor_cMessageNameR(e, nMSGLIB_cCharActionMsg_mName);
+    e->vt = nMSGLIB_cCharActionMsg_vtable;
     e->f24 = id;
     e->f28 = b;
 }
@@ -173,8 +173,8 @@ static inline void EvInit(Ev30* e, int id, unsigned char b)
 /* Initialises an actor action message carrying a vector and two values. */
 static inline void Ev50Init(Ev50* e, const __int128& v, float a, float b, unsigned char k)
 {
-    cMessage_ctor_cMessageNameR(e, g_ActorActionMsgClass);
-    e->vt = D_004E0840;
+    cMessage_ctor_cMessageNameR(e, nMSGLIB_cCharActionMsg_mName);
+    e->vt = nMSGLIB_cCharActionMsg_vtable;
     e->f24 = 0;
     e->f28 = 0xC;
     {
@@ -226,7 +226,7 @@ extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
                 Ev30* p = &e;
                 EvInit(p, 0x3A, 0);
                 QueueMessage_cMessageR_cSystemP_int(p, a, 0);
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(p, 0);
             }
             {
@@ -234,7 +234,7 @@ extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
                 Ev30* p = &e;
                 EvInit(p, 0x3F, 0);
                 QueueMessage_cMessageR_cSystemP_int(p, a, 0);
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(p, 0);
             }
             {
@@ -245,7 +245,7 @@ extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
                 p->vt = D_004E01E0;
                 p->f2C = v;
                 QueueMessage_cMessageR_cSystemP_int(p, a, 0);
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(p, 0);
             }
             {
@@ -255,7 +255,7 @@ extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
                 const __int128& r = t.r1;
                 Ev50Init(p, r, 0.0f, 0.0f, 2);
                 QueueMessage_cMessageR_cSystemP_int(&e, a, 1);
-                e.vt = D_004E0840;
+                e.vt = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(p, 0);
             }
         }
@@ -263,12 +263,12 @@ extern "C" void netCreateNPC_HandleNetNPCCreate(Msg* msg, int arg1)
         {
             Ev70 e;
             Ev70* p = &e;
-            cMessage_ctor_cMessageNameR(p, g_TeleportMsgClass);
-            p->vt = D_004D9360;
+            cMessage_ctor_cMessageNameR(p, nMSGLIB_cMoveMsg_Template_1_mName);
+            p->vt = nMSGLIB_cMoveMsg_Template_1_vtable;
             p->f24 = 2;
             MCopy(&p->m, &m);
             QueueMessage_cMessageR_cSystemP_int(&e, a, 1);
-            e.vt = D_004D9360;
+            e.vt = nMSGLIB_cMoveMsg_Template_1_vtable;
             cMessage_dtor(p, 0);
         }
         a->b14 = 0;
@@ -514,7 +514,7 @@ typedef struct {
     short s;
 } __attribute__((aligned(16))) Msg7110;
 extern "C" {
-extern unsigned char D_0055C780[];
+extern unsigned char cNetObj_m_nRemoteClients[];
 extern char D_004DE158[];
 extern int D_0051EE78;
 extern void cEulerAngle_T_1_2_ctor_cMatrixR(V4* out, M4* m);
@@ -532,7 +532,7 @@ static inline void Q1(void* d, const void* s) { __int128 q; asm volatile { lq q,
 static inline bool IsConnected(int idx)
 {
     bool ok = true;
-    unsigned char st = D_0055C780[idx];
+    unsigned char st = cNetObj_m_nRemoteClients[idx];
     if (st != 1 && st != 2) ok = false;
     return ok;
 }
@@ -774,8 +774,8 @@ extern "C" {
 extern void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004AC960[];
 extern char D_004DE168[];
-extern unsigned char D_005721D0;
-extern unsigned char D_005723C8;
+extern unsigned char cDME_m_bNetSync;
+extern unsigned char cDME_m_bInCallback;
 #if 0 /* merge_units */
 extern void netCreateNPC_HandleNetNPCCreate(void* msg, int target);
 #endif /* merge_units */
@@ -812,19 +812,19 @@ struct Msg7630 : MsgMid {
 /* Network receive handler: creates the NPC described by the message. */
 extern "C" int netCreateNPC_netCreateNPCCallback(int unused1, int unused2, int target, void* src)
 {
-    if (!D_005723C8) {
-        D_005723C8 = 1;
+    if (!cDME_m_bInCallback) {
+        cDME_m_bInCallback = 1;
     }
     Msg7630* s = static_cast<Msg7630*>(src);
-    if (D_005721D0) {
-        if (D_005721D0) {
+    if (cDME_m_bNetSync) {
+        if (cDME_m_bNetSync) {
             netCreateNPC_HandleNetNPCCreate(s, target);
         } else {
             Msg7630* p = new Msg7630(*s);
             cNetObj_AddHumanToQueue(target, s->id, p, 0);
         }
     }
-    D_005723C8 = 0;
+    cDME_m_bInCallback = 0;
     return 0x50;
 }
 #undef netCreateNPC_HandleNetNPCCreate /* merge_units */

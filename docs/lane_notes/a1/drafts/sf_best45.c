@@ -32,7 +32,7 @@ struct cSubtitleFont {
 };
 
 extern "C" {
-extern XLib g_Video;
+extern XLib gXLib;
 extern cTexMan* g_TextureMgr;
 const float* XLib_GetVPScale(const XLib*);
 const float* XLib_GetVPOffset(const XLib*);
@@ -47,9 +47,9 @@ int nSFO_Macros_FTOI(float);
 
 static inline void Project(const cVector& pos, int& sx, int& sy)
 {
-    const float* scale = XLib_GetVPScale(&g_Video);
-    const float* offset = XLib_GetVPOffset(&g_Video);
-    cVector p = cMatrix_opMul_cVectorR(XLib_GetCompMat(&g_Video), &pos);
+    const float* scale = XLib_GetVPScale(&gXLib);
+    const float* offset = XLib_GetVPOffset(&gXLib);
+    cVector p = cMatrix_opMul_cVectorR(XLib_GetCompMat(&gXLib), &pos);
     float q = 1.0f / p.w;
     p.x *= scale[0] * q;
     p.y *= scale[1] * q;

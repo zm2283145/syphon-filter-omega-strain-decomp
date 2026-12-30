@@ -76,38 +76,38 @@ int MGCLGetMGCLVersion(char* dst) {
 /* merge_units: end medius_2D0850 */
 
 /* merge_units: begin func_002D0878 */
-extern short D_0048C414;
-extern int D_0048C3D8;
+extern short MGCLGlobalInitFlag;
+extern int MediusReportConnectionIndex;
 #if 0 /* merge_units */
 extern int iTerminateString_void(char *, int);
 #endif /* merge_units */
 int iTerminateString_void(); /* merge_units */
 
-extern int NetSendMessage(int, int, int, int, int, int, void *);extern int D_0048C3A0;
+extern int NetSendMessage(int, int, int, int, int, int, void *);extern int PacketTypeServerCreateGameResponse;
 int MGCLCreateGameResponse(char *a)
 {
     iTerminateString_void(a, 0x15);
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3A0, 0x1C, a) ? -5 : 0;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerCreateGameResponse, 0x1C, a) ? -5 : 0;
 }
 /* merge_units: end func_002D0878 */
 
 /* merge_units: begin func_002D08D8 */
-extern int D_0048C3A8;
+extern int PacketTypeServerJoinGameResponse;
 int MGCLJoinGameResponse(char *a)
 {
     iTerminateString_void(a, 0x15);
     iTerminateString_void(a + 0x16, 0x11);
-    if (D_0048C414 != 1) return -0xC;
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3A8, 0x68, a) ? -5 : 0;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerJoinGameResponse, 0x68, a) ? -5 : 0;
 }
 /* merge_units: end func_002D08D8 */
 
 /* merge_units: begin func_002D0958 */
-extern int D_0048C3B0;
+extern int PacketTypeServerEndGameResponse;
 int MGCLEndGameResponse(char *a)
 {
     iTerminateString_void(a, 0x15);
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3B0, 0x16, a) ? -5 : 0;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerEndGameResponse, 0x16, a) ? -5 : 0;
 }
 /* merge_units: end func_002D0958 */
 
@@ -117,15 +117,15 @@ int MGCLWorldStatusResponse(char *a)
 {
     iTerminateString_void(a, 0x15);
     if (*(int *)(a + 0x20) < 0) return -0xC;
-    if (D_0048C414 != 1) return -0xC;
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3B8, 0x28, a) ? -5 : 0;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, D_0048C3B8, 0x28, a) ? -5 : 0;
 }
 /* merge_units: end func_002D09B8 */
 
 /* merge_units: begin func_002D0A38 */
 typedef struct Msg_0A38 { char pad[0x19C]; int f19C; int f1A0; char pad1a4[0x14]; int f1B8; } Msg_0A38;
-extern int D_0048C3BC;
-extern int D_0048C3F8;
+extern int PacketTypeServerCreateGameOnMeRequest;
+extern int LocalServerCreateGameOnMeCallbackFunctionPtr;
 #if 0 /* merge_units */
 extern int iTerminateString_void(void *, int);
 #endif /* merge_units */
@@ -142,7 +142,7 @@ int MGCLCreateGameOnMeRequest(Msg_0A38 *a, int b)
     iTerminateString_void((char *)a + 0x155, 0x20);
     iTerminateString_void((char *)a + 0x55, 0x100);
     a->f19C = MGCLGetServerType();
-    if (D_0048C414 != 1) return -0xC;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
     if (MGCLGetServerType() == 1 || MGCLGetServerType() == 2) {
         MGCLGetClientAddrList(&a->f1A0);
     } else if (MGCLGetServerType() == 0 || MGCLGetServerType() == 4) {
@@ -151,42 +151,42 @@ int MGCLCreateGameOnMeRequest(Msg_0A38 *a, int b)
     } else {
         return -0xD;
     }
-    r = NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3BC, 0x1D4, a);
-    D_0048C3F8 = b;
+    r = NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerCreateGameOnMeRequest, 0x1D4, a);
+    LocalServerCreateGameOnMeCallbackFunctionPtr = b;
     return r ? -5 : 0;
 }
 /* merge_units: end func_002D0A38 */
 
 /* merge_units: begin func_002D0B58 */
-extern int D_0048C3C4;
-extern int D_0048C3FC;
+extern int PacketTypeServerEndGameOnMeRequest;
+extern int LocalServerEndGameOnMeCallbackFunctionPtr;
 int MGCLEndGameOnMeRequest(char *a, int b)
 {
     int r;
     iTerminateString_void(a, 0x15);
-    if (D_0048C414 != 1) return -0xC;
-    r = NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3C4, 0x1C, a);
-    D_0048C3FC = b;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    r = NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerEndGameOnMeRequest, 0x1C, a);
+    LocalServerEndGameOnMeCallbackFunctionPtr = b;
     return r ? -5 : 0;
 }
 /* merge_units: end func_002D0B58 */
 
 /* merge_units: begin func_002D0BE0 */
-extern int D_0048C3CC;
+extern int PacketTypeWorldReportOnMe;
 int MGCLSendWorldReportOnMe(char *a)
 {
     iTerminateString_void(a, 0x15);
     iTerminateString_void(a + 0x15, 0x40);
     iTerminateString_void(a + 0x155, 0x20);
     iTerminateString_void(a + 0x55, 0x100);
-    if (D_0048C414 != 1) return -0xC;
-    return NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3CC, 0x1A8, a) ? -5 : 0;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
+    return NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeWorldReportOnMe, 0x1A8, a) ? -5 : 0;
 }
 /* merge_units: end func_002D0BE0 */
 
 /* merge_units: begin func_002D0C78 */
-extern int D_0048C3D0;
-extern int D_0048C400;
+extern int PacketTypeServerMoveGameWorldOnMeRequest;
+extern int LocalServerMoveGameWorldOnMeCallbackFunctionPtr;
 #if 0 /* merge_units */
 extern void MGCLGetClientAddrList(char *);
 #endif /* merge_units */
@@ -198,7 +198,7 @@ int MGCLMoveGameWorldOnMe(char *a, int b)
     int r;
     iTerminateString_void(a, 0x15);
     if (*(int *)(a + 0x1C) < 0) return -0xD;
-    if (D_0048C414 != 1) return -0xC;
+    if (MGCLGlobalInitFlag != 1) return -0xC;
     if (MGCLGetServerType() == 1 || MGCLGetServerType() == 2) {
         MGCLGetClientAddrList(a + 0x20);
     } else if (MGCLGetServerType() == 0 || MGCLGetServerType() == 4) {
@@ -207,8 +207,8 @@ int MGCLMoveGameWorldOnMe(char *a, int b)
     } else {
         return -0xD;
     }
-    r = NetSendMessage(0x40, D_0048C3D8, 0xFFFF, 3, D_0048C3D0, 0x50, a);
-    D_0048C400 = b;
+    r = NetSendMessage(0x40, MediusReportConnectionIndex, 0xFFFF, 3, PacketTypeServerMoveGameWorldOnMeRequest, 0x50, a);
+    LocalServerMoveGameWorldOnMeCallbackFunctionPtr = b;
     return r ? -5 : 0;
 }
 #undef MGCLGetClientAddrList /* merge_units */
@@ -258,14 +258,14 @@ void MGCLLocalConnectCallback(A0E28 *a)
 {
     int r;
     if (a->f4 == 1) {
-        D_0048C3D8 = a->f0;
+        MediusReportConnectionIndex = a->f0;
         r = 0;
     } else {
-        D_0048C3D8 = a->f0;
+        MediusReportConnectionIndex = a->f0;
         r = -2;
         printf(D_004AD480, a->fC, a->f8);
     }
-    if (MGCLGetClientConnectCallback() != 0) MGCLGetClientConnectCallback()(D_0048C3D8, r);
+    if (MGCLGetClientConnectCallback() != 0) MGCLGetClientConnectCallback()(MediusReportConnectionIndex, r);
 }
 /* merge_units: end func_002D0E28 */
 

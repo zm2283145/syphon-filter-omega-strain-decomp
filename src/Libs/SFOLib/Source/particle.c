@@ -137,17 +137,17 @@ namespace mu_func_00397A10 { extern "C" void cParticleSpray_NextFrame(); } /* me
 #define cParticleSpray_NextFrame mu_func_00397A10::cParticleSpray_NextFrame /* merge_units */
 
 extern void * const D_004DFA80[];
-extern "C" char D_004DFB50[];
-extern "C" char D_004DFAD8[];
+extern "C" char cParticleBase_vtable[];
+extern "C" char cParticleListItem_cParticleBase_vtable[];
 extern "C" VtableChainObject* cParticleSpray_dtor(VtableChainObject* self,
                                    short deleteFlag)
 {
     if (self) {
         self->vtable = ((char*)D_004DFA80);
         if (self) {
-            self->vtable = D_004DFB50;
+            self->vtable = cParticleBase_vtable;
             if (self)
-                self->vtable = D_004DFAD8;
+                self->vtable = cParticleListItem_cParticleBase_vtable;
         }
         if (deleteFlag > 0)
             operator_delete(self);
@@ -267,7 +267,7 @@ extern char D_004BC5E0[];
 extern char D_004BC600[];
 extern char D_004BC618[];
 extern char D_004BC630[];
-extern char D_0053B540[];
+extern char gParticleSystem[];
 extern int D_0053B5A0;
 extern int D_0053B5A8;
 extern int D_0053B5B0;
@@ -290,7 +290,7 @@ void cParticleSystem_LoadRequestedEffects(S397B20* self, int arg1)
         int j;
         cFileMan_EncodeFilename_charP_cHogFileR_bool(buf, e->name, arg1, 0);
         cParticleSystem_Load_cFileManR(self, buf);
-        id = cParticleSystem_GetEffectID(D_0053B540, e->name);
+        id = cParticleSystem_GetEffectID(gParticleSystem, e->name);
         if (strcmp(e->name, D_004BC5E0) == 0) {
             D_0053B5A0 = id;
         } else if (strcmp(e->name, D_004BC600) == 0) {
@@ -713,15 +713,15 @@ struct Q_0050 { __int128 q; };
 
 
 extern "C" {
-extern char D_00537F80[];
-extern char g_Video[];
-extern char D_00538080[];
-extern char D_0053B6A0[];
+extern char gDmaMan[];
+extern char gXLib[];
+extern char gVU1Man[];
+extern char randomVector[];
 #if 0 /* merge_units */
-extern unsigned char D_0053B540;
+extern unsigned char gParticleSystem;
 #endif /* merge_units */
-extern char D_0053B540 []; /* merge_units */
-#define D_0053B540 (*(unsigned char*)&D_0053B540) /* merge_units */
+extern char gParticleSystem []; /* merge_units */
+#define gParticleSystem (*(unsigned char*)&gParticleSystem) /* merge_units */
 
 extern unsigned int* D_005381C8;
 unsigned int* cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(void* q, int a, int b, int c, int d);
@@ -839,7 +839,7 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
     if (F_(F_(e, 0x120, char*), 0x8F0, int)) {
         V3Copy_0050((V4_0050*)(F_(e, 0x120, char*) + 0x980), (V4_0050*)(e + 0x50));
     }
-    if (!D_0053B540 || !F_(F_(e, 0x120, char*), 0x58, int)) {
+    if (!gParticleSystem || !F_(F_(e, 0x120, char*), 0x58, int)) {
         F_(F_(e, 0x120, char*), 0x98C, float) = F_(F_(e, 0x120, char*), 0x50, float) * c;
     } else {
         F_(F_(e, 0x120, char*), 0x98C, float) = F_(F_(e, 0x120, char*), 0x54, float) * c;
@@ -857,7 +857,7 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
         *(V4_0050*)(e + 0xC0) = V4_0050(el, u, z, w);
         F_(F_(e, 0x120, char*), 0x920, float) = pw;
         F_(F_(e, 0x120, char*), 0x930, float) = pk;
-        D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 0);
+        D_005381C8 = cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 0);
         Vif_PutV(0x11000000);
         Vif_Put(0);
         Vif_PadTo(0xC);
@@ -872,15 +872,15 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
         }
         D_005381C8 += 0x24;
         Vif_PadTo(0);
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, D_005381C8);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, D_005381C8);
         s3 = F_(e, 0x120, char*);
         s7 = F_(e, 0x70, char*);
         left = F_(e, 0x6C, int);
         u -= v;
         z += F_(s3, 0x44, float);
         w += F_(s3, 0x48, float);
-        F_(s3, 0xB0, u64_t) = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), F_(s3, 0x74, int)));
-        F_(s3, 0xC0, u64_t) = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(g_Video), F_(s3, 0x74, int)));
+        F_(s3, 0xB0, u64_t) = *cTexture_GetTEX1_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), F_(s3, 0x74, int)));
+        F_(s3, 0xC0, u64_t) = *cTexture_GetTEX0_1(cTexMan_GetHalTexture(XLib_GetTexMan(gXLib), F_(s3, 0x74, int)));
         lim = 0x21;
         if (F_(s3, 0x64, unsigned char)) {
             F_(s3, 0xB8, u64_t) = 0x15;
@@ -889,7 +889,7 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
             F_(s3, 0xD0, u64_t) = 1 | ((u64_t)0x612F4000 << 32);
             F_(s3, 0xD8, u64_t) = 1 | ((u64_t)0x602F4000 << 32);
         }
-        p = (u64_t*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(D_00537F80, 1, 1, 0, 1);
+        p = (u64_t*)cDmaMan_BeginChain_eDmaChannel_eDmaMode_int_bool(gDmaMan, 1, 1, 0, 1);
         *p = 0;
         p++;
         while (left > 0) {
@@ -901,19 +901,19 @@ extern "C" void cParticleSpray_Render(char* e, float t, float a, float b, float 
             p++;
             MEMCPY16(p, s3 + 0x80, 0xC);
             p += 0x18;
-            *(Q_0050*)p = *cRandomVector_Vector(D_0053B6A0, (int)(s7 + left));
+            *(Q_0050*)p = *cRandomVector_Vector(randomVector, (int)(s7 + left));
             p += 2;
-            *p = cVU1Man_GetMSCAL(D_00538080, 0x16);
+            *p = cVU1Man_GetMSCAL(gVU1Man, 0x16);
             p++;
             *p = 0;
             p++;
             left -= n;
         }
-        cDmaMan_EndChain_int_ulongP(D_00537F80, 1, p);
+        cDmaMan_EndChain_int_ulongP(gDmaMan, 1, p);
         if (u < 0.0f) u = u; /* no-op on purpose: retail keeps this compare (its body was compiled out) */
     }
 }
-#undef D_0053B540 /* merge_units */
+#undef gParticleSystem /* merge_units */
 #undef cTexMan_GetHalTexture /* merge_units */
 #undef cRandomVector_Vector /* merge_units */
 static inline void merge_flush_func_00398590(void) {} /* merge_units */
@@ -1075,7 +1075,7 @@ extern "C" void cParticleSpray_NextFrame(Obj* self, Mgr* mgr, M_00398B20* m, V_0
         if (self->x124 > 0) {
             void* xx = &id;
             UnitMtx(&id);
-            Obj* n = cParticle_AddChild(mgr, 0, GetEffectID__15cParticleSystemCFRC1(D_0053B540, self->info->x170), &id, f);
+            Obj* n = cParticle_AddChild(mgr, 0, GetEffectID__15cParticleSystemCFRC1(gParticleSystem, self->info->x170), &id, f);
             if (!self->info->x9CC) {
                 self->x124--;
             }
@@ -1398,7 +1398,7 @@ typedef struct G_00399080 {
 } G_00399080;
 extern G_00399080 D_00539210;
 extern long long D_005381F8;
-extern long long D_004BC1B0[];
+extern long long XLib_alphaBlendModes[];
 extern char D_0053B544[];
 #if 0 /* merge_units */
 extern V4 D_004BC550;
@@ -1444,7 +1444,7 @@ void* cLList_cParticleDefinitionPtr_opIndex(void* self, int n);
 #define g_DrawMode (D_00539210.fD0)
 #define D_005392D8 (D_00539210.fD8)
 
-#define RS ((Rs_00399080*)g_Video)
+#define RS ((Rs_00399080*)gXLib)
 
 static inline unsigned char Prim(void) { if (g_DrawMode & 1) return 3; return 2; }
 static inline int Mode(void) { if (g_DrawMode & 1) return 0x41; return 0x62; }
@@ -1461,19 +1461,19 @@ static inline void Begin(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 static inline void Flush(int& n)
 {
-    XLib_DrawSprites(g_Video);
+    XLib_DrawSprites(gXLib);
     Begin();
     n = 0;
 }
 static inline void EmitC(const V4& pos, const V4& col)
 {
     Ent_00399080* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -1490,7 +1490,7 @@ static inline V4* UVW1(const V4& uv) { return UVW0(uv); }
 static inline void Emit(V4 pos, const V4& col, const V4& uv)
 {
     Ent_00399080* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], &pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], &col);
@@ -1507,7 +1507,7 @@ static inline void Restart(void)
                 D_00539234++;
             } else {
                 if (D_00539220 > 0) D_0053922C[D_00539220 - 1] = D_00539230;
-                { int v; int j; Rec_00399080* s; v = D_00539238 - 1; s = ((Rec_00399080**)(g_Video + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->v[j] = v; }
+                { int v; int j; Rec_00399080* s; v = D_00539238 - 1; s = ((Rec_00399080**)(gXLib + 0xFD4))[D_00539210.f10 * 14] + D_00539220; j = 0; for (; j < 12; j++) s->v[j] = v; }
                 D_00539230 = 0;
                 D_00539234 = 0;
                 D_00539228++;
@@ -1537,7 +1537,7 @@ extern "C" void cParticleBox_Render(Self* self)
     Found* found;
     if (At(self, 0) == 0) return;
     col.Set(self->info->f140, self->info->f144, self->info->f148, 1.0f);
-    D_005392D8 = D_004BC1B0[self->info->f38];
+    D_005392D8 = XLib_alphaBlendModes[self->info->f38];
     g_DrawMode = 5;
     n = 0;
     Begin();
@@ -1546,7 +1546,7 @@ extern "C" void cParticleBox_Render(Self* self)
         int k;
         found = 0;
         for (k = 0; k < self->info->f180; k++) {
-            found = *(Found**)cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->info->sub[k]));
+            found = *(Found**)cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(gParticleSystem, &self->info->sub[k]));
             if (found->fC == 0) break;
             found = 0;
         }
@@ -1588,7 +1588,7 @@ extern "C" void cParticleBox_Render(Self* self)
                 }
             }
         }
-        if (n > 0) XLib_DrawSprites(g_Video);
+        if (n > 0) XLib_DrawSprites(gXLib);
     } else {
         if (!D_0053BB40) {
             D_0053BB40 = 1;
@@ -1627,7 +1627,7 @@ extern "C" void cParticleBox_Render(Self* self)
                 }
             }
         }
-        if (n > 0) XLib_DrawStrip(g_Video);
+        if (n > 0) XLib_DrawStrip(gXLib);
     }
 }
 #undef D_004BC550 /* merge_units */
@@ -1877,7 +1877,7 @@ namespace mu_func_0039A000 { extern "C" void* cParticle_AddChild(cParticle* syst
 
 
 
-extern cWind D_0053B5C0;
+extern cWind cParticle_wind;
 }
 
 static inline tPiece* At_0039A000(cParticleBox* s, int i)
@@ -1905,7 +1905,7 @@ extern "C" void WeatherEmitter_Update(cParticleBox* self, cParticle* system, con
     if (self->definition->numChildren > 0) {
         int i;
         for (i = 0; i < self->definition->numChildren; i++) {
-            cBoxDefinition* d = *cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(D_0053B540, &self->definition->child[i]));
+            cBoxDefinition* d = *cLList_cParticleDefinitionPtr_opIndex(D_0053B544, GetEffectID__15cParticleSystemCFRC1(gParticleSystem, &self->definition->child[i]));
             if (d && d->numParticles == 0) {
                 childDef = d;
                 childCount = self->particleCount / 12;
@@ -1977,12 +1977,12 @@ extern "C" void WeatherEmitter_Update(cParticleBox* self, cParticle* system, con
                 if (localWind) {
                     pos += MulG(*localWind, self->definition->windForce);
                 } else {
-                    cVector wind(D_0053B5C0.wind[0]);
+                    cVector wind(cParticle_wind.wind[0]);
                     if (self->type == 0) {
                         cVector windTurbulence(MulW(Unit(pos), 0.4f));
-                        wind += cWind_GetTurbulence_cVectorR(&D_0053B5C0, windTurbulence);
+                        wind += cWind_GetTurbulence_cVectorR(&cParticle_wind, windTurbulence);
                     } else {
-                        wind += cWind_GetTurbulence_float_float_float(&D_0053B5C0, piece->velX, piece->velY, piece->velZ);
+                        wind += cWind_GetTurbulence_float_float_float(&cParticle_wind, piece->velX, piece->velY, piece->velZ);
                     }
                     pos += wind * self->definition->windForce;
                 }

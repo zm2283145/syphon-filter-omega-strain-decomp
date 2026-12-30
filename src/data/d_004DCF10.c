@@ -9,12 +9,12 @@ extern void cMessage_getSOBJClassId();
 extern void cNetMsg_Pack();
 extern void cNetMsg_dtor();
 
-void *D_004DCF10[8] = {
+void *cNetMsg_vtable[8] = {
     0, 0, &cNetMsg_dtor, 0,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DCF30[8] = {
+void *cBeamMsg_vtable[8] = {
     0, 0, &cBeamMsg_dtor, &cBeamMsg_Clone,
     &cNetMsg_Pack, &cBeamMsg_getSOBJClassId, &cBeamMsg_Pack, &cBeamMsg_GetMsgId,
 };

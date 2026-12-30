@@ -2,8 +2,8 @@
 #define F_(b, o, T) (*(T*)((char*)(b) + (o)))
 #define NULL 0
 #pragma mpwc_relax on
-extern char *D_0051F098;
+extern char *cNetLabelMsg_m_Name;
 
 void StaticInit_NetLabelMsg(void) {
-    D_0051F098 = "NetLabelMsg";
+    cNetLabelMsg_m_Name = "NetLabelMsg";
 }

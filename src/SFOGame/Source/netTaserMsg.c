@@ -10,9 +10,9 @@
 
 typedef struct Visitor { void* vtable; char data[0x20]; unsigned char mode; char pad[3]; int unk28; char pad2[0x24]; } Visitor;
 
-extern char D_00504050[];
-extern char D_004DCDA0[];
-extern char D_004DCF10[];
+extern char cNetTaserMsg_m_Name[];
+extern char cNetTaserMsg_vtable[];
+extern char cNetMsg_vtable[];
 extern void cMessage_ctor_cMessageNameR(Visitor* v, void* arg);
 extern void cNetTaserMsg_UnpackAndProcess(void* v, void* target);
 extern void* cMessage_dtor(void* v, short flags);
@@ -21,12 +21,12 @@ extern void* cMessage_dtor(void* v, short flags);
 void cNetTaserMsg_NetReceive(void* self)
 {
     Visitor v;
-    cMessage_ctor_cMessageNameR(&v, D_00504050);
-    v.vtable = D_004DCDA0;
+    cMessage_ctor_cMessageNameR(&v, cNetTaserMsg_m_Name);
+    v.vtable = cNetTaserMsg_vtable;
     v.mode = 2;
     v.unk28 = 0;
     cNetTaserMsg_UnpackAndProcess(&v, self);
-    v.vtable = D_004DCF10;
+    v.vtable = cNetMsg_vtable;
     cMessage_dtor(&v, 0);
 }
 static inline void merge_flush_func_0027BB00(void) {} /* merge_units */
@@ -50,8 +50,8 @@ typedef struct cNetTaserMsg {
     Vec4_27BB70 pos;
 } cNetTaserMsg;
 typedef struct T_0027BB70 { char pad[0x4C]; int kind; char pad2[0x3524 - 0x50]; int* held; } T_0027BB70;
-extern unsigned char* D_005061D0;
-extern int g_HumanActorClassKey[];
+extern unsigned char* cNetMsg_sBuffPtr;
+extern int cHuman_mSubclassId[];
 extern "C" void cNetMsg_GetGOBJ(int* out);
 extern "C" float cNetMsg_GetFloat_void(void);
 extern "C" void cAirTaser_Release(int h);
@@ -59,15 +59,15 @@ extern "C" void cAirTaser_BeginShocking_cHumanP_int_cVector(int h, int target, i
 extern "C" void cAirTaser_Shoot_cGOBJP_bool_int_cVector(int h, int target, unsigned char b, int c, Vec4_27BB70 v);
 
 /* Returns the human actor class key. */
-static inline int Key0() { int* p = g_HumanActorClassKey; return *p; }
+static inline int Key0() { int* p = cHuman_mSubclassId; return *p; }
 /* Returns the held value of the taser. */
 static inline int Held(T_0027BB70* t) { int* h = t->held; return *h; }
 /* Reads a signed byte from the network stream. */
 static inline signed char ReadS8(void)
 {
     /* Packet fields are signed bytes even though the shared cursor is unsigned. */
-    signed char v = *(signed char*)D_005061D0;
-    D_005061D0++;
+    signed char v = *(signed char*)cNetMsg_sBuffPtr;
+    cNetMsg_sBuffPtr++;
     return v;
 }
 
@@ -109,8 +109,8 @@ static inline void merge_flush_func_0027BB70(void) {} /* merge_units */
 #pragma push /* merge_units */
 /* Reads a little-endian 16-bit value from the cursor. */
 static inline short ReadShort(void) {
-    unsigned char lo = *D_005061D0++;
-    unsigned char hi = *D_005061D0++;
+    unsigned char lo = *cNetMsg_sBuffPtr++;
+    unsigned char hi = *cNetMsg_sBuffPtr++;
     return lo + (hi << 8);
 }
 
@@ -148,8 +148,8 @@ extern void cNetMsg_PutFloat(float f);
 /* Writes a byte to the network stream. */
 static inline void WriteU8(unsigned char v)
 {
-    *D_005061D0 = v;
-    D_005061D0++;
+    *cNetMsg_sBuffPtr = v;
+    cNetMsg_sBuffPtr++;
 }
 
 /* cNetTaserMsg virtual 4: writes the mode; unless mode 2, also the target, position and three parameters. */

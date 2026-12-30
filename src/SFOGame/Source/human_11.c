@@ -889,9 +889,9 @@ struct Actor_001A80E0 {
 extern "C" {
 extern signed char D_004E1D88;
 extern int D_004E1D90, D_004E1D94, D_004E1D98, D_004E1D9C;
-extern TblE SecondaryStateTable[];
-extern char D_004A03C8[], D_004A03D0[], D_004A03D8[];
-extern float D_004A0410, D_004A0420, D_0049CFF0;
+extern TblE nHumanIk_cHumanIkRoutine_modeList[];
+extern char cHumanCollisionRoutine_kFloorAnchorName[], cHumanCollisionRoutine_kLedgeAnchorName[], cHumanCollisionRoutine_kLadderAnchorName[];
+extern float cHumanCollisionRoutine_kFeetToLadderAnchorDist, D_004A0420, D_0049CFF0;
 void* cSkaSystem_GetAnchor(void* p, void* key);
 #if 0 /* merge_units */
 float cSkaAnimAnchor_GetWeight(void* r);
@@ -1114,7 +1114,7 @@ static inline void InvRot(V_001A80E0* out, const V_001A80E0* v, V_001A80E0* q) {
 static inline u8 Within(V_001A80E0* v, float r) { float r2 = r * r; u8 b = LenSq(v) < r2; return b; }
 static inline float GetZ(const V_001A80E0* v) { return v->z; }
 static inline void ZOnly(V_001A80E0* d, float z) { __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(d) : "memory"); d->z = z; }
-static inline u8 TblOk(Tgt* t) { bool r = false; if (((u8*)&SecondaryStateTable[t->b310])[0x4C] && ((u8*)&SecondaryStateTable[t->b311])[0x4C]) r = true; return (int)r; }
+static inline u8 TblOk(Tgt* t) { bool r = false; if (((u8*)&nHumanIk_cHumanIkRoutine_modeList[t->b310])[0x4C] && ((u8*)&nHumanIk_cHumanIkRoutine_modeList[t->b311])[0x4C]) r = true; return (int)r; }
 
 void cHuman_DeriveMotionParamsFromDestinationParams(Actor_001A80E0* a)
 {
@@ -1162,8 +1162,8 @@ void cHuman_DeriveMotionParamsFromDestinationParams(Actor_001A80E0* a)
             a->b30AD = 0;
             p = a->phys;
             tz = &a->target.z;
-            r1 = cSkaSystem_GetAnchor(p->f0C, D_004A03D0);
-            r2 = cSkaSystem_GetAnchor(p->f0C, D_004A03D8);
+            r1 = cSkaSystem_GetAnchor(p->f0C, cHumanCollisionRoutine_kLedgeAnchorName);
+            r2 = cSkaSystem_GetAnchor(p->f0C, cHumanCollisionRoutine_kLadderAnchorName);
             w1 = cSkaAnimAnchor_GetWeight(r1);
             w2 = cSkaAnimAnchor_GetWeight(r2);
             sum = w1 + w2;
@@ -1171,11 +1171,11 @@ void cHuman_DeriveMotionParamsFromDestinationParams(Actor_001A80E0* a)
                 float t = w2 / sum;
                 V_001A80E0 e = Vec4_Lerp(cSkaAnimAnchor_GetPosition(r1), cSkaAnimAnchor_GetPosition(r2), t);
                 V_001A80E0 off;
-                cVector_ctor_float_float_float_float(&off, 0.0f, 0.0f, -D_004A0410, 0.0f);
+                cVector_ctor_float_float_float_float(&off, 0.0f, 0.0f, -cHumanCollisionRoutine_kFeetToLadderAnchorDist, 0.0f);
                 cVector_opAdd(&c, &e, &off);
                 pc = &c;
             } else {
-                cVector_ctor_cVectorR(&c, cSkaAnimAnchor_GetPosition(cSkaSystem_GetAnchor(p->f0C, D_004A03C8)));
+                cVector_ctor_cVectorR(&c, cSkaAnimAnchor_GetPosition(cSkaSystem_GetAnchor(p->f0C, cHumanCollisionRoutine_kFloorAnchorName)));
                 pc = &c;
             }
             { float zz = *tz - pc->z; V_001A80E0* pd = &d16; __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pd) : "memory"); { V_001A80E0* pz = &d16; pz->z = zz; } }
@@ -1584,15 +1584,15 @@ struct VO {
 #define VO_(o) ((VO*)(o))
 
 extern "C" {
-extern unsigned char g_IsMultiplayer;
-extern int g_HumanActorClassKey;
+extern unsigned char cDME_m_bIsMultiplayer;
+extern int cHuman_mSubclassId;
 extern float g_DefaultMotionTransition;
 extern char D_0049D048[], D_0049DBC0[], D_0049E080[], D_0049E4A0[], D_0049E4D0[], D_0049E500[], D_0049E520[];
 extern char D_0049E540[], D_0049E558[], D_0049E570[], D_0049E590[], D_0049E5B0[], D_0049E5C8[], D_0049E5E0[];
 extern char D_0049E600[], D_0049E620[], D_0049E640[];
-extern char D_004D9180[]; extern char D_004D9360[]; extern void* const D_004DA930[]; extern char D_004DA950[]; extern char D_004DCC70[]; extern char D_004E00E0[]; extern char D_004E01A0[];
-extern char D_004E0840[], g_LosCheckService[], D_004FF2B0[], g_Game[], D_00542B60[], g_LosRequestMsgClass[], g_CasEventMsgClass[];
-extern char g_ActorActionMsgClass[], g_TeleportMsgClass[];
+extern char cLosRequestMessage_vtable[]; extern char nMSGLIB_cMoveMsg_Template_1_vtable[]; extern void* const cSkaAnimEndedMessage_vtable[]; extern char D_004DA950[]; extern char nMSGGAME_cAIBodyMovedMsg_vtable[]; extern char nMSGLIB_cCharActionMsg_InteractParams_vtable[]; extern char nMSGLIB_cCharActionMsg_ObjectId_vtable[];
+extern char nMSGLIB_cCharActionMsg_vtable[], cLosManager_cCollisionModelList_Game_mSystemName[], nMSGGAME_cAIBodyMovedMsg_name[], gGameSystem[], cSkaAnimEndedMessage_mName[], cLosRequestMessage_mName[], nMSGLIB_cCharEventMsg_mName[];
+extern char nMSGLIB_cCharActionMsg_mName[], nMSGLIB_cMoveMsg_Template_1_mName[];
 extern signed char D_004EED58;
 extern char D_004EED60[];
 
@@ -2125,7 +2125,7 @@ static inline unsigned char IsLoc(char* a)
 }
 static inline void QCp(void* d, const void* s) { const void* ss = s; void* dd = d; __int128 q; __asm__ volatile("lq %0, 0x0(%2)\n sq %0, 0x0(%1)" : "=&r"(q) : "r"(dd), "r"(ss) : "memory"); }
 #define NETFLAG(bit, on) \
-    if (g_IsMultiplayer) { unsigned char* np = (unsigned char*)AP(0x3584); if (np && AB(0x14)) { if (on) np[0x50] |= (bit); else np[0x50] &= ~(bit); } }
+    if (cDME_m_bIsMultiplayer) { unsigned char* np = (unsigned char*)AP(0x3584); if (np && AB(0x14)) { if (on) np[0x50] |= (bit); else np[0x50] &= ~(bit); } }
 /* NAME_COPY_N: the empty asm in the else arm is a scheduling barrier that keeps the zero store unhoisted. */
 #define NAME_COPY_N(dst, src) \
     { \
@@ -2144,13 +2144,13 @@ static inline void XDtor(XS* x) { cArray_cTimedEvent_dtor(x->tail, -1); cArray_F
     Ev30 c; \
     char* ep = c.c; \
     cMessage_ctor_cMessageR(ep, m); \
-    PP(ep, 0) = D_004E0840; \
+    PP(ep, 0) = nMSGLIB_cCharActionMsg_vtable; \
     PI(ep, 0x24) = MI(0x24); \
     *(signed char*)(ep + 0x28) = *(signed char*)(m + 0x28); \
     PB(&c, 0x20) = 4; \
     PI(&c, 0x1C) = 0x40; \
     QueueMessage_cMessageR_cSystemP_int(ep, a, f); \
-    PP(&c, 0) = D_004E0840; \
+    PP(&c, 0) = nMSGLIB_cCharActionMsg_vtable; \
     cMessage_dtor(ep, 0); \
 }
 typedef void (*FnPV)(char*, void*);
@@ -2229,7 +2229,7 @@ static inline unsigned char IsDown(char* a)
 }
 static inline void FailInit(char* p)
 {
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     PP(p, 0) = D_004DA950;
     PI(p, 0x24) = 9;
     PI(p, 0x28) = -1;
@@ -2237,15 +2237,15 @@ static inline void FailInit(char* p)
 }
 static inline void EvInit(char* p, int id, unsigned char b)
 {
-    cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-    PP(p, 0) = D_004E0840;
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+    PP(p, 0) = nMSGLIB_cCharActionMsg_vtable;
     PI(p, 0x24) = id;
     PB(p, 0x28) = b;
 }
 struct FailEv {
     char c[0x40];
     FailEv() {
-        cMessage_ctor_cMessageNameR(this, g_CasEventMsgClass);
+        cMessage_ctor_cMessageNameR(this, nMSGLIB_cCharEventMsg_mName);
         PP(this, 0) = D_004DA950;
         PI(this, 0x24) = 9;
         PI(this, 0x28) = -1;
@@ -2759,8 +2759,8 @@ inline void CtlT::SelX2(const RTU& rtr, const ST& sr)
 #undef rtp
 #undef rsel
 struct OSE0 { char c[0x40];
-    OSE0(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = ((char*)D_004DA930); PI(ep, 0x24) = 0; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE0() { PP(this, 0) = ((char*)D_004DA930); cMessage_dtor(this, 0); } } __attribute__((aligned(16)));
+    OSE0(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, cSkaAnimEndedMessage_mName); PP(ep, 0) = ((char*)cSkaAnimEndedMessage_vtable); PI(ep, 0x24) = 0; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE0() { PP(this, 0) = ((char*)cSkaAnimEndedMessage_vtable); cMessage_dtor(this, 0); } } __attribute__((aligned(16)));
 struct MRT { char c[0xA0];
     MRT(Key30* k, const RT& r2, const RT& r1, const OSE0& ev) { char* mp = c; cString16N_3_ctor_cString16NR(mp, k); cPointer_cSkaNode_ctor_cSkaNodeP(mp + 0x30, 0); cSkaPlaybackGroupId_ctor_int(mp + 0x34, -1); cSkaCrossFadeDuration_ctor_cSkaCrossFadeDurationR(mp + 0x3C, (void*)&r2); cSkaCrossFadeDuration_ctor_cSkaCrossFadeDurationR(mp + 0x4C, (void*)&r1); cSkaAnimEndedMessage_ctor_cSkaAnimEndedMessageR(mp + 0x5C, (void*)&ev); }
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~MRT() { cSkaAnimEndedMessage_dtor(c + 0x5C, -1); cPointer_cSkaNode_dtor(c + 0x30, -1); }
@@ -2780,8 +2780,8 @@ struct FT { char c[0x30];
     char* q() { return c; } } __attribute__((aligned(16)));
 static inline void ESend(const FT& e, char* d, int f) { QueueMessage_cMessageR_cSystemP_int((char*)&e, d, f); }
 struct OSE { char c[0x40];
-    OSE(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, D_00542B60); PP(ep, 0) = ((char*)D_004DA930); PI(ep, 0x24) = 1; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE() { PP(this, 0) = ((char*)D_004DA930); cMessage_dtor(this, 0); }
+    OSE(char* a) { char* ep = c; cMessage_ctor_cMessageNameR(ep, cSkaAnimEndedMessage_mName); PP(ep, 0) = ((char*)cSkaAnimEndedMessage_vtable); PI(ep, 0x24) = 1; PB(ep, 0x28) = 0; PP(ep, 0x2C) = a; PB(ep, 0x30) = 0; PI(ep, 0x34) = 0; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~OSE() { PP(this, 0) = ((char*)cSkaAnimEndedMessage_vtable); cMessage_dtor(this, 0); }
     void* p() { return this; } } __attribute__((aligned(16)));
 static inline unsigned char ROS(char* s, Key30* k, int f, const OSE& e) { return Secondary_RequestOneShot(s, k, f, (void*)&e); }
 struct FireT { char c[0x30]; FireT(char* p) { cObjectId_ctor_cObjectIdR(this, p); PI(this, 4) = PI(p, 4); PB(this, 8) = PB(p, 8); cVector_ctor_cVectorR(c + 0x10, p + 0x10); PF(this, 0x20) = PF(p, 0x20); } } __attribute__((aligned(16)));
@@ -2807,12 +2807,12 @@ static inline void DirTailP(char* a, char* m, V4* d, char* dp)
 }
 
 #define NETFP(bit, src) \
-    { unsigned char* op = (unsigned char*)(src); if (g_IsMultiplayer) { unsigned char* np = (unsigned char*)AP(0x3584); if (np && AB(0x14)) { if (*op) np[0x50] |= (bit); else np[0x50] &= ~(bit); } } }
+    { unsigned char* op = (unsigned char*)(src); if (cDME_m_bIsMultiplayer) { unsigned char* np = (unsigned char*)AP(0x3584); if (np && AB(0x14)) { if (*op) np[0x50] |= (bit); else np[0x50] &= ~(bit); } } }
 static inline void SetA0(char* w, unsigned char v) { w[0xA0] = v; }
 static inline void LnkF(char* x, char* y) { char* xc = x; char* yc = y; cTreeNode_cSkaSystemPtr_AttachChild(xc + 0x100, yc + 0x100); }
 static inline void QCp2(void* d, const void* s) { __int128 q; __asm__ volatile("lq %0, 0x0(%0)" : "=r"(q) : "0"(s) : "memory"); void* dd = d; __asm__ volatile("sq %0, 0x0(%1)" : : "r"(q), "r"(dd) : "memory"); }
 static inline void LnkH(char* y, char* x) { char* xc; char* yc; yc = y; xc = x; cTreeNode_cSkaSystemPtr_AttachChild(xc + 0x100, yc + 0x100); }
-static inline bool IsCls2(char* p) { int d = g_HumanActorClassKey; int k = PI(p, 0x4C); return k == d; }
+static inline bool IsCls2(char* p) { int d = cHuman_mSubclassId; int k = PI(p, 0x4C); return k == d; }
 static inline bool NotB(unsigned char v) { return !v; }
 static inline VC FlPos(char* a) { return *(const VC*)cSkaAnimAnchor_GetPosition(cHuman_GetFloorAnchor_void_2(a)); }
 static inline unsigned char AtFlY(char* m, const VC& fl) { V4* mp; unsigned char e, e2; mp = (V4*)(m + 0x30); e = 0; e2 = 0; if (MF(0x30) == fl.x && mp->y == fl.y) e2 = 1; if (e2 && mp->z == fl.z) e = 1; return e; }
@@ -2833,7 +2833,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
             AB(0x30AD) = 0;
             break;
         case 13:
-            if (g_IsMultiplayer) {
+            if (cDME_m_bIsMultiplayer) {
                 if (!AB(0x14) && IsLoc(a)) {
                     if (MU(0xC) < AU(0x3594)) {
                         printf(D_0049E4A0, MU(0xC), AU(0x3594));
@@ -2862,8 +2862,8 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 { char* hp = h2.c; cVector_ctor_void(hp + 0x10); cCollisionFace_ctor_void(hp + 0x20); }
                                 {
                                 char* ep = ev1.c;
-                                cMessage_ctor_cMessageNameR(ep, g_LosRequestMsgClass);
-                                PP(ep, 0) = D_004D9180;
+                                cMessage_ctor_cMessageNameR(ep, cLosRequestMessage_mName);
+                                PP(ep, 0) = cLosRequestMessage_vtable;
                                 PI(ep, 0x24) = 0;
                                 PI(ep, 0x28) = 0;
                                 PP(ep, 0x2C) = h1.c;
@@ -2877,8 +2877,8 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 }
                                 {
                                 char* ep = ev2.c;
-                                cMessage_ctor_cMessageNameR(ep, g_LosRequestMsgClass);
-                                PP(ep, 0) = D_004D9180;
+                                cMessage_ctor_cMessageNameR(ep, cLosRequestMessage_mName);
+                                PP(ep, 0) = cLosRequestMessage_vtable;
                                 PI(ep, 0x24) = 0;
                                 PI(ep, 0x28) = 0;
                                 PP(ep, 0x2C) = h2.c;
@@ -2890,7 +2890,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 PB(ep, 0x5C) = 0;
                                 cLosRequestMessage_MakeSureWValuesAreCorrect(ep);
                                 }
-                                svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                                svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                                 v = TrackedRef_GetIfValid(Word_GetValue(Actor_GetRegionTrackedRef(a)));
                                 if (v) LosProvider_SeedRegion(LosProvider_Get_1AE360(svc), v);
                                 VO_(svc)->f01(&ev1);
@@ -2898,20 +2898,20 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                                 if ((*(unsigned char*)h1.c || *(unsigned char*)h2.c) && IsLoc(a)) {
                                     char* ep; char* src; void* mx;
                                     ep = ev3.c; src = m + 0x30;
-                                    cMessage_ctor_cMessageNameR(ep, g_TeleportMsgClass);
-                                    PP(ep, 0) = D_004D9360;
+                                    cMessage_ctor_cMessageNameR(ep, nMSGLIB_cMoveMsg_Template_1_mName);
+                                    PP(ep, 0) = nMSGLIB_cMoveMsg_Template_1_vtable;
                                     PB(ep, 0x24) = 0;
                                     mx = cMatrix_GetUnit();
                                     SetPt(ep + 0x30, mx, src);
                                     PB(&ev3, 0x20) = 1;
                                     QueueMessage_cMessageR_cSystemP_int(ep, a, 1);
-                                    PP(&ev3, 0) = D_004D9360;
+                                    PP(&ev3, 0) = nMSGLIB_cMoveMsg_Template_1_vtable;
                                     cMessage_dtor(ep, 0);
                                 }
                                 AI(0x3580) = t;
-                                PP(&ev2, 0) = D_004D9180;
+                                PP(&ev2, 0) = cLosRequestMessage_vtable;
                                 cMessage_dtor(&ev2, 0);
-                                PP(&ev1, 0) = D_004D9180;
+                                PP(&ev1, 0) = cLosRequestMessage_vtable;
                                 cMessage_dtor(&ev1, 0);
                                 cCollisionFace_dtor(h2.c + 0x20, -1);
                                 cCollisionFace_dtor(h1.c + 0x20, -1);
@@ -3170,20 +3170,20 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
         if (AI(0x320C) == 0 && !((AI(0x3248) >> 30) & 1)) {
             BitArray_Assign(a + 0x3248, 0x1F, 0);
             BitArray_Assign(a + 0x3248, 0x1E, 1);
-            if (g_IsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xB; }
+            if (cDME_m_bIsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xB; }
         }
         break;
     case 0xC:
         if (AI(0x320C) == 0 && !((AI(0x3248) >> 31) & 1)) {
             BitArray_Assign(a + 0x3248, 0x1E, 0);
             BitArray_Assign(a + 0x3248, 0x1F, 1);
-            if (g_IsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xC; }
+            if (cDME_m_bIsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xC; }
         }
         break;
     case 0xD:
         BitArray_Assign(a + 0x3248, 0x1E, 0);
         BitArray_Assign(a + 0x3248, 0x1F, 0);
-        if (g_IsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xD; }
+        if (cDME_m_bIsMultiplayer) { char* np = AP(0x3584); if (np && AB(0x14)) np[0x51] = 0xD; }
         break;
     case 0xE:
         if (AI(0x320C) == 0) {
@@ -3225,7 +3225,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
     case 0x11:
         if (AP(0x3310) && !IsDown(a) &&
             (((AI(0x320C) == 7 || AI(0x320C) == 8) && cHumanCollisionRoutine_CanClimbUpFromHang(AP(0x3310))) || (!AB(0x14) && IsLoc(a)))) {
-            if (g_IsMultiplayer && AB(0x14) && IsLoc(a)) FwdMsg(a, m, 0);
+            if (cDME_m_bIsMultiplayer && AB(0x14) && IsLoc(a)) FwdMsg(a, m, 0);
             {
                 PNT(a, KT(D_0049E540), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x2E, a), 1, 0x2F, a), 3, 0x30, a), 5, 0x31, a), 6, 0x32, a), 1);
             }
@@ -3240,7 +3240,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
     case 0x13:
         if (!IsDown(a)) {
             if (((AI(0x3210) >> 7) & 1) || ((AI(0x3210) >> 8) & 1) || (!AB(0x14) && IsLoc(a))) {
-                if (g_IsMultiplayer && AB(0x14) && IsLoc(a)) FwdMsg(a, m, 0);
+                if (cDME_m_bIsMultiplayer && AB(0x14) && IsLoc(a)) FwdMsg(a, m, 0);
                 BitArray_Assign(a + 0x3248, 0xA, 0);
                 BitArray_Assign(a + 0x3248, 0xB, 0);
                 BitArray_Assign(a + 0x3248, 0xC, 0);
@@ -3352,18 +3352,18 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                     EvInit(ep, 0x2E, 0);
                     PB(&e, 0x20) = 1;
                     QueueMessage_cMessageR_cSystemP_int(ep, o, 1);
-                    PP(&e, 0) = D_004E0840;
+                    PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
                     cMessage_dtor(ep, 0);
                 }
                 if (IsLoc(a) && AB(0x14)) {
                     Ev30 e;
                     char* ep = e.c;
-                    cAIGOBJMsg_ctor(ep, D_004FF2B0, cGobjController_Gobj(AP(0x58)));
-                    PP(ep, 0) = D_004DCC70;
+                    cAIGOBJMsg_ctor(ep, nMSGGAME_cAIBodyMovedMsg_name, cGobjController_Gobj(AP(0x58)));
+                    PP(ep, 0) = nMSGGAME_cAIBodyMovedMsg_vtable;
                     PB(ep, 0x28) = 1;
                     PB(&e, 0x20) = 2;
                     QueueMessage_cMessageR_cSystemP_int(ep, o, 0);
-                    PP(&e, 0) = D_004DCC70;
+                    PP(&e, 0) = nMSGGAME_cAIBodyMovedMsg_vtable;
                     cAIGOBJMsg_dtor(ep, 0);
                 }
                 {
@@ -3373,16 +3373,16 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                 {
                     PNT(a, KT(D_0049E570), RT(g_DefaultMotionTransition), cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(cSkaAnimCheckpoints_ActivateCheckpoint(XT().p(), 0, 0x77, a), 1, 0x78, a), 3, 0x79, a), 5, 0x7A, a), 6, 0x7B, a), 0);
                 }
-                if (g_IsMultiplayer && AB(0x14)) {
+                if (cDME_m_bIsMultiplayer && AB(0x14)) {
                     Ev30 c;
                     char* ep = c.c;
                     cCharActionMsg_ctor_cCharActionMsgR(ep, m);
-                    PP(ep, 0) = D_004E01A0;
+                    PP(ep, 0) = nMSGLIB_cCharActionMsg_ObjectId_vtable;
                     cObjectId_ctor_cObjectIdR(ep + 0x2C, m + 0x2C);
                     PB(&c, 0x20) = 4;
                     PI(&c, 0x1C) = 0x40;
                     QueueMessage_cMessageR_cSystemP_int(ep, a, 1);
-                    PP(&c, 0) = D_004E01A0;
+                    PP(&c, 0) = nMSGLIB_cCharActionMsg_ObjectId_vtable;
                     cCharActionMsg_dtor(ep, 0);
                 }
             } }
@@ -3427,7 +3427,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                     EvInit(ep, ev, 0);
                         PB(&e, 0x20) = 1;
                         QueueMessage_cMessageR_cSystemP_int(ep, cSafePtr_cHuman_GetPtr(a + 0x3478), 1);
-                        PP(&e, 0) = D_004E0840;
+                        PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
                         cMessage_dtor(ep, 0);
                     }
                     {
@@ -3435,11 +3435,11 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                     }
                     PlaySlotB(a, 0);
                     done = 1;
-                    if (g_IsMultiplayer && AB(0x14)) FwdMsg(a, m, 1);
+                    if (cDME_m_bIsMultiplayer && AB(0x14)) FwdMsg(a, m, 1);
                 }
                 if (!done && cSafePtr_cHuman_GetPtr(a + 0x3478)) {
                     PlaySelT(a, XT(), AI(0x326C), 1);
-                    if (g_IsMultiplayer && AB(0x14)) FwdMsg(a, m, 1);
+                    if (cDME_m_bIsMultiplayer && AB(0x14)) FwdMsg(a, m, 1);
                 }
             }
         }
@@ -3492,7 +3492,7 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
                 PB(&e, 0x20) = 5;
                 PI(&e, 0x1C) = 0x40;
                 QueueMessage_cMessageR_cSystemP_int(ep, a, 0);
-                PP(&e, 0) = D_004E0840;
+                PP(&e, 0) = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(ep, 0);
             }
         }
@@ -3520,16 +3520,16 @@ extern "C" unsigned char cHuman_HandleActionRequest(char* a, char* m)
         break;
     case 0x2A:
         if (!IsDown(a) && PF(AP(0x3294), 0xD0) == 0.0f && MB(0x28) == 0xE) {
-            if (g_IsMultiplayer && AB(0x14) && IsLoc(a)) {
+            if (cDME_m_bIsMultiplayer && AB(0x14) && IsLoc(a)) {
                 struct { char c[0x60]; } __attribute__((aligned(16))) c;
                 char* ep = c.c;
                 cCharActionMsg_ctor_cCharActionMsgR(ep, m);
                 cInteractParams_ctor_cInteractParamsR(ep + 0x30, m + 0x30);
-                PP(ep, 0) = D_004E00E0;
+                PP(ep, 0) = nMSGLIB_cCharActionMsg_InteractParams_vtable;
                 PB(&c, 0x20) = 4;
                 PI(&c, 0x1C) = 0x40;
                 QueueMessage_cMessageR_cSystemP_int(ep, a, 0);
-                PP(&c, 0) = D_004E00E0;
+                PP(&c, 0) = nMSGLIB_cCharActionMsg_InteractParams_vtable;
                 cCharActionMsg_dtor(ep, 0);
             }
             Actor_HandleLedgeAction(a, m);
@@ -3683,9 +3683,9 @@ static inline void merge_flush_func_001AD750(void) {} /* merge_units */
 
 /* merge_units: begin func_001AD7F0 */
 #pragma push /* merge_units */
-extern char D_004DCD70[];   /* cAIGOBJMsg vtable */
+extern char nMSGGAME_cAIGOBJMsg_vtable[];   /* cAIGOBJMsg vtable */
 extern char D_004DFD80[];   /* Message base vtable */
-extern char D_004E0840[];   /* ArgMsg vtable */
+extern char nMSGLIB_cCharActionMsg_vtable[];   /* ArgMsg vtable */
 #if 0 /* merge_units */
 extern Message* cMessage_ctor_cMessageNameR(Message*, void*);
 #endif /* merge_units */
@@ -3702,7 +3702,7 @@ ArgMsg* cCharActionMsg_ctor_cCharActionMsgR(ArgMsg* self, ArgMsg* src) {
     self->base.unk18 = src->base.unk18;
     self->base.unk1C = src->base.unk1C;
     self->base.unk20 = src->base.unk20;
-    self->base.vtable = D_004E0840;
+    self->base.vtable = nMSGLIB_cCharActionMsg_vtable;
     self->arg0 = src->arg0;
     self->arg1 = src->arg1;
     return self;
@@ -3710,7 +3710,7 @@ ArgMsg* cCharActionMsg_ctor_cCharActionMsgR(ArgMsg* self, ArgMsg* src) {
 
 ArgMsg* cAIGOBJMsg_ctor(ArgMsg* self, void* type, int arg) { extern Message* cMessage_ctor_cMessageNameR(Message*, void*); /* merge_units */
     cMessage_ctor_cMessageNameR(&self->base, type);
-    self->base.vtable = D_004DCD70;
+    self->base.vtable = nMSGGAME_cAIGOBJMsg_vtable;
     self->arg0 = arg;
     self->base.unk20 = 2;
     return self;
@@ -3984,7 +3984,7 @@ void* cMessage_dtor(void* m, short f);
 }
 struct M_1ADBE0 { void* vt; };
 struct O_1ADBE0 { char pad[0x5C]; M_1ADBE0 msg; };
-static inline void MDtor_1ADBE0(M_1ADBE0* m) { if (m) { m->vt = ((char*)D_004DA930); cMessage_dtor(m, 0); } }
+static inline void MDtor_1ADBE0(M_1ADBE0* m) { if (m) { m->vt = ((char*)cSkaAnimEndedMessage_vtable); cMessage_dtor(m, 0); } }
 extern "C" void* cSkaSystem_RequestTransition_dtor(O_1ADBE0* self, short deleteFlag)
 {
     if (self) {
@@ -4166,7 +4166,7 @@ MotionReq_c7* cSkaSystem_RequestTransition_ctor(MotionReq_c7* d, MotionReq_c7* s
     d->b60 = s->b60; d->b64 = s->b64; d->b68 = s->b68; d->b6C = s->b6C;
     d->b70 = s->b70; d->b74 = s->b74; d->b78 = s->b78;
     d->c7C = s->c7C;
-    d->vt5C = ((char*)D_004DA930);
+    d->vt5C = ((char*)cSkaAnimEndedMessage_vtable);
     d->d80 = s->d80; d->c84 = s->c84; d->d88 = s->d88; d->c8C = s->c8C; d->f90 = s->f90;
     return d;
 }
@@ -4188,7 +4188,7 @@ AnimEvent* cSkaAnimEndedMessage_ctor_cSkaAnimEndedMessageR(AnimEvent* self, Anim
     self->base.unk18 = src->base.unk18;
     self->base.unk1C = src->base.unk1C;
     self->base.unk20 = src->base.unk20;
-    self->base.vtable = ((char*)D_004DA930);
+    self->base.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     self->unk24 = src->unk24;
     self->unk28 = src->unk28;
     self->unk2C = src->unk2C;

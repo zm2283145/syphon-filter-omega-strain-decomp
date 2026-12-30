@@ -161,17 +161,17 @@ extern "C" int cGeneratorDataMessage_Pack(void* e, int a1, int* type, int a3, in
 
 
 
-extern void * const D_004DB5E0[];
+extern void * const nMSGGAME_cGeneratorDataMessage_vtable[];
 
 struct Msg_0021C830 : ClonedMessageBase {
     int a24;
     char b28;
 };
 
-#define CLONE_BODY(p, s) p->vtable = ((char*)D_004DB5E0); p->a24 = s->a24; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = ((char*)nMSGGAME_cGeneratorDataMessage_vtable); p->a24 = s->a24; p->b28 = s->b28;
 
 DEFINE_MESSAGE_CLONE(cGeneratorDataMessage_Clone, Msg_0021C830, 44, D_004A4C78, 253, CLONE_BODY)
-void * const D_004DB5E0[8] = { (void*)0x0, (void*)0x0, (void*)cGeneratorDataMessage_dtor, (void*)cGeneratorDataMessage_Clone, (void*)cGeneratorDataMessage_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
+void * const nMSGGAME_cGeneratorDataMessage_vtable[8] = { (void*)0x0, (void*)0x0, (void*)cGeneratorDataMessage_dtor, (void*)cGeneratorDataMessage_Clone, (void*)cGeneratorDataMessage_Pack, (void*)cMessage_getSOBJClassId, (void*)0x0, (void*)0x0 };
 static inline void merge_flush_func_0021C830(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021C830 */
@@ -181,7 +181,7 @@ static inline void merge_flush_func_0021C830(void) {} /* merge_units */
 #pragma cplusplus on
 #include "vtable_base_dtor.h"
 
-DEFINE_VTABLE_BASE_DTOR_PV(cGeneratorDataMessage_dtor, D_004DB5E0, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR_PV(cGeneratorDataMessage_dtor, nMSGGAME_cGeneratorDataMessage_vtable, cMessage_dtor)
 static inline void merge_flush_func_0021C940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021C940 */
@@ -191,8 +191,8 @@ static inline void merge_flush_func_0021C940(void) {} /* merge_units */
 #pragma explicit_zero_data on
 typedef struct Msg0021C9A0 { void* vtable; char pad04[0x1C]; char kind; char pad21[7]; char op; char pad29[3]; } Msg0021C9A0;
 typedef struct Gen0021C9A0 { char pad[0xC0]; int pulse; } Gen0021C9A0;
-extern unsigned char g_IsMultiplayer;
-unsigned int D_004A4A78[2] = { 0x0, 0x0 };
+extern unsigned char cDME_m_bIsMultiplayer;
+unsigned int nMSGGAME_cGeneratorDataMessage_name[2] = { 0x0, 0x0 };
 #if 0 /* merge_units */
 extern void cMessage_ctor_cMessageNameR(Msg0021C9A0* m, void* name);
 #endif /* merge_units */
@@ -225,14 +225,14 @@ int Script_cGenerator_ResetPulse(Gen0021C9A0** args)
 { extern void* cMessage_dtor(void* m, short flags); /* merge_units */
     Gen0021C9A0* g = *args;
     g->pulse = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg0021C9A0 m;
-        cMessage_ctor_cMessageNameR(&m, ((char*)D_004A4A78));
-        m.vtable = ((char*)D_004DB5E0);
+        cMessage_ctor_cMessageNameR(&m, ((char*)nMSGGAME_cGeneratorDataMessage_name));
+        m.vtable = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         m.op = 2;
         m.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&m, g, 0);
-        m.vtable = ((char*)D_004DB5E0);
+        m.vtable = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -252,7 +252,7 @@ typedef struct E7Msg {
     unsigned char b28;
 } E7Msg;
 typedef struct E7Gen { char pad[0xB8]; float minDistSq; } E7Gen;
-extern unsigned int D_004A4A78[2];
+extern unsigned int nMSGGAME_cGeneratorDataMessage_name[2];
 
 
 
@@ -295,16 +295,16 @@ int Script_cGenerator_SetMinSpawnDistance(int* args)
     float d = *(float*)&iv;
     E7Gen* gen = (E7Gen*)args[0];
     gen->minDistSq = d * d;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         float v = gen->minDistSq;
         E7Msg msg;
-        cMessage_ctor_cMessageNameR(&msg, (char*)D_004A4A78);
-        msg.vtable = ((char*)D_004DB5E0);
+        cMessage_ctor_cMessageNameR(&msg, (char*)nMSGGAME_cGeneratorDataMessage_name);
+        msg.vtable = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         msg.b28 = 1;
         msg.b20 = 4;
         msg.value = (int)v;
         QueueMessage_cMessageR_cSystemP_int(&msg, gen, 0);
-        msg.vtable = ((char*)D_004DB5E0);
+        msg.vtable = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         cMessage_dtor(&msg, 0);
     }
     return 0;
@@ -360,16 +360,16 @@ int Script_cGenerator_Unpause(Gen_21CAF0** args)
     Gen_21CAF0* g;
     g = args[0];
     g->paused = 0;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_21CAF0 m;
         st = g->paused;
-        cMessage_ctor_cMessageNameR(&m, (char*)D_004A4A78);
+        cMessage_ctor_cMessageNameR(&m, (char*)nMSGGAME_cGeneratorDataMessage_name);
         m.state = st;
         m.b28 = 0;
-        m.vt = ((char*)D_004DB5E0);
+        m.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         m.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&m, g, 0);
-        m.vt = ((char*)D_004DB5E0);
+        m.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -425,16 +425,16 @@ int Script_cGenerator_Pause(Gen_21CB90** args)
     Gen_21CB90* g;
     g = args[0];
     g->paused = 1;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_21CB90 m;
         st = g->paused;
-        cMessage_ctor_cMessageNameR(&m, (char*)D_004A4A78);
+        cMessage_ctor_cMessageNameR(&m, (char*)nMSGGAME_cGeneratorDataMessage_name);
         m.state = st;
         m.b28 = 0;
-        m.vt = ((char*)D_004DB5E0);
+        m.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         m.kind = 4;
         QueueMessage_cMessageR_cSystemP_int(&m, g, 0);
-        m.vt = ((char*)D_004DB5E0);
+        m.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
         cMessage_dtor(&m, 0);
     }
     return 0;
@@ -522,7 +522,7 @@ extern "C" int Script_cGenerator_DisableBy(F7Ctx_21C* c)
 {
     F7Gen_21C* g = cGOBJ_SOBJ_convert(c->arg);
     F7Sub_21C* t = c->target;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int v = -1;
         if (g) {
             if (F7IsA(g) || F7IsB(g)) {
@@ -580,7 +580,7 @@ extern "C" int Script_cGenerator_EnableBy(F8Ctx_21C* c)
 {
     F8Gen_21C* g = cGOBJ_SOBJ_convert(c->arg);
     F8Sub_21C* t = c->target;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int v = -1;
         if (g) {
             if (F8IsA(g) || F8IsB(g)) {
@@ -650,14 +650,14 @@ static inline void merge_flush_func_0021CF40(void) {} /* merge_units */
  */
 
 
-extern int D_004F56D8;      /* NPC message base script type key */
-extern int D_004F56F0;      /* cSpawnedNPCMsg type key */
-extern int D_004F56F8;      /* cSpawnedNPCMsg script type id */
-extern int D_004F5700;      /* cDespawnedNPCMsg type key */
-extern int D_004F5708;      /* cDespawnedNPCMsg script type id */
+extern int nMSGGAME_cGeneratorMessageBase_SOBJ_classId;      /* NPC message base script type key */
+extern int nMSGGAME_cSpawnedNPCMsg_SOBJ_classId;      /* cSpawnedNPCMsg type key */
+extern int nMSGGAME_cSpawnedNPCMsg_SOBJClassId;      /* cSpawnedNPCMsg script type id */
+extern int nMSGGAME_cDespawnedNPCMsg_SOBJ_classId;      /* cDespawnedNPCMsg type key */
+extern int nMSGGAME_cDespawnedNPCMsg_SOBJClassId;      /* cDespawnedNPCMsg script type id */
 extern int D_004F5710;      /* cGenerator script type key */
-extern int D_004F5718;      /* cGenerator script type id */
-extern char D_00555070[];   /* global script filter */
+extern int cGenerator_SOBJClassId;      /* cGenerator script type id */
+extern char gScriptInterpreter[];   /* global script filter */
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern int cScriptBase_declareMsgUse(int type, int iface);
@@ -665,9 +665,9 @@ extern void cScriptBase_declareParent(int type, int parentType);
 
 /* cGenerator derives from cGObj and accepts the spawned/despawned messages. */
 int cGenerator_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F5718, *cGOBJ_SOBJ_getClassId());
-    cScriptBase_declareMsgUse(D_004F5718, D_004F56F0);
-    return cScriptBase_declareMsgUse(D_004F5718, D_004F5700);
+    cScriptBase_declareParent(cGenerator_SOBJClassId, *cGOBJ_SOBJ_getClassId());
+    cScriptBase_declareMsgUse(cGenerator_SOBJClassId, nMSGGAME_cSpawnedNPCMsg_SOBJ_classId);
+    return cScriptBase_declareMsgUse(cGenerator_SOBJClassId, nMSGGAME_cDespawnedNPCMsg_SOBJ_classId);
 }
 
 int cGenerator_getSOBJClassId(void) {
@@ -675,23 +675,23 @@ int cGenerator_getSOBJClassId(void) {
 }
 
 int cGenerator_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 
 void cDespawnedNPCMsg_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F5708, D_004F56D8);
+    cScriptBase_declareParent(nMSGGAME_cDespawnedNPCMsg_SOBJClassId, nMSGGAME_cGeneratorMessageBase_SOBJ_classId);
 }
 
 int cDespawnedNPCMsg_getSOBJClassId(void) {
-    return D_004F5700;
+    return nMSGGAME_cDespawnedNPCMsg_SOBJ_classId;
 }
 
 void cSpawnedNPCMsg_SOBJ_init(void) {
-    cScriptBase_declareParent(D_004F56F8, D_004F56D8);
+    cScriptBase_declareParent(nMSGGAME_cSpawnedNPCMsg_SOBJClassId, nMSGGAME_cGeneratorMessageBase_SOBJ_classId);
 }
 
 int cSpawnedNPCMsg_getSOBJClassId(void) {
-    return D_004F56F0;
+    return nMSGGAME_cSpawnedNPCMsg_SOBJ_classId;
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0021CF70(void) {} /* merge_units */
@@ -755,7 +755,7 @@ void cGeneratorMessageBase_SOBJ_init(void) {
 }
 
 int cGeneratorMessageBase_getSOBJClassId(void) {
-    return D_004F56D8;
+    return nMSGGAME_cGeneratorMessageBase_SOBJ_classId;
 }
 static inline void merge_flush_func_0021D0F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -767,7 +767,7 @@ static inline void merge_flush_func_0021D0F0(void) {} /* merge_units */
 
 #define PACK_BODY(e, b) MP_I(b, 0xC) = MP_I(e, 0x24); MP_S(b, 8) = MP_S(e, 0x28);
 
-DEFINE_MESSAGE_PACK(cGeneratorDataMessage_Pack, 16, D_004F56D0, PACK_BODY)
+DEFINE_MESSAGE_PACK(cGeneratorDataMessage_Pack, 16, nMSGGAME_cGeneratorDataMessage_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_0021D110(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D110 */
@@ -777,7 +777,7 @@ static inline void merge_flush_func_0021D110(void) {} /* merge_units */
 #include "net_register_type.h"
 
 typedef struct Proto_0021D190 { char a; int b; } Proto_0021D190;
-extern int D_004F56D0;
+extern int nMSGGAME_cGeneratorDataMessage_m_uiMsgID;
 
 
 
@@ -793,7 +793,7 @@ extern void cGeneratorDataMessage_GeneratorDataMessageCallback(void);
 NETREG_BEGIN_KEEP(cGeneratorDataMessage_InitNet, Proto_0021D190)
 NETREG_FIELD(b, 4, 1)
 NETREG_FIELD(a, 1, 1)
-NETREG_END(&D_004F56D0, cGeneratorDataMessage_GeneratorDataMessageCallback)
+NETREG_END(&nMSGGAME_cGeneratorDataMessage_m_uiMsgID, cGeneratorDataMessage_GeneratorDataMessageCallback)
 static inline void merge_flush_func_0021D190(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D190 */
@@ -828,7 +828,7 @@ namespace mu_func_0021D240 { extern "C" void* cMessage_dtor(void* e, short f); }
 
 
 
-extern char D_0055C7A0[];
+extern char cNetObj_m_MapOfNetObjs[];
 extern void std_tree_pair_int_value_compare_find_intR(Node21D240** out, void* map, int* key);
 
 extern void std_map_int_netSystemField_end(void* out, void* map);
@@ -842,7 +842,7 @@ extern void cAssocArray_int_netSystemField_Iterator_ctor(Node21D240** out, void*
 
 
 
-extern unsigned char D_005721D0;
+extern unsigned char cDME_m_bNetSync;
 }
 static inline int Eq21D240(Node21D240* a, Node21D240* b) { return a == b; }
 #pragma push
@@ -851,7 +851,7 @@ static inline int Eq21D240(Node21D240* a, Node21D240* b) { return a == b; }
 namespace mu_func_0021D240 { extern "C" /* merge_units */
 int cGeneratorDataMessage_GeneratorDataMessageCallback(int a0, int a1, int a2, Arg21D240* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         int k[1];
         Node21D240* end[1];
         Node21D240* it[1];
@@ -860,18 +860,18 @@ int cGeneratorDataMessage_GeneratorDataMessageCallback(int a0, int a1, int a2, A
 Node21D240* n;
 
         k[0] = a->id;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        std_map_int_netSystemField_end(tmp, D_0055C7A0);
+        std_map_int_netSystemField_end(tmp, cNetObj_m_MapOfNetObjs);
         cAssocArray_int_netSystemField_Iterator_ctor(end, tmp);
         if (Eq21D240(n, end[0]) ^ 1) {
             Evt21D240 e;
-            cMessage_ctor_cMessageNameR(&e, (char*)D_004A4A78);
-            e.vt = ((char*)D_004DB5E0);
+            cMessage_ctor_cMessageNameR(&e, (char*)nMSGGAME_cGeneratorDataMessage_name);
+            e.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             e.f28 = a->b8;
             e.f24 = a->fC;
             QueueMessage_cMessageR_cSystemP_int_int(&e, n->val, 0, 0);
-            e.vt = ((char*)D_004DB5E0);
+            e.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             cMessage_dtor(&e, 0);
         }
     }
@@ -929,7 +929,7 @@ static inline void merge_flush_func_0021D350(void) {} /* merge_units */
 #define BASE_BODY(e, b) MP_I(b, 0xC) = MP_I(MP_P(e, 0x24), 0xC); MP_S(b, 8) = 0;
 #ifndef GENERATOR_MESSAGE_BASE_PACK
 #define GENERATOR_MESSAGE_BASE_PACK /* one inline base serialiser per merged translation unit */
-DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, D_004F56C8, BASE_BODY)
+DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, nMSGGAME_cGeneratorMessageBase_m_uiMsgID, BASE_BODY)
 #endif
 
 #define PACK_TAIL(e, b) MP_H(b, 0x10) = MP_U(e, 0x28); MP_S(b, 8) = 3;
@@ -941,7 +941,7 @@ static inline void merge_flush_func_0021D370(void) {} /* merge_units */
 /* merge_units: begin func_0021D420 */
 #pragma push /* merge_units */
 #ifndef GENERATOR_MESSAGE_BASE_PACK
-DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, D_004F56C8, BASE_BODY)
+DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, nMSGGAME_cGeneratorMessageBase_m_uiMsgID, BASE_BODY)
 #endif
 
 #undef PACK_TAIL /* merge_units */
@@ -954,7 +954,7 @@ static inline void merge_flush_func_0021D420(void) {} /* merge_units */
 /* merge_units: begin func_0021D4D0 */
 #pragma push /* merge_units */
 #ifndef GENERATOR_MESSAGE_BASE_PACK
-DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, D_004F56C8, BASE_BODY)
+DEFINE_MESSAGE_PACK_INLINE(GeneratorMessageBase_Pack, 0x14, nMSGGAME_cGeneratorMessageBase_m_uiMsgID, BASE_BODY)
 #endif
 
 #undef PACK_TAIL /* merge_units */
@@ -969,7 +969,7 @@ static inline void merge_flush_func_0021D4D0(void) {} /* merge_units */
 #undef PACK_BODY /* merge_units */
 #define PACK_BODY(e, b) MP_I(b, 0xC) = MP_I(MP_P(e, 0x24), 0xC); MP_S(b, 8) = 0;
 
-DEFINE_MESSAGE_PACK(cGeneratorMessageBase_Pack, 20, D_004F56C8, PACK_BODY)
+DEFINE_MESSAGE_PACK(cGeneratorMessageBase_Pack, 20, nMSGGAME_cGeneratorMessageBase_m_uiMsgID, PACK_BODY)
 static inline void merge_flush_func_0021D580(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D580 */
@@ -977,7 +977,7 @@ static inline void merge_flush_func_0021D580(void) {} /* merge_units */
 /* merge_units: begin func_0021D600 */
 #pragma push /* merge_units */
 typedef struct Proto_0021D600 { char a; int b; short c; } Proto_0021D600;
-extern int D_004F56C8;
+extern int nMSGGAME_cGeneratorMessageBase_m_uiMsgID;
 
 
 
@@ -989,7 +989,7 @@ NETREG_BEGIN_KEEP(cGeneratorMessageBase_InitNet, Proto_0021D600)
 NETREG_FIELD(a, 1, 1)
 NETREG_FIELD(b, 4, 1)
 NETREG_FIELD(c, 2, 1)
-NETREG_END(&D_004F56C8, cGeneratorMessageBase_GeneratorMessageBaseCallback)
+NETREG_END(&nMSGGAME_cGeneratorMessageBase_m_uiMsgID, cGeneratorMessageBase_GeneratorMessageBaseCallback)
 static inline void merge_flush_func_0021D600(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D600 */
@@ -1048,11 +1048,11 @@ namespace mu_func_0021D6C0 { extern "C" void cAssocArray_int_netSystemField_Iter
 #define cAssocArray_int_netSystemField_Iterator_ctor mu_func_0021D6C0::cAssocArray_int_netSystemField_Iterator_ctor /* merge_units */
 
 
-extern char D_004A4A70[];
-extern char D_004DB660[];
-extern char D_004DB640[];
-extern char D_004DB620[];
-extern char D_004DB600[];
+extern char nMSGGAME_cGeneratorMessageBase_name[];
+extern char nMSGGAME_cGeneratorMessageBase_vtable[];
+extern char nMSGGAME_cSpawnedNPCMsg_vtable[];
+extern char nMSGGAME_cDespawnedNPCMsg_vtable[];
+extern char nMSGGAME_cGeneratorMessage_vtable[];
 }
 static inline int Eq21D6C0(Node21D6C0* a, Node21D6C0* b) { return a == b; }
 #pragma push
@@ -1062,7 +1062,7 @@ static inline int Eq21D6C0(Node21D6C0* a, Node21D6C0* b) { return a == b; }
 namespace mu_func_0021D6C0 { extern "C" /* merge_units */
 int cGeneratorMessageBase_GeneratorMessageBaseCallback(int a0, int a1, int a2, Arg21D6C0* arg) {
     NetRecvGuard g;
-    if (D_005721D0) {
+    if (cDME_m_bNetSync) {
         int k[1];
         Node21D6C0* end[1];
         Node21D6C0* it[1];
@@ -1071,21 +1071,21 @@ int cGeneratorMessageBase_GeneratorMessageBaseCallback(int a0, int a1, int a2, A
         Node21D6C0* n;
 
         k[0] = a->id;
-        std_tree_pair_int_value_compare_find_intR(it, D_0055C7A0, k);
+        std_tree_pair_int_value_compare_find_intR(it, cNetObj_m_MapOfNetObjs, k);
         n = it[0];
-        cAssocArray_int_netSystemField_Iterator_ctor(end, std_map_int_netSystemField_end(D_0055C7A0));
+        cAssocArray_int_netSystemField_Iterator_ctor(end, std_map_int_netSystemField_end(cNetObj_m_MapOfNetObjs));
         if (Eq21D6C0(n, end[0]) ^ 1) {
             switch (a->kind) {
             case 0: {
                 Evt21D6C0 e;
                 int id;
                 p = &e;
-                cMessage_ctor_cMessageNameR(p, D_004A4A70);
-                e.vt = D_004DB660;
+                cMessage_ctor_cMessageNameR(p, nMSGGAME_cGeneratorMessageBase_name);
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 id = a->fC;
                 p->f24 = nGobjManager_LookupGOBJ_cObjectIdR(&id);
                 QueueMessage_cMessageR_cSystemP_int_int(p, n->val, 0, 0);
-                e.vt = D_004DB660;
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 cMessage_dtor(p, 0);
                 break;
             }
@@ -1093,13 +1093,13 @@ int cGeneratorMessageBase_GeneratorMessageBaseCallback(int a0, int a1, int a2, A
                 Evt21D6C0 e;
                 int id;
                 p = &e;
-                cMessage_ctor_cMessageNameR(p, D_004A4A70);
-                e.vt = D_004DB660;
+                cMessage_ctor_cMessageNameR(p, nMSGGAME_cGeneratorMessageBase_name);
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 id = a->fC;
                 p->f24 = nGobjManager_LookupGOBJ_cObjectIdR(&id);
-                e.vt = D_004DB640;
+                e.vt = nMSGGAME_cSpawnedNPCMsg_vtable;
                 QueueMessage_cMessageR_cSystemP_int_int(p, n->val, 0, 0);
-                e.vt = D_004DB660;
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 cMessage_dtor(p, 0);
                 break;
             }
@@ -1107,13 +1107,13 @@ int cGeneratorMessageBase_GeneratorMessageBaseCallback(int a0, int a1, int a2, A
                 Evt21D6C0 e;
                 int id;
                 p = &e;
-                cMessage_ctor_cMessageNameR(p, D_004A4A70);
-                e.vt = D_004DB660;
+                cMessage_ctor_cMessageNameR(p, nMSGGAME_cGeneratorMessageBase_name);
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 id = a->fC;
                 p->f24 = nGobjManager_LookupGOBJ_cObjectIdR(&id);
-                e.vt = D_004DB620;
+                e.vt = nMSGGAME_cDespawnedNPCMsg_vtable;
                 QueueMessage_cMessageR_cSystemP_int_int(p, n->val, 0, 0);
-                e.vt = D_004DB660;
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 cMessage_dtor(p, 0);
                 break;
             }
@@ -1121,14 +1121,14 @@ int cGeneratorMessageBase_GeneratorMessageBaseCallback(int a0, int a1, int a2, A
                 Evt21D6C0 e;
                 int id;
                 p = &e;
-                cMessage_ctor_cMessageNameR(p, D_004A4A70);
-                e.vt = D_004DB660;
+                cMessage_ctor_cMessageNameR(p, nMSGGAME_cGeneratorMessageBase_name);
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 id = a->fC;
                 p->f24 = nGobjManager_LookupGOBJ_cObjectIdR(&id);
-                e.vt = D_004DB600;
+                e.vt = nMSGGAME_cGeneratorMessage_vtable;
                 e.f28 = a->f10;
                 QueueMessage_cMessageR_cSystemP_int_int(p, n->val, 0, 0);
-                e.vt = D_004DB660;
+                e.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                 cMessage_dtor(p, 0);
                 break;
             }
@@ -1161,7 +1161,7 @@ static inline void merge_flush_func_0021D6C0(void) {} /* merge_units */
 
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cDespawnedNPCMsg_dtor, D_004DB620, D_004DB660, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cDespawnedNPCMsg_dtor, nMSGGAME_cDespawnedNPCMsg_vtable, nMSGGAME_cGeneratorMessageBase_vtable, cMessage_dtor)
 static inline void merge_flush_func_0021D990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021D990 */
@@ -1170,7 +1170,7 @@ static inline void merge_flush_func_0021D990(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE2_BASE_DTOR(cSpawnedNPCMsg_dtor, D_004DB640, D_004DB660, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cSpawnedNPCMsg_dtor, nMSGGAME_cSpawnedNPCMsg_vtable, nMSGGAME_cGeneratorMessageBase_vtable, cMessage_dtor)
 static inline void merge_flush_func_0021DA00(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021DA00 */
@@ -1243,15 +1243,15 @@ struct GvSpMsg {
     int route;
 };
 extern "C" {
-extern int D_00494178;
-extern int D_005721A8;
-extern char g_cEnableMsgClass[];
-extern int D_0055D4C0;
-extern int D_0051F060;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern char nMSGLIB_cEnableMsg_mName[];
+extern int nMSGLIB_cEnableMsg_m_uiMsgID;
+extern int nMSGGAME_cNetGeneratorCreateMsg_m_uiMsgID;
 
-extern char D_0051F058[];
-extern char D_004E0880[];
-extern char D_004DE240[];
+extern char nMSGGAME_cNetGeneratorCreateMsg_m_Name[];
+extern char nMSGLIB_cEnableMsg_vtable[];
+extern char nMSGGAME_cNetGeneratorCreateMsg_vtable[];
 int NetGetMyClientIndex(int* slot, int v);
 int cNetObj_GetOwner(int id);
 #if 0 /* merge_units */
@@ -1290,9 +1290,9 @@ int cNetGeneratorCreateMsg_Pack(GvSpMsg* m, int id, int* len, int a, int b, int 
 }
 static inline void Q4(void* d0, const void* s0) { void* d = d0; __int128 qa, qb; const void* s = s0; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void QZ(void* d0, const void* s0) { void* d = d0; __int128 q = 0; const void* s = s0; __asm__ volatile("lq %0, 0x0(%1)" : "+r"(q) : "r"(s) : "memory"); __asm__ volatile("sq %0, 0x0(%1)" : : "r"(q), "r"(d) : "memory"); }
-static inline void MsgInit(GvSpMsg* m, int id, int x10, int x68) { cMessage_ctor_cMessageNameR(m, D_0051F058); m->vt = D_004DE240; m->id = id; m->x54 = x10; m->x58 = x68; }
+static inline void MsgInit(GvSpMsg* m, int id, int x10, int x68) { cMessage_ctor_cMessageNameR(m, nMSGGAME_cNetGeneratorCreateMsg_m_Name); m->vt = nMSGGAME_cNetGeneratorCreateMsg_vtable; m->id = id; m->x54 = x10; m->x58 = x68; }
 static inline int* IdPtr(GvObj* o) { int* p = &o->id; return p; }
-static inline int NetSlot(int a) { int r = 0; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); return D_00494178; } return r; }
+static inline int NetSlot(int a) { int r = 0; if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); return cDME_m_nClientIndex; } return r; }
 static inline bool Not(unsigned char x) { return !x; }
 static inline bool ReadyG(GvGen* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }
 static inline bool ReadyO(GvObj* t) { bool r = false; bool a = false; if (t->b2D && t->b2C) a = true; if (a && Not(t->b2E)) r = true; return r; }
@@ -1316,45 +1316,45 @@ int cGenerator_SendCreated(GvGen* self, int peer)
     GvMtx mc;
     GvV4 e;
     int id = self->id;
-    if (NetSlot(D_005721A8) == cNetObj_GetOwner(id)) {
+    if (NetSlot(cDME_m_nConnectionIndex) == cNetObj_GetOwner(id)) {
         if (ReadyG(self)) {
             GvEnMsg* pe;
-            int slot = NetSlot(D_005721A8);
+            int slot = NetSlot(cDME_m_nConnectionIndex);
             pe = &em;
             int r;
-            cMessage_ctor_cMessageNameR(pe, g_cEnableMsgClass);
-            pe->vt = D_004E0880;
+            cMessage_ctor_cMessageNameR(pe, nMSGLIB_cEnableMsg_mName);
+            pe->vt = nMSGLIB_cEnableMsg_vtable;
             pe->player = slot;
             pe->flags = 0x40;
             em.kind = 4;
             r = cEnableMsg_Pack(&em, self->id, &len, 0, 0, 0x400, buf);
             if (r > -1)
-                cNetObj_SendMessage_int_int_ucharP_int_etc(D_0055D4C0, r, buf, peer, 0);
-            em.vt = D_004E0880;
+                cNetObj_SendMessage_int_int_ucharP_int_etc(nMSGLIB_cEnableMsg_m_uiMsgID, r, buf, peer, 0);
+            em.vt = nMSGLIB_cEnableMsg_vtable;
             cMessage_dtor(&em, 0);
         }
         {
             unsigned char on = self->active;
             GvSetMsg* p = &m2;
-            cMessage_ctor_cMessageNameR(p, (char*)D_004A4A78);
-            p->vt = ((char*)D_004DB5E0);
+            cMessage_ctor_cMessageNameR(p, (char*)nMSGGAME_cGeneratorDataMessage_name);
+            p->vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             p->arg = on;
             p->what = 0;
             m2.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->id, p, 0, peer);
-            m2.vt = ((char*)D_004DB5E0);
+            m2.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             cMessage_dtor(p, 0);
         }
         {
             float rate = self->rate;
             GvSetMsg* p = &m3;
-            cMessage_ctor_cMessageNameR(p, (char*)D_004A4A78);
-            p->vt = ((char*)D_004DB5E0);
+            cMessage_ctor_cMessageNameR(p, (char*)nMSGGAME_cGeneratorDataMessage_name);
+            p->vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             p->arg = (int)rate;
             p->what = 1;
             m3.kind = 4;
             cNetObj_SendMessage_int_cMessageR_int_int(self->id, p, 0, peer);
-            m3.vt = ((char*)D_004DB5E0);
+            m3.vt = ((char*)nMSGGAME_cGeneratorDataMessage_vtable);
             cMessage_dtor(p, 0);
         }
         {
@@ -1389,8 +1389,8 @@ int cGenerator_SendCreated(GvGen* self, int peer)
                     msg.x20 = 4;
                     r = cNetGeneratorCreateMsg_Pack(&msg, self->id, &len, 0, 0, 0x400, buf);
                     if (r > -1)
-                        cNetObj_SendMessage_int_int_ucharP_int_etc(D_0051F060, r, buf, peer, 0);
-                    msg.vt = D_004DE240;
+                        cNetObj_SendMessage_int_int_ucharP_int_etc(nMSGGAME_cNetGeneratorCreateMsg_m_uiMsgID, r, buf, peer, 0);
+                    msg.vt = nMSGGAME_cNetGeneratorCreateMsg_vtable;
                     cMessage_dtor(&msg, 0);
                 }
             }
@@ -1408,7 +1408,7 @@ static inline void merge_flush_func_0021DA70(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNetGeneratorCreateMsg_dtor, D_004DE240, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetGeneratorCreateMsg_dtor, nMSGGAME_cNetGeneratorCreateMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0021DF80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021DF80 */
@@ -1468,20 +1468,20 @@ int cNetObj_AddSystem(int, int, void*);
 int NetGetMyClientIndex(int*, int);
 
 
-extern unsigned char D_005721C0;
+extern unsigned char cDME_m_bIsHost;
 typedef struct Gen_E010 { char pad[0xC]; int idC; int id10; } Gen_E010;
 void cGenerator_InitNetwork(Gen_E010* self)
 {
     int ok;
     self->id10 = self->idC;
-    ok = g_IsMultiplayer ? D_005721C0 : 1;
+    ok = cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1;
     if (ok) {
         int t = self->id10;
         int id;
-        int a = D_005721A8; /* read before the flag test: retail loads it ahead of the branch */
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-            id = D_00494178;
+        int a = cDME_m_nConnectionIndex; /* read before the flag test: retail loads it ahead of the branch */
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+            id = cDME_m_nClientIndex;
         } else id = 0;
         cNetObj_AddSystem(t, id, self);
     }
@@ -1682,14 +1682,14 @@ struct cMessage {
  virtual int Pack(int,unsigned int*,int,int,int,unsigned char*);
  virtual int getSOBJClassId()const;
 };
-extern "C" char g_TeleportMsgClass[];
+extern "C" char nMSGLIB_cMoveMsg_Template_1_mName[];
 #pragma push
 #pragma enumsalwaysint off
 namespace nMSGLIB {
 struct cMoveMsgF : cMessage {
  enum eType { POSITION=0,ROTATION=1,POSITION_AND_ROTATION=2,DELTA_POSITION=3,LOCAL_DELTA_ROTATION=4 };
  eType mType; cMatrix mMatrix;
- cMoveMsgF(const cMatrix& m):cMessage(*(const cMessageName*)g_TeleportMsgClass),mType(POSITION_AND_ROTATION),mMatrix(m) {}
+ cMoveMsgF(const cMatrix& m):cMessage(*(const cMessageName*)nMSGLIB_cMoveMsg_Template_1_mName),mType(POSITION_AND_ROTATION),mMatrix(m) {}
  // nMSGLIB::cMoveMsg_Template<false> in the original. Declared as a plain class with
  // Clone as its first virtual so this unit does not emit the vtable (retail 0x004D9360,
  // aliased in config/extra.ld); the inline destructor's out-of-line copy (retail 0x0014B100)
@@ -1746,12 +1746,12 @@ int cNetObj_GetNetSystem(int id);
 void cHuman_SetupNetworkFields(NpcO_A* o, int v);
 extern char D_004A4A90[];
 #if 0 /* merge_units */
-extern char g_TeleportMsgClass[];
+extern char nMSGLIB_cMoveMsg_Template_1_mName[];
 #endif /* merge_units */
-#define g_TeleportMsgClass (*(char (*)[])&g_TeleportMsgClass) /* merge_units */
+#define nMSGLIB_cMoveMsg_Template_1_mName (*(char (*)[])&nMSGLIB_cMoveMsg_Template_1_mName) /* merge_units */
 
 
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 extern void* g_ActorList;
 }
 
@@ -1823,8 +1823,8 @@ void cGenerator::NetSpawn(const nMSGGAME::cNetGeneratorCreateMsg& msg)
         cNetObj_AddSystem(id, genInfo.GetOwner(gid), p);
     }
     unsigned char net;
-    if (g_IsMultiplayer)
-        net = D_005721C0;
+    if (cDME_m_bIsMultiplayer)
+        net = cDME_m_bIsHost;
     else
         net = 1;
     if (net) {
@@ -1862,7 +1862,7 @@ void cGenerator::NetSpawn(const nMSGGAME::cNetGeneratorCreateMsg& msg)
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef QueueMessage_cMessageR_cSystemP_int_int /* merge_units */
 #undef cMessage_dtor /* merge_units */
-#undef g_TeleportMsgClass /* merge_units */
+#undef nMSGLIB_cMoveMsg_Template_1_mName /* merge_units */
 static inline void merge_flush_func_0021E0C0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0021E0C0 */
@@ -1997,10 +1997,10 @@ namespace mu_func_0021E620 { extern "C" void cEulerAngle_T_1_2_ctor_cMatrixR(GsV
 
 }
 static inline void* QAsg0(void* d0, const void* s0) { void* d = d0; __int128 q = 0; const void* s = s0; q = *(const __int128*)s; *(__int128*)d = q; return d; }
-static inline void MsgInit_0021E620(GsMsg* m, int id, int x10, int x68) { cMessage_ctor_cMessageNameR(m, D_0051F058); m->vt = D_004DE240; m->id = id; m->x54 = x10; m->x58 = x68; }
+static inline void MsgInit_0021E620(GsMsg* m, int id, int x10, int x68) { cMessage_ctor_cMessageNameR(m, nMSGGAME_cNetGeneratorCreateMsg_m_Name); m->vt = nMSGGAME_cNetGeneratorCreateMsg_vtable; m->id = id; m->x54 = x10; m->x58 = x68; }
 static inline int* IdPtr_0021E620(GsObj* o) { int* p = &o->id; return p; }
-static inline int NetSlot_0021E620(int a) { if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); return D_00494178; } return 0; }
-static inline int NetSlot5(int a) { int r = 0; if (g_IsMultiplayer) { if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a); return D_00494178; } return r; }
+static inline int NetSlot_0021E620(int a) { if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); return cDME_m_nClientIndex; } return 0; }
+static inline int NetSlot5(int a) { int r = 0; if (cDME_m_bIsMultiplayer) { if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a); return cDME_m_nClientIndex; } return r; }
 extern "C" void cGenerator_Spawn(GsGen* gen, GsActor* actor, int idx)
 {
     char ctx[4];
@@ -2015,7 +2015,7 @@ extern "C" void cGenerator_Spawn(GsGen* gen, GsActor* actor, int idx)
     if (idx < 0) route = -1; else route = actor->Route();
     int rnd = Libc_Rand();
     GsObj* obj;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         {
             AllocGuard g;
             obj = (GsObj*)cMemMan_Allocate(0, 0x35A0, D_004A4A90, 0x71A);
@@ -2032,7 +2032,7 @@ extern "C" void cGenerator_Spawn(GsGen* gen, GsActor* actor, int idx)
         cNPCInfoObject_ctor(ctx);
         {
             int* id = &obj->id;
-            int a = D_005721A8;
+            int a = cDME_m_nConnectionIndex;
             cNPCInfoObject_Add(ctx, id, NetSlot5(a));
         }
         cNPCInfoObject_dtor(ctx, -1);
@@ -2060,7 +2060,7 @@ extern "C" void cGenerator_Spawn(GsGen* gen, GsActor* actor, int idx)
     gen->count++;
     gen->xBC = 0;
     gen->xC8 = gen->xC4;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         GsNode* n = obj->node;
         if (n->dirty) n->Refresh();
         { GsMtx* src = &n->m; GsMtx* dst = &mc; Q4(dst, src); }
@@ -2075,7 +2075,7 @@ extern "C" void cGenerator_Spawn(GsGen* gen, GsActor* actor, int idx)
         m->x1C = 0x40;
         msg.x20 = 4;
         QueueMessage_cMessageR_cSystemP_int(&msg, gen, 0);
-        msg.vt = D_004DE240;
+        msg.vt = nMSGGAME_cNetGeneratorCreateMsg_vtable;
         cMessage_dtor(m, 0);
     }
 }
@@ -2181,10 +2181,10 @@ extern "C" void cGenerator_CheckForOwnershipChange(Gen* self)
         return;
     {
         key = &self->key;
-        int a = D_005721A8;
-        if (g_IsMultiplayer) {
-            if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-            id = D_00494178;
+        int a = cDME_m_nConnectionIndex;
+        if (cDME_m_bIsMultiplayer) {
+            if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+            id = cDME_m_nClientIndex;
         } else id = 0;
     }
     int cur = cGenInfoObject_GetOwner(ctx, key);
@@ -2369,7 +2369,7 @@ void cGenerator_NextFrame(Gen_0021EDF0* self, float dt)
     }
     cGenInfoObject_ctor(ctx);
     if (self->bD1) return;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (!cGenInfoObject_IsOwner(ctx, self->key)) return;
         if (!(D_004F56B8 < cDME_GetTime(1))) return;
     }
@@ -2473,8 +2473,8 @@ struct EvA { void* vt; char pad4[0x1C]; unsigned char kind; char p21[3]; Tgt_002
 struct EvB { void* vt; char pad4[0x18]; int x1C; unsigned char kind; char p21[0xB]; int id; int x10; };
 extern "C" {
 extern char D_004A4A80[];
-extern char D_004DE260[];
-extern char D_0051F068[];
+extern char nMSGGAME_cNetGeneratorDeleteMsg_vtable[];
+extern char nMSGGAME_cNetGeneratorDeleteMsg_m_Name[];
 #if 0 /* merge_units */
 extern int g_ActorList;
 #endif /* merge_units */
@@ -2607,17 +2607,17 @@ static inline Tgt_0021F0A0* HGet_0021F0A0(Hnd_0021F0A0* h) {
     return valid ? p : 0;
 }
 static inline Tgt_0021F0A0* HGetN(LNode_0021F0A0* n) { Hnd_0021F0A0* h = &n->h; return HGet_0021F0A0(h); }
-static inline void MkEv(EvB* e, int x10, int id) { cMessage_ctor_cMessageNameR(e, D_0051F068); e->vt = D_004DE260; e->id = id; e->x10 = x10; e->x1C = 0x40; e->kind = 4; }
+static inline void MkEv(EvB* e, int x10, int id) { cMessage_ctor_cMessageNameR(e, nMSGGAME_cNetGeneratorDeleteMsg_m_Name); e->vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable; e->id = id; e->x10 = x10; e->x1C = 0x40; e->kind = 4; }
 static inline bool GActive(Gen_0021F0A0* g) { return g->b2D && g->b2C && !g->b2E; }
 static inline bool TActive(Tgt_0021F0A0* t) { return t->b2D && t->b2C && !t->b2E; }
 static inline bool IsPl(Tgt_0021F0A0* t) { bool r = 0; if (t->ctl && t->ctl->IsPlayer()) r = 1; return r; }
 static inline bool IsDying(Tgt_0021F0A0* o) { unsigned char s = o->State(); return s == 2 || s == 3; }
-static inline int IsAuth(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 static inline int LocalId(void) {
-    int a = D_005721A8;
-    if (g_IsMultiplayer) {
-        if (D_00494178 == -1) NetGetMyClientIndex(&D_00494178, a);
-        return D_00494178;
+    int a = cDME_m_nConnectionIndex;
+    if (cDME_m_bIsMultiplayer) {
+        if (cDME_m_nClientIndex == -1) NetGetMyClientIndex(&cDME_m_nClientIndex, a);
+        return cDME_m_nClientIndex;
     }
     return 0;
 }
@@ -2674,7 +2674,7 @@ void cGenerator_v11(Gen_0021F0A0* self)
     EvB ev3;
     EvA ev4;
 
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int me;
         NIt n;
         cGenInfoObject_ctor(ctx);
@@ -2710,14 +2710,14 @@ void cGenerator_v11(Gen_0021F0A0* self)
                     if (me == cNPCInfoObject_GetOwner_cObjectIdR(ctx2, &t->id)) {
                         cMessage_ctor_cMessageNameR(&ev1, D_004A4A80);
                         ev1.obj = t;
-                        ev1.vt = D_004DB640;
+                        ev1.vt = nMSGGAME_cSpawnedNPCMsg_vtable;
                         ev1.kind = 1;
                         QueueMessage_cMessageR_cSystemP_int(&ev1, self, 0);
                         arg1.n = f.p;
                         std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(&ret1, &self->list9C, &arg1);
                         if (TActive(t))
                             cNPCInfoObject_SetActive(ctx2, &t->id);
-                        ev1.vt = D_004DB660;
+                        ev1.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                         cMessage_dtor(&ev1, 0);
                     } else if (t->ctl && !t->ctl->IsA()) {
                         arg2.n = f.p;
@@ -2764,8 +2764,8 @@ void cGenerator_v11(Gen_0021F0A0* self)
                 if (kill && me == LocalId()) {
                     int x10 = t->x10;
                     int id = t->id;
-                    cMessage_ctor_cMessageNameR(&ev2, D_0051F068);
-                    ev2.vt = D_004DE260;
+                    cMessage_ctor_cMessageNameR(&ev2, nMSGGAME_cNetGeneratorDeleteMsg_m_Name);
+                    ev2.vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
                     ev2.id = id;
                     ev2.x10 = x10;
                     ev2.x1C = 0x40;
@@ -2776,10 +2776,10 @@ void cGenerator_v11(Gen_0021F0A0* self)
                     arg3.n = cur;
                     std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(&ret3, &self->list90, &arg3);
                     cBaseObjList_Remove(g_ActorList, t);
-                    cScriptInterpreter_RemoveFromAllGroups(D_00555070, t);
+                    cScriptInterpreter_RemoveFromAllGroups(gScriptInterpreter, t);
                     if (t->magic == (int)0xBEBAAFDE)
                         cSystem_ActualScheduleDelete(t, 1.0f);
-                    ev2.vt = D_004DE260;
+                    ev2.vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
                     cMessage_dtor(&ev2, 0);
                 }
             } else {
@@ -2861,10 +2861,10 @@ void cGenerator_v11(Gen_0021F0A0* self)
                             arg6.n = cur.p;
                             std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(&ret6, &self->list90, &arg6);
                             cBaseObjList_Remove(g_ActorList, t);
-                            cScriptInterpreter_RemoveFromAllGroups(D_00555070, t);
+                            cScriptInterpreter_RemoveFromAllGroups(gScriptInterpreter, t);
                             if (t->magic == (int)0xBEBAAFDE)
                                 cSystem_ActualScheduleDelete(t, 1.0f);
-                            ev3.vt = D_004DE260;
+                            ev3.vt = nMSGGAME_cNetGeneratorDeleteMsg_vtable;
                             cMessage_dtor(&ev3, 0);
                         }
                     }
@@ -2929,12 +2929,12 @@ void cGenerator_v11(Gen_0021F0A0* self)
                 if (f3.p != endc4.n) {
                     cMessage_ctor_cMessageNameR(&ev4, D_004A4A80);
                     ev4.obj = t;
-                    ev4.vt = D_004DB640;
+                    ev4.vt = nMSGGAME_cSpawnedNPCMsg_vtable;
                     ev4.kind = 1;
                     QueueMessage_cMessageR_cSystemP_int(&ev4, self, 0);
                     arg7.n = f3.p;
                     std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(&ret7, &self->list9C, &arg7);
-                    ev4.vt = D_004DB660;
+                    ev4.vt = nMSGGAME_cGeneratorMessageBase_vtable;
                     cMessage_dtor(&ev4, 0);
                 }
                 if (!GActive(self)) {
@@ -2950,7 +2950,7 @@ void cGenerator_v11(Gen_0021F0A0* self)
                     arg8.n = cur.p;
                     std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter(&ret8, &self->list90, &arg8);
                     cBaseObjList_Remove(g_ActorList, t);
-                    cScriptInterpreter_RemoveFromAllGroups(D_00555070, t);
+                    cScriptInterpreter_RemoveFromAllGroups(gScriptInterpreter, t);
                     if (t->magic == (int)0xBEBAAFDE)
                         cSystem_ActualScheduleDelete(t, 1.0f);
                 }
@@ -2990,7 +2990,7 @@ static inline void merge_flush_func_0021F0A0(void) {} /* merge_units */
 #pragma push /* merge_units */
 #pragma cplusplus on
 
-DEFINE_VTABLE_BASE_DTOR(cNetGeneratorDeleteMsg_dtor, D_004DE260, cMessage_dtor)
+DEFINE_VTABLE_BASE_DTOR(cNetGeneratorDeleteMsg_dtor, nMSGGAME_cNetGeneratorDeleteMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_00220350(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00220350 */
@@ -3203,10 +3203,10 @@ struct Plr { char pad[0x30]; Obj* obj; };
 extern "C" {
 extern Plr* g_LocalPlayer;
 extern char g_CameraObject[];
-extern char g_Game[];
-extern char g_LosCheckService[];
-extern char g_LosRequestMsgClass[];
-extern char D_004D9180[];
+extern char gGameSystem[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
+extern char cLosRequestMessage_mName[];
+extern char cLosRequestMessage_vtable[];
 #if 0 /* merge_units */
 LNode_002204C0* std_list_deleter_cSafePtr_cGOBJ_tail(void* l);
 #endif /* merge_units */
@@ -3277,8 +3277,8 @@ static inline void End_002204C0(It_002204C0* o, Gen_002204C0* g) { It_002204C0 t
 static inline void DoRay(Svc* svc, HitRes* res, const V& start, const V& end, Obj* pl, Obj* cl) {
     RayMsg msg;
     RayMsg* m = &msg;
-    cMessage_ctor_cMessageNameR(m, g_LosRequestMsgClass);
-    m->vt = D_004D9180;
+    cMessage_ctor_cMessageNameR(m, cLosRequestMessage_mName);
+    m->vt = cLosRequestMessage_vtable;
     m->f24 = 0;
     m->f28 = 0;
     m->res = res;
@@ -3291,7 +3291,7 @@ static inline void DoRay(Svc* svc, HitRes* res, const V& start, const V& end, Ob
     m->start.w = 1.0f;
     m->end.w = 0.0f;
     svc->Send(&msg);
-    msg.vt = D_004D9180;
+    msg.vt = cLosRequestMessage_vtable;
     cMessage_dtor(m, 0);
 }
 namespace mu_func_002204C0 {
@@ -3314,7 +3314,7 @@ extern "C" int cGenerator_CheckSpawnNode(Gen_002204C0* self, void* node)
         }
         if (found) goto done;
         r = 1;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             for (int i = 0; i < 4; i++) {
                 Obj* p = cNetObj_GetPlayer(i);
                 if (p) {
@@ -3346,8 +3346,8 @@ extern "C" int cGenerator_CheckSpawnNode(Gen_002204C0* self, void* node)
             } else {
                 Obj* pl = g_LocalPlayer->obj;
                 Obj* cl = 0;
-                if (g_IsMultiplayer) cl = cGOBJ_GetClosestPlayer(node, 0);
-                Svc* svc = cSystemContainer_GetSystem(g_Game, g_LosCheckService);
+                if (cDME_m_bIsMultiplayer) cl = cGOBJ_GetClosestPlayer(node, 0);
+                Svc* svc = cSystemContainer_GetSystem(gGameSystem, cLosManager_cCollisionModelList_Game_mSystemName);
                 V end;
                 V start = cNode_GetLoc(node);
                 start.z += 6.0f;
@@ -3458,7 +3458,7 @@ void cGOBJ_Deactivate(Gen_00220BB0*, int);
 
 
 
-extern char D_004A4A88[];
+extern char nMSGGAME_cDespawnedNPCMsg_name[];
 }
 struct Gen_00220BB0 {
     char pad[0x90]; int list90;
@@ -3483,12 +3483,12 @@ extern "C" void cGenerator_DeactivateImmediate(Gen_00220BB0* self)
         t = HGet_00220BB0(h);
         t->Deactivate(1);
         Ev_00220BB0 ev;
-        cMessage_ctor_cMessageNameR(&ev, D_004A4A88);
+        cMessage_ctor_cMessageNameR(&ev, nMSGGAME_cDespawnedNPCMsg_name);
         ev.f24 = t;
-        ev.vt = D_004DB620;
+        ev.vt = nMSGGAME_cDespawnedNPCMsg_vtable;
         ev.f20 = 2;
         QueueMessage_cMessageR_cSystemP_int(&ev, self, 0);
-        ev.vt = D_004DB660;
+        ev.vt = nMSGGAME_cGeneratorMessageBase_vtable;
         cMessage_dtor(&ev, 0);
     }
     cGOBJ_Deactivate(self, 1);
@@ -3552,8 +3552,8 @@ int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type);
 
 
 
-extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern char nMSGLIB_cDisableMsg_vtable[];
 void cDisableMsg_SendDisabled(Msg_220D70* msg, int id, int x);
 void cGenInfoObject_ctor(void* t);
 
@@ -3569,7 +3569,7 @@ void cGenInfoObject_Deactivate(void* t, void* p);
 
 void cGenerator_v18(G_220D70* g, int bit)
 { extern void* cMessage_dtor(void* m, short flags); extern int cMessage_ctor_cMessageNameR(Msg_220D70* msg, void* type); /* merge_units */
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int t[1];
         Msg_220D70 msg;
         if (bit >= 0)
@@ -3579,13 +3579,13 @@ void cGenerator_v18(G_220D70* g, int bit)
             cGenInfoObject_Deactivate(t, g->sub);
             g->state = 0;
         }
-        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
         msg.target = bit;
-        msg.vtable = D_004E0860;
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         msg.size = 0x40;
         msg.kind = 4;
         cDisableMsg_SendDisabled(&msg, g->id, -1);
-        msg.vtable = D_004E0860;
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         cMessage_dtor(&msg, 0);
     } else {
         g->state = 0;
@@ -3684,7 +3684,7 @@ extern "C" void cGenerator_Enable(Gen_0FD0* g, int who)
     char ctx2[4];
     Msg_0FD0 msg;
     g->b2C = 1;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int ok = g->b2D != 0;
         ok = ok ? g->b2C != 0 : ok;
         ok = ok ? (g->b2E != 0) ^ 1 : ok;
@@ -3710,13 +3710,13 @@ extern "C" void cGenerator_Enable(Gen_0FD0* g, int who)
             }
         }
         if (who >= 0) g->maskCC |= 1 << who; else g->maskCC = 0xFF;
-        cMessage_ctor_cMessageNameR(&msg, g_cEnableMsgClass);
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cEnableMsg_mName);
         msg.f24 = who;
-        msg.vt = D_004E0880;
+        msg.vt = nMSGLIB_cEnableMsg_vtable;
         msg.f1C = 0x40;
         msg.f20 = 4;
         cEnableMsg_SendEnabled(&msg, g->id10);
-        msg.vt = D_004E0880;
+        msg.vt = nMSGLIB_cEnableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
 }
@@ -3807,7 +3807,7 @@ extern void cGOBJ_Deactivate(Gen00221460* self, int a);
 void cGenerator_Deactivate(Gen00221460* self)
 { extern void cGOBJ_Deactivate(Gen00221460* self, int a); /* merge_units */
     cGOBJ_Deactivate(self, 0);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         int msg[1];
         cGenInfoObject_ctor(msg);
         cGenInfoObject_Deactivate(msg, self->f0C);
@@ -3832,7 +3832,7 @@ extern "C" void cGenerator_v15(Gen_12D0* g)
 {
     char ctx[4];
     cGOBJ_Activate(g, 0);
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
     int ok = g->b2D != 0;
     ok = ok ? g->b2C != 0 : ok;
     ok = ok ? (g->b2E != 0) ^ 1 : ok;
@@ -3895,32 +3895,32 @@ struct Gen_221610 {
 struct Ev_221610 { void* vt; char pad4[0x20]; int arg; unsigned char kind; };
 struct Ev2_221610 { void* vt; char pad4[0x28]; int id; };
 extern "C" {
-extern int g_LosResultMsgClass;
+extern int cLosResultReadyMessage_mName;
 extern int D_004A4A68;
 #if 0 /* merge_units */
-extern int D_0051F058;
+extern int nMSGGAME_cNetGeneratorCreateMsg_m_Name;
 #endif /* merge_units */
-#define D_0051F058 (*(int*)&D_0051F058) /* merge_units */
+#define nMSGGAME_cNetGeneratorCreateMsg_m_Name (*(int*)&nMSGGAME_cNetGeneratorCreateMsg_m_Name) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern int D_0051F068;
+extern int nMSGGAME_cNetGeneratorDeleteMsg_m_Name;
 #endif /* merge_units */
-#define D_0051F068 (*(int*)&D_0051F068) /* merge_units */
+#define nMSGGAME_cNetGeneratorDeleteMsg_m_Name (*(int*)&nMSGGAME_cNetGeneratorDeleteMsg_m_Name) /* merge_units */
 
 #if 0 /* merge_units */
-extern int g_cEnableMsgClass;
+extern int nMSGLIB_cEnableMsg_mName;
 #endif /* merge_units */
-#define g_cEnableMsgClass (*(int*)&g_cEnableMsgClass) /* merge_units */
+#define nMSGLIB_cEnableMsg_mName (*(int*)&nMSGLIB_cEnableMsg_mName) /* merge_units */
 
 
 
 
 
 #if 0 /* merge_units */
-extern int g_cDisableMsgClass;
+extern int nMSGLIB_cDisableMsg_mName;
 #endif /* merge_units */
-#define g_cDisableMsgClass (*(int*)&g_cDisableMsgClass) /* merge_units */
+#define nMSGLIB_cDisableMsg_mName (*(int*)&nMSGLIB_cDisableMsg_mName) /* merge_units */
 
 
 
@@ -4085,7 +4085,7 @@ namespace mu_func_00221610 { extern "C" void cSystem_ActualScheduleDelete(Tgt_22
 }
 static inline bool IsType_221610(void* m, int* cls) { int t = *cMessage_Name(m); return t == *cls; }
 static inline bool IsDying_221610(Tgt_221610* o) { unsigned char s = o->State(); return s == 2 || s == 3; }
-static inline int IsAuth_221610(void) { return g_IsMultiplayer ? D_005721C0 : 1; }
+static inline int IsAuth_221610(void) { return cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1; }
 extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
 {
     char ctx[4];
@@ -4110,15 +4110,15 @@ extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
     Hnd_221610 h2;
     Ev_221610* m = (Ev_221610*)msg;
     bool r;
-    if (IsType_221610(m, &g_LosResultMsgClass)) {
+    if (IsType_221610(m, &cLosResultReadyMessage_mName)) {
         r = 1;
     } else if (IsType_221610(m, &D_004A4A68)) {
         if (m->kind == 1)
             cGenInfoObject_ctor(ctx);
         r = 1;
-    } else if (IsType_221610(m, &D_0051F058)) {
+    } else if (IsType_221610(m, &nMSGGAME_cNetGeneratorCreateMsg_m_Name)) {
         cGenerator_NetSpawn(self, m);
-    } else if (IsType_221610(m, &D_0051F068)) {
+    } else if (IsType_221610(m, &nMSGGAME_cNetGeneratorDeleteMsg_m_Name)) {
         Tgt_221610* o;
         id = ((Ev2_221610*)m)->id;
         o = nGobjManager_LookupGOBJ_cObjectIdR(&id);
@@ -4172,12 +4172,12 @@ extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
                 }
             }
             cBaseObjList_Remove(g_ActorList, o);
-            cScriptInterpreter_RemoveFromAllGroups(D_00555070, o);
+            cScriptInterpreter_RemoveFromAllGroups(gScriptInterpreter, o);
             if (o->magic == (int)0xBEBAAFDE)
                 cSystem_ActualScheduleDelete(o, 1.0f);
         }
         r = 1;
-    } else if (IsType_221610(m, (int*)D_004A4A78)) {
+    } else if (IsType_221610(m, (int*)nMSGGAME_cGeneratorDataMessage_name)) {
         unsigned char k = m->kind;
         if (k == 0) {
             self->bD1 = m->arg != 0;
@@ -4191,13 +4191,13 @@ extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
         }
         r = 1;
     } else {
-        if (IsType_221610(m, &g_cEnableMsgClass)) {
-            if (!g_IsMultiplayer || IsAuth_221610())
+        if (IsType_221610(m, &nMSGLIB_cEnableMsg_mName)) {
+            if (!cDME_m_bIsMultiplayer || IsAuth_221610())
                 self->EnableNet(m->arg);
             else
                 self->Enable(m->arg);
-        } else if (IsType_221610(m, &g_cDisableMsgClass)) {
-            if (!g_IsMultiplayer || IsAuth_221610())
+        } else if (IsType_221610(m, &nMSGLIB_cDisableMsg_mName)) {
+            if (!cDME_m_bIsMultiplayer || IsAuth_221610())
                 self->DisableNet(m->arg);
             else
                 self->Disable(m->arg);
@@ -4208,10 +4208,10 @@ extern "C" bool cGenerator_HandleMessage(Gen_221610* self, void* msg)
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef std_list_deleter_cSafePtr_cGOBJ_erase_listdeleter
-#undef D_0051F058 /* merge_units */
-#undef D_0051F068 /* merge_units */
-#undef g_cEnableMsgClass /* merge_units */
-#undef g_cDisableMsgClass /* merge_units */
+#undef nMSGGAME_cNetGeneratorCreateMsg_m_Name /* merge_units */
+#undef nMSGGAME_cNetGeneratorDeleteMsg_m_Name /* merge_units */
+#undef nMSGLIB_cEnableMsg_mName /* merge_units */
+#undef nMSGLIB_cDisableMsg_mName /* merge_units */
 #undef g_ActorList /* merge_units */
 #undef nGobjManager_LookupGOBJ_cObjectIdR /* merge_units */
 #undef cLListIterator_cSafePtr_cGOBJ_ctor_void /* merge_units */
@@ -4557,7 +4557,7 @@ struct Gen_221D20 {
     unsigned char bD3;
 };
 extern "C" {
-extern char D_004F56B0[];
+extern char cGenerator_mSubclassId[];
 void cGOBJ_ctor(Gen_221D20* o, int* id, int kind, void* info);
 Rel_221D20* std_vector_cNodePtr_ctor(Rel_221D20* r);
 void std_list_deleter_cSafePtr_cGOBJ_ctor(List_221D20* l);
@@ -4617,7 +4617,7 @@ static inline void* New_221D20(int size, int line)
     return cMemMan_Allocate(0, size, D_004A4A90, line);
 }
 static inline char* ReadStrA_221D20(Reader_221D20* r) { char* s = ReadStr_221D20(r); Align_221D20(r); return s; }
-static inline int HostId_221D20(void) { int t; NetGetPeerToPeerHostClientIndex(D_005721A8, &t); return t; }
+static inline int HostId_221D20(void) { int t; NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &t); return t; }
 static inline V4_221D20* GetPos_221D20(Xf_221D20* x)
 {
     if (x->dirty) x->Update();
@@ -4636,7 +4636,7 @@ extern "C" Gen_221D20* cGenerator_ctor(Gen_221D20* self, Reader_221D20* r)
     unsigned char act;
     char* s;
     gid = -1;
-    cGOBJ_ctor(self, &gid, 0, D_004F56B0);
+    cGOBJ_ctor(self, &gid, 0, cGenerator_mSubclassId);
     *(void**)self = ((char*)D_004DB680);
     self->f60 = 0;
     {
@@ -4724,11 +4724,11 @@ extern "C" Gen_221D20* cGenerator_ctor(Gen_221D20* self, Reader_221D20* r)
     self->bD1 = 0;
     self->fB8 = 256.0f;
     self->id10 = id;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         self->bD3 = 0;
         self->maskCC = act ? 0xFF : 0;
         cNetObj_AddSystem(self->id10, HostId_221D20(), self);
-        if (g_IsMultiplayer ? D_005721C0 : 1) {
+        if (cDME_m_bIsMultiplayer ? cDME_m_bIsHost : 1) {
             cGenInfoObject_ctor(&ctx);
             cGenInfoObject_Add(&ctx, &id, -1);
         }
@@ -4749,17 +4749,17 @@ static inline void merge_flush_func_00221D20(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DB660[];
+extern "C" char nMSGGAME_cGeneratorMessageBase_vtable[];
 #endif /* merge_units */
-#define D_004DB660 (*(char (*)[])&D_004DB660) /* merge_units */
+#define nMSGGAME_cGeneratorMessageBase_vtable (*(char (*)[])&nMSGGAME_cGeneratorMessageBase_vtable) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DB600[];
+extern "C" char nMSGGAME_cGeneratorMessage_vtable[];
 #endif /* merge_units */
-#define D_004DB600 (*(char (*)[])&D_004DB600) /* merge_units */
+#define nMSGGAME_cGeneratorMessage_vtable (*(char (*)[])&nMSGGAME_cGeneratorMessage_vtable) /* merge_units */
 
 
 struct Msg_00222410 : ClonedMessageBase {
@@ -4768,12 +4768,12 @@ struct Msg_00222410 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB600; p->b28 = s->b28;
+#define CLONE_BODY(p, s) p->vtable = nMSGGAME_cGeneratorMessageBase_vtable; p->a24 = s->a24; p->vtable = nMSGGAME_cGeneratorMessage_vtable; p->b28 = s->b28;
 
 extern "C" { char D_004A4C88[] = "generator.hh"; }
 DEFINE_MESSAGE_CLONE(cGeneratorMessage_Clone, Msg_00222410, 44, D_004A4C88, 227, CLONE_BODY)
-#undef D_004DB660 /* merge_units */
-#undef D_004DB600 /* merge_units */
+#undef nMSGGAME_cGeneratorMessageBase_vtable /* merge_units */
+#undef nMSGGAME_cGeneratorMessage_vtable /* merge_units */
 static inline void merge_flush_func_00222410(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00222410 */
@@ -4783,9 +4783,9 @@ static inline void merge_flush_func_00222410(void) {} /* merge_units */
 #pragma cplusplus on
 
 #if 0 /* merge_units */
-extern "C" char D_004DB620[];
+extern "C" char nMSGGAME_cDespawnedNPCMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB620 (*(char (*)[])&D_004DB620) /* merge_units */
+#define nMSGGAME_cDespawnedNPCMsg_vtable (*(char (*)[])&nMSGGAME_cDespawnedNPCMsg_vtable) /* merge_units */
 
 
 
@@ -4795,11 +4795,11 @@ struct Msg_00222530 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB620;
+#define CLONE_BODY(p, s) p->vtable = nMSGGAME_cGeneratorMessageBase_vtable; p->a24 = s->a24; p->vtable = nMSGGAME_cDespawnedNPCMsg_vtable;
 
 extern "C" { char D_004A4C98[] = "generator.hh"; }
 DEFINE_MESSAGE_CLONE(cDespawnedNPCMsg_Clone, Msg_00222530, 40, D_004A4C98, 207, CLONE_BODY)
-#undef D_004DB620 /* merge_units */
+#undef nMSGGAME_cDespawnedNPCMsg_vtable /* merge_units */
 static inline void merge_flush_func_00222530(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00222530 */
@@ -4810,9 +4810,9 @@ static inline void merge_flush_func_00222530(void) {} /* merge_units */
 
 
 #if 0 /* merge_units */
-extern "C" char D_004DB640[];
+extern "C" char nMSGGAME_cSpawnedNPCMsg_vtable[];
 #endif /* merge_units */
-#define D_004DB640 (*(char (*)[])&D_004DB640) /* merge_units */
+#define nMSGGAME_cSpawnedNPCMsg_vtable (*(char (*)[])&nMSGGAME_cSpawnedNPCMsg_vtable) /* merge_units */
 
 
 
@@ -4821,11 +4821,11 @@ struct Msg_00222640 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24; p->vtable = D_004DB640;
+#define CLONE_BODY(p, s) p->vtable = nMSGGAME_cGeneratorMessageBase_vtable; p->a24 = s->a24; p->vtable = nMSGGAME_cSpawnedNPCMsg_vtable;
 
 extern "C" { char D_004A4CA8[] = "generator.hh"; }
 DEFINE_MESSAGE_CLONE(cSpawnedNPCMsg_Clone, Msg_00222640, 40, D_004A4CA8, 191, CLONE_BODY)
-#undef D_004DB640 /* merge_units */
+#undef nMSGGAME_cSpawnedNPCMsg_vtable /* merge_units */
 static inline void merge_flush_func_00222640(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00222640 */
@@ -4840,7 +4840,7 @@ struct Msg_00222750 : ClonedMessageBase {
 };
 
 #undef CLONE_BODY /* merge_units */
-#define CLONE_BODY(p, s) p->vtable = D_004DB660; p->a24 = s->a24;
+#define CLONE_BODY(p, s) p->vtable = nMSGGAME_cGeneratorMessageBase_vtable; p->a24 = s->a24;
 
 extern "C" { char D_004A4CB8[] = "generator.hh"; }
 DEFINE_MESSAGE_CLONE(cGeneratorMessageBase_Clone, Msg_00222750, 40, D_004A4CB8, 163, CLONE_BODY)

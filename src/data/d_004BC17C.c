@@ -6,7 +6,7 @@ char D_004BC180[16] = "%s.tdx";
 
 char D_004BC190[32] = "GAMEDATA\\COMMON\\ERROR.TDX";
 
-int D_004BC1B0[2] = { 0x44, 0x80 };
+int XLib_alphaBlendModes[2] = { 0x44, 0x80 };
 
 int D_004BC1B8[6] __attribute__((aligned(8))) = {
     0x68, 0x80, 0x48, 0x80,

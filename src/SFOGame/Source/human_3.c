@@ -302,7 +302,7 @@ typedef struct Act_L {
 } Act_L;
 
 
-extern "C" char D_004DFD80[]; extern "C" char D_004E0840[]; extern "C" char D_004E0160[];
+extern "C" char D_004DFD80[]; extern "C" char nMSGLIB_cCharActionMsg_vtable[]; extern "C" char nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[];
 #define MSG_HDR \
     void* vtable; int f04; int f08; int f0C; int f10; int f14; int f18; int f1C; signed char f20; char pad21[3]
 typedef struct Msg_L { MSG_HDR; int type; unsigned char kind; char pad29[3]; int id; } Msg_L;
@@ -314,9 +314,9 @@ struct Msg3C_L { MSG_HDR; int type; signed char kind; char pad29[3]; int id; int
         vtable = D_004DFD80;
         f04 = src.f04; f08 = src.f08; f0C = src.f0C; f10 = src.f10;
         f14 = src.f14; f18 = src.f18; f1C = src.f1C; f20 = src.f20;
-        vtable = D_004E0840;
+        vtable = nMSGLIB_cCharActionMsg_vtable;
         type = src.type; kind = src.kind;
-        vtable = D_004E0160;
+        vtable = nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;
         id = src.id;
         anchor = src.anchor;
         val = src.val;
@@ -334,23 +334,23 @@ extern char D_004DFD80[];
 
 
 #if 0 /* merge_units */
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
 
 
-extern char D_004DA910[];
+extern char nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable[];
 #if 0 /* merge_units */
-extern char D_004E0160[];
+extern char nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[];
 #endif /* merge_units */
-#define D_004E0160 (*(char (*)[])&D_004E0160) /* merge_units */
+#define nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable) /* merge_units */
 
 
 
 
-extern char g_ActorActionMsgClass[]; extern char D_0055A1D8[]; extern char D_004DA950[];
-extern char D_00542B60[]; extern void* const D_004DA930[];
-extern char g_Game[];
+extern char nMSGLIB_cCharActionMsg_mName[]; extern char D_0055A1D8[]; extern char D_004DA950[];
+extern char cSkaAnimEndedMessage_mName[]; extern void* const cSkaAnimEndedMessage_vtable[];
+extern char gGameSystem[];
 extern int D_0049D040; extern int D_0049D048;
 extern char D_0049DC30[]; extern char D_0049DC50[];
 extern char D_0049DC70[]; extern char D_0049DC90[]; extern char D_0049DCB0[]; extern char D_0049DCD0[];
@@ -1230,7 +1230,7 @@ void Actor_EnterDeadState(Act_L* a);
 void cHuman_AimWeapon(Act_L* a, int m);
 int* cSystem_GetObjectID_void(void* v);
 int* cObjectId_ctor_uint(int* t, int f);
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 extern char* D_0048A290[];
 extern signed char D_004EEFD8; extern signed char D_004EEFE0; extern signed char D_004EEFE8;
 extern Name_L D_0049D350[]; extern Name_L D_0049D380;
@@ -1431,12 +1431,12 @@ extern "C" void cHuman_HandleDeath(Act_L* actor, Msg_L* msg)
     {
         Msg_L m;
         Msg_L* p = &m;
-        cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-        p->vtable = D_004E0840;
+        cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+        p->vtable = nMSGLIB_cCharActionMsg_vtable;
         p->type = 0x24;
         p->kind = 0;
         { int one = 1; m.f20 = one; QueueMessage_cMessageR_cSystemP_int(p, actor, one); }
-        m.vtable = D_004E0840;
+        m.vtable = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(p, 0);
     }
     if (msg->kind != 2) return;
@@ -1449,12 +1449,12 @@ extern "C" void cHuman_HandleDeath(Act_L* actor, Msg_L* msg)
     k1 = 0;
     k2 = -1;
     speed = def;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         actor->b3590 = msg->id;
         if (!actor->b33A5) cGOBJ_SetHitpoints(actor, 0, 1);
     }
     if (IsP_L(actor) && actor->b14 && actor->b326B) {
-        cGameSystem_PopCamera(g_Game);
+        cGameSystem_PopCamera(gGameSystem);
         actor->b326B = 0;
     }
     if (actor->s3310) {
@@ -1600,8 +1600,8 @@ typedef char PacketBlendPointerWidth[sizeof(((Sel_L*)0)->f44)==4?1:-1];
 typedef char PacketBlendPointerOffset[((unsigned int)&((Sel_L*)0)->f44)==68?1:-1];
 typedef char PacketInstructionOffset[((unsigned int)&((Sel_L*)0)->f48)==72?1:-1];
 #undef D_004DFD80 /* merge_units */
-#undef D_004E0840 /* merge_units */
-#undef D_004E0160 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
+#undef nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable /* merge_units */
 #undef cAssocArray_cString16N_3_int_Find /* merge_units */
 #undef cAssocArray_cString16N_3_int_End /* merge_units */
 #undef cAssocArray_cString16N_3_int_ConstIterator_opNe /* merge_units */
@@ -1823,7 +1823,7 @@ struct Actor_18C770 {
     Ctl_18C770* ctl;
 };
 extern "C" {
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern char D_0049DC10[];
 extern char g_LevelDirName[];
 void cFileMan_ctor_void(void* m);
@@ -1867,7 +1867,7 @@ extern "C" void cHuman_PlayQuip(Actor_18C770* actor, int b)
     if (n > 0) {
         Msg_18C770 m;
         int idx;
-        if (g_IsMultiplayer) {
+        if (cDME_m_bIsMultiplayer) {
             if (HasCtl(actor)) idx = ((actor->flags & 0x7F000000) >> 24) - 1;
             else idx = -1;
         } else {
@@ -1877,8 +1877,8 @@ extern "C" void cHuman_PlayQuip(Actor_18C770* actor, int b)
         cSndFx_SetSndFx(&act, 4, buf, 0, 0);
         SoundMsg_WrapAction(&m, &act);
         m.flag = 1;
-        QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
-        m.vtbl = D_004DAE10;
+        QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
+        m.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
         cFileMan_dtor(m.partB, -1);
         cFileMan_dtor(m.partA, -1);
         cMessage_dtor(&m, 0);
@@ -1906,7 +1906,7 @@ static inline void merge_flush_func_0018C770(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_18C940, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_18C940, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_cPlaySoundMsg_dtor_18C940(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_dtor_18C940 */
@@ -2121,8 +2121,8 @@ extern void* cMessage_dtor(void* msg, short flags);
 extern void Secondary_RequestOneShot(int target, Key_18D1A0* key, int n, AnimEvent* ev);
 static inline AnimEvent* AnimEvent_Init_18D1A0(AnimEvent* self)
 { extern Message* cMessage_ctor_cMessageNameR(Message*, void*); /* merge_units */
-    cMessage_ctor_cMessageNameR(&self->base, D_00542B60);
-    self->base.vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(&self->base, cSkaAnimEndedMessage_mName);
+    self->base.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk2C = 0;
@@ -2147,7 +2147,7 @@ void cHuman_CoverEyes(O_18D1A0* o)
         AnimEvent* pe = &ev; AnimEvent_Init_18D1A0(pe);
         CKC_COPY_S(key.c, "flashbanghide")
         Secondary_RequestOneShot(o->target, &key, 1, &ev);
-        ev.base.vtable = ((char*)D_004DA930);
+        ev.base.vtable = ((char*)cSkaAnimEndedMessage_vtable);
         cMessage_dtor(&ev, 0);
         o->flags |= 0x100;
     }
@@ -2194,15 +2194,15 @@ extern char D_004DFD80[];
 
 
 #if 0 /* merge_units */
-extern char D_004E0840[];
+extern char nMSGLIB_cCharActionMsg_vtable[];
 #endif /* merge_units */
-#define D_004E0840 (*(char (*)[])&D_004E0840) /* merge_units */
+#define nMSGLIB_cCharActionMsg_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_vtable) /* merge_units */
  
 #if 0 /* merge_units */
-extern char D_004E0160[];
+extern char nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable[];
 #endif /* merge_units */
-#define D_004E0160 (*(char (*)[])&D_004E0160) /* merge_units */
-extern char g_CasEventMsgClass[]; 
+#define nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable (*(char (*)[])&nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable) /* merge_units */
+extern char nMSGLIB_cCharEventMsg_mName[]; 
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(void* m, void* t);
 #endif /* merge_units */
@@ -2677,8 +2677,8 @@ static inline void StartPlc_L(Plc_L* out, Act_L_0018D2C0* a, Name_L* n)
 }
 static inline void AEvInit_L(AEv_L_0018D2C0* e)
 {
-    cMessage_ctor_cMessageNameR(e, D_00542B60);
-    e->vtable = ((char*)D_004DA930);
+    cMessage_ctor_cMessageNameR(e, cSkaAnimEndedMessage_mName);
+    e->vtable = ((char*)cSkaAnimEndedMessage_vtable);
     e->f24 = 0;
     e->f28 = 0;
     e->f2C = 0;
@@ -2690,9 +2690,9 @@ static inline void Copy3C_L(Msg3C_L* d, Msg3C_L* src)
     d->vtable = D_004DFD80;
     d->f04 = src->f04; d->f08 = src->f08; d->f0C = src->f0C; d->f10 = src->f10;
     d->f14 = src->f14; d->f18 = src->f18; d->f1C = src->f1C; d->f20 = src->f20;
-    d->vtable = D_004E0840;
+    d->vtable = nMSGLIB_cCharActionMsg_vtable;
     d->type = src->type; d->kind = src->kind;
-    d->vtable = D_004E0160;
+    d->vtable = nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;
     d->id = src->id;
     d->anchor = src->anchor;
     d->val = src->val;
@@ -2704,9 +2704,9 @@ static inline void CopyA_L(MsgA_L* d, MsgA_L* src)
     d->vtable = D_004DFD80;
     d->f04 = src->f04; d->f08 = src->f08; d->f0C = src->f0C; d->f10 = src->f10;
     d->f14 = src->f14; d->f18 = src->f18; d->f1C = src->f1C; d->f20 = src->f20;
-    d->vtable = D_004E0840;
+    d->vtable = nMSGLIB_cCharActionMsg_vtable;
     d->type = src->type; d->kind = src->kind;
-    d->vtable = D_004DA910;
+    d->vtable = nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable;
     d->id = src->id;
     {
         int n = 3; void* s = &src->key; void* dd = &d->key; __int128 q;
@@ -2811,7 +2811,7 @@ static inline void SendMsg4_L(Obj_L* obj, Act_L_0018D2C0* actor)
 {
     Msg4_L m;
     Msg4_L* p = &m;
-    cMessage_ctor_cMessageNameR(p, g_CasEventMsgClass);
+    cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharEventMsg_mName);
     p->vtable = D_004DA950;
     p->f24 = 0xD;
     p->f28 = -1;
@@ -2893,9 +2893,9 @@ static inline void AEvRun_L(Act_L_0018D2C0* actor, Rate_L* r, X_L* x, int* s2, S
     { AEv_L_0018D2C0* p1 = &e1; AEvInit_L(p1); }
     { AEv_L_0018D2C0* p2 = &e2; AEvInit_L(p2); }
     cSkaRequestStream_AddRequest(&sys->anim, (void*)*s2, 0, r, YOf_L(s2), &e1, &e2, x, -1.0f, 0.0f);
-    e2.vtable = ((char*)D_004DA930);
+    e2.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     cMessage_dtor(&e2, 0);
-    e1.vtable = ((char*)D_004DA930);
+    e1.vtable = ((char*)cSkaAnimEndedMessage_vtable);
     cMessage_dtor(&e1, 0);
 }
 static inline void B4_L(Act_L_0018D2C0* actor)
@@ -2988,7 +2988,7 @@ static inline void DP31d_L(Act_L_0018D2C0* a, Name_L* n, int id)
 /* PAL: one scripted action is dropped (level BELARUS2, actor 0x9080F, animation "stone_slashed_with_knife"
  * while object 0x9080E is a human with byte 0x33A5 set). */
 extern "C" {
-extern char* D_pal_004F1C7C; /* g_Game.mFrontEnd */
+extern char* D_pal_004F1C7C; /* gGameSystem.mFrontEnd */
 extern char D_pal_004A4DD0[]; /* "BELARUS2" */
 extern char D_pal_004A4DE0[]; /* "stone_slashed_with_knife" */
 extern int D_pal_004A41B0[]; /* human actor class key */
@@ -3026,7 +3026,7 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
                 if (o) {
                     int* k = D_pal_004A41B0; int t = k[0];
                     if (*(int*)((char*)o + 0x4C) == t && *((unsigned char*)o + 0x33A5)) {
-                        c.vtable = D_004E0840;
+                        c.vtable = nMSGLIB_cCharActionMsg_vtable;
                         cMessage_dtor(&c, 0);
                         return;
                     }
@@ -3042,11 +3042,11 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
             float val = c.val;
             signed char t = (signed char)c.type;
             idp = &c.id;
-            cMessage_ctor_cMessageNameR(p, g_ActorActionMsgClass);
-            p->vtable = D_004E0840;
+            cMessage_ctor_cMessageNameR(p, nMSGLIB_cCharActionMsg_mName);
+            p->vtable = nMSGLIB_cCharActionMsg_vtable;
             p->type = t;
             p->kind = 7;
-            p->vtable = D_004E0160;
+            p->vtable = nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable;
             p->id = *idp;
             p->anchor = anchor;
             p->val = val;
@@ -3055,9 +3055,9 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
         m.f20 = 5;
         m.f1C = 0x40;
         QueueMessage_cMessageR_cSystemP_int(&m, actor, 1);
-        m.vtable = D_004E0840;
+        m.vtable = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&m, 0);
-        c.vtable = D_004E0840;
+        c.vtable = nMSGLIB_cCharActionMsg_vtable;
         cMessage_dtor(&c, 0);
         return;
     }
@@ -3118,7 +3118,7 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
                 anchor = c.anchor;
                 speed = (int)c.val;
                 hold = c.flag != 0;
-                c.vtable = D_004E0840;
+                c.vtable = nMSGLIB_cCharActionMsg_vtable;
                 cMessage_dtor(&c, 0);
             }
             if (hold) actor->f324C |= 1;
@@ -3224,7 +3224,7 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
                 Ctl_L* c = actor->ctl;
                 if (c && c->IsPlayer()) isP = 1;
                 if (isP && actor->b14 && !actor->b326B) {
-                    cGameSystem_PushCamera(g_Game, p);
+                    cGameSystem_PushCamera(gGameSystem, p);
                     actor->b326B = 1;
                 }
             }
@@ -3235,8 +3235,8 @@ extern "C" void Actor_HandleObjectAction(Act_L_0018D2C0* actor, Msg_L* msg)
 }
 #pragma pop
 #undef D_004DFD80 /* merge_units */
-#undef D_004E0840 /* merge_units */
-#undef D_004E0160 /* merge_units */
+#undef nMSGLIB_cCharActionMsg_vtable /* merge_units */
+#undef nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable /* merge_units */
 #undef cMessage_ctor_cMessageNameR /* merge_units */
 #undef cAssocArray_cString16N_3_int_Find /* merge_units */
 #undef cAssocArray_cString16N_3_int_End /* merge_units */
@@ -3280,7 +3280,7 @@ static inline void merge_flush_func_0018D2C0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_Int_Scalar_Bool_dtor, D_004E0160, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_Int_Scalar_Bool_dtor, nMSGLIB_cCharActionMsg_ObjectId_Int_Scalar_Bool_vtable, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0018FF80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0018FF80 */
@@ -3290,7 +3290,7 @@ static inline void merge_flush_func_0018FF80(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Two-level destructor: restore vtables, run base destructor, optionally delete. */
-DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_AnimName_Scalar_Bool_dtor, D_004DA910, D_004E0840, cMessage_dtor)
+DEFINE_VTABLE2_BASE_DTOR(cCharActionMsg_ObjectId_AnimName_Scalar_Bool_dtor, nMSGLIB_cCharActionMsg_ObjectId_AnimName_Scalar_Bool_vtable, nMSGLIB_cCharActionMsg_vtable, cMessage_dtor)
 static inline void merge_flush_func_0018FFF0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0018FFF0 */

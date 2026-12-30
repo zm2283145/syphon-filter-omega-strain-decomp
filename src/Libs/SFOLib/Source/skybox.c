@@ -69,9 +69,9 @@ static inline void merge_flush_func_003BBD30(void) {} /* merge_units */
  */
 
 
-extern int D_00542C98;   /* cSKYBOX_GOBJ class type id */
-extern int D_00542CA0;   /* cSKYBOX_GOBJ script type */
-extern char D_00555070[];
+extern int cSKYBOX_GOBJ_SOBJ_classId;   /* cSKYBOX_GOBJ class type id */
+extern int cSKYBOX_GOBJ_SOBJClassId;   /* cSKYBOX_GOBJ script type */
+extern char gScriptInterpreter[];
 extern int cScriptInterpreter_CallEvent(void* filter, int a0, int a1);
 extern int* cGOBJ_SOBJ_getClassId(void);
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -80,15 +80,15 @@ extern void cScriptBase_declareParent(int type, int parentType);
 void cSKYBOX_GOBJ_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
 
-    cScriptBase_declareParent(D_00542CA0, *parent);
+    cScriptBase_declareParent(cSKYBOX_GOBJ_SOBJClassId, *parent);
 }
 
 int cSKYBOX_GOBJ_getSOBJClassId(void) {
-    return D_00542C98;
+    return cSKYBOX_GOBJ_SOBJ_classId;
 }
 
 int cSKYBOX_GOBJ_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_003BBD60(void) {} /* merge_units */
@@ -195,7 +195,7 @@ struct cSKYBOX_GOBJ_003BBDC0 {
 extern "C" {
 extern char D_004BD030[];
 extern char D_004BD038[];
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 void cFileMan_ctor_void(cFileMan* fm);
 void* cFileMan_dtor(void* fm, short f);
@@ -306,10 +306,10 @@ extern "C" void cSKYBOX_GOBJ_Load(cSKYBOX_GOBJ_003BBDC0* self)
         } else {
             cFileMan_EncodeFilename_charP_cFileIOP_bool(&fm, pFName, 0, 0);
         }
-        if (g_ProfileLockEnabled) Alloc_Lock(9);
+        if (cTimerDisable_m_bEnable) Alloc_Lock(9);
         g_ProfileLockDepth++;
         p = (cSLayer*)cMemMan_Allocate(0, 0x210, D_004BD038, 0x9F);
-        if (g_ProfileLockEnabled) EnableIntc(9);
+        if (cTimerDisable_m_bEnable) EnableIntc(9);
         g_ProfileLockDepth--;
         if (p) p = cSLayer_ctor(p, &fm, &tf);
         self->layers[self->numLayers] = p;
@@ -390,7 +390,7 @@ struct cSKYBOX_GOBJ_003BC280 {
     cSLayer* layers[8];
 };
 extern "C" {
-extern char g_Video[];
+extern char gXLib[];
 extern int g_DrawMode;
 extern u_long D_00538290;          /* XLib screen.zbuf */
 extern unsigned char D_005382C0;   /* XLib screen.frameEnvChanged */
@@ -407,7 +407,7 @@ void cSLayer_Render(Sky* o); /* merge_units */
 
 void cSKYBOX_GOBJ_Render(cSKYBOX_GOBJ_003BC280* self);
 }
-#define STK(i) (*(M*)(g_Video + 0xA80 + (i) * 0x40))
+#define STK(i) (*(M*)(gXLib + 0xA80 + (i) * 0x40))
 
 /* 128-bit lq/sq copies: C has no quadword move. The dead `p` copy is deliberate: retail keeps
  * the extra destination address computation. */
@@ -614,7 +614,7 @@ void cSLayer_Render(Sky* o);
 }
 
 #undef STK /* merge_units */
-#define STK(i) ((M_003BC7F0*)(g_Video + 0xA80 + (i) * 0x40))
+#define STK(i) ((M_003BC7F0*)(gXLib + 0xA80 + (i) * 0x40))
 
 static inline void UnitM(M_003BC7F0* m) { M_003BC7F0* p = m; int t; __asm__ volatile("sqc2 vf0, 0x30(%1); qmfc2.ni %0, vf0; pcpyud %0, %0, zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, zero; sq %0, 0(%1)" : "=&r"(t) : "r"(m) : "memory"); }
 static inline void Rot2(M_003BC7F0* m, const V& ax, float a)

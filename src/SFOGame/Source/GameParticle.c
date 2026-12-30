@@ -37,7 +37,7 @@ void std_vector_pod_int_do_assign(PRVec_1C50F0* v, int* first, int* last)
     unsigned int n = last - first;
     if (v->cap < n) {
         if (n > 0x1800000) {
-            Libc_Fprintf(D_00489738->stream, D_0049F300);
+            Libc_Fprintf(_impure_ptr->stream, D_0049F300);
             Libc_Abort();
         }
         v->count = 0;
@@ -100,7 +100,7 @@ extern "C" void std_vector_pod_int_init_uintP_uintP_forwarditeratortag(PRVec_1C5
 {
     v->count = v->cap = last - first;
     if (v->count > 0x1800000) {
-        Libc_Fprintf(D_00489738->stream, "vector length error\n");
+        Libc_Fprintf(_impure_ptr->stream, "vector length error\n");
         Libc_Abort();
     }
     unsigned int n = v->count;
@@ -243,14 +243,14 @@ extern "C" void cGOBJ_NetDeactivate();
 extern "C" void cGOBJ_NetActivate();
 extern "C" void cGOBJ_ProcessMessage();
 extern "C" void cGOBJ_HandleMessage();
-extern void * const D_004DAA10[];
-extern "C" char D_004DF860[];
+extern void * const cGameParticle_vtable[];
+extern "C" char cPARTICLE_GOBJ_vtable[];
 extern "C" GobjFlagObj* cGameParticle_dtor(GobjFlagObj* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DAA10);
+        self->vtable = ((char*)cGameParticle_vtable);
         if (self) {
-            self->vtable = D_004DF860;
+            self->vtable = cPARTICLE_GOBJ_vtable;
             GobjFlag_Release(self);
         }
         if (deleteFlag > 0)
@@ -258,7 +258,7 @@ extern "C" GobjFlagObj* cGameParticle_dtor(GobjFlagObj* self, short deleteFlag)
     }
     return self;
 }
-void * const D_004DAA10[68] = { (void*)0x0, (void*)0x0, (void*)cGameParticle_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cGameParticle_NetEnable, (void*)cGameParticle_NetDisable, (void*)cSystem_IsDeliverable, (void*)cPARTICLE_GOBJ_getSOBJClassId, (void*)cPARTICLE_GOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cPARTICLE_GOBJ_Init, (void*)cPARTICLE_GOBJ_Load, (void*)cGameParticle_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cPARTICLE_GOBJ_Render, (void*)cPARTICLE_GOBJ_Activate, (void*)cPARTICLE_GOBJ_Deactivate, (void*)cGameParticle_Enable, (void*)cGameParticle_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cPARTICLE_GOBJ_GetBBox, (void*)cPARTICLE_GOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
+void * const cGameParticle_vtable[68] = { (void*)0x0, (void*)0x0, (void*)cGameParticle_dtor, (void*)cGOBJ_HandleMessage, (void*)cSystem_ScriptGetObjectId, (void*)cGOBJ_ScriptGetRealObj, (void*)cGOBJ_IsNetworked, (void*)cSystem_SendCreated, (void*)cGOBJ_NetActivate, (void*)cGOBJ_NetDeactivate, (void*)cGameParticle_NetEnable, (void*)cGameParticle_NetDisable, (void*)cSystem_IsDeliverable, (void*)cPARTICLE_GOBJ_getSOBJClassId, (void*)cPARTICLE_GOBJ_ScriptHandleMessage, (void*)cGOBJ_ProcessMessage, (void*)cPARTICLE_GOBJ_Init, (void*)cPARTICLE_GOBJ_Load, (void*)cGameParticle_NextFrame, (void*)cGOBJ_CriticalNextFrame, (void*)cGOBJ_UpdateMotion, (void*)cGOBJ_CriticalUpdateMotion, (void*)cPARTICLE_GOBJ_Render, (void*)cPARTICLE_GOBJ_Activate, (void*)cPARTICLE_GOBJ_Deactivate, (void*)cGameParticle_Enable, (void*)cGameParticle_Disable, (void*)cGOBJ_IsEnabled, (void*)cGOBJ_HasHeadset, (void*)cGOBJ_SetStatus, (void*)cGOBJ_GetStatus, (void*)cGOBJ_IsGeneratorCreated, (void*)cGOBJ_GetChildList_void_2, (void*)cGOBJ_GetChildList_void, (void*)cPARTICLE_GOBJ_GetBBox, (void*)cPARTICLE_GOBJ_ScaleBBox, (void*)cGOBJ_CreateXform, (void*)cGOBJ_SetTransform, (void*)cGOBJ_SetRotation, (void*)cGOBJ_SetTranslation, (void*)cGOBJ_ApplyTransform, (void*)cGOBJ_ApplyLocalRotation, (void*)cGOBJ_ApplyTranslation, (void*)cGOBJ_SetTransform_ResetPhysics, (void*)cGOBJ_SetRotation_ResetPhysics, (void*)cGOBJ_SetTranslation_ResetPhysics, (void*)cGOBJ_GetTargetPriority, (void*)cGOBJ_GetLosPosition, (void*)cGOBJ_GetTargetPosition, (void*)cGOBJ_GetMovementState, (void*)cGOBJ_GetMovementState_140E90, (void*)cGOBJ_GetSubTargetAimAdjust, (void*)cGOBJ_GetNumSubTargets, (void*)cGOBJ_IsAimed, (void*)cGOBJ_GetMatrix, (void*)cGOBJ_v35, (void*)cGOBJ_GetActivationPoint, (void*)cGOBJ_GetCenterOfMass, (void*)cGOBJ_GetTransform_ForTeleporting, (void*)cGOBJ_GetTransform_ForCameraTracking, (void*)cGOBJ_GetCameraCollisionReferencePoint, (void*)cGOBJ_GetTransform_ForFloorTravel, (void*)cGOBJ_GetFloorPlane, (void*)cGOBJ_InitNetwork, (void*)cGOBJ_ReceiveDamage, (void*)cGOBJ_CheckBullet, (void*)cGOBJ_GetHealthState, (void*)cGOBJ_Die };
 #undef cGameParticle_NetEnable /* merge_units */
 #undef cGameParticle_NetDisable /* merge_units */
 #undef cPARTICLE_GOBJ_ScaleBBox /* merge_units */
@@ -299,7 +299,7 @@ static inline void merge_flush_func_001C5650(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct Msg_1C5680 { void* vtable; char pad04[0x18]; int size; int pad20; int target; char pad28[0x8]; } Msg_1C5680;
 typedef struct S_1C5680 { char pad[0x10]; int id; char pad14[0x18]; unsigned char state; } S_1C5680;
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type);
 #endif /* merge_units */
@@ -313,19 +313,19 @@ void cMessage_ctor_cMessageNameR(struct ToggleEventMsg* msg, void* type); /* mer
 
 
 void* cMessage_dtor(void* msg, short flags);
-extern char g_cDisableMsgClass[];
-extern char D_004E0860[];
+extern char nMSGLIB_cDisableMsg_mName[];
+extern char nMSGLIB_cDisableMsg_vtable[];
 void cDisableMsg_SendDisabled(Msg_1C5680* msg, int id, int x);
 void cGameParticle_Disable(S_1C5680* self)
 { extern void cMessage_ctor_cMessageNameR(Msg_1C5680* msg, void* type); /* merge_units */
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         Msg_1C5680 msg;
-        cMessage_ctor_cMessageNameR(&msg, g_cDisableMsgClass);
-        msg.vtable = D_004E0860;
+        cMessage_ctor_cMessageNameR(&msg, nMSGLIB_cDisableMsg_mName);
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         msg.target = -1;
         msg.size = 0x40;
         cDisableMsg_SendDisabled(&msg, self->id, -1);
-        msg.vtable = D_004E0860;
+        msg.vtable = nMSGLIB_cDisableMsg_vtable;
         cMessage_dtor(&msg, 0);
     }
     self->state = 0;
@@ -339,7 +339,7 @@ static inline void merge_flush_func_001C5680(void) {} /* merge_units */
 #include "event_toggle_send.h"
 
 /* Post the "on" event and set the state flag. */
-DEFINE_EVENT_TOGGLE_SEND(cGameParticle_Enable, g_cEnableMsgClass, D_004E0880, cEnableMsg_SendEnabled, 1)
+DEFINE_EVENT_TOGGLE_SEND(cGameParticle_Enable, nMSGLIB_cEnableMsg_mName, nMSGLIB_cEnableMsg_vtable, cEnableMsg_SendEnabled, 1)
 static inline void merge_flush_func_001C5710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C5710 */
@@ -357,7 +357,7 @@ extern int g_VideoFrameCounter;
 extern void cSndFx_ctor_int_charP_cGOBJP_int(R1C5*, int, char*, int, int);
 extern void cPlaySoundMsg_ctor_cSndFxR_cGOBJP(M1C5*, R1C5*, int*);
 extern void QueueMessage_cMessageR_cSystemP_int(M1C5*, char*, int);
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004DAE30[];
 extern void* cFileMan_dtor(void*, short);
 
@@ -379,7 +379,7 @@ void cGameParticle_NextFrame(G1C5* g) {
     cSndFx_ctor_int_charP_cGOBJP_int(&req, 0, "O_GLASS_BREAK_S", 0, 0);
     cPlaySoundMsg_ctor_cSndFxR_cGOBJP(&msg, &req, x);
     msg.b20 = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, g_Game, 0);
+    QueueMessage_cMessageR_cSystemP_int(&msg, gGameSystem, 0);
     msg.vt = D_004DAE30;
     cFileMan_dtor((char*)&msg + 0x114, -1);
     cFileMan_dtor((char*)&msg + 0x78, -1);
@@ -394,7 +394,7 @@ static inline void merge_flush_func_001C57A0(void) {} /* merge_units */
 /* merge_units: begin func_001C58A0 */
 #pragma push /* merge_units */
 #pragma cplusplus on
-DEFINE_GOBJ_FLAG_DTOR(cPARTICLE_GOBJ_dtor, D_004DF860)
+DEFINE_GOBJ_FLAG_DTOR(cPARTICLE_GOBJ_dtor, cPARTICLE_GOBJ_vtable)
 static inline void merge_flush_func_001C58A0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C58A0 */
@@ -402,9 +402,9 @@ static inline void merge_flush_func_001C58A0(void) {} /* merge_units */
 /* merge_units: begin func_001C5950 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern char D_004DF860[]; /* vtable of its intermediate base */
+extern char cPARTICLE_GOBJ_vtable[]; /* vtable of its intermediate base */
 #endif /* merge_units */
-#define D_004DF860 ((char*)&D_004DF860) /* merge_units */
+#define cPARTICLE_GOBJ_vtable ((char*)&cPARTICLE_GOBJ_vtable) /* merge_units */
 
 
 
@@ -424,23 +424,23 @@ UnkGobj001C5950* cGameParticle_ctor_cObjectIdR_int(UnkGobj001C5950* self, int* d
 
     zero[0] = 0;
     cGOBJ_ctor(&self->base, desc, 4, zero);
-    self->base.vtable = D_004DF860;
+    self->base.vtable = cPARTICLE_GOBJ_vtable;
     self->unk60 = value;
     self->unk64 = 0;
     self->unk68 = 0;
     self->unk70 = 1.0f;
     self->base.unk2F = 1;
-    self->base.vtable = ((char*)D_004DAA10);
+    self->base.vtable = ((char*)cGameParticle_vtable);
     return self;
 }
-#undef D_004DF860 /* merge_units */
+#undef cPARTICLE_GOBJ_vtable /* merge_units */
 static inline void merge_flush_func_001C5950(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_001C5950 */
 
 /* merge_units: begin func_001C59D0 */
 #pragma push /* merge_units */
-#define D_004DF860 ((char*)&D_004DF860) /* merge_units */
+#define cPARTICLE_GOBJ_vtable ((char*)&cPARTICLE_GOBJ_vtable) /* merge_units */
 #pragma cplusplus on
 #pragma exceptions off
 #include "vslot_pad.h"
@@ -461,9 +461,9 @@ public:
     int f60; int f64; short f68; char p6A[6]; float f70;
 };
 extern "C" {
-extern int D_00494178;
-extern int D_005721A8;
-extern unsigned char D_005721C0;
+extern int cDME_m_nClientIndex;
+extern int cDME_m_nConnectionIndex;
+extern unsigned char cDME_m_bIsHost;
 #if 0 /* merge_units */
 void cGOBJ_ctor(Part_59D0*, int*, int, void*);
 #endif /* merge_units */
@@ -508,9 +508,9 @@ static inline void ReadV(Reader* r, V4* v, float w)
     float z = ReadF(r);
     v->x = x; v->y = y; v->z = z; v->w = w;
 }
-static inline unsigned char IsLocal() {unsigned char r;if(g_IsMultiplayer)r=D_005721C0;else {r=1; asm { .set reorder }}return r;}
+static inline unsigned char IsLocal() {unsigned char r;if(cDME_m_bIsMultiplayer)r=cDME_m_bIsHost;else {r=1; asm { .set reorder }}return r;}
 #pragma inline_depth(10)
-static inline int LocalId() { int r=0;int a=D_005721A8;if(*(volatile unsigned char*)&g_IsMultiplayer) { if(D_00494178==-1)NetGetMyClientIndex(&D_00494178,a);r=D_00494178; }else { asm { .set reorder } }return r; }
+static inline int LocalId() { int r=0;int a=cDME_m_nConnectionIndex;if(*(volatile unsigned char*)&cDME_m_bIsMultiplayer) { if(cDME_m_nClientIndex==-1)NetGetMyClientIndex(&cDME_m_nClientIndex,a);r=cDME_m_nClientIndex; }else { asm { .set reorder } }return r; }
 extern "C" Part_59D0* cGameParticle_ctor_cPopulationR(Part_59D0* self, Reader* r)
 {
     FEnt fe;
@@ -526,13 +526,13 @@ extern "C" Part_59D0* cGameParticle_ctor_cPopulationR(Part_59D0* self, Reader* r
     gid = -1;
     z = 0;
     cGOBJ_ctor(self, &gid, 4, &z);
-    *(void**)self = D_004DF860;
+    *(void**)self = cPARTICLE_GOBJ_vtable;
     self->f60 = -1;
     self->f64 = 0;
     self->f68 = 0;
     self->f70 = 1.0f;
     self->b2F = 1;
-    *(void**)self = ((char*)D_004DAA10);
+    *(void**)self = ((char*)cGameParticle_vtable);
     cFileMan_ctor_void(&fe);
     {
         V4 zz;
@@ -576,19 +576,19 @@ extern "C" Part_59D0* cGameParticle_ctor_cPopulationR(Part_59D0* self, Reader* r
         int col = nGobjManager_LookupGOBJ_int_int(s2, s1);
         if (col) cTerrain_AddActivation(col, self, 1, col);
     }
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (!IsLocal()) self->b14 = 0;
         {
             int h = self->h10.v;
             int nid;
-            if (IsLocal()) nid = LocalId(); else { NetGetPeerToPeerHostClientIndex(D_005721A8, &tmp); nid = tmp; }
+            if (IsLocal()) nid = LocalId(); else { NetGetPeerToPeerHostClientIndex(cDME_m_nConnectionIndex, &tmp); nid = tmp; }
             cNetObj_AddSystem(h, nid, self);
         }
     }
     cFileMan_dtor(&fe, -1);
     return self;
 }
-#undef D_004DF860 /* merge_units */
+#undef cPARTICLE_GOBJ_vtable /* merge_units */
 #undef cGOBJ_ctor /* merge_units */
 static inline void merge_flush_func_001C59D0(void) {} /* merge_units */
 #pragma pop /* merge_units */

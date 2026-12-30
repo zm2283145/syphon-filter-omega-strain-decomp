@@ -8,7 +8,7 @@
  *   DEFINE_TIMED_RETRY(name, idxOff, subOff, baseUpdate)
  * The timer float sits at subOff + 0x10. Declare baseUpdate before use.
  */
-extern char g_Game[];
+extern char gGameSystem[];
 extern int cSystemContainer_GetSystem(char*, int);
 extern int cGameSound_IsVAGPlaying(int, int);
 extern void cQuipList_NextQuip(char*);
@@ -19,7 +19,7 @@ extern int cGameSound_Name(void);
 #define DEFINE_TIMED_RETRY(name, idxOff, subOff, baseUpdate)                         \
     void name(char* self, float dt)                                                  \
     {                                                                                \
-        int svc = cSystemContainer_GetSystem(g_Game, cGameSound_Name());                       \
+        int svc = cSystemContainer_GetSystem(gGameSystem, cGameSound_Name());                       \
         int idx = *(int*)(self + (idxOff));                                          \
         if (idx < cArray_tQuip_Size(self + (subOff))) {                                  \
             if (idx == 0 || !cGameSound_IsVAGPlaying(svc, cArray_tQuip_opIndex(self + (subOff), idx - 1))) { \

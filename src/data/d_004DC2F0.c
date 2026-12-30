@@ -10,12 +10,12 @@ extern void cNetTimerMsg_GetMsgId();
 extern void cNetTimerMsg_Pack();
 extern void cNetTimerMsg_dtor();
 
-void *D_004DC2F0[8] = {
+void *cNIShuttle_vtable[8] = {
     0, 0, &cNIShuttle_dtor, &cNIShuttle_Clone,
     &cNIShuttle_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004DC310[8] = {
+void *cNetTimerMsg___vt[8] = {
     0, 0, &cNetTimerMsg_dtor, &cNetTimerMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetTimerMsg_Pack, &cNetTimerMsg_GetMsgId,
 };

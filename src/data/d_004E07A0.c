@@ -19,7 +19,7 @@ extern void cKfAnimationContainer_Update();
 extern void cKfAnimationContainer_dtor();
 extern void cMessage_getSOBJClassId();
 
-void *D_004E07A0[8] = {
+void *cKeyframeAnimation_cInterfaceModel_cXyz_vtable[8] = {
     0, 0, &cKeyframeAnimation_cXyz_dtor, &cKeyframeAnimation_cXyz_NumFrames,
     &cKeyframeAnimation_cXyz_Update, 0, 0, 0,
 };
@@ -34,7 +34,7 @@ void *D_004E07E0[8] = {
     &cKeyframeAnimation_tRGB_Update, 0, 0, 0,
 };
 
-void *D_004E0800[8] = {
+void *cAnimator_vtable[8] = {
     0, 0, &cAnimator_dtor, 0,
     &cAnimator_Update, 0, 0, 0,
 };
@@ -44,7 +44,7 @@ void *D_004E0820[8] = {
     &cKfAnimationContainer_Update, 0, 0, 0,
 };
 
-void *D_004E0840[8] = {
+void *nMSGLIB_cCharActionMsg_vtable[8] = {
     0, 0, &cCharActionMsg_dtor, &cCharActionMsg_Clone,
     &cCharActionMsg_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

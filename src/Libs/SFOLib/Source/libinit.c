@@ -16,7 +16,7 @@
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cSplineDefinition_dtor, D_004DFB70, D_004DFAA0)
+DEFINE_VTABLE_CHAIN_DTOR2(cSplineDefinition_dtor, D_004DFB70, cParticleDefinition_vtable)
 static inline void merge_flush_func_003A6120(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6120 */
@@ -26,7 +26,7 @@ static inline void merge_flush_func_003A6120(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Deleting destructor: restore the vtable chain, optionally delete. */
-DEFINE_VTABLE_CHAIN_DTOR2(cSprayDefinition_dtor, D_004DFB90, D_004DFAA0)
+DEFINE_VTABLE_CHAIN_DTOR2(cSprayDefinition_dtor, D_004DFB90, cParticleDefinition_vtable)
 static inline void merge_flush_func_003A6180(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003A6180 */
@@ -258,7 +258,7 @@ static inline void merge_flush_func_003A6560(void) {} /* merge_units */
 
 #include "loose03_types.h"
 
-extern char D_00537F80[];       /* DMA manager instance */
+extern char gDmaMan[];       /* DMA manager instance */
 extern unsigned char D_0053BBB0;
 #if 0 /* merge_units */
 extern int LibInitModules(int);
@@ -274,7 +274,7 @@ extern int cDmaMan_Init(void* mgr, int a1, int a2, int a3);
 int SFOLibInit(int a0) {
     cMemMan_Init_void();
     LibInitModules(a0);
-    cDmaMan_Init(D_00537F80, 13312, 1075200, 204800);
+    cDmaMan_Init(gDmaMan, 13312, 1075200, 204800);
     return SFO_RequestOverlay(1);
 }
 

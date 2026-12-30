@@ -1,5 +1,5 @@
 typedef struct Pair6670 { int a; int b; } Pair6670;
-extern char *D_004865E0;
+extern char *_kExecArg;
 extern void kCopy_void_4();
 static void * const dat_00487098[2] = { (void*)0x5A, (void*)kCopy_void_4 };
 extern void setup_void_4(int, int);
@@ -8,7 +8,7 @@ extern int strlen(const char *);
 
 char *SetArg(char *name, int argc, char **argv)
 {
-    char *base = D_004865E0;
+    char *base = _kExecArg;
     char *strp = base + 0x40;
     char *ret = strp;
     int len;

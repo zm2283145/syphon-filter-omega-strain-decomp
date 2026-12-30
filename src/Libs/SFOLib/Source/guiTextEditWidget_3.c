@@ -115,9 +115,9 @@ namespace mu_guiManager_41BBE0 { extern "C" Str* std_basic_string_char_char_trai
 void Libc_Fprintf(int, const char*);
 void Libc_Abort(void);
 #if 0 /* merge_units */
-extern char* D_00489738;
+extern char* _impure_ptr;
 #endif /* merge_units */
-#define D_00489738 (*(char **)&D_00489738) /* merge_units */
+#define _impure_ptr (*(char **)&_impure_ptr) /* merge_units */
 
 extern char D_004BF1D0[];
 }
@@ -138,7 +138,7 @@ extern "C" Str* std_basic_string_char_char_traits_char_replace_uint_uint_basicst
         len = str->l.length;
     }
     if (len < pos2) {
-        Libc_Fprintf(*(int*)(D_00489738 + 0xC), D_004BF1D0);
+        Libc_Fprintf(*(int*)(_impure_ptr + 0xC), D_004BF1D0);
         Libc_Abort();
     }
     data += pos2;
@@ -146,7 +146,7 @@ extern "C" Str* std_basic_string_char_char_traits_char_replace_uint_uint_basicst
     return std_basic_string_char_char_traits_char_do_replace(self, pos, n1, data, data + n2, a);
 }
 #undef std_basic_string_char_char_traits_char_do_replace /* merge_units */
-#undef D_00489738 /* merge_units */
+#undef _impure_ptr /* merge_units */
 static inline void merge_flush_guiManager_41BBE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end guiManager_41BBE0 */
@@ -181,7 +181,7 @@ static inline void merge_flush_std_basic_string_char_char_traits_char_assign_cha
 #pragma cplusplus on
 #include "alloc_guard.h"
 extern "C" {
-extern void* const D_004E0A40[];
+extern void* const GuiTextEditWidget_vtable[];
 #if 0 /* merge_units */
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 #endif /* merge_units */
@@ -204,7 +204,7 @@ extern "C" G0041BD30* ConcreteWidgetClassRep_GuiTextEditWidget_Create(void)
     }
     if (p) {
         GuiTextWidget_ctor(p);
-        p->vtable = ((char*)D_004E0A40); GH(0x14) |= 0x80; GB(0x80) = 0; GW(0x84) = 0x64; GW(0x8C) = 0; GB(0x88) = 0;
+        p->vtable = ((char*)GuiTextEditWidget_vtable); GH(0x14) |= 0x80; GB(0x80) = 0; GW(0x84) = 0x64; GW(0x8C) = 0; GB(0x88) = 0;
     }
     return p;
 }

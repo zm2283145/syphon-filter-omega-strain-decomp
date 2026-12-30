@@ -25,7 +25,7 @@ __dt__14cNPCInfoObjectFv = 0x00436BA0;
 __ct__8cMessageFRC12cMessageName = 0x003C9E30;
 __dt__8cMessageFv = 0x003C9D60;
 "insert__Q23std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>FQ33std67__list_deleter<16cSafePtr<5cGOBJ>,30cAllocator<16cSafePtr<5cGOBJ>>>19generic_iterator<0>RC16cSafePtr<5cGOBJ>" = 0x00222980;
-"__vt__Q27nMSGLIB9cMoveMsgF" = 0x004D9360; /* vtable of nMSGLIB::cMoveMsg_Template<false> (D_004D9360) */
+"__vt__Q27nMSGLIB9cMoveMsgF" = 0x004D9360; /* vtable of nMSGLIB::cMoveMsg_Template<false> (nMSGLIB_cMoveMsg_Template_1_vtable) */
 cGenerator_NetSpawn = 0x0021E0C0; /* the C++ unit defines NetSpawn__10cGeneratorFRCQ28nMSGGAME22cNetGeneratorCreateMsg; asm callers use the config name */
 /* Native C++ names referenced by SFOGame/Source/VisionFxMan/func_0025F930.c (cVisionFxMan::DeactivateFx); each is the
    retail routine already named in symbol_addrs.txt (XLib_ClearScreen_tIRGBAR_bool_uint, cScreenTile_Render, cSyncBar_Render, XLib_ScreenBlur). */
@@ -35,14 +35,14 @@ Render__8cSyncBarCFv = 0x0025E750;
 ScreenBlur__4XLibFv = 0x0037B770;
 cVisionFxMan_DeactivateFx = 0x0025F930; /* the C++ unit defines DeactivateFx__12cVisionFxManFv; asm callers use the config name */
 /* Native C++ names referenced by SFOGame/Source/fire/func_002625B0.c (cFireObj::cFireObj(cPopulation&)); each is the
-   retail routine/object already named in symbol_addrs.txt (cGOBJ_ctor, cGOBJ_dtor, D_004DC970). */
+   retail routine/object already named in symbol_addrs.txt (cGOBJ_ctor, cGOBJ_dtor, cFireObj_vtable). */
 __ct__5cGOBJFRC9cObjectIdQ25cGOBJ8eClassIDRC11cSubclassId = 0x003CF0E0;
 __dt__5cGOBJFv = 0x003CEF20;
 __vt__8cFireObj = 0x004DC970;
 cFireObj_ctor_cPopulationR = 0x002625B0; /* the C++ unit defines __ct__8cFireObjFR11cPopulation; asm callers use the config name */
 /* Native C++ names referenced by SFOGame/Source/machine/func_00167C40.c (cMachine::NextFrame); each is the retail
    routine already named in symbol_addrs.txt (cPauseMusicMsg_ctor, cDME_Quit, cPauseMusicMsg_dtor, cNextFrameMsg_dtor,
-   cStartLevelMsg_dtor) or the retail data label (vtables D_004D97F0 / D_004D9160 / D_004DADD0, message names D_005436B0 / D_004F5380).
+   cStartLevelMsg_dtor) or the retail data label (vtables nMSGGAME_cPauseMusicMsg_vtable / nMSGLIB_cNextFrameMsg_vtable / D_004DADD0, message names nMSGLIB_cNextFrameMsg_mName / D_004F5380).
    The unit's own copies of the three destructors are weak and go to .dtors_drop. */
 __ct__Q28nMSGGAME14cPauseMusicMsgFb = 0x0020E860;
 Quit__4cDMEFv = 0x00169360;
@@ -80,8 +80,8 @@ Reset__Q210cAgentData12tAchievementFv = 0x00336D40;
 cAgentData_ctor = 0x00336700; /* the C++ unit defines __ct__10cAgentDataFv; asm callers use the config name */
 /* Native C++ names referenced by SFOGame/Source/human/func_001914C0.c (cHuman::HandleJumpInit); each is the retail
    routine already named in symbol_addrs.txt (cSkaRequestStream_AddRequest, cSkaAnimEndedMessage_dtor,
-   cCharActionMsg_Vector_dtor, cCharActionMsg_dtor) or the retail data label (vtables D_004DFD80 / D_004E0840 /
-   D_004E0140 / D_004DA930, animation-event message name D_00542B60).
+   cCharActionMsg_Vector_dtor, cCharActionMsg_dtor) or the retail data label (vtables D_004DFD80 / nMSGLIB_cCharActionMsg_vtable /
+   nMSGLIB_cCharActionMsg_Vector_vtable / cSkaAnimEndedMessage_vtable, animation-event message name cSkaAnimEndedMessage_mName).
    The unit's own copies of the three destructors are weak and go to .dtors_drop. */
 cSkaRequestStream_AddRequestE = 0x003AD500; /* same routine; second C prototype taking the out-of-line event objects by pointer */
 __vt__8cMessage = 0x004DFD80;
@@ -138,3 +138,58 @@ D_0059A980 = 0x0059A980;
 D_0059C980 = 0x0059C980;
 D_01FF0000 = 0x01FF0000;
 cMan_ManRender = 0x003870C0; /* the C++ unit defines ManRender__4cManFR9cSkeletonUiiii; asm callers use the config name */
+/* Old placeholder names kept by units whose match depends on their exact declaration text: GCC 2.96 lays out
+   its internal memory by the declarations it has seen, so renaming them changes code (see the note at the top of
+   src/lib/medius/medius_21.c). Each is an alias of the prototype-debug name at the same address. */
+D_0048C440 = gbMyClientIsJoined; /* src/lib/medius/medius_21.c */
+D_0048C450 = JoinConnectionIndex; /* src/lib/medius/medius_21.c */
+D_0048C454 = gbMyClientAccepted; /* src/lib/medius/medius_21.c */
+D_0048C458 = DmeInitialized; /* src/lib/medius/medius_21.c */
+D_0048C45C = TimeOfLastTimebasePing; /* src/lib/medius/medius_21.c */
+D_0048C460 = gUPnPMaxMallocCeiling; /* src/lib/medius/medius_21.c */
+D_0048C464 = ActiveNetObjectCount; /* src/lib/medius/medius_21.c */
+D_0048C468 = NetLocalConnectCallback; /* src/lib/medius/medius_21.c */
+D_0048C46C = NetLocalConnectCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C470 = NetLocalDisconnectCallback; /* src/lib/medius/medius_21.c */
+D_0048C474 = NetLocalDisconnectCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C478 = gpJoinCompleteCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C47C = gpRemoteClientEventCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C488 = gpfSMChangeCallback; /* src/lib/medius/medius_21.c */
+D_0048C48C = gpSMChangeCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C490 = gpfSystemMessageCallback; /* src/lib/medius/medius_21.c */
+D_0048C494 = gpSystemMessageCallbackData; /* src/lib/medius/medius_21.c */
+D_0048C49C = gMesgLayerSendBufferSize; /* src/lib/medius/medius_21.c */
+D_0048C4A0 = gMesgLayerReceiveBufferSize; /* src/lib/medius/medius_21.c */
+D_0048C4A4 = gbEchoRequestsEnabled; /* src/lib/medius/medius_21.c */
+D_0048C4A8 = gpStreamChannels; /* src/lib/medius/medius_21.c */
+D_0048C4AC = gbUDPEnabled; /* src/lib/medius/medius_21.c */
+D_0048C4B0 = gP2P; /* src/lib/medius/medius_21.c */
+D_0048C4B5 = gbKeyPairAvailable; /* src/lib/medius/medius_21.c */
+D_0058806C = CurrentNetTime; /* src/lib/medius/medius_21.c */
+D_00588070 = MyAddressInfo; /* src/lib/medius/medius_21.c */
+D_005880A0 = UDPSourceIpString; /* src/lib/medius/medius_21.c */
+D_005880B0 = NetObjectPointerList; /* src/lib/medius/medius_21.c */
+D_0058C0B0 = gUdpBindPort; /* src/lib/medius/medius_21.c */
+D_0058C178 = NetObjectStatus; /* src/lib/medius/medius_21.c */
+D_0058D178 = UDPSourcePort; /* src/lib/medius/medius_21.c */
+D_0058D17C = gNetLocalServerPort; /* src/lib/medius/medius_21.c */
+D_0058D180 = DmeApplicationID; /* src/lib/medius/medius_21.c */
+D_0058D188 = PingInfo; /* src/lib/medius/medius_21.c */
+D_0058DF6C = NetFieldCount; /* src/lib/medius/medius_21.c */
+D_0058DF70 = NetStructureCount; /* src/lib/medius/medius_21.c */
+D_0058DF74 = NetObjectFilterCount; /* src/lib/medius/medius_21.c */
+D_0058DF78 = gDataStreamTypeCount; /* src/lib/medius/medius_21.c */
+D_0058DF80 = NetLocalServerIpBinary; /* src/lib/medius/medius_21.c */
+D_0058DF84 = ServerIpResponseCallback; /* src/lib/medius/medius_21.c */
+D_0058DF88 = gpfJoinCompleteCallback; /* src/lib/medius/medius_21.c */
+D_0058DF8C = gpfRemoteClientEventCallback; /* src/lib/medius/medius_21.c */
+D_0058DF90 = gMySessionMasterOwnership; /* src/lib/medius/medius_21.c */
+D_0058DF98 = NetStructureList; /* src/lib/medius/medius_21.c */
+D_005983DC = PacketTypePing; /* src/lib/medius/medius_21.c */
+D_005983E4 = PacketTypeArbitrateJoin; /* src/lib/medius/medius_21.c */
+D_005983EC = PacketTypePacketFragment; /* src/lib/medius/medius_21.c */
+D_005983F4 = PacketTypeObjectUpdate; /* src/lib/medius/medius_21.c */
+D_00598400 = PacketTypeDeleteNetObject; /* src/lib/medius/medius_21.c */
+D_00598414 = PacketTypeClientConnect; /* src/lib/medius/medius_21.c */
+D_00598418 = PacketTypeClientLeaves; /* src/lib/medius/medius_21.c */
+D_0059841C = PacketTypeRequestServers; /* src/lib/medius/medius_21.c */

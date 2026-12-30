@@ -470,7 +470,7 @@ extern char D_004F83E0;
 
 
 
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 char * ScriptArray_Create(int arg0) {
@@ -480,22 +480,22 @@ char * ScriptArray_Create(int arg0) {
 
     sp4C = NULL;
     if ((arg0 > 0) && (arg0 < 0x3E8)) {
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s0 = (char *)(cMemMan_Allocate(0, 0xC, &D_004A82B8, 0x19E));
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
         if (temp_s0 != NULL) {
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 Alloc_Lock(9);
             }
             g_ProfileLockDepth += 1;
             temp_s2 = (char *)(cMemMan_Allocate(0, arg0 * 4, &D_004A82B8, 0x127));
-            if (g_ProfileLockEnabled != 0) {
+            if (cTimerDisable_m_bEnable != 0) {
                 EnableIntc(9);
             }
             g_ProfileLockDepth -= 1;

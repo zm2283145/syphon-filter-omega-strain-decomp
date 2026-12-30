@@ -436,10 +436,10 @@ extern cIntermediateLedgeSearchInfoList* g_HumanColPresetMgr;
 extern EdgeGroupVec* g_HumanColBufA;
 extern EdgeVec* g_HumanColBufB;
 extern char D_004F4FE0[];
-extern char D_004A03C8[];
-extern char D_004A03D0[];
-extern char D_004A03D8[];
-extern float D_004A0410;
+extern char cHumanCollisionRoutine_kFloorAnchorName[];
+extern char cHumanCollisionRoutine_kLedgeAnchorName[];
+extern char cHumanCollisionRoutine_kLadderAnchorName[];
+extern float cHumanCollisionRoutine_kFeetToLadderAnchorDist;
 extern float D_004A0430;
 extern const unsigned char D_0048A998;
 void std_vector_deleter_cCollisionEdge_clear(EdgeVec*);
@@ -883,14 +883,14 @@ extern "C" void cHumanCollisionRoutine_UpdateClimbingEdge(cHumanCollisionRoutine
             V_001DFB80 edgeDetectionRefPos_PlusOffset;
             if (!self->IsModeBit(9)) {
                 float k = 0.1f;
-                cSkaAnimAnchor& floorAnchor = self->animationSystem->Find(D_004A03C8);
+                cSkaAnimAnchor& floorAnchor = self->animationSystem->Find(cHumanCollisionRoutine_kFloorAnchorName);
                 cMatrix floorAnchorMatrix(*cSkaAnimAnchor_GetTransform(&floorAnchor));
                 floorAnchorFacing = self->skeleton->node->GetMatrix().GetAxis(1);
                 edgeDetectionRefPos = floorAnchorMatrix.GetAxis(3);
                 edgeDetectionRefPos_PlusOffset = edgeDetectionRefPos + self->pmV30 * k;
             } else {
-                cSkaAnimAnchor& ledgeAnchor = self->animationSystem->Find(D_004A03D0);
-                cSkaAnimAnchor& ladderAnchor = self->animationSystem->Find(D_004A03D8);
+                cSkaAnimAnchor& ledgeAnchor = self->animationSystem->Find(cHumanCollisionRoutine_kLedgeAnchorName);
+                cSkaAnimAnchor& ladderAnchor = self->animationSystem->Find(cHumanCollisionRoutine_kLadderAnchorName);
                 float sumOfWeights = ledgeAnchor.GetWeight() + ladderAnchor.GetWeight();
                 float lerpValue;
                 if (sumOfWeights != 0.0f) lerpValue = ladderAnchor.GetWeight() / sumOfWeights;
@@ -957,7 +957,7 @@ extern "C" void cHumanCollisionRoutine_UpdateClimbingEdge(cHumanCollisionRoutine
                         if (edgeFlags.m_flags & 0x10) self->ladderStates.e[9] = 1;
                         V_001DFB80 currVectorToClimbPoint = currClimbPoint - edgeDetectionRefPos;
                         float currZHeight = currVectorToClimbPoint.z;
-                        float currZHeight_Feet = currZHeight + D_004A0410;
+                        float currZHeight_Feet = currZHeight + cHumanCollisionRoutine_kFeetToLadderAnchorDist;
                         float kEndExitsOvershootFudge = 1.0f;
                         float kSideExitUndershootFudge = 1.0f;
                         if (currZHeight > -0.75f - kEndExitsOvershootFudge && currZHeight < 0.75f) {
@@ -999,7 +999,7 @@ extern "C" void cHumanCollisionRoutine_UpdateClimbingEdge(cHumanCollisionRoutine
                         if (isLadderEdge) {
                             if (ledgeSubtypes.Test(12)) {
                                 currClimbPoint = MulP2(AddG2(vertex0, vertex1), 0.5f);
-                                if (ledgeSubtypes.Test(14) || ledgeSubtypes.Test(15)) currClimbPoint.z += D_004A0410;
+                                if (ledgeSubtypes.Test(14) || ledgeSubtypes.Test(15)) currClimbPoint.z += cHumanCollisionRoutine_kFeetToLadderAnchorDist;
                                 currVectorToClimbPoint = currClimbPoint - edgeDetectionRefPos;
                                 currZHeight = currVectorToClimbPoint.z;
                             }
@@ -1558,10 +1558,10 @@ struct cSystem;
 struct cGOBJ;
 struct cMessageName;
 extern "C" {
-extern cMessageName g_CasEventMsgClass;
-extern cMessageName g_ActorActionMsgClass;
+extern cMessageName nMSGLIB_cCharEventMsg_mName;
+extern cMessageName nMSGLIB_cCharActionMsg_mName;
 extern cMessageName D_004A0318;
-extern char D_004DA950[], D_004E0840[], D_004E00E0[], D_004E0140[], D_004DAD40[];
+extern char D_004DA950[], nMSGLIB_cCharActionMsg_vtable[], nMSGLIB_cCharActionMsg_InteractParams_vtable[], nMSGLIB_cCharActionMsg_Vector_vtable[], D_004DAD40[];
 void cMessage_ctor_cMessageNameR(void* m, cMessageName* n);
 void* cMessage_dtor(void* m, short flags);
 
@@ -1603,18 +1603,18 @@ struct cHumanCollisionRoutine_001E1600 {
 
 struct cCasEventMsg {
     void* vt; char pad4[0x20]; int type; int id; int arg;
-    cCasEventMsg(int t) { cCasEventMsg* s = this; cMessage_ctor_cMessageNameR(s, &g_CasEventMsgClass); s->vt = D_004DA950; s->type = t; s->id = -1; s->arg = 0; }
+    cCasEventMsg(int t) { cCasEventMsg* s = this; cMessage_ctor_cMessageNameR(s, &nMSGLIB_cCharEventMsg_mName); s->vt = D_004DA950; s->type = t; s->id = -1; s->arg = 0; }
     __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cCasEventMsg() { vt = D_004DA950; cMessage_dtor(this, 0); }
 };
 struct cCharActionMsg {
     void* vt; char pad4[0x1C]; unsigned char immediate; char pad21[0xF]; char params[0x30];
-    cCharActionMsg(int sub, void* xf, cGOBJ* g) { cCharActionMsg* s = this; cCharActionMsg_ctor_int_eParamType(s, 0x2A, 0xE); cInteractParams_ctor_int_cQuatVecR_cGOBJP(s->params, sub, xf, g); s->vt = D_004E00E0; }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cCharActionMsg() { vt = D_004E0840; cMessage_dtor(this, 0); }
+    cCharActionMsg(int sub, void* xf, cGOBJ* g) { cCharActionMsg* s = this; cCharActionMsg_ctor_int_eParamType(s, 0x2A, 0xE); cInteractParams_ctor_int_cQuatVecR_cGOBJP(s->params, sub, xf, g); s->vt = nMSGLIB_cCharActionMsg_InteractParams_vtable; }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cCharActionMsg() { vt = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 };
 struct cActorActionMsg {
     void* vt; char pad4[0x1C]; unsigned char immediate; char pad21[3]; int action; unsigned char kind; char pad29[7]; Q16 dest;
-    cActorActionMsg(signed char a, const Q16& d) { cActorActionMsg* s = this; cMessage_ctor_cMessageNameR(s, &g_ActorActionMsgClass); s->vt = D_004E0840; s->action = a; s->kind = 4; s->vt = D_004E0140; { Q16* pd = &s->dest; __int128 t; /* 128-bit lq/sq copy (asm) */ __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&d), "r"(pd) : "memory"); } }
-    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cActorActionMsg() { vt = D_004E0840; cMessage_dtor(this, 0); }
+    cActorActionMsg(signed char a, const Q16& d) { cActorActionMsg* s = this; cMessage_ctor_cMessageNameR(s, &nMSGLIB_cCharActionMsg_mName); s->vt = nMSGLIB_cCharActionMsg_vtable; s->action = a; s->kind = 4; s->vt = nMSGLIB_cCharActionMsg_Vector_vtable; { Q16* pd = &s->dest; __int128 t; /* 128-bit lq/sq copy (asm) */ __asm__ volatile("lq %0, 0x0(%1); sq %0, 0x0(%2)" : "=&r"(t) : "r"(&d), "r"(pd) : "memory"); } }
+    __declspec(weak) __declspec(ALLOC_GUARD_DTOR) ~cActorActionMsg() { vt = nMSGLIB_cCharActionMsg_vtable; cMessage_dtor(this, 0); }
 };
 struct cFoundLedgeMsg {
     void* vt; char pad4[0x20]; int types; char pad28[8];
@@ -1728,7 +1728,7 @@ extern void* RootCollection_FindByKey(void*, void*);
 extern void* cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(void*);
 extern float* cQuatVec_Translation(void*);
 void cHumanCollisionRoutine_DetermineIfHasReachedTopOfLadder(B4Obj1* p) {
-    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey((char*)p->c + 0xB0, D_004A03D8)));
+    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey((char*)p->c + 0xB0, cHumanCollisionRoutine_kLadderAnchorName)));
     p->b99D = p->f990 - pos[2] < 0.5f;
 }
 static inline void merge_flush_func_001E19F0(void) {} /* merge_units */
@@ -1739,8 +1739,8 @@ static inline void merge_flush_func_001E19F0(void) {} /* merge_units */
 #pragma push /* merge_units */
 typedef struct B4Obj2 { char pad0[0xC]; char* c; char pad1[0x990 - 0x10]; float f990; float f994; float f998; char b99C; char b99D; } B4Obj2;
 void cHumanCollisionRoutine_DetermineIfHasReachedBottomOfLadder(B4Obj2* p) {
-    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(p->c + 0xB0, D_004A03D8)));
-    p->b99C = (p->f998 + D_004A0410) - pos[2] > -0.5f;
+    float* pos = cQuatVec_Translation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(RootCollection_FindByKey(p->c + 0xB0, cHumanCollisionRoutine_kLadderAnchorName)));
+    p->b99C = (p->f998 + cHumanCollisionRoutine_kFeetToLadderAnchorDist) - pos[2] > -0.5f;
 }
 static inline void merge_flush_func_001E1A60(void) {} /* merge_units */
 #pragma pop /* merge_units */
@@ -2902,9 +2902,9 @@ extern "C" void ActorPhys_RunResponse(Phys_L* p, float dt, int a1, float f13, V4
     float sc;
     float s;
 
-    r0 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03C8);
-    r1 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03D0);
-    r2 = RootCollection_FindByKey(p->owner + 0xB0, D_004A03D8);
+    r0 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kFloorAnchorName);
+    r1 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kLedgeAnchorName);
+    r2 = RootCollection_FindByKey(p->owner + 0xB0, cHumanCollisionRoutine_kLadderAnchorName);
     oldE0 = p->fE0;
     if (HasB0_L(r0)) h = 0.0f; else h = p->f394;
     { void* d = &old380; int m = 0xFF7FFFFF; p->iE0 = m; p->iE4 = m;

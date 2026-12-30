@@ -5,7 +5,7 @@
  */
 
 /* merge_units: begin func_002E85B8 */
-extern unsigned int D_0048C450;
+extern unsigned int JoinConnectionIndex;
 extern int NetGetConnInfo(unsigned int, char **);
 extern int NetGetClientInfo(unsigned int, unsigned int, char **);
 extern int NetIGetSessionMasterClientIndex(int *, unsigned int);
@@ -18,18 +18,18 @@ int SMMigrateOrderPacketHandler(unsigned int a, int b, unsigned int c, int *out)
     if (out == 0) return -1;
     if (a >= 4) return 4;
     if (c >= 0x100) return 4;
-    if (D_0048C450 >= 4) return 4;
-    if (NetGetConnInfo(D_0048C450, &p)) return 4;
+    if (JoinConnectionIndex >= 4) return 4;
+    if (NetGetConnInfo(JoinConnectionIndex, &p)) return 4;
     if (p) {
-        if (NetGetClientInfo(D_0048C450, *(unsigned int *)(p + 0x400), &q)) return 4;
+        if (NetGetClientInfo(JoinConnectionIndex, *(unsigned int *)(p + 0x400), &q)) return 4;
         if (q) {
-            if (NetIGetSessionMasterClientIndex(&n, D_0048C450)) return 4;
+            if (NetIGetSessionMasterClientIndex(&n, JoinConnectionIndex)) return 4;
             if (n != 0x100) {
                 register char *qq asm("$2") = q;
                 register int m1 asm("$5") = -1;
                 /* scheduling barrier: keeps the q reload after the a1 setup (fills the beq delay slot) */
                 __asm__ volatile("" ::: "memory");
-                {unsigned int g = D_0048C450;
+                {unsigned int g = JoinConnectionIndex;
                 *(int *)(qq+0x24) = *out;
                 SendMyClientStatus(g,m1);}
             }
@@ -85,10 +85,10 @@ typedef struct Ev {
     int pad[2];
 } Ev;
 
-extern char D_0048C454;
-extern int D_0048C478;
-extern void (*D_0058DF88)(Ev *);
-extern int D_0058DF90;
+extern char gbMyClientAccepted;
+extern int gpJoinCompleteCallbackData;
+extern void (*gpfJoinCompleteCallback)(Ev *);
+extern int gMySessionMasterOwnership;
 
 #if 0 /* merge_units */
 extern int NetGetConnInfo(unsigned int a, Tbl **out);
@@ -139,7 +139,7 @@ void ElectSessionMaster(unsigned int a)
     if (NetGetConnInfo(a, &tbl) != 0) return;
     if (tbl == 0) return;
     if (tbl->f440 != 0) return;
-    if (D_0058DF90 != 1 && D_0058DF90 != 2) return;
+    if (gMySessionMasterOwnership != 1 && gMySessionMasterOwnership != 2) return;
     for (i = 0; i < 256; i++) {
         if (NetGetClientInfo(a, i, &pl) != 0) return;
         if (pl != 0 && pl->active == 1) {
@@ -154,12 +154,12 @@ void ElectSessionMaster(unsigned int a)
     if (rec == 0) {
         tbl->pl[host]->state = 2;
         SendMyClientStatus(a, -1);
-        if (D_0058DF88 != 0) {
+        if (gpfJoinCompleteCallback != 0) {
             ev.type = 0x16;
-            ev.data = D_0048C478;
-            D_0058DF88(&ev);
-            D_0058DF88 = 0;
-            D_0048C478 = 0;
+            ev.data = gpJoinCompleteCallbackData;
+            gpfJoinCompleteCallback(&ev);
+            gpfJoinCompleteCallback = 0;
+            gpJoinCompleteCallbackData = 0;
             return;
         }
     }
@@ -169,15 +169,15 @@ void ElectSessionMaster(unsigned int a)
     SendMyClientStatus(a, -1);
     rec->f6 = 0;
     rec->fA = 0;
-    D_0048C454 = 1;
+    gbMyClientAccepted = 1;
     MyClientJoins(a, host);
     NetISetMyClientReceiveBroadcast(a, 1);
-    if (D_0058DF88 != 0) {
+    if (gpfJoinCompleteCallback != 0) {
         ev.type = 0;
-        ev.data = D_0048C478;
-        D_0058DF88(&ev);
-        D_0058DF88 = 0;
-        D_0048C478 = 0;
+        ev.data = gpJoinCompleteCallbackData;
+        gpfJoinCompleteCallback(&ev);
+        gpfJoinCompleteCallback = 0;
+        gpJoinCompleteCallbackData = 0;
     }
     for (i = 0; i < 256; i++) {
         if (NetGetClientInfo(a, i, &pl) == 0 && pl != 0 && pl->active == 1 && pl->state == 3 && host != i)
@@ -194,48 +194,48 @@ void ElectSessionMaster(unsigned int a)
 extern int NetIRegisterMessage(void *, int, void *);
 extern int D_005983E8;
 extern void ServerVersionPacketHandler(void);
-extern int D_005983DC;
+extern int PacketTypePing;
 extern void PingPacketHandler(void);
-extern int D_005983EC;
+extern int PacketTypePacketFragment;
 extern void PacketFragmentPacketHandler(void);
-extern int D_005983F0;
+extern int PacketTypeFieldUpdate;
 extern void FieldUpdatePacketHandler(void);
-extern int D_005983F4;
+extern int PacketTypeObjectUpdate;
 extern void NetObjectFullUpdatePacketHandler(void);
-extern int D_005983F8;
+extern int PacketTypeDataStreamEnd;
 extern void DataStreamEndPacketHandler(void);
-extern int D_005983FC;
+extern int PacketTypeAcceptClient;
 extern void AcceptClientPacketHandler(void);
-extern int D_00598400;
+extern int PacketTypeDeleteNetObject;
 extern void DeleteNetObjectPacketHandler(void);
-extern int D_00598404;
+extern int PacketTypeRequestOwnership;
 extern void RequestOwnershipPacketHandler(void);
-extern int D_005983E0;
+extern int PacketTypeGrantOwnership;
 extern void GrantOwnershipPacketHandler(void);
-extern int D_00598408;
+extern int PacketTypeReleaseOwnership;
 extern void ReleaseOwnershipPacketHandler(void);
-extern int D_0059840C;
+extern int PacketTypeDataStreamUpdate;
 extern void DataStreamUpdatePacketHandler(void);
-extern int D_00598410;
+extern int PacketTypeClientUpdate;
 extern void ClientUpdatePacketHandler(void);
-extern int D_00598414;
+extern int PacketTypeClientConnect;
 extern void ClientConnectsPacketHandler(void);
-extern int D_00598418;
+extern int PacketTypeClientLeaves;
 extern void ClientLeavesPacketHandler(void);
-extern int D_0059841C;
+extern int PacketTypeRequestServers;
 extern void RequestServersPacketHandler(void);
-extern int D_005983D8;
+extern int PacketTypeServerResponse;
 extern void ServerResponsePacketHandler(void);
-extern int D_005983E4;
+extern int PacketTypeArbitrateJoin;
 extern void ArbitrateJoinPacketHandler(void);
-extern int D_00598420;
+extern int PacketTypeUpdateClientStatus;
 extern void UpdateClientStatusPacketHandler(void);
-extern int D_00598424;
+extern int PacketTypeSMMigrateOrder;
 #if 0 /* merge_units */
 extern void SMMigrateOrderPacketHandler(void);
 #endif /* merge_units */
 
-extern int D_00598428;
+extern int PacketTypeStreamMediaClientInfo;
 #if 0 /* merge_units */
 extern void StreamMediaClientInfoPacketHandler(void);
 #endif /* merge_units */
@@ -246,37 +246,37 @@ void RegisterDMEmessages(void)
     int local;
 
     NetIRegisterMessage(&D_005983E8, 0, ServerVersionPacketHandler);
-    NetIRegisterMessage(&D_005983DC, 0, PingPacketHandler);
-    NetIRegisterMessage(&D_005983EC, 0, PacketFragmentPacketHandler);
-    NetIRegisterMessage(&D_005983F0, 0, FieldUpdatePacketHandler);
-    NetIRegisterMessage(&D_005983F4, 0, NetObjectFullUpdatePacketHandler);
-    NetIRegisterMessage(&D_005983F8, 0, DataStreamEndPacketHandler);
+    NetIRegisterMessage(&PacketTypePing, 0, PingPacketHandler);
+    NetIRegisterMessage(&PacketTypePacketFragment, 0, PacketFragmentPacketHandler);
+    NetIRegisterMessage(&PacketTypeFieldUpdate, 0, FieldUpdatePacketHandler);
+    NetIRegisterMessage(&PacketTypeObjectUpdate, 0, NetObjectFullUpdatePacketHandler);
+    NetIRegisterMessage(&PacketTypeDataStreamEnd, 0, DataStreamEndPacketHandler);
     NetIRegisterMessage(&local, 0, 0);
     NetIRegisterMessage(&local, 0, 0);
     NetIRegisterMessage(&local, 0, 0);
-    NetIRegisterMessage(&D_005983FC, 0, AcceptClientPacketHandler);
-    NetIRegisterMessage(&D_00598400, 0, DeleteNetObjectPacketHandler);
-    NetIRegisterMessage(&D_00598404, 0, RequestOwnershipPacketHandler);
-    NetIRegisterMessage(&D_005983E0, 0, GrantOwnershipPacketHandler);
-    NetIRegisterMessage(&D_00598408, 0, ReleaseOwnershipPacketHandler);
-    NetIRegisterMessage(&D_0059840C, 0, DataStreamUpdatePacketHandler);
-    NetIRegisterMessage(&D_00598410, 0, ClientUpdatePacketHandler);
-    NetIRegisterMessage(&D_00598414, 0, ClientConnectsPacketHandler);
+    NetIRegisterMessage(&PacketTypeAcceptClient, 0, AcceptClientPacketHandler);
+    NetIRegisterMessage(&PacketTypeDeleteNetObject, 0, DeleteNetObjectPacketHandler);
+    NetIRegisterMessage(&PacketTypeRequestOwnership, 0, RequestOwnershipPacketHandler);
+    NetIRegisterMessage(&PacketTypeGrantOwnership, 0, GrantOwnershipPacketHandler);
+    NetIRegisterMessage(&PacketTypeReleaseOwnership, 0, ReleaseOwnershipPacketHandler);
+    NetIRegisterMessage(&PacketTypeDataStreamUpdate, 0, DataStreamUpdatePacketHandler);
+    NetIRegisterMessage(&PacketTypeClientUpdate, 0, ClientUpdatePacketHandler);
+    NetIRegisterMessage(&PacketTypeClientConnect, 0, ClientConnectsPacketHandler);
     NetIRegisterMessage(&local, 0, 0);
-    NetIRegisterMessage(&D_00598418, 0, ClientLeavesPacketHandler);
-    NetIRegisterMessage(&D_0059841C, 0, RequestServersPacketHandler);
-    NetIRegisterMessage(&D_005983D8, 0, ServerResponsePacketHandler);
-    NetIRegisterMessage(&D_005983E4, 0, ArbitrateJoinPacketHandler);
-    NetIRegisterMessage(&D_00598420, 0, UpdateClientStatusPacketHandler);
-    NetIRegisterMessage(&D_00598424, 0, SMMigrateOrderPacketHandler);
-    NetIRegisterMessage(&D_00598428, 0, StreamMediaClientInfoPacketHandler);
+    NetIRegisterMessage(&PacketTypeClientLeaves, 0, ClientLeavesPacketHandler);
+    NetIRegisterMessage(&PacketTypeRequestServers, 0, RequestServersPacketHandler);
+    NetIRegisterMessage(&PacketTypeServerResponse, 0, ServerResponsePacketHandler);
+    NetIRegisterMessage(&PacketTypeArbitrateJoin, 0, ArbitrateJoinPacketHandler);
+    NetIRegisterMessage(&PacketTypeUpdateClientStatus, 0, UpdateClientStatusPacketHandler);
+    NetIRegisterMessage(&PacketTypeSMMigrateOrder, 0, SMMigrateOrderPacketHandler);
+    NetIRegisterMessage(&PacketTypeStreamMediaClientInfo, 0, StreamMediaClientInfoPacketHandler);
 }
 /* merge_units: end func_002E8A00 */
 
 /* merge_units: begin func_002E8C50 */
 typedef struct Msg8C50 { int f0; unsigned short f4; unsigned short f6; } Msg8C50;
 typedef struct Obj8C50 { char pad0[6]; unsigned short f6; char pad8[2]; unsigned short fA; } Obj8C50;
-extern int D_0058806C;
+extern int CurrentNetTime;
 #if 0 /* merge_units */
 extern int NetIsValidClientIndex(int);
 #endif /* merge_units */
@@ -336,13 +336,13 @@ void AcceptClientIntoGame(unsigned int a0, int a1, int a2, int a3)
     if (o == 0) return;
     if (a2 != 0) o->f6 = GetFreeNetObjectBlock(a2);
     if (a3 != 0) o->fA = FindFreeDataStreamBlock(a3);
-    msg.f0 = D_0058806C;
+    msg.f0 = CurrentNetTime;
     msg.f4 = o->f6;
     msg.f6 = o->fA;
-    NetSendDmeMessage(0x50, a0, a1, D_005983FC, 8, &msg);
+    NetSendDmeMessage(0x50, a0, a1, PacketTypeAcceptClient, 8, &msg);
     NetGetNextMigrateOrder(a0, &x);
     if (NetGetClientInfo(a0, a1, &p2) == 0 && p2 != 0) *(int*)(p2 + 0x24) = x;
-    NetSendDmeMessage(0x50, a0, a1, D_00598424, 4, &x);
+    NetSendDmeMessage(0x50, a0, a1, PacketTypeSMMigrateOrder, 4, &x);
     SendTimebaseCorrection(a1);
     SendTimebaseCorrection(a1);
     SendTimebaseCorrection(a1);

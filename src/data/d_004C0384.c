@@ -2,7 +2,7 @@
 
 int D_004C0384[3] __attribute__((aligned(4))) = { 0, 0, 0 };
 
-float D_004C0390[1] = { 0.0f };
+float kRotateVec[1] = { 0.0f };
 
 float D_004C0394[1] = { 0.0f };
 

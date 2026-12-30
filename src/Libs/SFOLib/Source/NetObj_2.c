@@ -25,7 +25,7 @@ int cHeadSet_NextFrame(int);
 int cGenInfoObject_NextFrame(char *);                               
 int cGenInfoObject_ctor(char *);                               
 static unsigned int dat_00493A18[2] = { 0x1, 0x0 };
-extern int D_0055C7B8;
+extern int cNetObj_m_nTimeToBeExecuted;
 extern signed char D_005724D0;
 
 void cNetObj_NextFrame(void) {
@@ -40,7 +40,7 @@ void cNetObj_NextFrame(void) {
     cNPCInfoObject_Setup(&sp1C);
     cGenInfoObject_ctor(&sp18);
     cGenInfoObject_NextFrame(&sp18);
-    D_0055C7B8 = cDME_GetTime(0) + 0x64;
+    cNetObj_m_nTimeToBeExecuted = cDME_GetTime(0) + 0x64;
     cNetObjectMgr_NextFrame();
     cHeadSet_NextFrame(0);
     cNPCInfoObject_dtor(&sp1C, -1);
@@ -189,7 +189,7 @@ struct TIValueII { int a; int b; };
                                  int left, int first, const VT* src)          \
     {                                                                         \
         if (tree->count > 0xFFFFFFFFU - 1) {                                  \
-            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         name##_Node* node = (name##_Node*)TStr_Alloc(sizeof(name##_Node), allocFile, (allocLine)); \

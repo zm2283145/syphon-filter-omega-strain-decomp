@@ -483,7 +483,7 @@ extern void GuiTextWidget_SetTextColor(void* text, void* color);
 extern void GuiWidget_onAdvanceTime(S368620* self, float dt);
 extern int sprintf(char* buf, const char* fmt, ...);
 extern char D_004BBC48[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 extern int g_Hud;
 #endif /* merge_units */
@@ -507,12 +507,12 @@ void GuiObjectives_onAdvanceTime(S368620* self, float dt) {
         if (self->useTimer) {
             f = cHud_GetMissionTime(g_Hud);
         } else {
-            f = cGameSystem_GetAgentData(g_Game, -1)->time;
+            f = cGameSystem_GetAgentData(gGameSystem, -1)->time;
             asm { .set reorder } /* scheduling barrier: keeps cvt at the join, not in the b delay slot */
         }
         { int t = f; int m = t / 60; sprintf(buf, D_004BBC48, m, t - m * 60); }
         if (!self->useTimer) {
-            if (cGameSystem_GetAgentData(g_Game, -1)->flagB71) {
+            if (cGameSystem_GetAgentData(gGameSystem, -1)->flagB71) {
                 GuiTextWidget_SetTextColor(self->text, D_00587D00);
                 GuiTextWidget_SetTextColor(self->text2, D_00587D00);
             } else {
@@ -575,12 +575,12 @@ void GuiObjectives_onWake(S368620_00368760* self) {
         if (self->useTimer) {
             f = cHud_GetMissionTime(g_Hud);
         } else {
-            f = cGameSystem_GetAgentData(g_Game, -1)->time;
+            f = cGameSystem_GetAgentData(gGameSystem, -1)->time;
             asm { .set reorder } /* scheduling barrier: keeps cvt at the join, not in the b delay slot */
         }
         { int t = f; int m = t / 60; sprintf(buf, D_004BBC48, m, t - m * 60); }
         if (!self->useTimer) {
-            if (cGameSystem_GetAgentData(g_Game, -1)->flagB71) {
+            if (cGameSystem_GetAgentData(gGameSystem, -1)->flagB71) {
                 GuiTextWidget_SetTextColor(self->text, D_00587D00);
                 GuiTextWidget_SetTextColor(self->text2, D_00587D00);
             } else {
@@ -635,7 +635,7 @@ extern char D_004BBD00[]; extern char D_004BBD18[]; extern char D_004BBD20[]; ex
 extern char D_004BBD58[]; extern char D_004BBD68[]; extern char D_004BBD70[]; extern char D_004BBD80[]; extern char D_004BBD88[];
 extern char D_004A9870[]; extern char D_004AA640[]; extern char D_004A7520[];
 extern char g_LevelDirName[];
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 static const unsigned int dat_00492F60[2] = { 0x3, 0x0 };
 extern V4_3688C0 D_00587CE0; extern V4_3688C0 D_00587CC0;
 void GuiWidget_onAdd(O_3688C0* o);
@@ -718,7 +718,7 @@ void GuiObjectives_onAdd(O_3688C0* o)
     t = Cast_3688C0(GuiWidget_FindChild_charP(o, D_004BBD58), D_004A7520);
     if (t) {
         char buf[32];
-        int r = cAgentData_GetParTime(g_LevelDirName, g_IsMultiplayer);
+        int r = cAgentData_GetParTime(g_LevelDirName, cDME_m_bIsMultiplayer);
         if (r < 0) Libc_Strcpy(buf, D_004BBD68);
         else {
             int m = r / 60;
@@ -729,7 +729,7 @@ void GuiObjectives_onAdd(O_3688C0* o)
     }
     t = Cast_3688C0(GuiWidget_FindChild_charP(o, D_004BBD70), D_004A7520);
     if (t) {
-        char* s = nGlobalization_GetString_charP(g_IsMultiplayer ? D_004BBD80 : D_004BBD88);
+        char* s = nGlobalization_GetString_charP(cDME_m_bIsMultiplayer ? D_004BBD80 : D_004BBD88);
         if (s) {
             GuiTextWidget_SetText(t, s, 0);
             GuiTextWidget_SetDisableWrap(t, 1);

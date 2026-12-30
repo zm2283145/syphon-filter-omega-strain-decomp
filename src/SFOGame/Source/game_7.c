@@ -79,7 +79,7 @@ namespace game2_pmc { extern "C" void* cMemMan_Allocate(int pool, int size, char
 #include "payload_message_clone.h"
 
 extern "C" { char D_0049AED0[] = "los.hh"; }
-DEFINE_PAYLOAD_MESSAGE_CLONE(cLosResultReadyMessage_Clone, 0xD0, D_0049AED0, 0x1A8, D_004D91C0, cLosResult_ctor_cLosResultR)
+DEFINE_PAYLOAD_MESSAGE_CLONE(cLosResultReadyMessage_Clone, 0xD0, D_0049AED0, 0x1A8, cLosResultReadyMessage_vtable, cLosResult_ctor_cLosResultR)
 #undef cMemMan_Allocate
 static inline void merge_flush_func_0013B190(void) {} /* merge_units */
 #pragma pop /* merge_units */

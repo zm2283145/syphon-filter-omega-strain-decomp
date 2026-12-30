@@ -21,7 +21,7 @@ extern void cSystem_ScriptGetObjectId();
 extern void cSystem_ScriptGetRealObj();
 extern void cSystem_SendCreated();
 
-void *D_004DB790[16] = {
+void *cObjectiveMan_vtable[16] = {
     0, 0, &cObjectiveMan_dtor, &cObjectiveMan_HandleMessage,
     &cSystem_ScriptGetObjectId, &cSystem_ScriptGetRealObj, &cSystem_IsNetworked, &cSystem_SendCreated,
     &cSystem_NetActivate, &cSystem_NetDeactivate, &cSystem_NetEnable, &cSystem_NetDisable,

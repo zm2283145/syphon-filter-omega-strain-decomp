@@ -180,9 +180,9 @@ static inline void merge_flush_func_0015C060(void) {}
  */
 
 
-extern int D_004EA778; /* cNode script type key */
-extern int D_004EA780; /* cNode script type id */
-extern char D_00555070[]; /* global script filter */
+extern int cNode_SOBJ_classId; /* cNode script type key */
+extern int cNode_SOBJClassId; /* cNode script type id */
+extern char gScriptInterpreter[]; /* global script filter */
 extern int cScriptInterpreter_CallEvent(void* filter, int a1, int a2);
 extern int* cGOBJ_SOBJ_getClassId(void); /* address of the cGObj type key */
 extern void cScriptBase_declareParent(int type, int parentType);
@@ -207,7 +207,7 @@ int Script_cNode_IsType(NodeScriptArg* args) {
 /* cNode derives from cGObj. */
 void cNode_SOBJ_init(void) {
     int* parent = cGOBJ_SOBJ_getClassId();
-    cScriptBase_declareParent(D_004EA780, *parent);
+    cScriptBase_declareParent(cNode_SOBJClassId, *parent);
 }
 
 /* volatile mirrors the original stack temporary. */
@@ -221,15 +221,15 @@ void* cNode_SOBJ_convert(void* self) {
 }
 
 int* cNode_SOBJ_getClassId(void) {
-    return &D_004EA778;
+    return &cNode_SOBJ_classId;
 }
 
 int cNode_getSOBJClassId(void) {
-    return D_004EA778;
+    return cNode_SOBJ_classId;
 }
 
 int cNode_ScriptHandleMessage(int a0, int a1) {
-    return cScriptInterpreter_CallEvent(D_00555070, a0, a1);
+    return cScriptInterpreter_CallEvent(gScriptInterpreter, a0, a1);
 }
 /* merge_units: generate this block's code under its own pragmas */
 static inline void merge_flush_func_0015C080(void) {}
@@ -442,8 +442,8 @@ struct NodeN {
     VP pos;
 };
 extern "C" {
-extern char D_004EA770[];
-extern MtxN g_IdentityMatrix;
+extern char cNode_mSubclassId[];
+extern MtxN cMatrix_sUnitMatrix;
 void cGOBJ_ctor(NodeN* self, int* id, int n, char* name);
 void std_vector_tNodeLink_ctor(RelN* r);
 void std_vector_imp_tNodeLink_resize(Vec8* v, unsigned int n, const Elem8* value);
@@ -526,12 +526,12 @@ static inline void ReadRels2(ReaderN* r, Vec8* v, const Elem8& e, int n)
     int numLinks;
     union { int i; } id;
     int gid = -1;
-    cGOBJ_ctor(self, &gid, 10, D_004EA770);
+    cGOBJ_ctor(self, &gid, 10, cNode_mSubclassId);
     self->vt = (void*)cNode_vtable;
     { RelN* rl = &self->x68; std_vector_tNodeLink_ctor(rl); rl->d = 1; }
     {
         VP r0, r1, r2, t;
-        MtxN m = g_IdentityMatrix;
+        MtxN m = cMatrix_sUnitMatrix;
         float a;
         int hi = ReadI(r);
         int lo = ReadI(r);

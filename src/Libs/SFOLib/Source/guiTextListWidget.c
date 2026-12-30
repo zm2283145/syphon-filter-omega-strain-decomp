@@ -77,11 +77,11 @@ typedef struct Render {
     char pad0[0xA80];
     Mtx mtx[0x14];
 } Render;
-extern char g_Video[];
+extern char gXLib[];
 extern int D_00538C64;
 extern char D_00538C68;
 void GuiArrayWidget_onRender(void* self);
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -589,7 +589,7 @@ static inline void merge_flush_func_00421670(void) {} /* merge_units */
 extern "C" {
 extern char D_0049AF00[];
 extern char D_004E0C80[];
-extern char D_004E0D20[];
+extern char GuiArrayWidget_vtable[];
 void* Gui_Manager(void);
 void* GuiManager_GetFont(void* manager, const char* name);
 unsigned int cFont_GetCharH(void* resource);
@@ -648,7 +648,7 @@ static inline void destroy_entries(TextListEntryVec* entries)
 static inline void destroy_widget_base(TextRenderWidget* self)
 {
     if (self) {
-        self->vtable = D_004E0D20;
+        self->vtable = GuiArrayWidget_vtable;
         cArray_int_dtor(self->baseState, -1);
         GuiWidget_dtor(self, 0);
     }
@@ -924,7 +924,7 @@ static inline void destroy_state(void* state)
 extern "C" TextRenderWidget* GuiArrayWidget_dtor_421DA0(TextRenderWidget* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = D_004E0D20;
+        self->vtable = GuiArrayWidget_vtable;
         destroy_state(self->baseState);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
@@ -1154,7 +1154,7 @@ extern "C" void std_vector_imp_Item_insert(Vec22* v, T* pos, unsigned int n, con
     if (n == 0)
         return;
     if (n > 0x4CCCCC || v->count > 0x4CCCCC - n) {
-        Libc_Fprintf(D_00489738->stream, D_004BF5C0);
+        Libc_Fprintf(_impure_ptr->stream, D_004BF5C0);
         Libc_Abort();
     }
     if (v->count + n <= v->cap) {

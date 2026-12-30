@@ -499,7 +499,7 @@ extern "C" char D_004BA2E8[];
 static void * const dat_00492B88[2] = { (void*)D_004BA2D8, (void*)0x0 };
 static void * const dat_00492B90[2] = { (void*)D_004BA2E8, (void*)0x0 };
 extern char D_004A7520[];
-extern char g_Game[];
+extern char gGameSystem[];
 #if 0 /* merge_units */
 W3476B0* GuiWidget_FindChild_charP(void* self, char* name);
 #endif /* merge_units */
@@ -529,9 +529,9 @@ void GuiNetMessages_StartLobbyScreen(S3476B0* o)
     W3476B0* w;
     if (o->a80) return;
     w = cast3476B0(GuiWidget_FindChild_charP(o, (*(char**)dat_00492B88)));
-    if (w) GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(g_Game, -1)), 0);
+    if (w) GuiTextWidget_SetText(w, cAgentData_GetUserName(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
     w = cast3476B0(GuiWidget_FindChild_charP(o, (*(char**)dat_00492B90)));
-    if (w) GuiTextWidget_SetText(w, AgentData_GetRankText(cGameSystem_GetAgentData(g_Game, -1)), 0);
+    if (w) GuiTextWidget_SetText(w, AgentData_GetRankText(cGameSystem_GetAgentData(gGameSystem, -1)), 0);
     o->a78 = 1;
     o->a80 = 1;
 }
@@ -763,7 +763,7 @@ typedef struct G_00347B40 {
     int f10; int pad14[4]; int f24; int f28; int pad2C[3]; int f38; int f3C; int pad40[2]; void* f48; int pad4C[33]; int fD0; int padD4; long long fD8;
 } G_00347B40;
 extern G_00347B40 D_00539210;
-extern char g_Video[];
+extern char gXLib[];
 extern long long D_005381F8;
 extern int D_00538C60;
 extern int D_00538C64;
@@ -784,8 +784,8 @@ void XLib_DrawLines(void* s);
 #define D_0053923C (D_00539210.f3C)
 #define g_DrawMode (D_00539210.fD0)
 
-#define RS_00347B40 ((Rs_00347B40*)g_Video)
-#define SLOT_00347B40(i) ((Slot_00347B40*)(g_Video + 0x1F0 + (i) * 0x110))
+#define RS_00347B40 ((Rs_00347B40*)gXLib)
+#define SLOT_00347B40(i) ((Slot_00347B40*)(gXLib + 0x1F0 + (i) * 0x110))
 
 static inline void UM_00347B40(void* m) { __asm__ volatile("sqc2 vf0, 0x30(%0); qmfc2.ni v0, vf0; pcpyud v0, v0, zero; sq v0, 0x10(%0); pexcw v0, v0; sq v0, 0x20(%0); pcpyud v0, v0, zero; sq v0, 0(%0)" : : "r"(m) : "v0", "memory"); }
 static inline void QR_00347B40(void* dd, void* ss) { __int128 reg0, reg1; __asm__ volatile("lq %0, 0x0(%2); lq %1, 0x10(%2); sq %0, 0x0(%3); lq %0, 0x20(%2); sq %1, 0x10(%3); lq %1, 0x30(%2); sq %0, 0x20(%3); sq %1, 0x30(%3)" : "=&r"(reg0), "=&r"(reg1) : "r"(ss), "r"(dd) : "memory"); }
@@ -799,7 +799,7 @@ struct V4c_00347B40 {
 static inline void Emit_00347B40(V4c_00347B40* pos, V4_00347B40* col)
 {
     Ent_00347B40* e;
-    XLib_NextBatchVert(g_Video);
+    XLib_NextBatchVert(gXLib);
     e = &RS_00347B40->ents[D_00539210.f10];
     cVector_opAssign(&e->pos[D_00539224 - 1], *(V4_00347B40*)pos);
     tIRGBA_opAssign_tRGBAR(&e->c30[D_00539224 - 1], *col);
@@ -819,7 +819,7 @@ static inline void Begin_00347B40(void)
     e->c2C += D_00539224;
     e->c30 += D_00539224;
     e->c34 += D_00539224;
-    XLib_NewStrip(g_Video);
+    XLib_NewStrip(gXLib);
     D_00539224 = 0;
 }
 
@@ -869,7 +869,7 @@ extern "C" void GuiNetMessageArray_onRowRender(Self_00347B40* self, unsigned int
         Emit_00347B40(&p[1], col);
         Emit_00347B40(&p[2], col);
         Emit_00347B40(&p[3], col);
-        XLib_DrawStrip(g_Video);
+        XLib_DrawStrip(gXLib);
     } else {
         Begin_00347B40();
         Emit_00347B40(&p[0], col);
@@ -877,7 +877,7 @@ extern "C" void GuiNetMessageArray_onRowRender(Self_00347B40* self, unsigned int
         Emit_00347B40(&p[3], col);
         Emit_00347B40(&p[1], col);
         Emit_00347B40(&p[0], col);
-        XLib_DrawLines(g_Video);
+        XLib_DrawLines(gXLib);
     }
     g_DrawMode = saved;
     D_00538C64--;
@@ -944,7 +944,7 @@ int KOR_00423440(void* s);
 void GuiNetMessageArray_onElementRender(Self* self, int col, unsigned int row, float* r);
 }
 
-static inline Mtx* MtxAt(int i) { return &((Render*)g_Video)->mtx[i]; }
+static inline Mtx* MtxAt(int i) { return &((Render*)gXLib)->mtx[i]; }
 static inline void GQR(void* d, void* s) { __int128 qa, qb; __asm__ volatile("lq %0, 0x0(%3); lq %1, 0x10(%3); sq %0, 0x0(%2); lq %0, 0x20(%3); sq %1, 0x10(%2); lq %1, 0x30(%3); sq %0, 0x20(%2); sq %1, 0x30(%2)" : "=&r"(qa), "=&r"(qb) : "r"(d), "r"(s) : "memory"); }
 static inline void UM(void* p) { int t; __asm__ volatile("sqc2 $vf0, 0x30(%1); qmfc2.ni %0, $vf0; pcpyud %0, %0, $zero; sq %0, 0x10(%1); pexcw %0, %0; sq %0, 0x20(%1); pcpyud %0, %0, $zero; sq %0, 0x0(%1)" : "=&r"(t) : "r"(p) : "memory"); }
 
@@ -1439,7 +1439,7 @@ static inline void merge_flush_func_00348FC0(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: member, then base, optionally delete. */
-DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiNetMessageArray_dtor_void, D_004E0D20, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
+DEFINE_VTABLE_MEMBER_BASE_DTOR(GuiNetMessageArray_dtor_void, GuiArrayWidget_vtable, 0x60, std_vector_imp_dtor_13A040, GuiWidget_dtor)
 static inline void merge_flush_func_00349070(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00349070 */
@@ -1450,7 +1450,7 @@ static inline void merge_flush_func_00349070(void) {} /* merge_units */
 
 /* Deleting destructor: string member at +0xA8, middle class with a member at +0x60, base GuiWidget_dtor. */
 extern "C" {
-extern char D_004E0D20[];
+extern char GuiArrayWidget_vtable[];
 void operator_delete(void* allocation);
 
 void* String_Dtor(void* self, short deleteFlag);
@@ -1473,7 +1473,7 @@ extern "C" O3490F0* GuiNetMessageArray_dtor_void_2(O3490F0* self, short deleteFl
         if (m)
             String_Dtor(m, 0);
         if (self) {
-            self->vtable = D_004E0D20;
+            self->vtable = GuiArrayWidget_vtable;
             cArray_int_dtor((char*)self + 0x60, -1);
             GuiWidget_dtor(self, 0);
         }

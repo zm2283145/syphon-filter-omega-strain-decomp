@@ -37,8 +37,8 @@ extern "C" {
 extern char* D_00543658;
 extern int D_00543660;
 extern unsigned char D_00543668;
-extern String D_00543680;
-extern String D_005436A0;
+extern String cSFOini_mKey;
+extern String cSFOini_mVal;
 extern char D_005436A1[];
 extern char* D_005436A8;
 extern char D_004BD1F8[];
@@ -75,7 +75,7 @@ static inline int Size(String* s)
 /* Returns the character data of the loaded ini text. */
 static inline char* VData()
 {
-    bool l = D_005436A0.l.cap & 1;
+    bool l = cSFOini_mVal.l.cap & 1;
     return !l ? D_005436A1 : D_005436A8;
 }
 /* Returns character i of the loaded ini text. */
@@ -110,8 +110,8 @@ char* cSFOini_GetKeyValue(char* key)
         String_Dtor(&lStr, 0);
         return 0;
     }
-    Clear(&D_00543680);
-    Clear(&D_005436A0);
+    Clear(&cSFOini_mKey);
+    Clear(&cSFOini_mVal);
     while (tLen <= D_00543660) {
         int lineLen;
         {
@@ -135,10 +135,10 @@ char* cSFOini_GetKeyValue(char* key)
             String_Dtor(&t, 0);
         }
         if (lopIndex < lineLen) {
-            Clear(&D_00543680);
+            Clear(&cSFOini_mKey);
             for (i = 0; i < lopIndex; i++)
-                std_basic_string_char_char_traits_char_opAddAssign(&D_00543680, *std_basic_string_char_char_traits_char_opIndex(&lStr, i));
-            if (!std_basic_string_char_char_traits_char_compare_charP(&D_00543680, key)) {
+                std_basic_string_char_char_traits_char_opAddAssign(&cSFOini_mKey, *std_basic_string_char_char_traits_char_opIndex(&lStr, i));
+            if (!std_basic_string_char_char_traits_char_compare_charP(&cSFOini_mKey, key)) {
                 char* r;
                 {
                     String t;
@@ -148,13 +148,13 @@ char* cSFOini_GetKeyValue(char* key)
                 }
                 lineLen -= lopIndex;
                 for (i = 0; i < lineLen; i++)
-                    std_basic_string_char_char_traits_char_opAddAssign(&D_005436A0, *std_basic_string_char_char_traits_char_opIndex(&lStr, i));
-                valLen = Size(&D_005436A0) - 1;
+                    std_basic_string_char_char_traits_char_opAddAssign(&cSFOini_mVal, *std_basic_string_char_char_traits_char_opIndex(&lStr, i));
+                valLen = Size(&cSFOini_mVal) - 1;
                 while (VAt(valLen) == '\n' || VAt(valLen) == '\r') {
                     VAt(valLen) = 0;
                     valLen--;
                 }
-                r = std_basic_string_char_char_traits_char_c_str(&D_005436A0);
+                r = std_basic_string_char_char_traits_char_c_str(&cSFOini_mVal);
                 String_Dtor(&lStr, 0);
                 return r;
             }
@@ -163,7 +163,7 @@ char* cSFOini_GetKeyValue(char* key)
         pBuf += lineLen + 1;
     }
     {
-        char* r = std_basic_string_char_char_traits_char_c_str(&D_005436A0);
+        char* r = std_basic_string_char_char_traits_char_c_str(&cSFOini_mVal);
         String_Dtor(&lStr, 0);
         return r;
     }
@@ -206,14 +206,14 @@ extern int D_00543658;
 #define D_00543658 (*(int*)&D_00543658) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_00543680;
+extern char cSFOini_mKey;
 #endif /* merge_units */
-#define D_00543680 (*(char*)&D_00543680) /* merge_units */
+#define cSFOini_mKey (*(char*)&cSFOini_mKey) /* merge_units */
 
 #if 0 /* merge_units */
-extern char D_005436A0;
+extern char cSFOini_mVal;
 #endif /* merge_units */
-#define D_005436A0 (*(char*)&D_005436A0) /* merge_units */
+#define cSFOini_mVal (*(char*)&cSFOini_mVal) /* merge_units */
 
 
 /* Loads the ini file into memory. */
@@ -228,8 +228,8 @@ int cSFOini_Load(int arg0) {
             cFileMan_Read_charPP_int(sp10, &D_00543658, 0);
             cFileMan_Close(sp10);
             D_00543668 = 1;
-            std_basic_string_char_char_traits_char_reserve(&D_00543680, 0x40);
-            std_basic_string_char_char_traits_char_reserve(&D_005436A0, 0x40);
+            std_basic_string_char_char_traits_char_reserve(&cSFOini_mKey, 0x40);
+            std_basic_string_char_char_traits_char_reserve(&cSFOini_mVal, 0x40);
             cFileMan_dtor(sp10, -1);
             return 1;
         }
@@ -240,8 +240,8 @@ block_5:
     return 0;
 }
 #undef D_00543658 /* merge_units */
-#undef D_00543680 /* merge_units */
-#undef D_005436A0 /* merge_units */
+#undef cSFOini_mKey /* merge_units */
+#undef cSFOini_mVal /* merge_units */
 static inline void merge_flush_func_003CBE90(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003CBE90 */

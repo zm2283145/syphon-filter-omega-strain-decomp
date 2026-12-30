@@ -81,9 +81,9 @@ void cQuaternion_ctor_void(V*);
 void cQuaternion_VU0Multiply(V*, const V*, const V*);
 void cQuaternion_ctor_cQuaternionR(V*, const V*);
 }
-extern char D_004A03C8[];
-extern char D_004A03D0[];
-extern char D_004A03D8[];
+extern char cHumanCollisionRoutine_kFloorAnchorName[];
+extern char cHumanCollisionRoutine_kLedgeAnchorName[];
+extern char cHumanCollisionRoutine_kLadderAnchorName[];
 
 static inline PlcC* MtxToPlc(PlcC* out, const MtxC* m) {
     const MtxC* mp = m;
@@ -387,7 +387,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V* 
                 PlcC curr = MulB(PlcC(xform->GetMatrix()), self->anchorXf[0]);
                 deltaPos[0] = curr.pos - prev.pos;
                 vel[0] = deltaPos[0] * oneOverTimeStep;
-                AnchorC& floorAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03C8);
+                AnchorC& floorAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kFloorAnchorName);
                 V deltaRot(PreMul2(curr.rot, Inverse(prev.rot)));
                 V rot = deltaRot * *cQuatVec_Rotation(cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&floorAnchor));
                 if (!floorAnchor.parent) {
@@ -406,7 +406,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V* 
                 PlcC curr = MulB(PlcC(xform->GetMatrix()), self->anchorXf[1]);
                 deltaPos[1] = curr.pos - prev.pos;
                 vel[1] = deltaPos[1] * oneOverTimeStep;
-                AnchorC& ledgeAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03D0);
+                AnchorC& ledgeAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kLedgeAnchorName);
                 deltaXf[1] = prev.Inverse().RotM(curr).TransM(curr);
                 PlcC transform;
                 transform = *cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ledgeAnchor);
@@ -428,7 +428,7 @@ extern "C" void cHumanCollisionRoutine_Transport_StartOfFrameUpdate(R* self, V* 
                 PlcC curr = MulB(PlcC(xform->GetMatrix()), self->anchorXf[2]);
                 deltaPos[2] = curr.pos - prev.pos;
                 vel[2] = deltaPos[2] * oneOverTimeStep;
-                AnchorC& ladderAnchor = *RootCollection_FindByKey(self->sys->coll, D_004A03D8);
+                AnchorC& ladderAnchor = *RootCollection_FindByKey(self->sys->coll, cHumanCollisionRoutine_kLadderAnchorName);
                 deltaXf[2] = prev.Inverse().RotM(curr).TransM(curr);
                 PlcC transform;
                 transform = *cSkaAnimAnchor_TreeNode_GetTransform_WorldSpace(&ladderAnchor);
@@ -564,13 +564,13 @@ struct LIt { cLLNode* p; };
 DelIt std_list_deleter_voidPtr_begin_void_2(void*);
 DelIt std_list_deleter_voidPtr_end_void_2(void*);
 LIt std_list_cActiveListItemPtr_generic_iterator_1_ctor(cLLNode*);
-extern void* g_HumanActorClassKey;
-extern char g_NpcThinkList[];
-extern char g_Game[];
-extern char D_004EE5C0[];
-extern char D_004D92A0[];
-extern char D_004A03D0[];
-extern char D_004A03D8[];
+extern void* cHuman_mSubclassId;
+extern char cNPC_activeList[];
+extern char gGameSystem[];
+extern char cAISoundSystem_name[];
+extern char nMSGGAME_cAISoundSystemMessage_vtable[];
+extern char cHumanCollisionRoutine_kLedgeAnchorName[];
+extern char cHumanCollisionRoutine_kLadderAnchorName[];
 cSystem* cSystemContainer_GetSystem(void*, void*);
 void cAISoundSystemGobjToGobjMessage_ctor(cMessage*, cObjectId*, cObjectId*, int);
 void QueueMessage_cMessageR_cSystemP_int(cMessage*, cSystem*, int);
@@ -584,7 +584,7 @@ static inline LIt LBegin(char* l) { return std_list_cActiveListItemPtr_generic_i
 static inline LIt LEnd(char* l) { return std_list_cActiveListItemPtr_generic_iterator_1_ctor(std_list_deleter_voidPtr_end_void_2(l).p); }
 static inline float MinF(float a, float b) { float r = 0.0f; asm { min.s r, a, b } return r; }
 static inline float MinF2(float b, float a) { float r = 0.0f; asm volatile { .set reorder; min.s r, a, b } return r; }
-static inline unsigned char IsHuman(cSKM_GOBJ* g) { void* k = g_HumanActorClassKey; return g->classKey == k; }
+static inline unsigned char IsHuman(cSKM_GOBJ* g) { void* k = cHuman_mSubclassId; return g->classKey == k; }
 static inline unsigned char CheckState(cSKM_GOBJ* g, unsigned char i) { return ((g->mStateBits[(unsigned int)i >> 5] >> (i & 0x1F)) & 1) != 0; }
 static inline unsigned char IsPlayerHuman(cSKM_GOBJ* g)
 {
@@ -622,8 +622,8 @@ static inline unsigned char IsDying(cSKM_GOBJ* g)
 }
 static inline cNpc* Deref(cHandle* h) { unsigned char ok = !h->obj || (unsigned char)(h->obj->id == h->id); return ok ? h->obj : 0; }
 
-static inline bool OnLedge(cSkaSystem* sys) { bool r = 1; if (sys->Find(D_004A03D0).weight <= 0.0f && sys->Find(D_004A03D8).weight <= 0.0f) r = 0; return r; }
-static inline bool IsHumanB(cSKM_GOBJ* g) { void* k = g_HumanActorClassKey; return g->classKey == k; }
+static inline bool OnLedge(cSkaSystem* sys) { bool r = 1; if (sys->Find(cHumanCollisionRoutine_kLedgeAnchorName).weight <= 0.0f && sys->Find(cHumanCollisionRoutine_kLadderAnchorName).weight <= 0.0f) r = 0; return r; }
+static inline bool IsHumanB(cSKM_GOBJ* g) { void* k = cHuman_mSubclassId; return g->classKey == k; }
 static inline unsigned char IsHumanU(cSKM_GOBJ* g) { return IsHumanB(g); }
 static inline unsigned char IsPH(cSKM_GOBJ* g) { unsigned char r = 0; if (IsHumanU(g) && CheckState(g, 0)) r = 1; return r; }
 extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithOtherHumans(cHumanCollisionRoutine* self, cVector& collisionResponse, const cVector& originalPosition, float timeStep)
@@ -638,7 +638,7 @@ extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithO
         cBox box_WorldSpace = box;
         TB(&box_WorldSpace, &self->mGobj->mXform->GetMatrix());
         {
-            char* npcActiveList = g_NpcThinkList;
+            char* npcActiveList = cNPC_activeList;
             cConstLListIterator curr(LBegin(npcActiveList));
             cConstLListIterator end(LEnd(npcActiveList));
             for (; curr.p != end.p; curr.p = curr.p->next) {
@@ -654,11 +654,11 @@ extern "C" unsigned char cHumanCollisionRoutine_DetectForAndHandleCollisionWithO
                         IsActive(self->mGobj) ? (otherIsPlayerHuman ? rateHuman : rate) : rate);
                     collisionDetected = collisionDetectedWithCurrGobj || collisionDetected;
                     if (collisionDetectedWithCurrGobj && self->mGobj->b14 && (Is58(gobj) || Is5C(gobj))) {
-                        cSystem* aiSoundSystem = cSystemContainer_GetSystem(g_Game, D_004EE5C0);
+                        cSystem* aiSoundSystem = cSystemContainer_GetSystem(gGameSystem, cAISoundSystem_name);
                         cMessage msg;
                         cAISoundSystemGobjToGobjMessage_ctor(&msg, &self->mGobj->mId, &gobj->mId, 7);
                         QueueMessage_cMessageR_cSystemP_int(&msg, aiSoundSystem, 0);
-                        msg.vt = D_004D92A0;
+                        msg.vt = nMSGGAME_cAISoundSystemMessage_vtable;
                         cMessage_dtor(&msg, 0);
                     }
                 }

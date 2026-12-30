@@ -29,12 +29,12 @@ static inline void merge_flush_std_copy_backward_cSkaSliderValue_copy_backward_7
 #include "GuiScoresEquip_types.h"
 
 extern AnimChannel* cSplinedMotion_float_ctor_cSplinedMotionR(AnimChannel* self, AnimChannel* src);
-extern char D_004DA840[];   /* AnimChannel vtable */
+extern char cSplinedMotion_Scalar0To1_vtable[];   /* AnimChannel vtable */
 
 /* AnimChannel copy constructor (inline copy emitted in this unit). */
 AnimChannel* AnimChannel_CopyCtor_35EEA0(AnimChannel* self, AnimChannel* src) {
     cSplinedMotion_float_ctor_cSplinedMotionR(self, src);
-    self->base.vtable = D_004DA840;
+    self->base.vtable = cSplinedMotion_Scalar0To1_vtable;
     self->wrap = src->wrap;
     return self;
 }
@@ -48,7 +48,7 @@ static inline void merge_flush_func_0035EEA0(void) {} /* merge_units */
 #define NULL 0
 #define VC_(p) ((int (*)())(p))
 #pragma mpwc_relax on
-extern int D_004DA380;
+extern int cSplinedMotion_float_vtable;
 
 int AnimChannelBase_CopyCtor_35EEF0(int arg0, int arg1) {
     int temp_a2;
@@ -56,7 +56,7 @@ int AnimChannelBase_CopyCtor_35EEF0(int arg0, int arg1) {
 
     temp_a2 = arg0 + 0x18;
     var_v1 = temp_a2;
-    F_(arg0, 0x0, int) = (int)(&D_004DA380);
+    F_(arg0, 0x0, int) = (int)(&cSplinedMotion_float_vtable);
     F_(arg0, 0x4, float) = F_(arg1, 0x4, float);
     F_(arg0, 0x8, float) = F_(arg1, 0x8, float);
     F_(arg0, 0xC, float) = F_(arg1, 0xC, float);

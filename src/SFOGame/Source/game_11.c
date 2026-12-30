@@ -181,7 +181,7 @@ typedef struct LosReceiver_f3 {
     char coll3C[0xC];
     int f48;
 } LosReceiver_f3;
-extern char g_LosCheckService[];
+extern char cLosManager_cCollisionModelList_Game_mSystemName[];
 
 
 extern void cSystem_ctor(LosReceiver_f3* r, void* type);
@@ -215,7 +215,7 @@ LosReceiver_f3* LosReceiver_Construct(LosReceiver_f3* self, int arg)
 { extern void cVector_ctor_cVectorR(LosVec_f3* d, LosVec_f3* s); /* merge_units */
     LosQuery_f3 q;
     LosSub_f3* sub;
-    cSystem_ctor(self, g_LosCheckService);
+    cSystem_ctor(self, cLosManager_cCollisionModelList_Game_mSystemName);
     self->vtable = ((char*)D_004D90A0);
     cVector_ctor_cVectorR(&q.from, cVector_GetZero());
     cVector_ctor_cVectorR(&q.to, cVector_GetZero());
@@ -377,21 +377,21 @@ Rel * std_vector_cCollisionFace_ctor(); /* merge_units */
 
                             
 int std_vector_imp_cCollisionFace_reserve(int , int);                       
-extern int D_004EA0C0;
-extern unsigned char g_ProfileLockEnabled;
+extern int cCollisionSystem_cBox_mFaceCollectionBin;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 
 void cCollisionSystem_cBox_InitStatics(int arg0) { extern int Alloc_Lock(int); extern int EnableIntc(int); extern int cMemMan_Allocate(int, int, int *, int); /* merge_units */
     int sp3C;
     int temp_s1;
 
-    if (D_004EA0C0 == NULL) {
-        if (g_ProfileLockEnabled != 0) {
+    if (cCollisionSystem_cBox_mFaceCollectionBin == NULL) {
+        if (cTimerDisable_m_bEnable != 0) {
             Alloc_Lock(9);
         }
         g_ProfileLockDepth += 1;
         temp_s1 = cMemMan_Allocate(0, 0x10, ((int*)"collision.hh"), 0xAE6);
-        if (g_ProfileLockEnabled != 0) {
+        if (cTimerDisable_m_bEnable != 0) {
             EnableIntc(9);
         }
         g_ProfileLockDepth -= 1;
@@ -401,10 +401,10 @@ void cCollisionSystem_cBox_InitStatics(int arg0) { extern int Alloc_Lock(int); e
             std_vector_cCollisionFace_reserve(temp_s1, cArrayCapacity_Int(&sp3C));
             F_(temp_s1, 0xC, signed char) = 1;
         }
-        D_004EA0C0 = temp_s1;
+        cCollisionSystem_cBox_mFaceCollectionBin = temp_s1;
         return;
     }
-    std_vector_imp_cCollisionFace_reserve(D_004EA0C0, arg0);
+    std_vector_imp_cCollisionFace_reserve(cCollisionSystem_cBox_mFaceCollectionBin, arg0);
 }
 /* merge_units: generate this block's code under its own pragmas */
 #undef std_vector_cCollisionFace_ctor /* merge_units */
@@ -494,10 +494,10 @@ struct T* cActivationTracker_ctor(struct T* d); /* merge_units */
 static inline void* f1_Alloc136(int size, char* file, int line)
 { extern void Alloc_Lock(int); extern void EnableIntc(int); extern void* cMemMan_Allocate(int, int, char*, int); /* merge_units */
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, size, file, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -540,7 +540,7 @@ static inline void merge_flush_func_00136300(void) {} /* merge_units */
 #pragma cplusplus on
 struct O_00136350 { void* vt; char m[4]; };
 extern "C" {
-extern void* const D_004D9140[];
+extern void* const cCollisionModelList_vtable[];
 #if 0 /* merge_units */
 void std_vector_cGOBJPtr_dtor(void* m, short f);
 #endif /* merge_units */
@@ -555,7 +555,7 @@ namespace mu_func_00136350 { extern "C" void std_vector_cGOBJPtr_dtor(void* m, s
 extern "C" O_00136350* cCollisionModelList_dtor(O_00136350* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004D9140);
+        self->vt = ((char*)cCollisionModelList_vtable);
         if (self->m) std_vector_cGOBJPtr_dtor(self->m, -1);
         if (del > 0) operator_delete(self);
     }
@@ -678,7 +678,7 @@ int std_vector_cGOBJPtr_reserve(); /* merge_units */
 Obj00136540* cCollisionModelList_ctor(Obj00136540* obj, void* src)
 { extern int cArrayCapacity_Int(void* src); /* merge_units */
     Sub00136540* sub;
-    obj->vtable = ((char*)D_004D9140);
+    obj->vtable = ((char*)cCollisionModelList_vtable);
     sub = &obj->sub;
     std_vector_cGOBJPtr_ctor_void(sub);
     std_vector_cGOBJPtr_reserve(sub, cArrayCapacity_Int(src));
@@ -765,12 +765,12 @@ extern char D_0049A890 []; /* merge_units */
 
 extern unsigned char D_004E9FF0;
 #if 0 /* merge_units */
-extern char D_00555070;
+extern char gScriptInterpreter;
 #endif /* merge_units */
-extern char D_00555070 []; /* merge_units */
-#define D_00555070 (*(char*)&D_00555070) /* merge_units */
+extern char gScriptInterpreter []; /* merge_units */
+#define gScriptInterpreter (*(char*)&gScriptInterpreter) /* merge_units */
 
-extern char g_MemCard;
+extern char nDevices_mMemCard;
 }
 
 extern "C" void cGameSystem_InitAgentData(char * arg0) {
@@ -782,8 +782,8 @@ extern "C" void cGameSystem_InitAgentData(char * arg0) {
     if (D_004E9FF0 == 0) {
         D_004E9FF0 = 1;
         cWeaponDB_LoadOnce(F_(arg0, REGION_KSEL(REGION_SEL(0x1E0, 0x1e8), 0x1e8), int));
-        cMemCard_Init(&g_MemCard);
-        cScriptInterpreter_CallFunction(&D_00555070, "awards::init", 0);
+        cMemCard_Init(&nDevices_mMemCard);
+        cScriptInterpreter_CallFunction(&gScriptInterpreter, "awards::init", 0);
         var_s1 = 0;
         var_s0 = arg0;
         do {
@@ -799,11 +799,11 @@ extern "C" void cGameSystem_InitAgentData(char * arg0) {
             var_s0 += 4;
         } while (var_s1 < 4);
     }
-    var_a2 = g_IsMultiplayer ? NetLocalId() : 0;
+    var_a2 = cDME_m_bIsMultiplayer ? NetLocalId() : 0;
     { int cur = F_(arg0, REGION_KSEL(REGION_SEL(0x1D8, 0x1e0), 0x1e0), int); if (var_a2 != cur) { int* pa = (int*)(arg0 + REGION_KSEL(REGION_SEL(0x1C8, 0x1d0), 0x1d0)) + cur; int* pb = (int*)(arg0 + REGION_KSEL(REGION_SEL(0x1C8, 0x1d0), 0x1d0)) + var_a2; int t = *pa; *pa = *pb; *pb = t; *(int*)(arg0 + REGION_KSEL(REGION_SEL(0x1D8, 0x1e0), 0x1e0)) = var_a2; } }
 }
 #undef D_0049A890 /* merge_units */
-#undef D_00555070 /* merge_units */
+#undef gScriptInterpreter /* merge_units */
 static inline void merge_flush_func_00136710(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00136710 */
@@ -814,8 +814,8 @@ static inline void merge_flush_func_00136710(void) {} /* merge_units */
 int sprintf(void *, const void *, ...);
 
 char D_0049AAF0[] = "%s\\COMMON\\PAR.HOG"; /* format */
-extern char D_0048B2F8[];
-extern char D_0053B540[];
+extern char gDataPath[];
+extern char gParticleSystem[];
 extern void* cHogList_Open(void* self, const char* text, int a2, int a3);
 extern void cParticleSystem_LoadRequestedEffects(void* list, void* item);
 extern void cHogList_Close(void* self, const char* text);
@@ -826,8 +826,8 @@ extern void cMan_SetBloodEffect(int slot, int value);
 void LoadRequestedParticles(void* self)
 {
     char buf[0x80];
-    sprintf(buf, D_0049AAF0, D_0048B2F8);
-    cParticleSystem_LoadRequestedEffects(D_0053B540, cHogList_Open(self, buf, 1, 0));
+    sprintf(buf, D_0049AAF0, gDataPath);
+    cParticleSystem_LoadRequestedEffects(gParticleSystem, cHogList_Open(self, buf, 1, 0));
     cHogList_Close(self, buf);
     cMan_SetBloodEffect(1, *nSfxLoader_GetHandle(0));
     cMan_SetBloodEffect(0, *nSfxLoader_GetHandle(1));
@@ -847,9 +847,9 @@ char D_0049AB48[] = "iarcade";
 char D_0049AB50[] = "iarcade::init";
 extern char g_LevelDirName[];
 #if 0 /* merge_units */
-extern char D_00555070[]; /* script interpreter */
+extern char gScriptInterpreter[]; /* script interpreter */
 #endif /* merge_units */
-#define D_00555070 ((char*)&D_00555070) /* merge_units */
+#define gScriptInterpreter ((char*)&gScriptInterpreter) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -875,17 +875,17 @@ extern void cScriptInterpreter_CallFunction(void* interp, char* name, int a);
 void OpenScriptHog(void* self)
 { extern void* cHogList_Open(void* self, char* path, int a, int b); extern void cScriptInterpreter_CallFunction(void* interp, char* name, int a); /* merge_units */
     char path[0x80];
-    sprintf(path, D_0049AB30, D_0048B2F8);
-    cScriptInterpreter_SetHog(D_00555070, cHogList_Open(self, path, 0, 0));
-    cScriptInterpreter_LoadScript(D_00555070, D_0049AB48, 0);
-    cScriptInterpreter_CheckAllReferences(D_00555070);
-    cScriptInterpreter_ExecuteInitCode(D_00555070);
-    cScriptInterpreter_CallFunction(D_00555070, D_0049AB50, 0);
-    sprintf(path, D_0049AB10, D_0048B2F8, g_LevelDirName);
+    sprintf(path, D_0049AB30, gDataPath);
+    cScriptInterpreter_SetHog(gScriptInterpreter, cHogList_Open(self, path, 0, 0));
+    cScriptInterpreter_LoadScript(gScriptInterpreter, D_0049AB48, 0);
+    cScriptInterpreter_CheckAllReferences(gScriptInterpreter);
+    cScriptInterpreter_ExecuteInitCode(gScriptInterpreter);
+    cScriptInterpreter_CallFunction(gScriptInterpreter, D_0049AB50, 0);
+    sprintf(path, D_0049AB10, gDataPath, g_LevelDirName);
     cHogList_Open(self, path, 0, 1);
 }
 /* merge_units: generate this block's code under its own pragmas */
-#undef D_00555070 /* merge_units */
+#undef gScriptInterpreter /* merge_units */
 static inline void merge_flush_func_00136990(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00136990 */
@@ -923,21 +923,21 @@ extern int cSystemContainer_HandleMessage(G1Ob*, G1Ev*);
 extern int cGameSystem_NextFrame(G1Ob*);
 extern void cGameSystem_SendAgentData(G1Ob*, int, int);
 extern void cScreenFader_StartFade(void*, int, float);
-extern int D_005436B0;
-extern int D_004F5398;
-extern unsigned char g_IsMultiplayer;
+extern int nMSGLIB_cNextFrameMsg_mName;
+extern int nMSGGAME_cEndLevelMsg_mName;
+extern unsigned char cDME_m_bIsMultiplayer;
 int cGameSystem_HandleMessage(G1Ob* o, G1Ev* e)
 {
     int t;
     int handled = (unsigned char)cSystemContainer_HandleMessage(o, e);
     t = *cMessage_Name(e);
-    if (t == D_005436B0) {
+    if (t == nMSGLIB_cNextFrameMsg_mName) {
         return cGameSystem_NextFrame(o) != 0 || handled != 0;
     }
     t = *cMessage_Name(e);
-    if (t == D_004F5398) {
+    if (t == nMSGGAME_cEndLevelMsg_mName) {
         if ((unsigned char)o->state != 0x13 && (unsigned char)o->state != 0x14) {
-            if (g_IsMultiplayer) cGameSystem_SendAgentData(o, 0, REGION_KSEL(1, o->f1C5 == 0));
+            if (cDME_m_bIsMultiplayer) cGameSystem_SendAgentData(o, 0, REGION_KSEL(1, o->f1C5 == 0));
             if (o->f1C4 && o->f1C5 && o->f1C6) {
                 o->prevState = o->state;
                 o->state = 0x14;
@@ -1071,7 +1071,7 @@ void Alloc_Lock(int id);
 
 void* cTimerDisable_ctor(void* self)
 { extern void Alloc_Lock(int id); /* merge_units */
-    if (g_ProfileLockEnabled)
+    if (cTimerDisable_m_bEnable)
         Alloc_Lock(9);
     g_ProfileLockDepth++;
     return self;
@@ -1202,8 +1202,8 @@ void cSystemContainer_dtor(World_36DF0* w, int f);
 }
 
 /* allocator lock taken without a guard object (no stack slot) */
-#define LOCKC_36DF0() { if (g_ProfileLockEnabled) Alloc_Lock(9); g_ProfileLockDepth++; }
-#define UNLOCKC_36DF0() { if (g_ProfileLockEnabled) EnableIntc(9); g_ProfileLockDepth--; }
+#define LOCKC_36DF0() { if (cTimerDisable_m_bEnable) Alloc_Lock(9); g_ProfileLockDepth++; }
+#define UNLOCKC_36DF0() { if (cTimerDisable_m_bEnable) EnableIntc(9); g_ProfileLockDepth--; }
 #define DELETE_36DF0(p, dtor, line) \
     { void* q = (p); if (q) { LOCKC_36DF0() dtor(q, -1); cMemMan_Deallocate(0, q, D_0049A890, line); UNLOCKC_36DF0() } }
 

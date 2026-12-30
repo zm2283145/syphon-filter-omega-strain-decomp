@@ -2,12 +2,12 @@
 #define ANIM_CHANNEL_BASE_DTOR_H
 
 /*
- * Deleting destructor of AnimChannelBase (vtable D_004DA380), nothing to
+ * Deleting destructor of AnimChannelBase (vtable cSplinedMotion_float_vtable), nothing to
  * destroy: restore the vtable, delete when deleteFlag > 0.
  * C++ only (#pragma cplusplus on before including).
  */
 extern "C" {
-extern char D_004DA380[];
+extern char cSplinedMotion_float_vtable[];
 void operator_delete(void* allocation);
 }
 
@@ -20,7 +20,7 @@ struct AnimChannelBaseObj {
                                         short deleteFlag)                     \
     {                                                                         \
         if (self) {                                                           \
-            self->vtable = D_004DA380;                                        \
+            self->vtable = cSplinedMotion_float_vtable;                                        \
             if (deleteFlag > 0)                                               \
                 operator_delete(self);                                        \
         }                                                                     \

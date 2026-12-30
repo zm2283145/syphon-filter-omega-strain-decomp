@@ -75,17 +75,17 @@ int rt_list_buf_recalculate_end_index(L *l)
 /* merge_units: end func_002FB238 */
 
 /* merge_units: begin rt_memory_allocate_2FB2D8 */
-void *(*D_004908E0)(int) = 0;
+void *(*gpfMallocCallback)(int) = 0;
 extern void *Libc_Malloc(int);
 int rt_memory_allocate_2FB2D8(void **out, long sz)
 {
     void *p;
-    if (D_004908E0 == 0) {
+    if (gpfMallocCallback == 0) {
         p = Libc_Malloc(sz);
         *out = p;
         if (p == 0) return 1;
     } else {
-        p = D_004908E0(sz);
+        p = gpfMallocCallback(sz);
         *out = p;
         if (p == 0) return 1;
     }
@@ -112,13 +112,13 @@ int rt_memory_allocate_init_zero(void **out, long sz)
 /* merge_units: end func_002FB350 */
 
 /* merge_units: begin func_002FB3C0 */
-void (*D_004908E4)(int) = 0;
+void (*gpfFreeCallback)(int) = 0;
 extern void Libc_Free(int);
 int rt_memory_free(int *p)
 {
     if (*p) {
-        if (D_004908E4 == 0) Libc_Free(*p);
-        else D_004908E4(*p);
+        if (gpfFreeCallback == 0) Libc_Free(*p);
+        else gpfFreeCallback(*p);
         *p = 0;
     }
     return 0;

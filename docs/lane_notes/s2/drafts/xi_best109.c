@@ -113,11 +113,11 @@ struct XLib {
 };
 
 extern "C" {
-extern unsigned char g_ProfileLockEnabled;
+extern unsigned char cTimerDisable_m_bEnable;
 extern int g_ProfileLockDepth;
 extern char D_004BC200[];
 extern char D_004BC208[], D_004BC218[], D_004BC228[], D_004BC238[], D_004BC248[], D_004BC258[];
-extern u_long D_004BC1B0;
+extern u_long XLib_alphaBlendModes;
 void Renderer_Teardown(XLib* x);
 void sceGsResetPath(void);
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode);
@@ -141,10 +141,10 @@ static inline unsigned int Al16(void* p) { return ((unsigned int)p + 15) & ~15; 
 static inline void* XNew(unsigned int sz, int line)
 {
     void* p;
-    if (g_ProfileLockEnabled) Alloc_Lock(9);
+    if (cTimerDisable_m_bEnable) Alloc_Lock(9);
     g_ProfileLockDepth++;
     p = cMemMan_Allocate(0, sz, D_004BC200, line);
-    if (g_ProfileLockEnabled) EnableIntc(9);
+    if (cTimerDisable_m_bEnable) EnableIntc(9);
     g_ProfileLockDepth--;
     return p;
 }
@@ -298,7 +298,7 @@ extern "C" void XLib_Init(XLib* self, int scrWidth, int scrHeight, int scrDepth,
     self->pixenv.prmodecont = 0;
     self->pixenv.colClamp = 1;
     self->pixenv.texClamp = 0;
-    self->alphaReg = D_004BC1B0;
+    self->alphaReg = XLib_alphaBlendModes;
     { float r = 0.0f, g = 0.0f, b = 0.0f; SetFogColor(self, r, g, b); }
     {
         char* d = (char*)dimx;
@@ -361,7 +361,7 @@ extern "C" void XLib_Init(XLib* self, int scrWidth, int scrHeight, int scrDepth,
     self->maxUsedFrameStrips = 0;
     XLib_NextPrimFrame(self);
     XLib_NextPrimFrame(self);
-    self->alphaReg = D_004BC1B0;
+    self->alphaReg = XLib_alphaBlendModes;
     SetBGColor(self, 0.0f, 0.0f, 0.0f);
     self->frameTime = 0.0f;
     if (!(self->displayFlags & 8)) {

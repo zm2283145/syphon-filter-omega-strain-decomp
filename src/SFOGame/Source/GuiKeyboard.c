@@ -471,7 +471,7 @@ extern "C" void std_vector_imp_Slide_init(V32A5A0* v, const VRElem20* first, con
 {
     unsigned int n = last - first;
     if (v->count > 0x22E8BA) {
-        Libc_Fprintf(D_00489738->stream, "vector length error\n");
+        Libc_Fprintf(_impure_ptr->stream, "vector length error\n");
         Libc_Abort();
     }
     if (n) {
@@ -613,7 +613,7 @@ extern "C" void std_vector_imp_Slide_do_assign(V2A870* v, const E2A870* first, c
         }
     } else {
         if (n > 0x22E8BA) {
-            Libc_Fprintf(D_00489738->stream, D_004B8850);
+            Libc_Fprintf(_impure_ptr->stream, D_004B8850);
             Libc_Abort();
         }
         std_vector_deleter_Slide_clear(v);
@@ -2027,7 +2027,7 @@ typedef struct Self_32C860 {
     unsigned int mods;
 } Self_32C860;
 extern unsigned char D_0055A701;
-extern Kb_32C860 D_0055A700;
+extern Kb_32C860 nDevices_mKeyboard;
 extern void GuiWidget_onAdvanceTime(Self_32C860* self);
 #if 0 /* merge_units */
 extern void GuiKeyboard_Relabel(Self_32C860* self, unsigned int flags);
@@ -2046,7 +2046,7 @@ void GuiKeyboard_Update(Self_32C860* self)
 { extern void GuiKeyboard_Relabel(Self_32C860* self, unsigned int flags); extern void GuiKeyboard_UpdateStateKeys(Self_32C860* self); /* merge_units */
     Kb_32C860* k;
     GuiWidget_onAdvanceTime(self);
-    k = &D_0055A700;
+    k = &nDevices_mKeyboard;
     if (D_0055A701) {
         int m = k->mods;
         unsigned int f = 0;

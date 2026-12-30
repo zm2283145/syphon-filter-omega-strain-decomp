@@ -16,7 +16,7 @@ void *D_004E01E0[8] = {
     &cCharActionMsg_Int_Pack, &cMessage_getSOBJClassId, 0, 0,
 };
 
-void *D_004E0200[8] = {
+void *nMSGLIB_cCharActionMsg_TargetInfo_vtable[8] = {
     0, 0, &cCharActionMsg_TargetInfo_dtor, &cCharActionMsg_TargetInfo_Clone,
     &cCharActionMsg_TargetInfo_Pack, &cMessage_getSOBJClassId, 0, 0,
 };

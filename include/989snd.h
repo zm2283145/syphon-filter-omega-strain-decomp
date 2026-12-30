@@ -42,20 +42,20 @@
 
 /* sceSifCallRpc function numbers on snd_bankCd */
 #define SND_BANK_RPC_LOAD        2 /* send: snd_bankLoadReq {arg, name}, recv: snd_rpcResult */
-#define SND_BANK_RPC_LOAD_BY_LOC 3 /* send: {loc, size} (D_00542900/04), recv: snd_rpcResult */
+#define SND_BANK_RPC_LOAD_BY_LOC 3 /* send: {loc, size} (gLoadParams/04), recv: snd_rpcResult */
 
-extern int D_0053DBF8;
-extern int D_00542878;
-extern int D_00542990;
-extern int D_005428C0;
-extern char D_00542850[];
+extern int gLocalLoadError;
+extern int gLoadBusy;
+extern int gPrefs_Silent;
+extern int gLoadReturnValue;
+extern char gSLClientLoaderData[];
 extern char D_004BCA30[];
 
-#define snd_lastError      D_0053DBF8 /* 0 on entry, SND_ERR_RPC_FAILED on RPC failure */
-#define snd_loadInProgress D_00542878 /* "Load already in progress!" */
-#define snd_quiet          D_00542990 /* nonzero suppresses the diagnostic printfs */
-#define snd_rpcResult      D_005428C0 /* -1 while the bank RPC is pending, then its result */
-#define snd_bankCd         D_00542850 /* SifRpcClientData of the bank-load RPC server */
+#define snd_lastError      gLocalLoadError /* 0 on entry, SND_ERR_RPC_FAILED on RPC failure */
+#define snd_loadInProgress gLoadBusy /* "Load already in progress!" */
+#define snd_quiet          gPrefs_Silent /* nonzero suppresses the diagnostic printfs */
+#define snd_rpcResult      gLoadReturnValue /* -1 while the bank RPC is pending, then its result */
+#define snd_bankCd         gSLClientLoaderData /* SifRpcClientData of the bank-load RPC server */
 #define snd_rpcCollisionMsg D_004BCA30 /* "989snd.c: RPC collision!\n" */
 
 #endif /* SND989_H */

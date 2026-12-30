@@ -163,21 +163,21 @@ struct W43BE70; /* merge_units */
 void GuiScrollBarWidget_onAdd(W43BE70* w); /* merge_units */
 #define GuiScrollBarWidget_onAdd(a0) (GuiScrollBarWidget_onAdd((W43BE70 *)(a0))) /* merge_units */
 
-extern void * const D_004E0F40[];
+extern void * const GuiScrollBarWidget_vtable[];
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 /* Deleting destructor for GuiScrollBarWidget: runs the widget destructor, optionally frees. */
 extern "C" VtableObject* GuiScrollBarWidget_dtor(VtableObject* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004E0F40);
+        self->vtable = ((char*)GuiScrollBarWidget_vtable);
         GuiWidget_dtor(self, 0);
         if (deleteFlag > 0)
             operator_delete(self);
     }
     return self;
 }
-void * const D_004E0F40[24] = { (void*)0x0, (void*)0x0, (void*)GuiScrollBarWidget_dtor, (void*)GuiScrollBarWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiScrollBarWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiScrollBarWidget_GetClassName, (void*)GuiScrollBarWidget_IsClass, (void*)0x0 };
+void * const GuiScrollBarWidget_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiScrollBarWidget_dtor, (void*)GuiScrollBarWidget_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiScrollBarWidget_onWake, (void*)GuiWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiScrollBarWidget_GetClassName, (void*)GuiScrollBarWidget_IsClass, (void*)0x0 };
 #undef GuiScrollBarWidget_GetClassName /* merge_units */
 #undef GuiScrollBarWidget_IsClass /* merge_units */
 #undef GuiScrollBarWidget_onWake /* merge_units */
@@ -378,7 +378,7 @@ extern void GuiWidget_ctor(void* self);
 /* Constructor: base widget plus zeroed fields. */
 GuiWidget43BEF0* GuiScrollBarWidget_ctor(GuiWidget43BEF0* self) {
     GuiWidget_ctor(self);
-    self->base.vtable = ((char*)D_004E0F40);
+    self->base.vtable = ((char*)GuiScrollBarWidget_vtable);
     self->unk54 = 0;
     self->unk58 = 0;
     self->unk5C = 0;
@@ -415,7 +415,7 @@ extern "C" G0043BF50* ConcreteWidgetClassRep_GuiScrollBarWidget_Create(void)
     }
     if (p) {
         GuiWidget_ctor(p);
-        p->vtable = ((char*)D_004E0F40); GB(0x54) = 0; GW(0x58) = 0; GW(0x5C) = 0; GW(0x60) = 0xA; GB(0x48) = 0; GW(0x4C) = 0; GW(0x50) = 0;
+        p->vtable = ((char*)GuiScrollBarWidget_vtable); GB(0x54) = 0; GW(0x58) = 0; GW(0x5C) = 0; GW(0x60) = 0xA; GB(0x48) = 0; GW(0x4C) = 0; GW(0x50) = 0;
     }
     return p;
 }
@@ -440,7 +440,7 @@ extern "C" void GuiBitmapWidget_onRender();
 extern "C" void GuiBitmapWidget_onRemove();
 extern "C" void GuiBitmapWidget_onSleep();
 extern "C" void GuiBitmapWidget_onWake();
-extern void * const D_004E0FC0[];
+extern void * const GuiBitmapWidget_vtable[];
 void* String_Dtor(void* m, short f);
 #if 0 /* merge_units */
 void* GuiWidget_dtor(void* p, short f);
@@ -453,14 +453,14 @@ void operator_delete(void* p);
 extern "C" O_001379A0* GuiBitmapWidget_dtor(O_001379A0* self, short del)
 {
     if (self) {
-        self->vt = ((char*)D_004E0FC0);
+        self->vt = ((char*)GuiBitmapWidget_vtable);
         if (self->m) String_Dtor(self->m, 0);
         GuiWidget_dtor(self, 0);
         if (del > 0) operator_delete(self);
     }
     return self;
 }
-void * const D_004E0FC0[24] = { (void*)0x0, (void*)0x0, (void*)GuiBitmapWidget_dtor, (void*)GuiWidget_onAdd, (void*)GuiBitmapWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiBitmapWidget_onWake, (void*)GuiBitmapWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiBitmapWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiBitmapWidget_GetClassName, (void*)GuiBitmapWidget_IsClass, (void*)0x0 };
+void * const GuiBitmapWidget_vtable[24] = { (void*)0x0, (void*)0x0, (void*)GuiBitmapWidget_dtor, (void*)GuiWidget_onAdd, (void*)GuiBitmapWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiBitmapWidget_onWake, (void*)GuiBitmapWidget_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiWidget_onInput, (void*)GuiBitmapWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiWidget_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiBitmapWidget_GetClassName, (void*)GuiBitmapWidget_IsClass, (void*)0x0 };
 #undef GuiWidget_onAdd /* merge_units */
 #undef GuiWidget_dtor /* merge_units */
 static inline void merge_flush_GenInfoObject_43C030(void) {} /* merge_units */

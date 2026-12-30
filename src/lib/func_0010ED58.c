@@ -1,4 +1,4 @@
-/* Minimal kernel-style vprintf (putchar hook D_004861A4), interrupts disabled while printing. */
+/* Minimal kernel-style vprintf (putchar hook _putchar), interrupts disabled while printing. */
 __asm__("__moddi3 = Libgcc_Moddi3\n"
         "__divdi3 = Libgcc_Divdi3\n"
         "__umoddi3 = Libgcc_Umoddi3\n"
@@ -8,7 +8,7 @@ __asm__("__moddi3 = Libgcc_Moddi3\n"
 extern int DIntr(void);
 extern int EIntr(void);
 extern void printfloat(double x);
-extern void (*D_004861A4)(int);
+extern void (*_putchar)(int);
 
 void _printf(const char *fmt, char *ap)
 {
@@ -74,7 +74,7 @@ void _printf(const char *fmt, char *ap)
                 v = (unsigned long)v >> 3;
             } while (v); }
             if (pad && pad < s) s = pad;
-            while (*s) D_004861A4(*s++);
+            while (*s) _putchar(*s++);
             continue;
         case 'x':
             if (lmod == 'l') { ap += 8; v = *(unsigned long *)(ap - 8); }
@@ -90,7 +90,7 @@ void _printf(const char *fmt, char *ap)
                 v = (unsigned long)v >> 4;
             } while (v); }
             if (pad && pad < s) s = pad;
-            while (*s) D_004861A4(*s++);
+            while (*s) _putchar(*s++);
             continue;
         case 'd':
             if (lmod == 'l') { ap += 8; v = *(long *)(ap - 8); }
@@ -102,7 +102,7 @@ void _printf(const char *fmt, char *ap)
             else {
                 if (v < 0) {
                     v = -v;
-                    D_004861A4('-');
+                    _putchar('-');
                 }
                 while (v) {
                     *--s = v % 10 + '0';
@@ -111,7 +111,7 @@ void _printf(const char *fmt, char *ap)
                 p++;
             }
             if (pad && pad < s) s = pad;
-            while (*s) D_004861A4(*s++);
+            while (*s) _putchar(*s++);
             continue;
         case 'u':
             if (lmod == 'l') { ap += 8; v = *(unsigned long *)(ap - 8); }
@@ -125,14 +125,14 @@ void _printf(const char *fmt, char *ap)
                 v = (unsigned long)v / 10;
             } while (v); }
             if (pad && pad < s) s = pad;
-            while (*s) D_004861A4(*s++);
+            while (*s) _putchar(*s++);
             continue;
         case 'e':
         case 'f':
             ap += 8;
             f = *(double *)(ap - 8);
             if (f == 0.0f) {
-                D_004861A4('0');
+                _putchar('0');
                 p++;
             } else {
                 p++;
@@ -145,10 +145,10 @@ void _printf(const char *fmt, char *ap)
             char *str = *(char **)(ap - 8);
             if (*str == 0) {
                 p++;
-                D_004861A4('('); D_004861A4('n'); D_004861A4('u'); D_004861A4('l'); D_004861A4('l'); D_004861A4(')');
+                _putchar('('); _putchar('n'); _putchar('u'); _putchar('l'); _putchar('l'); _putchar(')');
             } else {
                 s = str; p++;
-                do D_004861A4(*s++); while (*s);
+                do _putchar(*s++); while (*s);
             }
             }
             continue;
@@ -156,7 +156,7 @@ void _printf(const char *fmt, char *ap)
             ap += 8;
             v = *(char *)(ap - 8);
             p++;
-            D_004861A4(v);
+            _putchar(v);
             continue;
         case '1' ... 'b': case 'g': case 'i' ... 'k': case 'm': case 'n': case 'p' ... 'r': case 't': case 'v': case 'w':
             break;
@@ -165,7 +165,7 @@ void _printf(const char *fmt, char *ap)
         }
         } else {
             p = fmt + 1;
-            D_004861A4(*fmt);
+            _putchar(*fmt);
             continue;
         }
         goto inc;

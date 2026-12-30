@@ -17,12 +17,12 @@ void *D_004DCD88[6] __attribute__((aligned(8))) = {
     0, 0,
 };
 
-void *D_004DCDA0[8] = {
+void *cNetTaserMsg_vtable[8] = {
     0, 0, &cNetTaserMsg_dtor, &cNetTaserMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetTaserMsg_Pack, &cNetTaserMsg_GetMsgId,
 };
 
-void *D_004DCDC0[8] = {
+void *cNetGrenadeMsg_vtable[8] = {
     0, 0, &cNetGrenadeMsg_dtor, &cNetGrenadeMsg_Clone,
     &cNetMsg_Pack, &cMessage_getSOBJClassId, &cNetGrenadeMsg_Pack, &cNetGrenadeMsg_GetMsgId,
 };

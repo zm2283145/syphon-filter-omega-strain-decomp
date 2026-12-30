@@ -38,7 +38,7 @@ struct TIValueII { int a; int b; };
                                  int left, int first, const VT* src)          \
     {                                                                         \
         if (tree->count > 0xFFFFFFFFU - 1) {                                  \
-            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         name##_Node* node = (name##_Node*)TStr_Alloc(sizeof(name##_Node), allocFile, (allocLine)); \

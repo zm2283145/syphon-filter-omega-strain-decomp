@@ -1,6 +1,6 @@
 #include "types.h"
 #include "vu0_ops.h"
-extern char g_IdentityMatrix[];
+extern char cMatrix_sUnitMatrix[];
 void StaticInit_sfomath(void) {
-    VU0_UnitMatrix(g_IdentityMatrix);
+    VU0_UnitMatrix(cMatrix_sUnitMatrix);
 }

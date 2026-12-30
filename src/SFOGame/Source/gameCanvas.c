@@ -139,7 +139,7 @@ typedef struct M_464D20 { char pad[0x28]; L_464D20 l; } M_464D20;
 typedef struct G_464D20 { char pad[0x6A4]; void* f6A4; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } G_464D20;
 typedef struct P_464D20 { char pad[0x178]; int f178; } P_464D20;
 typedef struct O_464D20 { char pad[0x6C]; unsigned char b6C; unsigned char b6D; char pad6E[2]; int f70; void* f74; } O_464D20;
-extern void* D_00582CF0;
+extern void* cHeadSet_m_HeadSetSemaphore;
 extern unsigned char D_00582B88;
 unsigned int D_00497BF0[2] = { 0xFFFFFFFF, 0x0 };
 extern unsigned char g_LoadoutPending;
@@ -178,7 +178,7 @@ void GuiCommonCanvas_NextFrame(void* o, float dt);
 
 static inline int IsMine_464D20(void)
 {
-    void* p = D_00582CF0;
+    void* p = cHeadSet_m_HeadSetSemaphore;
     if (p) {
         return HeadsetSemaphore_GetOwner(p) == NetLocalId();
     }
@@ -188,7 +188,7 @@ static inline int IsMine_464D20(void)
 void GuiGameCanvas_NextFrame(void* self, float dt)
 { extern M_464D20* Gui_Canvas(void); /* merge_units */
     O_464D20* o = (O_464D20*)self;
-    if (g_IsMultiplayer) {
+    if (cDME_m_bIsMultiplayer) {
         if (o->b6C) {
             unsigned char act = GuiGameCanvas_IsQuickChatAllowed(o);
             if (!D_00582B88 || !act) {
@@ -206,7 +206,7 @@ void GuiGameCanvas_NextFrame(void* self, float dt)
                     o->b6D = 1;
                     o->f70 = cDME_GetTime(1) + 200;
                 } else if (D_00582B88 && o->f70 < cDME_GetTime(1)) {
-                    if (g_IsMultiplayer) {
+                    if (cDME_m_bIsMultiplayer) {
                         cHeadSet_Record(1);
                     } else {
                         o->f70 = 0;
@@ -290,7 +290,7 @@ struct P_4651F0;
 typedef struct PalHud_4650C0 { char pad[0x6A4]; void* f6A4; unsigned char b6A8; unsigned char b6A9; unsigned char b6AA; } PalHud_4650C0;
 typedef struct PalPlayer_4650C0 { char pad[0x178]; int f178; } PalPlayer_4650C0;
 extern "C" {
-extern unsigned char g_IsMultiplayer;
+extern unsigned char cDME_m_bIsMultiplayer;
 #if 0 /* merge_units */
 extern void* D_004FFC04;
 #endif /* merge_units */
@@ -329,7 +329,7 @@ extern "C" void GuiGameCanvas_DispatchInput(O_4650C0* o, Ev_4650C0* e)
 {
 #if REGION_PAL || REGION_KOR
     /* PAL: in multiplayer the 0x1000 button opens quick chat directly; otherwise 0x200 arms it. */
-    if (g_IsMultiplayer && Btn3_4650C0(e, 0x1000) && e->f12 == 0 && !g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04)
+    if (cDME_m_bIsMultiplayer && Btn3_4650C0(e, 0x1000) && e->f12 == 0 && !g_LoadoutPending && !cGameFrontEnd_IsMessageBoxAwake_void_2(D_004FFC04)
         && !PalHud_4650C0_g->b6A9 && !PalHud_4650C0_g->b6A8 && !PalHud_4650C0_g->b6AA
         && !GuiGameScreen_IsChooseMenuActive(PalHud_4650C0_g->f6A4) && !((PalPlayer_4650C0*)g_LocalPlayer)->f178) {
         cHud_ActivateQuickChat(g_Hud);
@@ -449,8 +449,8 @@ static inline void merge_flush_GuiGameCanvas_IsQuickChatAllowed(void) {} /* merg
 /* merge_units: begin func_004653B0 */
 #pragma push /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
-extern char g_Game[];
-extern unsigned char D_00572400;
+extern char gGameSystem[];
+extern unsigned char cDME_m_bPlayGame;
 extern char D_00587310[]; extern char D_005874B0[]; extern char D_00587650[]; extern char D_005877F0[]; extern char D_00587990[];
 void cGameSystem_Restart(void*, int);
 extern int PlayGuiSound(void* self, void* sound);
@@ -471,11 +471,11 @@ int GuiGameCanvas_onMessage(void* self, void* b, unsigned short type, int idx, i
 #elif REGION_KOR
         KOR_004FC180 = 0;
 #endif
-        cGameSystem_Restart(g_Game, D_00572400 ? 2 : 3);
+        cGameSystem_Restart(gGameSystem, cDME_m_bPlayGame ? 2 : 3);
         return 1;
     }
     if (type == 0x1A && idx == 0x668) {
-        cGameSystem_Restart(g_Game, 3);
+        cGameSystem_Restart(gGameSystem, 3);
         return 1;
     }
     if (type == 0x10 || type == 0x11) {
@@ -702,7 +702,7 @@ typedef struct X465 { char pad[REGION_KSEL(REGION_SEL(0x1EC, 0x1F0), 0x1F0)]; in
 #define g_Pad0State D_pal_00565630
 #endif
 extern int g_Pad0State;
-extern X465 D_0055A300;
+extern X465 nDevices_mJoystick;
 extern int D_00587B20;
 extern int D_00497BE8;
 #if REGION_PAL || REGION_KOR
@@ -746,7 +746,7 @@ static inline int st465(X465* x) { return x->f1ec; }
 void GuiCommonCanvas_NextFrame(void* self, float t) { extern char* nGlobalization_GetString_charP(char*); extern void* String_Dtor(void*, short); /* merge_units */
     W465* w = (W465*)self;
     if (w->flags & 4) {
-        X465* x = &D_0055A300;
+        X465* x = &nDevices_mJoystick;
         int ok = g_Pad0State == 0 || x->f1ec == 3;
         if (ok) D_00587B20++;
         else D_00587B20 = 0;
@@ -760,14 +760,14 @@ void GuiCommonCanvas_NextFrame(void* self, float t) { extern char* nGlobalizatio
                     char* tb = std_basic_string_char_char_traits_char_c_str(&b);
                     D_00497BE8 = cGameFrontEnd_PushMessageBox((void*)(D_004FFC04), 1, (const char*)(std_basic_string_char_char_traits_char_c_str(&a)), (const char*)(tb), 0, 0 REGION_PAL_ARG(0) REGION_KARG(0));
                 }
-                cGameSystem_PauseGame(g_Game, 1);
+                cGameSystem_PauseGame(gGameSystem, 1);
                 String_Dtor(&b, 0);
                 String_Dtor(&a, 0);
             }
         } else if (D_00497BE8 != -1) {
             cGameFrontEnd_PopMessageBox(D_004FFC04, D_00497BE8);
             D_00497BE8 = -1;
-            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
+            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(gGameSystem, 0);
         }
 #if REGION_PAL || REGION_KOR
         if (D_pal_0053E990) {
@@ -780,14 +780,14 @@ void GuiCommonCanvas_NextFrame(void* self, float t) { extern char* nGlobalizatio
                     char* tb = std_basic_string_char_char_traits_char_c_str(&b);
                     D_pal_0049F038 = cGameFrontEnd_PushMessageBox((void*)(D_004FFC04), 1, (const char*)(std_basic_string_char_char_traits_char_c_str(&a)), (const char*)(tb), 0, 0, 0);
                 }
-                cGameSystem_PauseGame(g_Game, 1);
+                cGameSystem_PauseGame(gGameSystem, 1);
                 String_Dtor(&b, 0);
                 String_Dtor(&a, 0);
             }
         } else if (D_pal_0049F038 != -1) {
             cGameFrontEnd_PopMessageBox(D_004FFC04, D_pal_0049F038);
             D_pal_0049F038 = -1;
-            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(g_Game, 0);
+            if (!g_Hud || !g_Hud->b6a8) cGameSystem_PauseGame(gGameSystem, 0);
         }
 #endif
     }
@@ -864,7 +864,7 @@ typedef struct SoundEvent {
     SoundPart b;
     char pad2[0x20];
 } SoundEvent;
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 extern void cStopSoundMsg_ctor_cSndFxR_bool(SoundEvent* ev, int id, int flags);
 #if 0 /* merge_units */
 extern void QueueMessage_cMessageR_cSystemP_int(SoundEvent* ev, void* target, int flags);
@@ -888,8 +888,8 @@ int StopGuiSound(void* self, int id)
     SoundEvent ev;
     cStopSoundMsg_ctor_cSndFxR_bool(&ev, id, 0);
     ev.local = 1;
-    QueueMessage_cMessageR_cSystemP_int(&ev, g_Game, 1);
-    ev.vtable = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&ev, gGameSystem, 1);
+    ev.vtable = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(&ev.b, -1);
     cFileMan_dtor(&ev.a, -1);
     cMessage_dtor(&ev, 0);
@@ -906,7 +906,7 @@ static inline void merge_flush_GuiSound_465B50(void) {} /* merge_units */
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_6, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_6, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_cStopSoundMsg_dtor_6(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopSoundMsg_dtor_6 */
@@ -951,7 +951,7 @@ int PlayGuiSound(void* self, void* sound)
 #endif
     EffectMsg_WrapRequest(&m, sound);
     m.b20 = 1;
-    QueueMessage_cMessageR_cSystemP_int(&m, g_Game, 1);
+    QueueMessage_cMessageR_cSystemP_int(&m, gGameSystem, 1);
     m.vtable = D_004DAE30;
     cFileMan_dtor(m.memberB, -1);
     cFileMan_dtor(m.memberA, -1);
@@ -979,10 +979,10 @@ static inline void merge_flush_func_00465CC0(void) {} /* merge_units */
 typedef struct Bits00465D50 { unsigned char flag : 1; unsigned char rest : 7; } Bits00465D50;
 typedef struct Row00465D50 { Bits00465D50 slots[16]; } Row00465D50;
 #if 0 /* merge_units */
-extern Row00465D50* D_004EE620;
+extern Row00465D50* cTeam_team;
 #endif /* merge_units */
-extern unsigned char* D_004EE620; /* merge_units */
-#define D_004EE620 (*(Row00465D50 **)&D_004EE620) /* merge_units */
+extern unsigned char* cTeam_team; /* merge_units */
+#define cTeam_team (*(Row00465D50 **)&cTeam_team) /* merge_units */
 
 
 
@@ -990,9 +990,9 @@ extern unsigned char* D_004EE620; /* merge_units */
 /* Clear the low flag bit of slot (row, col). */
 void TeamDelEnemy_int_int_4(int row, int col)
 {
-    D_004EE620[row].slots[col].flag = 0;
+    cTeam_team[row].slots[col].flag = 0;
 }
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_TeamDelEnemy_int_int_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end TeamDelEnemy_int_int_4 */
@@ -1008,9 +1008,9 @@ typedef struct FlagByte {
 typedef FlagByte FlagRow[16];
 
 #if 0 /* merge_units */
-extern FlagRow* D_004EE620;
+extern FlagRow* cTeam_team;
 #endif /* merge_units */
-#define D_004EE620 (*(FlagRow **)&D_004EE620) /* merge_units */
+#define cTeam_team (*(FlagRow **)&cTeam_team) /* merge_units */
 
 
 
@@ -1020,9 +1020,9 @@ extern FlagRow* D_004EE620;
 
 /* Sets bit 0 of entry [row][col] in the 16-column flag table. */
 void TeamTable_SetBit0_465D80(int row, int col) {
-    D_004EE620[row][col].set = 1;
+    cTeam_team[row][col].set = 1;
 }
-#undef D_004EE620 /* merge_units */
+#undef cTeam_team /* merge_units */
 static inline void merge_flush_func_00465D80(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00465D80 */
@@ -1032,7 +1032,7 @@ static inline void merge_flush_func_00465D80(void) {} /* merge_units */
 #pragma dont_reuse_strings on /* merge_units */
 #include "grid16_flag_test.h"
 
-DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_4, D_004EE620)
+DEFINE_GRID16_FLAG_TEST(TeamEnemy_int_int_4, cTeam_team)
 static inline void merge_flush_TeamEnemy_int_int_4(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end TeamEnemy_int_int_4 */

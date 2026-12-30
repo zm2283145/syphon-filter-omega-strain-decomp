@@ -6,8 +6,8 @@
 #include "types.h"
 #include "loose00_types.h"
 
-extern char D_004D91C0[]; /* LosResultEvent vtable */
-extern char g_LosResultMsgClass[]; /* "LOS result ready" event descriptor */
+extern char cLosResultReadyMessage_vtable[]; /* LosResultEvent vtable */
+extern char cLosResultReadyMessage_mName[]; /* "LOS result ready" event descriptor */
 extern int cMessage_ctor_cMessageNameR(void*, void*);
 extern int cVector_ctor_cVectorR(Vec4*, Vec4*);
 extern int cVector_opAssign(Vec4*, Vec4*);
@@ -19,9 +19,9 @@ extern int cCollisionModel_FaceProperties_opAssign(Vec4*, Vec4*);
 LosResultEvent* cLosResultReadyMessage_ctor(LosResultEvent* ev, LosResult* src) {
     LosResult* dst;
 
-    cMessage_ctor_cMessageNameR(ev, g_LosResultMsgClass);
+    cMessage_ctor_cMessageNameR(ev, cLosResultReadyMessage_mName);
     dst = &ev->result;
-    ev->vtable = D_004D91C0;
+    ev->vtable = cLosResultReadyMessage_vtable;
     dst->status = src->status;
     cVector_ctor_cVectorR(&dst->point, &src->point);
     cCollisionFace_ctor_cCollisionFaceR(&dst->hit, &src->hit);

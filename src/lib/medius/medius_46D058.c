@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern char D_00497D78[];
+extern char GetIgnoreListCallbackFunctionPtr[];
 
 int MediusUniqueCallbackGetIgnoreListRequestHandler(void) {
     return 38;
@@ -16,7 +16,7 @@ int MediusUniqueCallbackGetIgnoreListResponseHandler(void) {
     int v0;
     int cond;
 
-    v0 = *(int*)(char*)D_00497D78;
+    v0 = *(int*)(char*)GetIgnoreListCallbackFunctionPtr;
     cond = v0 == 0;
     if (cond) goto L0046D07C;
     v0 = ((int (*)(void))v0)();

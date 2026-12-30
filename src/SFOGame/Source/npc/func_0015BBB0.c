@@ -5,7 +5,7 @@
 extern "C" {
 void* cMemMan_Allocate(int pool, int size, char* file, int line);
 extern char D_004DFD80[];
-extern char D_004D9360[];
+extern char nMSGLIB_cMoveMsg_Template_1_vtable[];
 }
 struct M_BBB0 { __int128 r0, r1, r2, r3; };
 struct Msg_BBB0 { void* vtable; int a, b, c, d, e, f, g; char h; char p1[3]; char k; char p2[11]; M_BBB0 m; };
@@ -25,7 +25,7 @@ extern "C" Msg_BBB0* cMoveMsg_Template_Clone(Msg_BBB0* src)
         p->vtable = D_004DFD80;
         p->a = src->a; p->b = src->b; p->c = src->c; p->d = src->d;
         p->e = src->e; p->f = src->f; p->g = src->g; p->h = src->h;
-        p->vtable = D_004D9360;
+        p->vtable = nMSGLIB_cMoveMsg_Template_1_vtable;
         p->k = src->k;
         Q4Copy(d, s);
     }

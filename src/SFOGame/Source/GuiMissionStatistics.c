@@ -87,15 +87,15 @@ extern "C" void GuiWidget_onDeactivate();
 extern "C" void GuiWidget_onActivate();
 extern "C" void GuiWidget_onRemove();
 extern "C" void GuiWidget_Load();
-extern void * const D_004DEE70[];
-extern char D_004DF0B0[];
+extern void * const GuiMissionStatistics_vtable[];
+extern char GuiPersonnelScreen_vtable[];
 void* std_vector_deleter_MissionStats_dtor(void* self, short deleteFlag);
 void* GuiWidget_dtor(void* self, short deleteFlag);
 }
 extern "C" Vtable2Object* GuiMissionStatistics_dtor(Vtable2Object* self, short deleteFlag)
 {
     if (self) {
-        self->vtable = ((char*)D_004DEE70);
+        self->vtable = ((char*)GuiMissionStatistics_vtable);
         char* member = (char*)self + (0x70);
         if (member) {
             if (member) {
@@ -104,7 +104,7 @@ extern "C" Vtable2Object* GuiMissionStatistics_dtor(Vtable2Object* self, short d
             }
         }
         if (self) {
-            self->vtable = D_004DF0B0;
+            self->vtable = GuiPersonnelScreen_vtable;
             GuiWidget_dtor(self, 0);
         }
         if (deleteFlag > 0)
@@ -112,7 +112,7 @@ extern "C" Vtable2Object* GuiMissionStatistics_dtor(Vtable2Object* self, short d
     }
     return self;
 }
-void * const D_004DEE70[28] = { (void*)0x0, (void*)0x0, (void*)GuiMissionStatistics_dtor, (void*)GuiMissionStatistics_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionStatistics_onWake, (void*)GuiMissionStatistics_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionStatistics_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiMissionStatistics_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionStatistics_GetClassName, (void*)GuiMissionStatistics_IsClass, (void*)GuiPersonnelScreen_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiMissionStatistics_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
+void * const GuiMissionStatistics_vtable[28] = { (void*)0x0, (void*)0x0, (void*)GuiMissionStatistics_dtor, (void*)GuiMissionStatistics_onAdd, (void*)GuiWidget_onRemove, (void*)GuiWidget_onActivate, (void*)GuiWidget_onDeactivate, (void*)GuiMissionStatistics_onWake, (void*)GuiMissionStatistics_onSleep, (void*)GuiWidget_onGainFocus, (void*)GuiWidget_onLoseFocus, (void*)GuiMissionStatistics_onInput, (void*)GuiWidget_onRender, (void*)GuiWidget_onAction, (void*)GuiWidget_onAdvanceTime, (void*)GuiMissionStatistics_onMessage, (void*)GuiWidget_Load, (void*)GuiWidget_FindFirstFocus, (void*)GuiWidget_FindLastFocus, (void*)GuiWidget_FindNextFocus, (void*)GuiWidget_FindPrevFocus, (void*)GuiMissionStatistics_GetClassName, (void*)GuiMissionStatistics_IsClass, (void*)GuiPersonnelScreen_PopulateList, (void*)GuiPersonnelScreen_ItemGainFocus, (void*)GuiMissionStatistics_ItemAction, (void*)GuiPersonnelScreen_PreviousScreen, (void*)0x0 };
 #undef GuiMissionStatistics_GetClassName /* merge_units */
 #undef GuiMissionStatistics_IsClass /* merge_units */
 #undef GuiMissionStatistics_ItemAction /* merge_units */
@@ -128,7 +128,7 @@ static inline void merge_flush_func_0034F2D0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics class-name getter (vtable D_004DEE70 slot 19).
+ * GuiMissionStatistics class-name getter (vtable GuiMissionStatistics_vtable slot 19).
  */
 
 #include "loose03_types.h"
@@ -176,7 +176,7 @@ typedef struct Self {
     Ent* ents;
 } Self;
 
-extern char g_Game[];
+extern char gGameSystem[];
 extern char D_004BAAA8[];
 extern char D_004BAAB8[];
 extern char D_004BAAC0[];
@@ -227,7 +227,7 @@ void GuiMissionStatistics_UpdateMissionStats(Self* self)
     char** names;
     Agent* a2;
     if (self->n != 0x11) return;
-    ag = cGameSystem_GetAgentData(g_Game, -1);
+    ag = cGameSystem_GetAgentData(gGameSystem, -1);
     sub = &ag->sub;
     if (ag->sub.count < 0x11) return;
     none = nGlobalization_GetString_charP(D_004BAAA8);
@@ -239,7 +239,7 @@ void GuiMissionStatistics_UpdateMissionStats(Self* self)
     i = 0; if (i < self->n) { names = D_0048C160; do {
         e = &self->ents[i];
 #endif
-        a2 = cGameSystem_GetAgentData(g_Game, -1);
+        a2 = cGameSystem_GetAgentData(gGameSystem, -1);
         e->done = HasBonusLevel__10cAgentDataF1(a2, nGlobalization_MakeTag(*names));
         if (e->done) {
             char buf[0x80];
@@ -500,7 +500,7 @@ void GuiMissionStatistics_ItemAction(void* self, int idx)
 {
     void* p = idx <= 16 ? D_0048C160[idx] : 0;
     if (p) {
-        void* ag = cGameSystem_GetAgentData(g_Game, -1);
+        void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
         if (HasBonusLevel__10cAgentDataF1(ag, nGlobalization_MakeTag(p))) {
             GuiWidget_SendMessage(self, Gui_Canvas(), 0x10, 1, 0);
             GuiPersonnelScreen_OpenSubMenu(self, "CSUBMENU", 6, idx, 0, 0);
@@ -520,7 +520,7 @@ static inline void merge_flush_func_0034F940(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics message handler (vtable ((char*)D_004DEE70) slot 13).
+ * GuiMissionStatistics message handler (vtable ((char*)GuiMissionStatistics_vtable) slot 13).
  */
 
 
@@ -568,7 +568,7 @@ static inline void merge_flush_func_0034FA80(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics virtual (vtable ((char*)D_004DEE70) slot 6).
+ * GuiMissionStatistics virtual (vtable ((char*)GuiMissionStatistics_vtable) slot 6).
  */
 
 
@@ -673,7 +673,7 @@ static inline void merge_flush_func_0034FBA0(void) {} /* merge_units */
 #pragma push /* merge_units */
 /*
  * Matched functions (byte-identical with the retail executable).
- * GuiMissionStatistics constructor (vtable ((char*)D_004DEE70)).
+ * GuiMissionStatistics constructor (vtable ((char*)GuiMissionStatistics_vtable)).
  */
 
 
@@ -697,7 +697,7 @@ GuiMissionStatistics* GuiMissionStatistics_ctor(GuiMissionStatistics* self) {
 
     GuiPersonnelScreen_ctor(self);
     member = &self->unk70;
-    self->base.base.vtable = ((char*)D_004DEE70);
+    self->base.base.vtable = ((char*)GuiMissionStatistics_vtable);
     std_vector_MissionStats_ctor(member);
     member->unk0C = 1;
     self->unk6C = 0;
@@ -732,7 +732,7 @@ static inline void merge_flush_func_0034FD80(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34FDE0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_34FDE0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_0034FDE0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_0034FDE0 */
@@ -828,7 +828,7 @@ public:
     IList* list;
 };
 extern "C" {
-extern char* D_00492BC8;
+extern char* kElementNotAvailable;
 extern char D_004BAB40[];
 char* std_basic_string_char_char_traits_char_c_str(Str_00350050* s);
 void GuiTextArrayWidget_SetText(Tbl* t, int col, int row, char* s);
@@ -848,32 +848,32 @@ void GuiMissionStatList_StatsUpdated(Tbl* self)
         int v;
         GuiTextArrayWidget_SetText(self, 0, i, std_basic_string_char_char_traits_char_c_str(&it->name));
         v = it->r[0].b;
-        if (v == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (v == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, D_004BAB40, v / 60, v % 60);
         GuiTextArrayWidget_SetText(self, 1, i, buf);
         v = it->r[0].a;
-        if (v == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (v == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, D_004BAB40, v / 60, v % 60);
         GuiTextArrayWidget_SetText(self, 2, i, buf);
         v = it->r[1].b;
-        if (v == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (v == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, D_004BAB40, v / 60, v % 60);
         GuiTextArrayWidget_SetText(self, 4, i, buf);
         v = it->r[1].a;
-        if (v == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (v == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, D_004BAB40, v / 60, v % 60);
         GuiTextArrayWidget_SetText(self, 5, i, buf);
-        if (it->r[2].a == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (it->r[2].a == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, "%d", it->r[2].a);
         GuiTextArrayWidget_SetText(self, 7, i, buf);
         {
             int a = it->r[3].a;
             int b = it->r[3].b;
-            if (a == -1) Libc_Strcpy(buf, D_00492BC8);
+            if (a == -1) Libc_Strcpy(buf, kElementNotAvailable);
             else sprintf(buf, "%d/%d", a, b);
         }
         GuiTextArrayWidget_SetText(self, 9, i, buf);
-        if (it->r[4].a == -1) Libc_Strcpy(buf, D_00492BC8);
+        if (it->r[4].a == -1) Libc_Strcpy(buf, kElementNotAvailable);
         else sprintf(buf, "%d", it->r[4].a);
         GuiTextArrayWidget_SetText(self, 0xA, i, buf);
     }

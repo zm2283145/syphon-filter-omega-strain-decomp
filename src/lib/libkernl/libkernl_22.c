@@ -185,14 +185,14 @@ int iReleaseTimerAlarm(int id)
 /* merge_units: end func_001180E0 */
 
 /* merge_units: begin func_00118158 */
-int D_00487868 = 0;
-int D_0048786C = 0;
+int g_pUserRebootBuf = 0;
+int g_iUserRebootSize = 0;
 extern char D_004E9AC8[];
 extern void* memset(void* p, int c, unsigned int n);
 void sceSifInitRebootNotify(void)
 {
-    D_00487868 = 0;
-    D_0048786C = 0;
+    g_pUserRebootBuf = 0;
+    g_iUserRebootSize = 0;
     memset(D_004E9AC8, 0, 0x200);
 }
 /* merge_units: end func_00118158 */
@@ -200,11 +200,11 @@ void sceSifInitRebootNotify(void)
 /* merge_units: begin func_00118180 */
 typedef struct HEnt { void *fn; void *arg; int gp; int pad; } HEnt;
 #if 0 /* merge_units */
-extern HEnt *D_00487868;
+extern HEnt *g_pUserRebootBuf;
 #endif /* merge_units */
-#define D_00487868 (*(HEnt **)&D_00487868) /* merge_units */
+#define g_pUserRebootBuf (*(HEnt **)&g_pUserRebootBuf) /* merge_units */
 
-extern int D_0048786C;
+extern int g_iUserRebootSize;
 #if 0 /* merge_units */
 extern HEnt D_004E9AC8[];
 #endif /* merge_units */
@@ -218,14 +218,14 @@ extern void *memset(void *, int, unsigned int);
 HEnt *sceSifSetRebootNotifyBuffer(HEnt *buf, int n)
 {
     int s = DIntr();
-    HEnt *old = D_00487868;
-    D_00487868 = buf;
-    D_0048786C = n;
+    HEnt *old = g_pUserRebootBuf;
+    g_pUserRebootBuf = buf;
+    g_iUserRebootSize = n;
     memset(buf, 0, n * 16);
     if (s) EIntr();
     return old;
 }
-#undef D_00487868 /* merge_units */
+#undef g_pUserRebootBuf /* merge_units */
 #undef D_004E9AC8 /* merge_units */
 #undef memset /* merge_units */
 /* merge_units: end func_00118180 */
@@ -241,8 +241,8 @@ int sceSifAddRebootNotifyHandler(unsigned int idx, void *fn, void *arg)
         tbl = D_004E9AC8;
         max = 32;
     } else {
-        tbl = D_00487868;
-        max = D_0048786C;
+        tbl = g_pUserRebootBuf;
+        max = g_iUserRebootSize;
     }
     if (idx >= max) return 0x80000069;
     s = DIntr();

@@ -4,30 +4,30 @@ unsigned char D_0048C370[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
 
 unsigned char D_0048C378[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-int D_0048C380[1] = { 0 };
+int PacketTypeServerReport[1] = { 0 };
 
-int D_0048C384[1] = { 0 };
+int PacketTypeServerAuthenticationRequest[1] = { 0 };
 
 int D_0048C388[1] = { 0 };
 
-int D_0048C38C[1] = { 0 };
+int PacketTypeServerSessionBeginRequest[1] = { 0 };
 
 int D_0048C390[1] = { 0 };
 
-int D_0048C394[1] = { 0 };
+int PacketTypeServerSessionEndRequest[1] = { 0 };
 
 int D_0048C398[1] = { 0 };
 
 int D_0048C39C[1] = { 0 };
 
-int D_0048C3A0[1] = { 0 };
+int PacketTypeServerCreateGameResponse[1] = { 0 };
 
 int D_0048C3A4[1] = { 0 };
 
-int D_0048C3A8[1] = { 0 };
+int PacketTypeServerJoinGameResponse[1] = { 0 };
 
 int D_0048C3AC[1] = { 0 };
 
-int D_0048C3B0[1] = { 0 };
+int PacketTypeServerEndGameResponse[1] = { 0 };
 
 int D_0048C3B4[1] = { 0 };

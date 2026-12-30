@@ -38,7 +38,7 @@
             return;                                                           \
         unsigned int max = (maxN);                                            \
         if (n > max || v->count > max - n) {                                  \
-            Libc_Fprintf(D_00489738->stream, errSym);                        \
+            Libc_Fprintf(_impure_ptr->stream, errSym);                        \
             Libc_Abort();                                                  \
         }                                                                     \
         unsigned int cap = v->cap; unsigned int cnt = v->count;               \

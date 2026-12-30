@@ -134,7 +134,7 @@ struct L4B50 {
 
 typedef struct O4B50 { char pad0[0x48]; void* tbl; char pad4C[0x84 - 0x4C]; unsigned char kind; char pad85[3]; int arg; } O4B50;
 
-extern "C" char g_Game[];
+extern "C" char gGameSystem[];
 extern "C" const char* D_0048C160[];
 extern "C" void std_vector_tRequirementInfo_ctor(L4B50* l);
 extern "C" void* std_vector_deleter_tRequirementInfo_dtor(void* l, short flags);
@@ -148,7 +148,7 @@ extern "C" void GuiTextListWidget_AddItem(void* t, int id, int i, int mode);
 /* The inline size() keeps the loop-entry test on the stack slot; enum constants keep the 0/1 select as branches. */
 extern "C" void GuiPersonnelMenu_PopulateList(O4B50* self)
 {
-    void* ag = cGameSystem_GetAgentData(g_Game, -1);
+    void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
     L4B50 l;
     int text;
     int i;
@@ -275,9 +275,9 @@ extern char D_004BB088[];
 static char* D_00492C48 = D_004BB088;
 extern char D_004A7520[];
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -355,7 +355,7 @@ void GuiPersonnelMenu_SetInfo(O4E40* self, const char* a, const char* b, unsigne
     self->f90 = d;
     w = Cast(GuiWidget_FindChild_charP(self, D_00492C48), D_004A7520);
     if (w) {
-        void* ag = cGameSystem_GetAgentData(g_Game, -1);
+        void* ag = cGameSystem_GetAgentData(gGameSystem, -1);
         if (self->kind != 6) {
             L4E40 l;
             std_vector_tAchievementInfo_ctor_void(&l);
@@ -437,7 +437,7 @@ extern "C" void GuiPersonnelMenu_onRender(void* self)
     }
 }
 #endif
-#undef g_Game /* merge_units */
+#undef gGameSystem /* merge_units */
 #undef D_0048C160 /* merge_units */
 #undef std_basic_string_char_char_traits_char_ctor_charP /* merge_units */
 #undef std_basic_string_char_char_traits_char_assign_basicstringR /* merge_units */
@@ -515,18 +515,18 @@ typedef struct ObjF4 {
 } ObjF4;
 
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-extern char g_Game []; /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+extern char gGameSystem []; /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 #if 0 /* merge_units */
-extern int D_004DADF0;
+extern int nMSGGAME_cStopSoundMsg_vtable;
 #endif /* merge_units */
-extern char D_004DADF0 []; /* merge_units */
-#define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
+extern char nMSGGAME_cStopSoundMsg_vtable []; /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(int*)&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 
 #if 0 /* merge_units */
@@ -550,14 +550,14 @@ void GuiPersonnelMenu_StopPlayback(ObjF4* o) { extern void cStopSoundMsg_ctor_cS
     o->pending = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&msg, o->target, 0);
     msg.immediate = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 1);
-    msg.vtable = &D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 1);
+    msg.vtable = &nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
 }
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_00355200(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00355200 */
@@ -568,7 +568,7 @@ static inline void merge_flush_func_00355200(void) {} /* merge_units */
 #include "message_two_member_dtor.h"
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_3, D_004DADF0)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cStopSoundMsg_dtor_3, nMSGGAME_cStopSoundMsg_vtable)
 static inline void merge_flush_cStopSoundMsg_dtor_3(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cStopSoundMsg_dtor_3 */
@@ -585,18 +585,18 @@ typedef struct Self_355490 {
 typedef struct Cfg_355490 { char pad[0x25C]; int f25C; } Cfg_355490;
 
 #if 0 /* merge_units */
-extern char g_Game[];
+extern char gGameSystem[];
 #endif /* merge_units */
-#define g_Game (*(char (*)[])&g_Game) /* merge_units */
+#define gGameSystem (*(char (*)[])&gGameSystem) /* merge_units */
 
 
 #if 0 /* merge_units */
-extern char D_004DADF0[];
+extern char nMSGGAME_cStopSoundMsg_vtable[];
 #endif /* merge_units */
-#define D_004DADF0 (*(char (*)[])&D_004DADF0) /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(char (*)[])&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 
-extern char D_004DAE10[];
+extern char nMSGGAME_cPlaySoundMsg_vtable[];
 extern char D_004BB0E0[];
 extern char D_004BB0F0[];
 extern Cfg_355490* D_004FFC04;
@@ -629,8 +629,8 @@ static inline void StopVoice_355490(Self_355490* self)
     self->playing = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&stop, self->action, 0);
     stop.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&stop, g_Game, 1);
-    stop.vtbl = D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&stop, gGameSystem, 1);
+    stop.vtbl = nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(stop.partB, -1);
     cFileMan_dtor(stop.partA, -1);
     cMessage_dtor(&stop, 0);
@@ -644,8 +644,8 @@ static inline void PlayVoice_355490(Self_355490* self, char* voice)
     self->playing = 0;
     SoundMsg_WrapAction(&play, self->action);
     play.flag = 1;
-    QueueMessage_cMessageR_cSystemP_int(&play, g_Game, 1);
-    play.vtbl = D_004DAE10;
+    QueueMessage_cMessageR_cSystemP_int(&play, gGameSystem, 1);
+    play.vtbl = nMSGGAME_cPlaySoundMsg_vtable;
     cFileMan_dtor(play.partB, -1);
     cFileMan_dtor(play.partA, -1);
     cMessage_dtor(&play, 0);
@@ -655,8 +655,8 @@ void GuiPersonnelMenu_StartPlayback(Self_355490* self, char* voice)
 {
     PlayVoice_355490(self, voice);
 }
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_00355300(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_00355300 */
@@ -666,7 +666,7 @@ static inline void merge_flush_func_00355300(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Message destructor: payload members, then cMessage base. */
-DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_355400, D_004DAE10)
+DEFINE_MESSAGE_TWO_MEMBER_DTOR(cPlaySoundMsg_dtor_355400, nMSGGAME_cPlaySoundMsg_vtable)
 static inline void merge_flush_cPlaySoundMsg_dtor_355400(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end cPlaySoundMsg_dtor_355400 */
@@ -716,17 +716,17 @@ static inline void merge_flush_func_00355490(void) {} /* merge_units */
 /* merge_units: begin func_003556F0 */
 #pragma push /* merge_units */
 #if 0 /* merge_units */
-extern int g_Game;
+extern int gGameSystem;
 #endif /* merge_units */
-#define g_Game (*(int*)&g_Game) /* merge_units */
+#define gGameSystem (*(int*)&gGameSystem) /* merge_units */
 
 
 
 
 #if 0 /* merge_units */
-extern int D_004DADF0;
+extern int nMSGGAME_cStopSoundMsg_vtable;
 #endif /* merge_units */
-#define D_004DADF0 (*(int*)&D_004DADF0) /* merge_units */
+#define nMSGGAME_cStopSoundMsg_vtable (*(int*)&nMSGGAME_cStopSoundMsg_vtable) /* merge_units */
 
 
 
@@ -763,16 +763,16 @@ void GuiPersonnelMenu_onSleep(ObjF4* o) { extern void cStopSoundMsg_ctor_cSndFxR
     o->pending = 0;
     cStopSoundMsg_ctor_cSndFxR_bool(&msg, o->target, 0);
     msg.immediate = 1;
-    QueueMessage_cMessageR_cSystemP_int(&msg, &g_Game, 1);
-    msg.vtable = &D_004DADF0;
+    QueueMessage_cMessageR_cSystemP_int(&msg, &gGameSystem, 1);
+    msg.vtable = &nMSGGAME_cStopSoundMsg_vtable;
     cFileMan_dtor(msg.partB, -1);
     cFileMan_dtor(msg.partA, -1);
     cMessage_dtor(&msg, 0);
     cFileStreamMan_Purge(GetFileStreamMan());
     cMemMan_ReleaseBin(1);
 }
-#undef g_Game /* merge_units */
-#undef D_004DADF0 /* merge_units */
+#undef gGameSystem /* merge_units */
+#undef nMSGGAME_cStopSoundMsg_vtable /* merge_units */
 static inline void merge_flush_func_003556F0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003556F0 */
@@ -1091,7 +1091,7 @@ static inline void merge_flush_func_00356600(void) {} /* merge_units */
 #include "vtable_base_dtor.h"
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3566D0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3566D0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_003566D0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003566D0 */
@@ -1147,7 +1147,7 @@ static inline void merge_flush_func_00356730(void) {} /* merge_units */
 #pragma cplusplus on
 
 /* Derived destructor: restore vtable, run base destructor, optionally delete. */
-DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3567B0, D_004DF0B0, GuiWidget_dtor)
+DEFINE_VTABLE_BASE_DTOR(GuiPersonnelScreen_dtor_3567B0, GuiPersonnelScreen_vtable, GuiWidget_dtor)
 static inline void merge_flush_func_003567B0(void) {} /* merge_units */
 #pragma pop /* merge_units */
 /* merge_units: end func_003567B0 */
